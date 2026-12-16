@@ -1481,17 +1481,39 @@ export function App() {
                     </table>
                   </div>
 
-                  {/* Glosario: qué significan las reglas de armas de este
+                  {/* Glosario desplegable y comprimible: cerrado por
+                      defecto para que la tarjeta se vea compacta; tocar el
+                      encabezado abre/cierra las reglas de armas de este
                       personaje, solo las que trae su hoja */}
                   {glossary.length > 0 && (
-                    <section
+                    <details
                       aria-label={`Qué significan las reglas de armas de ${name}`}
-                      className={`mx-3 mt-1 border-t border-dashed border-[var(--border)] py-2 ${dimClass}`}
+                      className={`group mx-3 mt-1 border-t border-dashed border-[var(--border)] ${dimClass}`}
                     >
-                      <h3 className="font-sheet text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
-                        Qué significan sus reglas de armas
-                      </h3>
-                      <dl className="mt-1.5 space-y-1 text-[13px] leading-snug">
+                      <summary className="flex cursor-pointer list-none items-center gap-2 py-2 [&::-webkit-details-marker]:hidden">
+                        <span className="font-sheet flex-1 text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
+                          Qué significan sus reglas de armas
+                        </span>
+                        <span className="text-xs font-semibold text-[var(--dim)] group-open:hidden">
+                          Ver
+                        </span>
+                        <span className="hidden text-xs font-semibold text-[var(--dim)] group-open:inline">
+                          Ocultar
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5 shrink-0 text-[var(--accent-text)] transition-transform duration-200 group-open:rotate-180"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </summary>
+                      <dl className="space-y-1 pb-2 text-[13px] leading-snug">
                         {glossary.map((entry) => (
                           <div key={entry.term} className="flex flex-wrap gap-x-2">
                             <dt className="shrink-0 font-bold">{entry.term}:</dt>
@@ -1499,7 +1521,7 @@ export function App() {
                           </div>
                         ))}
                       </dl>
-                    </section>
+                    </details>
                   )}
 
                   {/* Reglas especiales */}

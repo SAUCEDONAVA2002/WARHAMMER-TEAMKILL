@@ -71,3 +71,8 @@ Código completo en el repo, migración SQL, README, y lista corta de tweaks pen
 - Los cambios seguros (números de hojas, armas, puntos) se aplican solos a Supabase con registro de versión y fecha; la app muestra "reglas actualizadas a X".
 - Cambios que alteren estructura o reglas nuevas no se aplican a ciegas: quedan en una cola de revisión con el diff listo para aprobar en un toque.
 - Migraciones de base por GitHub Actions; limpieza de salas viejas con pg_cron; todo con respaldo de la versión anterior para revertir.
+
+## Cuenta y entorno local (Emil, 2026-12-16)
+- Repo: https://github.com/SAUCEDONAVA2002/WARHAMMER-TEAMKILL — cuenta GitHub SAUCEDONAVA2002. Emil tiene varias cuentas en su computadora: trabaja solo con esta, verifica la cuenta activa antes de cualquier push.
+- De momento todo en local: SQL local (Supabase local con Docker o Postgres local) con la misma migración que luego irá a Supabase en la nube. La app completa debe poder probarse en local, dos navegadores en la misma red, sin cuenta de Supabase todavía.
+- Cuando Emil tenga la cuenta nueva de Supabase, se cambia solo la URL y las claves en .env; nada de reescribir código.

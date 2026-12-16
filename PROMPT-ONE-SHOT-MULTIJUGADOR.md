@@ -50,3 +50,11 @@ Código completo en el repo, migración SQL, README, y lista corta de tweaks pen
 - El modo se elige al crear la sala y se puede cambiar solo entre partidas.
 - Imágenes base: las de los PDF oficiales, como en el space actual. Si se consiguen modelos 3D de buena calidad, se usan en el visor. Subir fotos propias de las figuritas a Supabase Storage y ajustarlas en la app: fase 2 opcional, no bloquea el one-shot.
 - Dados 3D estilo Warhammer oficial: crema hueso, puntos negros, calavera en el 6, profundidad y animación de lanzamiento con física ligera.
+
+## Sistema de dados de combate (Emil, 2026-12-16)
+- Ataque: se lanzan los dados de ATK del arma; éxito si iguala o supera el Impacto; 6 = crítico (salvo reglas que lo cambien, ej. Letal 5+).
+- Defensa: siempre 3 dados de defensa; éxito si iguala o supera la Salvación; 6 = crítico defensivo.
+- Penetración X: el defensor tira X dados menos. Saturación y demás reglas de armas se aplican según el glosario.
+- Resolución visual: dado que pasa parpadea y queda iluminado (verde éxito, dorado crítico); el que falla se apaga. En defensa, cada éxito cancela un éxito de ataque con animación de dados que se quitan enfrentados; crítico defensivo cancela crítico o éxito normal según reglas.
+- Sobrecalentamiento/peligro: el dado malo parpadea en rojo y aplica el daño al atacante.
+- Todo sincronizado: ambos jugadores ven la misma tirada y resolución paso a paso.

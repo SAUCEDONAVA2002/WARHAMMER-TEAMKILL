@@ -20,5 +20,12 @@ La app multijugador ya corre en local y la sincronización entre dos jugadores y
 
 Verifica en móvil (390px) y escritorio, vertical y horizontal, con dos jugadores en la misma sala: VS nuevo, reglas y operadores transcritos en español, Mi comando y Rival con tarjetas como las del espacio, dados dentro del canvas y sincronización funcionando después de los cambios. Sube los cambios al repo y dime qué corregiste punto por punto.
 
+## Auditoría 2026-12-16 16:11–17:14 CST (commits hasta 6eeb896c)
+Cumple: VS con figurita a color sin monograma ni página PDF, dados dentro del canvas (filas máx 5, cámara auto-fit), pestañas y barra sin texto cortado, 494 recortes de figuritas en 47 facciones cargando en biblioteca.
+Tweaks que faltan:
+1. Reglas y operadores transcritos en español: solo 2/47 facciones transcritas; completar las 45 restantes en tablas/pestañas móviles, nada de PDF ni inglés.
+2. Mi comando aún no iguala la UI aprobada del espacio Vigías: tarjeta por personaje, imagen llenando el marco, stats 2x2, daño/curar, checks Ya jugué/Reacción, herido automático.
+3. Calidad de recortes: varios son medio torso dentro de marco con etiquetas en inglés (ej. Kasrkin «Power weapon»); recortar figurita limpia cuerpo completo sin etiquetas.
+
 ## UI aprobada por Emil (2026-12-16)
 La presentación de Mi comando del espacio Vigías de la Muerte es la UI que le gusta y la referencia oficial para la app: tarjeta por personaje, imagen llenando el marco, stats 2x2, daño/curar, checks, herido automático. No cambiar ese diseño sin su aprobación.

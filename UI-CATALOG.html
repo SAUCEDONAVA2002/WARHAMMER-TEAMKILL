@@ -49,6 +49,50 @@ table{max-width:100%}@media(max-width:390px){section{padding-left:8px;padding-ri
 .die{width:64px;height:64px}
 @media(max-width:360px){.die{width:56px;height:56px;font-size:28px}.tabs span{font-size:12px}.check{font-size:14px;gap:6px}.check .box{width:30px;height:30px}.header h3{font-size:20px}td,th{padding:7px 4px;font-size:12px}}
 .vs .note{text-align:center}.sw{width:28px;height:28px}.swatch{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:4px 10px 4px 0;font-size:13px}
+
+.anim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.anim{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:12px;overflow:hidden}
+.anim h3{margin:0 0 8px;font-size:17px;line-height:1.15}
+.anim .stage{height:86px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bg);border:1px solid var(--border);border-radius:4px;overflow:hidden;text-align:center}
+.anim p{font-size:12px;line-height:1.45;color:var(--dim);margin:8px 0 0}
+.anim b{color:var(--text);white-space:nowrap}
+.demo-card{width:78%;padding:10px;background:var(--accent);color:#fff;font-weight:900;animation:card-in 1.8s ease-out infinite}
+.demo-flash{width:88%;padding:12px;border:3px solid #7ee787;color:#7ee787;font-weight:900;animation:flash-turno 1.6s ease-in-out infinite}
+@keyframes flash-turno{0%,100%{box-shadow:0 0 0 0 rgba(126,231,135,0)}50%{box-shadow:0 0 24px 6px rgba(126,231,135,.55)}}
+.demo-die{width:54px;height:54px;background:#f3ead2;color:#111;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;box-shadow:0 6px 0 #b8a888;animation:die-roll 1.8s cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes die-roll{0%{transform:translate(-46px,-24px) rotate(0)}55%{transform:translate(8px,10px) rotate(300deg)}75%{transform:translate(0,0) rotate(360deg)}100%{transform:none}}
+.demo-ok{outline:4px solid var(--life);animation:die-ok 1.6s ease-in-out infinite}
+@keyframes die-ok{50%{box-shadow:0 0 22px var(--life)}}
+.demo-critdie{outline:4px solid var(--amber);animation:die-crit 1.4s ease-in-out infinite}
+@keyframes die-crit{50%{transform:scale(1.12);box-shadow:0 0 26px var(--amber)}}
+.demo-hot{outline:4px solid var(--danger);animation:die-hot .9s ease-in-out infinite}
+@keyframes die-hot{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}50%{box-shadow:0 0 24px var(--danger)}}
+.float{position:absolute;font-weight:900;font-size:30px;animation:float-up 1.8s ease-out infinite}
+.float.dmg{color:var(--danger-text)}.float.heal{color:var(--life)}
+@keyframes float-up{0%{opacity:0;transform:translateY(22px)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.demo-herido{width:82%;padding:14px;border:2px solid var(--danger-text);font-weight:900;animation:herido-pulse 1.1s ease-in-out infinite}
+@keyframes herido-pulse{50%{box-shadow:inset 0 0 30px rgba(185,44,50,.7);transform:translateX(2px)}}
+.stamp{border:4px solid var(--danger-text);color:var(--danger-text);padding:6px 12px;font-weight:900;transform:rotate(-8deg);animation:stamp-in 1.8s ease-out infinite}
+@keyframes stamp-in{0%,55%{opacity:0;transform:rotate(-8deg) scale(2)}70%,100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.pop{font-size:34px;font-weight:900;animation:pop-in 1.5s ease-out infinite}
+@keyframes pop-in{0%,60%{transform:scale(.6)}75%{transform:scale(1.25)}100%{transform:scale(1)}}
+.vs-demo{font-size:34px;font-weight:900;color:var(--accent-text);animation:vs-clash 1.8s ease-out infinite}
+@keyframes vs-clash{0%{transform:scale(2.4);opacity:0}35%{transform:scale(.92);opacity:1}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.sweep{width:92%;padding:12px;background:var(--accent);color:#fff;font-weight:900;animation:sweep-in 2s ease-in-out infinite}
+@keyframes sweep-in{0%{transform:translateX(-110%)}35%,80%{transform:none}100%{transform:translateX(110%)}}
+.crit-demo{font-family:"Arial Narrow",sans-serif;font-size:24px;font-weight:900;color:var(--amber);animation:crit-in 1.8s ease-out infinite;white-space:nowrap}
+@keyframes crit-in{0%{opacity:0;transform:scale(.7)}30%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:360px){.anim-grid{grid-template-columns:1fr 1fr;gap:8px}.anim{padding:9px}.anim h3{font-size:13px;white-space:nowrap}.crit-demo{font-size:19px}} .anim .stage>*{animation-direction:alternate}
+
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score .box{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center}
+.score small{display:block;color:var(--dim);font-weight:700;text-transform:uppercase;font-size:11px;white-space:nowrap}
+.score b{font-size:30px;font-family:"Arial Narrow",sans-serif;white-space:nowrap}
+.turn{border:3px solid #7ee787;color:#7ee787;font-weight:900;text-align:center;padding:12px;border-radius:4px;animation:flash-turno 1.6s ease-in-out infinite;white-space:nowrap}
+.rounds{display:flex;gap:6px}.rounds span{flex:1;text-align:center;padding:10px 0;background:var(--surface2);border:1px solid var(--border);border-radius:4px;font-weight:900;white-space:nowrap}
+.rounds .on{background:var(--accent);color:#fff}.rounds .done{background:var(--heal);color:#fff}
+.log{font-size:13px;line-height:1.6}.log div{border-bottom:1px solid var(--border);padding:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.score b{font-size:24px}.turn{font-size:14px}}
 </style>
 </head><body>
 <h1>UI Catalog: Kill Team Multijugador</h1>
@@ -124,4 +168,19 @@ table{max-width:100%}@media(max-width:390px){section{padding-left:8px;padding-ri
 <div class="estado">Buscador, tarjetas con figurita recortada a color, nombre en español e icono. Carga: esqueletos; vacío: «Sin resultados» con limpiar búsqueda; error: reintentar.</div></section>
 <section aria-labelledby="a11y"><h2 id="a11y">10. Accesibilidad</h2>
 <ul><li>Contraste AA: texto 4.5:1, texto grande y UI 3:1.</li><li>Foco visible ámbar 3px, orden por teclado lógico.</li><li>Targets mínimos 44x44 px.</li><li>Sin texto cortado en 390 y 320 px: pestañas con salto de línea, nunca elipsis en acciones.</li><li>prefers-reduced-motion conserva señales estáticas.</li></ul></section>
-</body></html>
+<section aria-labelledby="animaciones"><h2 id="animaciones">11. Catálogo de animaciones</h2><p class="note">Demos vivas CSS, solo transform y opacity. Frecuencia Kowalski: acciones frecuentes 150 ms o menos, raras admiten deleite. Con prefers-reduced-motion se apaga el movimiento y queda la señal estática.</p><div class="anim-grid"><article class="anim"><h3>Entrada de tarjeta</h3><div class="stage"><div class="demo-card">SARGENTO</div></div><p><b>300 ms</b> · ease-out<br>al abrir Mi comando.</p></article><article class="anim"><h3>Flash verde: tu turno</h3><div class="stage"><div class="demo-flash">TE TOCA</div></div><p><b>600 ms x2</b> · ease-in-out<br>cuando pasa el turno a ti.</p></article><article class="anim"><h3>Dado lanzado</h3><div class="stage"><div class="demo-die">5</div></div><p><b>700 ms</b> · cubic-bezier<br>tirada de ataque o defensa.</p></article><article class="anim"><h3>Éxito</h3><div class="stage"><div class="demo-die demo-ok">4</div></div><p><b>400 ms</b> · ease-in-out<br>dado que iguala o supera.</p></article><article class="anim"><h3>Crítico</h3><div class="stage"><div class="demo-die demo-critdie">6</div></div><p><b>500 ms</b> · ease-in-out<br>6 o Letal 5+.</p></article><article class="anim"><h3>Sobrecalentamiento</h3><div class="stage"><div class="demo-die demo-hot">1</div></div><p><b>450 ms</b> · ease-in-out<br>arma que se calienta.</p></article><article class="anim"><h3>Daño flotante</h3><div class="stage"><span class="float dmg">-3</span></div><p><b>900 ms</b> · ease-out<br>al recibir daño.</p></article><article class="anim"><h3>Curar</h3><div class="stage"><span class="float heal">+2</span></div><p><b>900 ms</b> · ease-out<br>al recuperar heridas.</p></article><article class="anim"><h3>Herido pulsante</h3><div class="stage"><div class="demo-herido">HERIDO</div></div><p><b>1.1 s ciclo</b> · ease-in-out<br>mitad o menos de heridas.</p></article><article class="anim"><h3>Eliminado: sello</h3><div class="stage"><div class="stamp">ELIMINADO</div></div><p><b>350 ms</b> · ease-out<br>al llegar a 0 heridas.</p></article><article class="anim"><h3>Check pop</h3><div class="stage"><div class="pop">✓</div></div><p><b>180 ms</b> · ease-out<br>Ya jugué o Reacción.</p></article><article class="anim"><h3>VP pop</h3><div class="stage"><div class="pop">+1 VP</div></div><p><b>250 ms</b> · ease-out<br>al sumar punto de victoria.</p></article><article class="anim"><h3>VS choque</h3><div class="stage"><div class="vs-demo">VS</div></div><p><b>800 ms</b> · ease-out<br>inicio de partida.</p></article><article class="anim"><h3>Punto de inflexión</h3><div class="stage"><div class="sweep">RONDA 2</div></div><p><b>700 ms</b> · ease-in-out<br>fin de ronda manual.</p></article><article class="anim"><h3>Pantallita crítico</h3><div class="stage"><div class="crit-demo">¡CRÍTICO!</div></div><p><b>900 ms</b> · ease-out<br>solo críticos, tipo BG3.</p></article></div></section><section aria-labelledby="marcador"><h2 id="marcador">12. Marcador completo</h2>
+<div class="phone clip">
+<div class="turn" role="status">TE TOCA · EMIL</div>
+<p class="note" style="text-align:center">Punto de inflexión 2 de 4 · Timer 04:32 (opcional, apagado por defecto)</p>
+<div class="rounds" aria-label="Rondas"><span class="done">1</span><span class="on">2</span><span>3</span><span>4</span></div>
+<div class="score" style="margin-top:10px">
+<div class="box"><small>VP Emil</small><b>7</b><small>Crit Op 4 · Tac Op 3</small></div>
+<div class="box"><small>VP Rival</small><b>5</b><small>Crit Op 3 · Tac Op 2</small></div>
+<div class="box"><small>PM Mando Emil</small><b>3</b><small>−1 gastar · +1</small></div>
+<div class="box"><small>PM Mando Rival</small><b>2</b><small>solo lectura</small></div>
+</div>
+<h3>Historial</h3><div class="log"><div>12:04 · Emil · Sargento · Disparo · 3 daño</div><div>12:05 · Rival · Geomancer · Defensa crítica</div><div>12:06 · Emil · +1 VP Crit Op</div></div>
+<h3>Sala y espectador</h3><p class="note">Código KT-4821 · 2 jugadores · 1 espectador en solo lectura, sin botones de daño.</p>
+<h3>Fin de partida</h3><p class="note">Resultado, VP por ronda, historial guardado y rivalidad.</p>
+<button class="btn vp" type="button">Revancha</button>
+</div></section></body></html>

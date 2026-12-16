@@ -65,3 +65,9 @@ Código completo en el repo, migración SQL, README, y lista corta de tweaks pen
 - Éxito crítico: pantallita tipo Baldur's Gate 3 / D&D con "¡ÉXITO CRÍTICO!" solo para críticos; igual aviso especial cuando una defensa crítica cancela el ataque.
 - Crítico no siempre es 6: Letal 5+ y reglas de facción/personaje pueden hacer crítico el 5 (o bajarlo más); el sistema de dados lee el umbral de crítico del arma y de las reglas activas, no lo fija en 6.
 - Antes de construir: entrega/actualiza el diagrama DIAGRAMA-FEATURES-REGLAS.html (features contra reglas y cómo se conectan) para que Emil lo revise.
+
+## Actualizaciones automáticas de reglas y balance (Emil, 2026-12-16)
+- Pipeline sin intervención de Emil: Edge Function programada (cron) revisa las fuentes oficiales gratuitas de reglas/balance; si hay versión nueva, descarga, extrae texto, compara contra la versión guardada y genera el diff.
+- Los cambios seguros (números de hojas, armas, puntos) se aplican solos a Supabase con registro de versión y fecha; la app muestra "reglas actualizadas a X".
+- Cambios que alteren estructura o reglas nuevas no se aplican a ciegas: quedan en una cola de revisión con el diff listo para aprobar en un toque.
+- Migraciones de base por GitHub Actions; limpieza de salas viejas con pg_cron; todo con respaldo de la versión anterior para revertir.

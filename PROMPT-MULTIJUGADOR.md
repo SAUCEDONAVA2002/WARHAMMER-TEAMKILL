@@ -107,3 +107,26 @@ La sala admite **de 2 a 4 jugadores**, no solo 2. Cada jugador elige su comando 
 - Animaciones de batalla ligeras, solo CSS (transform/opacity, <1s, sin librerías pesadas ni loops, respeta prefers-reduced-motion): al quedar herido, sacudida breve + destello rojo + rótulo «¡HERIDO!»; al ser eliminado/incapacitado, retrato a gris con sello «ELIMINADO» de golpe seco; daño con número flotante «−X», curación con destello verde, checks con pop, cambio de ronda con barrido «Punto de inflexión N», puntos de victoria con pop y brillo. Muy visual pero de bajo esfuerzo, sin cargar la app en celular. En multijugador, estas animaciones también se disparan cuando el cambio viene de otro jugador.
 - Sin botones +/− para el daño: botón grande rojo «Daño · Recibe 1» con icono de explosión/gota y botón verde «Curar · Quita 1» con cruz médica (SVG, sin emojis); la barra de heridas segmentada se toca directamente para fijar el daño hasta ese segmento; el número sigue editable con teclado numérico telefónico.
 - El glosario de reglas de armas de cada personaje es desplegable y comprimible (acordeón cerrado por defecto, tocar para abrir/cerrar) para mantener la tarjeta compacta en el celular.
+# Ideas multijugador Kill Team (anotadas 2026-12-16, de Emil)
+
+## Ideas de Emil
+- Iniciativa con dado digital 3D (Three.js): cada jugador lanza desde su pantalla y se ve rodar.
+- Destello verde en pantalla (pling pling) cuando es tu turno, para saber que te toca sin estar mirando.
+- Registro de batalla (qué figurita atacó a cuál, con qué acción): posible, pero ojo, puede meter ruido y muchos clics; si se hace, que sea opcional y de 1-2 toques.
+- Animación de choque tipo juego de pelea (Street Fighter): "tal VS tal" al enfrentar agentes.
+- Gran parte lo pueden construir Claude Code/Antigravity; Muse integra y ajusta sobre el repo.
+- Cada jugador puede ver las reglas y hojas de la facción del contrincante, transcritas con la estética de la app y ajustadas al teléfono (tablas y pestañitas dentro de la partida), sin incrustar el PDF oficial.
+- Puntos de victoria sincronizados en tiempo real con marcador compartido.
+
+## Propuestas extra (Muse, como game developer)
+- Orden de activación claro: banner "Turno de X", agente activo resaltado en todas las pantallas, y aviso sonoro/vibración opcional al cambiar de turno.
+- Temporizador suave por activación (opcional, apagado por defecto) para partidas ágiles entre amigos.
+- Historial mínimo automático: solo eventos que ya registras (daño, eliminado, VP, fin de ronda) sin clics extra; el log detallado de ataques queda opcional.
+- Deshacer último cambio (undo) sincronizado: el error más común en mesa es tocar mal un contador.
+- Modo espectador: un quinto puede ver la partida sin editar, útil para el grupo.
+- Revancha en un toque: misma sala, comandos reiniciados, iniciativa nueva.
+- Guardado de partidas terminadas: marcador final, facciones y fecha, para llevar la rivalidad entre amigos.
+- Biblioteca de facciones: elegir comando desde las 50 facciones con imagen oficial, hojas transcritas y glosario; cada quien arma su lista antes de entrar a la sala.
+- Sin conexión: si se cae el internet, la partida sigue local y se sincroniza al volver (relectura completa al reconectar, ya en el prompt).
+- Accesibilidad en mesa: botones grandes, contraste alto, retratos siempre visibles (ya aplicado).
+- Pantalla VS con Remotion como plantilla: insertar nombre, facción e imagen de perfil de cada jugador. Pestaña de perfil con iconos de facción y estadísticas/vidas/modelos del rival visibles. Todo ligero y optimizado.

@@ -43,3 +43,4 @@ Dirección: grimdark como la 1/4 para Kill Team, estructura de equipos como la 3
 - Buscar imagen de cada figurita de cada facción: oficial de los PDF y también arte de fans en alta calidad, como referencia de color.
 - Si un STL no tiene colores, pintarlo en Blender usando esas referencias y guardarlo dentro de la app.
 - Visor 3D de la figurita: rotación solo alrededor del eje Y (vertical, arriba-abajo), hasta 180 grados, sin girar en X ni en Z. Ligero.
+- Dados 3D basados en los dados Warhammer oficiales (referencias-vs/dados-warhammer.jpg): hueso crema, puntos negros, calavera en el 6, con profundidad, física y animación de lanzamiento tipo https://youtube.com/shorts/ah_Vofvlj8c

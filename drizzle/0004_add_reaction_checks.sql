@@ -1,0 +1,1 @@
+ALTER TABLE game_state ADD COLUMN reactions TEXT NOT NULL DEFAULT '{}';

@@ -1,0 +1,8 @@
+{
+  "description": "Tablero de partida de Kill Team de los Vigías de la Muerte para apuntar puntos de victoria y daño recibido por cada personaje, con las hojas de personajes del PDF.",
+  "entry": "client/dist/index.html",
+  "name": "Vigías de la Muerte Kill Team",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "vigias-de-la-muerte-kill-team"
+}

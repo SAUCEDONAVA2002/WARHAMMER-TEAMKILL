@@ -7,8 +7,8 @@ const ROOT = path.resolve(__dirname, "..");
 
 const DEATHWATCH_SRC = path.join(ROOT, "client", "src", "assets-base64");
 const DEATHWATCH_OUT = path.join(ROOT, "public", "deathwatch");
-const PERSONAJES_SRC = path.join(ROOT, "personajes");
-const FACTIONS_OUT = path.join(ROOT, "public", "factions");
+const RECORTADOS_SRC = path.join(ROOT, "personajes-recortados");
+const OPERATIVES_OUT = path.join(ROOT, "public", "operatives");
 const MANIFEST_OUT = path.join(ROOT, "src", "data", "factionImagesManifest.ts");
 
 function ensureDir(dirPath) {
@@ -44,7 +44,7 @@ function main() {
   ensureDir(DEATHWATCH_OUT);
   if (existsSync(DEATHWATCH_SRC)) {
     const dwFiles = readdirSync(DEATHWATCH_SRC)
-      .filter((name) => name.endsWith(".jpg.b64"))
+      .filter((name) => name.endsWith(".jpg.b64") && !name.startsWith("reglas-breves"))
       .sort();
 
     for (const file of dwFiles) {
@@ -59,22 +59,22 @@ function main() {
     }
   }
 
-  ensureDir(FACTIONS_OUT);
+  ensureDir(OPERATIVES_OUT);
   const manifest = {};
 
-  if (existsSync(PERSONAJES_SRC)) {
-    const slugs = readdirSync(PERSONAJES_SRC, { withFileTypes: true })
+  if (existsSync(RECORTADOS_SRC)) {
+    const slugs = readdirSync(RECORTADOS_SRC, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name)
       .sort();
 
     for (const slug of slugs) {
-      const srcDir = path.join(PERSONAJES_SRC, slug);
-      const outDir = path.join(FACTIONS_OUT, slug);
+      const srcDir = path.join(RECORTADOS_SRC, slug);
+      const outDir = path.join(OPERATIVES_OUT, slug);
       ensureDir(outDir);
 
       const files = readdirSync(srcDir)
-        .filter((name) => /^seleccion-.*\.jpg\.b64$/i.test(name))
+        .filter((name) => /^op-.*\.jpg\.b64$/i.test(name))
         .sort();
 
       const urls = [];
@@ -87,15 +87,27 @@ function main() {
         } else {
           skippedCount += 1;
         }
-        urls.push(`/factions/${slug}/${outName}`);
+        urls.push(`/operatives/${slug}/${outName}`);
       }
       manifest[slug] = urls;
     }
   }
 
+  // Deathwatch uses its dedicated high-res full-body cutouts first
+  if (existsSync(DEATHWATCH_OUT)) {
+    const dwPortraits = [
+      "/deathwatch/sargento-vigia.jpg",
+      "/deathwatch/egida.jpg",
+      "/deathwatch/bombardero.jpg",
+      "/deathwatch/disruptor.jpg",
+      "/deathwatch/tirador.jpg",
+    ];
+    manifest["deathwatch"] = [...dwPortraits, ...(manifest["deathwatch"] ?? [])];
+  }
+
   ensureDir(path.dirname(MANIFEST_OUT));
   const manifestLines = [
-    "// Archivo generado por scripts/extract-assets.mjs. No editar manualmente.",
+    "// Generado por scripts/extract-assets.mjs. Solo recortes de figuritas a color (cero PDFs).",
     "export const FACTION_IMAGES_MANIFEST: Record<string, string[]> = {",
   ];
   for (const [slug, urls] of Object.entries(manifest)) {

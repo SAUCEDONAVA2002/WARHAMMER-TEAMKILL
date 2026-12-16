@@ -7,7 +7,8 @@
   --surface-2: #26201c;
   --text: #fffaf2;
   --dim: #d8c9b6;
-  --border: #5c4d40;
+  --border: #7a6858;
+  --border-subtle: #463a30;
   --accent: #c93a08;
   --accent-text: #ff8a4d;
   --on-accent: #ffffff;
@@ -16,7 +17,7 @@
   --amber: #ffb340;
   --life: #a3d97e;
   --heal: #2e7d32;
-  --radius: 6px;
+  --radius: 4px;
 }
 
 @layer base {
@@ -37,11 +38,20 @@
   input:not([type="checkbox"], [type="radio"]) {
     min-height: 44px;
   }
+
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .font-sheet {
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed", system-ui, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", system-ui, sans-serif;
+  letter-spacing: 0.01em;
 }
 
 .tabular-nums {
@@ -50,6 +60,10 @@
 
 .clip-corner {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.stamp-down {
+  transform: rotate(-12deg);
 }
 
 @keyframes pulse-danger {
@@ -108,6 +122,16 @@
 }
 .animate-flash-green {
   animation: flash-green 0.85s ease-out both;
+}
+
+@keyframes battle-label {
+  0% { opacity: 0; transform: scale(2.1) rotate(-6deg); }
+  22% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  70% { opacity: 1; transform: scale(1.04) rotate(-6deg); }
+  100% { opacity: 0; transform: scale(1.12) rotate(-6deg); }
+}
+.animate-battle-label {
+  animation: battle-label 0.9s ease-out both;
 }
 
 @keyframes float-damage {

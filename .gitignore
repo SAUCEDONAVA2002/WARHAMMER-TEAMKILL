@@ -6,5 +6,6 @@ dist/
 .pglite-data/
 public/factions/
 public/deathwatch/
+public/operatives/
 .playwright-mcp/
 *.log

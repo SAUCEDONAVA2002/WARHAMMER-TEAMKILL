@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+.bun-cache/
+.pglite-data/
+public/factions/
+public/deathwatch/
+.playwright-mcp/
+*.log

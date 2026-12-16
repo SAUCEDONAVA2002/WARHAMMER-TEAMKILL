@@ -1,0 +1,263 @@
+export type RoomMode = "simplified" | "complete";
+export type TeamFormat = "duel" | "ffa" | "2v2";
+export type OperativeOrder = "engage" | "conceal";
+export type RoomStatus = "lobby" | "vs" | "playing" | "finished";
+export type GamePhase = "strategy" | "firefight";
+export type CombatMode = "shoot" | "fight";
+
+export interface WeaponProfile {
+  id: string;
+  name: string;
+  kind: "ranged" | "melee";
+  atk: number;
+  hit: number; // e.g. 3 for 3+
+  dmgNormal: number;
+  dmgCrit: number;
+  rules: string[];
+}
+
+export interface OperativeRule {
+  name: string;
+  description: string;
+  apCost?: number; // 0, 1, 2
+}
+
+export interface OperativeTemplate {
+  id: string;
+  name: string;
+  codename: string;
+  role: string;
+  apl: number;
+  mov: number;
+  save: number; // e.g. 3 for 3+
+  wounds: number;
+  baseMm: number;
+  portraitUrl: string;
+  model3dHint?: string;
+  weapons: WeaponProfile[];
+  rules: OperativeRule[];
+  keywords: string[];
+}
+
+export interface FactionPloy {
+  id: string;
+  name: string;
+  kind: "strategy" | "firefight";
+  cpCost: number;
+  description: string;
+}
+
+export interface FactionData {
+  id: string;
+  name: string;
+  englishName: string;
+  allegiance: "Imperium" | "Caos" | "Xenos";
+  accentColor: string;
+  iconSvg: string;
+  summary: string;
+  teamSize: number;
+  hasFullDatasheets: boolean;
+  heroImages: string[];
+  pdfUrl?: string;
+  factionRules: OperativeRule[];
+  ploys: FactionPloy[];
+  operatives: OperativeTemplate[];
+}
+
+export interface VpBreakdown {
+  critOp: number;
+  tacOp: number;
+  killOp: number;
+  primaryOp: number;
+}
+
+export interface PlayerRecord {
+  id: string;
+  roomId: string;
+  userId: string;
+  displayName: string;
+  avatarUrl: string;
+  factionId: string;
+  colorHex: string;
+  teamSlot: number; // 1..4 (in 2v2: 1&2 = Team A, 3&4 = Team B)
+  teamGroup: "A" | "B" | null;
+  isSpectator: boolean;
+  isHost: boolean;
+  victoryPoints: number;
+  vpBreakdown: VpBreakdown;
+  commandPoints: number;
+  initiativeRoll: number | null;
+  connectedAt: string;
+  ready: boolean;
+}
+
+export interface OperativeState {
+  id: string;
+  roomId: string;
+  playerId: string;
+  templateId: string;
+  customName: string;
+  role: string;
+  maxWounds: number;
+  damage: number;
+  baseApl: number;
+  aplModifier: number; // -1, 0, +1
+  apSpent: number;
+  orderState: OperativeOrder;
+  activated: boolean;
+  reacted: boolean;
+  medicSavedThisRound: boolean;
+  portraitUrl: string;
+  sortOrder: number;
+  updatedAt: string;
+}
+
+export interface DiceDieResult {
+  id: string;
+  value: number; // 1..6
+  isSuccess: boolean;
+  isCrit: boolean;
+  cancelledBy?: string | null;
+  isHotFail?: boolean;
+  autoRetained?: boolean; // e.g., cover save
+}
+
+export interface CombatRollState {
+  id: string;
+  roomId: string;
+  mode: CombatMode;
+  attackerPlayerId: string;
+  defenderPlayerId: string;
+  attackerOperativeId: string;
+  defenderOperativeId: string;
+  weaponName: string;
+  weaponRules: string[];
+  seed: string;
+  hitThreshold: number;
+  critThreshold: number;
+  saveThreshold: number;
+  dmgNormal: number;
+  dmgCrit: number;
+  piercing: number;
+  inCover: boolean;
+  obscured: boolean;
+  attackDice: DiceDieResult[];
+  defenseDice: DiceDieResult[];
+  hotRoll: {
+    triggered: boolean;
+    dieValue: number;
+    selfDamage: number;
+    threshold: number;
+  } | null;
+  meleePairs?: Array<{
+    actor: "attacker" | "defender";
+    action: "strike" | "block";
+    dieId: string;
+    targetDieId?: string;
+    damageDealt: number;
+  }>;
+  resolvedDamage: number;
+  hasCriticalBanner: "attack" | "defense" | null;
+  status: "rolling" | "defense_ready" | "resolved";
+  createdAt: string;
+}
+
+export interface ActionLogEntry {
+  id: string;
+  roomId: string;
+  playerId: string | null;
+  operativeId: string | null;
+  round: number;
+  kind:
+    | "damage"
+    | "heal"
+    | "incapacitated"
+    | "vp"
+    | "cp"
+    | "round"
+    | "action"
+    | "combat"
+    | "initiative"
+    | "reaction"
+    | "system";
+  summary: string;
+  payload: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface UndoEntry {
+  id: string;
+  roomId: string;
+  playerId: string;
+  label: string;
+  tableName: "operatives" | "players";
+  recordId: string;
+  previousState: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface RoomRecord {
+  id: string;
+  code: string;
+  hostUserId: string;
+  mode: RoomMode;
+  teamFormat: TeamFormat;
+  status: RoomStatus;
+  phase: GamePhase;
+  round: number;
+  activePlayerId: string | null;
+  activeOperativeId: string | null;
+  initiativePlayerId: string | null;
+  turnTimerSeconds: number; // 0 = off by default
+  vpMode: "simple" | "detailed";
+  rulesVersion: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MatchHistoryRecord {
+  id: string;
+  roomCode: string;
+  mode: RoomMode;
+  teamFormat: TeamFormat;
+  roundsPlayed: number;
+  winnerName: string;
+  winnerFactionId: string;
+  playersSummary: Array<{
+    displayName: string;
+    factionId: string;
+    colorHex: string;
+    vp: number;
+    eliminatedCount: number;
+  }>;
+  finishedAt: string;
+}
+
+export interface RulesVersionRecord {
+  version: string;
+  source: string;
+  updatedAt: string;
+  notes: string;
+  pendingReviewCount: number;
+}
+
+export interface RoomSnapshot {
+  room: RoomRecord;
+  players: PlayerRecord[];
+  operatives: OperativeState[];
+  logs: ActionLogEntry[];
+  activeCombat: CombatRollState | null;
+  lastUndo: UndoEntry | null;
+  rulesVersion: RulesVersionRecord;
+}
+
+export interface BroadcastFxEvent {
+  type: "damage" | "heal" | "wounded" | "incapacitated" | "vp" | "round" | "turn" | "dice" | "clash" | "crit";
+  roomId: string;
+  actorPlayerId: string;
+  targetOperativeId?: string;
+  targetPlayerId?: string;
+  amount?: number;
+  label?: string;
+  timestamp: number;
+}

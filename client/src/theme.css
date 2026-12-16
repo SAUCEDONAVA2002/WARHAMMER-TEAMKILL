@@ -42,6 +42,8 @@
   --danger-text: #ff8a8e;
   --amber: #ffb340;
   --life: #a3d97e;
+  /* Fondo del botón «Curar»: verde oscuro para texto blanco legible. */
+  --heal: #2e7d32;
   --radius: 4px;
   --space-surface: var(--surface);
   --space-surface-alt: var(--surface-2);

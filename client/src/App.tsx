@@ -353,9 +353,50 @@ function WeaponIcon({ kind }: { kind: Weapon["kind"] }) {
   );
 }
 
+/* Iconos de acción del daño, para que se entienda sin leer el signo:
+   explosión con gota de sangre = recibió daño; cruz médica = curar;
+   estrella = sumar punto de victoria. */
+function DamageIcon({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0`} aria-hidden="true">
+      <path
+        d="M12 1 L14.6 6.1 L20.2 3.4 L18.6 9 L23 11.2 L18.1 13.6 L21.2 19.2 L15.6 17.6 L13.1 23 L10.4 18.1 L4.9 21.2 L6.4 15.6 L1 14 L5.4 10.4 L2.4 4.9 L8 7 Z"
+        fill="currentColor"
+      />
+      <path
+        d="M12 8.4 C12 8.4 9.1 11.7 9.1 14 A2.9 2.9 0 0 0 14.9 14 C14.9 11.7 12 8.4 12 8.4 Z"
+        fill="var(--danger)"
+      />
+    </svg>
+  );
+}
+
+function HealIcon({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0`} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path
+        d="M10 5.5 H14 V10 H18.5 V14 H14 V18.5 H10 V14 H5.5 V10 H10 Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function StarIcon({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`${className} shrink-0`} aria-hidden="true">
+      <path
+        d="M12 2 L14.9 8.3 L21.8 9.1 L16.7 13.8 L18.1 20.6 L12 17.2 L5.9 20.6 L7.3 13.8 L2.2 9.1 L9.1 8.3 Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /**
  * Captura numérica con teclado telefónico: type="tel" + inputMode numeric
- * hace que Android/iOS abran el teclado de llamada. Convive con los +/-.
+ * hace que Android/iOS abran el teclado de llamada. Convive con los botones.
  */
 function NumericInput({
   value,
@@ -899,9 +940,12 @@ export function App() {
               aria-label="Restar un punto de victoria"
               disabled={!state || state.victoryPoints <= 0}
               onClick={() => changeVpBy(-1)}
-              className="w-20 shrink-0 border border-[var(--border)] bg-[var(--surface-2)] text-4xl font-bold leading-none text-[var(--text)] transition-transform active:scale-95 active:bg-[var(--border)] disabled:opacity-30 sm:w-24"
+              className="flex w-20 shrink-0 flex-col items-center justify-center gap-0.5 border border-[var(--border)] bg-[var(--surface-2)] py-2 text-[var(--text)] transition-transform active:scale-95 active:bg-[var(--border)] disabled:opacity-30 sm:w-24"
             >
-              −
+              <span className="font-sheet text-3xl font-bold leading-none">−1</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]">
+                Quitar
+              </span>
             </button>
             <div
               key={vpNonce}
@@ -946,9 +990,15 @@ export function App() {
               aria-label="Sumar un punto de victoria"
               disabled={!state}
               onClick={() => changeVpBy(1)}
-              className="w-20 shrink-0 bg-[var(--accent)] text-4xl font-bold leading-none text-[var(--on-accent)] transition-transform active:scale-95 active:brightness-125 disabled:opacity-30 sm:w-24"
+              className="flex w-20 shrink-0 flex-col items-center justify-center gap-0.5 bg-[var(--accent)] py-2 text-[var(--on-accent)] transition-transform active:scale-95 active:brightness-125 disabled:opacity-30 sm:w-24"
             >
-              +
+              <span className="flex items-center gap-1">
+                <StarIcon className="h-6 w-6" />
+                <span className="font-sheet text-3xl font-bold leading-none">+1</span>
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-wider">
+                Punto
+              </span>
             </button>
           </div>
           <p className="mt-2 text-center text-xs text-[var(--dim)]">
@@ -1282,31 +1332,68 @@ export function App() {
                                 : `Quedan ${remaining} heridas`}
                           </span>
                         </div>
-                        {/* Barra de vida segmentada por herida */}
+                        {/* Barra de heridas tocable: cada segmento es una
+                            herida; los rojos de la izquierda son el daño ya
+                            recibido y los de la derecha las que le quedan.
+                            Tocar un segmento marca el daño hasta ahí; tocar
+                            el último segmento rojo lo desmarca. */}
                         <div
-                          className="mt-1.5 flex gap-[2px]"
-                          role="img"
-                          aria-label={`Vida: quedan ${remaining} de ${agent.heridas} heridas`}
+                          className="mt-1 flex gap-[2px]"
+                          role="group"
+                          aria-label={`Heridas de ${name}: ${damage} de daño recibido, quedan ${remaining} de ${agent.heridas}. Toca un segmento para fijar el daño.`}
                         >
-                          {Array.from({ length: agent.heridas }, (_, i) => (
-                            <span
-                              key={i}
-                              className="h-2.5 flex-1 transition-[background-color] duration-300"
-                              style={{
-                                background: i < remaining ? barColor : "var(--border)",
-                              }}
-                            />
-                          ))}
+                          {Array.from({ length: agent.heridas }, (_, i) => {
+                            const marked = i < damage;
+                            const target = i + 1 === damage ? i : i + 1;
+                            return (
+                              <button
+                                key={i}
+                                type="button"
+                                aria-pressed={marked}
+                                aria-label={`Fijar el daño de ${name} en ${target} de ${agent.heridas}`}
+                                onClick={() => changeDamageTo(agent, target)}
+                                className="flex h-10 min-w-0 flex-1 items-center p-0 transition-transform active:scale-90"
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className="block h-4 w-full transition-[background-color] duration-300"
+                                  style={{
+                                    background: marked ? "var(--danger)" : barColor,
+                                    opacity: marked ? 1 : down ? 0.35 : 0.85,
+                                    boxShadow: marked
+                                      ? "inset 0 0 0 1px rgba(0,0,0,0.45)"
+                                      : undefined,
+                                  }}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+                          <span className="text-[var(--danger-text)]">
+                            Rojo = daño recibido
+                          </span>
+                          <span className="text-[var(--dim)]">
+                            Toca la barra para fijarlo
+                          </span>
                         </div>
                         <div className="mt-2 flex items-stretch gap-2">
                           <button
                             type="button"
-                            aria-label={`Quitar 1 de daño a ${name}`}
+                            aria-label={`Curar 1 de daño a ${name}`}
                             disabled={damage <= 0}
                             onClick={() => changeDamageBy(agent, -1)}
-                            className="h-14 flex-1 border border-[var(--border)] bg-[var(--surface-2)] text-3xl font-bold leading-none transition-transform active:scale-95 active:bg-[var(--border)] disabled:opacity-30"
+                            className="flex h-16 flex-1 items-center justify-center gap-2 bg-[var(--heal)] px-2 text-white transition-transform active:scale-95 active:brightness-125 disabled:opacity-30"
                           >
-                            −
+                            <HealIcon />
+                            <span className="text-left leading-tight">
+                              <span className="font-sheet block text-xl font-bold uppercase">
+                                Curar
+                              </span>
+                              <span className="block text-[11px] font-bold uppercase tracking-wider opacity-90">
+                                Quita 1
+                              </span>
+                            </span>
                           </button>
                           <div className="flex w-24 shrink-0 items-center justify-center">
                             <NumericInput
@@ -1314,7 +1401,7 @@ export function App() {
                               max={agent.heridas}
                               ariaLabel={`Daño recibido por ${name}, toca para escribir el número`}
                               onCommit={(value) => changeDamageTo(agent, value)}
-                              className={`font-sheet h-14 w-12 border-b-2 border-dashed border-[var(--border)] text-4xl font-bold leading-none focus:border-[var(--danger-text)] ${
+                              className={`font-sheet h-16 w-12 border-b-2 border-dashed border-[var(--border)] text-4xl font-bold leading-none focus:border-[var(--danger-text)] ${
                                 down ? "text-[var(--danger-text)]" : gravely ? "text-[var(--amber)]" : "text-[var(--text)]"
                               }`}
                             />
@@ -1324,12 +1411,20 @@ export function App() {
                           </div>
                           <button
                             type="button"
-                            aria-label={`Sumar 1 de daño a ${name}`}
+                            aria-label={`Hacer 1 de daño a ${name}`}
                             disabled={down}
                             onClick={() => changeDamageBy(agent, 1)}
-                            className="h-14 flex-1 bg-[var(--danger)] text-3xl font-bold leading-none text-white transition-transform active:scale-95 active:brightness-125 disabled:opacity-30"
+                            className="flex h-16 flex-[1.15] items-center justify-center gap-2 bg-[var(--danger)] px-2 text-white shadow-[inset_0_0_18px_rgba(0,0,0,0.35)] transition-transform active:scale-95 active:brightness-125 disabled:opacity-30"
                           >
-                            +
+                            <DamageIcon />
+                            <span className="text-left leading-tight">
+                              <span className="font-sheet block text-xl font-bold uppercase">
+                                Daño
+                              </span>
+                              <span className="block text-[11px] font-bold uppercase tracking-wider opacity-90">
+                                Recibe 1
+                              </span>
+                            </span>
                           </button>
                         </div>
                       </div>

@@ -546,7 +546,7 @@ export function FactionLibrary({
                 type="search"
                 value={glossaryQuery}
                 onChange={(e) => setGlossaryQuery(e.target.value)}
-                placeholder="Filtrar regla de arma (ej. Letal, Penetracion, Calor)..."
+                placeholder="Buscar regla (ej. Letal)..."
                 className="w-full rounded border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-9 pr-3 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
               />
             </label>
@@ -649,7 +649,7 @@ export function FactionLibrary({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar faccion por nombre (ej. Komandos, Angeles de la Muerte, Corsarios)..."
+            placeholder="Buscar facción (ej. Kasrkin)..."
             className="w-full rounded border border-[var(--border)] bg-[var(--bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
           />
         </label>

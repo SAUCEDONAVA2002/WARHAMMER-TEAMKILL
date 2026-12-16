@@ -401,7 +401,7 @@ export function OperativeCard({
                   </div>
                 ) : (
                   <>
-                    <h3 className="font-sheet truncate text-lg font-black uppercase tracking-wide text-[var(--text)] sm:text-xl">
+                    <h3 className="font-sheet break-words text-lg font-black uppercase tracking-wide text-[var(--text)] sm:text-xl">
                       {displayName}
                     </h3>
                     {canEdit && (
@@ -693,9 +693,9 @@ export function OperativeCard({
                         disabled={!canEdit || stats.incapacitated || cantAfford}
                         onClick={() => onSpendAction(action.name, action.apCost)}
                         title={action.summary}
-                        className="flex items-center justify-between gap-1 rounded border border-[var(--border)] bg-[var(--surface-2)] px-2.5 text-left text-xs font-bold text-[var(--text)] hover:border-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex min-h-[48px] items-center justify-between gap-1 rounded border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-left text-xs font-bold leading-tight text-[var(--text)] hover:border-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-40"
                       >
-                        <span className="truncate">{action.name}</span>
+                        <span>{action.name}</span>
                         <span className="shrink-0 rounded bg-[var(--bg)] px-1.5 py-0.5 text-[10px] font-black tabular-nums text-[var(--amber)]">
                           {action.apCost} PA
                         </span>
@@ -736,7 +736,7 @@ export function OperativeCard({
                           ) : (
                             <Swords className="h-3.5 w-3.5 shrink-0 text-[var(--amber)]" />
                           )}
-                          <span className="truncate text-sm font-bold text-[var(--text)]">
+                          <span className="text-sm font-bold text-[var(--text)]">
                             {weapon.name}
                           </span>
                         </div>

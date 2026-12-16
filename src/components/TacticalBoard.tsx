@@ -1235,7 +1235,7 @@ export function TacticalBoard({
                     </span>
                   ) : null}
                 </div>
-                <p className="truncate text-xs text-[var(--dim)]">
+                <p className="text-xs text-[var(--dim)]">
                   Punto de Inflexión {room.round}/4 ·{" "}
                   {room.phase === "strategy"
                     ? "Fase de Estrategia"
@@ -1817,14 +1817,14 @@ export function TacticalBoard({
             role="tab"
             aria-selected={activeTab === "command"}
             onClick={() => setActiveTab("command")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
+            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-1 text-center text-[12px] font-black uppercase leading-tight tracking-normal transition-colors sm:flex-row sm:gap-1.5 sm:px-2 sm:text-sm ${
               activeTab === "command"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--dim)] hover:text-[var(--text)]"
             }`}
           >
             <Shield className="h-4 w-4 shrink-0" />
-            <span className="truncate">
+            <span>
               {isSpectator ? "Comandos" : "Mi Comando"}
             </span>
           </button>
@@ -1834,14 +1834,14 @@ export function TacticalBoard({
             role="tab"
             aria-selected={activeTab === "rivals"}
             onClick={() => setActiveTab("rivals")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
+            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-1 text-center text-[12px] font-black uppercase leading-tight tracking-normal transition-colors sm:flex-row sm:gap-1.5 sm:px-2 sm:text-sm ${
               activeTab === "rivals"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--dim)] hover:text-[var(--text)]"
             }`}
           >
             <Users className="h-4 w-4 shrink-0" />
-            <span className="truncate">
+            <span>
               Rival{rivals.length > 1 ? "es" : ""} ({rivals.length})
             </span>
           </button>
@@ -1851,14 +1851,14 @@ export function TacticalBoard({
             role="tab"
             aria-selected={activeTab === "logs"}
             onClick={() => setActiveTab("logs")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
+            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-1 text-center text-[12px] font-black uppercase leading-tight tracking-normal transition-colors sm:flex-row sm:gap-1.5 sm:px-2 sm:text-sm ${
               activeTab === "logs"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--dim)] hover:text-[var(--text)]"
             }`}
           >
             <ScrollText className="h-4 w-4 shrink-0" />
-            <span className="truncate">Log y Reglas</span>
+            <span>Log y Reglas</span>
           </button>
         </nav>
 
@@ -2540,7 +2540,7 @@ export function TacticalBoard({
                   type="button"
                   disabled={busyAction}
                   onClick={handleAdvanceRound}
-                  className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded px-4 text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50 sm:text-sm ${
+                  className={`inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded px-3 py-1.5 text-center text-[13px] font-black uppercase leading-tight tracking-normal transition-all disabled:opacity-50 sm:text-sm ${
                     allStandingActivated
                       ? "border-2 border-[var(--amber)] bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_0_20px_rgba(201,58,8,0.45)]"
                       : "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--accent)]"
@@ -2548,9 +2548,11 @@ export function TacticalBoard({
                 >
                   <Flag className="h-4 w-4 shrink-0" />
                   <span>
-                    {allStandingActivated
-                      ? `Todos activaron · Terminar Punto de Inflexión (Ronda ${room.round} -> ${room.round + 1})`
-                      : `Terminar Punto de Inflexión (Ronda ${room.round} -> ${room.round + 1})`}
+                    Terminar Punto de Inflexión
+                    <span className="block text-[11px] font-bold normal-case tracking-normal opacity-90">
+                      {allStandingActivated ? "Todos activaron · " : ""}
+                      Ronda {room.round} → {room.round + 1}
+                    </span>
                   </span>
                 </button>
               ) : (
@@ -2564,7 +2566,7 @@ export function TacticalBoard({
                   type="button"
                   disabled={busyAction}
                   onClick={() => setConfirmEndOpen(true)}
-                  className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded px-4 text-xs font-black uppercase tracking-wider disabled:opacity-50 ${
+                  className={`inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded px-3 text-center text-[12px] font-black uppercase leading-tight tracking-normal disabled:opacity-50 sm:text-xs ${
                     room.round >= 4
                       ? "bg-[var(--heal)] text-[var(--on-accent)]"
                       : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:border-[var(--danger)] hover:text-[var(--danger-text)]"
@@ -2917,7 +2919,7 @@ export function TacticalBoard({
                         <p className="truncate font-bold text-[var(--text)]">
                           {p.displayName}
                         </p>
-                        <p className="truncate text-xs text-[var(--dim)]">
+                        <p className="text-xs text-[var(--dim)]">
                           {faction?.name ?? p.factionId} · {eliminated}/
                           {pOps.length} bajas
                         </p>

@@ -20,11 +20,13 @@ export interface VsHyperFramesProps {
   clashAgents?: ClashAgentsInfo | null;
 }
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "KT";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+function isRealPhoto(url: string | undefined | null): url is string {
+  return Boolean(url) && !String(url).startsWith("data:image/svg+xml");
+}
+
+function leadMiniature(faction?: FactionData): string | null {
+  const clean = faction?.heroImages.find((src) => !src.includes("/factions/"));
+  return clean ?? null;
 }
 
 function FactionIcon({ svg, label }: { svg?: string; label: string }) {
@@ -57,7 +59,8 @@ interface FighterCardProps {
 }
 
 function FighterCard({ player, faction, align = "left", compact = false, dataSlot }: FighterCardProps) {
-  const heroImage = faction?.heroImages[0];
+  const heroImage = leadMiniature(faction);
+  const photo = isRealPhoto(player.avatarUrl) ? player.avatarUrl : null;
   const color = player.colorHex || faction?.accentColor || "#c93a08";
 
   return (
@@ -81,10 +84,9 @@ function FighterCard({ player, faction, align = "left", compact = false, dataSlo
       {heroImage ? (
         <img
           src={heroImage}
-          alt=""
-          aria-hidden="true"
-          className={`pointer-events-none absolute bottom-0 top-0 h-full w-1/2 object-cover object-top opacity-25 mix-blend-luminosity ${
-            align === "right" ? "left-0" : "right-0"
+          alt={`Figurita de ${faction?.name ?? "la facción"}`}
+          className={`pointer-events-none absolute bottom-0 h-[92%] max-w-[52%] object-contain object-bottom ${
+            align === "right" ? "left-1" : "right-1"
           }`}
         />
       ) : null}
@@ -109,16 +111,21 @@ function FighterCard({ player, faction, align = "left", compact = false, dataSlo
             className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 bg-[var(--bg)] sm:h-16 sm:w-16"
             style={{ borderColor: color }}
           >
-            {player.avatarUrl ? (
+            {photo ? (
               <img
-                src={player.avatarUrl}
+                src={photo}
                 alt={player.displayName}
                 className="h-full w-full object-cover"
               />
+            ) : heroImage ? (
+              <img
+                src={heroImage}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover object-top"
+              />
             ) : (
-              <span className="font-sheet text-lg font-bold tracking-wider text-[var(--text)]">
-                {getInitials(player.displayName)}
-              </span>
+              <Shield className="h-6 w-6 text-[var(--accent-text)]" aria-hidden="true" />
             )}
           </div>
 

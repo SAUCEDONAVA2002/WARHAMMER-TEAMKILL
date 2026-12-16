@@ -214,3 +214,34 @@ Generado 2026-12-16. Aquí van **enlaces** a modelos 3D gratis/proxy y a las fue
 1. Abre el enlace de la facción en el catálogo de arriba.
 2. Filtra por "free" en Yeggi/STLfinder.
 3. Descarga desde Cults3D/Thingiverse/Printables con tu cuenta y revisa la licencia de cada modelo (normalmente uso personal, no comercial).
+
+## Búsqueda profunda por facción (2026-12-16, 50 facciones de la app)
+
+Patrón honesto: tokens gratis hay para prácticamente todas; miniaturas completas gratis específicas son raras. "Open priced" en Cults3D = precio libre, bajar a 0 al descargar y verificar.
+
+### Con miniaturas/proxy gratis utilizables
+- Farstalker Kinband: Kroot Kill Team completo https://cults3d.com/en/3d-model/game/kroot-kill-team
+- Celestian Insidiants: equipo proxy completo https://api.thinger.rocks/3dmodel/108667-wh40k-killteam-celestian-insidiants-alternative-models
+- Hernkyn Yaegirs: 15 modelos alternativos https://api.thinger.rocks/3dmodel/90593-wh40k-killteam-hernkyn-yaegirs-alternative-models
+- Deathwatch: 5 figuras 35mm https://cults3d.com/en/3d-model/various/custom-35mm-dw-kill-team-5-figures
+- Death Korps: Krieg Infantry Aiming Pose https://cults3d.com/en/3d-model/game/krieg-infantry-aiming-pose
+- Legion of the Damned: Damned Legionnaires https://cults3d.com/en/3d-model/game/damned-legionnaires · Bits https://cults3d.com/en/design-collections/MaochaMinis/legion-of-the-damned-bits
+- Hand of the Archon: Evil Space Elf Infantry Builder https://cults3d.com/en/3d-model/game/evil-space-elf-infantry-builder
+- Kommandos: Kommando Troopas https://cults3d.com/en/3d-model/game/kommando-troopas
+- Nobz Mob: Ork Nobs https://cults3d.com/en/3d-model/game/ork-nobs-for-the-waaaagh
+- Pathfinders: Tau Pathfinders (perfil) https://cults3d.com/en/users/TheSmoerebroet/3d-models · conversión https://www.thingiverse.com/thing:5913943
+- Inquisitorial Agents: Inquisition Gang https://cults3d.com/en/3d-model/game/inquisition-gang
+- Blooded: cultistas traidores https://cults3d.com/en/3d-model/game/rifle-chaos-cultists-renegade-traitor
+- Scout Squad: https://cults3d.com/en/3d-model/jeu/space-marine-corps-scout-recon
+- Wrecka Krew: TankBustas https://cults3d.com/en/3d-model/game/tankbustas/makes · Bomb Squiggy https://cults3d.com/en/3d-model/game/bomb-squiggy-s
+- Chaos Cult: proxies individuales https://cults3d.com/en/3d-model/game/daemon-infused-chaotic-mutant-cultist-3-deathrattle
+- Plague Marines, Raveners, Angels of Death, Ratlings, Vespid, Hunter Clade, Void-dancer, XV26 (vía XV25): proxies parciales vía Yeggi/STLfinder, ver enlaces de búsqueda por facción arriba.
+- Kasrkin equipo completo sin confirmar precio: https://cults3d.com/en/3d-model/game/kill-team-kasrkin-0d94df0991c37e392668
+
+### Sin miniaturas gratis encontradas (solo tokens gratis)
+Imperial Navy Breachers, Murderwing, Warpcoven, Battleclade, Corsair Voidscarred, Canoptek Circle, Hierotek Circle, Spectre Squad, Exaction Squad, Wolf Scouts, Fellgor Ravagers, Blades of Khaine, Wyrmblade, Nemesis Claw, Brood Brothers, Gellerpox Infected, Legionaries, Mandrakes, Novitiates, Elucidian Starstriders, Sanctifiers, Exodite Dragonlords, Tempestus Aquilons, Goremongers, Phobos (solo piezas), Hearthkyn Salvagers (sin verificar).
+
+### Tokens gratis por facción (enlaces directos)
+- Colección s070808 Cults3D (casi todas): https://cults3d.com/en/design-collections/s070808/kill-team-2024
+- MakerWorld Davyd/HappyBoar: Imperial Navy Breachers, Phobos, Exaction, Scout, Nemesis Claw, Kasrkin, Mandrakes, Goremongers, Novitiates, Hearthkyn, Ratlings (buscar nombre + tokens en makerworld.com)
+- Todos los tokens 2ª edición Printables: https://www.printables.com/model/650775-all-kill-team-2nd-edition-tokensmarkers

@@ -544,62 +544,61 @@ export function WarhammerDice3D({
     }
 
     const list: DieVisualDescriptor[] = [];
-    const hasDefense = defenseDice.length > 0;
-    const atkRowZ = hasDefense ? -0.92 : 0;
-    const defRowZ = 0.96;
+    const chunkRows = <T,>(items: T[]): T[][] => {
+      if (items.length <= 5) return items.length > 0 ? [items] : [];
+      const first = Math.ceil(items.length / 2);
+      return [items.slice(0, first), items.slice(first)];
+    };
+    const atkRows = chunkRows(dice);
+    const defRows = chunkRows(defenseDice);
+    const maxPerRow = Math.max(0, ...atkRows.map((r) => r.length), ...defRows.map((r) => r.length));
+    const hotOnOwnRow = Boolean(hotRoll) && maxPerRow >= 5;
+    const rowCount = atkRows.length + defRows.length + (hotOnOwnRow ? 1 : 0);
+    const totalDice = dice.length + defenseDice.length + (hotRoll ? 1 : 0);
+    const dieSize = totalDice >= 8 || rowCount >= 3 ? 0.76 : 0.88;
+    const spacing = dieSize * 1.3;
+    const rowGap = dieSize * 1.46;
+    const firstZ = -((rowCount - 1) / 2) * rowGap;
+    const hotShift = hotRoll && !hotOnOwnRow ? spacing * 0.55 : 0;
 
-    const atkTotal = dice.length;
-    const atkSpacing = atkTotal > 5 ? 1.08 : 1.24;
-    dice.forEach((d, idx) => {
-      let outcome: DieVisualDescriptor["outcome"] = "fail";
-      if (d.cancelledBy) outcome = "cancelled";
-      else if (d.isCrit) outcome = "crit";
-      else if (d.isSuccess) outcome = "success";
+    const outcomeOf = (d: DiceDieResult): DieVisualDescriptor["outcome"] => {
+      if (d.cancelledBy) return "cancelled";
+      if (d.isCrit) return "crit";
+      if (d.isSuccess) return "success";
+      return "fail";
+    };
 
-      list.push({
-        id: d.id,
-        group: "attack",
-        value: d.value,
-        outcome,
-        targetX: (idx - (atkTotal - 1) / 2) * atkSpacing - (hotRoll ? 0.35 : 0),
-        targetZ: atkRowZ,
-        size: 0.88,
-      });
-    });
-
-    const defTotal = defenseDice.length;
-    const defSpacing = defTotal > 5 ? 1.08 : 1.26;
-    defenseDice.forEach((d, idx) => {
-      let outcome: DieVisualDescriptor["outcome"] = "fail";
-      if (d.cancelledBy) outcome = "cancelled";
-      else if (d.isCrit) outcome = "crit";
-      else if (d.isSuccess) outcome = "success";
-
-      list.push({
-        id: d.id,
-        group: "defense",
-        value: d.value,
-        outcome,
-        targetX: (idx - (defTotal - 1) / 2) * defSpacing - (hotRoll ? 0.35 : 0),
-        targetZ: defRowZ,
-        size: 0.88,
-      });
-    });
+    let rowIndex = 0;
+    const pushRows = (rows: DiceDieResult[][], group: "attack" | "defense") => {
+      for (const row of rows) {
+        const z = firstZ + rowIndex * rowGap;
+        row.forEach((d, idx) => {
+          list.push({
+            id: d.id,
+            group,
+            value: d.value,
+            outcome: outcomeOf(d),
+            targetX: (idx - (row.length - 1) / 2) * spacing - hotShift,
+            targetZ: z,
+            size: dieSize,
+          });
+        });
+        rowIndex += 1;
+      }
+    };
+    pushRows(atkRows, "attack");
+    pushRows(defRows, "defense");
 
     if (hotRoll) {
-      const maxEdge = Math.max(
-        ((atkTotal - 1) / 2) * atkSpacing,
-        ((defTotal - 1) / 2) * defSpacing,
-        1.1,
-      );
+      const widest = Math.max(1, maxPerRow);
       list.push({
         id: "hot-roll-die",
         group: "hot",
         value: hotRoll.dieValue,
         outcome: hotRoll.triggered ? "hot-fail" : "hot-safe",
-        targetX: maxEdge + 0.95,
-        targetZ: 0.05,
-        size: 0.84,
+        targetX: hotOnOwnRow ? 0 : ((widest - 1) / 2) * spacing + spacing * 1.05 - hotShift,
+        targetZ: hotOnOwnRow ? firstZ + rowIndex * rowGap : firstZ + ((rowCount - 1) / 2) * rowGap,
+        size: dieSize * 0.96,
       });
     }
 
@@ -656,11 +655,49 @@ export function WarhammerDice3D({
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
-    const camY = mode === "initiative" ? 7.2 : defenseDice.length > 0 ? 8.8 : 7.4;
-    const camZ = mode === "initiative" ? 4.4 : defenseDice.length > 0 ? 5.1 : 4.2;
-    camera.position.set(0, camY, camZ);
-    camera.lookAt(0, 0.15, 0);
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 60);
+    const fitCamera = (w: number, h: number) => {
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minZ = Infinity;
+      let maxZ = -Infinity;
+      for (const d of descriptors) {
+        minX = Math.min(minX, d.targetX);
+        maxX = Math.max(maxX, d.targetX);
+        minZ = Math.min(minZ, d.targetZ);
+        maxZ = Math.max(maxZ, d.targetZ);
+      }
+      const cx = (minX + maxX) / 2;
+      const cz = (minZ + maxZ) / 2;
+      const dirY = 0.86;
+      const dirZ = 0.510294;
+      const probe = new THREE.Vector3();
+      const fits = (dist: number): boolean => {
+        camera.position.set(cx, 0.25 + dist * dirY, cz + dist * dirZ);
+        camera.lookAt(cx, 0.25, cz);
+        camera.updateMatrixWorld(true);
+        for (const d of descriptors) {
+          const r = d.size * 0.78;
+          const spots: Array<[number, number, number]> = [
+            [d.targetX, 0.4, d.targetZ],
+            [d.targetX * 0.78, 1.95, d.targetZ * 0.82 + 0.35],
+          ];
+          for (const [sx, sy, sz] of spots) {
+            for (const [ox, oz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) {
+              probe.set(sx + ox, sy, sz + oz).project(camera);
+              if (Math.abs(probe.x) > 0.9 || Math.abs(probe.y) > 0.9) return false;
+            }
+          }
+        }
+        return true;
+      };
+      let dist = mode === "initiative" ? 7.4 : 7.8;
+      while (dist < 40 && !fits(dist)) dist += 0.3;
+      fits(dist);
+    };
+    fitCamera(width, height);
 
     // Lighting
     const ambient = new THREE.AmbientLight(0xfff5e6, 0.85);
@@ -752,9 +789,9 @@ export function WarhammerDice3D({
         cubeMesh,
         haloMesh,
         faceMaterials,
-        startX: desc.targetX - 1.25 + (r1 - 0.5) * 1.1,
-        startY: 3.1 + r2 * 1.1,
-        startZ: desc.targetZ + 1.9 + (r3 - 0.5) * 0.8,
+        startX: desc.targetX * 0.78 + (r1 - 0.5) * 0.28,
+        startY: 1.65 + r2 * 0.25,
+        startZ: desc.targetZ * 0.82 + 0.35 + (r3 - 0.5) * 0.18,
         targetYaw: (r1 - 0.5) * 0.42,
         spinTurnsX: 1 + Math.floor(r2 * 2),
         spinTurnsY: 1 + Math.floor(r3 * 2),
@@ -924,8 +961,7 @@ export function WarhammerDice3D({
       if (!entry) return;
       const w = Math.max(240, Math.floor(entry.contentRect.width));
       const h = Math.max(160, Math.floor(entry.contentRect.height));
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      fitCamera(w, h);
       renderer.setSize(w, h);
       renderer.render(scene, camera);
     });

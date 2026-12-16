@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kill Team Multijugador — Features × Reglas</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:system-ui,sans-serif;padding:20px}h1{color:#ff7a1a;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#1c1c1c;border:1px solid #333;border-top:4px solid #ff7a1a;border-radius:12px;padding:14px}
+.card h2{font-size:16px;margin:0 0 8px}.card li{margin:5px 0;font-size:14px}.tag{color:#7ee787;font-weight:700}.warn{color:#ffb86b}
+.flow{margin:18px 0;background:#181818;border:1px solid #333;border-radius:12px;padding:14px;line-height:2}
+.arrow{color:#ff7a1a;font-weight:900}</style></head><body>
+<h1>Kill Team Multijugador — Features × Reglas</h1>
+<p>Diagrama de conexión: cada feature existe porque una regla lo exige. Antes de construir, el agente lee las reglas completas y valida esta lista.</p>
+<div class="flow"><b>Flujo de partida:</b> Sala QR/código <span class="arrow">→</span> Perfil + facción <span class="arrow">→</span> VS HyperFrames <span class="arrow">→</span> Iniciativa dado 3D <span class="arrow">→</span> Activaciones alternadas <span class="arrow">→</span> Dados ataque/defensa <span class="arrow">→</span> Daño/herido/eliminado <span class="arrow">→</span> Fin de punto de inflexión manual <span class="arrow">→</span> VP y resultado guardado</div>
+<div class="grid">
+<div class="card"><h2>Salas y sincronización</h2><ul><li>2–4 jugadores, QR + código manual</li><li>Supabase Realtime, relectura completa al reconectar</li><li>Cada quien edita solo su comando (RLS)</li><li>Espectador y revancha en un toque</li></ul></div>
+<div class="card"><h2>Turnos y activaciones</h2><ul><li><span class="tag">Regla:</span> activaciones alternadas</li><li>Ya jugué / orden Oculto o En guardia</li><li>Flash verde + vibración cuando te toca</li><li><span class="tag">Contraacción:</span> solo si ya activaste todos y al rival le quedan listos; 1 LPA, una vez por punto</li><li>Fin de ronda manual, nunca auto</li></ul></div>
+<div class="card"><h2>Dados de combate</h2><ul><li>Ataque: dados ATK vs Impacto</li><li>Defensa: <span class="tag">siempre 3 dados</span> vs Salvación</li><li>Penetración X quita X dados de defensa</li><li>Crítico 6, o 5 con Letal 5+/facción</li><li>Éxito ilumina verde, crítico dorado + pantallita BG3</li><li>Defensa cancela ataque con animación</li><li><span class="warn">Sobrecalentamiento:</span> parpadeo rojo, daño al atacante</li></ul></div>
+<div class="card"><h2>Estado del agente</h2><ul><li>Daño · Recibe 1 / Curar · Quita 1, barra tocable</li><li><span class="tag">Herido</span> a mitad o menos: MOV −2", Impacto +1, marco rojo sin tapar retrato</li><li>Eliminado: sello y retrato gris</li><li>Animaciones ligeras CSS, también de otros jugadores</li></ul></div>
+<div class="card"><h2>Datos de facciones</h2><ul><li>50 facciones: hojas, armas, glosario desplegable</li><li>Imágenes cuerpo completo de Información secundaria</li><li>Reglas del rival en pestañas, sin PDF incrustado</li><li>Comandos repetibles por nombre/color</li></ul></div>
+<div class="card"><h2>Dos modos</h2><ul><li>Simplificado: daño, Ya jugué, Reacción</li><li>Completo: log de acciones con LPA, sin pulgadas</li><li>Se elige al crear sala, cambia solo entre partidas</li></ul></div>
+<div class="card"><h2>Presentación</h2><ul><li>VS HyperFrames: nombre, foto, facción, icono</li><li>Dados Warhammer crema, calavera en el 6, física</li><li>Visor 3D solo eje Y hasta 180°</li><li>Estadísticas e historial de rivalidad</li></ul></div>
+<div class="card"><h2>Antes de construir</h2><ul><li>Leer reglas completas del repo y oficiales</li><li>Cruzar features contra reglas, agregar faltantes</li><li>Una ronda corta de preguntas a Emil</li><li>Este diagrama se actualiza si algo cambia</li></ul></div>
+</div></body></html>

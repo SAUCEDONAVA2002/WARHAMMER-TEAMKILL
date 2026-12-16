@@ -64,3 +64,4 @@ Código completo en el repo, migración SQL, README, y lista corta de tweaks pen
 - Cada jugador ve los dados en su pantalla, ataque y defensa sincronizados en tiempo real.
 - Éxito crítico: pantallita tipo Baldur's Gate 3 / D&D con "¡ÉXITO CRÍTICO!" solo para críticos; igual aviso especial cuando una defensa crítica cancela el ataque.
 - Crítico no siempre es 6: Letal 5+ y reglas de facción/personaje pueden hacer crítico el 5 (o bajarlo más); el sistema de dados lee el umbral de crítico del arma y de las reglas activas, no lo fija en 6.
+- Antes de construir: entrega/actualiza el diagrama DIAGRAMA-FEATURES-REGLAS.html (features contra reglas y cómo se conectan) para que Emil lo revise.

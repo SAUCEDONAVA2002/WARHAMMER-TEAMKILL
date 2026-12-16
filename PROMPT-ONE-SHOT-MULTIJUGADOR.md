@@ -48,3 +48,4 @@ Código completo en el repo, migración SQL, README, y lista corta de tweaks pen
 - **Modo completo (con log)**: cada jugador apunta las acciones gastando LPA por personaje en tiempo real (se movió, corrió, atacó, etc.), sin anotar pulgadas; el daño entre figuras queda en el historial.
 - **Reacción (contraacción)**: el botón solo aparece cuando ya activaste a todos tus agentes y al rival aún le quedan agentes listos; cada agente puede contraaccionar una vez por punto de inflexión con una acción de 1 LPA. Si aún tienes agentes sin jugar, no hay botón de reacción.
 - El modo se elige al crear la sala y se puede cambiar solo entre partidas.
+- Imágenes base: las de los PDF oficiales, como en el space actual. Si se consiguen modelos 3D de buena calidad, se usan en el visor. Subir fotos propias de las figuritas a Supabase Storage y ajustarlas en la app: fase 2 opcional, no bloquea el one-shot.

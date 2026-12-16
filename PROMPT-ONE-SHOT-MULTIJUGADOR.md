@@ -1,5 +1,8 @@
 # PROMPT ONE-SHOT — Kill Team Multijugador (Antigravity / Claude Code, swarm multiagente)
 
+## Antes de trabajar (obligatorio)
+Lee completas las reglas del juego: reglas breves, hojas de personaje y glosario en el repo, y las reglas oficiales gratuitas enlazadas en IMAGENES-OFICIALES.md. Haz una lista de features que las reglas exigen (órdenes, activaciones, contraacción, herido, dados, críticos, penetración, sobrecalentamiento, puntos de inflexión) y cruza esa lista contra este prompt; si falta algo, agrégalo. Antes de escribir código, pregúntale a Emil las dudas que cambien la arquitectura o las reglas, en una sola ronda corta; lo demás decídelo tú y anótalo.
+
 ## Misión
 Construye en una sola pasada la app multijugador de Kill Team descrita aquí, sin errores de compilación, lista para tweaks. Trabaja con swarm: un agente orquestador reparte en paralelo (1) backend Supabase, (2) frontend/tablero, (3) VS HyperFrames + dado 3D, (4) datos de facciones; un agente revisor verifica al final contra los criterios de aceptación. Modelos/esfuerzo: alto en arquitectura y sincronización, medio en UI repetitiva, bajo en textos. No inventes reglas: usa los datos del repo.
 

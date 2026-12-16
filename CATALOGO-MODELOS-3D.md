@@ -195,3 +195,22 @@ Generado 2026-12-16. Aquí van **enlaces** a modelos 3D gratis/proxy y a las fue
 - Lo gratis más común: tokens/marcadores de facción, kits de conversión, cabezas y piezas sueltas; miniaturas completas proxy existen con calidad variable.
 - Para la app, usa solo imágenes/modelos con licencia que permita ese uso, o las imágenes recortadas de los PDF que ya tienes para uso personal.
 - Vigías de la Muerte (Deathwatch) y Kasrkin ya tienen sus imágenes en este repo en base64 (uso personal).
+## STL gratis documentados (verificados 2026-12-16, descargar desde la página original)
+
+### Colecciones y tokens por facción (Cults3D, gratis / precio abierto)
+- Colección Kill Team 2024 de s070808 en Cults3D (57 modelos): tokens de Deathwatch, Kasrkin, Death Korps, Legionaries, Kommandos, Phobos, Exaction Squad, Brood Brothers, Canoptek Circle, Wolf Scouts, XV26 Stealth Battlesuits, Sanctifiers, Battleclade, Goremongers, Hierotek Circle. https://cults3d.com/en/design-collections/s070808/kill-team-2024
+- Kasrkin Faction Tokens and Markers (HappyBoarMiniatures, Cults3D, gratis, uso privado).
+- Kasrkin Conversion Kit y Cadian Conversion Kit (Cults3D, gratis).
+- Kill Team 2024 Score Tracker, Rulers (Skulls), Token Box (Cults3D, gratis).
+- Wyrmblade - Kill Team 2024 Unofficial Design (Cults3D).
+
+### Miniaturas/proxies y piezas gratis
+- Kommandos: Kommando Troopas (Cults3D y Thingiverse, gratis), Boss Snikrot (Thingiverse), Stealth Boyz (Thingiverse), Ork Kommando (Cults3D/Thingiverse, gratis).
+- Death Korps: Death Korps Guard (Thingiverse, gratis), Krieg Infantry Aiming Pose, Sentinel proxy for Krieg, tokens Death Korps en Printables y MakerWorld.
+- Kasrkin: cabezas Kasrkin/ODST (Thingiverse), kasrkin kill team (Cults3D, gratis), Kasr Murder Group (Thingiverse).
+- Buscadores con filtro gratis: https://www.yeggi.com/q/kill+teams/ · https://www.stlfinder.com/3dmodels/kill-team-tokens/ · https://www.stlfinder.com/3dmodels/kasrkin/
+
+### Cómo descargar
+1. Abre el enlace de la facción en el catálogo de arriba.
+2. Filtra por "free" en Yeggi/STLfinder.
+3. Descarga desde Cults3D/Thingiverse/Printables con tu cuenta y revisa la licencia de cada modelo (normalmente uso personal, no comercial).

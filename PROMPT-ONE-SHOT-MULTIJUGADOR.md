@@ -58,3 +58,5 @@ Código completo en el repo, migración SQL, README, y lista corta de tweaks pen
 - Resolución visual: dado que pasa parpadea y queda iluminado (verde éxito, dorado crítico); el que falla se apaga. En defensa, cada éxito cancela un éxito de ataque con animación de dados que se quitan enfrentados; crítico defensivo cancela crítico o éxito normal según reglas.
 - Sobrecalentamiento/peligro: el dado malo parpadea en rojo y aplica el daño al atacante.
 - Todo sincronizado: ambos jugadores ven la misma tirada y resolución paso a paso.
+- Cada jugador ve los dados en su pantalla, ataque y defensa sincronizados en tiempo real.
+- Éxito crítico: pantallita tipo Baldur's Gate 3 / D&D con "¡ÉXITO CRÍTICO!" solo para críticos; igual aviso especial cuando una defensa crítica cancela el ataque.

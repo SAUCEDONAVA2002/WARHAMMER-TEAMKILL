@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
 import { api, type ApiResponse } from "./api";
@@ -680,11 +680,43 @@ function RulesSection() {
   );
 }
 
+/* Efectos de batalla transitorios (solo CSS, <1s): se disparan al cruzar
+   un umbral o al cambiar el daño y se borran solos con un timeout. */
+type BattleFxKind = "hurt" | "down" | "damage" | "heal" | "recover";
+interface BattleFx {
+  id: number;
+  agentId: AgentId;
+  kind: BattleFxKind;
+  amount?: number;
+  label?: string;
+}
+
 export function App() {
   const queryClient = useQueryClient();
   const [notice, setNotice] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   const [roundNotice, setRoundNotice] = useState("");
+  const [battleFx, setBattleFx] = useState<BattleFx[]>([]);
+  const fxId = useRef(0);
+  // Último check marcado, para que solo ese haga «pop».
+  const [lastCheck, setLastCheck] = useState("");
+  // Pop del contador de VP (nonce para reiniciar la animación al tocar +/-)
+  // y brillo cuando el número sube escribiéndolo (sin remontar el input).
+  const [vpNonce, setVpNonce] = useState(0);
+  const [vpPop, setVpPop] = useState(false);
+  const [vpDelta, setVpDelta] = useState(0);
+  const [vpGlow, setVpGlow] = useState(false);
+  // Barrido de fin de ronda con el nuevo punto de inflexión.
+  const [roundSweep, setRoundSweep] = useState<number | null>(null);
+
+  function pushFx(fx: Omit<BattleFx, "id">, durationMs: number) {
+    fxId.current += 1;
+    const id = fxId.current;
+    setBattleFx((current) => [...current, { ...fx, id }]);
+    window.setTimeout(() => {
+      setBattleFx((current) => current.filter((item) => item.id !== id));
+    }, durationMs);
+  }
 
   const stateQuery = useQuery({
     queryKey: ["game-state"],
@@ -759,7 +791,13 @@ export function App() {
 
   function togglePlayed(agent: Agent) {
     setRoundNotice("");
+    if (state && !state.activated[agent.id]) setLastCheck(`played-${agent.id}`);
     update.mutate({ kind: "activated", agentId: agent.id });
+  }
+
+  function toggleReaction(agent: Agent) {
+    if (state && !state.reactions[agent.id]) setLastCheck(`reaction-${agent.id}`);
+    update.mutate({ kind: "reaction", agentId: agent.id });
   }
 
   function endRound() {
@@ -767,7 +805,56 @@ export function App() {
     setRoundNotice(
       `Empieza el punto de inflexión ${state.round + 1}: se limpiaron «Ya jugué» y «Reacción».`,
     );
+    setRoundSweep(state.round + 1);
+    window.setTimeout(() => setRoundSweep(null), 1050);
     update.mutate({ kind: "nextRound" });
+  }
+
+  // Cambia el daño y dispara la animación de batalla que toque: número
+  // flotante al dañar/curar, sacudida + «¡HERIDO!» al entrar en herido
+  // grave, caída + sello «ELIMINADO» al incapacitarse, destello verde al
+  // curarse o levantarse.
+  function changeDamageTo(agent: Agent, rawValue: number) {
+    if (!state) return;
+    const prev = clamp(state.damage[agent.id] ?? 0, 0, agent.heridas);
+    const next = clamp(rawValue, 0, agent.heridas);
+    if (next !== prev) {
+      const delta = next - prev;
+      const statusOf = (damage: number) => {
+        const remaining = agent.heridas - damage;
+        if (remaining <= 0) return "down" as const;
+        return remaining * 2 <= agent.heridas ? ("gravely" as const) : ("ok" as const);
+      };
+      const before = statusOf(prev);
+      const after = statusOf(next);
+      if (delta > 0) {
+        pushFx({ agentId: agent.id, kind: "damage", amount: delta }, 850);
+      } else {
+        pushFx({ agentId: agent.id, kind: "heal", amount: -delta }, 850);
+      }
+      if (after === "down" && before !== "down") {
+        pushFx({ agentId: agent.id, kind: "down" }, 1200);
+      } else if (after === "gravely" && before === "ok") {
+        pushFx({ agentId: agent.id, kind: "hurt", label: "¡Herido!" }, 950);
+      } else if (before === "down" && after !== "down") {
+        pushFx({ agentId: agent.id, kind: "recover", label: "¡De pie!" }, 950);
+      } else if (before === "gravely" && after === "ok") {
+        pushFx({ agentId: agent.id, kind: "recover", label: "¡Recuperado!" }, 950);
+      }
+    }
+    update.mutate({ kind: "setDamage", agentId: agent.id, value: next });
+  }
+
+  function changeDamageBy(agent: Agent, delta: number) {
+    if (!state) return;
+    changeDamageTo(agent, (state.damage[agent.id] ?? 0) + delta);
+  }
+
+  function changeVpBy(delta: number) {
+    setVpDelta(delta);
+    setVpPop(true);
+    setVpNonce((nonce) => nonce + 1);
+    update.mutate({ kind: "vp", delta });
   }
 
   return (
@@ -779,7 +866,7 @@ export function App() {
         {/* Marcador de puntos de victoria */}
         <section
           aria-label="Puntos de victoria"
-          className="clip-corner border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
+          className="animate-card-in clip-corner border border-[var(--border)] bg-[var(--surface)] px-4 py-4"
         >
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -811,30 +898,55 @@ export function App() {
               type="button"
               aria-label="Restar un punto de victoria"
               disabled={!state || state.victoryPoints <= 0}
-              onClick={() => update.mutate({ kind: "vp", delta: -1 })}
-              className="w-20 shrink-0 border border-[var(--border)] bg-[var(--surface-2)] text-4xl font-bold leading-none text-[var(--text)] active:bg-[var(--border)] disabled:opacity-30 sm:w-24"
+              onClick={() => changeVpBy(-1)}
+              className="w-20 shrink-0 border border-[var(--border)] bg-[var(--surface-2)] text-4xl font-bold leading-none text-[var(--text)] transition-transform active:scale-95 active:bg-[var(--border)] disabled:opacity-30 sm:w-24"
             >
               −
             </button>
-            <div className="flex min-w-28 items-center justify-center">
+            <div
+              key={vpNonce}
+              onAnimationEnd={() => {
+                setVpPop(false);
+                setVpGlow(false);
+              }}
+              className={`relative flex min-w-28 items-center justify-center ${
+                vpPop || vpGlow ? "animate-vp-pop" : ""
+              }`}
+            >
               {state ? (
                 <NumericInput
                   value={state.victoryPoints}
                   max={99}
                   ariaLabel="Puntos de victoria, toca para escribir el número"
-                  onCommit={(value) => update.mutate({ kind: "setVp", value })}
+                  onCommit={(value) => {
+                    if (value > state.victoryPoints) {
+                      setVpGlow(true);
+                      window.setTimeout(() => setVpGlow(false), 550);
+                    }
+                    update.mutate({ kind: "setVp", value });
+                  }}
                   className="font-sheet h-full w-28 border-b-2 border-dashed border-[var(--border)] text-7xl font-bold leading-none text-[var(--accent-text)] focus:border-[var(--accent-text)] sm:text-8xl"
                 />
               ) : (
                 <span className="font-sheet text-7xl font-bold leading-none text-[var(--accent-text)]">–</span>
+              )}
+              {vpNonce > 0 && vpDelta !== 0 && (
+                <span
+                  aria-hidden="true"
+                  className={`font-sheet animate-float-damage pointer-events-none absolute -top-3 right-0 text-2xl font-bold ${
+                    vpDelta > 0 ? "text-[var(--accent-text)]" : "text-[var(--dim)]"
+                  }`}
+                >
+                  {vpDelta > 0 ? `+${vpDelta}` : vpDelta}
+                </span>
               )}
             </div>
             <button
               type="button"
               aria-label="Sumar un punto de victoria"
               disabled={!state}
-              onClick={() => update.mutate({ kind: "vp", delta: 1 })}
-              className="w-20 shrink-0 bg-[var(--accent)] text-4xl font-bold leading-none text-[var(--on-accent)] active:brightness-125 disabled:opacity-30 sm:w-24"
+              onClick={() => changeVpBy(1)}
+              className="w-20 shrink-0 bg-[var(--accent)] text-4xl font-bold leading-none text-[var(--on-accent)] transition-transform active:scale-95 active:brightness-125 disabled:opacity-30 sm:w-24"
             >
               +
             </button>
@@ -877,7 +989,7 @@ export function App() {
 
         {state && (
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {AGENTS.map((agent) => {
+            {AGENTS.map((agent, agentIndex) => {
               const name = state.names[agent.id] ?? agent.defaultName;
               const damage = clamp(state.damage[agent.id] ?? 0, 0, agent.heridas);
               const remaining = agent.heridas - damage;
@@ -904,25 +1016,54 @@ export function App() {
                   : played
                     ? "opacity-45 saturate-[0.3] transition-opacity duration-300"
                     : "transition-opacity duration-300";
+              const agentFx = battleFx.filter((fx) => fx.agentId === agent.id);
+              const hurtFx = agentFx.find((fx) => fx.kind === "hurt");
+              const downFx = agentFx.some((fx) => fx.kind === "down");
+              const recoverFx = agentFx.find((fx) => fx.kind === "recover");
+              const healFx = agentFx.some(
+                (fx) => fx.kind === "heal" || fx.kind === "recover",
+              );
+              const floatFx = agentFx.filter(
+                (fx) => fx.kind === "damage" || fx.kind === "heal",
+              );
 
               return (
                 <article
                   key={agent.id}
                   aria-label={`${name}, ${agent.role}`}
-                  className={`clip-corner min-w-0 bg-[var(--surface)] ${
+                  className={`clip-corner relative min-w-0 bg-[var(--surface)] ${
+                    downFx
+                      ? "animate-battle-shake-strong"
+                      : hurtFx
+                        ? "animate-battle-shake"
+                        : "animate-card-in"
+                  } ${
                     down || gravely
                       ? "border-2 border-[var(--danger-text)] shadow-[inset_0_0_32px_rgba(185,44,50,0.45)]"
                       : "border border-[var(--border)]"
                   }`}
-                  style={
-                    gravely || down
+                  style={{
+                    animationDelay: hurtFx || downFx ? undefined : `${agentIndex * 70}ms`,
+                    ...(gravely || down
                       ? {
                           backgroundImage:
                             "linear-gradient(rgba(185,44,50,0.18), rgba(185,44,50,0.08))",
                         }
-                      : undefined
-                  }
+                      : {}),
+                  }}
                 >
+                  {(hurtFx || downFx) && (
+                    <span
+                      aria-hidden="true"
+                      className="animate-flash-red pointer-events-none absolute inset-0 z-20 bg-[var(--danger)]"
+                    />
+                  )}
+                  {healFx && !hurtFx && !downFx && (
+                    <span
+                      aria-hidden="true"
+                      className="animate-flash-green pointer-events-none absolute inset-0 z-20 bg-[var(--life)]"
+                    />
+                  )}
                   {/* Cabecera naranja como la hoja */}
                   <header className="bg-[var(--accent)] px-3 py-2 text-[var(--on-accent)]">
                     <h2 className="font-sheet break-words text-2xl font-bold uppercase leading-tight">
@@ -941,13 +1082,17 @@ export function App() {
                             : `Marcar a ${name} como ya jugado`
                         }
                         onClick={() => togglePlayed(agent)}
-                        className={`flex min-h-14 items-center justify-center gap-2 px-2 py-2 text-base font-bold ${
+                        className={`flex min-h-14 items-center justify-center gap-2 px-2 py-2 text-base font-bold transition-transform active:scale-95 ${
                           played ? "bg-white text-[var(--accent)]" : "bg-black/25 text-white"
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`flex h-9 w-9 shrink-0 items-center justify-center border-[3px] text-2xl font-bold leading-none ${
+                            played && lastCheck === `played-${agent.id}`
+                              ? "animate-check-pop"
+                              : ""
+                          } ${
                             played
                               ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                               : "border-white bg-transparent text-transparent"
@@ -965,14 +1110,18 @@ export function App() {
                             ? `Desmarcar la reacción de ${name}, todavía no ha reaccionado`
                             : `Marcar a ${name} como ya reaccionó`
                         }
-                        onClick={() => update.mutate({ kind: "reaction", agentId: agent.id })}
-                        className={`flex min-h-14 items-center justify-center gap-2 px-2 py-2 text-base font-bold ${
+                        onClick={() => toggleReaction(agent)}
+                        className={`flex min-h-14 items-center justify-center gap-2 px-2 py-2 text-base font-bold transition-transform active:scale-95 ${
                           reacted ? "bg-[var(--amber)] text-black" : "bg-black/25 text-white"
                         }`}
                       >
                         <span
                           aria-hidden="true"
                           className={`flex h-9 w-9 shrink-0 items-center justify-center border-[3px] text-2xl font-bold leading-none ${
+                            reacted && lastCheck === `reaction-${agent.id}`
+                              ? "animate-check-pop"
+                              : ""
+                          } ${
                             reacted
                               ? "border-black bg-black text-[var(--amber)]"
                               : "border-white bg-transparent text-transparent"
@@ -995,12 +1144,17 @@ export function App() {
                       <img
                         src={agent.image}
                         alt={agent.imageAlt}
-                        className="absolute inset-0 h-full w-full object-cover"
+                        className={`absolute inset-0 h-full w-full object-cover transition-[filter,transform,opacity] duration-700 ${
+                          down
+                            ? "translate-y-1 rotate-[-1.5deg] scale-[1.05] opacity-70 grayscale contrast-[1.05]"
+                            : ""
+                        }`}
                       />
                       {(gravely || down) && (
                         // Herido: el rojo va en el marco y el fondo de la
                         // tarjeta; sobre el retrato solo una viñeta leve en
-                        // los bordes para que la figura se vea clara.
+                        // los bordes para que la figura se vea clara. Al
+                        // quedar eliminado sí cae a gris (pedido expreso).
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0"
@@ -1010,6 +1164,34 @@ export function App() {
                               : "radial-gradient(ellipse at center, transparent 68%, rgba(185,44,50,0.3) 100%)",
                           }}
                         />
+                      )}
+                      {down && (
+                        <span
+                          aria-hidden="true"
+                          className={`font-sheet pointer-events-none absolute inset-0 z-10 flex items-center justify-center ${
+                            downFx ? "animate-stamp-slam" : "stamp-down"
+                          }`}
+                        >
+                          <span className="border-4 border-[var(--danger-text)] bg-black/55 px-2 py-0.5 text-[clamp(15px,4.5vw,26px)] font-bold uppercase tracking-wider text-[var(--danger-text)]">
+                            Eliminado
+                          </span>
+                        </span>
+                      )}
+                      {(hurtFx || recoverFx) && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
+                        >
+                          <span
+                            className={`font-sheet animate-battle-label border-[3px] px-2 py-0.5 text-[clamp(18px,5.5vw,30px)] font-bold uppercase tracking-wider ${
+                              hurtFx
+                                ? "border-[var(--danger-text)] bg-[rgba(120,10,16,0.72)] text-white"
+                                : "border-[var(--life)] bg-[rgba(20,60,20,0.72)] text-white"
+                            }`}
+                          >
+                            {hurtFx?.label ?? recoverFx?.label}
+                          </span>
+                        </span>
                       )}
                     </div>
                     <div className={`min-w-0 px-3 py-3 ${dimClass}`}>
@@ -1063,7 +1245,21 @@ export function App() {
                   </div>
 
                   {/* Daño recibido, a todo el ancho */}
-                  <div className={`px-3 pb-3 pt-1 ${dimClass}`}>
+                  <div className={`relative px-3 pb-3 pt-1 ${dimClass}`}>
+                      {floatFx.map((fx) => (
+                        <span
+                          key={fx.id}
+                          aria-hidden="true"
+                          className={`font-sheet animate-float-damage pointer-events-none absolute right-4 top-5 z-10 text-3xl font-bold ${
+                            fx.kind === "damage"
+                              ? "text-[var(--danger-text)]"
+                              : "text-[var(--life)]"
+                          }`}
+                          style={{ textShadow: "0 2px 6px rgba(0,0,0,0.9)" }}
+                        >
+                          {fx.kind === "damage" ? `−${fx.amount}` : `+${fx.amount}`}
+                        </span>
+                      ))}
                       <div>
                         <div className="flex items-baseline justify-between gap-2">
                           <span className="text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
@@ -1075,7 +1271,7 @@ export function App() {
                               down
                                 ? "animate-pulse-danger text-[var(--danger-text)]"
                                 : gravely
-                                  ? "text-[var(--amber)]"
+                                  ? "animate-pulse-danger text-[var(--amber)]"
                                   : "text-[var(--dim)]"
                             }`}
                           >
@@ -1095,7 +1291,7 @@ export function App() {
                           {Array.from({ length: agent.heridas }, (_, i) => (
                             <span
                               key={i}
-                              className="h-2.5 flex-1"
+                              className="h-2.5 flex-1 transition-[background-color] duration-300"
                               style={{
                                 background: i < remaining ? barColor : "var(--border)",
                               }}
@@ -1107,8 +1303,8 @@ export function App() {
                             type="button"
                             aria-label={`Quitar 1 de daño a ${name}`}
                             disabled={damage <= 0}
-                            onClick={() => update.mutate({ kind: "damage", agentId: agent.id, delta: -1 })}
-                            className="h-14 flex-1 border border-[var(--border)] bg-[var(--surface-2)] text-3xl font-bold leading-none active:bg-[var(--border)] disabled:opacity-30"
+                            onClick={() => changeDamageBy(agent, -1)}
+                            className="h-14 flex-1 border border-[var(--border)] bg-[var(--surface-2)] text-3xl font-bold leading-none transition-transform active:scale-95 active:bg-[var(--border)] disabled:opacity-30"
                           >
                             −
                           </button>
@@ -1117,9 +1313,7 @@ export function App() {
                               value={damage}
                               max={agent.heridas}
                               ariaLabel={`Daño recibido por ${name}, toca para escribir el número`}
-                              onCommit={(value) =>
-                                update.mutate({ kind: "setDamage", agentId: agent.id, value })
-                              }
+                              onCommit={(value) => changeDamageTo(agent, value)}
                               className={`font-sheet h-14 w-12 border-b-2 border-dashed border-[var(--border)] text-4xl font-bold leading-none focus:border-[var(--danger-text)] ${
                                 down ? "text-[var(--danger-text)]" : gravely ? "text-[var(--amber)]" : "text-[var(--text)]"
                               }`}
@@ -1132,8 +1326,8 @@ export function App() {
                             type="button"
                             aria-label={`Sumar 1 de daño a ${name}`}
                             disabled={down}
-                            onClick={() => update.mutate({ kind: "damage", agentId: agent.id, delta: 1 })}
-                            className="h-14 flex-1 bg-[var(--danger)] text-3xl font-bold leading-none text-white active:brightness-125 disabled:opacity-30"
+                            onClick={() => changeDamageBy(agent, 1)}
+                            className="h-14 flex-1 bg-[var(--danger)] text-3xl font-bold leading-none text-white transition-transform active:scale-95 active:brightness-125 disabled:opacity-30"
                           >
                             +
                           </button>
@@ -1297,6 +1491,20 @@ export function App() {
         )}
       </main>
 
+      {/* Barrido breve al terminar la ronda */}
+      {roundSweep !== null && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-50 flex items-center overflow-hidden"
+        >
+          <div className="animate-round-sweep w-full border-y-4 border-[var(--accent-text)] bg-[rgba(7,6,6,0.92)] px-4 py-5 text-center">
+            <p className="font-sheet text-4xl font-bold uppercase leading-tight text-[var(--accent-text)] sm:text-5xl">
+              Punto de inflexión {roundSweep}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Fin de ronda manual: aparece cuando todos los que están en pie ya
           jugaron; nada se limpia hasta presionarlo. */}
       {state && allStandingPlayed && (
@@ -1306,7 +1514,7 @@ export function App() {
               type="button"
               aria-label={`Terminar ronda y pasar al punto de inflexión ${state.round + 1}`}
               onClick={endRound}
-              className="font-sheet w-full bg-[var(--life)] px-4 py-3 text-xl font-bold uppercase leading-tight text-black active:brightness-110"
+              className="font-sheet animate-card-in w-full bg-[var(--life)] px-4 py-3 text-xl font-bold uppercase leading-tight text-black transition-transform active:scale-[0.98] active:brightness-110"
             >
               Terminar ronda · Siguiente punto de inflexión {state.round + 1}
             </button>

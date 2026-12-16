@@ -1,7 +1,7 @@
 # PROMPT ONE-SHOT — Kill Team Multijugador (Antigravity / Claude Code, swarm multiagente)
 
 ## Misión
-Construye en una sola pasada la app multijugador de Kill Team descrita aquí, sin errores de compilación, lista para tweaks. Trabaja con swarm: un agente orquestador reparte en paralelo (1) backend Supabase, (2) frontend/tablero, (3) VS Remotion + dado 3D, (4) datos de facciones; un agente revisor verifica al final contra los criterios de aceptación. Modelos/esfuerzo: alto en arquitectura y sincronización, medio en UI repetitiva, bajo en textos. No inventes reglas: usa los datos del repo.
+Construye en una sola pasada la app multijugador de Kill Team descrita aquí, sin errores de compilación, lista para tweaks. Trabaja con swarm: un agente orquestador reparte en paralelo (1) backend Supabase, (2) frontend/tablero, (3) VS HyperFrames + dado 3D, (4) datos de facciones; un agente revisor verifica al final contra los criterios de aceptación. Modelos/esfuerzo: alto en arquitectura y sincronización, medio en UI repetitiva, bajo en textos. No inventes reglas: usa los datos del repo.
 
 ## Contexto del repo (léelo primero)
 - `client/src/App.tsx` + `theme.css`: tablero actual Vigías de la Muerte (5 agentes, VP, daño/curar, checks Ya jugué/Reacción, fin de ronda manual, herido automático MOV −2" e Impacto +1, glosario desplegable, animaciones CSS ligeras). Es la referencia visual y de interacción: reutiliza su estética grimdark, retratos siempre visibles, botones grandes, contraste alto, móvil primero.
@@ -19,7 +19,7 @@ Construye en una sola pasada la app multijugador de Kill Team descrita aquí, si
 4. **Partida en tiempo real**: VP con marcador compartido, daño/curar con botones e iconos (sin +/−), barra de heridas tocable, checks Ya jugué/Reacción, fin de ronda manual, herido/eliminado automáticos, deshacer último cambio sincronizado, historial automático sin clics extra (daño, eliminado, VP, ronda), log detallado de ataques opcional de 1-2 toques.
 5. **Turno claro**: banner "Turno de X", agente activo resaltado en todas las pantallas, destello verde (pling pling) + vibración opcional cuando te toca, temporizador suave opcional apagado por defecto.
 6. **Iniciativa con dado 3D** (Three.js): cada jugador lanza desde su pantalla, se ve rodar en todas, resultado sincronizado y justo (semilla del servidor).
-7. **Pantalla VS Remotion** como plantilla: entran foto, nombre, facción e icono de cada jugador; grimdark cara a cara, estructura de equipos para 3-4 jugadores (ver referencias-vs). Animación de choque tipo Street Fighter al enfrentar agentes.
+7. **Pantalla VS con HyperFrames** como plantilla (HTML/CSS/GSAP, Apache 2.0, ligero y pensado para agentes; Remotion solo si se necesita su Player dentro de React): entran foto, nombre, facción e icono de cada jugador; grimdark cara a cara, estructura de equipos para 3-4 jugadores (ver referencias-vs). Animación de choque tipo Street Fighter al enfrentar agentes.
 8. **Visor 3D de figurita**: rotación solo alrededor del eje Y hasta 180°, sin X ni Z; modelo pintado en Blender si el STL no tiene color, referencia oficial/fanart de alta calidad.
 9. **Animaciones de batalla ligeras** (CSS, <1 s, transform/opacity, respeta reduced-motion): herido, eliminado, daño/curación flotantes, checks, barrido de punto de inflexión, VP. También cuando el cambio viene de otro jugador.
 10. **Partidas guardadas**: marcador final, facciones, fecha, historial de rivalidad.
@@ -36,9 +36,15 @@ Construye en una sola pasada la app multijugador de Kill Team descrita aquí, si
 - [ ] Modo avión 30 s y reconectar: el estado se re-lee completo y coincide.
 - [ ] QR y código manual unen a la sala; quinto jugador rechazado.
 - [ ] Dado 3D: mismo resultado en todas las pantallas.
-- [ ] VS se genera solo con nombre/foto/facción; visor 3D solo gira en Y ≤180°.
+- [ ] VS HyperFrames se genera solo con nombre/foto/facción; visor 3D solo gira en Y ≤180°.
 - [ ] Herido aplica MOV −2" e Impacto +1 y revierte al curar; fin de ronda manual.
 - [ ] README con setup Supabase + `.env.example`.
 
 ## Entrega
 Código completo en el repo, migración SQL, README, y lista corta de tweaks pendientes. Si algo no cabe en one-shot, déjalo funcionando en su versión mínima y anótalo, no lo dejes a medias roto.
+
+## Dos modos de partida (Emil, 2026-12-16)
+- **Modo simplificado (sin log)**: solo marcar daño, Ya jugó y Reacción. Nada de registrar acciones.
+- **Modo completo (con log)**: cada jugador apunta las acciones gastando LPA por personaje en tiempo real (se movió, corrió, atacó, etc.), sin anotar pulgadas; el daño entre figuras queda en el historial.
+- **Reacción (contraacción)**: el botón solo aparece cuando ya activaste a todos tus agentes y al rival aún le quedan agentes listos; cada agente puede contraaccionar una vez por punto de inflexión con una acción de 1 LPA. Si aún tienes agentes sin jugar, no hay botón de reacción.
+- El modo se elige al crear la sala y se puede cambiar solo entre partidas.

@@ -1,0 +1,44 @@
+# PROMPT ONE-SHOT — Kill Team Multijugador (Antigravity / Claude Code, swarm multiagente)
+
+## Misión
+Construye en una sola pasada la app multijugador de Kill Team descrita aquí, sin errores de compilación, lista para tweaks. Trabaja con swarm: un agente orquestador reparte en paralelo (1) backend Supabase, (2) frontend/tablero, (3) VS Remotion + dado 3D, (4) datos de facciones; un agente revisor verifica al final contra los criterios de aceptación. Modelos/esfuerzo: alto en arquitectura y sincronización, medio en UI repetitiva, bajo en textos. No inventes reglas: usa los datos del repo.
+
+## Contexto del repo (léelo primero)
+- `client/src/App.tsx` + `theme.css`: tablero actual Vigías de la Muerte (5 agentes, VP, daño/curar, checks Ya jugué/Reacción, fin de ronda manual, herido automático MOV −2" e Impacto +1, glosario desplegable, animaciones CSS ligeras). Es la referencia visual y de interacción: reutiliza su estética grimdark, retratos siempre visibles, botones grandes, contraste alto, móvil primero.
+- `PROMPT.md`, `PROMPT-KASRKIN.md`: hojas exactas de dos comandos. `CATALOGO-MODELOS-3D.md`: STL gratis por facción. `IDEAS-MULTIJUGADOR.md`: ideas completas. `referencias-vs/`: pantallas VS de referencia. `IMAGENES-OFICIALES.md`: PDF oficiales de 47 facciones.
+
+## Arquitectura (fija, no la cambies)
+- Supabase = todo el backend: Postgres + Realtime + Auth anónima. Cuenta/proyecto nuevo, free tier. Claves solo en `.env`, nunca en código. Entrega migración SQL completa + README de setup en 5 pasos.
+- Frontend: React + TypeScript + Vite, móvil primero, ligero (sin librerías pesadas; Three.js solo para dado y visor 3D). Deploy pensado para Vercel o workspace; no acoples a ninguno.
+- Sincronización: cada cambio se escribe en Postgres y se propaga por Realtime; al reconectar/desbloquear, relectura completa del estado (los eventos perdidos no vuelven solos). Prueba con modo avión en los criterios.
+
+## Funcionalidad (todo, en este orden de prioridad)
+1. **Salas 2-4 jugadores**: crear sala con código corto + QR escaneable por cámara (fallback código manual), unirse, comandos repetibles distinguidos por nombre/color, quinto rechazado como sala llena, modo espectador de solo lectura, revancha en un toque.
+2. **Perfiles**: nombre, foto de perfil, facción con icono original, pestaña de perfil propia y del rival con estadísticas, vidas y modelos de sus agentes.
+3. **Biblioteca de facciones**: elegir comando de las facciones con datos en el repo; hojas transcritas en tablas/pestañitas ajustadas al teléfono (nunca incrustar el PDF), glosario de reglas de armas desplegable, reglas del rival visibles en partida.
+4. **Partida en tiempo real**: VP con marcador compartido, daño/curar con botones e iconos (sin +/−), barra de heridas tocable, checks Ya jugué/Reacción, fin de ronda manual, herido/eliminado automáticos, deshacer último cambio sincronizado, historial automático sin clics extra (daño, eliminado, VP, ronda), log detallado de ataques opcional de 1-2 toques.
+5. **Turno claro**: banner "Turno de X", agente activo resaltado en todas las pantallas, destello verde (pling pling) + vibración opcional cuando te toca, temporizador suave opcional apagado por defecto.
+6. **Iniciativa con dado 3D** (Three.js): cada jugador lanza desde su pantalla, se ve rodar en todas, resultado sincronizado y justo (semilla del servidor).
+7. **Pantalla VS Remotion** como plantilla: entran foto, nombre, facción e icono de cada jugador; grimdark cara a cara, estructura de equipos para 3-4 jugadores (ver referencias-vs). Animación de choque tipo Street Fighter al enfrentar agentes.
+8. **Visor 3D de figurita**: rotación solo alrededor del eje Y hasta 180°, sin X ni Z; modelo pintado en Blender si el STL no tiene color, referencia oficial/fanart de alta calidad.
+9. **Animaciones de batalla ligeras** (CSS, <1 s, transform/opacity, respeta reduced-motion): herido, eliminado, daño/curación flotantes, checks, barrido de punto de inflexión, VP. También cuando el cambio viene de otro jugador.
+10. **Partidas guardadas**: marcador final, facciones, fecha, historial de rivalidad.
+
+## Reglas de código
+- TypeScript estricto, componentes pequeños, estado de partida en un solo store tipado; nada de `any` en datos de red.
+- RLS en Supabase: cada jugador edita solo su comando; lectura para la sala; espectador sin escritura.
+- Sin secretos en el repo, sin imágenes oficiales redistribuidas en público (repo privado, uso personal).
+- Accesibilidad: contraste ≥4.5:1, botones ≥44 px, texto nunca fuera de su bloque, verificado en móvil vertical y horizontal.
+
+## Criterios de aceptación (verifícalos tú antes de entregar)
+- [ ] Compila sin errores y corre en móvil.
+- [ ] Dos navegadores en la misma sala ven VP/daño/checks/ronda en tiempo real.
+- [ ] Modo avión 30 s y reconectar: el estado se re-lee completo y coincide.
+- [ ] QR y código manual unen a la sala; quinto jugador rechazado.
+- [ ] Dado 3D: mismo resultado en todas las pantallas.
+- [ ] VS se genera solo con nombre/foto/facción; visor 3D solo gira en Y ≤180°.
+- [ ] Herido aplica MOV −2" e Impacto +1 y revierte al curar; fin de ronda manual.
+- [ ] README con setup Supabase + `.env.example`.
+
+## Entrega
+Código completo en el repo, migración SQL, README, y lista corta de tweaks pendientes. Si algo no cabe en one-shot, déjalo funcionando en su versión mínima y anótalo, no lo dejes a medias roto.

@@ -84,7 +84,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "/operatives/angels-of-death/op-03.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-01.jpg",
         "weapons": [
           {
             "id": "aod-captain-w1",
@@ -149,7 +149,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 15,
         "baseMm": 32,
-        "portraitUrl": "/operatives/angels-of-death/op-01.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-02.jpg",
         "weapons": [
           {
             "id": "aod-assault-sgt-w1",
@@ -197,7 +197,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/angels-of-death/op-04.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-03.jpg",
         "weapons": [
           {
             "id": "aod-grenadier-w1",
@@ -259,7 +259,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 40,
-        "portraitUrl": "/operatives/angels-of-death/op-08.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-04.jpg",
         "weapons": [
           {
             "id": "aod-eliminator-w1",
@@ -320,7 +320,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 18,
         "baseMm": 40,
-        "portraitUrl": "/operatives/angels-of-death/op-09.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-05.jpg",
         "weapons": [
           {
             "id": "aod-heavy-gunner-w1",
@@ -368,7 +368,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/angels-of-death/op-10.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-06.jpg",
         "weapons": [
           {
             "id": "aod-intercessor-gunner-w1",
@@ -439,7 +439,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/angels-of-death/op-11.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-07.jpg",
         "weapons": [
           {
             "id": "aod-intercessor-warrior-w1",
@@ -484,7 +484,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/angels-of-death/op-05.jpg",
+        "portraitUrl": "/operatives/angels-of-death/op-08.jpg",
         "weapons": [
           {
             "id": "aod-assault-warrior-w1",
@@ -718,7 +718,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/battleclade/op-05.jpg",
+        "portraitUrl": "/operatives/battleclade/op-04.jpg",
         "weapons": [
           {
             "id": "bc-breacher-w1",
@@ -768,7 +768,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/battleclade/op-06.jpg",
+        "portraitUrl": "/operatives/battleclade/op-05.jpg",
         "weapons": [
           {
             "id": "bc-technomedic-w1",
@@ -805,7 +805,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "/operatives/battleclade/op-07.jpg",
+        "portraitUrl": "/operatives/battleclade/op-06.jpg",
         "weapons": [
           {
             "id": "bc-combat-servitor-w1",
@@ -868,7 +868,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/battleclade/op-11.jpg",
+        "portraitUrl": "/operatives/battleclade/op-07.jpg",
         "weapons": [
           {
             "id": "bc-gun-servitor-w1",
@@ -1111,7 +1111,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/blades-of-khaine/op-04.jpg",
         "weapons": [
           {
             "id": "bok-banshee-warrior-w1",
@@ -1161,7 +1161,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 9,
         "baseMm": 28,
-        "portraitUrl": "/operatives/blades-of-khaine/op-07.jpg",
+        "portraitUrl": "/operatives/blades-of-khaine/op-05.jpg",
         "weapons": [
           {
             "id": "bok-scorpion-exarch-w1",
@@ -1212,7 +1212,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/blades-of-khaine/op-08.jpg",
+        "portraitUrl": "/operatives/blades-of-khaine/op-06.jpg",
         "weapons": [
           {
             "id": "bok-scorpion-warrior-w1",
@@ -1394,7 +1394,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 16,
         "baseMm": 40,
-        "portraitUrl": "/operatives/blooded/op-07.jpg",
+        "portraitUrl": "/operatives/blooded/op-03.jpg",
         "weapons": [
           {
             "id": "bl-ogryn-w1",
@@ -1444,7 +1444,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "/operatives/blooded/op-15.jpg",
+        "portraitUrl": "/operatives/blooded/op-04.jpg",
         "weapons": [
           {
             "id": "bl-enforcer-w1",
@@ -1493,7 +1493,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/blooded/op-06.jpg",
+        "portraitUrl": "/operatives/blooded/op-05.jpg",
         "weapons": [
           {
             "id": "bl-sharpshooter-w1",
@@ -1532,7 +1532,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/blooded/op-09.jpg",
+        "portraitUrl": "/operatives/blooded/op-06.jpg",
         "weapons": [
           {
             "id": "bl-gunner-w1",
@@ -1607,7 +1607,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/blooded/op-13.jpg",
+        "portraitUrl": "/operatives/blooded/op-07.jpg",
         "weapons": [
           {
             "id": "bl-trench-sweeper-w1",
@@ -1654,7 +1654,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/blooded/op-05.jpg",
+        "portraitUrl": "/operatives/blooded/op-08.jpg",
         "weapons": [
           {
             "id": "bl-corpseman-w1",
@@ -1798,7 +1798,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 18,
         "baseMm": 50,
-        "portraitUrl": "/operatives/brood-brothers/op-05.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-02.jpg",
         "weapons": [
           {
             "id": "bb-patriarch-w1",
@@ -1837,7 +1837,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/brood-brothers/op-04.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-03.jpg",
         "weapons": [
           {
             "id": "bb-primus-w1",
@@ -1888,7 +1888,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "/operatives/brood-brothers/op-06.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-04.jpg",
         "weapons": [
           {
             "id": "bb-magus-w1",
@@ -1938,7 +1938,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/brood-brothers/op-09.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-05.jpg",
         "weapons": [
           {
             "id": "bb-gunner-w1",
@@ -2017,7 +2017,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/brood-brothers/op-14.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-06.jpg",
         "weapons": [
           {
             "id": "bb-sapper-w1",
@@ -2056,7 +2056,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/brood-brothers/op-15.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-07.jpg",
         "weapons": [
           {
             "id": "bb-sniper-w1",
@@ -2095,7 +2095,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/brood-brothers/op-12.jpg",
+        "portraitUrl": "/operatives/brood-brothers/op-08.jpg",
         "weapons": [
           {
             "id": "bb-knife-fighter-w1",
@@ -2296,7 +2296,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/canoptek-circle/op-04.jpg",
+        "portraitUrl": "/operatives/canoptek-circle/op-03.jpg",
         "weapons": [
           {
             "id": "canoptek-accelerator-w1",
@@ -2344,7 +2344,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/canoptek-circle/op-05.jpg",
+        "portraitUrl": "/operatives/canoptek-circle/op-04.jpg",
         "weapons": [
           {
             "id": "canoptek-reanimator-w1",
@@ -2392,7 +2392,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 9,
         "baseMm": 28,
-        "portraitUrl": "/operatives/canoptek-circle/op-07.jpg",
+        "portraitUrl": "/operatives/canoptek-circle/op-05.jpg",
         "weapons": [
           {
             "id": "canoptek-warrior-w1",
@@ -2625,7 +2625,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 8,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/celestian-insidiants/op-03.jpg",
         "weapons": [
           {
             "id": "celestian-censor-w1",
@@ -2675,7 +2675,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "/operatives/celestian-insidiants/op-05.jpg",
+        "portraitUrl": "/operatives/celestian-insidiants/op-04.jpg",
         "weapons": [
           {
             "id": "celestian-abjuror-w1",
@@ -2725,7 +2725,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 8,
         "baseMm": 32,
-        "portraitUrl": "/operatives/celestian-insidiants/op-07.jpg",
+        "portraitUrl": "/operatives/celestian-insidiants/op-05.jpg",
         "weapons": [
           {
             "id": "celestian-denuncia-w1",
@@ -2969,7 +2969,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/chaos-cult/op-07.jpg",
+        "portraitUrl": "/operatives/chaos-cult/op-04.jpg",
         "weapons": [
           {
             "id": "chaos-cult-blessed-blade-w1",
@@ -3007,7 +3007,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/chaos-cult/op-09.jpg",
+        "portraitUrl": "/operatives/chaos-cult/op-05.jpg",
         "weapons": [
           {
             "id": "chaos-cult-mindwitch-w1",
@@ -3270,7 +3270,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/corsair-voidscarred/op-07.jpg",
+        "portraitUrl": "/operatives/corsair-voidscarred/op-04.jpg",
         "weapons": [
           {
             "id": "corsair-gunner-w1",
@@ -3330,7 +3330,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/corsair-voidscarred/op-09.jpg",
+        "portraitUrl": "/operatives/corsair-voidscarred/op-05.jpg",
         "weapons": [
           {
             "id": "corsair-kurnite-hunter-w1",
@@ -3393,7 +3393,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/corsair-voidscarred/op-10.jpg",
+        "portraitUrl": "/operatives/corsair-voidscarred/op-06.jpg",
         "weapons": [
           {
             "id": "corsair-kurnathi-w1",
@@ -3431,7 +3431,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/corsair-voidscarred/op-11.jpg",
+        "portraitUrl": "/operatives/corsair-voidscarred/op-07.jpg",
         "weapons": [
           {
             "id": "corsair-soul-weaver-w1",
@@ -3481,7 +3481,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/corsair-voidscarred/op-14.jpg",
+        "portraitUrl": "/operatives/corsair-voidscarred/op-08.jpg",
         "weapons": [
           {
             "id": "corsair-way-seeker-w1",
@@ -3880,7 +3880,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/death-korps/op-07.jpg",
         "weapons": [
           {
             "id": "death-korps-gunner-w1",
@@ -3954,7 +3954,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/death-korps/op-18.jpg",
+        "portraitUrl": "/operatives/death-korps/op-08.jpg",
         "weapons": [
           {
             "id": "death-korps-trooper-w1",
@@ -4515,7 +4515,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-04.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-02.jpg",
         "weapons": [
           {
             "id": "castigator-w1",
@@ -4565,7 +4565,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-05.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-03.jpg",
         "weapons": [
           {
             "id": "chirurgant-w1",
@@ -4614,7 +4614,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-06.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-04.jpg",
         "weapons": [
           {
             "id": "malocator-w1",
@@ -4663,7 +4663,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-07.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-05.jpg",
         "weapons": [
           {
             "id": "marksman-w1",
@@ -4714,7 +4714,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-09.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-06.jpg",
         "weapons": [
           {
             "id": "gunner-w1",
@@ -4790,7 +4790,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-14.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-07.jpg",
         "weapons": [
           {
             "id": "subductor-w1",
@@ -4840,7 +4840,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/exaction-squad/op-15.jpg",
+        "portraitUrl": "/operatives/exaction-squad/op-08.jpg",
         "weapons": [
           {
             "id": "vigilant-w1",
@@ -5270,7 +5270,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/farstalker-kinband/op-04.jpg",
+        "portraitUrl": "/operatives/farstalker-kinband/op-03.jpg",
         "weapons": [
           {
             "id": "cut-skin-w1",
@@ -5308,7 +5308,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/farstalker-kinband/op-05.jpg",
+        "portraitUrl": "/operatives/farstalker-kinband/op-04.jpg",
         "weapons": [
           {
             "id": "hound-w1",
@@ -5345,7 +5345,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/farstalker-kinband/op-06.jpg",
+        "portraitUrl": "/operatives/farstalker-kinband/op-05.jpg",
         "weapons": [
           {
             "id": "long-sight-w1",
@@ -5395,7 +5395,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/farstalker-kinband/op-07.jpg",
+        "portraitUrl": "/operatives/farstalker-kinband/op-06.jpg",
         "weapons": [
           {
             "id": "pistolier-w1",
@@ -5443,7 +5443,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/farstalker-kinband/op-11.jpg",
+        "portraitUrl": "/operatives/farstalker-kinband/op-07.jpg",
         "weapons": [
           {
             "id": "heavy-gunner-w1",
@@ -5506,7 +5506,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/farstalker-kinband/op-13.jpg",
+        "portraitUrl": "/operatives/farstalker-kinband/op-08.jpg",
         "weapons": [
           {
             "id": "warrior-w1",
@@ -5610,7 +5610,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 11,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-01.jpg",
         "weapons": [
           {
             "id": "ironhorn-w1",
@@ -5660,7 +5660,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-03.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-02.jpg",
         "weapons": [
           {
             "id": "deathknell-w1",
@@ -5709,7 +5709,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-04.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-03.jpg",
         "weapons": [
           {
             "id": "fluxbray-w1",
@@ -5747,7 +5747,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-05.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-04.jpg",
         "weapons": [
           {
             "id": "gnarlscar-w1",
@@ -5797,7 +5797,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-06.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-05.jpg",
         "weapons": [
           {
             "id": "gorehorn-w1",
@@ -5835,7 +5835,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-09.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-06.jpg",
         "weapons": [
           {
             "id": "shaman-w1",
@@ -5873,7 +5873,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-10.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-07.jpg",
         "weapons": [
           {
             "id": "toxhorn-w1",
@@ -5936,7 +5936,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/fellgor-ravagers/op-11.jpg",
+        "portraitUrl": "/operatives/fellgor-ravagers/op-08.jpg",
         "weapons": [
           {
             "id": "vandal-w1",
@@ -6261,7 +6261,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 5,
         "baseMm": 25,
-        "portraitUrl": "/operatives/gellerpox-infected/op-08.jpg",
+        "portraitUrl": "/operatives/gellerpox-infected/op-06.jpg",
         "weapons": [
           {
             "id": "gellerpox-glitchling-w1",
@@ -6298,7 +6298,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 4,
         "baseMm": 25,
-        "portraitUrl": "/operatives/gellerpox-infected/op-12.jpg",
+        "portraitUrl": "/operatives/gellerpox-infected/op-07.jpg",
         "weapons": [
           {
             "id": "gellerpox-cursemite-w1",
@@ -6335,7 +6335,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 4,
         "baseMm": 25,
-        "portraitUrl": "/operatives/gellerpox-infected/op-17.jpg",
+        "portraitUrl": "/operatives/gellerpox-infected/op-08.jpg",
         "weapons": [
           {
             "id": "gellerpox-sludge-grub-w1",
@@ -6518,7 +6518,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/goremongers/op-05.jpg",
+        "portraitUrl": "/operatives/goremongers/op-03.jpg",
         "weapons": [
           {
             "id": "goremonger-impaler-w1",
@@ -6580,7 +6580,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/goremongers/op-08.jpg",
+        "portraitUrl": "/operatives/goremongers/op-04.jpg",
         "weapons": [
           {
             "id": "goremonger-inciter-w1",
@@ -6628,7 +6628,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/goremongers/op-09.jpg",
+        "portraitUrl": "/operatives/goremongers/op-05.jpg",
         "weapons": [
           {
             "id": "goremonger-skullclaimer-w1",
@@ -6678,7 +6678,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/goremongers/op-10.jpg",
+        "portraitUrl": "/operatives/goremongers/op-06.jpg",
         "weapons": [
           {
             "id": "goremonger-stalker-w1",
@@ -6716,7 +6716,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/goremongers/op-11.jpg",
+        "portraitUrl": "/operatives/goremongers/op-07.jpg",
         "weapons": [
           {
             "id": "goremonger-aspirant-w1",
@@ -6888,7 +6888,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hand-of-the-archon/op-03.jpg",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-02.jpg",
         "weapons": [
           {
             "id": "hota-agent-w1",
@@ -6935,7 +6935,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hand-of-the-archon/op-04.jpg",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-03.jpg",
         "weapons": [
           {
             "id": "hota-gunner-w1",
@@ -6995,7 +6995,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hand-of-the-archon/op-05.jpg",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-04.jpg",
         "weapons": [
           {
             "id": "hota-elixicant-w1",
@@ -7046,7 +7046,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hand-of-the-archon/op-06.jpg",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-05.jpg",
         "weapons": [
           {
             "id": "hota-crimson-duellist-w1",
@@ -7097,7 +7097,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-06.jpg",
         "weapons": [
           {
             "id": "hota-heavy-gunner-w1",
@@ -7159,7 +7159,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hand-of-the-archon/op-13.jpg",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-07.jpg",
         "weapons": [
           {
             "id": "hota-disciple-of-yaelindra-w1",
@@ -7198,7 +7198,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hand-of-the-archon/op-14.jpg",
+        "portraitUrl": "/operatives/hand-of-the-archon/op-08.jpg",
         "weapons": [
           {
             "id": "hota-skysplinter-assassin-w1",
@@ -7584,7 +7584,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/hearthkyn-salvagers/op-08.jpg",
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-07.jpg",
         "weapons": [
           {
             "id": "hearthkyn-lokatr-w1",
@@ -7621,7 +7621,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "/operatives/hearthkyn-salvagers/op-11.jpg",
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-08.jpg",
         "weapons": [
           {
             "id": "hearthkyn-gunner-w1",
@@ -8309,7 +8309,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 11,
         "baseMm": 32,
-        "portraitUrl": "/operatives/hierotek-circle/op-05.jpg",
+        "portraitUrl": "/operatives/hierotek-circle/op-04.jpg",
         "weapons": [
           {
             "id": "hierotek-immortal-despotek-w1",
@@ -8369,7 +8369,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 10,
         "baseMm": 32,
-        "portraitUrl": "/operatives/hierotek-circle/op-07.jpg",
+        "portraitUrl": "/operatives/hierotek-circle/op-05.jpg",
         "weapons": [
           {
             "id": "hierotek-immortal-guardian-w1",
@@ -8616,7 +8616,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 40,
-        "portraitUrl": "/operatives/hunter-clade/op-05.jpg",
+        "portraitUrl": "/operatives/hunter-clade/op-04.jpg",
         "weapons": [
           {
             "id": "hunter-infiltrator-warrior-w1",
@@ -8665,7 +8665,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 40,
-        "portraitUrl": "/operatives/hunter-clade/op-06.jpg",
+        "portraitUrl": "/operatives/hunter-clade/op-05.jpg",
         "weapons": [
           {
             "id": "hunter-ruststalker-warrior-w1",
@@ -8703,7 +8703,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hunter-clade/op-07.jpg",
+        "portraitUrl": "/operatives/hunter-clade/op-06.jpg",
         "weapons": [
           {
             "id": "hunter-ranger-diktat-w1",
@@ -8751,7 +8751,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hunter-clade/op-08.jpg",
+        "portraitUrl": "/operatives/hunter-clade/op-07.jpg",
         "weapons": [
           {
             "id": "hunter-ranger-gunner-w1",
@@ -8826,7 +8826,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/hunter-clade/op-13.jpg",
+        "portraitUrl": "/operatives/hunter-clade/op-08.jpg",
         "weapons": [
           {
             "id": "hunter-vanguard-surveyor-w1",
@@ -8920,7 +8920,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 9,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-04.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-01.jpg",
         "weapons": [
           {
             "id": "breachers-sergeant-at-arms-w1",
@@ -8992,7 +8992,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-05.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-02.jpg",
         "weapons": [
           {
             "id": "breachers-armsman-w1",
@@ -9039,7 +9039,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-06.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-03.jpg",
         "weapons": [
           {
             "id": "breachers-axejack-w1",
@@ -9088,7 +9088,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 11,
         "baseMm": 28,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-07.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-04.jpg",
         "weapons": [
           {
             "id": "breachers-endurant-w1",
@@ -9138,7 +9138,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-09.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-05.jpg",
         "weapons": [
           {
             "id": "breachers-grenadier-w1",
@@ -9200,7 +9200,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-12.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-06.jpg",
         "weapons": [
           {
             "id": "breachers-gunner-w1",
@@ -9265,7 +9265,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-14.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-07.jpg",
         "weapons": [
           {
             "id": "breachers-hatchcutter-w1",
@@ -9315,7 +9315,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/imperial-navy-breachers/op-16.jpg",
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-08.jpg",
         "weapons": [
           {
             "id": "breachers-void-jammer-w1",
@@ -9505,7 +9505,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/inquisitorial-agents/op-04.jpg",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-03.jpg",
         "weapons": [
           {
             "id": "inquisitorial-questkeeper-w1",
@@ -9543,7 +9543,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 9,
         "baseMm": 25,
-        "portraitUrl": "/operatives/inquisitorial-agents/op-05.jpg",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-04.jpg",
         "weapons": [
           {
             "id": "inquisitorial-death-world-veteran-w1",
@@ -9592,7 +9592,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/inquisitorial-agents/op-07.jpg",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-05.jpg",
         "weapons": [
           {
             "id": "inquisitorial-hexorcist-w1",
@@ -9639,7 +9639,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/inquisitorial-agents/op-09.jpg",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-06.jpg",
         "weapons": [
           {
             "id": "inquisitorial-penal-legionnaire-w1",
@@ -9688,7 +9688,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/inquisitorial-agents/op-10.jpg",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-07.jpg",
         "weapons": [
           {
             "id": "inquisitorial-pistolier-w1",
@@ -9750,7 +9750,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 11,
         "baseMm": 32,
-        "portraitUrl": "/operatives/inquisitorial-agents/op-12.jpg",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-08.jpg",
         "weapons": [
           {
             "id": "inquisitorial-gun-servitor-w1",
@@ -10601,7 +10601,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/legionaries/op-14.jpg",
+        "portraitUrl": "/operatives/legionaries/op-08.jpg",
         "weapons": [
           {
             "id": "legionaries-warrior-w1",
@@ -11147,7 +11147,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nemesis-claw/op-03.jpg",
         "weapons": [
           {
             "id": "nemesis-claw-ventrilokar-w1",
@@ -11282,7 +11282,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/nemesis-claw/op-07.jpg",
+        "portraitUrl": "/operatives/nemesis-claw/op-06.jpg",
         "weapons": [
           {
             "id": "nemesis-claw-heavy-gunner-w1",
@@ -11343,7 +11343,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/nemesis-claw/op-09.jpg",
+        "portraitUrl": "/operatives/nemesis-claw/op-07.jpg",
         "weapons": [
           {
             "id": "nemesis-claw-screecher-w1",
@@ -11381,7 +11381,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/nemesis-claw/op-10.jpg",
+        "portraitUrl": "/operatives/nemesis-claw/op-08.jpg",
         "weapons": [
           {
             "id": "nemesis-claw-warrior-w1",
@@ -11538,7 +11538,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-03.jpg",
+        "portraitUrl": "/operatives/novitiates/op-02.jpg",
         "weapons": [
           {
             "id": "novitiates-militant-w1",
@@ -11595,7 +11595,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-04.jpg",
+        "portraitUrl": "/operatives/novitiates/op-03.jpg",
         "weapons": [
           {
             "id": "novitiates-dialogus-w1",
@@ -11644,7 +11644,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-05.jpg",
+        "portraitUrl": "/operatives/novitiates/op-04.jpg",
         "weapons": [
           {
             "id": "novitiates-duellist-w1",
@@ -11694,7 +11694,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-07.jpg",
+        "portraitUrl": "/operatives/novitiates/op-05.jpg",
         "weapons": [
           {
             "id": "novitiates-hospitaller-w1",
@@ -11743,7 +11743,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-08.jpg",
+        "portraitUrl": "/operatives/novitiates/op-06.jpg",
         "weapons": [
           {
             "id": "novitiates-penitent-w1",
@@ -11793,7 +11793,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-11.jpg",
+        "portraitUrl": "/operatives/novitiates/op-07.jpg",
         "weapons": [
           {
             "id": "novitiates-purgatus-w1",
@@ -11842,7 +11842,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "/operatives/novitiates/op-12.jpg",
+        "portraitUrl": "/operatives/novitiates/op-08.jpg",
         "weapons": [
           {
             "id": "novitiates-condemnor-w1",
@@ -12074,7 +12074,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/pathfinders/op-05.jpg",
+        "portraitUrl": "/operatives/pathfinders/op-04.jpg",
         "weapons": [
           {
             "id": "pathfinders-marksman-w1",
@@ -12125,7 +12125,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/pathfinders/op-07.jpg",
+        "portraitUrl": "/operatives/pathfinders/op-05.jpg",
         "weapons": [
           {
             "id": "pathfinders-weapons-expert-w1",
@@ -12379,7 +12379,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/phobos-strike-team/op-05.jpg",
+        "portraitUrl": "/operatives/phobos-strike-team/op-04.jpg",
         "weapons": [
           {
             "id": "infiltrator-helix-adept-w1",
@@ -12426,7 +12426,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/phobos-strike-team/op-06.jpg",
+        "portraitUrl": "/operatives/phobos-strike-team/op-05.jpg",
         "weapons": [
           {
             "id": "infiltrator-saboteur-w1",
@@ -12487,7 +12487,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/phobos-strike-team/op-07.jpg",
+        "portraitUrl": "/operatives/phobos-strike-team/op-06.jpg",
         "weapons": [
           {
             "id": "infiltrator-veteran-w1",
@@ -12537,7 +12537,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/phobos-strike-team/op-10.jpg",
+        "portraitUrl": "/operatives/phobos-strike-team/op-07.jpg",
         "weapons": [
           {
             "id": "incursor-marksman-w1",
@@ -12585,7 +12585,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/phobos-strike-team/op-11.jpg",
+        "portraitUrl": "/operatives/phobos-strike-team/op-08.jpg",
         "weapons": [
           {
             "id": "incursor-minelayer-w1",
@@ -12884,7 +12884,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/plague-marines/op-02.jpg",
+        "portraitUrl": "/operatives/plague-marines/op-05.jpg",
         "weapons": [
           {
             "id": "malignant-plaguecaster-w1",
@@ -13648,7 +13648,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/sanctifiers/op-06.jpg",
+        "portraitUrl": "/operatives/sanctifiers/op-03.jpg",
         "weapons": [
           {
             "id": "death-cult-assassin-w1",
@@ -13698,7 +13698,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/sanctifiers/op-07.jpg",
+        "portraitUrl": "/operatives/sanctifiers/op-04.jpg",
         "weapons": [
           {
             "id": "drill-abbot-w1",
@@ -13736,7 +13736,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/sanctifiers/op-08.jpg",
+        "portraitUrl": "/operatives/sanctifiers/op-05.jpg",
         "weapons": [
           {
             "id": "miraculist-w1",
@@ -13786,7 +13786,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/sanctifiers/op-09.jpg",
+        "portraitUrl": "/operatives/sanctifiers/op-06.jpg",
         "weapons": [
           {
             "id": "missionary-w1",
@@ -13849,7 +13849,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/sanctifiers/op-14.jpg",
+        "portraitUrl": "/operatives/sanctifiers/op-07.jpg",
         "weapons": [
           {
             "id": "persecutor-w1",
@@ -13900,7 +13900,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/sanctifiers/op-16.jpg",
+        "portraitUrl": "/operatives/sanctifiers/op-08.jpg",
         "weapons": [
           {
             "id": "salvationist-w1",
@@ -14141,7 +14141,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 28,
-        "portraitUrl": "/operatives/scout-squad/op-06.jpg",
+        "portraitUrl": "/operatives/scout-squad/op-03.jpg",
         "weapons": [
           {
             "id": "hunter-w1",
@@ -14190,7 +14190,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 28,
-        "portraitUrl": "/operatives/scout-squad/op-07.jpg",
+        "portraitUrl": "/operatives/scout-squad/op-04.jpg",
         "weapons": [
           {
             "id": "sniper-w1",
@@ -14251,7 +14251,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 28,
-        "portraitUrl": "/operatives/scout-squad/op-08.jpg",
+        "portraitUrl": "/operatives/scout-squad/op-05.jpg",
         "weapons": [
           {
             "id": "tracker-w1",
@@ -14296,7 +14296,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 10,
         "baseMm": 28,
-        "portraitUrl": "/operatives/scout-squad/op-09.jpg",
+        "portraitUrl": "/operatives/scout-squad/op-06.jpg",
         "weapons": [
           {
             "id": "warrior-w1",
@@ -14785,7 +14785,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/spectre-squad/op-10.jpg",
+        "portraitUrl": "/operatives/spectre-squad/op-08.jpg",
         "weapons": [
           {
             "id": "trooper-w1",
@@ -15384,7 +15384,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 9,
         "baseMm": 28,
-        "portraitUrl": "/operatives/vespid-stingwings/op-01.jpg",
+        "portraitUrl": "/operatives/vespid-stingwings/op-05.jpg",
         "weapons": [
           {
             "id": "warrior-w1",
@@ -15627,7 +15627,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/void-dancer-troupe/op-05.jpg",
+        "portraitUrl": "/operatives/void-dancer-troupe/op-04.jpg",
         "weapons": [
           {
             "id": "player-caress-w1",
@@ -15678,7 +15678,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/void-dancer-troupe/op-07.jpg",
+        "portraitUrl": "/operatives/void-dancer-troupe/op-05.jpg",
         "weapons": [
           {
             "id": "player-neuro-w1",
@@ -15729,7 +15729,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 25,
-        "portraitUrl": "/operatives/void-dancer-troupe/op-09.jpg",
+        "portraitUrl": "/operatives/void-dancer-troupe/op-06.jpg",
         "weapons": [
           {
             "id": "shadowseer-w1",
@@ -16390,7 +16390,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 13,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wolf-scouts/op-05.jpg",
+        "portraitUrl": "/operatives/wolf-scouts/op-04.jpg",
         "weapons": [
           {
             "id": "wolf-scouts-ojogelido-w1",
@@ -16438,7 +16438,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 13,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wolf-scouts/op-06.jpg",
+        "portraitUrl": "/operatives/wolf-scouts/op-05.jpg",
         "weapons": [
           {
             "id": "wolf-scouts-artillero-w1",
@@ -16499,7 +16499,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 13,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wolf-scouts/op-07.jpg",
+        "portraitUrl": "/operatives/wolf-scouts/op-06.jpg",
         "weapons": [
           {
             "id": "wolf-scouts-maestro-trampas-w1",
@@ -16560,7 +16560,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 13,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wolf-scouts/op-08.jpg",
+        "portraitUrl": "/operatives/wolf-scouts/op-07.jpg",
         "weapons": [
           {
             "id": "wolf-scouts-sacerdote-runico-w1",
@@ -16610,7 +16610,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 13,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wolf-scouts/op-09.jpg",
+        "portraitUrl": "/operatives/wolf-scouts/op-08.jpg",
         "weapons": [
           {
             "id": "wolf-scouts-cazador-w1",
@@ -16791,7 +16791,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 14,
         "baseMm": 40,
-        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "portraitUrl": "/operatives/wrecka-krew/op-03.jpg",
         "weapons": [
           {
             "id": "wrecka-krew-nob-jefe-w1",
@@ -16841,7 +16841,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wrecka-krew/op-01.jpg",
+        "portraitUrl": "/operatives/wrecka-krew/op-04.jpg",
         "weapons": [
           {
             "id": "wrecka-krew-krusha-w1",
@@ -16880,7 +16880,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "portraitUrl": "/operatives/wrecka-krew/op-05.jpg",
         "weapons": [
           {
             "id": "wrecka-krew-artillero-kazatanques-w1",
@@ -16940,7 +16940,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "portraitUrl": "/operatives/wrecka-krew/op-06.jpg",
         "weapons": [
           {
             "id": "wrecka-krew-kohetero-kazatanques-w1",
@@ -17002,7 +17002,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 5,
         "baseMm": 25,
-        "portraitUrl": "/operatives/wrecka-krew/op-01.jpg",
+        "portraitUrl": "/operatives/wrecka-krew/op-07.jpg",
         "weapons": [
           {
             "id": "wrecka-krew-garrapato-bomba-w1",
@@ -17275,7 +17275,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "/operatives/wyrmblade/op-06.jpg",
+        "portraitUrl": "/operatives/wyrmblade/op-04.jpg",
         "weapons": [
           {
             "id": "wyrmblade-neofito-portaicono-w1",
@@ -17320,7 +17320,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wyrmblade/op-07.jpg",
+        "portraitUrl": "/operatives/wyrmblade/op-05.jpg",
         "weapons": [
           {
             "id": "wyrmblade-sanctus-francotirador-w1",
@@ -17379,7 +17379,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "/operatives/wyrmblade/op-08.jpg",
+        "portraitUrl": "/operatives/wyrmblade/op-06.jpg",
         "weapons": [
           {
             "id": "wyrmblade-sanctus-garra-w1",
@@ -17706,7 +17706,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-06.jpg",
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-05.jpg",
         "weapons": [
           {
             "id": "xv26-liberator-w1",
@@ -17770,7 +17770,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-08.jpg",
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-06.jpg",
         "weapons": [
           {
             "id": "xv26-lodestar-w1",

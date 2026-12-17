@@ -44,27 +44,6 @@ function decodeBase64File(srcPath, destPath) {
   return true;
 }
 
-// Recortes sin figura completa (letreros, fondo vacío o piezas sueltas).
-const RECORTES_DEFECTUOSOS = new Set([
-  "blades-of-khaine/op-04",
-  "brood-brothers/op-07", "brood-brothers/op-10",
-  "celestian-insidiants/op-03",
-  "corsair-voidscarred/op-05",
-  "death-korps/op-08",
-  "exaction-squad/op-10", "exaction-squad/op-12",
-  "farstalker-kinband/op-09",
-  "fellgor-ravagers/op-01", "fellgor-ravagers/op-02",
-  "hand-of-the-archon/op-02", "hand-of-the-archon/op-07", "hand-of-the-archon/op-09", "hand-of-the-archon/op-11",
-  "imperial-navy-breachers/op-11",
-  "legionaries/op-11", "legionaries/op-12",
-  "nemesis-claw/op-03", "nemesis-claw/op-06",
-  "pathfinders/op-04",
-  "phobos-strike-team/op-04", "phobos-strike-team/op-08",
-  "scout-squad/op-05", "scout-squad/op-10",
-  "void-dancer-troupe/op-04", "void-dancer-troupe/op-06", "void-dancer-troupe/op-08",
-  "wolf-scouts/op-04",
-]);
-
 function main() {
   const start = performance.now();
   let decodedCount = 0;
@@ -116,9 +95,7 @@ function main() {
         } else {
           skippedCount += 1;
         }
-        if (!RECORTES_DEFECTUOSOS.has(`${slug}/${outName.slice(0, -4)}`)) {
-          urls.push(`/operatives/${slug}/${outName}`);
-        }
+        urls.push(`/operatives/${slug}/${outName}`);
       }
       manifest[slug] = urls;
     }

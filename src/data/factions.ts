@@ -504,7 +504,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-03.jpg", 2),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-02.jpg", 1),
     model3dHint: "kasrkin-trooper",
     weapons: [
       {
@@ -547,7 +547,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-04.jpg", 3),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-03.jpg", 2),
     model3dHint: "kasrkin-medic",
     weapons: [
       {
@@ -596,7 +596,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-05.jpg", 4),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-04.jpg", 3),
     model3dHint: "kasrkin-demotemplate",
     weapons: [
       {
@@ -649,7 +649,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-06.jpg", 5),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-05.jpg", 4),
     model3dHint: "kasrkin-gunner",
     weapons: [
       {
@@ -762,7 +762,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-10.jpg", 9),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-06.jpg", 5),
     model3dHint: "kasrkin-recon",
     weapons: [
       {
@@ -811,7 +811,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-11.jpg", 10),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-07.jpg", 6),
     model3dHint: "kasrkin-sharpshooter",
     weapons: [
       {
@@ -879,7 +879,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-12.jpg", 11),
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-08.jpg", 7),
     model3dHint: "kasrkin-vox",
     weapons: [
       {

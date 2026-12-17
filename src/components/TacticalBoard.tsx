@@ -15,19 +15,19 @@ import {
   History,
   Link2,
   LogOut,
+  Minus,
   Pause,
   Play,
+  Plus,
   QrCode,
   RefreshCw,
   RotateCcw,
   ScrollText,
   Shield,
-  Sparkles,
   Swords,
   Timer,
   Trophy,
   Undo2,
-  Users,
   Volume2,
   VolumeX,
   Wifi,
@@ -91,17 +91,17 @@ const LOG_KIND_META: Record<
   ActionLogEntry["kind"],
   { label: string; colorClass: string }
 > = {
-  damage: { label: "Daño", colorClass: "text-[var(--danger-text)] border-[var(--danger)]" },
-  heal: { label: "Curación", colorClass: "text-[var(--life)] border-[var(--heal)]" },
-  incapacitated: { label: "Eliminado", colorClass: "text-[var(--danger-text)] border-[var(--danger)]" },
-  vp: { label: "PV", colorClass: "text-[var(--amber)] border-[var(--amber)]" },
-  cp: { label: "PM", colorClass: "text-[var(--accent-text)] border-[var(--accent)]" },
-  round: { label: "Ronda", colorClass: "text-[var(--amber)] border-[var(--border)]" },
-  action: { label: "Acción", colorClass: "text-[var(--text)] border-[var(--border)]" },
-  combat: { label: "Combate", colorClass: "text-[var(--accent-text)] border-[var(--accent)]" },
-  initiative: { label: "Iniciativa", colorClass: "text-[var(--amber)] border-[var(--amber)]" },
-  reaction: { label: "Reacción", colorClass: "text-[var(--life)] border-[var(--life)]" },
-  system: { label: "Sistema", colorClass: "text-[var(--dim)] border-[var(--border)]" },
+  damage: { label: "Daño", colorClass: "text-[var(--danger-text)]" },
+  heal: { label: "Curación", colorClass: "text-[var(--life)]" },
+  incapacitated: { label: "Eliminado", colorClass: "text-[var(--danger-text)]" },
+  vp: { label: "PV", colorClass: "text-[var(--amber)]" },
+  cp: { label: "PM", colorClass: "text-[var(--text)]" },
+  round: { label: "Ronda", colorClass: "text-[var(--text)]" },
+  action: { label: "Acción", colorClass: "text-[var(--text)]" },
+  combat: { label: "Combate", colorClass: "text-[var(--accent-text)]" },
+  initiative: { label: "Iniciativa", colorClass: "text-[var(--text)]" },
+  reaction: { label: "Reacción", colorClass: "text-[var(--life)]" },
+  system: { label: "Sistema", colorClass: "text-[var(--dim)]" },
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -286,6 +286,45 @@ function FactionMiniBadge({
   );
 }
 
+function ScoreStepper({
+  label,
+  decLabel,
+  incLabel,
+  decDisabled,
+  incDisabled,
+  onDec,
+  onInc,
+  children,
+}: {
+  label: string;
+  decLabel: string;
+  incLabel: string;
+  decDisabled: boolean;
+  incDisabled: boolean;
+  onDec: () => void;
+  onInc: () => void;
+  children: React.ReactNode;
+}) {
+  const stepClass =
+    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded border border-[var(--border)] text-[var(--text)] hover:border-[var(--text)] disabled:opacity-35";
+  return (
+    <div className="flex items-center justify-between gap-3 px-3 py-1.5">
+      <span className="min-w-0 text-sm text-[var(--dim)]">{label}</span>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <button type="button" aria-label={decLabel} disabled={decDisabled} onClick={onDec} className={stepClass}>
+          <Minus aria-hidden="true" className="h-4 w-4" />
+        </button>
+        <span className="font-sheet min-w-[3.25rem] text-center text-2xl font-bold tabular-nums text-[var(--text)]">
+          {children}
+        </span>
+        <button type="button" aria-label={incLabel} disabled={incDisabled} onClick={onInc} className={stepClass}>
+          <Plus aria-hidden="true" className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function TacticalBoard({
   snapshot,
   currentPlayerId,
@@ -336,7 +375,7 @@ export function TacticalBoard({
   const [activeTab, setActiveTab] = useState<MainTab>("command");
   const [moreOpen, setMoreOpen] = useState(false);
   const [openScoreId, setOpenScoreId] = useState<string | null>(null);
-  const [logView, setLogView] = useState<"rules" | "log">("rules");
+  const [logView, setLogView] = useState<"rules" | "log">("log");
   const [selectedRivalId, setSelectedRivalId] = useState<string>(
     rivals[0]?.id ?? "",
   );
@@ -371,7 +410,10 @@ export function TacticalBoard({
   const [logKindFilter, setLogKindFilter] = useState<"all" | ActionLogEntry["kind"]>(
     "all",
   );
-  const [confirmEndOpen, setConfirmEndOpen] = useState(false);
+  const [confirmKind, setConfirmKind] = useState<"endTp" | "finish" | "leave" | null>(null);
+  const [undoNotice, setUndoNotice] = useState<string | null>(null);
+  const [summaryHidden, setSummaryHidden] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   const [turnFlashActive, setTurnFlashActive] = useState(false);
   const [turnSoundEnabled, setTurnSoundEnabled] = useState(true);
@@ -395,21 +437,30 @@ export function TacticalBoard({
   const lastRoundFxTsRef = useRef<number>(0);
   const lastVpFxTsRef = useRef<number>(0);
 
+  const closeConfirm = () => {
+    setConfirmKind(null);
+    moreButtonRef.current?.focus();
+  };
+
   useEffect(() => {
-    if (!qrModalOpen && !initiativeModalOpen && !confirmEndOpen) return;
+    if (!qrModalOpen && !initiativeModalOpen && !confirmKind && !moreOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (confirmEndOpen) {
-        setConfirmEndOpen(false);
+      if (confirmKind) {
+        setConfirmKind(null);
+        moreButtonRef.current?.focus();
       } else if (initiativeModalOpen) {
         setInitiativeModalOpen(false);
       } else if (qrModalOpen) {
         setQrModalOpen(false);
+      } else if (moreOpen) {
+        setMoreOpen(false);
+        moreButtonRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [qrModalOpen, initiativeModalOpen, confirmEndOpen]);
+  }, [qrModalOpen, initiativeModalOpen, confirmKind, moreOpen]);
 
   useEffect(() => {
     if (rivals.length === 0) return;
@@ -433,6 +484,16 @@ export function TacticalBoard({
     const t = window.setTimeout(() => setTurnFlashActive(false), 900);
     return () => window.clearTimeout(t);
   }, [turnFlashActive]);
+
+  useEffect(() => {
+    if (!undoNotice) return;
+    const t = window.setTimeout(() => setUndoNotice(null), 3500);
+    return () => window.clearTimeout(t);
+  }, [undoNotice]);
+
+  useEffect(() => {
+    if (room.status !== "finished") setSummaryHidden(false);
+  }, [room.status]);
 
   useEffect(() => {
     if (!roundSweepRound) return;
@@ -604,6 +665,19 @@ export function TacticalBoard({
     ? factionsById[activePlayerObj.factionId]
     : undefined;
   const isMyTurn = !isSpectator && room.activePlayerId === currentPlayerId;
+  const nextTurnPlayer = useMemo(() => {
+    if (activePlayers.length < 2) return null;
+    const idx = activePlayers.findIndex((p) => p.id === room.activePlayerId);
+    return activePlayers[idx >= 0 ? (idx + 1) % activePlayers.length : 0] ?? null;
+  }, [activePlayers, room.activePlayerId]);
+  // Con el turno en manos de otro, pasar el turno equivale a tomarlo cuando el siguiente eres tú.
+  const takesTurn = !isMyTurn && Boolean(activePlayerObj) && nextTurnPlayer?.id === currentPlayerId;
+  const primaryIsEndTp = canEdit && (allStandingActivated || activePlayers.length < 2);
+  // La acción principal de la barra sigue a la fase: en estrategia se pasa a tiroteo, no de turno.
+  const primaryAction: "phase" | "endTp" | "pass" =
+    canEdit && room.phase === "strategy" ? "phase" : primaryIsEndTp ? "endTp" : "pass";
+  // Deshacer revierte el último cambio propio; solo se ofrece si el último cambio de la sala es tuyo.
+  const canUndo = !isSpectator && lastUndo?.playerId === currentPlayerId;
 
   const selectedRival = useMemo(
     () => rivals.find((r) => r.id === selectedRivalId) ?? rivals[0] ?? null,
@@ -668,6 +742,21 @@ export function TacticalBoard({
     [activePlayers],
   );
 
+  const finalHeadline = (() => {
+    if (team2v2Totals) {
+      if (team2v2Totals.vpA === team2v2Totals.vpB) return `Empate a ${team2v2Totals.vpA} PV`;
+      return team2v2Totals.vpA > team2v2Totals.vpB
+        ? `Gana el equipo A (${team2v2Totals.namesA})`
+        : `Gana el equipo B (${team2v2Totals.namesB})`;
+    }
+    const [first, second] = standingsSorted;
+    if (!first) return "Partida terminada";
+    if (second && second.victoryPoints === first.victoryPoints) {
+      return `Empate a ${first.victoryPoints} PV`;
+    }
+    return first.id === currentPlayerId ? "Has ganado" : `Gana ${first.displayName}`;
+  })();
+
   const runBackendAction = async (fn: () => Promise<RoomSnapshot>) => {
     setActionError(null);
     setBusyAction(true);
@@ -722,11 +811,19 @@ export function TacticalBoard({
     );
   };
 
-  const handleUndo = () => {
-    if (isSpectator) return;
-    void runBackendAction(() =>
-      backend.undoLastChange(room.code, currentPlayerId),
-    );
+  const handleUndo = async () => {
+    if (!canUndo || !lastUndo) return;
+    const label = lastUndo.label;
+    setActionError(null);
+    setBusyAction(true);
+    try {
+      onSnapshotChange(await backend.undoLastChange(room.code, currentPlayerId));
+      setUndoNotice(`Deshecho: ${label}`);
+    } catch (err: unknown) {
+      setActionError(err instanceof Error ? err.message : "Error de sincronización.");
+    } finally {
+      setBusyAction(false);
+    }
   };
 
   const handleAdjustVp = (player: PlayerRecord, delta: number) => {
@@ -1096,7 +1193,7 @@ export function TacticalBoard({
 
   const handleFinishMatch = () => {
     if (isSpectator) return;
-    setConfirmEndOpen(false);
+    setConfirmKind(null);
     void runBackendAction(() =>
       backend.updateRoom(room.code, {
         actorPlayerId: currentPlayerId,
@@ -1158,7 +1255,7 @@ export function TacticalBoard({
     : undefined;
 
   return (
-    <div className="relative min-h-[100dvh] bg-[var(--bg)] pb-28 text-[var(--text)] [@media(max-height:500px)]:pb-4">
+    <div className="relative min-h-[100dvh] bg-[var(--bg)] pb-28 text-[var(--text)]">
       {turnFlashActive ? (
         <div
           aria-hidden="true"
@@ -1180,267 +1277,128 @@ export function TacticalBoard({
         </div>
       ) : null}
 
-      {/* Tactical Header */}
-      <header className="border-b border-[var(--border)] bg-[#0c0a09]/95 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2.5 px-3 py-2.5 sm:px-5">
-          {/* Row 1: Room code, connection, rules badge, exit */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setQrModalOpen(true)}
-                aria-label={`Invitar a la sala ${room.code} con código QR`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-left hover:border-[var(--accent)]"
+      {/* Cabecera fija: de quién es el turno y las pestañas, visibles a cualquier altura de scroll */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg)]">
+        {/* En horizontal (poca altura) turno y pestañas comparten una sola fila */}
+        <div className="mx-auto w-full max-w-6xl px-3 sm:px-5 [@media(max-height:500px)]:flex [@media(max-height:500px)]:items-end [@media(max-height:500px)]:gap-4">
+          <div className="flex min-h-[56px] items-center gap-3 py-1.5 [@media(max-height:500px)]:min-h-[48px] [@media(max-height:500px)]:min-w-0 [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:self-center">
+            <span
+              aria-hidden="true"
+              className="h-9 w-1 shrink-0 rounded-full"
+              style={{ backgroundColor: activePlayerObj?.colorHex ?? "var(--border)" }}
+            />
+            <div role="status" aria-live="polite" className="min-w-0 flex-1">
+              <p
+                className={`font-sheet break-words text-xl font-bold leading-tight ${
+                  isMyTurn ? "text-[var(--life)]" : "text-[var(--text)]"
+                }`}
               >
-                <QrCode className="h-4 w-4 text-[var(--accent-text)]" />
-                <span className="font-sheet tabular-nums text-base font-black tracking-[0.16em] text-[var(--text)]">
-                  {room.code}
-                </span>
-                <span className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--dim)]">
-                  QR
-                </span>
-              </button>
+                {room.status === "finished"
+                  ? "Partida terminada"
+                  : isMyTurn
+                    ? "Te toca"
+                    : activePlayerObj
+                      ? `Turno de ${activePlayerObj.displayName}`
+                      : "Turno sin asignar"}
+              </p>
+              <p className="text-sm text-[var(--dim)] tabular-nums">
+                Punto de inflexión {room.round} de 4 ·{" "}
+                {room.phase === "strategy" ? "Estrategia" : "Tiroteo"}
+              </p>
+            </div>
 
+            {connectionState !== "connected" ? (
               <span
                 role="status"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold"
+                className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold ${connectionBadge.textClass}`}
               >
-                <span
+                <connectionBadge.Icon
                   aria-hidden="true"
-                  className={`h-2 w-2 rounded-full ${connectionBadge.dotClass} ${
-                    connectionState === "reconnecting" && !prefersReducedMotion
-                      ? "animate-pulse"
-                      : ""
+                  className={`h-4 w-4 ${
+                    connectionState === "reconnecting" && !prefersReducedMotion ? "animate-spin" : ""
                   }`}
                 />
-                <span className={connectionBadge.textClass}>
-                  {connectionBadge.label}
-                </span>
+                {connectionState === "reconnecting" ? "Reconectando" : "Sin conexión"}
               </span>
+            ) : null}
 
+            {timerEnabled ? (
               <button
                 type="button"
-                onClick={() => onOpenHistory("rules")}
-                className="hidden min-h-[44px] items-center gap-1.5 sm:inline-flex rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--dim)] hover:border-[var(--amber)] hover:text-[var(--text)]"
+                onClick={() => setTimerRunning((r) => !r)}
+                aria-label={`${formatTimerClock(timerRemaining)} de temporizador. ${
+                  timerRunning ? "Pausar" : "Reanudar"
+                }`}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded border border-[var(--border)] px-2.5 font-sheet text-lg font-bold tabular-nums ${
+                  timerRemaining === 0 ? "text-[var(--amber)]" : "text-[var(--text)]"
+                }`}
               >
-                <Sparkles className="h-3.5 w-3.5 text-[var(--amber)]" />
-                <span>
-                  Reglas actualizadas a{" "}
-                  <strong className="text-[var(--text)]">
-                    {rulesVersion.version || room.rulesVersion}
-                  </strong>
-                </span>
-                {rulesVersion.pendingReviewCount > 0 ? (
-                  <span className="tabular-nums rounded-full bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-black text-[#070606]">
-                    {rulesVersion.pendingReviewCount}
-                  </span>
-                ) : null}
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setTurnSoundEnabled((prev) => !prev)}
-                aria-label={
-                  turnSoundEnabled
-                    ? "Silenciar aviso de turno"
-                    : "Activar aviso sonoro de turno"
-                }
-                aria-pressed={turnSoundEnabled}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:border-[var(--accent)] hover:text-[var(--text)]"
-              >
-                {turnSoundEnabled ? (
-                  <Volume2 className="h-4 w-4 text-[var(--life)]" />
+                {timerRunning ? (
+                  <Pause aria-hidden="true" className="h-4 w-4" />
                 ) : (
-                  <VolumeX className="h-4 w-4" />
+                  <Play aria-hidden="true" className="h-4 w-4" />
                 )}
+                {formatTimerClock(timerRemaining)}
               </button>
-
-              <button
-                type="button"
-                onClick={onLeaveRoom}
-                aria-label="Salir de la sala"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--danger-text)] hover:border-[var(--danger)]"
-              >
-                <LogOut className="h-4 w-4" />
-                <span className="hidden sm:inline">Salir</span>
-              </button>
-            </div>
+            ) : null}
           </div>
 
-          {/* Row 2: Turn Banner + Soft Optional Timer */}
           <div
-            className={`flex flex-wrap items-center justify-between gap-2.5 rounded border px-3 py-2 transition-colors ${
-              isMyTurn
-                ? "border-[var(--life)] bg-[#112214]"
-                : "border-[var(--border)] bg-[var(--surface)]"
-            }`}
+            role="tablist"
+            aria-label="Secciones del tablero"
+            className="-mb-px grid grid-cols-3 [@media(max-height:500px)]:w-[26rem] [@media(max-height:500px)]:shrink-0"
           >
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="h-8 w-1.5 shrink-0 rounded-full"
-                style={{
-                  backgroundColor:
-                    activePlayerObj?.colorHex ?? "var(--accent)",
+            {(
+              [
+                ["command", isSpectator ? "Comandos" : "Mi comando"],
+                ["rivals", rivals.length > 1 ? `Rivales (${rivals.length})` : "Rival"],
+                ["logs", "Registro y reglas"],
+              ] as const
+            ).map(([tab, label], index, all) => (
+              <button
+                key={tab}
+                id={`pestana-${tab}`}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls="panel-tablero"
+                tabIndex={activeTab === tab ? 0 : -1}
+                onClick={() => setActiveTab(tab)}
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                  const next = all[(index + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+                  if (!next) return;
+                  setActiveTab(next[0]);
+                  document.getElementById(`pestana-${next[0]}`)?.focus();
                 }}
-              />
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`font-sheet text-base font-black uppercase tracking-wide sm:text-lg ${
-                      isMyTurn ? "text-[var(--life)]" : "text-[var(--text)]"
-                    }`}
-                  >
-                    {activePlayerObj
-                      ? `Turno de ${activePlayerObj.displayName}`
-                      : "Turno por asignar"}
-                  </span>
-                  {isMyTurn ? (
-                    <span className="rounded bg-[var(--heal)] px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--on-accent)]">
-                      Te toca
-                    </span>
-                  ) : null}
-                </div>
-                <p className="text-xs text-[var(--dim)]">
-                  Punto de Inflexión {room.round}/4 ·{" "}
-                  {room.phase === "strategy"
-                    ? "Fase de Estrategia"
-                    : "Fase de Tiroteo"}
-                  {activeFactionObj ? ` · ${activeFactionObj.name}` : ""}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {canEdit ? (
-                <>
-                  <button
-                    type="button"
-                    disabled={busyAction}
-                    onClick={handleTogglePhase}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-bold uppercase text-[var(--dim)] hover:border-[var(--amber)] hover:text-[var(--text)] disabled:opacity-50"
-                  >
-                    <Zap className="h-3.5 w-3.5 text-[var(--amber)]" />
-                    <span>
-                      {room.phase === "strategy" ? "A Tiroteo" : "A Estrategia"}
-                    </span>
-                  </button>
-
-                  {activePlayers.length >= 2 ? (
-                    <button
-                      type="button"
-                      disabled={busyAction}
-                      onClick={handlePassTurn}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-[var(--accent)] px-3 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50"
-                    >
-                      <Play className="h-3.5 w-3.5" />
-                      <span>Pasar turno</span>
-                    </button>
-                  ) : null}
-                </>
-              ) : null}
-
-              {/* Optional soft timer, OFF by default */}
-              <div className="flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--bg)] p-1">
-                {timerEnabled ? (
-                  <>
-                    <Timer
-                      className={`ml-1.5 h-4 w-4 ${
-                        timerRemaining === 0 ? "text-[var(--amber)]" : "text-[var(--dim)]"
-                      }`}
-                    />
-                    <span
-                      className={`tabular-nums px-1.5 text-xs font-black ${
-                        timerRemaining === 0
-                          ? "text-[var(--amber)]"
-                          : "text-[var(--text)]"
-                      }`}
-                    >
-                      {formatTimerClock(timerRemaining)}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setTimerRunning((r) => !r)}
-                      aria-label={
-                        timerRunning ? "Pausar temporizador" : "Reanudar temporizador"
-                      }
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded bg-[var(--surface-2)] px-2 text-xs font-bold text-[var(--text)]"
-                    >
-                      {timerRunning ? (
-                        <Pause className="h-3.5 w-3.5" />
-                      ) : (
-                        <Play className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setTimerRemaining(timerDuration);
-                        setTimerRunning(false);
-                      }}
-                      aria-label="Reiniciar temporizador"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded bg-[var(--surface)] px-2 text-xs font-bold text-[var(--dim)] hover:text-[var(--text)]"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setTimerEnabled(false);
-                        setTimerRunning(false);
-                      }}
-                      aria-label="Apagar temporizador"
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded px-1.5 text-xs font-bold text-[var(--dim)] hover:text-[var(--danger-text)]"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    aria-label="Activar temporizador"
-                    onClick={() => {
-                      setTimerDuration(DEFAULT_SOFT_TIMER_SECONDS);
-                      setTimerRemaining(DEFAULT_SOFT_TIMER_SECONDS);
-                      setTimerEnabled(true);
-                      setTimerRunning(true);
-                    }}
-                    className="inline-flex min-h-[44px] min-w-[36px] items-center justify-center text-[var(--dim)] hover:text-[var(--text)]"
-                  >
-                    <Timer className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-            </div>
+                className={`min-h-[44px] border-b-[3px] px-1 text-center text-sm font-semibold leading-tight ${
+                  activeTab === tab
+                    ? "border-[var(--accent)] text-[var(--text)]"
+                    : "border-transparent text-[var(--dim)] hover:text-[var(--text)]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 py-4 sm:px-5">
-        {/* Spectator Banner */}
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-3 py-3 sm:px-5">
         {isSpectator ? (
-          <div
+          <p
             role="status"
-            className="flex items-center gap-3 rounded border border-[var(--amber)] bg-[#221a0f] px-4 py-3 text-sm font-semibold text-[var(--text)]"
+            className="flex items-center gap-2 text-sm text-[var(--dim)]"
           >
-            <Eye className="h-5 w-5 shrink-0 text-[var(--amber)]" />
-            <div>
-              <p className="font-bold uppercase tracking-wide text-[var(--amber)]">
-                Modo espectador
-              </p>
-              <p className="text-xs text-[var(--dim)]">
-                Acceso de solo lectura en tiempo real. Puedes inspeccionar todos los comandos, logs y tiradas 3D.
-              </p>
-            </div>
-          </div>
+            <Eye aria-hidden="true" className="h-4 w-4 shrink-0" />
+            Miras como espectador: ves todo en tiempo real, sin poder cambiar nada.
+          </p>
         ) : null}
 
         {actionError ? (
           <div
             role="alert"
-            className="flex items-center justify-between gap-3 rounded border border-[var(--danger)] bg-[#231012] px-4 py-3 text-sm text-[var(--text)]"
+            className="flex items-center justify-between gap-3 rounded border border-[var(--danger)] bg-[#231012] px-3 py-2 text-sm text-[var(--text)]"
           >
             <div className="flex items-center gap-2.5">
               <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--danger-text)]" />
@@ -1457,385 +1415,225 @@ export function TacticalBoard({
           </div>
         ) : null}
 
-        {/* Shared Scoreboard (2 to 4 players) */}
-        <section aria-label="Marcador compartido">
+        {canEdit && room.phase === "strategy" && activeTab === "command" ? (
+          <section
+            aria-label="Fase de estrategia"
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded border border-[var(--border-subtle)] bg-[var(--surface)] p-3"
+          >
+            <p className="min-w-[12rem] flex-1 text-sm text-[var(--dim)]">
+              <strong className="font-semibold text-[var(--text)]">Fase de estrategia.</strong>{" "}
+              Tirad la iniciativa y usad los ardides. Después, «Pasar a tiroteo» abajo.
+            </p>
+            <button
+              type="button"
+              onClick={() => setInitiativeModalOpen(true)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]"
+            >
+              <Dices aria-hidden="true" className="h-4 w-4" />
+              Tirar iniciativa
+            </button>
+          </section>
+        ) : null}
+
+        {/* Marcador: una fila por jugador, el propio se edita al tocarlo */}
+        <section
+          aria-label="Marcador"
+          className={`flex-col gap-2 ${activeTab === "logs" ? "hidden" : "flex"}`}
+        >
           {team2v2Totals ? (
-            <div className="mb-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div className="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
-                <span className="min-w-0 break-words text-xs font-bold uppercase text-[var(--accent-text)]">
-                  Eq. A: {team2v2Totals.namesA}
-                </span>
-                <span className="shrink-0 tabular-nums text-base font-black text-[var(--text)]">
-                  {team2v2Totals.vpA} PV
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
-                <span className="min-w-0 break-words text-xs font-bold uppercase text-[var(--danger-text)]">
-                  Eq. B: {team2v2Totals.namesB}
-                </span>
-                <span className="shrink-0 tabular-nums text-base font-black text-[var(--text)]">
-                  {team2v2Totals.vpB} PV
-                </span>
-              </div>
-            </div>
+            <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-[var(--dim)] tabular-nums">
+              <span className="min-w-0 break-words">
+                Equipo A ({team2v2Totals.namesA}):{" "}
+                <strong className="text-[var(--amber)]">{team2v2Totals.vpA} PV</strong>
+              </span>
+              <span className="min-w-0 break-words">
+                Equipo B ({team2v2Totals.namesB}):{" "}
+                <strong className="text-[var(--amber)]">{team2v2Totals.vpB} PV</strong>
+              </span>
+            </p>
           ) : null}
 
-          <div
-            className={`grid gap-3 ${
-              activePlayers.length >= 3
-                ? "grid-cols-1 sm:grid-cols-2 items-start"
-                : "grid-cols-1 sm:grid-cols-2 items-start"
-            }`}
-          >
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {activePlayers.map((player) => {
               const faction = factionsById[player.factionId];
               const isMe = player.id === currentPlayerId;
-              const isRival = !isMe;
               const hasInitiative = room.initiativePlayerId === player.id;
-              const isTurnOwner = room.activePlayerId === player.id;
               const playerOps = operativesByPlayer[player.id] ?? [];
               const standingCount = playerOps.filter(
                 (o) => !isIncapacitated(o.maxWounds, o.damage),
               ).length;
-              const canEditScore = canEdit && isMe;
+              const editable = canEdit && isMe;
+              const open = editable && openScoreId === player.id;
               const vpPop = vpPopPlayerId === player.id;
-              const isVpExpanded = expandedVpPlayerId === player.id;
-              const draftVp = vpDraftByPlayer[player.id];
 
               return (
-                <article
+                <button
                   key={player.id}
-                  className={`relative flex flex-col gap-2 rounded border bg-[var(--surface)] px-2.5 py-1.5 ${
-                    isTurnOwner
-                      ? "border-[var(--life)]"
-                      : "border-[var(--border)]"
-                  }`}
-                  style={{
-                    borderLeftWidth: "4px",
-                    borderLeftColor: player.colorHex || "#c93a08",
-                  }}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={openScoreId === player.id}
-                    onClick={() =>
-                      setOpenScoreId((prev) => (prev === player.id ? null : player.id))
+                  type="button"
+                  aria-expanded={editable ? open : undefined}
+                  aria-controls={editable ? "marcador-propio" : undefined}
+                  onClick={() => {
+                    if (editable) {
+                      setOpenScoreId((prev) => (prev === player.id ? null : player.id));
+                    } else if (!isMe) {
+                      setSelectedRivalId(player.id);
+                      setActiveTab("rivals");
                     }
-                    className="flex min-h-[44px] items-center gap-2 text-left"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block break-words font-sheet text-sm font-black uppercase leading-tight text-[var(--text)]">
-                        {player.displayName}
-                        {isMe ? " (tú)" : ""}
-                        {hasInitiative ? (
-                          <Award aria-label="Tiene la iniciativa" className="ml-1 inline h-3.5 w-3.5 text-[var(--amber)]" />
-                        ) : null}
-                      </span>
-                      <span className="block text-[11px] leading-tight text-[var(--dim)]">
-                        {faction?.name ?? player.factionId} · {standingCount}/{playerOps.length} en pie
-                      </span>
-                    </span>
-                    <span className="font-sheet shrink-0 tabular-nums text-base font-black text-[var(--amber)]">
-                      {Math.min(MAX_VP_TOTAL, player.victoryPoints)} PV
-                    </span>
-                    <span className="font-sheet shrink-0 tabular-nums text-base font-black text-[var(--accent-text)]">
-                      {player.commandPoints} PM
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[var(--dim)] ${openScoreId === player.id ? "rotate-180" : ""}`}
+                  }}
+                  className={`flex min-h-[64px] min-w-0 flex-col justify-between gap-1 rounded border px-2.5 py-2 text-left ${
+                    open
+                      ? "border-[var(--text)] bg-[var(--surface-2)]"
+                      : "border-[var(--border-subtle)] bg-[var(--surface)] hover:border-[var(--border)]"
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 shrink-0 rounded-sm"
+                      style={{ backgroundColor: player.colorHex || "var(--accent)" }}
                     />
-                  </button>
-
-                  {openScoreId === player.id ? (
-                    <>
-                      {isRival ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedRivalId(player.id);
-                            setActiveTab("rivals");
-                          }}
-                          className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] text-xs font-bold uppercase text-[var(--accent-text)]"
-                        >
-                          Ver su comando
-                        </button>
-                      ) : null}
-
-                  {/* VP & CP Controls */}
-                  <div
-                    className="grid grid-cols-[1fr_auto] items-center gap-2.5 border-t border-[var(--border)]/60 pt-2.5"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {/* VP Block */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <div className={vpPop ? "animate-vp-pop" : ""}>
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--dim)]">
-                          Puntos Victoria (max {MAX_VP_TOTAL})
+                    <span className="min-w-0 break-words font-sheet text-[15px] font-bold leading-tight text-[var(--text)]">
+                      {player.displayName}
+                      {isMe ? " (tú)" : ""}
+                    </span>
+                    {hasInitiative ? (
+                      <Award
+                        aria-label="Tiene la iniciativa"
+                        className="h-4 w-4 shrink-0 text-[var(--amber)]"
+                      />
+                    ) : null}
+                    {editable ? (
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`ml-auto h-4 w-4 shrink-0 text-[var(--dim)] transition-transform ${open ? "rotate-180" : ""}`}
+                      />
+                    ) : null}
+                  </span>
+                  <span className="flex flex-wrap items-end justify-between gap-x-2">
+                    <span className="flex items-baseline gap-2.5 tabular-nums">
+                      <span className={vpPop ? "animate-vp-pop inline-block" : undefined}>
+                        <span className="font-sheet text-2xl font-bold leading-none text-[var(--amber)]">
+                          {Math.min(MAX_VP_TOTAL, player.victoryPoints)}
                         </span>
-                        <div className="mt-0.5 flex items-center gap-1.5">
-                          {canEditScore && room.vpMode === "simple" ? (
-                            <>
-                              <button
-                                type="button"
-                                disabled={busyAction || player.victoryPoints <= 0}
-                                onClick={() => handleAdjustVp(player, -1)}
-                                aria-label={`Restar 1 PV a ${player.displayName}`}
-                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-base font-black text-[var(--text)] hover:border-[var(--accent)] disabled:opacity-40"
-                              >
-                                -1
-                              </button>
-
-                              <input
-                                type="tel"
-                                inputMode="numeric"
-                                aria-label={`PV de ${player.displayName}`}
-                                value={
-                                  draftVp !== undefined
-                                    ? draftVp
-                                    : String(player.victoryPoints)
-                                }
-                                onChange={(e) =>
-                                  setVpDraftByPlayer((prev) => ({
-                                    ...prev,
-                                    [player.id]: e.target.value.replace(
-                                      /[^0-9]/g,
-                                      "",
-                                    ),
-                                  }))
-                                }
-                                onBlur={() => {
-                                  const raw = vpDraftByPlayer[player.id];
-                                  setVpDraftByPlayer((prev) => {
-                                    const copy = { ...prev };
-                                    delete copy[player.id];
-                                    return copy;
-                                  });
-                                  if (raw !== undefined) {
-                                    handleSetVpDirect(player, raw);
-                                  }
-                                }}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Enter") {
-                                    (e.target as HTMLInputElement).blur();
-                                  }
-                                }}
-                                className="font-sheet tabular-nums min-h-[44px] w-14 rounded border border-[var(--border)] bg-[var(--bg)] text-center text-xl font-black text-[var(--amber)] focus:border-[var(--accent)]"
-                              />
-
-                              <button
-                                type="button"
-                                disabled={
-                                  busyAction ||
-                                  player.victoryPoints >= MAX_VP_TOTAL
-                                }
-                                onClick={() => handleAdjustVp(player, 1)}
-                                aria-label={`Sumar 1 PV a ${player.displayName}`}
-                                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-2)] text-base font-black text-[var(--amber)] hover:border-[var(--amber)] disabled:opacity-40"
-                              >
-                                +1
-                              </button>
-                            </>
-                          ) : (
-                            <span className="font-sheet tabular-nums text-2xl font-black text-[var(--amber)]">
-                              {Math.min(MAX_VP_TOTAL, player.victoryPoints)}
-                              <span className="text-xs font-semibold text-[var(--dim)]">
-                                /{MAX_VP_TOTAL}
-                              </span>
-                            </span>
-                          )}
-
-                          {room.vpMode === "detailed" ? (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setExpandedVpPlayerId((prev) =>
-                                  prev === player.id ? null : player.id,
-                                )
-                              }
-                              className="inline-flex min-h-[44px] items-center gap-1 rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-bold text-[var(--dim)] hover:border-[var(--amber)] hover:text-[var(--text)]"
-                            >
-                              <span>Desglose</span>
-                              <ChevronDown
-                                className={`h-3.5 w-3.5 transition-transform ${
-                                  isVpExpanded ? "rotate-180" : ""
-                                }`}
-                              />
-                            </button>
-                          ) : null}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* PM (Command Points) Block */}
-                    <div className="flex flex-col items-end">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--dim)]">
-                        PM Mando
+                        <span className="ml-0.5 text-xs text-[var(--dim)]">PV</span>
                       </span>
-                      <div className="mt-0.5 flex items-center gap-1.5">
-                        {canEditScore ? (
-                          <>
-                            <button
-                              type="button"
-                              disabled={busyAction || player.commandPoints <= 0}
-                              onClick={() => handleAdjustCp(player, -1)}
-                              aria-label={`Restar 1 PM a ${player.displayName}`}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-sm font-black text-[var(--text)] hover:border-[var(--accent)] disabled:opacity-40"
-                            >
-                              -1
-                            </button>
-                            <span className="font-sheet tabular-nums min-w-[2rem] text-center text-xl font-black text-[var(--accent-text)]">
-                              {player.commandPoints}
-                            </span>
-                            <button
-                              type="button"
-                              disabled={busyAction}
-                              onClick={() => handleAdjustCp(player, 1)}
-                              aria-label={`Sumar 1 PM a ${player.displayName}`}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-2)] text-sm font-black text-[var(--accent-text)] hover:border-[var(--accent)] disabled:opacity-40"
-                            >
-                              +1
-                            </button>
-                          </>
-                        ) : (
-                          <span className="font-sheet tabular-nums rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-lg font-black text-[var(--accent-text)]">
-                            {player.commandPoints} PM
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Detailed VP Breakdown (máximo 21) */}
-                  {room.vpMode === "detailed" &&
-                  (isVpExpanded || canEditScore) ? (
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="grid grid-cols-2 gap-2 border-t border-[var(--border)]/60 pt-2.5 sm:grid-cols-4"
-                    >
-                      {(
-                        [
-                          { key: "critOp", label: "Op. crítica", max: 6 },
-                          { key: "tacOp", label: "Op. táctica", max: 6 },
-                          { key: "killOp", label: "Op. de bajas", max: 6 },
-                          { key: "primaryOp", label: "Principal", max: 3 },
-                        ] as const
-                      ).map((cat) => {
-                        const val = player.vpBreakdown[cat.key] ?? 0;
-                        return (
-                          <div
-                            key={cat.key}
-                            className="flex items-center justify-between gap-1 rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5"
-                          >
-                            <div>
-                              <span className="block text-[10px] font-bold uppercase text-[var(--dim)]">
-                                {cat.label}
-                              </span>
-                              <span className="tabular-nums text-sm font-black text-[var(--text)]">
-                                {val}/{cat.max}
-                              </span>
-                            </div>
-                            {canEditScore ? (
-                              <div className="flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  disabled={busyAction || val <= 0}
-                                  onClick={() =>
-                                    handleAdjustVpCategory(player, cat.key, -1)
-                                  }
-                                  aria-label={`Restar 1 ${cat.label}`}
-                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] text-xs font-black text-[var(--text)] disabled:opacity-40"
-                                >
-                                  -
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={
-                                    busyAction ||
-                                    val >= cat.max ||
-                                    player.victoryPoints >= MAX_VP_TOTAL
-                                  }
-                                  onClick={() =>
-                                    handleAdjustVpCategory(player, cat.key, 1)
-                                  }
-                                  aria-label={`Sumar 1 ${cat.label}`}
-                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-2)] text-xs font-black text-[var(--amber)] disabled:opacity-40"
-                                >
-                                  +
-                                </button>
-                              </div>
-                            ) : null}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                    </>
-                  ) : null}
-                </article>
+                      <span>
+                        <span className="font-sheet text-2xl font-bold leading-none text-[var(--text)]">
+                          {player.commandPoints}
+                        </span>
+                        <span className="ml-0.5 text-xs text-[var(--dim)]">PM</span>
+                      </span>
+                    </span>
+                    <span className="whitespace-nowrap text-xs leading-tight text-[var(--dim)] tabular-nums">
+                      {standingCount}/{playerOps.length}
+                      <span className="sr-only"> agentes</span> en pie
+                    </span>
+                  </span>
+                  <span className="sr-only">
+                    {faction?.name ?? player.factionId}.{" "}
+                    {editable ? "Toca para cambiar tus puntos." : "Toca para ver su comando."}
+                  </span>
+                </button>
               );
             })}
           </div>
+
+          {canEdit && currentPlayer && openScoreId === currentPlayer.id ? (
+            <div
+              id="marcador-propio"
+              className="divide-y divide-[var(--border-subtle)] rounded border border-[var(--border-subtle)] bg-[var(--surface)]"
+            >
+              <ScoreStepper
+                label="Puntos de mando"
+                decLabel="Gastar 1 PM"
+                incLabel="Sumar 1 PM"
+                decDisabled={busyAction || currentPlayer.commandPoints <= 0}
+                incDisabled={busyAction}
+                onDec={() => handleAdjustCp(currentPlayer, -1)}
+                onInc={() => handleAdjustCp(currentPlayer, 1)}
+              >
+                {currentPlayer.commandPoints}
+              </ScoreStepper>
+
+              {room.vpMode === "simple" ? (
+                <ScoreStepper
+                  label={`Puntos de victoria (máx. ${MAX_VP_TOTAL})`}
+                  decLabel="Restar 1 PV"
+                  incLabel="Sumar 1 PV"
+                  decDisabled={busyAction || currentPlayer.victoryPoints <= 0}
+                  incDisabled={busyAction || currentPlayer.victoryPoints >= MAX_VP_TOTAL}
+                  onDec={() => handleAdjustVp(currentPlayer, -1)}
+                  onInc={() => handleAdjustVp(currentPlayer, 1)}
+                >
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    aria-label="Escribe tus PV"
+                    value={vpDraftByPlayer[currentPlayer.id] ?? String(currentPlayer.victoryPoints)}
+                    onChange={(e) =>
+                      setVpDraftByPlayer((prev) => ({
+                        ...prev,
+                        [currentPlayer.id]: e.target.value.replace(/[^0-9]/g, ""),
+                      }))
+                    }
+                    onBlur={() => {
+                      const raw = vpDraftByPlayer[currentPlayer.id];
+                      setVpDraftByPlayer(({ [currentPlayer.id]: _draft, ...rest }) => rest);
+                      if (raw !== undefined) handleSetVpDirect(currentPlayer, raw);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                    }}
+                    className="font-sheet min-h-[44px] w-14 rounded border border-[var(--border)] bg-[var(--bg)] text-center text-xl font-bold tabular-nums text-[var(--amber)]"
+                  />
+                </ScoreStepper>
+              ) : (
+                <>
+                  <p className="flex items-baseline justify-between px-3 py-2 text-sm text-[var(--dim)]">
+                    <span>Puntos de victoria</span>
+                    <span className="tabular-nums">
+                      <strong className="font-sheet text-xl text-[var(--amber)]">
+                        {Math.min(MAX_VP_TOTAL, currentPlayer.victoryPoints)}
+                      </strong>{" "}
+                      de {MAX_VP_TOTAL}
+                    </span>
+                  </p>
+                  {(
+                    [
+                      { key: "critOp", label: "Op. crítica", max: 6 },
+                      { key: "tacOp", label: "Op. táctica", max: 6 },
+                      { key: "killOp", label: "Op. de bajas", max: 6 },
+                      { key: "primaryOp", label: "Principal", max: 3 },
+                    ] as const
+                  ).map((cat) => {
+                    const val = currentPlayer.vpBreakdown[cat.key] ?? 0;
+                    return (
+                      <ScoreStepper
+                        key={cat.key}
+                        label={cat.label}
+                        decLabel={`Restar 1 a ${cat.label}`}
+                        incLabel={`Sumar 1 a ${cat.label}`}
+                        decDisabled={busyAction || val <= 0}
+                        incDisabled={
+                          busyAction || val >= cat.max || currentPlayer.victoryPoints >= MAX_VP_TOTAL
+                        }
+                        onDec={() => handleAdjustVpCategory(currentPlayer, cat.key, -1)}
+                        onInc={() => handleAdjustVpCategory(currentPlayer, cat.key, 1)}
+                      >
+                        {val}
+                        <span className="text-sm font-semibold text-[var(--dim)]">/{cat.max}</span>
+                      </ScoreStepper>
+                    );
+                  })}
+                </>
+              )}
+            </div>
+          ) : null}
         </section>
-
-        {/* Main Workspace Tabs */}
-        <nav
-          role="tablist"
-          aria-label="Secciones del tablero"
-          className="sticky top-0 z-20 grid grid-cols-3 gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] p-1.5 [@media(max-height:500px)]:static"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "command"}
-            onClick={() => setActiveTab("command")}
-            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-1 text-center text-[12px] font-black uppercase leading-tight tracking-normal transition-colors sm:flex-row sm:gap-1.5 sm:px-2 sm:text-sm ${
-              activeTab === "command"
-                ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                : "text-[var(--dim)] hover:text-[var(--text)]"
-            }`}
-          >
-            <Shield className="h-4 w-4 shrink-0" />
-            <span>
-              {isSpectator ? "Comandos" : "Mi Comando"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "rivals"}
-            onClick={() => setActiveTab("rivals")}
-            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-1 text-center text-[12px] font-black uppercase leading-tight tracking-normal transition-colors sm:flex-row sm:gap-1.5 sm:px-2 sm:text-sm ${
-              activeTab === "rivals"
-                ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                : "text-[var(--dim)] hover:text-[var(--text)]"
-            }`}
-          >
-            <Users className="h-4 w-4 shrink-0" />
-            <span>
-              Rival{rivals.length > 1 ? "es" : ""} ({rivals.length})
-            </span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "logs"}
-            onClick={() => setActiveTab("logs")}
-            className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-1 text-center text-[12px] font-black uppercase leading-tight tracking-normal transition-colors sm:flex-row sm:gap-1.5 sm:px-2 sm:text-sm ${
-              activeTab === "logs"
-                ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                : "text-[var(--dim)] hover:text-[var(--text)]"
-            }`}
-          >
-            <ScrollText className="h-4 w-4 shrink-0" />
-            <span>Log y Reglas</span>
-          </button>
-        </nav>
 
         {/* Tab 1: Mi Comando (or all commands in read-only for Spectator) */}
         {activeTab === "command" ? (
-          <section className="flex flex-col gap-4">
+          <section role="tabpanel" id="panel-tablero" aria-labelledby="pestana-command" className="flex flex-col gap-3">
             {isSpectator ? (
               activePlayers.map((player) => {
                 const faction = factionsById[player.factionId];
@@ -1843,30 +1641,25 @@ export function TacticalBoard({
                 const rivalOps = getRivalOperativesFor(player.id);
 
                 return (
-                  <div key={player.id} className="flex flex-col gap-3">
-                    <div
-                      className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5"
-                      style={{
-                        borderLeftWidth: "4px",
-                        borderLeftColor: player.colorHex,
-                      }}
-                    >
-                      <div className="flex items-center gap-2">
+                  <div key={player.id} className="flex flex-col gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
                         <FactionMiniBadge
                           faction={faction}
                           fallbackLabel={player.factionId}
                         />
-                        <h3 className="font-sheet text-lg font-black uppercase text-[var(--text)]">
-                          {player.displayName} · {faction?.name ?? player.factionId}
+                        <h3 className="font-sheet min-w-0 break-words text-lg font-bold text-[var(--text)]">
+                          {player.displayName}
+                          <span className="font-normal text-[var(--dim)]"> · {faction?.name ?? player.factionId}</span>
                         </h3>
                       </div>
                       <button
                         type="button"
                         onClick={() => onOpenLibrary(player.factionId)}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--accent-text)] hover:border-[var(--accent)]"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]"
                       >
-                        <BookOpen className="h-4 w-4" />
-                        <span>Reglas de su facción</span>
+                        <BookOpen aria-hidden="true" className="h-4 w-4" />
+                        Reglas de su facción
                       </button>
                     </div>
 
@@ -1914,63 +1707,55 @@ export function TacticalBoard({
               })
             ) : currentPlayer ? (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-bold uppercase tracking-wider text-[var(--text)]">
-                      {myFaction?.name ?? currentPlayer.factionId}
-                    </span>
-                    <span className="tabular-nums rounded bg-[var(--bg)] px-2 py-1 font-bold text-[var(--amber)]">
-                      Ya jugaron: {myActivatedCount}/{myStandingCount} en pie
-                    </span>
-                    <span className="rounded bg-[var(--bg)] px-2 py-1 font-semibold text-[var(--dim)]">
-                      Modo {room.mode === "complete" ? "Completo" : "Simplificado"}
-                    </span>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-[var(--dim)] tabular-nums">
+                    Ya jugaron{" "}
+                    <strong className="font-sheet text-lg text-[var(--text)]">
+                      {myActivatedCount} de {myStandingCount}
+                    </strong>{" "}
+                    en pie
+                  </p>
 
                   {myFaction && myFaction.ploys.length > 0 ? (
                     <button
                       type="button"
+                      aria-expanded={showOwnPloys}
                       onClick={() => setShowOwnPloys((prev) => !prev)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--accent-text)] hover:border-[var(--accent)]"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]"
                     >
-                      <Sparkles className="h-4 w-4" />
-                      <span>Ardides ({myFaction.ploys.length})</span>
+                      Ardides ({myFaction.ploys.length})
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform ${
-                          showOwnPloys ? "rotate-180" : ""
-                        }`}
+                        aria-hidden="true"
+                        className={`h-4 w-4 transition-transform ${showOwnPloys ? "rotate-180" : ""}`}
                       />
                     </button>
                   ) : null}
                 </div>
 
                 {showOwnPloys && myFaction ? (
-                  <div className="grid grid-cols-1 gap-2.5 rounded border border-[var(--border)] bg-[var(--surface)] p-3.5 md:grid-cols-2">
+                  <ul className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] rounded border border-[var(--border-subtle)] bg-[var(--surface)] md:grid-cols-2 md:divide-y-0">
                     {myFaction.ploys.map((ploy) => (
-                      <article
-                        key={ploy.id}
-                        className="rounded border border-[var(--border)]/70 bg-[var(--bg)] p-3"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-black uppercase text-[var(--text)]">
+                      <li key={ploy.id} className="px-3 py-2.5">
+                        <p className="flex items-baseline justify-between gap-2">
+                          <span className="font-sheet text-base font-bold text-[var(--text)]">
                             {ploy.name}
                           </span>
-                          <span className="tabular-nums shrink-0 rounded bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-black text-[var(--amber)]">
+                          <span className="shrink-0 text-xs text-[var(--dim)] tabular-nums">
                             {ploy.kind === "strategy" ? "Estrategia" : "Tiroteo"} ·{" "}
-                            {ploy.cpCost} PM
+                            <strong className="text-[var(--text)]">{ploy.cpCost} PM</strong>
                           </span>
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
                           {ploy.description}
                         </p>
-                      </article>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 ) : null}
 
                 {myOperatives.length === 0 ? (
-                  <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
-                    No hay agentes cargados para tu comando en esta sala.
+                  <div className="rounded border border-[var(--border-subtle)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
+                    Tu comando no tiene agentes en esta sala. Los agentes se eligen al crear la sala o al unirte a ella.
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
@@ -2033,26 +1818,22 @@ export function TacticalBoard({
 
         {/* Tab 2: Rival(es) */}
         {activeTab === "rivals" ? (
-          <section className="flex flex-col gap-4">
+          <section role="tabpanel" id="panel-tablero" aria-labelledby="pestana-rivals" className="flex flex-col gap-3">
             {rivals.length === 0 ? (
-              <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
-                Aún no hay rivales conectados en la sala. Comparte el código{" "}
-                <strong className="text-[var(--text)]">{room.code}</strong> o el QR.
+              <div className="rounded border border-[var(--border-subtle)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
+                Aún no hay rivales en la sala. Pásales el código{" "}
+                <strong className="text-[var(--text)]">{room.code}</strong>: está en Más, Invitar.
               </div>
             ) : (
               <>
                 {rivals.length > 1 ? (
                   <div
                     role="tablist"
-                    aria-label="Seleccionar rival"
+                    aria-label="Elegir rival"
                     className="flex flex-wrap gap-2"
                   >
                     {rivals.map((rival) => {
                       const selected = rival.id === selectedRival?.id;
-                      const rOps = operativesByPlayer[rival.id] ?? [];
-                      const rStanding = rOps.filter(
-                        (o) => !isIncapacitated(o.maxWounds, o.damage),
-                      ).length;
                       return (
                         <button
                           key={rival.id}
@@ -2060,20 +1841,18 @@ export function TacticalBoard({
                           role="tab"
                           aria-selected={selected}
                           onClick={() => setSelectedRivalId(rival.id)}
-                          className={`inline-flex min-h-[44px] items-center gap-2 rounded border px-3 text-xs font-bold uppercase ${
+                          className={`inline-flex min-h-[44px] items-center gap-2 rounded border px-3 text-sm font-semibold ${
                             selected
-                              ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--text)]"
-                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)]"
+                              ? "border-[var(--text)] bg-[var(--surface-2)] text-[var(--text)]"
+                              : "border-[var(--border)] text-[var(--dim)] hover:text-[var(--text)]"
                           }`}
-                          style={{
-                            borderLeftWidth: "4px",
-                            borderLeftColor: rival.colorHex,
-                          }}
                         >
+                          <span
+                            aria-hidden="true"
+                            className="h-2.5 w-2.5 shrink-0 rounded-sm"
+                            style={{ backgroundColor: rival.colorHex }}
+                          />
                           <span className="break-words">{rival.displayName}</span>
-                          <span className="shrink-0 tabular-nums text-[var(--amber)]">
-                            {rival.victoryPoints} PV · {rStanding}/{rOps.length}
-                          </span>
                         </button>
                       );
                     })}
@@ -2082,71 +1861,47 @@ export function TacticalBoard({
 
                 {selectedRival ? (
                   <>
-                    <div
-                      className="flex flex-wrap items-center justify-between gap-3 rounded border border-[var(--border)] bg-[var(--surface)] p-4"
-                      style={{
-                        borderLeftWidth: "4px",
-                        borderLeftColor: selectedRival.colorHex,
-                      }}
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
                         <FactionMiniBadge
                           faction={selectedRivalFaction}
                           fallbackLabel={selectedRival.factionId}
                         />
                         <div className="min-w-0">
-                          <h3 className="font-sheet break-words text-lg font-black uppercase text-[var(--text)]">
+                          <h3 className="font-sheet break-words text-lg font-bold leading-tight text-[var(--text)]">
                             {selectedRival.displayName}
-                          </h3>
-                          <p className="text-xs text-[var(--dim)]">
-                            {selectedRivalFaction?.name ?? selectedRival.factionId} ·{" "}
-                            <span className="tabular-nums font-bold text-[var(--amber)]">
-                              {selectedRival.victoryPoints} PV
-                            </span>{" "}
-                            ·{" "}
-                            <span className="tabular-nums font-bold text-[var(--accent-text)]">
-                              {selectedRival.commandPoints} PM
+                            <span className="font-normal text-[var(--dim)]">
+                              {" "}· {selectedRivalFaction?.name ?? selectedRival.factionId}
                             </span>
+                          </h3>
+                          <p className="text-sm text-[var(--dim)] tabular-nums">
+                            Ya jugaron{" "}
+                            <strong className="text-[var(--text)]">
+                              {
+                                selectedRivalOps.filter(
+                                  (o) => o.activated && !isIncapacitated(o.maxWounds, o.damage),
+                                ).length
+                              }{" "}
+                              de{" "}
+                              {
+                                selectedRivalOps.filter(
+                                  (o) => !isIncapacitated(o.maxWounds, o.damage),
+                                ).length
+                              }
+                            </strong>{" "}
+                            en pie
                           </p>
                         </div>
                       </div>
 
-                      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
-                        {canEdit && myOperatives.length > 0 ? (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCombatAttackerId(
-                                room.activeOperativeId ??
-                                  myOperatives.find(
-                                    (m) =>
-                                      !isIncapacitated(
-                                        m.maxWounds,
-                                        m.damage,
-                                      ),
-                                  )?.id ??
-                                  myOperatives[0]?.id ??
-                                  null,
-                              );
-                              setCombatWeaponId(null);
-                              setCombatModalOpen(true);
-                            }}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--accent-text)] hover:border-[var(--accent)]"
-                          >
-                            <Crosshair className="h-4 w-4" />
-                            <span>Tirar ataque 3D</span>
-                          </button>
-                        ) : null}
-
-                        <button
-                          type="button"
-                          onClick={() => onOpenLibrary(selectedRival.factionId)}
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95"
-                        >
-                          <BookOpen className="h-4 w-4" />
-                          <span>Ver reglas de su facción</span>
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenLibrary(selectedRival.factionId)}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]"
+                      >
+                        <BookOpen aria-hidden="true" className="h-4 w-4" />
+                        Reglas de su facción
+                      </button>
                     </div>
 
                     <div className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
@@ -2208,12 +1963,12 @@ export function TacticalBoard({
 
         {/* Tab 3: Log y Reglas */}
         {activeTab === "logs" ? (
-          <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="grid grid-cols-2 gap-2 lg:hidden">
+          <section role="tabpanel" id="panel-tablero" aria-labelledby="pestana-logs" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <div className="grid grid-cols-2 rounded border border-[var(--border)] p-1 lg:hidden">
               {(
                 [
-                  ["rules", "Reglas KT24"],
                   ["log", "Registro"],
+                  ["rules", "Reglas KT24"],
                 ] as const
               ).map(([view, label]) => (
                 <button
@@ -2221,10 +1976,10 @@ export function TacticalBoard({
                   type="button"
                   aria-pressed={logView === view}
                   onClick={() => setLogView(view)}
-                  className={`min-h-[44px] rounded border px-3 text-xs font-bold uppercase tracking-wider ${
+                  className={`min-h-[44px] rounded px-3 text-sm font-semibold ${
                     logView === view
-                      ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--text)]"
-                      : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
+                      ? "bg-[var(--surface-2)] text-[var(--text)]"
+                      : "text-[var(--dim)] hover:text-[var(--text)]"
                   }`}
                 >
                   {label}
@@ -2232,15 +1987,16 @@ export function TacticalBoard({
               ))}
             </div>
 
-            {/* Real-time Action Logs */}
+            {/* Registro en tiempo real */}
             <div
-              className={`flex-col gap-3 rounded border border-[var(--border)] bg-[var(--surface)] p-4 lg:flex ${
+              className={`flex-col gap-3 lg:flex ${
                 logView === "log" ? "flex" : "hidden"
               }`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
-                <h3 className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
-                  Registro en Tiempo Real ({filteredLogs.length})
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-sheet text-lg font-bold text-[var(--text)]">
+                  Qué ha pasado{" "}
+                  <span className="font-normal text-[var(--dim)] tabular-nums">({filteredLogs.length})</span>
                 </h3>
 
                 <select
@@ -2251,7 +2007,7 @@ export function TacticalBoard({
                       e.target.value as "all" | ActionLogEntry["kind"],
                     )
                   }
-                  className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-bold uppercase text-[var(--text)]"
+                  className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 text-sm text-[var(--text)]"
                 >
                   <option value="all">Todos los eventos</option>
                   <option value="combat">Combates</option>
@@ -2278,19 +2034,21 @@ export function TacticalBoard({
                   <button
                     type="submit"
                     disabled={busyAction || !customLogText.trim()}
-                    className="inline-flex min-h-[44px] items-center rounded bg-[var(--accent)] px-4 text-xs font-black uppercase text-[var(--on-accent)] disabled:opacity-45"
+                    className="inline-flex min-h-[44px] items-center rounded border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] disabled:opacity-45"
                   >
-                    Registrar
+                    Apuntar
                   </button>
                 </form>
               ) : null}
 
               {filteredLogs.length === 0 ? (
-                <p className="py-6 text-center text-sm text-[var(--dim)]">
-                  Sin eventos registrados todavía en esta partida.
+                <p className="rounded border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-6 text-center text-sm text-[var(--dim)]">
+                  {logKindFilter === "all"
+                    ? "Todavía no ha pasado nada en esta partida. Cada daño, PV y combate aparecerá aquí."
+                    : "Ningún evento de este tipo. Elige «Todos los eventos» para ver el resto."}
                 </p>
               ) : (
-                <ul className="flex max-h-[460px] flex-col gap-2 overflow-y-auto pr-1">
+                <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded border border-[var(--border-subtle)] bg-[var(--surface)] lg:max-h-[460px] lg:overflow-y-auto">
                   {filteredLogs.map((entry) => {
                     const meta = LOG_KIND_META[entry.kind] ?? LOG_KIND_META.system;
                     const actor = entry.playerId
@@ -2298,34 +2056,31 @@ export function TacticalBoard({
                       : null;
 
                     return (
-                      <li
-                        key={entry.id}
-                        className="rounded border border-[var(--border)]/70 bg-[var(--bg)] p-2.5 text-xs"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="tabular-nums rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-black text-[var(--amber)]">
+                      <li key={entry.id} className="px-3 py-2.5 text-sm">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span className="font-semibold text-[var(--dim)] tabular-nums">
                               PI {entry.round}
                             </span>
-                            <span
-                              className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${meta.colorClass}`}
-                            >
+                            <span className={`font-bold ${meta.colorClass}`}>
                               {meta.label}
                             </span>
                             {actor ? (
-                              <span
-                                className="font-bold"
-                                style={{ color: actor.colorHex }}
-                              >
+                              <span className="inline-flex items-center gap-1 font-semibold text-[var(--text)]">
+                                <span
+                                  aria-hidden="true"
+                                  className="h-2 w-2 rounded-sm"
+                                  style={{ backgroundColor: actor.colorHex }}
+                                />
                                 {actor.displayName}
                               </span>
                             ) : null}
                           </div>
-                          <span className="tabular-nums text-[11px] text-[var(--dim)]">
+                          <span className="tabular-nums text-[var(--dim)]">
                             {formatTimeShort(entry.createdAt)}
                           </span>
                         </div>
-                        <p className="mt-1.5 leading-relaxed text-[var(--text)]">
+                        <p className="mt-1 leading-relaxed text-[var(--text)]">
                           {entry.summary}
                         </p>
                       </li>
@@ -2343,132 +2098,283 @@ export function TacticalBoard({
         ) : null}
       </main>
 
-      {/* Fixed Bottom Action Bar (Manual Turning Point Advance & End/Rematch) */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 [@media(max-height:500px)]:static border-t border-[var(--border)] bg-[#0c0a09]/95 px-3 py-2.5 backdrop-blur-sm sm:px-5">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2">
+      {/* Barra inferior: lo que se usa en cada activación queda bajo el pulgar */}
+      {moreOpen ? (
+        <div
+          aria-hidden="true"
+          onClick={() => setMoreOpen(false)}
+          className="fixed inset-0 z-20 bg-[#070606]/60"
+        />
+      ) : null}
+      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg)] pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto w-full max-w-6xl px-3 py-2 sm:px-5">
           {room.status === "finished" ? (
-            <>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase text-[var(--amber)]">
-                <Trophy className="h-4 w-4" />
-                <span>Partida finalizada en Ronda {room.round}</span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setSummaryHidden(false)}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--amber)] hover:border-[var(--text)]"
+              >
+                <Trophy aria-hidden="true" className="h-4 w-4" />
+                Ver el resultado
+              </button>
               {!isSpectator ? (
                 <button
                   type="button"
                   disabled={busyAction}
                   onClick={() => handleRematch(false)}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded bg-[var(--accent)] px-5 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50 sm:flex-none"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded bg-[var(--accent)] px-5 text-[15px] font-semibold text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50 sm:flex-none"
                 >
-                  <RefreshCw className="h-4 w-4" />
-                  <span>Revancha en un toque</span>
+                  <RefreshCw aria-hidden="true" className="h-4 w-4" />
+                  Jugar la revancha
                 </button>
               ) : null}
-            </>
+            </div>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={() => {
-                  setCombatAttackerId(
-                    room.activeOperativeId ?? myOperatives[0]?.id ?? null,
-                  );
-                  setCombatWeaponId(null);
-                  setCombatModalOpen(true);
-                }}
-                className={`inline-flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-3 text-[12px] font-black uppercase ${
-                  hasPendingCombat
-                    ? "border-2 border-[var(--amber)] bg-[#261a0c] text-[var(--amber)]"
-                    : "bg-[var(--accent)] text-[var(--on-accent)]"
-                }`}
-              >
-                <Crosshair className="h-4 w-4" />
-                <span>{hasPendingCombat ? "En curso" : "Combate"}</span>
-              </button>
-              {!isSpectator ? (
-                <button
-                  type="button"
-                  disabled={busyAction}
-                  onClick={handleAdvanceRound}
-                  className={`inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded px-3 py-1.5 text-center text-[13px] font-black uppercase leading-tight tracking-normal transition-all disabled:opacity-50 sm:text-sm ${
-                    allStandingActivated
-                      ? "border-2 border-[var(--amber)] bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_0_20px_rgba(201,58,8,0.45)]"
-                      : "border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--accent)]"
-                  }`}
-                >
-                  <Flag className="h-4 w-4 shrink-0" />
-                  <span>
-                    Terminar Punto de Inflexión
-                    <span className="block text-[11px] font-bold normal-case tracking-normal opacity-90">
-                      {allStandingActivated ? "Todos activaron · " : ""}
-                      Ronda {room.round} → {room.round + 1}
-                    </span>
-                  </span>
-                </button>
-              ) : (
-                <div className="flex min-h-[44px] flex-1 items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--dim)]">
-                  Punto de Inflexión {room.round} en curso
-                </div>
-              )}
-
-              <button
-                type="button"
-                aria-expanded={moreOpen}
-                onClick={() => setMoreOpen((v) => !v)}
-                className="inline-flex min-h-[52px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2 text-[12px] font-black uppercase text-[var(--text)]"
-              >
-                <Menu className="h-4 w-4" />
-                <span>Más</span>
-              </button>
-
               {moreOpen ? (
-                <div className="grid w-full grid-cols-2 gap-1.5 sm:grid-cols-4">
-                  {[
-                    {
-                      label: "Deshacer",
-                      icon: Undo2,
-                      disabled: isSpectator || busyAction || !lastUndo,
-                      run: handleUndo,
-                    },
-                    { label: "Iniciativa 3D", icon: Dices, run: () => setInitiativeModalOpen(true) },
-                    {
-                      label: "Biblioteca y reglas",
-                      icon: BookOpen,
-                      run: () => onOpenLibrary(currentPlayer?.factionId ?? null),
-                    },
-                    { label: "Historial", icon: History, run: () => onOpenHistory("history") },
-                    { label: "Pantalla VS", icon: Swords, run: onOpenVs },
-                    {
-                      label: `Reglas ${rulesVersion.version || room.rulesVersion}`,
-                      icon: Sparkles,
-                      run: () => onOpenHistory("rules"),
-                    },
-                    ...(!isSpectator && (room.round >= 4 || isHost)
-                      ? [
+                <div
+                  id="tablero-mas"
+                  className="mb-2 flex max-h-[min(62dvh,520px)] flex-col gap-3 overflow-y-auto rounded border border-[var(--border)] bg-[var(--surface)] p-3"
+                >
+                  <p className="text-xs text-[var(--dim)]">
+                    Sala <strong className="text-[var(--text)] tabular-nums">{room.code}</strong> ·{" "}
+                    <span className={connectionBadge.textClass}>
+                      {connectionState === "connected"
+                        ? "En línea"
+                        : connectionState === "reconnecting"
+                          ? "Reconectando"
+                          : "Sin conexión"}
+                    </span>
+                  </p>
+                  {(
+                    [
+                      {
+                        title: "Partida",
+                        items: [
+                          ...(canEdit
+                            ? [
+                                {
+                                  label: room.phase === "strategy" ? "Pasar a tiroteo" : "Volver a estrategia",
+                                  icon: Zap,
+                                  run: handleTogglePhase,
+                                },
+                              ]
+                            : []),
+                          { label: "Tirar iniciativa", icon: Dices, run: () => setInitiativeModalOpen(true) },
+                          ...(canEdit && !primaryIsEndTp
+                            ? [
+                                {
+                                  label: `Terminar el PI ${room.round}`,
+                                  icon: Flag,
+                                  run: () => setConfirmKind("endTp"),
+                                },
+                              ]
+                            : []),
                           {
-                            label: "Finalizar partida",
-                            icon: Trophy,
-                            disabled: busyAction,
-                            run: () => setConfirmEndOpen(true),
+                            label: timerEnabled ? "Apagar temporizador" : "Temporizador de turno",
+                            icon: Timer,
+                            pressed: timerEnabled,
+                            run: () => {
+                              if (timerEnabled) {
+                                setTimerEnabled(false);
+                                setTimerRunning(false);
+                              } else {
+                                setTimerDuration(DEFAULT_SOFT_TIMER_SECONDS);
+                                setTimerRemaining(DEFAULT_SOFT_TIMER_SECONDS);
+                                setTimerEnabled(true);
+                                setTimerRunning(true);
+                              }
+                            },
                           },
-                        ]
-                      : []),
-                  ].map((item) => (
-                    <button
-                      key={item.label}
-                      type="button"
-                      disabled={item.disabled}
-                      onClick={() => {
-                        setMoreOpen(false);
-                        void item.run();
-                      }}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-xs font-bold uppercase leading-tight text-[var(--text)] disabled:opacity-45"
-                    >
-                      <item.icon className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
-                      {item.label}
-                    </button>
+                          ...(timerEnabled
+                            ? [
+                                {
+                                  label: "Reiniciar temporizador",
+                                  icon: RotateCcw,
+                                  run: () => {
+                                    setTimerRemaining(timerDuration);
+                                    setTimerRunning(false);
+                                  },
+                                },
+                              ]
+                            : []),
+                          ...(!isSpectator && (room.round >= 4 || isHost)
+                            ? [
+                                {
+                                  label: "Finalizar la partida",
+                                  icon: Trophy,
+                                  run: () => setConfirmKind("finish"),
+                                },
+                              ]
+                            : []),
+                        ],
+                      },
+                      {
+                        title: "Sala y consulta",
+                        items: [
+                          { label: "Invitar con código o QR", icon: QrCode, run: () => setQrModalOpen(true) },
+                          {
+                            label: "Biblioteca",
+                            icon: BookOpen,
+                            run: () => onOpenLibrary(currentPlayer?.factionId ?? null),
+                          },
+                          { label: "Historial", icon: History, run: () => onOpenHistory("history") },
+                          { label: "Pantalla VS", icon: Swords, run: onOpenVs },
+                          {
+                            label: `Versión de reglas ${rulesVersion.version || room.rulesVersion}${
+                              rulesVersion.pendingReviewCount > 0
+                                ? ` (${rulesVersion.pendingReviewCount} por revisar)`
+                                : ""
+                            }`,
+                            icon: ScrollText,
+                            run: () => onOpenHistory("rules"),
+                          },
+                          {
+                            label: turnSoundEnabled ? "Aviso sonoro: activado" : "Aviso sonoro: apagado",
+                            icon: turnSoundEnabled ? Volume2 : VolumeX,
+                            pressed: turnSoundEnabled,
+                            run: () => setTurnSoundEnabled((prev) => !prev),
+                          },
+                          { label: "Salir de la sala", icon: LogOut, danger: true, run: () => setConfirmKind("leave") },
+                        ],
+                      },
+                    ] as const
+                  ).map((group) => (
+                    <section key={group.title} aria-label={group.title}>
+                      <h2 className="mb-1.5 text-xs font-semibold text-[var(--dim)]">{group.title}</h2>
+                      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                        {group.items.map((item) => (
+                          <button
+                            key={item.label}
+                            type="button"
+                            aria-pressed={"pressed" in item ? item.pressed : undefined}
+                            onClick={() => {
+                              setMoreOpen(false);
+                              void item.run();
+                            }}
+                            className={`inline-flex min-h-[48px] items-center gap-2 rounded border border-[var(--border-subtle)] bg-[var(--bg)] px-3 text-left text-sm font-semibold leading-tight hover:border-[var(--border)] disabled:opacity-45 ${
+                              "danger" in item ? "text-[var(--danger-text)]" : "text-[var(--text)]"
+                            }`}
+                          >
+                            <item.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--dim)]" />
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+                    </section>
                   ))}
                 </div>
               ) : null}
+
+              {undoNotice ? (
+                <p role="status" className="mb-1.5 text-center text-sm text-[var(--dim)]">
+                  {undoNotice}
+                </p>
+              ) : null}
+
+              <div className="flex items-stretch gap-1.5 sm:justify-end">
+                {!isSpectator ? (
+                  <button
+                    type="button"
+                    disabled={busyAction || !canUndo}
+                    onClick={() => void handleUndo()}
+                    aria-label={
+                      canUndo && lastUndo
+                        ? `Deshacer: ${lastUndo.label}`
+                        : "Deshacer: no hay cambios tuyos recientes"
+                    }
+                    className="flex min-h-[52px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] disabled:opacity-40 max-[359px]:w-14"
+                  >
+                    <Undo2 aria-hidden="true" className="h-5 w-5" />
+                    Deshacer
+                  </button>
+                ) : null}
+
+                {isSpectator ? (
+                  <p className="flex min-h-[52px] flex-1 items-center justify-center text-center text-sm text-[var(--dim)]">
+                    Punto de inflexión {room.round} en curso
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busyAction || !canEdit}
+                    onClick={
+                      primaryAction === "phase"
+                        ? handleTogglePhase
+                        : primaryAction === "endTp"
+                          ? () => setConfirmKind("endTp")
+                          : handlePassTurn
+                    }
+                    className={`flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center rounded px-2 text-center leading-tight disabled:opacity-50 sm:max-w-sm ${
+                      primaryAction !== "pass" || isMyTurn
+                        ? "bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-95"
+                        : "border border-[var(--border)] text-[var(--text)] hover:border-[var(--text)]"
+                    }`}
+                  >
+                    <span className="font-sheet text-lg font-bold">
+                      {primaryAction === "phase"
+                        ? "Pasar a tiroteo"
+                        : primaryAction === "endTp"
+                          ? `Terminar PI ${room.round}`
+                          : takesTurn
+                            ? "Tomar el turno"
+                            : "Pasar turno"}
+                    </span>
+                    <span className="text-xs">
+                      {primaryAction === "phase"
+                        ? "Al acabar la estrategia"
+                        : primaryAction === "endTp"
+                          ? allStandingActivated
+                            ? "Todos los agentes ya jugaron"
+                            : "Cierra la ronda"
+                          : takesTurn
+                            ? `Si ${activePlayerObj?.displayName ?? "el rival"} ya terminó`
+                            : nextTurnPlayer
+                              ? `Le toca a ${nextTurnPlayer.displayName}`
+                              : ""}
+                    </span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCombatAttackerId(
+                      room.activeOperativeId ?? myOperatives[0]?.id ?? null,
+                    );
+                    setCombatWeaponId(null);
+                    setCombatModalOpen(true);
+                  }}
+                  aria-label={hasPendingCombat ? "Combate en curso: abrir" : "Abrir combate"}
+                  className={`flex min-h-[52px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded text-xs font-semibold max-[359px]:w-14 ${
+                    hasPendingCombat
+                      ? "border-2 border-[var(--amber)] text-[var(--amber)]"
+                      : "text-[var(--text)] hover:bg-[var(--surface-2)]"
+                  }`}
+                >
+                  <Crosshair aria-hidden="true" className="h-5 w-5" />
+                  Combate
+                </button>
+
+                <button
+                  ref={moreButtonRef}
+                  type="button"
+                  aria-expanded={moreOpen}
+                  aria-controls="tablero-mas"
+                  onClick={() => setMoreOpen((v) => !v)}
+                  className={`flex min-h-[52px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded text-xs font-semibold text-[var(--text)] max-[359px]:w-14 ${
+                    moreOpen ? "bg-[var(--surface-2)]" : "hover:bg-[var(--surface-2)]"
+                  }`}
+                >
+                  {moreOpen ? (
+                    <X aria-hidden="true" className="h-5 w-5" />
+                  ) : (
+                    <Menu aria-hidden="true" className="h-5 w-5" />
+                  )}
+                  Más
+                </button>
+              </div>
             </>
           )}
         </div>
@@ -2685,41 +2591,62 @@ export function TacticalBoard({
         onTriggerClash={handleTriggerClash}
       />
 
-      {/* Confirm Finish Match Modal */}
-      {confirmEndOpen ? (
+      {/* Confirmación de acciones que no se pueden deshacer */}
+      {confirmKind ? (
         <div
-          role="dialog"
+          role="alertdialog"
           aria-modal="true"
-          aria-label="Confirmar fin de partida"
-          onClick={() => setConfirmEndOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#070606]/85 p-4"
+          aria-labelledby="confirmar-titulo"
+          aria-describedby="confirmar-texto"
+          onClick={closeConfirm}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#070606]/85 p-3 sm:items-center sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex w-full max-w-md flex-col gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5"
+            className="flex w-full max-w-md flex-col gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
           >
-            <h2 className="font-sheet text-xl font-black uppercase text-[var(--text)]">
-              Finalizar Partida
+            <h2 id="confirmar-titulo" className="font-sheet text-xl font-bold text-[var(--text)]">
+              {confirmKind === "endTp"
+                ? `¿Terminar el punto de inflexión ${room.round}?`
+                : confirmKind === "finish"
+                  ? "¿Finalizar la partida?"
+                  : "¿Salir de la sala?"}
             </h2>
-            <p className="text-sm text-[var(--dim)]">
-              Se mostrará el marcador final de la sala {room.code} y podrán iniciar una revancha en un toque guardando el resultado en el historial.
+            <p id="confirmar-texto" className="text-sm leading-relaxed text-[var(--dim)]">
+              {confirmKind === "endTp"
+                ? `Se quitan las marcas de «Ya jugué» y de reacción de todos los agentes, cada jugador recibe sus PM y empieza la estrategia del PI ${room.round + 1}. No se puede deshacer.`
+                : confirmKind === "finish"
+                  ? "Se muestra el marcador final y el resultado queda en el historial. Después podréis jugar la revancha."
+                  : `Este teléfono dejará de seguir la partida ${room.code}.`}
             </p>
-            <div className="flex flex-wrap justify-end gap-2">
+            <div className="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="button"
-                onClick={() => setConfirmEndOpen(false)}
-                className="inline-flex min-h-[44px] items-center rounded border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold uppercase text-[var(--dim)]"
+                autoFocus
+                onClick={closeConfirm}
+                className="inline-flex min-h-[48px] items-center justify-center rounded border border-[var(--border)] px-4 text-[15px] font-semibold text-[var(--text)] hover:border-[var(--text)]"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 disabled={busyAction}
-                onClick={handleFinishMatch}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-[var(--heal)] px-5 text-xs font-black uppercase text-[var(--on-accent)]"
+                onClick={() => {
+                  const kind = confirmKind;
+                  setConfirmKind(null);
+                  if (kind === "endTp") handleAdvanceRound();
+                  else if (kind === "finish") handleFinishMatch();
+                  else onLeaveRoom();
+                }}
+                className={`inline-flex min-h-[48px] items-center justify-center rounded px-4 text-[15px] font-semibold text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50 ${
+                  confirmKind === "leave" ? "bg-[var(--danger)]" : "bg-[var(--accent)]"
+                }`}
               >
-                <Trophy className="h-4 w-4" />
-                <span>Confirmar fin</span>
+                {confirmKind === "endTp"
+                  ? `Terminar PI ${room.round}`
+                  : confirmKind === "finish"
+                    ? "Finalizar"
+                    : "Salir"}
               </button>
             </div>
           </div>
@@ -2727,37 +2654,27 @@ export function TacticalBoard({
       ) : null}
 
       {/* Match Finished Summary Overlay */}
-      {room.status === "finished" ? (
+      {room.status === "finished" && !summaryHidden ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Resultado final de partida"
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#070606]/88 p-4 pb-20"
+          aria-labelledby="resultado-titulo"
+          className="fixed inset-0 z-40 flex items-end justify-center bg-[#070606]/88 p-3 sm:items-center sm:p-4"
         >
-          <div className="clip-corner flex max-h-[85dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto border-2 border-[var(--amber)] bg-[var(--surface)] p-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-              <div className="flex items-center gap-2.5">
-                <Trophy className="h-6 w-6 text-[var(--amber)]" />
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[var(--amber)]">
-                    Batalla Concluida · Ronda {room.round}
-                  </p>
-                  <h2 className="font-sheet text-2xl font-black uppercase text-[var(--text)]">
-                    Marcador Final
-                  </h2>
-                </div>
+          <div className="flex max-h-[90dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-lg border border-[var(--amber)] bg-[var(--surface)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+            <div className="flex items-start gap-3">
+              <Trophy aria-hidden="true" className="mt-1 h-7 w-7 shrink-0 text-[var(--amber)]" />
+              <div className="min-w-0">
+                <h2 id="resultado-titulo" className="font-sheet break-words text-3xl font-bold leading-tight text-[var(--text)]">
+                  {finalHeadline}
+                </h2>
+                <p className="text-sm text-[var(--dim)] tabular-nums">
+                  Partida terminada en el punto de inflexión {room.round}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenHistory("history")}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--text)]"
-              >
-                <History className="h-4 w-4 text-[var(--amber)]" />
-                <span>Historial</span>
-              </button>
             </div>
 
-            <ul className="flex flex-col gap-2.5">
+            <ol className="divide-y divide-[var(--border-subtle)] rounded border border-[var(--border-subtle)]">
               {standingsSorted.map((p, index) => {
                 const faction = factionsById[p.factionId];
                 const pOps = operativesByPlayer[p.id] ?? [];
@@ -2766,78 +2683,84 @@ export function TacticalBoard({
                 ).length;
 
                 return (
-                  <li
-                    key={p.id}
-                    className="flex items-center justify-between gap-3 rounded border border-[var(--border)] bg-[var(--bg)] p-3"
-                    style={{
-                      borderLeftWidth: "4px",
-                      borderLeftColor: p.colorHex,
-                    }}
-                  >
+                  <li key={p.id} className="flex items-center justify-between gap-3 px-3 py-2.5">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="font-sheet tabular-nums text-xl font-black text-[var(--amber)]">
-                        #{index + 1}
+                      <span className="font-sheet w-5 shrink-0 text-lg font-bold text-[var(--dim)] tabular-nums">
+                        {index + 1}
                       </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 shrink-0 rounded-sm"
+                        style={{ backgroundColor: p.colorHex }}
+                      />
                       <div className="min-w-0">
-                        <p className="break-words font-bold text-[var(--text)]">
+                        <p className="break-words font-semibold text-[var(--text)]">
                           {p.displayName}
+                          {p.id === currentPlayerId ? " (tú)" : ""}
                         </p>
-                        <p className="text-xs text-[var(--dim)]">
-                          {faction?.name ?? p.factionId} · {eliminated}/
-                          {pOps.length} bajas
+                        <p className="text-sm text-[var(--dim)]">
+                          {faction?.name ?? p.factionId} · {eliminated} de {pOps.length} agentes eliminados
                         </p>
                       </div>
                     </div>
-
-                    <span className="font-sheet tabular-nums shrink-0 rounded bg-[var(--surface-2)] px-3 py-1.5 text-xl font-black text-[var(--amber)]">
-                      {p.victoryPoints} PV
+                    <span className="font-sheet shrink-0 text-2xl font-bold text-[var(--amber)] tabular-nums">
+                      {p.victoryPoints}
+                      <span className="ml-0.5 text-sm text-[var(--dim)]">PV</span>
                     </span>
                   </li>
                 );
               })}
-            </ul>
+            </ol>
 
             {!isSpectator ? (
-              <div className="flex flex-col gap-2 pt-2 sm:flex-row">
+              <div className="flex flex-col gap-2">
                 <button
                   type="button"
                   disabled={busyAction}
                   onClick={() => handleRematch(false)}
-                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded bg-[var(--accent)] px-4 text-[15px] font-semibold text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50"
                 >
-                  <RefreshCw className="h-4 w-4" />
-                  <span>Revancha en un toque</span>
+                  <RefreshCw aria-hidden="true" className="h-4 w-4" />
+                  Jugar la revancha
                 </button>
-
                 <button
                   type="button"
                   disabled={busyAction}
                   onClick={() => handleRematch(true)}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded border border-[var(--border)] bg-[var(--surface-2)] px-4 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--amber)] disabled:opacity-50"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded border border-[var(--border)] px-4 text-[15px] font-semibold text-[var(--text)] hover:border-[var(--text)] disabled:opacity-50"
                 >
-                  <Zap className="h-4 w-4 text-[var(--amber)]" />
-                  <span>Revancha rápida</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onLeaveRoom}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold uppercase text-[var(--dim)] hover:text-[var(--text)]"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>Salir</span>
+                  Revancha sin pantalla VS
                 </button>
               </div>
-            ) : (
+            ) : null}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSummaryHidden(true)}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]"
+                >
+                  Ver el tablero
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenHistory("history")}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)]"
+                >
+                  <History aria-hidden="true" className="h-4 w-4 text-[var(--dim)]" />
+                  Historial
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={onLeaveRoom}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold uppercase text-[var(--text)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-1 text-sm font-semibold text-[var(--danger-text)] hover:underline"
               >
-                <LogOut className="h-4 w-4" />
-                <span>Salir de la sala</span>
+                <LogOut aria-hidden="true" className="h-4 w-4" />
+                Salir de la sala
               </button>
-            )}
+            </div>
           </div>
         </div>
       ) : null}

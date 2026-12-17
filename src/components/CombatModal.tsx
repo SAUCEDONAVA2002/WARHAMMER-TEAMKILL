@@ -606,7 +606,7 @@ export function CombatModal({
               Resolución de combate 3D
             </h2>
             <p className="text-xs text-[var(--dim)]">
-              Sala {room.code} / Ronda {room.round}
+              Sala {room.code} · Punto de inflexión {room.round}
             </p>
           </div>
           <button
@@ -1233,7 +1233,7 @@ export function CombatModal({
                             : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)] hover:text-[var(--text)]"
                         }`}
                       >
-                        Cobertura {inCover ? "SI" : "NO"}
+                        Cobertura: {inCover ? "sí" : "no"}
                       </button>
                       <button
                         type="button"
@@ -1245,7 +1245,7 @@ export function CombatModal({
                             : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)] hover:text-[var(--text)]"
                         }`}
                       >
-                        Oscurecido {obscured ? "SI" : "NO"}
+                        Oscurecido: {obscured ? "sí" : "no"}
                       </button>
                     </div>
                   </div>
@@ -1327,10 +1327,10 @@ export function CombatModal({
                   type="button"
                   disabled={!attackerOp || !defenderOp || !selectedWeapon}
                   onClick={handleClash}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded border border-[var(--amber)] bg-[var(--amber)]/15 px-4 text-xs font-black uppercase tracking-wider text-[var(--amber)] hover:bg-[var(--amber)]/25 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <Zap className="h-4 w-4" />
-                  Choque VS
+                  <Zap aria-hidden="true" className="h-4 w-4 text-[var(--dim)]" />
+                  Ver el choque (sin tirar)
                 </button>
 
                 <button

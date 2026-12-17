@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Dices, RefreshCw, ShieldCheck, X } from "lucide-react";
+import { Dices, RefreshCw, X } from "lucide-react";
 import { FACTIONS, FACTION_MAP, getFactionById } from "./data/factions";
 import {
   backend,
@@ -25,6 +25,7 @@ import {
 } from "./components/MatchHistoryModal";
 import {
   RoomLobby,
+  TEAM_COLORS,
   type CreateRoomInput as LobbyCreateRoomInput,
   type JoinRoomInput as LobbyJoinRoomInput,
 } from "./components/RoomLobby";
@@ -518,17 +519,25 @@ export function App() {
       saveStoredSession(nextSession);
       setSession(nextSession);
       // Antes de unirse la sala no es legible en Supabase: el nombre repetido se corrige después.
-      const taken = new Set(
-        res.snapshot.players.filter((p) => p.id !== res.playerId).map((p) => p.displayName),
-      );
+      const others = res.snapshot.players.filter((p) => p.id !== res.playerId);
+      const taken = new Set(others.map((p) => p.displayName));
       let displayName = input.displayName;
       for (let n = 2; taken.has(displayName); n += 1) {
         displayName = `${input.displayName} ${n}`;
       }
+      // Dos jugadores con el mismo color no se distinguen en el marcador ni en el turno.
+      const takenColors = new Set(others.filter((p) => !p.isSpectator).map((p) => p.colorHex));
+      const colorHex = takenColors.has(input.colorHex)
+        ? (TEAM_COLORS.find((c) => !takenColors.has(c.hex))?.hex ?? input.colorHex)
+        : input.colorHex;
+      const patch = {
+        ...(displayName !== input.displayName ? { displayName } : {}),
+        ...(colorHex !== input.colorHex ? { colorHex } : {}),
+      };
       setSnapshot(
-        displayName === input.displayName || input.isSpectator
+        input.isSpectator || Object.keys(patch).length === 0
           ? res.snapshot
-          : await backend.updatePlayer(res.snapshot.room.code, res.playerId, { displayName }),
+          : await backend.updatePlayer(res.snapshot.room.code, res.playerId, patch),
       );
       syncRoomParamInUrl(res.snapshot.room.code);
     } catch (err: unknown) {
@@ -723,10 +732,10 @@ export function App() {
   if (restoringSession) {
     return (
       <main className="flex min-h-[100dvh] items-center justify-center bg-[var(--bg)] p-6">
-        <div className="flex flex-col items-center gap-3 rounded border border-[var(--border)] bg-[var(--surface)] px-6 py-5 text-center">
-          <RefreshCw className="h-6 w-6 animate-spin text-[var(--accent-text)]" />
-          <p className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
-            Reconectando sala táctica...
+        <div role="status" className="flex flex-col items-center gap-3 text-center">
+          <RefreshCw aria-hidden="true" className="h-6 w-6 animate-spin text-[var(--dim)]" />
+          <p className="font-sheet text-xl font-bold text-[var(--text)]">
+            Volviendo a tu partida...
           </p>
         </div>
       </main>
@@ -736,33 +745,7 @@ export function App() {
   return (
     <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text)]">
       {showLobby ? (
-        <div className="pb-10">
-          <div className="border-b border-[var(--border)] bg-[#0c0a09]">
-            <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--dim)]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--amber)]" />
-                  <span>
-                    Reglas actualizadas a{" "}
-                    <strong className="text-[var(--text)]">
-                      {rulesStatus?.activeVersion.version ??
-                        DEFAULT_RULES_VERSION.version}
-                    </strong>
-                  </span>
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setDicePreviewOpen(true)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--amber)] bg-[var(--surface-2)] px-3.5 text-xs font-black uppercase tracking-wider text-[var(--amber)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
-              >
-                <Dices className="h-4 w-4" />
-                <span>Ver dado 3D</span>
-              </button>
-            </div>
-          </div>
-
+        <div>
           <RoomLobby
             factions={FACTIONS}
             getRoster={buildOperativeSeedsForFaction}
@@ -780,6 +763,10 @@ export function App() {
             onLeaveRoom={handleLeaveRoom}
             onOpenLibrary={() => handleOpenLibrary(null)}
             onOpenHistory={() => handleOpenHistory("history")}
+            rulesVersionLabel={
+              rulesStatus?.activeVersion.version ?? DEFAULT_RULES_VERSION.version
+            }
+            onPreviewDice={() => setDicePreviewOpen(true)}
           />
         </div>
       ) : null}

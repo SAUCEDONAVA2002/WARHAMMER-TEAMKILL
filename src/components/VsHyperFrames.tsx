@@ -469,14 +469,7 @@ export function VsHyperFrames({
         );
       }
 
-      if (footer) {
-        tl.fromTo(
-          footer,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.32 },
-          0.5,
-        );
-      }
+      // El pie con «Comenzar batalla» queda fuera de la línea de tiempo: la acción principal se ve desde el primer fotograma.
     }, rootRef);
 
     return () => ctx.revert();
@@ -700,7 +693,7 @@ export function VsHyperFrames({
           {isClash
             ? "Confirma los combatientes para pasar a la tirada de dados."
             : isHost
-              ? "Todos los comandos listos. Inicia el despliegue en la mesa."
+              ? "Cuando estéis en la mesa, empieza la partida."
               : "Esperando a que el anfitrión inicie la partida."}
         </p>
 

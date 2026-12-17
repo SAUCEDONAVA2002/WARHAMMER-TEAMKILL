@@ -1347,15 +1347,13 @@ export function TacticalBoard({
 
               {/* Optional soft timer, OFF by default */}
               <div className="flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--bg)] p-1">
-                <Timer
-                  className={`ml-1.5 h-4 w-4 ${
-                    timerEnabled && timerRemaining === 0
-                      ? "text-[var(--amber)]"
-                      : "text-[var(--dim)]"
-                  }`}
-                />
                 {timerEnabled ? (
                   <>
+                    <Timer
+                      className={`ml-1.5 h-4 w-4 ${
+                        timerRemaining === 0 ? "text-[var(--amber)]" : "text-[var(--dim)]"
+                      }`}
+                    />
                     <span
                       className={`tabular-nums px-1.5 text-xs font-black ${
                         timerRemaining === 0
@@ -1405,15 +1403,16 @@ export function TacticalBoard({
                 ) : (
                   <button
                     type="button"
+                    aria-label="Activar temporizador"
                     onClick={() => {
                       setTimerDuration(DEFAULT_SOFT_TIMER_SECONDS);
                       setTimerRemaining(DEFAULT_SOFT_TIMER_SECONDS);
                       setTimerEnabled(true);
                       setTimerRunning(true);
                     }}
-                    className="inline-flex min-h-[44px] items-center gap-1 px-2.5 text-xs font-bold uppercase text-[var(--dim)] hover:text-[var(--text)]"
+                    className="inline-flex min-h-[44px] min-w-[36px] items-center justify-center text-[var(--dim)] hover:text-[var(--text)]"
                   >
-                    <span>Timer</span>
+                    <Timer className="h-4 w-4" />
                   </button>
                 )}
               </div>
@@ -1997,6 +1996,7 @@ export function TacticalBoard({
                           operative={op}
                           portraitUrl={op.portraitUrl || tpl.portraitUrl || ""}
                           onToggleActivated={canEdit ? () => handleToggleActivated(op) : undefined}
+                          onDamage={canEdit ? (delta) => handleOperativeDamage(op, delta) : undefined}
                         >
                         <OperativeCard
                           operative={op}

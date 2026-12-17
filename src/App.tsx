@@ -502,9 +502,15 @@ export function App() {
         : buildOperativeSeedsForFaction(input.factionId).filter(
             (_, index) => !input.excludedOperatives.includes(index),
           );
+      const current = await backend.fetchSnapshot(input.code).catch(() => null);
+      const taken = new Set(current?.players.map((p) => p.displayName));
+      let displayName = input.displayName;
+      for (let n = 2; taken.has(displayName); n += 1) {
+        displayName = `${input.displayName} ${n}`;
+      }
       const res = await backend.joinRoom({
         code: input.code,
-        displayName: input.displayName,
+        displayName,
         avatarUrl: input.avatarUrl,
         factionId: input.factionId,
         colorHex: input.colorHex,

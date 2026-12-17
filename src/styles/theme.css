@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Barlow", system-ui, sans-serif;
+}
+
 :root {
   color-scheme: dark;
   --bg: #070606;
@@ -31,6 +35,13 @@
     overflow-x: hidden;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  }
+
   button,
   [role="button"],
   select,
@@ -50,7 +61,7 @@
 }
 
 .font-sheet {
-  font-family: "Arial Narrow", "Helvetica Neue Condensed", "Roboto Condensed", system-ui, sans-serif;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   letter-spacing: 0.01em;
 }
 

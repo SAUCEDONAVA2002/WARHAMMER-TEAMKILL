@@ -1,4 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { OperativeSeedInput } from "../lib/backend";
+import { SquadPicker } from "./SquadPicker";
 import { Html5Qrcode } from "html5-qrcode";
 import QRCode from "qrcode";
 import {
@@ -38,15 +40,18 @@ export interface CreateRoomInput extends PlayerProfileInput {
   mode: RoomMode;
   teamFormat: TeamFormat;
   vpMode: "simple" | "detailed";
+  excludedOperatives: number[];
 }
 
 export interface JoinRoomInput extends PlayerProfileInput {
   code: string;
   isSpectator: boolean;
+  excludedOperatives: number[];
 }
 
 export interface RoomLobbyProps {
   factions: FactionData[];
+  getRoster: (factionId: string) => OperativeSeedInput[];
   room: RoomRecord | null;
   players: PlayerRecord[];
   currentPlayerId: string | null;
@@ -224,6 +229,7 @@ function extractRoomCode(raw: string): string {
 
 export function RoomLobby({
   factions,
+  getRoster,
   room,
   players,
   currentPlayerId,
@@ -252,9 +258,8 @@ export function RoomLobby({
   const [customAvatarUrl, setCustomAvatarUrl] = useState("");
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [previewImgError, setPreviewImgError] = useState(false);
-  const [selectedFactionMiniError, setSelectedFactionMiniError] =
-    useState(false);
 
+  const [excluded, setExcluded] = useState<ReadonlySet<number>>(new Set());
   const [mode, setMode] = useState<RoomMode>("complete");
   const [teamFormat, setTeamFormat] = useState<TeamFormat>("duel");
   const [vpMode, setVpMode] = useState<"simple" | "detailed">("detailed");
@@ -371,8 +376,8 @@ export function RoomLobby({
     return map;
   }, [factions]);
 
+
   const selectedFaction = factionsById[factionId] ?? factions[0];
-  const selectedFactionMiniature = leadCleanMiniature(selectedFaction);
 
   const activePlayers = useMemo(
     () =>
@@ -409,10 +414,6 @@ export function RoomLobby({
   useEffect(() => {
     setPreviewImgError(false);
   }, [effectiveAvatar]);
-
-  useEffect(() => {
-    setSelectedFactionMiniError(false);
-  }, [selectedFactionMiniature]);
 
   const handleAvatarUpload = async (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -461,6 +462,7 @@ export function RoomLobby({
       mode,
       teamFormat,
       vpMode,
+      excludedOperatives: [...excluded],
     });
   };
 
@@ -477,6 +479,7 @@ export function RoomLobby({
       avatarUrl: isRealPhoto(effectiveAvatar) ? effectiveAvatar : "",
       factionId: factionId || factions[0]?.id || "",
       colorHex,
+      excludedOperatives: [...excluded],
     });
   };
 
@@ -640,7 +643,7 @@ export function RoomLobby({
                 </dd>
               </div>
               <div className="rounded bg-[var(--bg)] p-2">
-                <dt className="text-[var(--dim)]">Marcador VP</dt>
+                <dt className="text-[var(--dim)]">Marcador de PV</dt>
                 <dd className="mt-0.5 font-bold uppercase text-[var(--text)]">
                   {room.vpMode === "detailed" ? "Crit/Tac/Kill" : "Simple"}
                 </dd>
@@ -944,65 +947,23 @@ export function RoomLobby({
 
           {!(entryTab === "join" && isSpectator) ? (
             <>
-              <label className="flex flex-col gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
-                <span>Comando / Facción</span>
-                <select
-                  value={factionId}
-                  onChange={(e) => setFactionId(e.target.value)}
-                  className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 pr-9 text-sm font-normal normal-case text-[var(--text)] focus:border-[var(--accent)]"
-                >
-                  {factions.map((f) => (
-                    <option key={f.id} value={f.id}>
-                      {f.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {selectedFaction ? (
-                <div className="flex items-center gap-3 rounded border border-[var(--border-subtle)] bg-[#0a0807] p-2.5">
-                  <div
-                    className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded border bg-[#121519]"
-                    style={{ borderColor: colorHex }}
-                  >
-                    {selectedFactionMiniature && !selectedFactionMiniError ? (
-                      <img
-                        src={selectedFactionMiniature}
-                        alt=""
-                        onError={() => setSelectedFactionMiniError(true)}
-                        onLoad={(e) => {
-                          if (e.currentTarget.naturalWidth === 0) {
-                            setSelectedFactionMiniError(true);
-                          }
-                        }}
-                        className="h-full w-full object-contain p-0.5"
-                      />
-                    ) : (
-                      <FactionSvgIcon
-                        svg={selectedFaction.iconSvg}
-                        label={selectedFaction.name}
-                        className="h-9 w-9 p-1"
-                      />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <FactionSvgIcon
-                        svg={selectedFaction.iconSvg}
-                        label={selectedFaction.name}
-                        className="h-4 w-4"
-                      />
-                      <p className="break-words text-xs font-black uppercase leading-tight tracking-wide text-[var(--text)]">
-                        {selectedFaction.name}
-                      </p>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[var(--dim)]">
-                      {selectedFaction.allegiance} · {selectedFaction.teamSize}{" "}
-                      agentes
-                    </p>
-                  </div>
-                </div>
-              ) : null}
+              <SquadPicker
+                factions={factions}
+                factionId={factionId}
+                onFactionChange={(id) => {
+                  setFactionId(id);
+                  setExcluded(new Set());
+                }}
+                roster={getRoster(factionId)}
+                excluded={excluded}
+                onToggleOperative={(index) =>
+                  setExcluded((prev) => {
+                    const next = new Set(prev);
+                    if (!next.delete(index)) next.add(index);
+                    return next;
+                  })
+                }
+              />
 
               <div>
                 <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">

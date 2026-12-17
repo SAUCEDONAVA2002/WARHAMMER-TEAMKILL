@@ -78,6 +78,8 @@ function resolveCleanOperativePortrait(
   if (isCleanPortraitUrl(operative.portraitUrl)) {
     return operative.portraitUrl.trim();
   }
+  // Retrato vacío a propósito (recorte defectuoso): no tomar la figura de otro agente.
+  if (operative.portraitUrl === "") return "";
   if (cleanPool.length > 0) {
     return cleanPool[index % cleanPool.length] ?? "";
   }
@@ -460,7 +462,9 @@ export function App() {
     setLobbyError(null);
     setLobbyBusy(true);
     try {
-      const operatives = buildOperativeSeedsForFaction(input.factionId);
+      const operatives = buildOperativeSeedsForFaction(input.factionId).filter(
+        (_, index) => !input.excludedOperatives.includes(index),
+      );
       const res = await backend.createRoom({
         displayName: input.displayName,
         avatarUrl: input.avatarUrl,
@@ -495,7 +499,9 @@ export function App() {
     try {
       const operatives = input.isSpectator
         ? []
-        : buildOperativeSeedsForFaction(input.factionId);
+        : buildOperativeSeedsForFaction(input.factionId).filter(
+            (_, index) => !input.excludedOperatives.includes(index),
+          );
       const res = await backend.joinRoom({
         code: input.code,
         displayName: input.displayName,
@@ -722,14 +728,6 @@ export function App() {
           <div className="border-b border-[var(--border)] bg-[#0c0a09]">
             <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-bold uppercase text-[var(--dim)]">
-                  Motor:{" "}
-                  <strong className="text-[var(--text)]">
-                    {backend.isSupabaseConfigured()
-                      ? "Supabase Cloud"
-                      : "Local SQL (PGlite)"}
-                  </strong>
-                </span>
                 <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--dim)]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[var(--amber)]" />
                   <span>
@@ -755,6 +753,7 @@ export function App() {
 
           <RoomLobby
             factions={FACTIONS}
+            getRoster={buildOperativeSeedsForFaction}
             room={snapshot?.room ?? null}
             players={snapshot?.players ?? []}
             currentPlayerId={session?.playerId ?? null}

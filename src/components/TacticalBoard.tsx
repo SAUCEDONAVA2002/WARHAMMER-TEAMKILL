@@ -6,6 +6,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Menu,
   Copy,
   Crosshair,
   Dices,
@@ -58,6 +59,7 @@ import type {
   WeaponProfile,
 } from "../types/game";
 import { CombatModal } from "./CombatModal";
+import { CompactOperative } from "./CompactOperative";
 import { OperativeCard } from "./OperativeCard";
 import { QuickRulesPanel } from "./QuickRulesPanel";
 import type { ClashAgentsInfo } from "./VsHyperFrames";
@@ -92,7 +94,7 @@ const LOG_KIND_META: Record<
   damage: { label: "Daño", colorClass: "text-[var(--danger-text)] border-[var(--danger)]" },
   heal: { label: "Curación", colorClass: "text-[var(--life)] border-[var(--heal)]" },
   incapacitated: { label: "Eliminado", colorClass: "text-[var(--danger-text)] border-[var(--danger)]" },
-  vp: { label: "VP", colorClass: "text-[var(--amber)] border-[var(--amber)]" },
+  vp: { label: "PV", colorClass: "text-[var(--amber)] border-[var(--amber)]" },
   cp: { label: "PM", colorClass: "text-[var(--accent-text)] border-[var(--accent)]" },
   round: { label: "Ronda", colorClass: "text-[var(--amber)] border-[var(--border)]" },
   action: { label: "Acción", colorClass: "text-[var(--text)] border-[var(--border)]" },
@@ -324,6 +326,8 @@ export function TacticalBoard({
   );
 
   const [activeTab, setActiveTab] = useState<MainTab>("command");
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [openScoreId, setOpenScoreId] = useState<string | null>(null);
   const [logView, setLogView] = useState<"rules" | "log">("rules");
   const [selectedRivalId, setSelectedRivalId] = useState<string>(
     rivals[0]?.id ?? "",
@@ -1180,7 +1184,7 @@ export function TacticalBoard({
       ) : null}
 
       {/* Tactical Header */}
-      <header className="sticky top-0 z-30 [@media(max-height:500px)]:static border-b border-[var(--border)] bg-[#0c0a09]/95 backdrop-blur-sm">
+      <header className="border-b border-[var(--border)] bg-[#0c0a09]/95 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2.5 px-3 py-2.5 sm:px-5">
           {/* Row 1: Room code, connection, rules badge, exit */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1220,7 +1224,7 @@ export function TacticalBoard({
               <button
                 type="button"
                 onClick={() => onOpenHistory("rules")}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--dim)] hover:border-[var(--amber)] hover:text-[var(--text)]"
+                className="hidden min-h-[44px] items-center gap-1.5 sm:inline-flex rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--dim)] hover:border-[var(--amber)] hover:text-[var(--text)]"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[var(--amber)]" />
                 <span>
@@ -1415,84 +1419,6 @@ export function TacticalBoard({
               </div>
             </div>
           </div>
-
-          {/* Row 3: Quick Tactical Toolbar */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              disabled={isSpectator || busyAction || !lastUndo}
-              onClick={handleUndo}
-              title={
-                lastUndo
-                  ? `Deshacer: ${lastUndo.label}`
-                  : "No hay cambios recientes para deshacer"
-              }
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Undo2 className="h-4 w-4 text-[var(--amber)]" />
-              <span>Deshacer</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setCombatAttackerId(
-                  room.activeOperativeId ?? myOperatives[0]?.id ?? null,
-                );
-                setCombatWeaponId(null);
-                setCombatModalOpen(true);
-              }}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded border px-3 text-xs font-black uppercase ${
-                hasPendingCombat
-                  ? "border-[var(--amber)] bg-[#261a0c] text-[var(--amber)]"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]"
-              }`}
-            >
-              <Crosshair className="h-4 w-4 text-[var(--accent-text)]" />
-              <span>Dado 3D / Combate</span>
-              {hasPendingCombat ? (
-                <span className="rounded bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-black text-[#070606]">
-                  En curso
-                </span>
-              ) : null}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setInitiativeModalOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--amber)]"
-            >
-              <Dices className="h-4 w-4 text-[var(--amber)]" />
-              <span>Iniciativa 3D</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenLibrary(currentPlayer?.factionId ?? null)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--accent)]"
-            >
-              <BookOpen className="h-4 w-4 text-[var(--accent-text)]" />
-              <span>Biblioteca / Reglas</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenHistory("history")}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--accent)]"
-            >
-              <History className="h-4 w-4 text-[var(--amber)]" />
-              <span>Historial</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenVs}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--accent)]"
-            >
-              <Swords className="h-4 w-4 text-[var(--danger-text)]" />
-              <span>Pantalla VS</span>
-            </button>
-          </div>
         </div>
       </header>
 
@@ -1544,7 +1470,7 @@ export function TacticalBoard({
                   Eq. A: {team2v2Totals.namesA}
                 </span>
                 <span className="shrink-0 tabular-nums text-base font-black text-[var(--text)]">
-                  {team2v2Totals.vpA} VP
+                  {team2v2Totals.vpA} PV
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
@@ -1552,7 +1478,7 @@ export function TacticalBoard({
                   Eq. B: {team2v2Totals.namesB}
                 </span>
                 <span className="shrink-0 tabular-nums text-base font-black text-[var(--text)]">
-                  {team2v2Totals.vpB} VP
+                  {team2v2Totals.vpB} PV
                 </span>
               </div>
             </div>
@@ -1561,8 +1487,8 @@ export function TacticalBoard({
           <div
             className={`grid gap-3 ${
               activePlayers.length >= 3
-                ? "grid-cols-1 sm:grid-cols-2"
-                : "grid-cols-1 sm:grid-cols-2"
+                ? "grid-cols-1 sm:grid-cols-2 items-start"
+                : "grid-cols-1 sm:grid-cols-2 items-start"
             }`}
           >
             {activePlayers.map((player) => {
@@ -1583,17 +1509,7 @@ export function TacticalBoard({
               return (
                 <article
                   key={player.id}
-                  onClick={() => {
-                    if (isRival) {
-                      setSelectedRivalId(player.id);
-                      setActiveTab("rivals");
-                    } else if (!isSpectator) {
-                      setActiveTab("command");
-                    }
-                  }}
-                  className={`clip-corner relative flex flex-col gap-3 rounded border bg-[var(--surface)] p-3.5 transition-colors ${
-                    isRival ? "cursor-pointer hover:border-[var(--accent)]" : ""
-                  } ${
+                  className={`relative flex flex-col gap-2 rounded border bg-[var(--surface)] px-2.5 py-1.5 ${
                     isTurnOwner
                       ? "border-[var(--life)]"
                       : "border-[var(--border)]"
@@ -1603,50 +1519,51 @@ export function TacticalBoard({
                     borderLeftColor: player.colorHex || "#c93a08",
                   }}
                 >
-                  {/* Player Header */}
-                  <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <PlayerAvatarBadge player={player} faction={faction} />
-
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <h2 className="font-sheet break-words text-base font-black uppercase tracking-wide text-[var(--text)]">
-                            {player.displayName}
-                          </h2>
-                          {isMe ? (
-                            <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-black uppercase text-[var(--on-accent)]">
-                              Tú
-                            </span>
-                          ) : null}
-                          {hasInitiative ? (
-                            <span className="inline-flex items-center gap-1 rounded bg-[var(--amber)] px-1.5 py-0.5 text-[10px] font-black uppercase text-[#070606]">
-                              <Award className="h-3 w-3" />
-                              Iniciativa
-                            </span>
-                          ) : null}
-                        </div>
-
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--dim)]">
-                          <FactionMiniBadge
-                            faction={faction}
-                            fallbackLabel={player.factionId}
-                          />
-                          <span className="break-words">
-                            {faction?.name ?? player.factionId}
-                          </span>
-                          <span className="tabular-nums text-[11px] text-[var(--dim)]">
-                            · {standingCount}/{playerOps.length} en pie
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {isRival ? (
-                      <span className="shrink-0 rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] font-bold uppercase text-[var(--accent-text)]">
-                        Ver rival
+                  <button
+                    type="button"
+                    aria-expanded={openScoreId === player.id}
+                    onClick={() =>
+                      setOpenScoreId((prev) => (prev === player.id ? null : player.id))
+                    }
+                    className="flex min-h-[44px] items-center gap-2 text-left"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block break-words font-sheet text-sm font-black uppercase leading-tight text-[var(--text)]">
+                        {player.displayName}
+                        {isMe ? " (tú)" : ""}
+                        {hasInitiative ? (
+                          <Award aria-label="Tiene la iniciativa" className="ml-1 inline h-3.5 w-3.5 text-[var(--amber)]" />
+                        ) : null}
                       </span>
-                    ) : null}
-                  </div>
+                      <span className="block text-[11px] leading-tight text-[var(--dim)]">
+                        {faction?.name ?? player.factionId} · {standingCount}/{playerOps.length} en pie
+                      </span>
+                    </span>
+                    <span className="font-sheet shrink-0 tabular-nums text-base font-black text-[var(--amber)]">
+                      {Math.min(MAX_VP_TOTAL, player.victoryPoints)} PV
+                    </span>
+                    <span className="font-sheet shrink-0 tabular-nums text-base font-black text-[var(--accent-text)]">
+                      {player.commandPoints} PM
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[var(--dim)] ${openScoreId === player.id ? "rotate-180" : ""}`}
+                    />
+                  </button>
+
+                  {openScoreId === player.id ? (
+                    <>
+                      {isRival ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedRivalId(player.id);
+                            setActiveTab("rivals");
+                          }}
+                          className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] text-xs font-bold uppercase text-[var(--accent-text)]"
+                        >
+                          Ver su comando
+                        </button>
+                      ) : null}
 
                   {/* VP & CP Controls */}
                   <div
@@ -1666,7 +1583,7 @@ export function TacticalBoard({
                                 type="button"
                                 disabled={busyAction || player.victoryPoints <= 0}
                                 onClick={() => handleAdjustVp(player, -1)}
-                                aria-label={`Restar 1 VP a ${player.displayName}`}
+                                aria-label={`Restar 1 PV a ${player.displayName}`}
                                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-base font-black text-[var(--text)] hover:border-[var(--accent)] disabled:opacity-40"
                               >
                                 -1
@@ -1675,7 +1592,7 @@ export function TacticalBoard({
                               <input
                                 type="tel"
                                 inputMode="numeric"
-                                aria-label={`VP de ${player.displayName}`}
+                                aria-label={`PV de ${player.displayName}`}
                                 value={
                                   draftVp !== undefined
                                     ? draftVp
@@ -1716,7 +1633,7 @@ export function TacticalBoard({
                                   player.victoryPoints >= MAX_VP_TOTAL
                                 }
                                 onClick={() => handleAdjustVp(player, 1)}
-                                aria-label={`Sumar 1 VP a ${player.displayName}`}
+                                aria-label={`Sumar 1 PV a ${player.displayName}`}
                                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-2)] text-base font-black text-[var(--amber)] hover:border-[var(--amber)] disabled:opacity-40"
                               >
                                 +1
@@ -1792,7 +1709,7 @@ export function TacticalBoard({
                     </div>
                   </div>
 
-                  {/* Detailed VP Breakdown (Crit / Tac / Kill / Primary, max 21) */}
+                  {/* Detailed VP Breakdown (máximo 21) */}
                   {room.vpMode === "detailed" &&
                   (isVpExpanded || canEditScore) ? (
                     <div
@@ -1801,10 +1718,10 @@ export function TacticalBoard({
                     >
                       {(
                         [
-                          { key: "critOp", label: "Crit Op", max: 6 },
-                          { key: "tacOp", label: "Tac Op", max: 6 },
-                          { key: "killOp", label: "Kill Op", max: 6 },
-                          { key: "primaryOp", label: "Primary", max: 3 },
+                          { key: "critOp", label: "Op. crítica", max: 6 },
+                          { key: "tacOp", label: "Op. táctica", max: 6 },
+                          { key: "killOp", label: "Op. de bajas", max: 6 },
+                          { key: "primaryOp", label: "Principal", max: 3 },
                         ] as const
                       ).map((cat) => {
                         const val = player.vpBreakdown[cat.key] ?? 0;
@@ -1856,6 +1773,8 @@ export function TacticalBoard({
                       })}
                     </div>
                   ) : null}
+                    </>
+                  ) : null}
                 </article>
               );
             })}
@@ -1866,7 +1785,7 @@ export function TacticalBoard({
         <nav
           role="tablist"
           aria-label="Secciones del tablero"
-          className="grid grid-cols-3 gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] p-1.5"
+          className="sticky top-0 z-20 grid grid-cols-3 gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] p-1.5 [@media(max-height:500px)]:static"
         >
           <button
             type="button"
@@ -1955,7 +1874,7 @@ export function TacticalBoard({
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
                       {playerOps.map((op) => {
                         const tpl = resolveTemplateForOperative(op, faction);
                         const fxForOp =
@@ -1963,8 +1882,12 @@ export function TacticalBoard({
                             ? latestFxEvent
                             : null;
                         return (
-                          <OperativeCard
+                          <CompactOperative
                             key={op.id}
+                            operative={op}
+                            portraitUrl={op.portraitUrl || tpl.portraitUrl || ""}
+                          >
+                          <OperativeCard
                             operative={op}
                             template={tpl}
                             factionName={faction?.name ?? player.factionId}
@@ -1986,6 +1909,7 @@ export function TacticalBoard({
                             onSetActive={() => {}}
                             onAttackWithWeapon={() => {}}
                           />
+                          </CompactOperative>
                         );
                       })}
                     </div>
@@ -2053,7 +1977,7 @@ export function TacticalBoard({
                     No hay agentes cargados para tu comando en esta sala.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
                     {myOperatives.map((op) => {
                       const tpl = resolveTemplateForOperative(op, myFaction);
                       const rivalOps = getRivalOperativesFor(currentPlayer.id);
@@ -2068,8 +1992,13 @@ export function TacticalBoard({
                           : null;
 
                       return (
-                        <OperativeCard
+                        <CompactOperative
                           key={op.id}
+                          operative={op}
+                          portraitUrl={op.portraitUrl || tpl.portraitUrl || ""}
+                          onToggleActivated={canEdit ? () => handleToggleActivated(op) : undefined}
+                        >
+                        <OperativeCard
                           operative={op}
                           template={tpl}
                           factionName={myFaction?.name ?? currentPlayer.factionId}
@@ -2095,6 +2024,7 @@ export function TacticalBoard({
                             handleOpenCombatForWeapon(op, weapon)
                           }
                         />
+                        </CompactOperative>
                       );
                     })}
                   </div>
@@ -2145,7 +2075,7 @@ export function TacticalBoard({
                         >
                           <span className="break-words">{rival.displayName}</span>
                           <span className="shrink-0 tabular-nums text-[var(--amber)]">
-                            {rival.victoryPoints} VP · {rStanding}/{rOps.length}
+                            {rival.victoryPoints} PV · {rStanding}/{rOps.length}
                           </span>
                         </button>
                       );
@@ -2174,7 +2104,7 @@ export function TacticalBoard({
                           <p className="text-xs text-[var(--dim)]">
                             {selectedRivalFaction?.name ?? selectedRival.factionId} ·{" "}
                             <span className="tabular-nums font-bold text-[var(--amber)]">
-                              {selectedRival.victoryPoints} VP
+                              {selectedRival.victoryPoints} PV
                             </span>{" "}
                             ·{" "}
                             <span className="tabular-nums font-bold text-[var(--accent-text)]">
@@ -2222,7 +2152,7 @@ export function TacticalBoard({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 items-start gap-2 lg:grid-cols-2">
                       {selectedRivalOps.map((op) => {
                         const tpl = resolveTemplateForOperative(
                           op,
@@ -2235,8 +2165,12 @@ export function TacticalBoard({
                             : null;
 
                         return (
-                          <OperativeCard
+                          <CompactOperative
                             key={op.id}
+                            operative={op}
+                            portraitUrl={op.portraitUrl || tpl.portraitUrl || ""}
+                          >
+                          <OperativeCard
                             operative={op}
                             template={tpl}
                             factionName={
@@ -2264,6 +2198,7 @@ export function TacticalBoard({
                             onSetActive={() => {}}
                             onAttackWithWeapon={() => {}}
                           />
+                          </CompactOperative>
                         );
                       })}
                     </div>
@@ -2434,6 +2369,24 @@ export function TacticalBoard({
             </>
           ) : (
             <>
+              <button
+                type="button"
+                onClick={() => {
+                  setCombatAttackerId(
+                    room.activeOperativeId ?? myOperatives[0]?.id ?? null,
+                  );
+                  setCombatWeaponId(null);
+                  setCombatModalOpen(true);
+                }}
+                className={`inline-flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded px-3 text-[12px] font-black uppercase ${
+                  hasPendingCombat
+                    ? "border-2 border-[var(--amber)] bg-[#261a0c] text-[var(--amber)]"
+                    : "bg-[var(--accent)] text-[var(--on-accent)]"
+                }`}
+              >
+                <Crosshair className="h-4 w-4" />
+                <span>{hasPendingCombat ? "En curso" : "Combate"}</span>
+              </button>
               {!isSpectator ? (
                 <button
                   type="button"
@@ -2460,20 +2413,64 @@ export function TacticalBoard({
                 </div>
               )}
 
-              {!isSpectator && (room.round >= 4 || isHost) ? (
-                <button
-                  type="button"
-                  disabled={busyAction}
-                  onClick={() => setConfirmEndOpen(true)}
-                  className={`inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded px-3 text-center text-[12px] font-black uppercase leading-tight tracking-normal disabled:opacity-50 sm:text-xs ${
-                    room.round >= 4
-                      ? "bg-[var(--heal)] text-[var(--on-accent)]"
-                      : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:border-[var(--danger)] hover:text-[var(--danger-text)]"
-                  }`}
-                >
-                  <Trophy className="h-4 w-4" />
-                  <span>Finalizar partida</span>
-                </button>
+              <button
+                type="button"
+                aria-expanded={moreOpen}
+                onClick={() => setMoreOpen((v) => !v)}
+                className="inline-flex min-h-[52px] min-w-[56px] flex-col items-center justify-center gap-0.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2 text-[12px] font-black uppercase text-[var(--text)]"
+              >
+                <Menu className="h-4 w-4" />
+                <span>Más</span>
+              </button>
+
+              {moreOpen ? (
+                <div className="grid w-full grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  {[
+                    {
+                      label: "Deshacer",
+                      icon: Undo2,
+                      disabled: isSpectator || busyAction || !lastUndo,
+                      run: handleUndo,
+                    },
+                    { label: "Iniciativa 3D", icon: Dices, run: () => setInitiativeModalOpen(true) },
+                    {
+                      label: "Biblioteca y reglas",
+                      icon: BookOpen,
+                      run: () => onOpenLibrary(currentPlayer?.factionId ?? null),
+                    },
+                    { label: "Historial", icon: History, run: () => onOpenHistory("history") },
+                    { label: "Pantalla VS", icon: Swords, run: onOpenVs },
+                    {
+                      label: `Reglas ${rulesVersion.version || room.rulesVersion}`,
+                      icon: Sparkles,
+                      run: () => onOpenHistory("rules"),
+                    },
+                    ...(!isSpectator && (room.round >= 4 || isHost)
+                      ? [
+                          {
+                            label: "Finalizar partida",
+                            icon: Trophy,
+                            disabled: busyAction,
+                            run: () => setConfirmEndOpen(true),
+                          },
+                        ]
+                      : []),
+                  ].map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      disabled={item.disabled}
+                      onClick={() => {
+                        setMoreOpen(false);
+                        void item.run();
+                      }}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-left text-xs font-bold uppercase leading-tight text-[var(--text)] disabled:opacity-45"
+                    >
+                      <item.icon className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               ) : null}
             </>
           )}
@@ -2796,7 +2793,7 @@ export function TacticalBoard({
                     </div>
 
                     <span className="font-sheet tabular-nums shrink-0 rounded bg-[var(--surface-2)] px-3 py-1.5 text-xl font-black text-[var(--amber)]">
-                      {p.victoryPoints} VP
+                      {p.victoryPoints} PV
                     </span>
                   </li>
                 );

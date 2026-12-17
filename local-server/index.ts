@@ -1475,7 +1475,7 @@ async function handleApiRequest(
           room.id,
           target.id,
           room.round,
-          `${target.display_name} ${diff > 0 ? `+${diff}` : diff} VP (total ${nextVp}).`,
+          `${target.display_name} ${diff > 0 ? `+${diff}` : diff} PV (total ${nextVp}).`,
           JSON.stringify({ delta: diff, total: nextVp }),
         ],
       );

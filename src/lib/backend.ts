@@ -1763,7 +1763,7 @@ export async function updatePlayerScore(
       player_id: target.id,
       round: before.room.round,
       kind: "vp",
-      summary: `${target.displayName} ${diff > 0 ? `+${diff}` : diff} VP (total ${nextVp}).`,
+      summary: `${target.displayName} ${diff > 0 ? `+${diff}` : diff} PV (total ${nextVp}).`,
       payload: { delta: diff, total: nextVp },
     });
     await broadcastFx(code, {

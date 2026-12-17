@@ -331,7 +331,7 @@ export function MatchHistoryModal({
                           %
                         </th>
                         <th className="py-2 pl-1.5 text-right font-bold">
-                          VP
+                          PV
                         </th>
                       </tr>
                     </thead>
@@ -423,7 +423,7 @@ export function MatchHistoryModal({
                                     </p>
                                   </div>
                                   <span className="tabular-nums shrink-0 rounded bg-[var(--bg)] px-2 py-1 text-sm font-black text-[var(--accent-text)]">
-                                    {p.vp} VP
+                                    {p.vp} PV
                                   </span>
                                 </div>
                               );

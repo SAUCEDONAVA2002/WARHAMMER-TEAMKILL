@@ -9,3 +9,4 @@ public/deathwatch/
 public/operatives/
 .playwright-mcp/
 *.log
+models/

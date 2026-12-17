@@ -1,10 +1,10 @@
 import type {
   FactionData,
   FactionPloy,
-  OperativeRule,
   OperativeTemplate,
 } from "../types/game";
 import { FACTION_IMAGES_MANIFEST } from "./factionImagesManifest";
+import { REAL_FACTION_ROSTERS } from "./factionRealRosters";
 
 const SVG_ICONS = {
   inquisition:
@@ -379,6 +379,11 @@ const DEATHWATCH_PLOYS: FactionPloy[] = [
 
 const KASRKIN_IMAGES = FACTION_IMAGES_MANIFEST.kasrkin ?? [];
 
+function kasrkinPortrait(preferred: string, fallbackIdx: number): string {
+  if (KASRKIN_IMAGES.includes(preferred)) return preferred;
+  return KASRKIN_IMAGES[fallbackIdx % Math.max(1, KASRKIN_IMAGES.length)] ?? preferred;
+}
+
 const KASRKIN_OPERATIVES: OperativeTemplate[] = [
   {
     id: "sargento-kasrkin",
@@ -390,7 +395,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 9,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[0] ?? "/factions/kasrkin/seleccion-13.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-01.jpg", 0),
     model3dHint: "kasrkin-sergeant",
     weapons: [
       {
@@ -499,7 +504,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[3] ?? "/factions/kasrkin/seleccion-16.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-03.jpg", 2),
     model3dHint: "kasrkin-trooper",
     weapons: [
       {
@@ -542,7 +547,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[1] ?? "/factions/kasrkin/seleccion-14.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-04.jpg", 3),
     model3dHint: "kasrkin-medic",
     weapons: [
       {
@@ -591,7 +596,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[1] ?? "/factions/kasrkin/seleccion-14.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-05.jpg", 4),
     model3dHint: "kasrkin-demotemplate",
     weapons: [
       {
@@ -644,7 +649,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[2] ?? "/factions/kasrkin/seleccion-15.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-06.jpg", 5),
     model3dHint: "kasrkin-gunner",
     weapons: [
       {
@@ -757,7 +762,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[2] ?? "/factions/kasrkin/seleccion-15.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-10.jpg", 9),
     model3dHint: "kasrkin-recon",
     weapons: [
       {
@@ -806,7 +811,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[3] ?? "/factions/kasrkin/seleccion-16.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-11.jpg", 10),
     model3dHint: "kasrkin-sharpshooter",
     weapons: [
       {
@@ -874,7 +879,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     save: 4,
     wounds: 8,
     baseMm: 28,
-    portraitUrl: KASRKIN_IMAGES[0] ?? "/factions/kasrkin/seleccion-13.jpg",
+    portraitUrl: kasrkinPortrait("/operatives/kasrkin/op-12.jpg", 11),
     model3dHint: "kasrkin-vox",
     weapons: [
       {
@@ -961,9 +966,7 @@ const KASRKIN_PLOYS: FactionPloy[] = [
   },
 ];
 
-type GenericArchetype = "elite" | "trooper" | "heavy" | "swift";
-
-interface GenericFactionSeed {
+interface FactionMetadataSeed {
   id: string;
   name: string;
   englishName: string;
@@ -972,165 +975,9 @@ interface GenericFactionSeed {
   iconSvg: string;
   summary: string;
   teamSize: number;
-  archetype: GenericArchetype;
-  pdfUrl: string;
 }
 
-const BASE_TEMPLATE_RULE: OperativeRule = {
-  name: "Plantilla base (hojas oficiales pendientes de transcripción)",
-  description:
-    "Comando táctico genérico de 5 agentes generado para permitir partidas inmediatas mientras se transcriben las hojas oficiales de esta facción.",
-};
-
-function buildGenericOperatives(seed: GenericFactionSeed): OperativeTemplate[] {
-  const images = FACTION_IMAGES_MANIFEST[seed.id] ?? [];
-  const pickPortrait = (idx: number): string =>
-    images[idx % Math.max(1, images.length)] ?? "/deathwatch/reglas-breves.jpg";
-
-  const statsByArchetype: Record<
-    GenericArchetype,
-    { apl: number; mov: number; save: number; wounds: number; baseMm: number; hit: number }
-  > = {
-    elite: { apl: 3, mov: 6, save: 3, wounds: 14, baseMm: 32, hit: 3 },
-    trooper: { apl: 2, mov: 6, save: 4, wounds: 8, baseMm: 28, hit: 3 },
-    heavy: { apl: 2, mov: 5, save: 3, wounds: 11, baseMm: 32, hit: 4 },
-    swift: { apl: 2, mov: 7, save: 4, wounds: 8, baseMm: 28, hit: 3 },
-  };
-  const base = statsByArchetype[seed.archetype];
-
-  const roles = [
-    {
-      suffix: "lider",
-      name: `Líder (${seed.name})`,
-      codename: "Comandante de Celda",
-      role: "Líder",
-      aplBonus: base.apl < 3 ? 1 : 0,
-      woundsBonus: 2,
-      rangedName: "Pistola táctica de mando",
-      rangedRules: ['Alcance 8"', "Letal 5+"],
-      meleeName: "Arma de energía de mando",
-      meleeRules: ["Letal 5+"],
-      dmgRanged: [3, 5] as const,
-      dmgMelee: [4, 6] as const,
-    },
-    {
-      suffix: "asalto",
-      name: `Asalto (${seed.name})`,
-      codename: "Vanguardia Alfa",
-      role: "Asalto",
-      aplBonus: 0,
-      woundsBonus: 0,
-      rangedName: "Pistola de asalto",
-      rangedRules: ['Alcance 8"'],
-      meleeName: "Hoja de combate",
-      meleeRules: ["Equilibrado"],
-      dmgRanged: [3, 4] as const,
-      dmgMelee: [4, 5] as const,
-    },
-    {
-      suffix: "artillero",
-      name: `Artillero (${seed.name})`,
-      codename: "Apoyo Pesado",
-      role: "Artillero",
-      aplBonus: 0,
-      woundsBonus: 0,
-      rangedName: "Arma pesada de comando",
-      rangedRules: ["Penetración 1", "Pesada"],
-      meleeName: "Culata / Puño",
-      meleeRules: [],
-      dmgRanged: [4, 6] as const,
-      dmgMelee: [2, 3] as const,
-    },
-    {
-      suffix: "explorador",
-      name: `Explorador (${seed.name})`,
-      codename: "Ojo Avanzado",
-      role: "Explorador",
-      aplBonus: 0,
-      woundsBonus: 0,
-      rangedName: "Carabina de reconocimiento",
-      rangedRules: ["Silenciosa"],
-      meleeName: "Cuchillo táctico",
-      meleeRules: [],
-      dmgRanged: [3, 4] as const,
-      dmgMelee: [3, 4] as const,
-    },
-    {
-      suffix: "veterano",
-      name: `Veterano (${seed.name})`,
-      codename: "Operativo Táctico",
-      role: "Veterano",
-      aplBonus: 0,
-      woundsBonus: 1,
-      rangedName: "Arma estándar de facción",
-      rangedRules: ["Equilibrado"],
-      meleeName: "Arma cuerpo a cuerpo",
-      meleeRules: [],
-      dmgRanged: [3, 4] as const,
-      dmgMelee: [3, 4] as const,
-    },
-  ];
-
-  return roles.map((item, idx) => ({
-    id: `${seed.id}-${item.suffix}`,
-    name: item.name,
-    codename: item.codename,
-    role: item.role,
-    apl: base.apl + item.aplBonus,
-    mov: base.mov,
-    save: base.save,
-    wounds: base.wounds + item.woundsBonus,
-    baseMm: base.baseMm,
-    portraitUrl: pickPortrait(idx),
-    weapons: [
-      {
-        id: `${seed.id}-${item.suffix}-ranged`,
-        name: item.rangedName,
-        kind: "ranged",
-        atk: 4,
-        hit: base.hit,
-        dmgNormal: item.dmgRanged[0],
-        dmgCrit: item.dmgRanged[1],
-        rules: item.rangedRules,
-      },
-      {
-        id: `${seed.id}-${item.suffix}-melee`,
-        name: item.meleeName,
-        kind: "melee",
-        atk: 4,
-        hit: base.hit,
-        dmgNormal: item.dmgMelee[0],
-        dmgCrit: item.dmgMelee[1],
-        rules: item.meleeRules,
-      },
-    ],
-    rules: [BASE_TEMPLATE_RULE],
-    keywords: [seed.name, seed.allegiance, item.role, "Plantilla base"],
-  }));
-}
-
-function buildGenericPloys(seed: GenericFactionSeed): FactionPloy[] {
-  return [
-    {
-      id: `${seed.id}-strat-base`,
-      name: `Doctrina de ${seed.name}`,
-      kind: "strategy",
-      cpCost: 1,
-      description:
-        "Plantilla base (hojas oficiales pendientes de transcripción): otorga Equilibrado a una tirada clave durante el punto de inflexión.",
-    },
-    {
-      id: `${seed.id}-fire-base`,
-      name: `Maniobra táctica (${seed.name})`,
-      kind: "firefight",
-      cpCost: 1,
-      description:
-        "Plantilla base (hojas oficiales pendientes de transcripción): permite repetir un dado de ataque o defensa al disputar un marcador.",
-    },
-  ];
-}
-
-const GENERIC_SEEDS: GenericFactionSeed[] = [
+const FACTION_META_SEEDS: FactionMetadataSeed[] = [
   {
     id: "angels-of-death",
     name: "Ángeles de la Muerte",
@@ -1140,8 +987,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.astartes,
     summary: "Escuadra mixta de Marines Espaciales Primaris con tácticas de capítulo configurables.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_30-04_kill_team_team_rules_angels_of_death-xqda7gpzoe-zsibu32psi.pdf",
   },
   {
     id: "battleclade",
@@ -1152,8 +997,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.mechanicus,
     summary: "Servidores de combate cibernéticos y tecnosacerdotes del Adeptus Mechanicus.",
     teamSize: 10,
-    archetype: "heavy",
-    pdfUrl: "https://assets.warhammer-community.com/eng_battleclade_online_rules-crotgv4bz2-4lvylnxlku.pdf",
   },
   {
     id: "blades-of-khaine",
@@ -1164,8 +1007,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aeldari,
     summary: "Guerreros de la Senda Aeldari combinando Escorpiones, Banshees y Vengadores.",
     teamSize: 8,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_blades_of_khaine-k8wf6glyqc-bv9kowmyfi.pdf",
   },
   {
     id: "blooded",
@@ -1176,8 +1017,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.chaos,
     summary: "Guardia Traidora fanática acompañada por Ogryn mutado y Enforcer herético.",
     teamSize: 12,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_blooded-b7jk4yhsul-muduqqloxg.pdf",
   },
   {
     id: "brood-brothers",
@@ -1188,8 +1027,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tyranid,
     summary: "Regimiento infiltrado por Cultos Genestealer con apoyo psíquico y Patriarca o Magus.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_25-02_kt_teamrules_brood_brothers-y0wysbc1ju-t33yxawoi9.pdf",
   },
   {
     id: "canoptek-circle",
@@ -1200,8 +1037,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.necron,
     summary: "Constructos autónomos necrones coordinados por criptotecnología de matriz.",
     teamSize: 8,
-    archetype: "heavy",
-    pdfUrl: "https://assets.warhammer-community.com/eng_10-09_killteam_team_rules_canoptek_circle-vigtn30sca-5dhnxtudeh.pdf",
   },
   {
     id: "celestian-insidiants",
@@ -1212,8 +1047,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.sororitas,
     summary: "Cuerpo de choque de las Adepta Sororitas especializado en cazar herejes y psíquicos.",
     teamSize: 9,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_celestian_insidiants-2wtrtziyjq-qp4yglgiek.pdf",
   },
   {
     id: "chaos-cult",
@@ -1224,8 +1057,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.chaos,
     summary: "Cultistas fanáticos capaces de mutar en Tormentos durante la batalla.",
     teamSize: 12,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_chaos_cult-undahtou1x-56trugwh8l.pdf",
   },
   {
     id: "corsair-voidscarred",
@@ -1236,8 +1067,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aeldari,
     summary: "Piratas Aeldari de alta movilidad con especialistas psíquicos y de abordaje.",
     teamSize: 9,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_19-11_kill_team_team_rules_corsair_voidscarred-ydblgac4hn-gfmc4v1obj.pdf",
   },
   {
     id: "death-korps",
@@ -1248,8 +1077,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.guard,
     summary: "Infantería de asedio estoica con órdenes regimentales y especialistas de trinchera.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-04_kill_team_team_rules_death_korps-t7f9rdqq5a-uzoyjhayvf.pdf",
   },
   {
     id: "elucidian-starstriders",
@@ -1260,8 +1087,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aquila,
     summary: "Comerciante Independiente y su séquito naval respaldados por bombardeos orbitales.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_elucidian_starstriders-nsfxxtqdue-dgfhfzfeci.pdf",
   },
   {
     id: "exaction-squad",
@@ -1272,8 +1097,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.arbites,
     summary: "Fuerzas del Adeptus Arbites con escudos antidisturbios, cibermastín y arresto táctico.",
     teamSize: 11,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_exaction_squad-nyxib8nzlb-wuozh8bkzd.pdf",
   },
   {
     id: "exodite-dragon-masters",
@@ -1284,8 +1107,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aeldari,
     summary: "Exploradores Exoditas acompañados de bestias reptilianas de caza.",
     teamSize: 8,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_22-07_kill_team_team_rules_exodite_dragon_masters-bfqzdncjqz-ijdqo65ctu.pdf",
   },
   {
     id: "farstalker-kinband",
@@ -1296,8 +1117,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tau,
     summary: "Mercenarios Kroot ágiles especializados en emboscadas, caza y sigilo en cobertura.",
     teamSize: 12,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_farstalker_kinband-c0p0a01n39-1gxzkcsgjy.pdf",
   },
   {
     id: "fellgor-ravagers",
@@ -1308,8 +1127,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.chaos,
     summary: "Hombres Bestia caóticos que entran en frenesí letal antes de caer incapacitados.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_30-04_kill_team_team_rules_fellgor_ravagers-w2wligpgjk-u9e8lcd55h.pdf",
   },
   {
     id: "gellerpox-infected",
@@ -1320,8 +1137,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.nurgle,
     summary: "Hulk Pesadilla mutados y plagas biológicas nacidas de fallos en el campo Geller.",
     teamSize: 11,
-    archetype: "heavy",
-    pdfUrl: "https://assets.warhammer-community.com/eng_30-04_kill_team_team_rules_gellerpox_infected-kekqapxlxs-utzodj2fzf.pdf",
   },
   {
     id: "goremongers",
@@ -1332,8 +1147,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.khorne,
     summary: "Fanáticos de Khorne biomecánicos impulsados por depósitos de sangre en combate cerrado.",
     teamSize: 8,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_goremongers-koq98fxysa-7cc5ewsb8n.pdf",
   },
   {
     id: "hand-of-the-archon",
@@ -1344,8 +1157,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.drukhari,
     summary: "Kabalitas Drukhari de élite que acumulan marcadores de dolor para potenciar sus ataques.",
     teamSize: 9,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_hand_of_the_archon-aet5zzkdhc-rcqfvcootc.pdf",
   },
   {
     id: "hearthkyn-salvagers",
@@ -1356,8 +1167,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.votann,
     summary: "Guerreros de las Ligas de los Votann equipados con armamento pesado y fichas de Rencor.",
     teamSize: 10,
-    archetype: "heavy",
-    pdfUrl: "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_hearthkyn_salvagers-ls4o8wzxwh-nlu2cfljls.pdf",
   },
   {
     id: "hernkyn-yaegirs",
@@ -1368,8 +1177,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.votann,
     summary: "Pioneros Kin infiltradores con trampas de mina y escopetas de corto alcance.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_17-12_kt_hernkyn_yaegirs_online_rules-cdk7wwjwo8-1mxatl4eok.pdf",
   },
   {
     id: "hierotek-circle",
@@ -1380,8 +1187,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.necron,
     summary: "Criptecnólogo Necrón escoltado por Inmortales, Desolladores y plasmacitas de reanimación.",
     teamSize: 8,
-    archetype: "heavy",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_hierotek_circle-o4ojjsfngr-t8uuy32lcb.pdf",
   },
   {
     id: "hunter-clade",
@@ -1392,8 +1197,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.mechanicus,
     summary: "Skitarii y Sicarios del Adeptus Mechanicus coordinados mediante Imperativos Doctrinales.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_jun25_kt_teamrules_hunter_clade-ctkmmtqtcu-tyhgs6ala9.pdf",
   },
   {
     id: "imperial-navy-breachers",
@@ -1404,8 +1207,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aquila,
     summary: "Especialistas en combates en espacios cerrados con escudos de abordaje y sopletes de fusión.",
     teamSize: 12,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_17-12_kt_imperial_navy_breachers_online_rules-navlcz3vtt-8xayr1z7mg.pdf",
   },
   {
     id: "inquisitorial-agents",
@@ -1416,8 +1217,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.inquisition,
     summary: "Séquito de la Inquisición combinable con tropas auxiliares imperiales y especialistas psíquicos.",
     teamSize: 12,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_25-02_kt_teamrules_inquisitorial_agents-bv8n2f4spe-rviebhwthb.pdf",
   },
   {
     id: "kommandos",
@@ -1428,8 +1227,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.ork,
     summary: "Orkos infiltradores capaces de cargar desde ocultamiento y desplegar garfios y garrapatos bomba.",
     teamSize: 11,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/killteam_teamrules_kommandos_eng_20-awas21vtss.pdf",
   },
   {
     id: "legionaries",
@@ -1440,8 +1237,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.chaos,
     summary: "Marines Espaciales del Caos consagrados a marcas de los dioses oscuros.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_legionaries-e5hsbsasn6-l5akyfyeyu.pdf",
   },
   {
     id: "mandrakes",
@@ -1452,8 +1247,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.drukhari,
     summary: "Espectros sombríos de Commorragh que se teletransportan entre zonas de sombra.",
     teamSize: 9,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_mandrakes-w2j9qwhaxz-oveknnlmoe.pdf",
   },
   {
     id: "nemesis-claw",
@@ -1464,8 +1257,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.chaos,
     summary: "Amos de la Noche especialistas en terror psicológico, emboscadas nocturnas y combate sangriento.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_nemesis_claw-peo49ae3hw-pmnycgsgle.pdf",
   },
   {
     id: "novitiates",
@@ -1476,8 +1267,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.sororitas,
     summary: "Iniciadas de la Adepta Sororitas que generan Actos de Fe para alterar tiradas críticas.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_17-12_kt_novitiates_online_rules-5gldcej9zn-o0lewkbqnu.pdf",
   },
   {
     id: "pathfinders",
@@ -1488,8 +1277,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tau,
     summary: "Exploradores del Imperio T'au con drones tácticos, rifles de riel y marcadores telemétricos.",
     teamSize: 13,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_kt_pathfinders_mar25-auufitmbyz-v94ggv74r9.pdf",
   },
   {
     id: "phobos-strike-team",
@@ -1500,8 +1287,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.astartes,
     summary: "Infiltradores, Incursores y Saqueadores en servoarmadura Phobos para guerra de guerrilla.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_jul25_kt_teamrules_phobos_strike_team-b6ucsxeqii-zz4xcyoa3s.pdf",
   },
   {
     id: "plague-marines",
@@ -1512,8 +1297,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.nurgle,
     summary: "Guardia de la Muerte extremadamente resistente con armamento corrupto y aura contagiosa.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_plague_marines_online_rules-wqjvit50wj-jvekzllwdl.pdf",
   },
   {
     id: "ratlings",
@@ -1524,20 +1307,16 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.guard,
     summary: "Francotiradores abhumanos sigilosos apoyados por Ogryns guardaespaldas.",
     teamSize: 11,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_killteam_ratlings_online_rules_dec24-zl9q8nvrdm-i4uzsnhyoc.pdf",
   },
   {
     id: "raveners",
-    name: "Mantifex (Raveners)",
+    name: "Mantifex",
     englishName: "Raveners",
     allegiance: "Xenos",
     accentColor: "#7e3b7a",
     iconSvg: SVG_ICONS.tyranid,
     summary: "Bioformas excavadoras tiránidas capaces de emboscar desde túneles subterráneos.",
     teamSize: 5,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_19-11_kt_raveners_online_rules-xyuqgkablo-hdan5hlmrj.pdf",
   },
   {
     id: "sanctifiers",
@@ -1548,8 +1327,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.sororitas,
     summary: "Fanáticos de la Eclesiarquía armados con lanzallamas sagrados y reliquias purificadoras.",
     teamSize: 11,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_30-hbcskb3mtr-gmi9tqdn5s.pdf",
   },
   {
     id: "scout-squad",
@@ -1560,8 +1337,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.astartes,
     summary: "Neófitos Astartes versátiles con despliegue avanzado y trampas de reconocimiento.",
     teamSize: 9,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-01_kt_teamrules_scout_squad-khwwrygy00-yi4rroozc8.pdf",
   },
   {
     id: "spectre-squad",
@@ -1572,8 +1347,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.inquisition,
     summary: "Unidad imperial encubierta optimizada para operaciones de sigilo y eliminación selectiva.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_spectre_squad_online_rules-bmoqs5lbyu-7d9zjtfxni.pdf",
   },
   {
     id: "tempestus-aquilons",
@@ -1584,8 +1357,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aquila,
     summary: "Paracaidistas de élite del Militarum Tempestus con inserción aérea y servo-torreta.",
     teamSize: 10,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/killteam_teamrules_tempestusaquilons_eng_20-guolrx2bo1.pdf",
   },
   {
     id: "vespid-stingwings",
@@ -1596,8 +1367,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tau,
     summary: "Auxiliares alados del Imperio T'au con vuelo de alta velocidad y blásters de neutrones.",
     teamSize: 11,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/killteam_teamrules_vespidstingwings_eng_20-a59gihder8.pdf",
   },
   {
     id: "void-dancer-troupe",
@@ -1608,8 +1377,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.aeldari,
     summary: "Arlequines Aeldari acrobáticos que ejecutan Saedaths teatrales letales cuerpo a cuerpo.",
     teamSize: 8,
-    archetype: "swift",
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_void-dancer_troupe-ssx3dictyj-wqetugnbsb.pdf",
   },
   {
     id: "warpcoven",
@@ -1620,8 +1387,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tzeentch,
     summary: "Hechiceros de los Mil Hijos apoyados por Rúbricas e incursiones Tzaangor.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_17-12_killteam_warpcoven_online_rules-7t5erqvwrq-qvwkadlm73.pdf",
   },
   {
     id: "wolf-scouts",
@@ -1632,8 +1397,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.astartes,
     summary: "Veteranos exploradores de Fenris especializados en flanqueo salvaje y caza en solitario.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-01_kt_teamrules_wolf_scouts-7rdhkc4jn4-ttpun6cqc9.pdf",
   },
   {
     id: "wrecka-krew",
@@ -1644,8 +1407,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.ork,
     summary: "Orkos demolicionistas con martillos rompetanques, lanzacohetes y garrapatos explosivos.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_kt3_team_rules_wrecka_krew_dec2024-u0a9mfarpe-ndeoifpjgq.pdf",
   },
   {
     id: "wyrmblade",
@@ -1656,8 +1417,6 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tyranid,
     summary: "Neófitos Cultistas Genestealer liderados por agentes asesinos Kelermorph y Sanctus.",
     teamSize: 14,
-    archetype: "trooper",
-    pdfUrl: "https://assets.warhammer-community.com/eng_kt_wyrmblade_mar25-guxeijyhrm-ccea8bfclg.pdf",
   },
   {
     id: "xv26-stealth-battlesuits",
@@ -1668,12 +1427,10 @@ const GENERIC_SEEDS: GenericFactionSeed[] = [
     iconSvg: SVG_ICONS.tau,
     summary: "Armaduras de camuflaje T'au equipadas con campos ópticos, fusión y cañones rotativos.",
     teamSize: 6,
-    archetype: "elite",
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-04_kill_team_team_rules_xv26_stealth_battlesuits-yamtq4dpgz-6sgtomgwjs.pdf",
   },
 ];
 
-const FULL_FACTIONS: FactionData[] = [
+const CORE_FACTIONS: FactionData[] = [
   {
     id: "deathwatch",
     name: "Vigías de la Muerte",
@@ -1686,7 +1443,6 @@ const FULL_FACTIONS: FactionData[] = [
     teamSize: 5,
     hasFullDatasheets: true,
     heroImages: FACTION_IMAGES_MANIFEST.deathwatch ?? [],
-    pdfUrl: "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_deathwatch-wngg7m6abd-uc8ksrsq97.pdf",
     factionRules: [
       {
         name: "Mando estratégico y Triangulación",
@@ -1714,7 +1470,6 @@ const FULL_FACTIONS: FactionData[] = [
     teamSize: 10,
     hasFullDatasheets: true,
     heroImages: FACTION_IMAGES_MANIFEST.kasrkin ?? [],
-    pdfUrl: "https://assets.warhammer-community.com/eng_29-04_kill_team_team_rules_kasrkin-9s2gsy4iq7-hexyjwjqrx.pdf",
     factionRules: [
       {
         name: "Armas potenciadas",
@@ -1732,29 +1487,31 @@ const FULL_FACTIONS: FactionData[] = [
   },
 ];
 
-const GENERIC_FACTIONS: FactionData[] = GENERIC_SEEDS.map((seed) => ({
-  id: seed.id,
-  name: seed.name,
-  englishName: seed.englishName,
-  allegiance: seed.allegiance,
-  accentColor: seed.accentColor,
-  iconSvg: seed.iconSvg,
-  summary: seed.summary,
-  teamSize: seed.teamSize,
-  hasFullDatasheets: false,
-  heroImages: FACTION_IMAGES_MANIFEST[seed.id] ?? [],
-  pdfUrl: seed.pdfUrl,
-  factionRules: [BASE_TEMPLATE_RULE],
-  ploys: buildGenericPloys(seed),
-  operatives: buildGenericOperatives(seed),
-}));
-
-export const FACTIONS: FactionData[] = [...FULL_FACTIONS, ...GENERIC_FACTIONS].sort((a, b) => {
-  if (a.hasFullDatasheets !== b.hasFullDatasheets) {
-    return a.hasFullDatasheets ? -1 : 1;
+const REAL_FACTIONS: FactionData[] = FACTION_META_SEEDS.map((seed) => {
+  const roster = REAL_FACTION_ROSTERS[seed.id];
+  if (!roster) {
+    throw new Error(`Falta el roster real de la facción: ${seed.id}`);
   }
-  return a.name.localeCompare(b.name, "es");
+  return {
+    id: seed.id,
+    name: seed.name,
+    englishName: seed.englishName,
+    allegiance: seed.allegiance,
+    accentColor: seed.accentColor,
+    iconSvg: seed.iconSvg,
+    summary: seed.summary,
+    teamSize: roster.teamSize || seed.teamSize,
+    hasFullDatasheets: true,
+    heroImages: FACTION_IMAGES_MANIFEST[seed.id] ?? [],
+    factionRules: roster.factionRules,
+    ploys: roster.ploys,
+    operatives: roster.operatives,
+  };
 });
+
+export const FACTIONS: FactionData[] = [...CORE_FACTIONS, ...REAL_FACTIONS].sort(
+  (a, b) => a.name.localeCompare(b.name, "es"),
+);
 
 export const FACTION_MAP: Record<string, FactionData> = Object.fromEntries(
   FACTIONS.map((faction) => [faction.id, faction]),

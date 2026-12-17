@@ -1453,7 +1453,7 @@ export async function startMatch(
     roomId: before.room.id,
     actorPlayerId,
     amount: 1,
-    label: "Punto de Inflexion 1",
+    label: "Punto de Inflexión 1",
   });
   if (data?.activePlayerId) {
     await broadcastFx(code, {
@@ -1608,8 +1608,8 @@ export async function updateOperative(
       round: before.room.round,
       kind: incapacitated ? "incapacitated" : "damage",
       summary: incapacitated
-        ? `${nextCustomName} recibio ${dmgDiff} de dano y quedo INCAPACITADO.`
-        : `${nextCustomName} recibio ${dmgDiff} de dano (${remainingAfter}/${op.maxWounds} heridas).`,
+        ? `${nextCustomName} recibió ${dmgDiff} de daño y quedó INCAPACITADO.`
+        : `${nextCustomName} recibió ${dmgDiff} de daño (${remainingAfter}/${op.maxWounds} heridas).`,
       payload: { delta: dmgDiff, damage: nextDamage },
     });
 
@@ -1639,7 +1639,7 @@ export async function updateOperative(
       operative_id: op.id,
       round: before.room.round,
       kind: "heal",
-      summary: `${nextCustomName} curo ${healed} heridas (${remainingAfter}/${op.maxWounds}).`,
+      summary: `${nextCustomName} curó ${healed} heridas (${remainingAfter}/${op.maxWounds}).`,
       payload: { healed, damage: nextDamage },
     });
 
@@ -1658,7 +1658,7 @@ export async function updateOperative(
       operative_id: op.id,
       round: before.room.round,
       kind: "reaction",
-      summary: `${nextCustomName} uso Contraaccion (1 LPA).`,
+      summary: `${nextCustomName} usó Contraacción (1 LPA).`,
       payload: {},
     });
   }
@@ -2108,7 +2108,7 @@ export async function advanceRound(
     roomId: before.room.id,
     actorPlayerId,
     amount: nextRound,
-    label: `Punto de Inflexion ${nextRound}`,
+    label: `Punto de Inflexión ${nextRound}`,
   });
 
   return fetchSnapshot(code);

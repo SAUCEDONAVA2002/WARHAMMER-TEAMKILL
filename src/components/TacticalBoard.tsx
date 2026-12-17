@@ -11,7 +11,6 @@ import {
   Dices,
   Eye,
   Flag,
-  HeartPulse,
   History,
   Link2,
   LogOut,
@@ -22,7 +21,6 @@ import {
   RotateCcw,
   ScrollText,
   Shield,
-  Skull,
   Sparkles,
   Swords,
   Timer,
@@ -36,11 +34,6 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import {
-  CORE_ACTIONS,
-  QUICK_RULES_SECTIONS,
-  QUICK_RULES_SHEET_URL,
-} from "../data/glossary";
 import {
   backend,
   type ConnectionState,
@@ -66,6 +59,7 @@ import type {
 } from "../types/game";
 import { CombatModal } from "./CombatModal";
 import { OperativeCard } from "./OperativeCard";
+import { QuickRulesPanel } from "./QuickRulesPanel";
 import type { ClashAgentsInfo } from "./VsHyperFrames";
 import {
   WarhammerDice3D,
@@ -129,15 +123,72 @@ function formatTimeShort(iso: string): string {
   }).format(date);
 }
 
-function getInitials(name: string): string {
+function PlayerAvatarBadge({
+  player,
+  faction,
+}: {
+  player: PlayerRecord;
+  faction?: FactionData;
+}) {
+  const [avatarError, setAvatarError] = useState(false);
+  const [heroError, setHeroError] = useState(false);
+
+  const rawAvatar = player.avatarUrl?.trim() ?? "";
+  const hasRealPhoto =
+    Boolean(rawAvatar) &&
+    !rawAvatar.startsWith("data:image/svg+xml") &&
+    !avatarError;
+
+  const fallbackMini = useMemo(() => {
+    if (!faction) return null;
+    return (
+      faction.heroImages.find(
+        (src) => !src.includes("/factions/") && !src.includes("reglas-breves"),
+      ) ?? null
+    );
+  }, [faction]);
+
+  useEffect(() => {
+    setAvatarError(false);
+  }, [player.avatarUrl]);
+
+  useEffect(() => {
+    setHeroError(false);
+  }, [faction?.id]);
+
   return (
-    name
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("") || "KT"
+    <div
+      className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-[var(--bg)]"
+      style={{ borderColor: player.colorHex || faction?.accentColor || "#c93a08" }}
+    >
+      {hasRealPhoto ? (
+        <img
+          src={rawAvatar}
+          alt={player.displayName}
+          onError={() => setAvatarError(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : faction?.iconSvg ? (
+        <span
+          role="img"
+          aria-label={faction.name}
+          className="flex h-full w-full items-center justify-center p-2 [&>svg]:h-full [&>svg]:w-full"
+          style={{
+            color: player.colorHex || faction.accentColor || "var(--accent-text)",
+          }}
+          dangerouslySetInnerHTML={{ __html: faction.iconSvg }}
+        />
+      ) : fallbackMini && !heroError ? (
+        <img
+          src={fallbackMini}
+          alt={faction?.name ?? player.displayName}
+          onError={() => setHeroError(true)}
+          className="h-full w-full object-cover object-top"
+        />
+      ) : (
+        <Shield className="h-5 w-5 text-[var(--accent-text)]" aria-hidden="true" />
+      )}
+    </div>
   );
 }
 
@@ -273,6 +324,7 @@ export function TacticalBoard({
   );
 
   const [activeTab, setActiveTab] = useState<MainTab>("command");
+  const [logView, setLogView] = useState<"rules" | "log">("rules");
   const [selectedRivalId, setSelectedRivalId] = useState<string>(
     rivals[0]?.id ?? "",
   );
@@ -296,7 +348,6 @@ export function TacticalBoard({
     hasCriticalBanner: "attack" | "defense" | null;
   } | null>(null);
 
-  const [showRulesSheetLightbox, setShowRulesSheetLightbox] = useState(false);
   const [showOwnPloys, setShowOwnPloys] = useState(false);
   const [expandedVpPlayerId, setExpandedVpPlayerId] = useState<string | null>(
     null,
@@ -331,6 +382,22 @@ export function TacticalBoard({
   const lastTurnFxTsRef = useRef<number>(0);
   const lastRoundFxTsRef = useRef<number>(0);
   const lastVpFxTsRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (!qrModalOpen && !initiativeModalOpen && !confirmEndOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (confirmEndOpen) {
+        setConfirmEndOpen(false);
+      } else if (initiativeModalOpen) {
+        setInitiativeModalOpen(false);
+      } else if (qrModalOpen) {
+        setQrModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [qrModalOpen, initiativeModalOpen, confirmEndOpen]);
 
   useEffect(() => {
     if (rivals.length === 0) return;
@@ -597,7 +664,7 @@ export function TacticalBoard({
       onSnapshotChange(next);
     } catch (err: unknown) {
       setActionError(
-        err instanceof Error ? err.message : "Error de sincronizacion.",
+        err instanceof Error ? err.message : "Error de sincronización.",
       );
     } finally {
       setBusyAction(false);
@@ -1090,7 +1157,7 @@ export function TacticalBoard({
     : undefined;
 
   return (
-    <div className="relative min-h-[100dvh] bg-[var(--bg)] pb-28 text-[var(--text)]">
+    <div className="relative min-h-[100dvh] bg-[var(--bg)] pb-28 text-[var(--text)] [@media(max-height:500px)]:pb-4">
       {turnFlashActive ? (
         <div
           aria-hidden="true"
@@ -1113,7 +1180,7 @@ export function TacticalBoard({
       ) : null}
 
       {/* Tactical Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[#0c0a09]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 [@media(max-height:500px)]:static border-b border-[var(--border)] bg-[#0c0a09]/95 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2.5 px-3 py-2.5 sm:px-5">
           {/* Row 1: Room code, connection, rules badge, exit */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1121,7 +1188,7 @@ export function TacticalBoard({
               <button
                 type="button"
                 onClick={() => setQrModalOpen(true)}
-                aria-label={`Invitar a la sala ${room.code} con codigo QR`}
+                aria-label={`Invitar a la sala ${room.code} con código QR`}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-left hover:border-[var(--accent)]"
               >
                 <QrCode className="h-4 w-4 text-[var(--accent-text)]" />
@@ -1300,7 +1367,7 @@ export function TacticalBoard({
                       aria-label={
                         timerRunning ? "Pausar temporizador" : "Reanudar temporizador"
                       }
-                      className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded bg-[var(--surface-2)] px-2 text-xs font-bold text-[var(--text)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded bg-[var(--surface-2)] px-2 text-xs font-bold text-[var(--text)]"
                     >
                       {timerRunning ? (
                         <Pause className="h-3.5 w-3.5" />
@@ -1315,7 +1382,7 @@ export function TacticalBoard({
                         setTimerRunning(false);
                       }}
                       aria-label="Reiniciar temporizador"
-                      className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded bg-[var(--surface)] px-2 text-xs font-bold text-[var(--dim)] hover:text-[var(--text)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded bg-[var(--surface)] px-2 text-xs font-bold text-[var(--dim)] hover:text-[var(--text)]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                     </button>
@@ -1326,7 +1393,7 @@ export function TacticalBoard({
                         setTimerRunning(false);
                       }}
                       aria-label="Apagar temporizador"
-                      className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded px-1.5 text-xs font-bold text-[var(--dim)] hover:text-[var(--danger-text)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded px-1.5 text-xs font-bold text-[var(--dim)] hover:text-[var(--danger-text)]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -1340,7 +1407,7 @@ export function TacticalBoard({
                       setTimerEnabled(true);
                       setTimerRunning(true);
                     }}
-                    className="inline-flex min-h-[36px] items-center gap-1 px-2 text-xs font-bold uppercase text-[var(--dim)] hover:text-[var(--text)]"
+                    className="inline-flex min-h-[44px] items-center gap-1 px-2.5 text-xs font-bold uppercase text-[var(--dim)] hover:text-[var(--text)]"
                   >
                     <span>Timer</span>
                   </button>
@@ -1353,9 +1420,13 @@ export function TacticalBoard({
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              disabled={isSpectator || busyAction}
+              disabled={isSpectator || busyAction || !lastUndo}
               onClick={handleUndo}
-              title={lastUndo ? `Deshacer: ${lastUndo.label}` : "Deshacer ultimo cambio"}
+              title={
+                lastUndo
+                  ? `Deshacer: ${lastUndo.label}`
+                  : "No hay cambios recientes para deshacer"
+              }
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Undo2 className="h-4 w-4 text-[var(--amber)]" />
@@ -1457,7 +1528,7 @@ export function TacticalBoard({
               type="button"
               onClick={() => setActionError(null)}
               aria-label="Cerrar error"
-              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1467,20 +1538,20 @@ export function TacticalBoard({
         {/* Shared Scoreboard (2 to 4 players) */}
         <section aria-label="Marcador compartido">
           {team2v2Totals ? (
-            <div className="mb-2.5 grid grid-cols-2 gap-2">
-              <div className="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
-                <span className="truncate text-xs font-bold uppercase text-[var(--accent-text)]">
+            <div className="mb-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+                <span className="min-w-0 break-words text-xs font-bold uppercase text-[var(--accent-text)]">
                   Eq. A: {team2v2Totals.namesA}
                 </span>
-                <span className="tabular-nums text-base font-black text-[var(--text)]">
+                <span className="shrink-0 tabular-nums text-base font-black text-[var(--text)]">
                   {team2v2Totals.vpA} VP
                 </span>
               </div>
-              <div className="flex items-center justify-between rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
-                <span className="truncate text-xs font-bold uppercase text-[var(--danger-text)]">
+              <div className="flex items-center justify-between gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+                <span className="min-w-0 break-words text-xs font-bold uppercase text-[var(--danger-text)]">
                   Eq. B: {team2v2Totals.namesB}
                 </span>
-                <span className="tabular-nums text-base font-black text-[var(--text)]">
+                <span className="shrink-0 tabular-nums text-base font-black text-[var(--text)]">
                   {team2v2Totals.vpB} VP
                 </span>
               </div>
@@ -1535,31 +1606,16 @@ export function TacticalBoard({
                   {/* Player Header */}
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <div
-                        className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-[var(--bg)]"
-                        style={{ borderColor: player.colorHex || "#c93a08" }}
-                      >
-                        {player.avatarUrl ? (
-                          <img
-                            src={player.avatarUrl}
-                            alt={player.displayName}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span className="font-sheet text-sm font-black text-[var(--text)]">
-                            {getInitials(player.displayName)}
-                          </span>
-                        )}
-                      </div>
+                      <PlayerAvatarBadge player={player} faction={faction} />
 
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <h2 className="font-sheet truncate text-base font-black uppercase tracking-wide text-[var(--text)]">
+                          <h2 className="font-sheet break-words text-base font-black uppercase tracking-wide text-[var(--text)]">
                             {player.displayName}
                           </h2>
                           {isMe ? (
                             <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-black uppercase text-[var(--on-accent)]">
-                              Tu
+                              Tú
                             </span>
                           ) : null}
                           {hasInitiative ? (
@@ -1575,7 +1631,7 @@ export function TacticalBoard({
                             faction={faction}
                             fallbackLabel={player.factionId}
                           />
-                          <span className="truncate">
+                          <span className="break-words">
                             {faction?.name ?? player.factionId}
                           </span>
                           <span className="tabular-nums text-[11px] text-[var(--dim)]">
@@ -1650,7 +1706,7 @@ export function TacticalBoard({
                                     (e.target as HTMLInputElement).blur();
                                   }
                                 }}
-                                className="font-sheet tabular-nums min-h-[44px] w-14 rounded border border-[var(--border)] bg-[var(--bg)] text-center text-xl font-black text-[var(--amber)] focus:border-[var(--accent)] focus:outline-none"
+                                className="font-sheet tabular-nums min-h-[44px] w-14 rounded border border-[var(--border)] bg-[var(--bg)] text-center text-xl font-black text-[var(--amber)] focus:border-[var(--accent)]"
                               />
 
                               <button
@@ -1774,7 +1830,7 @@ export function TacticalBoard({
                                     handleAdjustVpCategory(player, cat.key, -1)
                                   }
                                   aria-label={`Restar 1 ${cat.label}`}
-                                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] text-xs font-black text-[var(--text)] disabled:opacity-40"
+                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] text-xs font-black text-[var(--text)] disabled:opacity-40"
                                 >
                                   -
                                 </button>
@@ -1789,7 +1845,7 @@ export function TacticalBoard({
                                     handleAdjustVpCategory(player, cat.key, 1)
                                   }
                                   aria-label={`Sumar 1 ${cat.label}`}
-                                  className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-2)] text-xs font-black text-[var(--amber)] disabled:opacity-40"
+                                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--surface-2)] text-xs font-black text-[var(--amber)] disabled:opacity-40"
                                 >
                                   +
                                 </button>
@@ -1899,7 +1955,7 @@ export function TacticalBoard({
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                       {playerOps.map((op) => {
                         const tpl = resolveTemplateForOperative(op, faction);
                         const fxForOp =
@@ -1997,7 +2053,7 @@ export function TacticalBoard({
                     No hay agentes cargados para tu comando en esta sala.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     {myOperatives.map((op) => {
                       const tpl = resolveTemplateForOperative(op, myFaction);
                       const rivalOps = getRivalOperativesFor(currentPlayer.id);
@@ -2053,7 +2109,7 @@ export function TacticalBoard({
           <section className="flex flex-col gap-4">
             {rivals.length === 0 ? (
               <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
-                Aun no hay rivales conectados en la sala. Comparte el codigo{" "}
+                Aún no hay rivales conectados en la sala. Comparte el código{" "}
                 <strong className="text-[var(--text)]">{room.code}</strong> o el QR.
               </div>
             ) : (
@@ -2087,8 +2143,8 @@ export function TacticalBoard({
                             borderLeftColor: rival.colorHex,
                           }}
                         >
-                          <span>{rival.displayName}</span>
-                          <span className="tabular-nums text-[var(--amber)]">
+                          <span className="break-words">{rival.displayName}</span>
+                          <span className="shrink-0 tabular-nums text-[var(--amber)]">
                             {rival.victoryPoints} VP · {rStanding}/{rOps.length}
                           </span>
                         </button>
@@ -2106,13 +2162,13 @@ export function TacticalBoard({
                         borderLeftColor: selectedRival.colorHex,
                       }}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <FactionMiniBadge
                           faction={selectedRivalFaction}
                           fallbackLabel={selectedRival.factionId}
                         />
-                        <div>
-                          <h3 className="font-sheet text-lg font-black uppercase text-[var(--text)]">
+                        <div className="min-w-0">
+                          <h3 className="font-sheet break-words text-lg font-black uppercase text-[var(--text)]">
                             {selectedRival.displayName}
                           </h3>
                           <p className="text-xs text-[var(--dim)]">
@@ -2128,175 +2184,86 @@ export function TacticalBoard({
                         </div>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onOpenLibrary(selectedRival.factionId)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95"
-                      >
-                        <BookOpen className="h-4 w-4" />
-                        <span>Ver reglas de su facción</span>
-                      </button>
+                      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+                        {canEdit && myOperatives.length > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCombatAttackerId(
+                                room.activeOperativeId ??
+                                  myOperatives.find(
+                                    (m) =>
+                                      !isIncapacitated(
+                                        m.maxWounds,
+                                        m.damage,
+                                      ),
+                                  )?.id ??
+                                  myOperatives[0]?.id ??
+                                  null,
+                              );
+                              setCombatWeaponId(null);
+                              setCombatModalOpen(true);
+                            }}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--accent-text)] hover:border-[var(--accent)]"
+                          >
+                            <Crosshair className="h-4 w-4" />
+                            <span>Tirar ataque 3D</span>
+                          </button>
+                        ) : null}
+
+                        <button
+                          type="button"
+                          onClick={() => onOpenLibrary(selectedRival.factionId)}
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95"
+                        >
+                          <BookOpen className="h-4 w-4" />
+                          <span>Ver reglas de su facción</span>
+                        </button>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                       {selectedRivalOps.map((op) => {
                         const tpl = resolveTemplateForOperative(
                           op,
                           selectedRivalFaction,
                         );
-                        const remaining = getRemainingWounds(
-                          op.maxWounds,
-                          op.damage,
-                        );
-                        const wounded = isWounded(op.maxWounds, op.damage);
-                        const dead = isIncapacitated(op.maxWounds, op.damage);
-                        const pct =
-                          op.maxWounds > 0
-                            ? Math.round((remaining / op.maxWounds) * 100)
-                            : 0;
-                        const isOpActive = room.activeOperativeId === op.id;
+                        const rivalOpsOfRival = getRivalOperativesFor(selectedRival.id);
+                        const fxForOp =
+                          latestFxEvent?.targetOperativeId === op.id
+                            ? latestFxEvent
+                            : null;
 
                         return (
-                          <article
+                          <OperativeCard
                             key={op.id}
-                            className={`clip-corner relative flex flex-col gap-3 rounded border p-3.5 transition-opacity ${
-                              dead
-                                ? "border-[var(--danger)] bg-[#190c0e] opacity-75"
-                                : wounded
-                                  ? "border-[var(--danger)] bg-[#1e1112]"
-                                  : isOpActive
-                                    ? "border-[var(--amber)] bg-[var(--surface)]"
-                                    : "border-[var(--border)] bg-[var(--surface)]"
-                            } ${op.activated && !dead ? "opacity-80" : ""}`}
-                          >
-                            <div className="flex items-start gap-3">
-                              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded border border-[var(--border)] bg-[var(--bg)]">
-                                {op.portraitUrl || tpl.portraitUrl ? (
-                                  <img
-                                    src={op.portraitUrl || tpl.portraitUrl}
-                                    alt={op.customName}
-                                    className={`h-full w-full object-cover object-top ${
-                                      dead ? "grayscale" : ""
-                                    }`}
-                                  />
-                                ) : (
-                                  <div className="flex h-full w-full items-center justify-center text-[var(--dim)]">
-                                    <Shield className="h-6 w-6" />
-                                  </div>
-                                )}
-                                {dead ? (
-                                  <span className="absolute inset-x-0 bottom-0 bg-[#b92c32]/90 py-0.5 text-center text-[9px] font-black uppercase text-[var(--on-accent)]">
-                                    Eliminado
-                                  </span>
-                                ) : null}
-                              </div>
-
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                  <h4 className="font-sheet truncate text-base font-black uppercase text-[var(--text)]">
-                                    {op.customName}
-                                  </h4>
-                                  <span className="tabular-nums text-xs font-black text-[var(--text)]">
-                                    {remaining}/{op.maxWounds} H
-                                  </span>
-                                </div>
-
-                                <p className="text-xs text-[var(--dim)]">
-                                  {op.role} · MOV {wounded ? Math.max(2, tpl.mov - 2) : tpl.mov}&quot; · SALV {tpl.save}+
-                                </p>
-
-                                {/* Wounds bar */}
-                                <div
-                                  aria-label={`Heridas restantes ${remaining} de ${op.maxWounds}`}
-                                  className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg)]"
-                                >
-                                  <div
-                                    className={`h-full transition-all ${
-                                      dead
-                                        ? "bg-[var(--danger)]"
-                                        : wounded
-                                          ? "bg-[var(--danger-text)]"
-                                          : "bg-[var(--life)]"
-                                    }`}
-                                    style={{ width: `${pct}%` }}
-                                  />
-                                </div>
-
-                                {/* Status badges */}
-                                <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-bold uppercase">
-                                  <span
-                                    className={`rounded border px-2 py-0.5 ${
-                                      op.orderState === "engage"
-                                        ? "border-[var(--accent)] bg-[#2a150b] text-[var(--accent-text)]"
-                                        : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
-                                    }`}
-                                  >
-                                    {op.orderState === "engage"
-                                      ? "Trabarse"
-                                      : "Ocultarse"}
-                                  </span>
-
-                                  <span
-                                    className={`rounded border px-2 py-0.5 ${
-                                      op.activated
-                                        ? "border-[var(--life)] bg-[#172819] text-[var(--life)]"
-                                        : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
-                                    }`}
-                                  >
-                                    {op.activated ? "Ya jugué" : "Apostado"}
-                                  </span>
-
-                                  {op.reacted ? (
-                                    <span className="rounded border border-[var(--amber)] bg-[#261a0c] px-2 py-0.5 text-[var(--amber)]">
-                                      Reacción usada
-                                    </span>
-                                  ) : null}
-
-                                  {wounded ? (
-                                    <span className="inline-flex items-center gap-1 rounded bg-[var(--danger)] px-2 py-0.5 text-[var(--on-accent)]">
-                                      <HeartPulse className="h-3 w-3" />
-                                      Herido (-2&quot; MOV, +1 Imp)
-                                    </span>
-                                  ) : null}
-
-                                  {dead ? (
-                                    <span className="inline-flex items-center gap-1 rounded bg-[var(--danger)] px-2 py-0.5 text-[var(--on-accent)]">
-                                      <Skull className="h-3 w-3" />
-                                      Incapacitado
-                                    </span>
-                                  ) : null}
-                                </div>
-                              </div>
-                            </div>
-
-                            {canEdit && !dead && myOperatives.length > 0 ? (
-                              <div className="flex justify-end border-t border-[var(--border)]/50 pt-2">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setCombatAttackerId(
-                                      room.activeOperativeId ??
-                                        myOperatives.find(
-                                          (m) =>
-                                            !isIncapacitated(
-                                              m.maxWounds,
-                                              m.damage,
-                                            ),
-                                        )?.id ??
-                                        myOperatives[0]?.id ??
-                                        null,
-                                    );
-                                    setCombatWeaponId(null);
-                                    setCombatModalOpen(true);
-                                  }}
-                                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--accent-text)] hover:border-[var(--accent)]"
-                                >
-                                  <Crosshair className="h-4 w-4" />
-                                  <span>Tirar ataque 3D</span>
-                                </button>
-                              </div>
-                            ) : null}
-                          </article>
+                            operative={op}
+                            template={tpl}
+                            factionName={
+                              selectedRivalFaction?.name ?? selectedRival.factionId
+                            }
+                            factionColor={selectedRival.colorHex}
+                            allegiance={selectedRivalFaction?.allegiance ?? "Imperium"}
+                            mode={room.mode}
+                            canEdit={false}
+                            isActive={room.activeOperativeId === op.id}
+                            canReact={canCounteract(
+                              selectedRivalOps,
+                              rivalOpsOfRival,
+                              op,
+                            )}
+                            fxEvent={fxForOp}
+                            onDamage={() => {}}
+                            onSetDamage={() => {}}
+                            onToggleActivated={() => {}}
+                            onToggleReaction={() => {}}
+                            onToggleOrder={() => {}}
+                            onAdjustApl={() => {}}
+                            onSpendAction={() => {}}
+                            onRename={() => {}}
+                            onSetActive={() => {}}
+                            onAttackWithWeapon={() => {}}
+                          />
                         );
                       })}
                     </div>
@@ -2310,8 +2277,35 @@ export function TacticalBoard({
         {/* Tab 3: Log y Reglas */}
         {activeTab === "logs" ? (
           <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2 lg:hidden">
+              {(
+                [
+                  ["rules", "Reglas KT24"],
+                  ["log", "Registro"],
+                ] as const
+              ).map(([view, label]) => (
+                <button
+                  key={view}
+                  type="button"
+                  aria-pressed={logView === view}
+                  onClick={() => setLogView(view)}
+                  className={`min-h-[44px] rounded border px-3 text-xs font-bold uppercase tracking-wider ${
+                    logView === view
+                      ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--text)]"
+                      : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
             {/* Real-time Action Logs */}
-            <div className="flex flex-col gap-3 rounded border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div
+              className={`flex-col gap-3 rounded border border-[var(--border)] bg-[var(--surface)] p-4 lg:flex ${
+                logView === "log" ? "flex" : "hidden"
+              }`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
                 <h3 className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
                   Registro en Tiempo Real ({filteredLogs.length})
@@ -2346,8 +2340,8 @@ export function TacticalBoard({
                     maxLength={140}
                     value={customLogText}
                     onChange={(e) => setCustomLogText(e.target.value)}
-                    placeholder="Apuntar jugada o ardid rapido..."
-                    className="min-h-[44px] flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                    placeholder="Apuntar jugada o ardid rápido..."
+                    className="min-h-[44px] flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--text)] focus:border-[var(--accent)]"
                   />
                   <button
                     type="submit"
@@ -2361,7 +2355,7 @@ export function TacticalBoard({
 
               {filteredLogs.length === 0 ? (
                 <p className="py-6 text-center text-sm text-[var(--dim)]">
-                  Sin eventos registrados todavia en esta partida.
+                  Sin eventos registrados todavía en esta partida.
                 </p>
               ) : (
                 <ul className="flex max-h-[460px] flex-col gap-2 overflow-y-auto pr-1">
@@ -2409,111 +2403,16 @@ export function TacticalBoard({
               )}
             </div>
 
-            {/* Quick Rules Accordion + Sheet Image */}
-            <div className="flex flex-col gap-3 rounded border border-[var(--border)] bg-[var(--surface)] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
-                <h3 className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
-                  Reglas Breves KT24
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowRulesSheetLightbox(true)}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--accent-text)] hover:border-[var(--accent)]"
-                >
-                  <Eye className="h-4 w-4" />
-                  <span>Ampliar lamina</span>
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowRulesSheetLightbox(true)}
-                className="group relative overflow-hidden rounded border border-[var(--border)] bg-[var(--bg)] text-left focus:border-[var(--accent)]"
-              >
-                <img
-                  src={QUICK_RULES_SHEET_URL}
-                  alt="Hoja oficial de reglas breves de Kill Team"
-                  loading="lazy"
-                  className="max-h-48 w-full object-cover object-top opacity-90 transition-opacity group-hover:opacity-100"
-                />
-                <span className="absolute bottom-2 right-2 rounded bg-[#070606]/90 px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--text)]">
-                  Tocar para ampliar
-                </span>
-              </button>
-
-              <div className="flex flex-col gap-2">
-                {QUICK_RULES_SECTIONS.map((section) => (
-                  <details
-                    key={section.id}
-                    className="group rounded border border-[var(--border)] bg-[var(--bg)]"
-                  >
-                    <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold uppercase text-[var(--text)]">
-                      <span className="flex items-center gap-2">
-                        <span className="rounded bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-black text-[var(--amber)]">
-                          {section.badge}
-                        </span>
-                        <span>{section.title}</span>
-                      </span>
-                      <ChevronDown className="h-4 w-4 shrink-0 text-[var(--dim)] transition-transform group-open:rotate-180" />
-                    </summary>
-                    <div className="space-y-2 border-t border-[var(--border)] px-3 py-2.5 text-xs leading-relaxed text-[var(--dim)]">
-                      {section.blocks.map((block, idx) => (
-                        <div key={idx} className="space-y-1">
-                          {block.heading ? (
-                            <p className="font-bold uppercase text-[var(--accent-text)]">
-                              {block.heading}
-                            </p>
-                          ) : null}
-                          {block.paragraphs.map((p, pIdx) => (
-                            <p key={pIdx}>{p}</p>
-                          ))}
-                          {block.bullets ? (
-                            <ul className="list-disc space-y-1 pl-4">
-                              {block.bullets.map((b, bIdx) => (
-                                <li key={bIdx}>{b}</li>
-                              ))}
-                            </ul>
-                          ) : null}
-                        </div>
-                      ))}
-                    </div>
-                  </details>
-                ))}
-
-                <details className="group rounded border border-[var(--border)] bg-[var(--bg)]">
-                  <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold uppercase text-[var(--text)]">
-                    <span className="flex items-center gap-2">
-                      <span className="rounded bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-black text-[var(--accent-text)]">
-                        PA
-                      </span>
-                      <span>Acciones Basicas ({CORE_ACTIONS.length})</span>
-                    </span>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[var(--dim)] transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="divide-y divide-[var(--border)]/50 border-t border-[var(--border)] px-3 py-2 text-xs">
-                    {CORE_ACTIONS.map((action) => (
-                      <div key={action.id} className="py-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[var(--text)]">
-                            {action.name}
-                          </span>
-                          <span className="tabular-nums rounded bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-black text-[var(--amber)]">
-                            {action.apCost} PA
-                          </span>
-                        </div>
-                        <p className="mt-1 text-[var(--dim)]">{action.summary}</p>
-                      </div>
-                    ))}
-                  </div>
-                </details>
-              </div>
+            {/* Quick Rules Panel (100% transcribed in Spanish, zero PDF) */}
+            <div className={`lg:block ${logView === "rules" ? "block" : "hidden"}`}>
+              <QuickRulesPanel />
             </div>
           </section>
         ) : null}
       </main>
 
       {/* Fixed Bottom Action Bar (Manual Turning Point Advance & End/Rematch) */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[#0c0a09]/95 px-3 py-2.5 backdrop-blur-sm sm:px-5">
+      <footer className="fixed inset-x-0 bottom-0 z-30 [@media(max-height:500px)]:static border-t border-[var(--border)] bg-[#0c0a09]/95 px-3 py-2.5 backdrop-blur-sm sm:px-5">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2">
           {room.status === "finished" ? (
             <>
@@ -2586,7 +2485,7 @@ export function TacticalBoard({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Codigo QR de sala ${room.code}`}
+          aria-label={`Código QR de sala ${room.code}`}
           onClick={() => setQrModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#070606]/85 p-4"
         >
@@ -2636,7 +2535,7 @@ export function TacticalBoard({
                 ) : (
                   <>
                     <Copy className="h-4 w-4 text-[var(--accent-text)]" />
-                    <span>Codigo</span>
+                    <span>Código</span>
                   </>
                 )}
               </button>
@@ -2792,36 +2691,6 @@ export function TacticalBoard({
         onTriggerClash={handleTriggerClash}
       />
 
-      {/* Quick Rules Sheet Lightbox */}
-      {showRulesSheetLightbox ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Hoja de reglas breves ampliada"
-          onClick={() => setShowRulesSheetLightbox(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#070606]/90 p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92dvh] max-w-4xl overflow-auto rounded border border-[var(--border)] bg-[var(--surface)]"
-          >
-            <button
-              type="button"
-              onClick={() => setShowRulesSheetLightbox(false)}
-              aria-label="Cerrar lamina de reglas"
-              className="fixed right-6 top-6 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[#070606]/90 text-[var(--text)]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={QUICK_RULES_SHEET_URL}
-              alt="Hoja oficial de reglas breves Kill Team"
-              className="h-auto w-full object-contain"
-            />
-          </div>
-        </div>
-      ) : null}
-
       {/* Confirm Finish Match Modal */}
       {confirmEndOpen ? (
         <div
@@ -2839,7 +2708,7 @@ export function TacticalBoard({
               Finalizar Partida
             </h2>
             <p className="text-sm text-[var(--dim)]">
-              Se mostrara el marcador final de la sala {room.code} y podran iniciar una revancha en un toque guardando el resultado en el historial.
+              Se mostrará el marcador final de la sala {room.code} y podrán iniciar una revancha en un toque guardando el resultado en el historial.
             </p>
             <div className="flex flex-wrap justify-end gap-2">
               <button
@@ -2916,7 +2785,7 @@ export function TacticalBoard({
                         #{index + 1}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate font-bold text-[var(--text)]">
+                        <p className="break-words font-bold text-[var(--text)]">
                           {p.displayName}
                         </p>
                         <p className="text-xs text-[var(--dim)]">
@@ -2953,7 +2822,7 @@ export function TacticalBoard({
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded border border-[var(--border)] bg-[var(--surface-2)] px-4 text-xs font-bold uppercase text-[var(--text)] hover:border-[var(--amber)] disabled:opacity-50"
                 >
                   <Zap className="h-4 w-4 text-[var(--amber)]" />
-                  <span>Revancha rapida</span>
+                  <span>Revancha rápida</span>
                 </button>
 
                 <button

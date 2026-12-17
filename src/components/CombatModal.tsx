@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   Crosshair,
+  Crown,
   Dices,
   Flame,
   Shield,
-  Sparkles,
   Swords,
   X,
   Zap,
@@ -30,7 +30,13 @@ import type {
   RoomRecord,
   WeaponProfile,
 } from "../types/game";
-import { WarhammerDice3D } from "./WarhammerDice3D";
+import {
+  DICE_THEME_ORDER,
+  DICE_THEMES,
+  resolveCombatThemes,
+  WarhammerDice3D,
+  type DiceTheme,
+} from "./WarhammerDice3D";
 
 export interface CombatModalProps {
   open: boolean;
@@ -76,6 +82,52 @@ const FALLBACK_MELEE_WEAPON: WeaponProfile = {
 function createCombatSeed(roomCode: string): string {
   const rand = Math.random().toString(36).slice(2, 8);
   return `${roomCode}-${Date.now()}-${rand}`;
+}
+
+function buildSandboxRoll(
+  seed: string,
+  count: number,
+  hit: number,
+  versus: boolean,
+  rollId: number,
+): {
+  attackDice: DiceDieResult[];
+  defenseDice: DiceDieResult[];
+} {
+  const atkRaw = seededRollD6(`${seed}:atk`, count);
+  const attackDice: DiceDieResult[] = atkRaw.map((value, idx) => ({
+    id: `sb-atk-${rollId}-${idx}`,
+    value,
+    isCrit: value === 6,
+    isSuccess: value >= hit,
+    cancelledBy: null,
+  }));
+
+  if (!versus) {
+    return { attackDice, defenseDice: [] };
+  }
+
+  const defRaw = seededRollD6(`${seed}:def`, 3);
+  const defenseDice: DiceDieResult[] = defRaw.map((value, idx) => ({
+    id: `sb-def-${rollId}-${idx}`,
+    value,
+    isCrit: value === 6,
+    isSuccess: value >= 3,
+    cancelledBy: null,
+  }));
+
+  for (const def of defenseDice) {
+    if (!def.isSuccess) continue;
+    const target = def.isCrit
+      ? attackDice.find((a) => a.isCrit && !a.cancelledBy) ??
+        attackDice.find((a) => a.isSuccess && !a.cancelledBy)
+      : attackDice.find((a) => a.isSuccess && !a.isCrit && !a.cancelledBy);
+    if (target) {
+      target.cancelledBy = def.id;
+    }
+  }
+
+  return { attackDice, defenseDice };
 }
 
 export function CombatModal({
@@ -129,18 +181,30 @@ export function CombatModal({
 
   const [sandboxCount, setSandboxCount] = useState(4);
   const [sandboxHit, setSandboxHit] = useState(3);
+  const [sandboxVersus, setSandboxVersus] = useState(true);
+  const [sandboxAttackerTheme, setSandboxAttackerTheme] = useState<DiceTheme>(() => {
+    const me = currentPlayerId ? playersById[currentPlayerId] : players[0];
+    return resolveCombatThemes({
+      attackerSlot: me?.teamSlot,
+      attackerColor: me?.colorHex,
+    }).attackerTheme;
+  });
+  const [sandboxDefenderTheme, setSandboxDefenderTheme] = useState<DiceTheme>(() => {
+    const me = currentPlayerId ? playersById[currentPlayerId] : players[0];
+    const rival = players.find((p) => p.id !== me?.id);
+    return resolveCombatThemes({
+      attackerSlot: me?.teamSlot,
+      attackerColor: me?.colorHex,
+      defenderSlot: rival?.teamSlot,
+      defenderColor: rival?.colorHex,
+    }).defenderTheme;
+  });
   const [sandboxSeed, setSandboxSeed] = useState("sandbox-init");
   const [sandboxRollKey, setSandboxRollKey] = useState(1);
-  const [sandboxDice, setSandboxDice] = useState<DiceDieResult[]>(() => {
-    const initial = seededRollD6("sandbox-init", 4);
-    return initial.map((value, idx) => ({
-      id: `sb-${idx}`,
-      value,
-      isCrit: value === 6,
-      isSuccess: value >= 3,
-      cancelledBy: null,
-    }));
-  });
+  const [sandboxRoll, setSandboxRoll] = useState<{
+    attackDice: DiceDieResult[];
+    defenseDice: DiceDieResult[];
+  }>(() => buildSandboxRoll("sandbox-init", 4, 3, true, 1));
 
   useEffect(() => {
     if (!open) return;
@@ -313,19 +377,45 @@ export function CombatModal({
     [activeCombat, operatives],
   );
 
-  const handleRollSandbox = () => {
+  const activeAttackerPlayer = activeCombat
+    ? playersById[activeCombat.attackerPlayerId]
+    : undefined;
+  const activeDefenderPlayer = activeCombat
+    ? playersById[activeCombat.defenderPlayerId]
+    : undefined;
+  const activeCombatThemes = useMemo(
+    () =>
+      resolveCombatThemes({
+        attackerSlot: activeAttackerPlayer?.teamSlot,
+        defenderSlot: activeDefenderPlayer?.teamSlot,
+        attackerColor: activeAttackerPlayer?.colorHex,
+        defenderColor: activeDefenderPlayer?.colorHex,
+      }),
+    [activeAttackerPlayer, activeDefenderPlayer],
+  );
+
+  const handleRollSandbox = (nextVersus = sandboxVersus) => {
     const nextSeed = createCombatSeed("demo");
-    const values = seededRollD6(nextSeed, sandboxCount);
-    const nextDice: DiceDieResult[] = values.map((value, idx) => ({
-      id: `sb-${sandboxRollKey + 1}-${idx}`,
-      value,
-      isCrit: value === 6,
-      isSuccess: value >= sandboxHit,
-      cancelledBy: null,
-    }));
+    const nextRollKey = sandboxRollKey + 1;
     setSandboxSeed(nextSeed);
-    setSandboxRollKey((k) => k + 1);
-    setSandboxDice(nextDice);
+    setSandboxRollKey(nextRollKey);
+    setSandboxRoll(buildSandboxRoll(nextSeed, sandboxCount, sandboxHit, nextVersus, nextRollKey));
+  };
+
+  const handleSelectSandboxAttackerTheme = (theme: DiceTheme) => {
+    setSandboxAttackerTheme(theme);
+    if (sandboxDefenderTheme === theme) {
+      const nextDef =
+        DICE_THEME_ORDER.find((candidate) => candidate !== theme) ?? "orange";
+      setSandboxDefenderTheme(nextDef);
+    }
+  };
+
+  const handleSelectSandboxDefenderTheme = (theme: DiceTheme) => {
+    if (theme === sandboxAttackerTheme) {
+      setSandboxAttackerTheme(sandboxDefenderTheme);
+    }
+    setSandboxDefenderTheme(theme);
   };
 
   const handleClash = () => {
@@ -488,8 +578,13 @@ export function CombatModal({
 
   if (!open) return null;
 
-  const sandboxSuccesses = sandboxDice.filter((d) => d.isSuccess).length;
-  const sandboxCrits = sandboxDice.filter((d) => d.isCrit).length;
+  const sandboxSuccesses = sandboxRoll.attackDice.filter(
+    (d) => d.isSuccess && !d.cancelledBy,
+  ).length;
+  const sandboxCrits = sandboxRoll.attackDice.filter(
+    (d) => d.isCrit && !d.cancelledBy,
+  ).length;
+  const sandboxDefSuccesses = sandboxRoll.defenseDice.filter((d) => d.isSuccess).length;
 
   return (
     <div
@@ -506,7 +601,7 @@ export function CombatModal({
           <div className="min-w-0">
             <h2
               id="combat-modal-title"
-              className="font-sheet truncate text-lg font-black uppercase tracking-wider text-[var(--text)] sm:text-xl"
+              className="font-sheet break-words text-base font-black uppercase leading-tight tracking-wider text-[var(--text)] sm:text-xl"
             >
               Resolución de combate 3D
             </h2>
@@ -532,7 +627,7 @@ export function CombatModal({
             type="button"
             disabled={isViewingActiveCombat && activeCombat?.mode !== "shoot"}
             onClick={() => setTab("shoot")}
-            className={`flex items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
+            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
               tab === "shoot"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)] disabled:opacity-40"
@@ -545,7 +640,7 @@ export function CombatModal({
             type="button"
             disabled={isViewingActiveCombat && activeCombat?.mode !== "fight"}
             onClick={() => setTab("fight")}
-            className={`flex items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
+            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
               tab === "fight"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)] disabled:opacity-40"
@@ -557,7 +652,7 @@ export function CombatModal({
           <button
             type="button"
             onClick={() => setTab("sandbox")}
-            className={`flex items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
+            className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors sm:text-sm ${
               tab === "sandbox"
                 ? "bg-[var(--amber)] text-[var(--bg)]"
                 : "border border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)]"
@@ -581,14 +676,14 @@ export function CombatModal({
 
           {tab === "sandbox" ? (
             <div className="space-y-4">
-              <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
+              <div className="space-y-3 rounded border border-[var(--border)] bg-[var(--bg)] p-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-black uppercase tracking-wider text-[var(--amber)]">
+                    <h3 className="text-[13px] font-black uppercase tracking-wider text-[var(--amber)] sm:text-sm">
                       Prueba rápida de dado Warhammer 3D
                     </h3>
                     <p className="text-xs text-[var(--dim)]">
-                      Lanza dados 3D al instante sin modificar heridas ni necesitar rival.
+                      Previsualiza los 4 colores de jugador y tiradas enfrentadas sin afectar la partida.
                     </p>
                   </div>
 
@@ -597,8 +692,24 @@ export function CombatModal({
                       Dados
                       <select
                         value={sandboxCount}
-                        onChange={(e) => setSandboxCount(Number(e.target.value))}
-                        className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 text-sm font-black text-[var(--text)]"
+                        onChange={(e) => {
+                          const nextCount = Number(e.target.value);
+                          const nextSeed = createCombatSeed("demo");
+                          const nextRollKey = sandboxRollKey + 1;
+                          setSandboxCount(nextCount);
+                          setSandboxSeed(nextSeed);
+                          setSandboxRollKey(nextRollKey);
+                          setSandboxRoll(
+                            buildSandboxRoll(
+                              nextSeed,
+                              nextCount,
+                              sandboxHit,
+                              sandboxVersus,
+                              nextRollKey,
+                            ),
+                          );
+                        }}
+                        className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 text-sm font-black text-[var(--text)]"
                       >
                         {[1, 2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>
@@ -612,8 +723,20 @@ export function CombatModal({
                       Éxito
                       <select
                         value={sandboxHit}
-                        onChange={(e) => setSandboxHit(Number(e.target.value))}
-                        className="rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 text-sm font-black text-[var(--text)]"
+                        onChange={(e) => {
+                          const nextHit = Number(e.target.value);
+                          setSandboxHit(nextHit);
+                          setSandboxRoll(
+                            buildSandboxRoll(
+                              sandboxSeed,
+                              sandboxCount,
+                              nextHit,
+                              sandboxVersus,
+                              sandboxRollKey,
+                            ),
+                          );
+                        }}
+                        className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 text-sm font-black text-[var(--text)]"
                       >
                         {[2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>
@@ -625,40 +748,128 @@ export function CombatModal({
 
                     <button
                       type="button"
-                      onClick={handleRollSandbox}
-                      className="inline-flex items-center gap-2 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:brightness-110"
+                      aria-pressed={sandboxVersus}
+                      onClick={() => {
+                        const next = !sandboxVersus;
+                        setSandboxVersus(next);
+                        handleRollSandbox(next);
+                      }}
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded border px-3 text-xs font-black uppercase tracking-wider transition-colors ${
+                        sandboxVersus
+                          ? "border-[var(--amber)] bg-[var(--amber)]/20 text-[var(--amber)]"
+                          : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--dim)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      <Swords className="h-4 w-4" />
+                      Vs Defensa
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleRollSandbox()}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:brightness-110"
                     >
                       <Dices className="h-4 w-4" />
                       Lanzar dados
                     </button>
                   </div>
                 </div>
+
+                <div className="space-y-2 border-t border-[var(--border)]/60 pt-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[11px] font-black uppercase tracking-wider text-[var(--dim)]">
+                      {sandboxVersus ? "Atacante:" : "Color dado:"}
+                    </span>
+                    {DICE_THEME_ORDER.map((themeId) => {
+                      const theme = DICE_THEMES[themeId];
+                      const selected = sandboxAttackerTheme === themeId;
+                      return (
+                        <button
+                          key={`atk-theme-${themeId}`}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => handleSelectSandboxAttackerTheme(themeId)}
+                          className={`inline-flex min-h-[44px] items-center gap-2 rounded border px-2.5 text-xs font-bold transition-colors ${
+                            selected
+                              ? "border-[var(--amber)] bg-[var(--surface-2)] text-[var(--text)]"
+                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)]"
+                          }`}
+                        >
+                          <span
+                            className="inline-block h-4 w-4 shrink-0 rounded-[4px] border border-black/50"
+                            style={{ backgroundColor: theme.swatchHex }}
+                          />
+                          <span>{theme.label.split(" ")[0]}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {sandboxVersus && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="mr-1 text-[11px] font-black uppercase tracking-wider text-[var(--dim)]">
+                        Defensor:
+                      </span>
+                      {DICE_THEME_ORDER.map((themeId) => {
+                        const theme = DICE_THEMES[themeId];
+                        const selected = sandboxDefenderTheme === themeId;
+                        return (
+                          <button
+                            key={`def-theme-${themeId}`}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => handleSelectSandboxDefenderTheme(themeId)}
+                            className={`inline-flex min-h-[44px] items-center gap-2 rounded border px-2.5 text-xs font-bold transition-colors ${
+                              selected
+                                ? "border-[var(--life)] bg-[var(--surface-2)] text-[var(--text)]"
+                                : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] hover:text-[var(--text)]"
+                            }`}
+                          >
+                            <span
+                              className="inline-block h-4 w-4 shrink-0 rounded-[4px] border border-black/50"
+                              style={{ backgroundColor: theme.swatchHex }}
+                            />
+                            <span>{theme.label.split(" ")[0]}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
 
               <WarhammerDice3D
                 mode="combat"
-                dice={sandboxDice}
+                dice={sandboxRoll.attackDice}
+                defenseDice={sandboxRoll.defenseDice}
+                attackerDiceTheme={sandboxAttackerTheme}
+                defenderDiceTheme={sandboxDefenderTheme}
                 seed={sandboxSeed}
                 rollKey={sandboxRollKey}
-                label={`Prueba rápida (${sandboxCount}D6 a ${sandboxHit}+)`}
-                hasCriticalBanner={sandboxCrits > 0 ? "attack" : null}
+                label={
+                  sandboxVersus
+                    ? `Duelo 3D (${sandboxCount}D6 a ${sandboxHit}+ vs 3D6)`
+                    : `Prueba rápida (${sandboxCount}D6 a ${sandboxHit}+)`
+                }
               />
 
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2">
                   <div className="text-[11px] font-bold uppercase text-[var(--dim)]">
-                    Tirada
+                    Ataque
                   </div>
                   <div className="text-base font-black tabular-nums text-[var(--text)]">
-                    {sandboxDice.map((d) => d.value).join(" · ")}
+                    {sandboxRoll.attackDice.map((d) => d.value).join(" · ")}
                   </div>
                 </div>
                 <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2">
                   <div className="text-[11px] font-bold uppercase text-[var(--dim)]">
-                    Éxitos ({sandboxHit}+)
+                    {sandboxVersus ? "Éxitos / Salv." : `Éxitos (${sandboxHit}+)`}
                   </div>
                   <div className="text-base font-black tabular-nums text-[var(--life)]">
-                    {sandboxSuccesses}
+                    {sandboxVersus
+                      ? `${sandboxSuccesses} / ${sandboxDefSuccesses}`
+                      : sandboxSuccesses}
                   </div>
                 </div>
                 <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2">
@@ -681,7 +892,11 @@ export function CombatModal({
                       : "border-[var(--life)] bg-[var(--heal)]/25 text-[var(--life)]"
                   }`}
                 >
-                  <Sparkles className="h-5 w-5" />
+                  {activeCombat.hasCriticalBanner === "attack" ? (
+                    <Crown className="h-5 w-5" />
+                  ) : (
+                    <Shield className="h-5 w-5" />
+                  )}
                   {activeCombat.hasCriticalBanner === "attack"
                     ? "¡ÉXITO CRÍTICO!"
                     : "¡DEFENSA CRÍTICA!"}
@@ -740,6 +955,10 @@ export function CombatModal({
                 defenseDice={activeCombat.defenseDice}
                 hotRoll={activeCombat.hotRoll}
                 hasCriticalBanner={activeCombat.hasCriticalBanner}
+                attackerSlot={activeAttackerPlayer?.teamSlot}
+                defenderSlot={activeDefenderPlayer?.teamSlot}
+                attackerColor={activeAttackerPlayer?.colorHex}
+                defenderColor={activeDefenderPlayer?.colorHex}
                 seed={activeCombat.seed}
                 rollKey={activeCombat.id}
                 label={
@@ -751,8 +970,17 @@ export function CombatModal({
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
-                  <div className="mb-2 text-xs font-black uppercase tracking-wider text-[var(--accent-text)]">
-                    Dados de ataque ({activeCombat.attackDice.length})
+                  <div className="mb-2 flex items-center justify-between gap-2 text-xs font-black uppercase tracking-wider text-[var(--accent-text)]">
+                    <span>Dados de ataque ({activeCombat.attackDice.length})</span>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--dim)]">
+                      <span
+                        className="inline-block h-3 w-3 rounded-[3px] border border-black/50"
+                        style={{
+                          backgroundColor: DICE_THEMES[activeCombatThemes.attackerTheme].swatchHex,
+                        }}
+                      />
+                      {DICE_THEMES[activeCombatThemes.attackerTheme].label.split(" ")[0]}
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeCombat.attackDice.map((die) => (
@@ -776,10 +1004,21 @@ export function CombatModal({
                 </div>
 
                 <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
-                  <div className="mb-2 text-xs font-black uppercase tracking-wider text-[var(--life)]">
-                    {activeCombat.mode === "shoot"
-                      ? `Dados de defensa (${activeCombat.defenseDice.length})`
-                      : `Dados del defensor (${activeCombat.defenseDice.length})`}
+                  <div className="mb-2 flex items-center justify-between gap-2 text-xs font-black uppercase tracking-wider text-[var(--life)]">
+                    <span>
+                      {activeCombat.mode === "shoot"
+                        ? `Dados de defensa (${activeCombat.defenseDice.length})`
+                        : `Dados del defensor (${activeCombat.defenseDice.length})`}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--dim)]">
+                      <span
+                        className="inline-block h-3 w-3 rounded-[3px] border border-black/50"
+                        style={{
+                          backgroundColor: DICE_THEMES[activeCombatThemes.defenderTheme].swatchHex,
+                        }}
+                      />
+                      {DICE_THEMES[activeCombatThemes.defenderTheme].label.split(" ")[0]}
+                    </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeCombat.defenseDice.length === 0 ? (
@@ -901,7 +1140,7 @@ export function CombatModal({
                   <select
                     value={attackerId}
                     onChange={(e) => setAttackerId(e.target.value)}
-                    className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
+                    className="min-h-[44px] w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
                   >
                     {standingOperatives.map((op) => {
                       const owner = playersById[op.playerId];
@@ -921,7 +1160,7 @@ export function CombatModal({
                   <select
                     value={defenderId}
                     onChange={(e) => setDefenderId(e.target.value)}
-                    className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
+                    className="min-h-[44px] w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
                   >
                     {candidateDefenders.length === 0 ? (
                       <option value="">Sin objetivos rivales disponibles</option>
@@ -947,7 +1186,7 @@ export function CombatModal({
                   <select
                     value={selectedWeapon?.id ?? ""}
                     onChange={(e) => setWeaponId(e.target.value)}
-                    className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
+                    className="min-h-[44px] w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
                   >
                     {availableWeapons.map((weapon) => (
                       <option key={weapon.id} value={weapon.id}>
@@ -967,7 +1206,7 @@ export function CombatModal({
                     <select
                       value={selectedDefenderWeapon.id}
                       onChange={(e) => setDefenderWeaponId(e.target.value)}
-                      className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
+                      className="min-h-[44px] w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-bold text-[var(--text)]"
                     >
                       {defenderMeleeWeapons.map((weapon) => (
                         <option key={weapon.id} value={weapon.id}>
@@ -988,7 +1227,7 @@ export function CombatModal({
                         type="button"
                         aria-pressed={inCover}
                         onClick={() => setInCover((prev) => !prev)}
-                        className={`rounded border px-3 text-xs font-black uppercase tracking-wider transition-colors ${
+                        className={`min-h-[44px] rounded border px-3 text-xs font-black uppercase tracking-wider transition-colors ${
                           inCover
                             ? "border-[var(--amber)] bg-[var(--amber)]/20 text-[var(--amber)]"
                             : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)] hover:text-[var(--text)]"
@@ -1000,7 +1239,7 @@ export function CombatModal({
                         type="button"
                         aria-pressed={obscured}
                         onClick={() => setObscured((prev) => !prev)}
-                        className={`rounded border px-3 text-xs font-black uppercase tracking-wider transition-colors ${
+                        className={`min-h-[44px] rounded border px-3 text-xs font-black uppercase tracking-wider transition-colors ${
                           obscured
                             ? "border-[var(--amber)] bg-[var(--amber)]/20 text-[var(--amber)]"
                             : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)] hover:text-[var(--text)]"

@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "node scripts/extract-assets.mjs",
     "assets": "node scripts/extract-assets.mjs",
     "dev:server": "bun run local-server/index.ts",
     "dev:client": "vite --host",
     "dev": "node scripts/dev.mjs",
+    "prebuild": "node scripts/extract-assets.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit"

@@ -1,0 +1,17823 @@
+import type {
+  FactionPloy,
+  OperativeRule,
+  OperativeTemplate,
+} from "../types/game";
+import { FACTION_IMAGES_MANIFEST } from "./factionImagesManifest";
+
+export interface RealFactionRosterBundle {
+  slug: string;
+  teamSize: number;
+  archetypesEs: string;
+  factionRules: OperativeRule[];
+  ploys: FactionPloy[];
+  operatives: OperativeTemplate[];
+}
+
+function validateManifestPortraits(
+  slug: string,
+  operatives: OperativeTemplate[],
+): OperativeTemplate[] {
+  const list = FACTION_IMAGES_MANIFEST[slug] ?? [];
+  if (list.length === 0) return operatives;
+  return operatives.map((op, idx) => ({
+    ...op,
+    portraitUrl: list.includes(op.portraitUrl)
+      ? op.portraitUrl
+      : list[idx % list.length],
+  }));
+}
+
+const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
+  "angels-of-death": {
+    "slug": "angels-of-death",
+    "teamSize": 6,
+    "archetypesEs": "Seguridad / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Astartes",
+        "description": "Cada agente puede realizar dos acciones de Disparar (al menos una con arma bólter) o dos acciones de Combatir por activación."
+      },
+      {
+        "name": "Tácticas de Capítulo",
+        "description": "Elige dos tácticas de Capítulo antes de la partida para todo el comando (puntería, asalto, resistencia o movilidad)."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "angels-of-death-strat-1",
+        "name": "Y no conocerán el miedo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus agentes Ángeles de la Muerte ignoran los penalizadores a Impacto y Movimiento por estar Heridos hasta el final del turno."
+      },
+      {
+        "id": "angels-of-death-strat-2",
+        "name": "Doctrina de asalto",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas cuerpo a cuerpo de tus agentes ganan Equilibrado al cargar hasta el final del punto de inflexión."
+      },
+      {
+        "id": "angels-of-death-fire-3",
+        "name": "Furia transhumana",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "En combate cercano, convierte uno de tus éxitos normales retenidos en éxito crítico."
+      },
+      {
+        "id": "angels-of-death-fire-4",
+        "name": "Adaptabilidad táctica",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cambia una táctica de Capítulo activa para un agente durante su activación actual."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "aod-captain",
+        "name": "Capitán Marine Espacial",
+        "codename": "",
+        "role": "Líder de choque frontal",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/angels-of-death/op-03.jpg",
+        "weapons": [
+          {
+            "id": "aod-captain-w1",
+            "name": "Pistola de plasma (estándar)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "aod-captain-w2",
+            "name": "Pistola de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "aod-captain-w3",
+            "name": "Puño de energía",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Halo de Hierro",
+            "description": "Una vez por punto de inflexión, puede reducir a la mitad el daño de un dado de ataque enemigo resuelto contra él."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Líder de choque frontal"
+        ]
+      },
+      {
+        "id": "aod-assault-sgt",
+        "name": "Sargento Intercesor de Asalto",
+        "codename": "",
+        "role": "Líder de asalto cuerpo a cuerpo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/angels-of-death/op-01.jpg",
+        "weapons": [
+          {
+            "id": "aod-assault-sgt-w1",
+            "name": "Pistola bólter pesada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "aod-assault-sgt-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Táctica de Doctrina",
+            "description": "Al combatir cuerpo a cuerpo durante su activación, puede repetir un dado de ataque fallido."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Líder de asalto cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "aod-grenadier",
+        "name": "Granadero Intercesor de Asalto",
+        "codename": "",
+        "role": "Especialista en granadas y asalto",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/angels-of-death/op-04.jpg",
+        "weapons": [
+          {
+            "id": "aod-grenadier-w1",
+            "name": "Pistola bólter pesada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "aod-grenadier-w2",
+            "name": "Granada de fragmentación",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "aod-grenadier-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Granadero",
+            "description": "Porta granadas de fragmentación y perforantes adicionales sin consumir el limite de equipo del comando."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Especialista en granadas y asalto"
+        ]
+      },
+      {
+        "id": "aod-eliminator",
+        "name": "Francotirador Eliminador",
+        "codename": "",
+        "role": "Tirador sigiloso de largo alcance",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/angels-of-death/op-08.jpg",
+        "weapons": [
+          {
+            "id": "aod-eliminator-w1",
+            "name": "Rifle bólter de francotirador (ejecutor)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "aod-eliminator-w2",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "aod-eliminator-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Capa de Camuflaje",
+            "description": "Cuando está en cobertura, conserva un dado de defensa adicional como éxito crítico frente a disparos enemigos."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Tirador sigiloso de largo alcance"
+        ]
+      },
+      {
+        "id": "aod-heavy-gunner",
+        "name": "Artillero Intercesor Pesado",
+        "codename": "",
+        "role": "Fuego de supresión pesado",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/angels-of-death/op-09.jpg",
+        "weapons": [
+          {
+            "id": "aod-heavy-gunner-w1",
+            "name": "Bólter pesado",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "aod-heavy-gunner-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Blindaje Gravis",
+            "description": "Su armadura Gravis ignora penalizadores leves por heridas y resiste fuego concentrado en objetivos clave."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Fuego de supresión pesado"
+        ]
+      },
+      {
+        "id": "aod-intercessor-gunner",
+        "name": "Artillero Intercesor",
+        "codename": "",
+        "role": "Apoyo táctico y lanzagranadas",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/angels-of-death/op-10.jpg",
+        "weapons": [
+          {
+            "id": "aod-intercessor-gunner-w1",
+            "name": "Rifle bólter automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Impetuosa"
+            ]
+          },
+          {
+            "id": "aod-intercessor-gunner-w2",
+            "name": "Lanzagranadas auxiliar (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "aod-intercessor-gunner-w3",
+            "name": "Lanzagranadas auxiliar (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "aod-intercessor-gunner-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Astartes",
+            "description": "Puede efectuar dos acciones de disparo en su activación usando armas bólter reglamentarias."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Apoyo táctico y lanzagranadas"
+        ]
+      },
+      {
+        "id": "aod-intercessor-warrior",
+        "name": "Guerrero Intercesor",
+        "codename": "",
+        "role": "Infanteria táctica de linea",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/angels-of-death/op-11.jpg",
+        "weapons": [
+          {
+            "id": "aod-intercessor-warrior-w1",
+            "name": "Rifle bólter automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "aod-intercessor-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disciplina Bólter",
+            "description": "Puede ejecutar dos acciones de disparo o dos de combate en la misma activación sin coste adicional."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Infanteria táctica de linea"
+        ]
+      },
+      {
+        "id": "aod-assault-warrior",
+        "name": "Guerrero Intercesor de Asalto",
+        "codename": "",
+        "role": "Infanteria de choque cuerpo a cuerpo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/angels-of-death/op-05.jpg",
+        "weapons": [
+          {
+            "id": "aod-assault-warrior-w1",
+            "name": "Pistola bólter pesada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "aod-assault-warrior-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Furia de Asalto",
+            "description": "Gana un impacto crítico adicional cuando combate por el control de un marcador de objetivo."
+          }
+        ],
+        "keywords": [
+          "Ángeles de la Muerte",
+          "Imperium",
+          "Infanteria de choque cuerpo a cuerpo"
+        ]
+      }
+    ]
+  },
+  "battleclade": {
+    "slug": "battleclade",
+    "teamSize": 10,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Red noética",
+        "description": "El Tecnoarqueólogo y el Subcapataz generan puntos de red que los servidores gastan para mejorar sus tiradas o realizar acciones."
+      },
+      {
+        "name": "Protocolos de servidor",
+        "description": "Mientras estén en alcance de un nodo noético, los servidores repiten un dado de ataque o defensa por activación."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "battleclade-strat-1",
+        "name": "Sobrecarga binárica",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas de arco y plasma de tus servidores ganan Penetración Crítica 1 hasta el final del turno."
+      },
+      {
+        "id": "battleclade-strat-2",
+        "name": "Cántico del Omnissiah",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los servidores amigos recuperan 1D3 heridas al iniciar su activación dentro de cobertura."
+      },
+      {
+        "id": "battleclade-fire-3",
+        "name": "Enlace de prioridad",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Activa inmediatamente a un servidor conectado a la red tras finalizar la activación del Tecnoarqueólogo."
+      },
+      {
+        "id": "battleclade-fire-4",
+        "name": "Blindaje cibernético",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Reduce en 1 el daño de cada éxito normal recibido por un servidor durante una secuencia de disparo."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "bc-technoarcheologist",
+        "name": "Tecnoarqueólogo",
+        "codename": "",
+        "role": "Líder tecnosacerdote y buscador de reliquias",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/battleclade/op-01.jpg",
+        "weapons": [
+          {
+            "id": "bc-technoarcheologist-w1",
+            "name": "Pistola de erradicacion",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "bc-technoarcheologist-w2",
+            "name": "Garra servoarco",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escáner Omnispex",
+            "description": "Permite a los servidores cercanos ignorar cobertura ligera y reduce el coste de acciones de misión."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Líder tecnosacerdote y buscador de reliquias"
+        ]
+      },
+      {
+        "id": "bc-underseer",
+        "name": "Subcapataz Servidor",
+        "codename": "",
+        "role": "Coordinador de red noética",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/battleclade/op-02.jpg",
+        "weapons": [
+          {
+            "id": "bc-underseer-w1",
+            "name": "Pistola de radio artesanal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "bc-underseer-w2",
+            "name": "Púas de datos",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vínculo de Mando Noético",
+            "description": "Otorga puntos de red a los servidores aliados para mejorar sus tiradas de impacto o ejecucion de ordenes."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Coordinador de red noética"
+        ]
+      },
+      {
+        "id": "bc-autoproxy",
+        "name": "Servidor Auto-Proxy",
+        "codename": "",
+        "role": "Retransmisor noético y choque cercano",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/battleclade/op-03.jpg",
+        "weapons": [
+          {
+            "id": "bc-autoproxy-w1",
+            "name": "Aguijón taser",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nodo Auto-Proxy",
+            "description": "Actua como nodo repetidor de ordenes para servidores aliados a corta distancia e interfiere comunicadores rivales."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Retransmisor noético y choque cercano"
+        ]
+      },
+      {
+        "id": "bc-breacher",
+        "name": "Servidor Breacher",
+        "codename": "",
+        "role": "Demolición de blindaje y asalto cerrado",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/battleclade/op-05.jpg",
+        "weapons": [
+          {
+            "id": "bc-breacher-w1",
+            "name": "Cortador láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "bc-breacher-w2",
+            "name": "Pinza hidráulica",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Corte Estructural",
+            "description": "Sus herramientas de corte atraviesan blindajes pesados y coberturas reforzadas en combate cercano."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Demolición de blindaje y asalto cerrado"
+        ]
+      },
+      {
+        "id": "bc-technomedic",
+        "name": "Servidor Tecnomédico",
+        "codename": "",
+        "role": "Reparacion cibernetica y soporte médico",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/battleclade/op-06.jpg",
+        "weapons": [
+          {
+            "id": "bc-technomedic-w1",
+            "name": "Garra servoquirurgica",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo Servoquirurgico",
+            "description": "Una vez por punto de inflexión, restaura heridas perdidas a un agente aliado cercano o evita su baja."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Reparacion cibernetica y soporte médico"
+        ]
+      },
+      {
+        "id": "bc-combat-servitor",
+        "name": "Servidor de Combate",
+        "codename": "",
+        "role": "Asalto con armamento térmico y garra",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/battleclade/op-07.jpg",
+        "weapons": [
+          {
+            "id": "bc-combat-servitor-w1",
+            "name": "Blaster de fósforo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "bc-combat-servitor-w2",
+            "name": "Ignitor incendina",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Ráfaga 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "bc-combat-servitor-w3",
+            "name": "Servogarra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Rutina de Asalto",
+            "description": "Al recibir señal de red del Subcapataz, puede encadenar disparo y carga en la misma activación."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Asalto con armamento térmico y garra"
+        ]
+      },
+      {
+        "id": "bc-gun-servitor",
+        "name": "Servidor Artillero",
+        "codename": "",
+        "role": "Plataforma de fuego pesado",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/battleclade/op-11.jpg",
+        "weapons": [
+          {
+            "id": "bc-gun-servitor-w1",
+            "name": "Rifle arco pesado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración 1",
+              "Choque"
+            ]
+          },
+          {
+            "id": "bc-gun-servitor-w2",
+            "name": "Bólter pesado",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "bc-gun-servitor-w3",
+            "name": "Garra auméntica",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Estabilización Bipédica",
+            "description": "Conserva precisión al disparar armamento pesado mientras mantiene una posición estable en cobertura."
+          }
+        ],
+        "keywords": [
+          "Clado de Batalla",
+          "Imperium",
+          "Plataforma de fuego pesado"
+        ]
+      }
+    ]
+  },
+  "blades-of-khaine": {
+    "slug": "blades-of-khaine",
+    "teamSize": 8,
+    "archetypesEs": "Buscar y Destruir / Seguridad / Reconocimiento / Infiltración",
+    "factionRules": [
+      {
+        "name": "Técnicas de Aspecto",
+        "description": "Cada guerrero Vengador, Banshee o Escorpión accede a cinco técnicas exclusivas de su Senda (una por activación)."
+      },
+      {
+        "name": "Agilidad Aeldari",
+        "description": "Tus agentes ignoran las primeras 2\" de descenso vertical y cruzan terreno ligero sin penalización al cargar."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "blades-of-khaine-strat-1",
+        "name": "Danza de la muerte",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus guerreros pueden realizar una acción gratuita de Correr tras incapacitar a un enemigo en combate."
+      },
+      {
+        "id": "blades-of-khaine-strat-2",
+        "name": "Gracia de Khaine",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al defender en cobertura o combatir en objetivos, repite un dado por activación."
+      },
+      {
+        "id": "blades-of-khaine-fire-3",
+        "name": "Grito paralizante",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al cargar con una Banshee, el objetivo sufre -1 a sus dados de ataque en esa secuencia de combate."
+      },
+      {
+        "id": "blades-of-khaine-fire-4",
+        "name": "Golpe de las sombras",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Escorpión puede combatir inmediatamente tras salir de Ocultarse sin esperar represalia."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "bok-dire-avenger-exarch",
+        "name": "Exarca Vengador Implacable",
+        "codename": "",
+        "role": "Líder táctico de fuego y defensa",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/blades-of-khaine/op-01.jpg",
+        "weapons": [
+          {
+            "id": "bok-dire-avenger-exarch-w1",
+            "name": "Catapulta shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "bok-dire-avenger-exarch-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escudo Destellante",
+            "description": "Su escudo destellante otorga salvación invulnerable frente a disparos enemigos a corta distancia."
+          }
+        ],
+        "keywords": [
+          "Filos de Khaine",
+          "Xenos",
+          "Líder táctico de fuego y defensa"
+        ]
+      },
+      {
+        "id": "bok-dire-avenger-warrior",
+        "name": "Guerrero Vengador Implacable",
+        "codename": "",
+        "role": "Fusilero de Senda del Aspecto",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/blades-of-khaine/op-02.jpg",
+        "weapons": [
+          {
+            "id": "bok-dire-avenger-warrior-w1",
+            "name": "Catapulta shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "bok-dire-avenger-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Técnica de Fuego Vigilante",
+            "description": "Puede emplear técnicas de aspecto para disparar en alerta o potenciar sus descargas shuriken."
+          }
+        ],
+        "keywords": [
+          "Filos de Khaine",
+          "Xenos",
+          "Fusilero de Senda del Aspecto"
+        ]
+      },
+      {
+        "id": "bok-banshee-exarch",
+        "name": "Exarca Banshee Aullante",
+        "codename": "",
+        "role": "Líder duelista de asalto veloz",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/blades-of-khaine/op-03.jpg",
+        "weapons": [
+          {
+            "id": "bok-banshee-exarch-w1",
+            "name": "Espadas espejo",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Máscara Banshee",
+            "description": "Su máscara aullante reduce el impacto de los enemigos trabados en combate tras una carga."
+          }
+        ],
+        "keywords": [
+          "Filos de Khaine",
+          "Xenos",
+          "Líder duelista de asalto veloz"
+        ]
+      },
+      {
+        "id": "bok-banshee-warrior",
+        "name": "Guerrera Banshee Aullante",
+        "codename": "",
+        "role": "Especialista de choque cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          {
+            "id": "bok-banshee-warrior-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "bok-banshee-warrior-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Grito Acrobático",
+            "description": "Salta sobre terreno ligero al cargar y anula el fuego defensivo enemigo mediante técnicas de aspecto."
+          }
+        ],
+        "keywords": [
+          "Filos de Khaine",
+          "Xenos",
+          "Especialista de choque cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "bok-scorpion-exarch",
+        "name": "Exarca Escorpión Asesino",
+        "codename": "",
+        "role": "Líder infiltrador de emboscada",
+        "apl": 2,
+        "mov": 7,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/blades-of-khaine/op-07.jpg",
+        "weapons": [
+          {
+            "id": "bok-scorpion-exarch-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "bok-scorpion-exarch-w2",
+            "name": "Garra de escorpión y espada sierra",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Brutal",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mandiblasters",
+            "description": "Sus mandiblasters infligen daño automático al iniciar un combate cuerpo a cuerpo antes de tirar dados."
+          }
+        ],
+        "keywords": [
+          "Filos de Khaine",
+          "Xenos",
+          "Líder infiltrador de emboscada"
+        ]
+      },
+      {
+        "id": "bok-scorpion-warrior",
+        "name": "Guerrero Escorpión Asesino",
+        "codename": "",
+        "role": "Infiltrador y cazador cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 7,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/blades-of-khaine/op-08.jpg",
+        "weapons": [
+          {
+            "id": "bok-scorpion-warrior-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "bok-scorpion-warrior-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Senda de las Sombras",
+            "description": "Mantiene ocultación en terreno denso y mejora sus ataques cuerpo a cuerpo al emboscar desde cobertura."
+          }
+        ],
+        "keywords": [
+          "Filos de Khaine",
+          "Xenos",
+          "Infiltrador y cazador cuerpo a cuerpo"
+        ]
+      }
+    ]
+  },
+  "blooded": {
+    "slug": "blooded",
+    "teamSize": 14,
+    "archetypesEs": "Buscar y Destruir / Infiltración",
+    "factionRules": [
+      {
+        "name": "Sed de Sangre",
+        "description": "Ganas fichas de Sed de Sangre al causar bajas o dañar enemigos; gástalas para otorgar éxito automático o mejora crítica."
+      },
+      {
+        "name": "Bajo la mirada oscura",
+        "description": "Los agentes Sangrientos con ficha de Sed de Sangre ganan Letal 5+ en combate cercano."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "blooded-strat-1",
+        "name": "Ofrenda impía",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Sacrifica un soldado herido para ganar inmediatamente 2 fichas de Sed de Sangre y +1 PM."
+      },
+      {
+        "id": "blooded-strat-2",
+        "name": "Crueldad desatada",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus agentes Sangrientos ganan Equilibrado al disparar o combatir contra enemigos ya heridos."
+      },
+      {
+        "id": "blooded-fire-3",
+        "name": "¡Mátalos a todos!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un aliado queda incapacitado en combate cercano, un Sangriento cercano realiza una carga gratuita."
+      },
+      {
+        "id": "blooded-fire-4",
+        "name": "Escudo de carne",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Desvía un impacto recibido hacia un soldado amigo adyacente en lugar del líder."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "bl-chieftain",
+        "name": "Caudillo Sangriento",
+        "codename": "",
+        "role": "Líder renegado del Caos",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-01.jpg",
+        "weapons": [
+          {
+            "id": "bl-chieftain-w1",
+            "name": "Pistola láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "bl-chieftain-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Favor Oscuro",
+            "description": "Reclama fichas de Sed de Sangre para inspirar a los renegados cercanos y potenciar sus ataques."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Líder renegado del Caos"
+        ]
+      },
+      {
+        "id": "bl-butcher",
+        "name": "Carnicero",
+        "codename": "",
+        "role": "Asaltante brutal cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-02.jpg",
+        "weapons": [
+          {
+            "id": "bl-butcher-w1",
+            "name": "Arma de energía y cuchilla",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Matanza Desenfrenada",
+            "description": "Obtiene dados adicionales y golpes letales cuando carga contra agentes enemigos ya heridos."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Asaltante brutal cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "bl-ogryn",
+        "name": "Ogrete del Caos",
+        "codename": "",
+        "role": "Fuerza de choque mutante",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 16,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/blooded/op-07.jpg",
+        "weapons": [
+          {
+            "id": "bl-ogryn-w1",
+            "name": "Maza de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Choque",
+              "Brutal"
+            ]
+          },
+          {
+            "id": "bl-ogryn-w2",
+            "name": "Garra mutante",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mole Imparable",
+            "description": "Cuenta como dos selecciones del comando, ignora aturdimiento y aplasta a sus rivales al cargar."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Fuerza de choque mutante"
+        ]
+      },
+      {
+        "id": "bl-enforcer",
+        "name": "Ejecutor",
+        "codename": "",
+        "role": "Oficial disciplinario y choque",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/blooded/op-15.jpg",
+        "weapons": [
+          {
+            "id": "bl-enforcer-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "bl-enforcer-w2",
+            "name": "Puño de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Coacción Brutal",
+            "description": "Cuenta como dos selecciones y puede forzar a un aliado cercano a ejecutar una acción extra."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Oficial disciplinario y choque"
+        ]
+      },
+      {
+        "id": "bl-sharpshooter",
+        "name": "Tirador Certero",
+        "codename": "",
+        "role": "Francotirador de largo alcance",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-06.jpg",
+        "weapons": [
+          {
+            "id": "bl-sharpshooter-w1",
+            "name": "Rifle láser largo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disparo Oculto",
+            "description": "Dispara desde cobertura manteniendo orden de ocultación cuando apunta a objetivos aislados."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Francotirador de largo alcance"
+        ]
+      },
+      {
+        "id": "bl-gunner",
+        "name": "Artillero Sangriento",
+        "codename": "",
+        "role": "Especialista en armas pesadas",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-09.jpg",
+        "weapons": [
+          {
+            "id": "bl-gunner-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Ráfaga 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "bl-gunner-w2",
+            "name": "Lanzagranadas (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "bl-gunner-w3",
+            "name": "Rifle de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "bl-gunner-w4",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego Sin Piedad",
+            "description": "Porta armamento especial para abrir brecha incluso disparando hacia combates trabados."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Especialista en armas pesadas"
+        ]
+      },
+      {
+        "id": "bl-trench-sweeper",
+        "name": "Barredor de Trincheras",
+        "codename": "",
+        "role": "Asalto acorazado de corto alcance",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-13.jpg",
+        "weapons": [
+          {
+            "id": "bl-trench-sweeper-w1",
+            "name": "Escopeta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "bl-trench-sweeper-w2",
+            "name": "Escudo de combate",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escudo de Asalto",
+            "description": "Su escudo reforzado mejora su salvación y bloquea impactos críticos enemigos en combate cercano."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Asalto acorazado de corto alcance"
+        ]
+      },
+      {
+        "id": "bl-corpseman",
+        "name": "Cadaverista",
+        "codename": "",
+        "role": "Médico de combate profano",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-05.jpg",
+        "weapons": [
+          {
+            "id": "bl-corpseman-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-corpseman-w2",
+            "name": "Aguja estimulante",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Estimulantes Profanos",
+            "description": "Administra estimulantes químicos para curar heridas o aumentar la agresividad de un aliado cercano."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Médico de combate profano"
+        ]
+      }
+    ]
+  },
+  "brood-brothers": {
+    "slug": "brood-brothers",
+    "teamSize": 13,
+    "archetypesEs": "Infiltración / Seguridad",
+    "factionRules": [
+      {
+        "name": "Emboscada del Culto",
+        "description": "En el primer punto de inflexión, tus Hermanos de Progenie pueden cambiar su orden inicial al activarse y repetir unos al impactar."
+      },
+      {
+        "name": "Vínculo genético",
+        "description": "El Patriarca, Primus o Magus extienden auras telepáticas que potencian las órdenes y tiradas cercanas."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "brood-brothers-strat-1",
+        "name": "Insurrección coordinada",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Dos agentes amigos a 6\" de un marcador de objetivo pueden ganar +1 LPA hasta el final de su activación."
+      },
+      {
+        "id": "brood-brothers-strat-2",
+        "name": "Ocultos entre las filas",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los agentes con orden de Ocultarse conservan un dado de defensa adicional en cobertura."
+      },
+      {
+        "id": "brood-brothers-fire-3",
+        "name": "Fuego cruzado",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras disparar a un objetivo, el siguiente disparo amigo contra ese mismo blanco gana Incesante."
+      },
+      {
+        "id": "brood-brothers-fire-4",
+        "name": "Por los Cuatro Brazos",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Permite que un Hermano de Progenie realice una acción de misión gratuita aunque esté en zona de control."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "bb-commander",
+        "name": "Comandante del Culto",
+        "codename": "",
+        "role": "Líder táctico de insurgencia",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/brood-brothers/op-01.jpg",
+        "weapons": [
+          {
+            "id": "bb-commander-w1",
+            "name": "Pistola láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "bb-commander-w2",
+            "name": "Arma de energía y garra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mente Táctica del Culto",
+            "description": "Coordina emboscadas de fuego cruzado y cede prioridad de activación a los hermanos de progenie cercanos."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Líder táctico de insurgencia"
+        ]
+      },
+      {
+        "id": "bb-patriarch",
+        "name": "Patriarca",
+        "codename": "",
+        "role": "Depredador alfa y líder psíquico",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 18,
+        "baseMm": 50,
+        "portraitUrl": "/operatives/brood-brothers/op-05.jpg",
+        "weapons": [
+          {
+            "id": "bb-patriarch-w1",
+            "name": "Garras desgarradoras",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Soberano Telepático",
+            "description": "Cuenta como tres selecciones del comando, lanza poderes psíquicos devastadores y destroza blindajes."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Depredador alfa y líder psíquico"
+        ]
+      },
+      {
+        "id": "bb-primus",
+        "name": "Primus",
+        "codename": "",
+        "role": "Estratega genético de emboscada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/brood-brothers/op-04.jpg",
+        "weapons": [
+          {
+            "id": "bb-primus-w1",
+            "name": "Pistola aguja con mira",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "bb-primus-w2",
+            "name": "Espada osea y garra inyectora de toxinas",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Maestro de Emboscada",
+            "description": "Cuenta como dos selecciones y marca objetivos prioritarios para que todo el comando repita tiradas contra ellos."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Estratega genético de emboscada"
+        ]
+      },
+      {
+        "id": "bb-magus",
+        "name": "Magus",
+        "codename": "",
+        "role": "Psíquico e hipnotista del culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/brood-brothers/op-06.jpg",
+        "weapons": [
+          {
+            "id": "bb-magus-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "bb-magus-w2",
+            "name": "Báculo de fuerza y biodaga",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Hipnosis Mental",
+            "description": "Cuenta como dos selecciones y proyecta interferencia telepática que altera las ordenes del enemigo."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Psíquico e hipnotista del culto"
+        ]
+      },
+      {
+        "id": "bb-gunner",
+        "name": "Artillero de Progenie",
+        "codename": "",
+        "role": "Soporte de armamento pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/brood-brothers/op-09.jpg",
+        "weapons": [
+          {
+            "id": "bb-gunner-w1",
+            "name": "Rifle de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 2",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "bb-gunner-w2",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Ráfaga 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "bb-gunner-w3",
+            "name": "Rifle de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "bb-gunner-w4",
+            "name": "Lanzagranadas (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Arsenal de Insurrección",
+            "description": "Despliega armamento especial sustraido de arsenales imperiales para destruir objetivos blindados."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Soporte de armamento pesado"
+        ]
+      },
+      {
+        "id": "bb-sapper",
+        "name": "Zapador",
+        "codename": "",
+        "role": "Especialista en demoliciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/brood-brothers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "bb-sapper-w1",
+            "name": "Carga de demolición",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Penetración 1"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Trampas Explosivas",
+            "description": "Coloca cargas de demolición y trampas explosivas en puntos estrategicos para frenar el avance enemigo."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Especialista en demoliciones"
+        ]
+      },
+      {
+        "id": "bb-sniper",
+        "name": "Francotirador",
+        "codename": "",
+        "role": "Tirador oculto de precisión",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/brood-brothers/op-15.jpg",
+        "weapons": [
+          {
+            "id": "bb-sniper-w1",
+            "name": "Rifle de francotirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vigilia Subterránea",
+            "description": "Mantiene ocultación al vigilar corredores de tiro y elimina líderes enemigos a larga distancia."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Tirador oculto de precisión"
+        ]
+      },
+      {
+        "id": "bb-knife-fighter",
+        "name": "Luchador con Cuchillos",
+        "codename": "",
+        "role": "Asesino de combate cercano",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/brood-brothers/op-12.jpg",
+        "weapons": [
+          {
+            "id": "bb-knife-fighter-w1",
+            "name": "Cuchillos de combate envenenados",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Embestida Venenosa",
+            "description": "Sus hojas impregnadas en toxinas xenos infligen golpes críticos letales en espacios cerrados."
+          }
+        ],
+        "keywords": [
+          "Hermanos de Progenie",
+          "Xenos",
+          "Asesino de combate cercano"
+        ]
+      }
+    ]
+  },
+  "canoptek-circle": {
+    "slug": "canoptek-circle",
+    "teamSize": 8,
+    "archetypesEs": "Reconocimiento / Seguridad",
+    "factionRules": [
+      {
+        "name": "Protocolos de Matriz",
+        "description": "El Geomante y los nodos Canoptek proyectan campos de reparación y nodos de control sobre los objetivos."
+      },
+      {
+        "name": "Metal viviente",
+        "description": "Al inicio de cada punto de inflexión, cada constructo Canoptek recupera 1D3 heridas perdidas."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "canoptek-circle-strat-1",
+        "name": "Pulso de reanimación",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todos los constructos Canoptek a 6\" del Geomante recuperan 2 heridas adicionales."
+      },
+      {
+        "id": "canoptek-circle-strat-2",
+        "name": "Protocolo de exterminio",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas de fase y descarga sísmica ganan Letal 5+ frente a enemigos en marcadores."
+      },
+      {
+        "id": "canoptek-circle-fire-3",
+        "name": "Desplazamiento dimensional",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Teletransporta un nodo Canoptek hasta 6\" ignorando terreno entre coberturas."
+      },
+      {
+        "id": "canoptek-circle-fire-4",
+        "name": "Sobrecarga del nodo",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Duplica el valor de control de objetivos de un constructo Canoptek hasta el final del punto de inflexión."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "canoptek-geomancer",
+        "name": "Geomante",
+        "codename": "",
+        "role": "Criptecnólogo líder del círculo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/canoptek-circle/op-01.jpg",
+        "weapons": [
+          {
+            "id": "canoptek-geomancer-w1",
+            "name": "Descarga sísmica (Guja sísmica)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "canoptek-geomancer-w2",
+            "name": "Guja sísmica",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Alteración telúrica",
+            "description": "Manipula placas tectónicas y nodos de matriz para ralentizar a los enemigos cercanos y potenciar a los constructos aliados dentro de su aura de control."
+          }
+        ],
+        "keywords": [
+          "Círculo Canoptek",
+          "Xenos",
+          "Criptecnólogo líder del círculo"
+        ]
+      },
+      {
+        "id": "canoptek-tomb-crawler",
+        "name": "Acechatumbas",
+        "codename": "",
+        "role": "Constructo pesado de apoyo y supresión",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 50,
+        "portraitUrl": "/operatives/canoptek-circle/op-02.jpg",
+        "weapons": [
+          {
+            "id": "canoptek-tomb-crawler-w1",
+            "name": "Segadoras gauss gemelas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Implacable",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "canoptek-tomb-crawler-w2",
+            "name": "Aislador transdimensional",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Pesada",
+              "Penetración 2",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "canoptek-tomb-crawler-w3",
+            "name": "Garras Canoptek",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Plataforma estabilizada",
+            "description": "Su chasis blindado y estabilizadores pesados le permiten disparar armas de gran potencia sin penalización tras moverse por terreno accidentado."
+          }
+        ],
+        "keywords": [
+          "Círculo Canoptek",
+          "Xenos",
+          "Constructo pesado de apoyo y supresión"
+        ]
+      },
+      {
+        "id": "canoptek-accelerator",
+        "name": "Acelerador",
+        "codename": "",
+        "role": "Nodo móvil de sobrecarga energética",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/canoptek-circle/op-04.jpg",
+        "weapons": [
+          {
+            "id": "canoptek-accelerator-w1",
+            "name": "Chispa arcana",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Choque"
+            ]
+          },
+          {
+            "id": "canoptek-accelerator-w2",
+            "name": "Garras y aguijón",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Pulso acelerador",
+            "description": "Emite pulsos cronoenergéticos hacia un aliado cercano para otorgarle un punto de acción adicional o mejorar la cadencia de su armamento."
+          }
+        ],
+        "keywords": [
+          "Círculo Canoptek",
+          "Xenos",
+          "Nodo móvil de sobrecarga energética"
+        ]
+      },
+      {
+        "id": "canoptek-reanimator",
+        "name": "Reanimador",
+        "codename": "",
+        "role": "Constructo de reparación y protocolos de reanimación",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/canoptek-circle/op-05.jpg",
+        "weapons": [
+          {
+            "id": "canoptek-reanimator-w1",
+            "name": "Haz atomizador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "canoptek-reanimator-w2",
+            "name": "Garras reparadoras",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Haz de reconstrucción",
+            "description": "Proyecta haces de nanoescarabajos reparadores que restauran heridas perdidas a constructos aliados cercanos y facilitan su autoreparación."
+          }
+        ],
+        "keywords": [
+          "Círculo Canoptek",
+          "Xenos",
+          "Constructo de reparación y protocolos de reanimación"
+        ]
+      },
+      {
+        "id": "canoptek-warrior",
+        "name": "Guerrero Canoptek",
+        "codename": "",
+        "role": "Unidad de escolta y patrulla autómata",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/canoptek-circle/op-07.jpg",
+        "weapons": [
+          {
+            "id": "canoptek-warrior-w1",
+            "name": "Bisturí gauss",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "canoptek-warrior-w2",
+            "name": "Lanzador tesla",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          },
+          {
+            "id": "canoptek-warrior-w3",
+            "name": "Garras y cola",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo de escolta nodal",
+            "description": "Avanza en formación coordinada bajo las órdenes de la red nodal para asegurar objetivos y hostigar flancos con fuego gauss o tesla."
+          }
+        ],
+        "keywords": [
+          "Círculo Canoptek",
+          "Xenos",
+          "Unidad de escolta y patrulla autómata"
+        ]
+      }
+    ]
+  },
+  "celestian-insidiants": {
+    "slug": "celestian-insidiants",
+    "teamSize": 9,
+    "archetypesEs": "Seguridad / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Cazadoras de Brujas",
+        "description": "Ignoran modificadores enemigos por poderes psíquicos y ganan bonificación de ataque contra objetivos psíquicos o del Caos."
+      },
+      {
+        "name": "Fervor de la Eclesiarquía",
+        "description": "Gastan reliquias y votos sagrados para repetir tiradas de salvación y ataques en disputa de objetivos."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "celestian-insidiants-strat-1",
+        "name": "Voto de purga",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas sagradas de tus Celestianas ganan Saturación contra objetivos en cobertura ligera."
+      },
+      {
+        "id": "celestian-insidiants-strat-2",
+        "name": "Escudo de fe",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus agentes pueden repetir un dado de defensa por cada ataque psíquico o de energía recibido."
+      },
+      {
+        "id": "celestian-insidiants-fire-3",
+        "name": "Juicio inmediato",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Dispara gratuitamente en alerta cuando un psíquico enemigo realice una acción visible."
+      },
+      {
+        "id": "celestian-insidiants-fire-4",
+        "name": "Martirio devoto",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al caer incapacitada, una Celestiana inflige 1D3 heridas mortales a un enemigo en su zona de control."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "celestian-superior",
+        "name": "Superiora Celestiana",
+        "codename": "",
+        "role": "Comandante cazabrujas de la escuadra",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/celestian-insidiants/op-01.jpg",
+        "weapons": [
+          {
+            "id": "celestian-superior-w1",
+            "name": "Pistola infernal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 2",
+              "Devastadora 3"
+            ]
+          },
+          {
+            "id": "celestian-superior-w2",
+            "name": "Lanzaestacas condenador reliquia",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Devastadora 2",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "celestian-superior-w3",
+            "name": "Maza anuladora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fervor de caza inquisitorial",
+            "description": "Canaliza la fe inquebrantable de su orden para repetir tiradas de ataque contra psíquicos y coordinar actos de fe inmediatos en el campo de batalla."
+          }
+        ],
+        "keywords": [
+          "Celestianas Insidiantes",
+          "Imperium",
+          "Comandante cazabrujas de la escuadra"
+        ]
+      },
+      {
+        "id": "celestian-reliquarius",
+        "name": "Relicario",
+        "codename": "",
+        "role": "Portadora del relicario sagrado y apoyo de fuego",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/celestian-insidiants/op-02.jpg",
+        "weapons": [
+          {
+            "id": "celestian-reliquarius-w1",
+            "name": "Arma combinada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración 1",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "celestian-reliquarius-w2",
+            "name": "Lanzaestacas condenador y pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Devastadora 1",
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "celestian-reliquarius-w3",
+            "name": "Culata y puños blindados",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Relicario de nulidad",
+            "description": "Su estandarte relicario irradia un aura de protección espiritual que refuerza la determinación de las hermanas cercanas y bloquea poderes psíquicos."
+          }
+        ],
+        "keywords": [
+          "Celestianas Insidiantes",
+          "Imperium",
+          "Portadora del relicario sagrado y apoyo de fuego"
+        ]
+      },
+      {
+        "id": "celestian-censor",
+        "name": "Censor",
+        "codename": "",
+        "role": "Purificadora espiritual con vara de admonición",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          {
+            "id": "celestian-censor-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "celestian-censor-w2",
+            "name": "Vara de admonición",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Incienso de purificación",
+            "description": "Los humos sagrados de su incensario perturban la concentración enemiga y reducen el impacto de los ataques psíquicos o heréticos cercanos."
+          }
+        ],
+        "keywords": [
+          "Celestianas Insidiantes",
+          "Imperium",
+          "Purificadora espiritual con vara de admonición"
+        ]
+      },
+      {
+        "id": "celestian-abjuror",
+        "name": "Abjuradora",
+        "codename": "",
+        "role": "Vanguardia de choque con escudo sagrado",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/celestian-insidiants/op-05.jpg",
+        "weapons": [
+          {
+            "id": "celestian-abjuror-w1",
+            "name": "Espada bendita",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "celestian-abjuror-w2",
+            "name": "Escudo praesidium protectiva",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal",
+              "Aturdidor"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Baluarte praesidium",
+            "description": "Su escudo praesidium proyecta un campo defensor que permite bloquear impactos críticos enemigos y proteger a las hermanas adyacentes."
+          }
+        ],
+        "keywords": [
+          "Celestianas Insidiantes",
+          "Imperium",
+          "Vanguardia de choque con escudo sagrado"
+        ]
+      },
+      {
+        "id": "celestian-denuncia",
+        "name": "Denuncia",
+        "codename": "",
+        "role": "Oradora de condena y supresión táctica",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/celestian-insidiants/op-07.jpg",
+        "weapons": [
+          {
+            "id": "celestian-denuncia-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "celestian-denuncia-w2",
+            "name": "Báculo de declamación",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Penetración 1"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Proclama de condena",
+            "description": "Proclama letanías acusatorias contra un objetivo visible para privarlo de cobertura y facilitar la concentración de fuego del comando."
+          }
+        ],
+        "keywords": [
+          "Celestianas Insidiantes",
+          "Imperium",
+          "Oradora de condena y supresión táctica"
+        ]
+      }
+    ]
+  },
+  "chaos-cult": {
+    "slug": "chaos-cult",
+    "teamSize": 14,
+    "archetypesEs": "Infiltración / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Mutación profana",
+        "description": "Los Devotos del Caos pueden mutar en Mutantes o Tormentos al inicio del turno o tras incapacitar enemigos."
+      },
+      {
+        "name": "Devoción fanática",
+        "description": "Mientras un Demagogo o Iconarca siga en pie, los cultistas cercanos no sufren penalizadores por Herido."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "chaos-cult-strat-1",
+        "name": "Bendición del Caos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Asciende gratuitamente a un Devoto a Mutante o a un Mutante a Tormento en la fase de estrategia."
+      },
+      {
+        "id": "chaos-cult-strat-2",
+        "name": "Frenesí de la horda",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Mutantes y Tormentos ganan +1\" a su Movimiento y Desgarradora en combate."
+      },
+      {
+        "id": "chaos-cult-fire-3",
+        "name": "Sacrificio ritual",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Incapacita a un Devoto cercano para restaurar 1D6 heridas a un Tormento o Demagogo."
+      },
+      {
+        "id": "chaos-cult-fire-4",
+        "name": "Oleada fanática",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras finalizar una activación, activa inmediatamente a un segundo cultista adyacente."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "chaos-cult-demagogue",
+        "name": "Demagogo del Culto",
+        "codename": "",
+        "role": "Profeta oscuro y líder fanático del culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/chaos-cult/op-01.jpg",
+        "weapons": [
+          {
+            "id": "chaos-cult-demagogue-w1",
+            "name": "Pistola automática del culto",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "chaos-cult-demagogue-w2",
+            "name": "Báculo diabólico",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Sermón de la disformidad",
+            "description": "Insufla fervor blasfemo a los cultistas cercanos para acelerar su mutación en combate y obligarles a luchar más allá de su resistencia natural."
+          }
+        ],
+        "keywords": [
+          "Culto del Caos",
+          "Caos",
+          "Profeta oscuro y líder fanático del culto"
+        ]
+      },
+      {
+        "id": "chaos-cult-iconarch",
+        "name": "Iconarca",
+        "codename": "",
+        "role": "Portador del icono ardiente del Caos",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/chaos-cult/op-02.jpg",
+        "weapons": [
+          {
+            "id": "chaos-cult-iconarch-w1",
+            "name": "Pistola automática del culto",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "chaos-cult-iconarch-w2",
+            "name": "Incensario ardiente",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Abrasadora",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Icono de fuego ruinoso",
+            "description": "El incensario profano que corona su estandarte debilita a los enemigos cercanos e inflige quemaduras disformes al inicio de la activación."
+          }
+        ],
+        "keywords": [
+          "Culto del Caos",
+          "Caos",
+          "Portador del icono ardiente del Caos"
+        ]
+      },
+      {
+        "id": "chaos-cult-devotee",
+        "name": "Devoto del Caos",
+        "codename": "",
+        "role": "Fanático de horda y carne de cañón mutante",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/chaos-cult/op-03.jpg",
+        "weapons": [
+          {
+            "id": "chaos-cult-devotee-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "chaos-cult-devotee-w2",
+            "name": "Arma cuerpo a cuerpo tosca",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mutación impía",
+            "description": "Al causar bajas o sobrevivir al combate puede sucumbir a la bendición oscura, mutando progresivamente en una forma más letal y resistente."
+          }
+        ],
+        "keywords": [
+          "Culto del Caos",
+          "Caos",
+          "Fanático de horda y carne de cañón mutante"
+        ]
+      },
+      {
+        "id": "chaos-cult-blessed-blade",
+        "name": "Hoja Bendita",
+        "codename": "",
+        "role": "Dualista fanático con espada maldita",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/chaos-cult/op-07.jpg",
+        "weapons": [
+          {
+            "id": "chaos-cult-blessed-blade-w1",
+            "name": "Hoja de comunión",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Comunión sanguinaria",
+            "description": "Su vínculo con la hoja comunal absorbe la vitalidad de sus víctimas y le permite interceptar golpes en cuerpo a cuerpo con agilidad antinatural."
+          }
+        ],
+        "keywords": [
+          "Culto del Caos",
+          "Caos",
+          "Dualista fanático con espada maldita"
+        ]
+      },
+      {
+        "id": "chaos-cult-mindwitch",
+        "name": "Bruja Mental",
+        "codename": "",
+        "role": "Psíquica canalizadora de maleficios disformes",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/chaos-cult/op-09.jpg",
+        "weapons": [
+          {
+            "id": "chaos-cult-mindwitch-w1",
+            "name": "Descarga psíquica disforme",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Saturación",
+              "Devastadora 2",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "chaos-cult-mindwitch-w2",
+            "name": "Daga ritual",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Maleficio mental",
+            "description": "Proyecta tormentos telepáticos que confunden los sentidos del enemigo, restando acciones o infligiendo daño directo a través de la cobertura."
+          }
+        ],
+        "keywords": [
+          "Culto del Caos",
+          "Caos",
+          "Psíquica canalizadora de maleficios disformes"
+        ]
+      }
+    ]
+  },
+  "corsair-voidscarred": {
+    "slug": "corsair-voidscarred",
+    "teamSize": 9,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Saqueadores Ágiles",
+        "description": "Cada Corsario puede realizar una acción gratuita de Correr una vez por activación."
+      },
+      {
+        "name": "Arrogancia Aeldari",
+        "description": "Al combatir o disparar desde terreno elevado, repiten un dado de ataque fallido."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "corsair-voidscarred-strat-1",
+        "name": "Asalto relámpago",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Durante el primer punto de inflexión, todos los Corsarios suman +1\" a su Movimiento."
+      },
+      {
+        "id": "corsair-voidscarred-strat-2",
+        "name": "Disparo oportunista",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus pistolas y rifles shuriken ganan Equilibrado al disparar a 6\" o menos."
+      },
+      {
+        "id": "corsair-voidscarred-fire-3",
+        "name": "Evasión acrobática",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Retrocede hasta 3\" gratis tras recibir un disparo sin quedar en zona de control enemiga."
+      },
+      {
+        "id": "corsair-voidscarred-fire-4",
+        "name": "Botín reclamado",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Recoge un marcador o ejecuta una acción de misión sin gastar PA tras eliminar a un defensor."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "corsair-felarch",
+        "name": "Felarca",
+        "codename": "",
+        "role": "Capitán corsario y estratega pirata",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-01.jpg",
+        "weapons": [
+          {
+            "id": "corsair-felarch-w1",
+            "name": "Disruptor neuronal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "corsair-felarch-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "corsair-felarch-w3",
+            "name": "Rifle shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Incursor implacable",
+            "description": "Coordina incursiones relámpago permitiendo que un aliado cercano actúe inmediatamente tras su activación mediante señas tácticas corsarias."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Capitán corsario y estratega pirata"
+        ]
+      },
+      {
+        "id": "corsair-fate-dealer",
+        "name": "Tejedor del Destino",
+        "codename": "",
+        "role": "Francotirador sigiloso de larga distancia",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-02.jpg",
+        "weapons": [
+          {
+            "id": "corsair-fate-dealer-w1",
+            "name": "Rifle largo de explorador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "corsair-fate-dealer-w2",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Acechante fantasmal",
+            "description": "Su capa camaleónica y puntería aeldari le permiten disparar desde ocultación sin delatar su posición en la primera ronda."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Francotirador sigiloso de larga distancia"
+        ]
+      },
+      {
+        "id": "corsair-shade-runner",
+        "name": "Corredor Umbrío",
+        "codename": "",
+        "role": "Asesino acrobático con teletransportador de distorsión",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-03.jpg",
+        "weapons": [
+          {
+            "id": "corsair-shade-runner-w1",
+            "name": "Cuchillos arrojadizos",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Silenciosa",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-shade-runner-w2",
+            "name": "Hojas hekatarii",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Implacable"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Salto entre sombras",
+            "description": "Utiliza un arnés de salto dimensional para atravesar muros y volar sobre terreno elevado durante cargas o repliegues rápidos."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Asesino acrobático con teletransportador de distorsión"
+        ]
+      },
+      {
+        "id": "corsair-gunner",
+        "name": "Artillero Corsario",
+        "codename": "",
+        "role": "Especialista en armamento antiblindaje y lacerador",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-07.jpg",
+        "weapons": [
+          {
+            "id": "corsair-gunner-w1",
+            "name": "Desintegrador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "corsair-gunner-w2",
+            "name": "Desgarrador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Ráfaga 2\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-gunner-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Flanqueo quirúrgico",
+            "description": "Aprovecha la movilidad corsaria para flanquear vehículos o infantería pesada y abrir brechas con descargas de energía oscura."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Especialista en armamento antiblindaje y lacerador"
+        ]
+      },
+      {
+        "id": "corsair-kurnite-hunter",
+        "name": "Cazador Kurnita",
+        "codename": "",
+        "role": "Explorador cetrero con halcón Faolchú",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-09.jpg",
+        "weapons": [
+          {
+            "id": "corsair-kurnite-hunter-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-kurnite-hunter-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "corsair-kurnite-hunter-w3",
+            "name": "Ataque del Faolchú",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación",
+              "Silenciosa"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ojo del Faolchú",
+            "description": "Envía a su halcón psíquico Faolchú a marcar objetivos ocultos tras cobertura, anulando su sigilo ante el fuego aliado."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Explorador cetrero con halcón Faolchú"
+        ]
+      },
+      {
+        "id": "corsair-kurnathi",
+        "name": "Kurnathi",
+        "codename": "",
+        "role": "Duelista maestro de combate cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-10.jpg",
+        "weapons": [
+          {
+            "id": "corsair-kurnathi-w1",
+            "name": "Armas de energía dobles",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Implacable"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Danza de las dos hojas",
+            "description": "Combate con dos hojas de energía en perfecta sincronía, permitiéndole parar golpes mortales y contraatacar en el mismo intercambio."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Duelista maestro de combate cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "corsair-soul-weaver",
+        "name": "Tejealmas",
+        "codename": "",
+        "role": "Místico sanador de piedras espirituales",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-11.jpg",
+        "weapons": [
+          {
+            "id": "corsair-soul-weaver-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-soul-weaver-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tejido de piedra espiritual",
+            "description": "Recoge la energía anímica de caídos para sanar heridas de los corsarios cercanos o concederles un punto de acción adicional."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Místico sanador de piedras espirituales"
+        ]
+      },
+      {
+        "id": "corsair-way-seeker",
+        "name": "Buscacaminos",
+        "codename": "",
+        "role": "Psíquico navegante del vacío",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-14.jpg",
+        "weapons": [
+          {
+            "id": "corsair-way-seeker-w1",
+            "name": "Descarga rúnica",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Saturación",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "corsair-way-seeker-w2",
+            "name": "Báculo brujo",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Senda del vacío",
+            "description": "Teje runas protectoras alrededor de sus compañeros para desviar disparos entrantes o teleportar a un aliado fuera de peligro."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcavacío",
+          "Xenos",
+          "Psíquico navegante del vacío"
+        ]
+      }
+    ]
+  },
+  "death-korps": {
+    "slug": "death-korps",
+    "teamSize": 14,
+    "archetypesEs": "Seguridad / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Órdenes de Guardia",
+        "description": "El Sargento Vigía emite una orden regimental por turno a todo el comando en alcance (Puntería, Movimiento, Bayoneta o Cobertura)."
+      },
+      {
+        "name": "Estoicismo de Krieg",
+        "description": "Los soldados del Korps pueden activar habilidades y combatir incluso tras sufrir bajas masivas."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "death-korps-strat-1",
+        "name": "¡Fijen bayonetas!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todas las armas cuerpo a cuerpo del comando ganan Equilibrado y +1 al daño normal tras Cargar."
+      },
+      {
+        "id": "death-korps-strat-2",
+        "name": "¡Caven trincheras!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los soldados con orden de Ocultarse retienen automáticamente un dado de defensa adicional en cobertura."
+      },
+      {
+        "id": "death-korps-fire-3",
+        "name": "En la vida, vergüenza",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un soldado incapacitado realiza inmediatamente un disparo o golpe gratuito antes de ser retirado."
+      },
+      {
+        "id": "death-korps-fire-4",
+        "name": "Fuego de artillería coordinado",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Otorga Saturación a los ataques contra un enemigo marcado por tu Observador."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "death-korps-watchmaster",
+        "name": "Sargento Vigía",
+        "codename": "",
+        "role": "Oficial de mando de trinchera del regimiento",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-01.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-watchmaster-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "death-korps-watchmaster-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Órdenes del regimiento",
+            "description": "Emite órdenes de guardia imperial por radio táctica para mejorar la puntería, el movimiento o la disciplina de todo el comando cercano."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Oficial de mando de trinchera del regimiento"
+        ]
+      },
+      {
+        "id": "death-korps-bruiser",
+        "name": "Camorrista",
+        "codename": "",
+        "role": "Soldado de asalto en combate cerrado de trinchera",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-02.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-bruiser-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-bruiser-w2",
+            "name": "Porra de trinchera",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Veterano de trinchera",
+            "description": "Entrenado en asaltos brutales cuerpo a cuerpo, ignora la primera herida sufrida en combate cerrado y aturde con su porra reforzada."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Soldado de asalto en combate cerrado de trinchera"
+        ]
+      },
+      {
+        "id": "death-korps-confidant",
+        "name": "Confidente",
+        "codename": "",
+        "role": "Suboficial de disciplina y enlace de mando",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-03.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-confidant-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "death-korps-confidant-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Segundo al mando",
+            "description": "Mantiene la cohesión de la escuadra bajo fuego intenso y puede activar de inmediato a un soldado aliado tras finalizar su turno."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Suboficial de disciplina y enlace de mando"
+        ]
+      },
+      {
+        "id": "death-korps-medic",
+        "name": "Médico",
+        "codename": "",
+        "role": "Sanitario de campaña bajo fuego enemigo",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-04.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-medic-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-medic-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Primeros auxilios de campaña",
+            "description": "Puede estabilizar a un operador aliado incapacitado cercano antes de que sea retirado del tablero y administrar estimulantes curativos."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Sanitario de campaña bajo fuego enemigo"
+        ]
+      },
+      {
+        "id": "death-korps-sapper",
+        "name": "Zapador",
+        "codename": "",
+        "role": "Especialista en demoliciones y cargas remotas",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-05.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-sapper-w1",
+            "name": "Detonador remoto (Mina de trinchera)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Área 2\"",
+              "Penetración 1",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "death-korps-sapper-w2",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-sapper-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Carga de demolición remota",
+            "description": "Coloca una mina de demolición oculta en el terreno y la detona a distancia cuando los enemigos se acercan al objetivo."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Especialista en demoliciones y cargas remotas"
+        ]
+      },
+      {
+        "id": "death-korps-sniper",
+        "name": "Francotirador",
+        "codename": "",
+        "role": "Tirador selecto de largo alcance",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-06.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-sniper-w1",
+            "name": "Rifle largo láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "death-korps-sniper-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disparo desde ocultación",
+            "description": "Dispara con mira óptica desde posición oculta, manteniendo el sigilo mientras elimina oficiales y especialistas clave enemigos."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Tirador selecto de largo alcance"
+        ]
+      },
+      {
+        "id": "death-korps-gunner",
+        "name": "Artillero de Krieg",
+        "codename": "",
+        "role": "Operador de arma especial antiblindaje o asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          {
+            "id": "death-korps-gunner-w1",
+            "name": "Rifle de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 2",
+              "Devastadora 3"
+            ]
+          },
+          {
+            "id": "death-korps-gunner-w2",
+            "name": "Rifle de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "death-korps-gunner-w3",
+            "name": "Lanzagranadas (Perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "death-korps-gunner-w4",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego de saturación especial",
+            "description": "Aporta potencia de fuego pesada contra objetivos blindados o agrupados mediante fusiles de fusión, plasma, lanzallamas o lanzagranadas."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Operador de arma especial antiblindaje o asalto"
+        ]
+      },
+      {
+        "id": "death-korps-trooper",
+        "name": "Soldado",
+        "codename": "",
+        "role": "Infantería de línea disciplinada de Krieg",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-18.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-trooper-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-trooper-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación en formación",
+            "description": "Entrenado para morir cumpliendo el deber, puede coordinar su activación junto a otro soldado cercano para asegurar posiciones."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Infantería de línea disciplinada de Krieg"
+        ]
+      }
+    ]
+  },
+  "elucidian-starstriders": {
+    "slug": "elucidian-starstriders",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Seguridad",
+    "factionRules": [
+      {
+        "name": "Apoyo Orbital",
+        "description": "La Comerciante Independiente puede solicitar bombardeos láser, descargas guiadas o apoyo médico desde la nave."
+      },
+      {
+        "name": "Séquito de élite",
+        "description": "El séquito combina especialistas navales, asesina del Culto de la Muerte y soldados Voidsmen con cobertura mutua."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "elucidian-starstriders-strat-1",
+        "name": "Patente de Corso",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Gana +1 PM adicional o repite tu tirada de iniciativa gracias a la red de sensores orbitales."
+      },
+      {
+        "id": "elucidian-starstriders-strat-2",
+        "name": "Disciplina de abordaje",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas de los Voidsmen ganan Equilibrado al disparar a objetivos a 6\" o menos."
+      },
+      {
+        "id": "elucidian-starstriders-fire-3",
+        "name": "Salva orbital de precisión",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Dispara con el apoyo orbital ignorando cobertura ligera contra un blanco visible para Elucia."
+      },
+      {
+        "id": "elucidian-starstriders-fire-4",
+        "name": "Intercepción letal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "La Asesina del Culto de la Muerte golpea primero incluso cuando el enemigo inició el combate."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "elucia-vhane",
+        "name": "Elucia Vhane",
+        "codename": "",
+        "role": "Comerciante Independiente y líder del comando",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-01.jpg",
+        "weapons": [
+          {
+            "id": "elucia-vhane-w1",
+            "name": "Pistola reliquia heredada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "elucia-vhane-w2",
+            "name": "Bastón estoque monomolecular",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Patente de Corso",
+            "description": "Una vez por turno, puede otorgar +1 LPA a un aliado visible a 6 pulgadas o solicitar fuego de apoyo orbital."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Comerciante Independiente y líder del comando"
+        ]
+      },
+      {
+        "id": "canid",
+        "name": "Cánido",
+        "codename": "",
+        "role": "Bestia cibernética de escolta y rastreo",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-02.jpg",
+        "weapons": [
+          {
+            "id": "canid-w1",
+            "name": "Fauces cibernéticas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bestia Guardiana",
+            "description": "Ignora las penalizaciones por heridas al moverse y obtiene ventaja al combatir contra enemigos trabados con un aliado."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Bestia cibernética de escolta y rastreo"
+        ]
+      },
+      {
+        "id": "death-cult-executioner",
+        "name": "Verdugo del Culto de la Muerte",
+        "codename": "",
+        "role": "Asesina especialista en combate cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-03.jpg",
+        "weapons": [
+          {
+            "id": "death-cult-executioner-w1",
+            "name": "Máscara de dardos",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Silenciosa",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "death-cult-executioner-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Reflejos del Culto de la Muerte",
+            "description": "En combate cuerpo a cuerpo puede parar el primer impacto enemigo de forma automática gracias a su entrenamiento marcial."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Asesina especialista en combate cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "lectro-maester",
+        "name": "Lectro-Maestre",
+        "codename": "",
+        "role": "Tecnosacerdote de soporte electromagnético",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-04.jpg",
+        "weapons": [
+          {
+            "id": "lectro-maester-w1",
+            "name": "Pistola voltaica",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Choque"
+            ]
+          },
+          {
+            "id": "lectro-maester-w2",
+            "name": "Puño mecánico",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Campo Voltaico",
+            "description": "Puede emitir pulsos voltaicos que reducen la defensa de enemigos cercanos o recargar sistemas aliados."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Tecnosacerdote de soporte electromagnético"
+        ]
+      },
+      {
+        "id": "rejuvenat-adept",
+        "name": "Adepta Rejuvenat",
+        "codename": "",
+        "role": "Médica de campo y especialista en sueros",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-05.jpg",
+        "weapons": [
+          {
+            "id": "rejuvenat-adept-w1",
+            "name": "Pistola láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "rejuvenat-adept-w2",
+            "name": "Garra bisturí",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Sueros Rejuvenecedores",
+            "description": "Puede curar heridas a un agente aliado a 2 pulgadas y evitar su primera incapacitación durante la batalla."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Médica de campo y especialista en sueros"
+        ]
+      },
+      {
+        "id": "voidmaster",
+        "name": "Maestro del Vacío",
+        "codename": "",
+        "role": "Suboficial táctico y veterano de abordaje",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-06.jpg",
+        "weapons": [
+          {
+            "id": "voidmaster-w1",
+            "name": "Escopeta artesanal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "voidmaster-w2",
+            "name": "Pistola láser reliquia",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "voidmaster-w3",
+            "name": "Culata de arma",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disciplina de Cubierta",
+            "description": "Permite repetir resultados de 1 al disparar a los navegantes del vacío amigos situados a 3 pulgadas."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Suboficial táctico y veterano de abordaje"
+        ]
+      },
+      {
+        "id": "voidsman",
+        "name": "Navegante del Vacío",
+        "codename": "",
+        "role": "Soldado de línea de la flota corsaria",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/elucidian-starstriders/op-07.jpg",
+        "weapons": [
+          {
+            "id": "voidsman-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "voidsman-w2",
+            "name": "Cañón rotor",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "voidsman-w3",
+            "name": "Culata de rifle",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Salva Coordinada",
+            "description": "Obtiene precisión adicional al disparar contra objetivos marcados previamente por oficiales del comando."
+          }
+        ],
+        "keywords": [
+          "Corsarios Estelares Elucidianos",
+          "Imperium",
+          "Soldado de línea de la flota corsaria"
+        ]
+      }
+    ]
+  },
+  "exaction-squad": {
+    "slug": "exaction-squad",
+    "teamSize": 11,
+    "archetypesEs": "Seguridad / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Lex Imperialis",
+        "description": "Pueden disparar contra combates trabados con un aliado Arbites sin riesgo de herir al compañero cuando el blanco está arrestado."
+      },
+      {
+        "name": "Arresto y coerción",
+        "description": "Los escudos antidisturbios y porras de choque aturden e inmovilizan objetivos clave."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "exaction-squad-strat-1",
+        "name": "Orden de ejecución",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Marca un objetivo enemigo como prioritario; tus Arbites ganan Incesante al dispararle o combatirle."
+      },
+      {
+        "id": "exaction-squad-strat-2",
+        "name": "Muro de escudos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los agentes con escudo de asalto mejoran su salvación en +1 frente a disparos frontales."
+      },
+      {
+        "id": "exaction-squad-fire-3",
+        "name": "Fuego de contención",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Dispara con una escopeta de combate contra un enemigo que acabe de terminar un movimiento a 6\"."
+      },
+      {
+        "id": "exaction-squad-fire-4",
+        "name": "¡En nombre de la Lex!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Impide que un enemigo en zona de control de un Arbites realice la acción de Retroceder."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "proctor-exactant",
+        "name": "Proctor-Exactante",
+        "codename": "",
+        "role": "Comandante del escuadrón del Adeptus Arbites",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-01.jpg",
+        "weapons": [
+          {
+            "id": "proctor-exactant-w1",
+            "name": "Escopeta de combate",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "proctor-exactant-w2",
+            "name": "Pistola de perdigones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "proctor-exactant-w3",
+            "name": "Maza dominadora y escudo de asalto",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Dictamen de la Lex Imperialis",
+            "description": "Puede emitir órdenes de arresto prioritario que otorgan bonificaciones de impacto contra un objetivo marcado."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Comandante del escuadrón del Adeptus Arbites"
+        ]
+      },
+      {
+        "id": "castigator",
+        "name": "Castigador",
+        "codename": "",
+        "role": "Especialista en contención y castigo cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-04.jpg",
+        "weapons": [
+          {
+            "id": "castigator-w1",
+            "name": "Escopeta de combate",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "castigator-w2",
+            "name": "Maza excruciadora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Sentencia Implorable",
+            "description": "Puede impedir que los enemigos trabados en combate cuerpo a cuerpo se retiren fácilmente de su alcance."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Especialista en contención y castigo cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "chirurgant",
+        "name": "Cirujante",
+        "codename": "",
+        "role": "Médico táctico de interrogatorio y campo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-05.jpg",
+        "weapons": [
+          {
+            "id": "chirurgant-w1",
+            "name": "Escopeta de combate",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "chirurgant-w2",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Narthecium de Campo",
+            "description": "Puede restaurar heridas a agentes aliados cercanos y estabilizar a operadores caídos en combate."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Médico táctico de interrogatorio y campo"
+        ]
+      },
+      {
+        "id": "malocator",
+        "name": "Malocator",
+        "codename": "",
+        "role": "Operador de auspex y rastreo forense",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-06.jpg",
+        "weapons": [
+          {
+            "id": "malocator-w1",
+            "name": "Pistola de perdigones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "malocator-w2",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Auspex Veriscant",
+            "description": "Puede escanear agentes enemigos visibles para eliminar sus beneficios de cobertura ante los disparos aliados."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Operador de auspex y rastreo forense"
+        ]
+      },
+      {
+        "id": "marksman",
+        "name": "Tirador",
+        "codename": "",
+        "role": "Francotirador de munición guiada ejecutora",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-07.jpg",
+        "weapons": [
+          {
+            "id": "marksman-w1",
+            "name": "Escopeta ejecutora",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "marksman-w2",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disparo de Ejecución",
+            "description": "Si no se ha movido durante su activación, sus disparos ignoran cobertura ligera y ganan precisión letal."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Francotirador de munición guiada ejecutora"
+        ]
+      },
+      {
+        "id": "gunner",
+        "name": "Artillero de Exacción",
+        "codename": "",
+        "role": "Especialista en armamento pesado y control de masas",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-09.jpg",
+        "weapons": [
+          {
+            "id": "gunner-w1",
+            "name": "Lanzagranadas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "gunner-w2",
+            "name": "Lanzarredes",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Choque"
+            ]
+          },
+          {
+            "id": "gunner-w3",
+            "name": "Ametralladora pesada",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "gunner-w4",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Supresión de Disturbios",
+            "description": "Puede saturar posiciones enemigas con granadas, redes inmovilizadoras o fuego pesado sostenido."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Especialista en armamento pesado y control de masas"
+        ]
+      },
+      {
+        "id": "subductor",
+        "name": "Subductor",
+        "codename": "",
+        "role": "Infantería pesada de choque con escudo antidisturbios",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-14.jpg",
+        "weapons": [
+          {
+            "id": "subductor-w1",
+            "name": "Pistola de perdigones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "subductor-w2",
+            "name": "Maza de choque y escudo de asalto",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Muro de Escudos",
+            "description": "Su escudo de asalto mejora la salvación y permite absorber impactos críticos en combate cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Infantería pesada de choque con escudo antidisturbios"
+        ]
+      },
+      {
+        "id": "vigilant",
+        "name": "Vigilante",
+        "codename": "",
+        "role": "Árbitro de asalto estándar con escopeta de combate",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-15.jpg",
+        "weapons": [
+          {
+            "id": "vigilant-w1",
+            "name": "Escopeta de combate",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "vigilant-w2",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego de Contención",
+            "description": "Puede disparar a quemarropa incluso cuando los enemigos intentan acercarse a posiciones defendidas."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Árbitro de asalto estándar con escopeta de combate"
+        ]
+      }
+    ]
+  },
+  "exodite-dragon-masters": {
+    "slug": "exodite-dragon-masters",
+    "teamSize": 5,
+    "archetypesEs": "Reconocimiento / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Vínculo Dracónico",
+        "description": "Los Maestros Dragón y sus Drakolitas comparten conciencia de caza para coordinar cargas y emboscadas."
+      },
+      {
+        "name": "Senda de los Mundos Vírgenes",
+        "description": "Ignoran terreno difícil y obtienen bonificación de cobertura en escenografía natural o ruinas."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "exodite-dragon-masters-strat-1",
+        "name": "Cacería ancestral",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus Drakolitas y cazadores suman +1\" a Cargar durante el punto de inflexión."
+      },
+      {
+        "id": "exodite-dragon-masters-strat-2",
+        "name": "Escamas refractarias",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Empeora en 1 la Penetración de las armas a distancia que impacten contra tus Drakolitas."
+      },
+      {
+        "id": "exodite-dragon-masters-fire-3",
+        "name": "Asalto coordinado",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras cargar un Maestro Dragón, su Drakolita adyacente puede cargar gratis al mismo objetivo."
+      },
+      {
+        "id": "exodite-dragon-masters-fire-4",
+        "name": "Emboscada entre frondas",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cambia la orden de un Exodita de Ocultarse a Trabarse al inicio de un disparo oportuno."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "clanblade",
+        "name": "Espada del Clan",
+        "codename": "",
+        "role": "Campeón exodita y líder montado en dragón",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 14,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/exodite-dragon-masters/op-01.jpg",
+        "weapons": [
+          {
+            "id": "clanblade-w1",
+            "name": "Carabina solar",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "clanblade-w2",
+            "name": "Espadas lunares",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Furia del Jinete del Clan",
+            "description": "Al cargar montado en su dragón, obtiene dados de ataque adicionales y puede ejecutar órdenes tácticas para el clan."
+          }
+        ],
+        "keywords": [
+          "Maestros Dragón Exoditas",
+          "Xenos",
+          "Campeón exodita y líder montado en dragón"
+        ]
+      },
+      {
+        "id": "stonesinger",
+        "name": "Cantor de Piedras",
+        "codename": "",
+        "role": "Vidente y cantor espiritual montado del Espíritu Mundial",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/exodite-dragon-masters/op-02.jpg",
+        "weapons": [
+          {
+            "id": "stonesinger-w1",
+            "name": "Carabina solar",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "stonesinger-w2",
+            "name": "Báculo de piedra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Canto del Espíritu Mundial",
+            "description": "Canaliza energías psíquicas del Espíritu Mundial para proteger a sus compañeros o desatar descargas arcanas."
+          }
+        ],
+        "keywords": [
+          "Maestros Dragón Exoditas",
+          "Xenos",
+          "Vidente y cantor espiritual montado del Espíritu Mundial"
+        ]
+      },
+      {
+        "id": "leystalker",
+        "name": "Acechador de Líneas Ley",
+        "codename": "",
+        "role": "Batidor tirador de precisión sobre montura dracónica",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/exodite-dragon-masters/op-03.jpg",
+        "weapons": [
+          {
+            "id": "leystalker-w1",
+            "name": "Rifle largo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "leystalker-w2",
+            "name": "Hoja de caza",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Rastreador de Líneas Ley",
+            "description": "Puede disparar desde ocultación manteniendo cobertura y reubicarse rápidamente por las líneas ley del terreno."
+          }
+        ],
+        "keywords": [
+          "Maestros Dragón Exoditas",
+          "Xenos",
+          "Batidor tirador de precisión sobre montura dracónica"
+        ]
+      },
+      {
+        "id": "drakolithe",
+        "name": "Drakolito",
+        "codename": "",
+        "role": "Bestia dracónica depredadora de manada",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/exodite-dragon-masters/op-04.jpg",
+        "weapons": [
+          {
+            "id": "drakolithe-w1",
+            "name": "Fauces y garras dracónicas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Instinto Depredador",
+            "description": "Se mueve con agilidad por terreno abrupto y gana bonificaciones al cazar presas heridas por los jinetes."
+          }
+        ],
+        "keywords": [
+          "Maestros Dragón Exoditas",
+          "Xenos",
+          "Bestia dracónica depredadora de manada"
+        ]
+      }
+    ]
+  },
+  "farstalker-kinband": {
+    "slug": "farstalker-kinband",
+    "teamSize": 12,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Bribones y Mercenarios",
+        "description": "Los Kroot aprovechan cobertura ligera para ocultar su avance y obtienen +1 dado de defensa adicional tras terreno."
+      },
+      {
+        "name": "Contrato de Caza",
+        "description": "El Corredor de Bajas designa una presa prioritaria para otorgar repeticiones y bonificaciones al comando."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "farstalker-kinband-strat-1",
+        "name": "Paso furtivo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todos los agentes Kroot pueden realizar una acción de Reposicionar gratuita de hasta 3\" al inicio del turno."
+      },
+      {
+        "id": "farstalker-kinband-strat-2",
+        "name": "Frenesí carroñero",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al incapacitar a un enemigo en combate, el Kroot recupera 1D3 heridas y gana Equilibrado."
+      },
+      {
+        "id": "farstalker-kinband-fire-3",
+        "name": "Trampa de caza",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Detén el movimiento de carga de un rival a 3\" mediante disparo defensivo o bola de caza."
+      },
+      {
+        "id": "farstalker-kinband-fire-4",
+        "name": "Cazador en las sombras",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Conserva automáticamente un crítico en defensa cuando disparan contra un Kroot en cobertura."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "kill-broker",
+        "name": "Corredor de Bajas",
+        "codename": "",
+        "role": "Líder mercenario y estratega de la estirpe kroot",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/farstalker-kinband/op-01.jpg",
+        "weapons": [
+          {
+            "id": "kill-broker-w1",
+            "name": "Arma de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "kill-broker-w2",
+            "name": "Hoja ritual",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Llamada a la Caza",
+            "description": "Designa presas prioritarias al inicio del turno para que todo el comando repita tiradas contra ellas."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Líder mercenario y estratega de la estirpe kroot"
+        ]
+      },
+      {
+        "id": "bow-hunter",
+        "name": "Cazador con Arco",
+        "codename": "",
+        "role": "Arquero especialista en munición energética y perforante",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-02.jpg",
+        "weapons": [
+          {
+            "id": "bow-hunter-w1",
+            "name": "Arco acelerador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "bow-hunter-w2",
+            "name": "Hoja kroot",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Flechas Aceleradoras",
+            "description": "Puede alternar entre flechas energéticas perforantes y proyectiles electrificados que aturden al objetivo."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Arquero especialista en munición energética y perforante"
+        ]
+      },
+      {
+        "id": "cut-skin",
+        "name": "Desollador",
+        "codename": "",
+        "role": "Asaltante salvaje especialista en combate cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-04.jpg",
+        "weapons": [
+          {
+            "id": "cut-skin-w1",
+            "name": "Hojas de Desollador",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frenesí Sangriento",
+            "description": "Puede combatir dos veces seguidas en el mismo asalto si logra incapacitar o herir gravemente a su presa."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Asaltante salvaje especialista en combate cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "hound",
+        "name": "Sabueso Kroot",
+        "codename": "",
+        "role": "Bestia de presa rápida para flanqueo y acoso",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-05.jpg",
+        "weapons": [
+          {
+            "id": "hound-w1",
+            "name": "Fauces voraces",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Rastreador Ágil",
+            "description": "Puede cargar desde ocultación e interceptar enemigos que intenten avanzar hacia los tiradores aliados."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Bestia de presa rápida para flanqueo y acoso"
+        ]
+      },
+      {
+        "id": "long-sight",
+        "name": "Vista Larga",
+        "codename": "",
+        "role": "Francotirador de largo alcance y explorador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-06.jpg",
+        "weapons": [
+          {
+            "id": "long-sight-w1",
+            "name": "Rifle de caza kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "long-sight-w2",
+            "name": "Hoja kroot",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ojo de Halcón Kroot",
+            "description": "Puede marcar objetivos visibles para mejorar la precisión de sus propios disparos desde posición oculta."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Francotirador de largo alcance y explorador"
+        ]
+      },
+      {
+        "id": "pistolier",
+        "name": "Pistolero",
+        "codename": "",
+        "role": "Duelista de corto alcance con armas dobles",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-07.jpg",
+        "weapons": [
+          {
+            "id": "pistolier-w1",
+            "name": "Pistolas kroot gemelas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "pistolier-w2",
+            "name": "Hoja kroot",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Desenfunde Rápido",
+            "description": "Puede disparar en reacción inmediata cuando un enemigo entra en su línea de visión cercana."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Duelista de corto alcance con armas dobles"
+        ]
+      },
+      {
+        "id": "heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Especialista en armamento exótico de apoyo pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-11.jpg",
+        "weapons": [
+          {
+            "id": "heavy-gunner-w1",
+            "name": "Tribalesta londaxi",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración 1",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w2",
+            "name": "Desollador dvorgita",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w3",
+            "name": "Hoja",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Arsenal Mercenario",
+            "description": "Porta armamento alienígena capaz de perforar blindajes pesados o desatar ráfagas de proyectiles de energía."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Especialista en armamento exótico de apoyo pesado"
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Guerrero Kroot",
+        "codename": "",
+        "role": "Infantería versátil de la partida de caza",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-13.jpg",
+        "weapons": [
+          {
+            "id": "warrior-w1",
+            "name": "Rifle kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "warrior-w2",
+            "name": "Escopeta de dispersión kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "warrior-w3",
+            "name": "Hoja",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Camuflaje de Selva",
+            "description": "Aprovecha el terreno y las coberturas con soltura para avanzar sin exponerse al fuego enemigo."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Infantería versátil de la partida de caza"
+        ]
+      }
+    ]
+  },
+  "fellgor-ravagers": {
+    "slug": "fellgor-ravagers",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Frenesí Bestial",
+        "description": "Cuando un Fellgor va a quedar incapacitado, entra en Frenesí hasta el final de su siguiente activación antes de caer."
+      },
+      {
+        "name": "Furia de la manada",
+        "description": "En combate cuerpo a cuerpo, las armas de los Hombres Bestia ganan Incesante al cargar."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "fellgor-ravagers-strat-1",
+        "name": "Estampida salvaje",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus Fellgor pueden mover +1\" adicional al realizar Cargar o Reposicionar hacia el enemigo."
+      },
+      {
+        "id": "fellgor-ravagers-strat-2",
+        "name": "Piel curtida en la Disformidad",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Ignora el primer punto de daño sufrido por cada Fellgor en cada secuencia de disparo."
+      },
+      {
+        "id": "fellgor-ravagers-fire-3",
+        "name": "Golpe de furia",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Fellgor en Frenesí realiza un ataque gratuito de Combatir antes de ser retirado del tablero."
+      },
+      {
+        "id": "fellgor-ravagers-fire-4",
+        "name": "Bramido atronador",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Reduce en 1 el LPA de todos los enemigos dentro de 3\" de tu Cuernohierro o Chamán."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "ironhorn",
+        "name": "Cuernohierro",
+        "codename": "",
+        "role": "Alfa bestial y líder de la manada saqueadora",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          {
+            "id": "ironhorn-w1",
+            "name": "Pistola corrupta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "ironhorn-w2",
+            "name": "Espada sierra corrupta",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Desgarradora",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frenesí del Alfa",
+            "description": "Cuando queda incapacitado, entra en frenesí y puede realizar una acción adicional antes de caer."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Alfa bestial y líder de la manada saqueadora"
+        ]
+      },
+      {
+        "id": "deathknell",
+        "name": "Tañido Mortal",
+        "codename": "",
+        "role": "Portador del gong de guerra y protector de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-03.jpg",
+        "weapons": [
+          {
+            "id": "deathknell-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "deathknell-w2",
+            "name": "Garrote",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Gong de Guerra",
+            "description": "El tañido de su gong de guerra reduce el daño recibido por los aliados cercanos frente a disparos enemigos."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Portador del gong de guerra y protector de la manada"
+        ]
+      },
+      {
+        "id": "fluxbray",
+        "name": "Bramido Múltiple",
+        "codename": "",
+        "role": "Mutante de múltiples brazos especialista en asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-04.jpg",
+        "weapons": [
+          {
+            "id": "fluxbray-w1",
+            "name": "Hendedoras triples",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Torbellino de Cuchillas",
+            "description": "Sus múltiples brazos armados con cuchillas le permiten lanzar ataques cuerpo a cuerpo implacables."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Mutante de múltiples brazos especialista en asalto"
+        ]
+      },
+      {
+        "id": "gnarlscar",
+        "name": "Cicatriznudosa",
+        "codename": "",
+        "role": "Luchador brutal equipado con puño biónico de choque",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-05.jpg",
+        "weapons": [
+          {
+            "id": "gnarlscar-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "gnarlscar-w2",
+            "name": "Puño biónico",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Impacto Biónico",
+            "description": "Su puño biónico puede destruir armaduras pesadas y aturdir a los rivales con golpes demoledores."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Luchador brutal equipado con puño biónico de choque"
+        ]
+      },
+      {
+        "id": "gorehorn",
+        "name": "Cuernasangre",
+        "codename": "",
+        "role": "Ejecutor campeón con gran hacha hendecraneos",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-06.jpg",
+        "weapons": [
+          {
+            "id": "gorehorn-w1",
+            "name": "Hacha hendecráneos",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Letal 5+",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Sed de Sangre",
+            "description": "Al incapacitar a un enemigo en combate cuerpo a cuerpo recupera vitalidad e infunde furia en la manada."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Ejecutor campeón con gran hacha hendecraneos"
+        ]
+      },
+      {
+        "id": "shaman",
+        "name": "Chamán",
+        "codename": "",
+        "role": "Hechicero tribal del Caos y guía espiritual",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-09.jpg",
+        "weapons": [
+          {
+            "id": "shaman-w1",
+            "name": "Báculo bramido",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ritos del Rebaño",
+            "description": "Invoca miasmas disformes para proteger a los hombres bestia cercanos o lanzar maldiciones psíquicas."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Hechicero tribal del Caos y guía espiritual"
+        ]
+      },
+      {
+        "id": "toxhorn",
+        "name": "Cuerno Tóxico",
+        "codename": "",
+        "role": "Especialista en armas químicas y bombas pestilentes",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-10.jpg",
+        "weapons": [
+          {
+            "id": "toxhorn-w1",
+            "name": "Bomba pestilente",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Área 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "toxhorn-w2",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "toxhorn-w3",
+            "name": "Hendedora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nube Pestilente",
+            "description": "Sus bombas pestilentes liberan nubes tóxicas que dañan de forma continua a los enemigos en el área."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Especialista en armas químicas y bombas pestilentes"
+        ]
+      },
+      {
+        "id": "vandal",
+        "name": "Vándalo",
+        "codename": "",
+        "role": "Aplastador de choque armado con maza pesada a dos manos",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-11.jpg",
+        "weapons": [
+          {
+            "id": "vandal-w1",
+            "name": "Triturahombres",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Golpe Barrido",
+            "description": "Los golpes circulares de su triturahombres infligen daños colaterales a varios enemigos en contacto."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Aplastador de choque armado con maza pesada a dos manos"
+        ]
+      }
+    ]
+  },
+  "gellerpox-infected": {
+    "slug": "gellerpox-infected",
+    "teamSize": 11,
+    "archetypesEs": "Seguridad / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Tecnoplaga de Nurgle",
+        "description": "Los Hulks Pesadilla ignoran heridas en 5+ y propagan enjambres de alimañas para trabar objetivos."
+      },
+      {
+        "name": "Cuerpo pútrido",
+        "description": "Los Hulks cuentan como múltiples selecciones de comando y dominan objetivos por su enorme volumen."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "gellerpox-infected-strat-1",
+        "name": "Marea de inmundicia",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las alimañas y mutantes pueden avanzar 2\" adicionales y ganar Desgarradora en combate."
+      },
+      {
+        "id": "gellerpox-infected-strat-2",
+        "name": "Bendición de la Gellerpox",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Hulks Pesadilla recuperan 1D3 heridas y mejoran su salvación contra armas sin Penetración."
+      },
+      {
+        "id": "gellerpox-infected-fire-3",
+        "name": "Aplastamiento monstruoso",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Inflige 1D3 heridas mortales al instante cuando un Hulk finaliza una carga en zona de control."
+      },
+      {
+        "id": "gellerpox-infected-fire-4",
+        "name": "Nube de esporas",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Considera Oscurecido a un Hulk aliado hasta el final de la secuencia de disparo enemiga."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "gellerpox-vulgrar",
+        "name": "Vulgrar Tres Maldiciones",
+        "codename": "",
+        "role": "Líder mutante de la plaga",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 19,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/gellerpox-infected/op-01.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-vulgrar-w1",
+            "name": "Vientre ígneo",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Ráfaga 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "gellerpox-vulgrar-w2",
+            "name": "Armas fundidas en carne",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Horror repugnante",
+            "description": "Al sufrir daño puede ignorar heridas con 5+ gracias a su resistencia putrefacta y emitir calor abrasador en cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Líder mutante de la plaga"
+        ]
+      },
+      {
+        "id": "gellerpox-bloatspawn",
+        "name": "Engendro Hincha-Bilis",
+        "codename": "",
+        "role": "Mole de agarre y asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/gellerpox-infected/op-02.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-bloatspawn-w1",
+            "name": "Garra mutante",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "gellerpox-bloatspawn-w2",
+            "name": "Tentáculos mutantes",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tentáculos envolventes",
+            "description": "Sus tentáculos dificultan la retirada de los enemigos trabados y reduce el daño entrante con su masa hinchada."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Mole de agarre y asalto"
+        ]
+      },
+      {
+        "id": "gellerpox-fleshscreamer",
+        "name": "Gritacarne",
+        "codename": "",
+        "role": "Carnicero de choque pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/gellerpox-infected/op-03.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-fleshscreamer-w1",
+            "name": "Puño y cuchilla mutante",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Alarido desgarrador",
+            "description": "Desata alaridos aberrantes al cargar que aturden a los objetivos cercanos y multiplica sus golpes en combate cerrado."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Carnicero de choque pesado"
+        ]
+      },
+      {
+        "id": "gellerpox-lumberghast",
+        "name": "Mole Pesada",
+        "codename": "",
+        "role": "Coloso blindado del Gellerpox",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/gellerpox-infected/op-04.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-lumberghast-w1",
+            "name": "Garra mutante",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Brutal",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Masa imparable",
+            "description": "Su caparazón quitinoso absorbe impactos críticos con mayor facilidad y embiste a través de cobertura ligera."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Coloso blindado del Gellerpox"
+        ]
+      },
+      {
+        "id": "gellerpox-mutant",
+        "name": "Mutante",
+        "codename": "",
+        "role": "Infantería infectada versátil",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/gellerpox-infected/op-05.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-mutant-w1",
+            "name": "Granada de fragmentación",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "gellerpox-mutant-w2",
+            "name": "Hacha pesada",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal"
+            ]
+          },
+          {
+            "id": "gellerpox-mutant-w3",
+            "name": "Arma improvisada",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vigor tecno-plaga",
+            "description": "Ignora heridas con 5+ por mutación tecno-orgánica y porta granadas de fragmentación para ablandar posiciones cubiertas."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Infantería infectada versátil"
+        ]
+      },
+      {
+        "id": "gellerpox-glitchling",
+        "name": "Glitchling",
+        "codename": "",
+        "role": "Saboteador demoníaco menor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/gellerpox-infected/op-08.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-glitchling-w1",
+            "name": "Garras y colmillos purulentos",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Interferencia disforme",
+            "description": "Su tamaño diminuto dificulta los disparos enemigos y perturba los sistemas de comunicaciones rivales cercanos."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Saboteador demoníaco menor"
+        ]
+      },
+      {
+        "id": "gellerpox-cursemite",
+        "name": "Ácaro Maldito",
+        "codename": "",
+        "role": "Alimaña mutoide veloz",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 4,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/gellerpox-infected/op-12.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-cursemite-w1",
+            "name": "Mandíbulas chupasangre",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Parásito chupasangre",
+            "description": "Trepa por terrenos verticales sin penalización y recupera heridas al infligir daño cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Alimaña mutoide veloz"
+        ]
+      },
+      {
+        "id": "gellerpox-sludge-grub",
+        "name": "Gusano de Lodo",
+        "codename": "",
+        "role": "Alimaña ácida de hostigamiento",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 4,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/gellerpox-infected/op-17.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-sludge-grub-w1",
+            "name": "Escupitajo ácido",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "gellerpox-sludge-grub-w2",
+            "name": "Fauces cavernosas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bilis corrosiva",
+            "description": "Escupe secreciones corrosivas a corta distancia y al morir puede salpicar ácido sobre enemigos adyacentes."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Alimaña ácida de hostigamiento"
+        ]
+      }
+    ]
+  },
+  "goremongers": {
+    "slug": "goremongers",
+    "teamSize": 8,
+    "archetypesEs": "Reconocimiento / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Tanques de Sangre",
+        "description": "Cada Traficante de Sangre acumula carga sanguínea al herir o eliminar enemigos para desbloquear mejoras de velocidad y daño."
+      },
+      {
+        "name": "Bendición de Khorne",
+        "description": "Al activar sus implantes sanguíneos, ganan +1\" de Movimiento y Letal 5+ cuerpo a cuerpo."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "goremongers-strat-1",
+        "name": "Derramamiento sagrado",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todos los Traficantes de Sangre con carga sanguínea repiten un dado de ataque en combate."
+      },
+      {
+        "id": "goremongers-strat-2",
+        "name": "Sed insaciable",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Permite cargar desde Ocultarse a los agentes equipados con implantes de Khorne."
+      },
+      {
+        "id": "goremongers-fire-3",
+        "name": "Transfusión de combate",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Gasta la carga sanguínea de un agente para recuperar 1D6 heridas tras matar a un enemigo."
+      },
+      {
+        "id": "goremongers-fire-4",
+        "name": "Furia biomecánica",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Realiza una acción adicional de Combatir gratuita al incapacitar a tu objetivo inicial."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "goremonger-blood-herald",
+        "name": "Heraldo de Sangre",
+        "codename": "",
+        "role": "Líder fanático de Khorne",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-01.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-blood-herald-w1",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Icono de Khorne",
+            "description": "Porta el Icono de Khorne para inspirar cargas sangrientas y rellenar los depósitos de sangre de sus aliados cercanos."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Líder fanático de Khorne"
+        ]
+      },
+      {
+        "id": "goremonger-bloodtaker",
+        "name": "Extractor de Sangre",
+        "codename": "",
+        "role": "Recolector ritual cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-02.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-bloodtaker-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "goremonger-bloodtaker-w2",
+            "name": "Hoja ritual",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cosecha carmesí",
+            "description": "Cosecha sangre de los enemigos abatidos en combate cercano para potenciar a su comando."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Recolector ritual cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "goremonger-impaler",
+        "name": "Empalador",
+        "codename": "",
+        "role": "Cazador con arpón de carne",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-05.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-impaler-w1",
+            "name": "Empalacarne",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Choque"
+            ]
+          },
+          {
+            "id": "goremonger-impaler-w2",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "goremonger-impaler-w3",
+            "name": "Empalacarne (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Gancho de caza",
+            "description": "Dispara su empalacarne para ensartar a su presa y arrastrarla hacia una distancia letal de combate."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Cazador con arpón de carne"
+        ]
+      },
+      {
+        "id": "goremonger-inciter",
+        "name": "Incitador",
+        "codename": "",
+        "role": "Hostigador de pistolas dobles",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-08.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-inciter-w1",
+            "name": "Pistolas automáticas gemelas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Incesante"
+            ]
+          },
+          {
+            "id": "goremonger-inciter-w2",
+            "name": "Culatazos y garras",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Lluvia de plomo sangrienta",
+            "description": "Desata ráfagas gemelas mientras avanza sin perder ímpetu hacia la línea frontal enemiga."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Hostigador de pistolas dobles"
+        ]
+      },
+      {
+        "id": "goremonger-skullclaimer",
+        "name": "Reclamador de Cráneos",
+        "codename": "",
+        "role": "Verdugo pesado con gran hacha",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-09.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-skullclaimer-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "goremonger-skullclaimer-w2",
+            "name": "Gran hacha sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tajo decapitador",
+            "description": "Ejecuta golpes devastadores capaces de partir blindajes pesados y reclama trofeos de sus víctimas."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Verdugo pesado con gran hacha"
+        ]
+      },
+      {
+        "id": "goremonger-stalker",
+        "name": "Acechador",
+        "codename": "",
+        "role": "Asesino acrobático de flanco",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-10.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-stalker-w1",
+            "name": "Picos desgarradores",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Salto depredador",
+            "description": "Escala muros y coberturas verticales con sus picos desgarradores para emboscar objetivos aislados."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Asesino acrobático de flanco"
+        ]
+      },
+      {
+        "id": "goremonger-aspirant",
+        "name": "Aspirante",
+        "codename": "",
+        "role": "Combatiente de vanguardia con guja",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/goremongers/op-11.jpg",
+        "weapons": [
+          {
+            "id": "goremonger-aspirant-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "goremonger-aspirant-w2",
+            "name": "Guja sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frenesí de tanque sanguíneo",
+            "description": "Carga impulsado por la sed de sangre de Khorne para trabarse rápidamente con su guja sierra."
+          }
+        ],
+        "keywords": [
+          "Traficantes de Sangre",
+          "Caos",
+          "Combatiente de vanguardia con guja"
+        ]
+      }
+    ]
+  },
+  "hand-of-the-archon": {
+    "slug": "hand-of-the-archon",
+    "teamSize": 9,
+    "archetypesEs": "Reconocimiento / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Delirio del Dolor",
+        "description": "Obtienes marcadores de Dolor cada vez que hieres o incapacitas a un enemigo; gástalos para obtener +1 PA o repetir tiradas."
+      },
+      {
+        "name": "Crueldad Kabalita",
+        "description": "Las armas envenenadas y lanzas oscuras castigan a objetivos aislados o en campo abierto."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "hand-of-the-archon-strat-1",
+        "name": "Deleite en la agonía",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Gana 1 marcador de Dolor adicional al inicio del turno si controlas más objetivos o causaste bajas."
+      },
+      {
+        "id": "hand-of-the-archon-strat-2",
+        "name": "Crueldad calculada",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus disparos de rifle astillado ganan Letal 5+ contra enemigos con heridas perdidas."
+      },
+      {
+        "id": "hand-of-the-archon-fire-3",
+        "name": "Reflejos de Commorragh",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Gasta un marcador de Dolor para ignorar el daño de un golpe crítico en combate."
+      },
+      {
+        "id": "hand-of-the-archon-fire-4",
+        "name": "Cacería sádica",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Permite a un agente gastar un marcador de Dolor para ejecutar una acción de Disparar gratuita."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "hota-archsybarite",
+        "name": "Archisybarita",
+        "codename": "",
+        "role": "Líder de la Mano del Arconte",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-01.jpg",
+        "weapons": [
+          {
+            "id": "hota-archsybarite-w1",
+            "name": "Pistola bláster",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "hota-archsybarite-w2",
+            "name": "Pistola cristalina",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hota-archsybarite-w3",
+            "name": "Hoja ponzoñosa",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hota-archsybarite-w4",
+            "name": "Agonizador",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Poder del dolor",
+            "description": "Dirige la incursión drukhari otorgando fichas de dolor y coordinando golpes letales contra presas debilitadas."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Líder de la Mano del Arconte"
+        ]
+      },
+      {
+        "id": "hota-agent",
+        "name": "Agente",
+        "codename": "",
+        "role": "Kabalita de línea y reconocimiento",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-03.jpg",
+        "weapons": [
+          {
+            "id": "hota-agent-w1",
+            "name": "Rifle cristalino",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hota-agent-w2",
+            "name": "Juego de cuchillas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ambición kabalita",
+            "description": "Asegura objetivos bajo fuego enemigo y aprovecha las bajas rivales para acelerar sus acciones."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Kabalita de línea y reconocimiento"
+        ]
+      },
+      {
+        "id": "hota-gunner",
+        "name": "Artillero Kabalita",
+        "codename": "",
+        "role": "Especialista en armas especiales",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-04.jpg",
+        "weapons": [
+          {
+            "id": "hota-gunner-w1",
+            "name": "Bláster",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "hota-gunner-w2",
+            "name": "Despedazador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hota-gunner-w3",
+            "name": "Juego de cuchillas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Arsenal de Commorragh",
+            "description": "Porta armamento de luz oscura o redes de monofilamento para perforar blindajes o barrer escuadras agrupadas."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Especialista en armas especiales"
+        ]
+      },
+      {
+        "id": "hota-elixicant",
+        "name": "Elixicante",
+        "codename": "",
+        "role": "Químico de combate y soporte",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-05.jpg",
+        "weapons": [
+          {
+            "id": "hota-elixicant-w1",
+            "name": "Aguja estimulante",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "hota-elixicant-w2",
+            "name": "Rifle cristalino",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Dosis de combate",
+            "description": "Inyecta estimulantes tóxicos a sus aliados para incrementar su letalidad o resistencia en momentos críticos."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Químico de combate y soporte"
+        ]
+      },
+      {
+        "id": "hota-crimson-duellist",
+        "name": "Duelista Carmesí",
+        "codename": "",
+        "role": "Especialista en duelo cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-06.jpg",
+        "weapons": [
+          {
+            "id": "hota-crimson-duellist-w1",
+            "name": "Pistola cristalina",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hota-crimson-duellist-w2",
+            "name": "Látigo afilado",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Maestría de arena",
+            "description": "Parada experta con su látigo afilado que bloquea ataques rivales y castiga con heridas mortales al contraatacar."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Especialista en duelo cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "hota-heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Apoyo pesado de largo alcance",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          {
+            "id": "hota-heavy-gunner-w1",
+            "name": "Lanza oscura",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Pesada",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "hota-heavy-gunner-w2",
+            "name": "Cañón cristalino",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Letal 5+",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "hota-heavy-gunner-w3",
+            "name": "Juego de cuchillas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego de luz oscura",
+            "description": "Despliega fuego supresor de cañón cristalino o lanza oscura antitanque para eliminar las mayores amenazas."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Apoyo pesado de largo alcance"
+        ]
+      },
+      {
+        "id": "hota-disciple-of-yaelindra",
+        "name": "Discípula de Yaelindra",
+        "codename": "",
+        "role": "Envenenadora letal de precisión",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-13.jpg",
+        "weapons": [
+          {
+            "id": "hota-disciple-of-yaelindra-w1",
+            "name": "Pistola aguijón",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Devastadora 2",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Veneno de Yaelindra",
+            "description": "Sus toxinas experimentales propagan daño adicional y debilitan el perfil de salvación de la víctima."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Envenenadora letal de precisión"
+        ]
+      },
+      {
+        "id": "hota-skysplinter-assassin",
+        "name": "Asesino Cortacielos",
+        "codename": "",
+        "role": "Cazador con halcón alafilo",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-14.jpg",
+        "weapons": [
+          {
+            "id": "hota-skysplinter-assassin-w1",
+            "name": "Carabina fragmentadora",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hota-skysplinter-assassin-w2",
+            "name": "Alafilo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación",
+              "Silenciosa"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ojos del alafilo",
+            "description": "Envía a su alafilo a marcar objetivos ocultos tras cobertura para ignorar sus defensas al disparar."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Cazador con halcón alafilo"
+        ]
+      }
+    ]
+  },
+  "hearthkyn-salvagers": {
+    "slug": "hearthkyn-salvagers",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Seguridad",
+    "factionRules": [
+      {
+        "name": "Fichas de Rencor",
+        "description": "Cuando un enemigo elimina o hiere a un Kin, gana fichas de Rencor que otorgan críticos automáticos a los Hearthkyn."
+      },
+      {
+        "name": "Armadura del Vacío Kin",
+        "description": "Su blindaje compacto ignora modificadores de movimiento en terreno pesado."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "hearthkyn-salvagers-strat-1",
+        "name": "Los Ancestros observan",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Asigna una ficha de Rencor adicional a un agente enemigo prioritario al inicio del turno."
+      },
+      {
+        "id": "hearthkyn-salvagers-strat-2",
+        "name": "Firmeza inquebrantable",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus Hearthkyn ignoran el penalizador a Impacto por Herido al defender objetivos."
+      },
+      {
+        "id": "hearthkyn-salvagers-fire-3",
+        "name": "Ajuste de cuentas",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Convierte un éxito normal en crítico al disparar contra un objetivo con fichas de Rencor."
+      },
+      {
+        "id": "hearthkyn-salvagers-fire-4",
+        "name": "Protocolo de extracción",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Ejecuta una acción de misión por 0 PA tras eliminar al defensor del marcador."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "hearthkyn-theyn",
+        "name": "Theyn",
+        "codename": "",
+        "role": "Líder veterano de los Kin",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-01.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-theyn-w1",
+            "name": "Pistola de plasma EtaCarn",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "hearthkyn-theyn-w2",
+            "name": "Guantelete de conmoción",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          },
+          {
+            "id": "hearthkyn-theyn-w3",
+            "name": "Arma de plasma",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ojo de los Ancestros",
+            "description": "Evalúa objetivos enemigos con fichas de Agravio para mejorar la precisión y el daño crítico del comando."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Líder veterano de los Kin"
+        ]
+      },
+      {
+        "id": "hearthkyn-dozr",
+        "name": "Dôzr",
+        "codename": "",
+        "role": "Rompedor blindado de asalto",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-02.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-dozr-w1",
+            "name": "Pistola bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "hearthkyn-dozr-w2",
+            "name": "Nudillos de conmoción",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Impacto contundente",
+            "description": "Embiste con sus puños de conmoción para empujar a los enemigos fuera de marcadores de objetivo."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Rompedor blindado de asalto"
+        ]
+      },
+      {
+        "id": "hearthkyn-field-medic",
+        "name": "Médico de campo",
+        "codename": "",
+        "role": "Sanitario blindado de rescate",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-03.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-field-medic-w1",
+            "name": "Revólver bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "hearthkyn-field-medic-w2",
+            "name": "Cuchillo de plasma",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo médico Kin",
+            "description": "Reanima a un aliado Kin incapacitado una vez por batalla y restaura heridas en primera línea."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Sanitario blindado de rescate"
+        ]
+      },
+      {
+        "id": "hearthkyn-grenadier",
+        "name": "Granadero",
+        "codename": "",
+        "role": "Especialista en demolición Kin",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-04.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-grenadier-w1",
+            "name": "Carga C8 HX",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Penetración 1",
+              "Saturación"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Carga de demolición",
+            "description": "Despliega cargas explosivas C8 HX de altísimo poder destructivo contra escuadras atrincheradas."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Especialista en demolición Kin"
+        ]
+      },
+      {
+        "id": "hearthkyn-jump-pack-warrior",
+        "name": "Guerrero con propulsor de salto",
+        "codename": "",
+        "role": "Incursor aéreo de flanqueo",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-05.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-jump-pack-warrior-w1",
+            "name": "Pistola bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "hearthkyn-jump-pack-warrior-w2",
+            "name": "Arma de plasma",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vuelo táctico Kin",
+            "description": "Salta por encima de obstáculos y terrenos elevados para interceptar francotiradores y objetivos lejanos."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Incursor aéreo de flanqueo"
+        ]
+      },
+      {
+        "id": "hearthkyn-kinlynk",
+        "name": "Kinlynk",
+        "codename": "",
+        "role": "Especialista en comunicaciones",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-06.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-kinlynk-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Enlace de señales Kin",
+            "description": "Transmite órdenes del Theyn a través del campo de batalla y otorga LPA adicional a compañeros cercanos."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Especialista en comunicaciones"
+        ]
+      },
+      {
+        "id": "hearthkyn-lokatr",
+        "name": "Lokâtr",
+        "codename": "",
+        "role": "Explorador pan-espectral",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-08.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-lokatr-w1",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escáner pan-espectral",
+            "description": "Escanea el terreno para revelar agentes enemigos ocultos y anular la protección de su cobertura."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Explorador pan-espectral"
+        ]
+      },
+      {
+        "id": "hearthkyn-gunner",
+        "name": "Artillero Hearthkyn",
+        "codename": "",
+        "role": "Apoyo pesado multipropósito",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-11.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-gunner-w1",
+            "name": "Cañón rotatorio HYLas",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Incesante",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "hearthkyn-gunner-w2",
+            "name": "Rifle de riel Magna",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Pesada",
+              "Devastadora 2",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "hearthkyn-gunner-w3",
+            "name": "Proyector de plasma EtaCarn",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "hearthkyn-gunner-w4",
+            "name": "Lanzamisiles L7",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Pesada",
+              "Área 2\"",
+              "Penetración 1"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego pesado Kin",
+            "description": "Opera armamento pesado Kin de alta tecnología capaz de saturar zonas o vaporizar objetivos blindados."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Apoyo pesado multipropósito"
+        ]
+      }
+    ]
+  },
+  "hernkyn-yaegirs": {
+    "slug": "hernkyn-yaegirs",
+    "teamSize": 10,
+    "archetypesEs": "Infiltración / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Vanguardia Ingeniosa",
+        "description": "Despliegan trampas de mina ocultas y marcadores de emboscada antes de iniciar la fase de tiroteo."
+      },
+      {
+        "name": "Supervivientes Kin",
+        "description": "Conservan cobertura adicional y reducen el daño de armas de área en campo abierto."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "hernkyn-yaegirs-strat-1",
+        "name": "Terreno minado",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Coloca o reubica una trampa de mina adicional dentro de tu zona de despliegue."
+      },
+      {
+        "id": "hernkyn-yaegirs-strat-2",
+        "name": "Tiro a bocajarro",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las escopetas y revólveres Yaegir ganan Letal 5+ a 6\" o menos."
+      },
+      {
+        "id": "hernkyn-yaegirs-fire-3",
+        "name": "Emboscada de pioneros",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Detona una mina o dispara inmediatamente cuando un enemigo cruce a 3\" de un Yaegir oculto."
+      },
+      {
+        "id": "hernkyn-yaegirs-fire-4",
+        "name": "Resiliencia Kin",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Repite todos tus dados de defensa fallidos una vez por secuencia de disparo."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "yaegir-theyn",
+        "name": "Theyn",
+        "codename": "",
+        "role": "Líder pionero Hernkyn",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-01.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-theyn-w1",
+            "name": "Escopeta bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "yaegir-theyn-w2",
+            "name": "Cuchillo de plasma",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Astucia de pionero",
+            "description": "Coordina emboscadas desde cobertura y mejora el impacto de su comando mediante tácticas de exploración Kin."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Líder pionero Hernkyn"
+        ]
+      },
+      {
+        "id": "yaegir-bladekyn",
+        "name": "Filokyn",
+        "codename": "",
+        "role": "Asesino de cuchillos dobles",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-02.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-bladekyn-w1",
+            "name": "Cuchillos de plasma dobles",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Emboscada silenciosa",
+            "description": "Ataca por sorpresa desde ocultación con sus hojas de plasma gemelas para abatir enemigos antes de que respondan."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Asesino de cuchillos dobles"
+        ]
+      },
+      {
+        "id": "yaegir-bombast",
+        "name": "Bombast",
+        "codename": "",
+        "role": "Pistolero pesado de corta distancia",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-03.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-bombast-w1",
+            "name": "Revólveres Wroughtlock",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Doble descarga forjada",
+            "description": "Dispara sus revólveres forjados en sucesión rápida para abrumar a enemigos que se acerquen a su posición."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Pistolero pesado de corta distancia"
+        ]
+      },
+      {
+        "id": "yaegir-ironbraek",
+        "name": "Rompehierros",
+        "codename": "",
+        "role": "Zapador y colocador de minas",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-04.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-ironbraek-w1",
+            "name": "Pala atrincheradora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Campos de minas tácticos",
+            "description": "Despliega minas subterráneas ocultas en el campo de batalla para castigar el avance enemigo."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Zapador y colocador de minas"
+        ]
+      },
+      {
+        "id": "yaegir-gunner",
+        "name": "Artillero Yaegir",
+        "codename": "",
+        "role": "Especialista en lanzador pesado",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-05.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-gunner-w1",
+            "name": "Lanzador APM",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Pesada",
+              "Penetración 1",
+              "Área 2\""
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Munición de alto impacto",
+            "description": "Alterna entre munición perforante y explosiva para destruir objetivos blindados o grupos enemigos."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Especialista en lanzador pesado"
+        ]
+      },
+      {
+        "id": "yaegir-riflekyn",
+        "name": "Riflekyn",
+        "codename": "",
+        "role": "Tirador de largo alcance Kin",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-06.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-riflekyn-w1",
+            "name": "Rifle de bobina magna",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tiro emboscado",
+            "description": "Dispara desde cobertura oculta sin revelar su posición gracias a su capa de camuflaje y rifle silenciado."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Tirador de largo alcance Kin"
+        ]
+      },
+      {
+        "id": "yaegir-tracker",
+        "name": "Rastreador",
+        "codename": "",
+        "role": "Batidor con ballesta silenciosa",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-07.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-tracker-w1",
+            "name": "Ballesta de mano SiNR",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Silenciosa",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "yaegir-tracker-w2",
+            "name": "Hacha de mano",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ojo del rastreador",
+            "description": "Marca rutas seguras para sus aliados y abate centinelas enemigos en absoluto silencio."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Batidor con ballesta silenciosa"
+        ]
+      },
+      {
+        "id": "yaegir-warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Explorador versátil Hernkyn",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hernkyn-yaegirs/op-08.jpg",
+        "weapons": [
+          {
+            "id": "yaegir-warrior-w1",
+            "name": "Escopeta bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "yaegir-warrior-w2",
+            "name": "Revólver bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "yaegir-warrior-w3",
+            "name": "Cuchillo de plasma",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tenacidad de la frontera",
+            "description": "Avanza cubriendo flancos con escopetas bólter o combinaciones de revólver y cuchillo de plasma."
+          }
+        ],
+        "keywords": [
+          "Yaegirs Hernkyn",
+          "Xenos",
+          "Explorador versátil Hernkyn"
+        ]
+      }
+    ]
+  },
+  "hierotek-circle": {
+    "slug": "hierotek-circle",
+    "teamSize": 8,
+    "archetypesEs": "Reconocimiento / Seguridad",
+    "factionRules": [
+      {
+        "name": "Protocolos de Reanimación",
+        "description": "Los Necrones incapacitados dejan marcadores de reanimación y pueden regresar al combate con ayuda del Tecnomante y las Plasmacitas."
+      },
+      {
+        "name": "Órdenes del Criptecnólogo",
+        "description": "El líder Criptecnólogo emite protocolos de puntería, movilidad o refuerzo a través del Despotek."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "hierotek-circle-strat-1",
+        "name": "Protocolo del Guardián Eterno",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Mejora la probabilidad de reanimación en +1 para todos tus marcadores activos."
+      },
+      {
+        "id": "hierotek-circle-strat-2",
+        "name": "Disparo gauss implacable",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los blásteres y carabinas tesla ganan Penetración 1 o Desgarradora hasta el final del turno."
+      },
+      {
+        "id": "hierotek-circle-fire-3",
+        "name": "Intervención de Plasmacita",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Activa una Plasmacita de aceleración o reanimación inmediatamente fuera de secuencia."
+      },
+      {
+        "id": "hierotek-circle-fire-4",
+        "name": "Salto cronométrico",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Protege a un Inmortal aliado reduciendo a la mitad el daño de un impacto crítico enemigo."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "hierotek-chronomancer",
+        "name": "Cronomante",
+        "codename": "",
+        "role": "Líder Criptek",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 13,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/hierotek-circle/op-01.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-chronomancer-w1",
+            "name": "Báculo eón",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\"",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "hierotek-chronomancer-w2",
+            "name": "Lanza entrópica",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "hierotek-chronomancer-w3",
+            "name": "Báculo de Criptek",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Campo de cronometría",
+            "description": "Manipula el flujo temporal para otorgar escudos de invulnerabilidad o ralentizar el movimiento de enemigos cercanos."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Líder Criptek"
+        ]
+      },
+      {
+        "id": "hierotek-psychomancer",
+        "name": "Psicomante",
+        "codename": "",
+        "role": "Líder Criptek",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 13,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/hierotek-circle/op-02.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-psychomancer-w1",
+            "name": "Lanza abisal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Aturdidor",
+              "Devastadora 2",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "hierotek-psychomancer-w2",
+            "name": "Lanza abisal (CaC)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Presagio de desesperación",
+            "description": "Proyecta terrores psiónicos que reducen el límite de acciones y la capacidad de combate de los objetivos enemigos."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Líder Criptek"
+        ]
+      },
+      {
+        "id": "hierotek-technomancer",
+        "name": "Tecnomante",
+        "codename": "",
+        "role": "Líder Criptek",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 13,
+        "baseMm": 50,
+        "portraitUrl": "/operatives/hierotek-circle/op-03.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-technomancer-w1",
+            "name": "Báculo de luz",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hierotek-technomancer-w2",
+            "name": "Báculo de luz (CaC)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ritos de reanimación",
+            "description": "Repara los cuerpos metálicos de los necrones aliados restaurando heridas y optimizando protocolos de reconstrucción."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Líder Criptek"
+        ]
+      },
+      {
+        "id": "hierotek-immortal-despotek",
+        "name": "Inmortal Despotek",
+        "codename": "",
+        "role": "Suboficial Inmortal",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/hierotek-circle/op-05.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-immortal-despotek-w1",
+            "name": "Desintegrador gauss",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hierotek-immortal-despotek-w2",
+            "name": "Carabina tesla",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 1",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "hierotek-immortal-despotek-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Magnificación de mando",
+            "description": "Retransmite las órdenes del Criptek y concede una acción gratuita o un aumento de atributos a los inmortales cercanos."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Suboficial Inmortal"
+        ]
+      },
+      {
+        "id": "hierotek-immortal-guardian",
+        "name": "Inmortal Guardián",
+        "codename": "",
+        "role": "Tropa de Línea",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/hierotek-circle/op-07.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-immortal-guardian-w1",
+            "name": "Desintegrador gauss",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hierotek-immortal-guardian-w2",
+            "name": "Carabina tesla",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 1",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "hierotek-immortal-guardian-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolos de reanimación",
+            "description": "Al quedar incapacitado deja un marcador de reanimación en mesa con posibilidad de volver al combate en la siguiente ronda."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Tropa de Línea"
+        ]
+      }
+    ]
+  },
+  "hunter-clade": {
+    "slug": "hunter-clade",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Imperativos Doctrinales",
+        "description": "Selecciona un Imperativo cada punto de inflexión (Protector, Conquistador, Baluarte o Agresor) con ventaja y contrapartida táctica."
+      },
+      {
+        "name": "Red de datos Skitarii",
+        "description": "El Diktat y el Topógrafo amplifican las órdenes y eliminan coberturas enemigas."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "hunter-clade-strat-1",
+        "name": "Sobrecarga doctrinal",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Anula la penalización del Imperativo Doctrinal activo para todo tu comando durante este turno."
+      },
+      {
+        "id": "hunter-clade-strat-2",
+        "name": "Acecho sicario",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus Sicarios pueden cambiar su orden gratuitamente tras realizar una acción de Reposicionar."
+      },
+      {
+        "id": "hunter-clade-fire-3",
+        "name": "Protocolo de asalto neurobinario",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Sicario gana +1 ataque y Letal 5+ en combate cercano contra enemigos heridos."
+      },
+      {
+        "id": "hunter-clade-fire-4",
+        "name": "Calibración de Auspex",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Ignora la cobertura y el estado Oscurecido del blanco al disparar con un Skitarii."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "hunter-ruststalker-princeps",
+        "name": "Princeps Acechante",
+        "codename": "",
+        "role": "Líder Sicarian",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 11,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/hunter-clade/op-01.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ruststalker-princeps-w1",
+            "name": "Garra acorde y hojas transónicas",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Optimización asesina",
+            "description": "Potencia los imperativos doctrinarios del comando y maximiza el daño letal de las hojas transónicas en cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Líder Sicarian"
+        ]
+      },
+      {
+        "id": "hunter-infiltrator-princeps",
+        "name": "Princeps Infiltrador",
+        "codename": "",
+        "role": "Líder Infiltrador",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 11,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/hunter-clade/op-02.jpg",
+        "weapons": [
+          {
+            "id": "hunter-infiltrator-princeps-w1",
+            "name": "Bláster de dardos",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "hunter-infiltrator-princeps-w2",
+            "name": "Aguijón táser",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Neuroestática",
+            "description": "Emite interferencias sensoriales que perturban a los enemigos cercanos impidiéndoles repetir tiradas de ataque o defensa."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Líder Infiltrador"
+        ]
+      },
+      {
+        "id": "hunter-ranger-alpha",
+        "name": "Alfa Explorador",
+        "codename": "",
+        "role": "Líder Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-03.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-alpha-w1",
+            "name": "Pistola explosiva de fósforo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "hunter-ranger-alpha-w2",
+            "name": "Maza voltaica",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Aturdidor"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo de comando",
+            "description": "Coordina el fuego del clado mediante enlaces de datos permitiendo cambiar el imperativo doctrinario activo."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Líder Skitarii"
+        ]
+      },
+      {
+        "id": "hunter-infiltrator-warrior",
+        "name": "Guerrero Infiltrador",
+        "codename": "",
+        "role": "Asesino Cibernético",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/hunter-clade/op-05.jpg",
+        "weapons": [
+          {
+            "id": "hunter-infiltrator-warrior-w1",
+            "name": "Carabina pesada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Implacable"
+            ]
+          },
+          {
+            "id": "hunter-infiltrator-warrior-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Despliegue sigiloso",
+            "description": "Puede infiltrarse en posiciones avanzadas del campo de batalla y emboscar objetivos aislados a corta distancia."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Asesino Cibernético"
+        ]
+      },
+      {
+        "id": "hunter-ruststalker-warrior",
+        "name": "Guerrero Acechante",
+        "codename": "",
+        "role": "Cazador Cuerpo a Cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/hunter-clade/op-06.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ruststalker-warrior-w1",
+            "name": "Hojas transónicas",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frecuencia resonante",
+            "description": "Sus hojas vibran a frecuencias destructivas capaces de atravesar blindajes pesados con golpes críticos."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Cazador Cuerpo a Cuerpo"
+        ]
+      },
+      {
+        "id": "hunter-ranger-diktat",
+        "name": "Explorador Diktat",
+        "codename": "",
+        "role": "Especialista en Comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-07.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-diktat-w1",
+            "name": "Rifle galvánico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hunter-ranger-diktat-w2",
+            "name": "Culata de rifle",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Transceptor mejorado",
+            "description": "Retransmite señales tácticas en toda la zona de combate para otorgar un punto de acción adicional a un aliado."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Especialista en Comunicaciones"
+        ]
+      },
+      {
+        "id": "hunter-ranger-gunner",
+        "name": "Artillero Explorador",
+        "codename": "",
+        "role": "Artillero Pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-08.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-gunner-w1",
+            "name": "Rifle voltaico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "hunter-ranger-gunner-w2",
+            "name": "Caliver de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "hunter-ranger-gunner-w3",
+            "name": "Arcabuz transuránico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Pesada",
+              "Penetración 1",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "hunter-ranger-gunner-w4",
+            "name": "Culata de rifle",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Óptica balística",
+            "description": "Calcula trayectorias y compensaciones balísticas con precisión cibernética para maximizar el fuego de supresión."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Artillero Pesado"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-surveyor",
+        "name": "Topógrafo Vanguardia",
+        "codename": "",
+        "role": "Explorador de Campo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-13.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-surveyor-w1",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-surveyor-w2",
+            "name": "Culata de carabina",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Emite radiación tóxica que debilita al enemigo cercano y utiliza su escáner táctico para ignorar la cobertura rival."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Explorador de Campo"
+        ]
+      }
+    ]
+  },
+  "imperial-navy-breachers": {
+    "slug": "imperial-navy-breachers",
+    "teamSize": 12,
+    "archetypesEs": "Seguridad / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Especialistas de Abordaje",
+        "description": "Actúan en parejas coordinadas (Breach and Clear) para activar dos agentes consecutivos al irrumpir en estancias."
+      },
+      {
+        "name": "Equipo de casco cerrado",
+        "description": "Resisten explosiones y disparos a quemarropa en pasillos estrechos."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "imperial-navy-breachers-strat-1",
+        "name": "¡Abran brecha!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Activa a dos Abordadores consecutivamente en tu primera activación si están a 3\" entre sí."
+      },
+      {
+        "id": "imperial-navy-breachers-strat-2",
+        "name": "Escudos al frente",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Abordadores a 2\" del Resistente o Cortaesclusas mejoran su salvación contra armas de área."
+      },
+      {
+        "id": "imperial-navy-breachers-fire-3",
+        "name": "Carga de demolición",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Detona una brecha en muro o cobertura para abrir línea de visión y aturdir enemigos cercanos."
+      },
+      {
+        "id": "imperial-navy-breachers-fire-4",
+        "name": "Disparo a bocajarro",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Las escopetas navales ganan Saturación y Equilibrado a 6\" o menos."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "breachers-sergeant-at-arms",
+        "name": "Sargento de Armas",
+        "codename": "",
+        "role": "Líder de Abordaje",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-04.jpg",
+        "weapons": [
+          {
+            "id": "breachers-sergeant-at-arms-w1",
+            "name": "Pistola automática reliquia",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "breachers-sergeant-at-arms-w2",
+            "name": "Escopeta Navis",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "breachers-sergeant-at-arms-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "breachers-sergeant-at-arms-w4",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Asalto por brecha",
+            "description": "Coordina las formaciones de abordaje permitiendo activaciones encadenadas al cruzar escotillas y cobertura cerrada."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Líder de Abordaje"
+        ]
+      },
+      {
+        "id": "breachers-armsman",
+        "name": "Armero",
+        "codename": "",
+        "role": "Soldado de Abordaje",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-05.jpg",
+        "weapons": [
+          {
+            "id": "breachers-armsman-w1",
+            "name": "Escopeta Navis",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "breachers-armsman-w2",
+            "name": "Hacha Navis",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Formación compacta",
+            "description": "Lucha codo con codo en pasillos estrechos mejorando su defensa al combatir junto a otro abordador aliado."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Soldado de Abordaje"
+        ]
+      },
+      {
+        "id": "breachers-axejack",
+        "name": "Hachero",
+        "codename": "",
+        "role": "Especialista de Asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-06.jpg",
+        "weapons": [
+          {
+            "id": "breachers-axejack-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "breachers-axejack-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Golpe de abordaje",
+            "description": "Carga a través de humo y escombros descargando golpes demoledores con su hacha de energía contra objetivos atrincherados."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Especialista de Asalto"
+        ]
+      },
+      {
+        "id": "breachers-endurant",
+        "name": "Resistente",
+        "codename": "",
+        "role": "Escudero Blindado",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 11,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-07.jpg",
+        "weapons": [
+          {
+            "id": "breachers-endurant-w1",
+            "name": "Escopeta pesada Navis",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "breachers-endurant-w2",
+            "name": "Escudo balístico",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Aturdidor"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Pavesa de abordaje",
+            "description": "Su pesado escudo proporciona cobertura portátil a los aliados detrás de él y absorbe impactos críticos enemigos."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Escudero Blindado"
+        ]
+      },
+      {
+        "id": "breachers-grenadier",
+        "name": "Granadero",
+        "codename": "",
+        "role": "Especialista en Explosivos",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-09.jpg",
+        "weapons": [
+          {
+            "id": "breachers-grenadier-w1",
+            "name": "Escopeta Navis",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "breachers-grenadier-w2",
+            "name": "Carga de demolición",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Penetración 1",
+              "Limitada 1"
+            ]
+          },
+          {
+            "id": "breachers-grenadier-w3",
+            "name": "Hacha Navis",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Demolición controlada",
+            "description": "Lleva cargas explosivas de alto impacto diseñadas para abrir brechas en mamparos y despejar habitaciones enteras."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Especialista en Explosivos"
+        ]
+      },
+      {
+        "id": "breachers-gunner",
+        "name": "Artillero Naval",
+        "codename": "",
+        "role": "Fuego de Apoyo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-12.jpg",
+        "weapons": [
+          {
+            "id": "breachers-gunner-w1",
+            "name": "Rifle de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "breachers-gunner-w2",
+            "name": "Rifle de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 2",
+              "Devastadora 4"
+            ]
+          },
+          {
+            "id": "breachers-gunner-w3",
+            "name": "Rifle láser de descarga Navis",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Implacable"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Armamento de brecha",
+            "description": "Opera armas pesadas presurizadas para perforar blindajes de vacío y contener contraataques en corredores."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Fuego de Apoyo"
+        ]
+      },
+      {
+        "id": "breachers-hatchcutter",
+        "name": "Cortaesclusas",
+        "codename": "",
+        "role": "Zapador de Casco",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "breachers-hatchcutter-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "breachers-hatchcutter-w2",
+            "name": "Puño sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Corte de mamparos",
+            "description": "Su puño sierra industrial corta escotillas selladas con facilidad y destroza armaduras pesadas en combate cercano."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Zapador de Casco"
+        ]
+      },
+      {
+        "id": "breachers-void-jammer",
+        "name": "Perturbador de Vacío",
+        "codename": "",
+        "role": "Guerra Electrónica",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-16.jpg",
+        "weapons": [
+          {
+            "id": "breachers-void-jammer-w1",
+            "name": "Escopeta Navis",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "breachers-void-jammer-w2",
+            "name": "Detonador de cráneo espectral",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\"",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "breachers-void-jammer-w3",
+            "name": "Hacha Navis",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Interferencia de espectro",
+            "description": "Bloquea las comunicaciones enemigas a corta distancia y detona de forma remota la carga del cráneo espectral."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Guerra Electrónica"
+        ]
+      }
+    ]
+  },
+  "inquisitorial-agents": {
+    "slug": "inquisitorial-agents",
+    "teamSize": 12,
+    "archetypesEs": "Cualquier arquetipo",
+    "factionRules": [
+      {
+        "name": "Séquito del Ordo",
+        "description": "Combinan especialistas de la Inquisición con tropas auxiliares imperiales y el Cráneo-Tomo retransmisor."
+      },
+      {
+        "name": "Voluntad Inquisitorial",
+        "description": "Pueden anular ardides enemigos una vez por batalla mediante autoridad absoluta del Interrogador."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "inquisitorial-agents-strat-1",
+        "name": "Autoridad del Ordo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Aumenta en 1 el coste en PM del próximo ardid que intente usar tu oponente."
+      },
+      {
+        "id": "inquisitorial-agents-strat-2",
+        "name": "Purga inquebrantable",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los agentes inquisitoriales ganan Equilibrado contra enemigos del Caos o Xenos."
+      },
+      {
+        "id": "inquisitorial-agents-fire-3",
+        "name": "Sello de interrogación",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Obliga a un agente enemigo cercano a revelar su orden o sufrir -1 a su próximo ataque."
+      },
+      {
+        "id": "inquisitorial-agents-fire-4",
+        "name": "Sacrificio por el Imperio",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Redirige un ataque hacia un auxiliar aliado o realiza una acción de disparo gratuita al caer."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "inquisitorial-interrogator",
+        "name": "Interrogador",
+        "codename": "",
+        "role": "Líder Inquisitorial",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-01.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-interrogator-w1",
+            "name": "Pistola automática reliquia con culata",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "inquisitorial-interrogator-w2",
+            "name": "Combate cuerpo a cuerpo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Autoridad absoluta",
+            "description": "Emite decretos inquisitoriales que alteran la iniciativa y coordinan las operaciones tácticas del séquito."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Líder Inquisitorial"
+        ]
+      },
+      {
+        "id": "inquisitorial-tome-skull",
+        "name": "Cráneo-Tomo",
+        "codename": "",
+        "role": "Reliquia Archivo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-02.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-tome-skull-w1",
+            "name": "Defensa servo",
+            "kind": "melee",
+            "atk": 2,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Lectura de edictos",
+            "description": "Proyecta plegarias y registros prohibidos que conceden repeticiones de tiradas y protegen la voluntad de los agentes cercanos."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Reliquia Archivo"
+        ]
+      },
+      {
+        "id": "inquisitorial-questkeeper",
+        "name": "Buscador de Verdad",
+        "codename": "",
+        "role": "Fanático de Asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-04.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-questkeeper-w1",
+            "name": "Eviscerador",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fervor implacable",
+            "description": "Canaliza su devoción inquisitorial para ignorar heridas graves y cargar con su enorme espada sierra a dos manos."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Fanático de Asalto"
+        ]
+      },
+      {
+        "id": "inquisitorial-death-world-veteran",
+        "name": "Veterano de Mundo Letal",
+        "codename": "",
+        "role": "Combatiente Experto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-05.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-death-world-veteran-w1",
+            "name": "Arma de asta",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal"
+            ]
+          },
+          {
+            "id": "inquisitorial-death-world-veteran-w2",
+            "name": "Cuchillo",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Superviviente endurecido",
+            "description": "Su instinto de caza en mundos hostiles le permite resistir daño letal y golpear primero en cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Combatiente Experto"
+        ]
+      },
+      {
+        "id": "inquisitorial-hexorcist",
+        "name": "Hexorcista",
+        "codename": "",
+        "role": "Cazador de Brujas",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-07.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-hexorcist-w1",
+            "name": "Escopeta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "inquisitorial-hexorcist-w2",
+            "name": "Culata de escopeta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Anatema psíquica",
+            "description": "Purga la disformidad mediante salmos sancionadores que suprimen poderes psíquicos y acciones de apoyo rivales."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Cazador de Brujas"
+        ]
+      },
+      {
+        "id": "inquisitorial-penal-legionnaire",
+        "name": "Legionario Penal",
+        "codename": "",
+        "role": "Tropa de Choque",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-09.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-penal-legionnaire-w1",
+            "name": "Lanzallamas de mano",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Saturación",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "inquisitorial-penal-legionnaire-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Redención en combate",
+            "description": "Lucha de forma temeraria en primera línea para expiar sus crímenes mediante asaltos incendiarios."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Tropa de Choque"
+        ]
+      },
+      {
+        "id": "inquisitorial-pistolier",
+        "name": "Pistolero",
+        "codename": "",
+        "role": "Duelista Táctico",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-10.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-pistolier-w1",
+            "name": "Pistola automática silenciada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "inquisitorial-pistolier-w2",
+            "name": "Pistola de plasma con mira",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "inquisitorial-pistolier-w3",
+            "name": "Culata de pistola",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Doble desenfunde",
+            "description": "Dispara sus dos pistolas en rápida sucesión eliminando centinelas en silencio o perforando blindajes con plasma."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Duelista Táctico"
+        ]
+      },
+      {
+        "id": "inquisitorial-gun-servitor",
+        "name": "Servidor Artillero",
+        "codename": "",
+        "role": "Plataforma Pesada",
+        "apl": 2,
+        "mov": 5,
+        "save": 4,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-12.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-gun-servitor-w1",
+            "name": "Cañón de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Área 2\"",
+              "Pesada",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "inquisitorial-gun-servitor-w2",
+            "name": "Bólter pesado",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-gun-servitor-w3",
+            "name": "Multifusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Pesada",
+              "Penetración 2",
+              "Devastadora 4"
+            ]
+          },
+          {
+            "id": "inquisitorial-gun-servitor-w4",
+            "name": "Servogarra",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mente esclavizada",
+            "description": "Su chasis cibernético soporta armamento pesado de apoyo bajo la dirección táctica directa del séquito inquisitorial."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Plataforma Pesada"
+        ]
+      }
+    ]
+  },
+  "kommandos": {
+    "slug": "kommandos",
+    "teamSize": 10,
+    "archetypesEs": "Infiltración / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Astutos pero Brutales",
+        "description": "Los Kommandos pueden Cargar incluso teniendo una orden de Ocultarse."
+      },
+      {
+        "name": "Especialistas del Kañón",
+        "description": "Combinan garrapatos bomba, garfios de escalada y trucos orkos para emboscar desde cualquier ángulo."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "kommandos-strat-1",
+        "name": "¡Waaagh! Snikrot",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Durante este punto de inflexión, tus Kommandos ganan Equilibrado en todos sus combates cuerpo a cuerpo."
+      },
+      {
+        "id": "kommandos-strat-2",
+        "name": "¡Ezto ez un truko!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Un Kommando en cobertura ignora el primer impacto normal recibido en cada disparo."
+      },
+      {
+        "id": "kommandos-fire-3",
+        "name": "¡Por Gorko (o Morko)!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al quedar incapacitado en combate, un Kommando golpea con un dado adicional antes de retirarse."
+      },
+      {
+        "id": "kommandos-fire-4",
+        "name": "¡Kargad chikoz!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Suma +2\" a la distancia de carga de un Kommando oculto que asalte desde terreno pesado."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "kommandos-boss-nob",
+        "name": "Gran Noble",
+        "codename": "",
+        "role": "Líder Komando",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-01.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-boss-nob-w1",
+            "name": "Piztola",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "kommandos-boss-nob-w2",
+            "name": "Garra de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Brutal"
+            ]
+          },
+          {
+            "id": "kommandos-boss-nob-w3",
+            "name": "Gran rebanadora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Implacable"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡A por ellos!",
+            "description": "Lidera el asalto orko desde el frente otorgando un punto de acción adicional a un komando cercano en cada turno."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Líder Komando"
+        ]
+      },
+      {
+        "id": "kommandos-breacha-boy",
+        "name": "Chiko Ariete",
+        "codename": "",
+        "role": "Zapador de Asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-02.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-breacha-boy-w1",
+            "name": "Piztola",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "kommandos-breacha-boy-w2",
+            "name": "Ariete hidráuliko",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡A través del muro!",
+            "description": "Usa su ariete hidráulico para atravesar muros y cobertura pesada abriendo rutas de carga inesperadas."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Zapador de Asalto"
+        ]
+      },
+      {
+        "id": "kommandos-burna-boy",
+        "name": "Chiko Kemador",
+        "codename": "",
+        "role": "Especialista Incendiario",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-03.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-burna-boy-w1",
+            "name": "Kemador",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "kommandos-burna-boy-w2",
+            "name": "Puñetazos",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Arde, kanijo!",
+            "description": "Satura habitaciones enteras y trincheras con chorros de combustible ignífugo ignorando la cobertura enemiga."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Especialista Incendiario"
+        ]
+      },
+      {
+        "id": "kommandos-comms-boy",
+        "name": "Chiko de Komunikazionez",
+        "codename": "",
+        "role": "Especialista en Señales",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-04.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-comms-boy-w1",
+            "name": "Piztola shokka",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "kommandos-comms-boy-w2",
+            "name": "Puñetazos",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Ezkucha al jefe!",
+            "description": "Retransmite órdenes por radio de chatarra para dar un punto de acción adicional a otro komando aliado."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Especialista en Señales"
+        ]
+      },
+      {
+        "id": "kommandos-dakka-boy",
+        "name": "Chiko Dakka",
+        "codename": "",
+        "role": "Fuego de Supresión",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-05.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-dakka-boy-w1",
+            "name": "Akribillador dakka",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Implacable"
+            ]
+          },
+          {
+            "id": "kommandos-dakka-boy-w2",
+            "name": "Puñetazos",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Lluvia de balas",
+            "description": "Desata una lluvia continua de proyectiles para fijar al enemigo y realizar disparos de oportunidad tras correr."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Fuego de Supresión"
+        ]
+      },
+      {
+        "id": "kommandos-grot",
+        "name": "Grot Komando",
+        "codename": "",
+        "role": "Explorador Sigiloso",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/kommandos/op-06.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-grot-w1",
+            "name": "Gancho de grot",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Gancho de escalada",
+            "description": "Se desliza oculto entre las sombras con su gancho para capturar objetivos remotos sin ser detectado."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Explorador Sigiloso"
+        ]
+      },
+      {
+        "id": "kommandos-rokkit-boy",
+        "name": "Chiko Lanzakohotez",
+        "codename": "",
+        "role": "Antitanque Pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-07.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-rokkit-boy-w1",
+            "name": "Lanzakohotez",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\"",
+              "Penetración 1",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "kommandos-rokkit-boy-w2",
+            "name": "Puñetazos",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Gran bum!",
+            "description": "Dispara salvas de cohetes inestables capaces de volar en pedazos a operadores blindados y grupos compactos."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Antitanque Pesado"
+        ]
+      }
+    ]
+  },
+  "legionaries": {
+    "slug": "legionaries",
+    "teamSize": 6,
+    "archetypesEs": "Seguridad / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "Marcas de los Dioses Oscuros",
+        "description": "Cada Legionario porta una Marca del Caos (Khorne, Nurgle, Tzeentch, Slaanesh o Absoluta) con bendiciones únicas."
+      },
+      {
+        "name": "Veteranos de la Larga Guerra",
+        "description": "Cada agente puede ejecutar dos acciones de Disparar o Combatir por activación."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "legionaries-strat-1",
+        "name": "Furia eterna",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Legionarios marcados por Khorne o Slaanesh ganan Incesante en combate cuerpo a cuerpo."
+      },
+      {
+        "id": "legionaries-strat-2",
+        "name": "Miasma y hechicería",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Legionarios de Nurgle o Tzeentch reducen en 1 la Penetración sufrida o repiten un dado."
+      },
+      {
+        "id": "legionaries-fire-3",
+        "name": "Muerte al Falso Emperador",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Repite todos los dados de ataque fallidos en combate contra enemigos del Imperium."
+      },
+      {
+        "id": "legionaries-fire-4",
+        "name": "Dádiva oscura",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al eliminar a un enemigo, el Legionario recupera 1D3 heridas y gana +1 PA temporal."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "legionaries-aspiring-champion",
+        "name": "Campeón Aspirante",
+        "codename": "",
+        "role": "Líder de escuadra del Caos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-01.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-aspiring-champion-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "legionaries-aspiring-champion-w2",
+            "name": "Maza de energía",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Aturdidor"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "En el Nombre de los Dioses",
+            "description": "Al activar este agente tras incapacitar a un enemigo o controlar un objetivo, genera un punto de mando adicional una vez por batalla."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Líder de escuadra del Caos"
+        ]
+      },
+      {
+        "id": "legionaries-chosen",
+        "name": "Elegido",
+        "codename": "",
+        "role": "Campeón duelista marcado por el Caos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-02.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-chosen-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "legionaries-chosen-w2",
+            "name": "Hoja demoniaca",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Favor Oscuro",
+            "description": "Al combatir cuerpo a cuerpo, recupera hasta 2 heridas cuando inflige daño crítico con su hoja demoniaca."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Campeón duelista marcado por el Caos"
+        ]
+      },
+      {
+        "id": "legionaries-balefire-acolyte",
+        "name": "Acolito del Fuego Funesto",
+        "codename": "",
+        "role": "Hechicero piromante de batalla",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-03.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-balefire-acolyte-w1",
+            "name": "Estallido igneo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\"",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "legionaries-balefire-acolyte-w2",
+            "name": "Daga maligna",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Hechiceria Disforme",
+            "description": "Puede lanzar ritos psíquicos para potenciar aliados con proteccion disforme o calcinar grupos enemigos a media distancia."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Hechicero piromante de batalla"
+        ]
+      },
+      {
+        "id": "legionaries-anointed",
+        "name": "Ungido",
+        "codename": "",
+        "role": "Asaltante poseído por demonio",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-04.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-anointed-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "legionaries-anointed-w2",
+            "name": "Garra demoniaca",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Desatar al Demonio",
+            "description": "Puede desatar al demonio interior para ganar ataque implacable y mitigacion de heridas hasta el final de la batalla."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Asaltante poseído por demonio"
+        ]
+      },
+      {
+        "id": "legionaries-shrivetalon",
+        "name": "Desollador",
+        "codename": "",
+        "role": "Acechante y terrorista de combate cercano",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-05.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-shrivetalon-w1",
+            "name": "Hojas desolladoras",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Trofeo Horrible",
+            "description": "Si vence en combate cuerpo a cuerpo o coloca un marcador macabro, reduce el limite de acciones de los enemigos cercanos."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Acechante y terrorista de combate cercano"
+        ]
+      },
+      {
+        "id": "legionaries-butcher",
+        "name": "Carnicero",
+        "codename": "",
+        "role": "Especialista en asalto brutal",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-06.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-butcher-w1",
+            "name": "Hacha sierra a dos manos",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frenesi Sanguinario",
+            "description": "Sus impactos críticos con el hacha sierra a dos manos desmoralizan a los enemigos cercanos y los obligan a retroceder."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Especialista en asalto brutal"
+        ]
+      },
+      {
+        "id": "legionaries-gunner",
+        "name": "Legionario Artillero",
+        "codename": "",
+        "role": "Especialista en armas especiales",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-07.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-gunner-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "legionaries-gunner-w2",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "legionaries-gunner-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Arsenal de Asalto",
+            "description": "Equipa armamento especial de asalto para limpiar cobertura enemiga o perforar blindajes pesados."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Especialista en armas especiales"
+        ]
+      },
+      {
+        "id": "legionaries-warrior",
+        "name": "Guerrero Legionario",
+        "codename": "",
+        "role": "Infanteria veterana del Caos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-14.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-warrior-w1",
+            "name": "Bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "legionaries-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Veterano de la Larga Guerra",
+            "description": "Aumenta su control de objetivos y repite un dado de ataque al disparar o combatir cerca de un marcador de misión."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Infanteria veterana del Caos"
+        ]
+      }
+    ]
+  },
+  "mandrakes": {
+    "slug": "mandrakes",
+    "teamSize": 9,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Dentro de las Sombras",
+        "description": "Mientras están en terreno pesado o sombras proyectadas, no pueden ser blanco de disparos a larga distancia."
+      },
+      {
+        "name": "Fuego espectral",
+        "description": "Sus descargas de fuego funesto ignoran cobertura y atraviesan armaduras."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "mandrakes-strat-1",
+        "name": "Paso entre penumbras",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Teletransporta un Mandrako de una zona de sombra a otra hasta a 8\" al iniciar su activación."
+      },
+      {
+        "id": "mandrakes-strat-2",
+        "name": "Oscuridad envolvente",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todos los Mandrakos se consideran dentro de las sombras durante el primer intercambio de fuego."
+      },
+      {
+        "id": "mandrakes-fire-3",
+        "name": "Alarido del vacío",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un enemigo a 3\" de un Mandrako sufre -1 a su salvación hasta el final de la secuencia."
+      },
+      {
+        "id": "mandrakes-fire-4",
+        "name": "Cosecha de sombras",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Gasta una ficha de cosecha de almas para ganar Letal 5+ y recuperar 2 heridas."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "mandrakes-nightfiend",
+        "name": "Acechante Nocturno",
+        "codename": "",
+        "role": "Líder espectral de la oscuridad",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/mandrakes/op-01.jpg",
+        "weapons": [
+          {
+            "id": "mandrakes-nightfiend-w1",
+            "name": "Ráfaga funesta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "mandrakes-nightfiend-w2",
+            "name": "Hoja espectral",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Presagio Sombrío",
+            "description": "Ignora la cobertura ligera mientras está dentro de las sombras y puede predecir movimientos enemigos al inicio de su activación."
+          }
+        ],
+        "keywords": [
+          "Mandrágoras",
+          "Xenos",
+          "Líder espectral de la oscuridad"
+        ]
+      },
+      {
+        "id": "mandrakes-abyssal",
+        "name": "Abisal",
+        "codename": "",
+        "role": "Lanzador de fuego espectral",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/mandrakes/op-02.jpg",
+        "weapons": [
+          {
+            "id": "mandrakes-abyssal-w1",
+            "name": "Oleada funesta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "mandrakes-abyssal-w2",
+            "name": "Hoja de acero tenue",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marca del Fuego Funesto",
+            "description": "Marca enemigos con llamas disformes de fuego funesto que facilitan el impacto del resto del comando."
+          }
+        ],
+        "keywords": [
+          "Mandrágoras",
+          "Xenos",
+          "Lanzador de fuego espectral"
+        ]
+      },
+      {
+        "id": "mandrakes-chooser-of-the-flesh",
+        "name": "Selector de la Carne",
+        "codename": "",
+        "role": "Verdugo cazador de almas",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/mandrakes/op-03.jpg",
+        "weapons": [
+          {
+            "id": "mandrakes-chooser-of-the-flesh-w1",
+            "name": "Ráfaga funesta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "mandrakes-chooser-of-the-flesh-w2",
+            "name": "Hoja funesta",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cosechador de Almas",
+            "description": "Obtiene fichas de cosecha de almas al incapacitar enemigos cuerpo a cuerpo para potenciar sus ataques posteriores."
+          }
+        ],
+        "keywords": [
+          "Mandrágoras",
+          "Xenos",
+          "Verdugo cazador de almas"
+        ]
+      },
+      {
+        "id": "mandrakes-dirgemaw",
+        "name": "Fauces del Lamento",
+        "codename": "",
+        "role": "Emisario de terror psíquico",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/mandrakes/op-04.jpg",
+        "weapons": [
+          {
+            "id": "mandrakes-dirgemaw-w1",
+            "name": "Ráfaga funesta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "mandrakes-dirgemaw-w2",
+            "name": "Hoja de acero tenue",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Alarido Atormentador",
+            "description": "Emite un alarido espectral que atormenta a un enemigo visible y reduce su limite de acciones."
+          }
+        ],
+        "keywords": [
+          "Mandrágoras",
+          "Xenos",
+          "Emisario de terror psíquico"
+        ]
+      },
+      {
+        "id": "mandrakes-shadeweaver",
+        "name": "Tejesombras",
+        "codename": "",
+        "role": "Tejedor de portales de sombra",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/mandrakes/op-05.jpg",
+        "weapons": [
+          {
+            "id": "mandrakes-shadeweaver-w1",
+            "name": "Hojas de acero tenue",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Portal de Sombras",
+            "description": "Crea portales entre zonas de sombra para permitir que los agentes mandrakos se teletransporten por el tablero."
+          }
+        ],
+        "keywords": [
+          "Mandrágoras",
+          "Xenos",
+          "Tejedor de portales de sombra"
+        ]
+      },
+      {
+        "id": "mandrakes-warrior",
+        "name": "Guerrero Mandrako",
+        "codename": "",
+        "role": "Acechante dimensional de sombras",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/mandrakes/op-06.jpg",
+        "weapons": [
+          {
+            "id": "mandrakes-warrior-w1",
+            "name": "Ráfaga funesta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "mandrakes-warrior-w2",
+            "name": "Hoja de acero tenue",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Paso Sombrío",
+            "description": "Desaparece entre sombras y terreno oscuro para evitar fuego enemigo a larga distancia."
+          }
+        ],
+        "keywords": [
+          "Mandrágoras",
+          "Xenos",
+          "Acechante dimensional de sombras"
+        ]
+      }
+    ]
+  },
+  "nemesis-claw": {
+    "slug": "nemesis-claw",
+    "teamSize": 6,
+    "archetypesEs": "Infiltración / Buscar y destruir",
+    "factionRules": [
+      {
+        "name": "En la Medianoche Vestido",
+        "description": "Mientras están oscurecidos o en terreno pesado elevado, reducen la eficacia de los disparos enemigos."
+      },
+      {
+        "name": "Terror de Nostramo",
+        "description": "Las bajas causadas en combate cercano penalizan el control de objetivos y moral de enemigos próximos."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "nemesis-claw-strat-1",
+        "name": "Cazadores nocturnos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus Marines de Garra Némesis ganan +1\" de Movimiento al avanzar hacia enemigos heridos."
+      },
+      {
+        "id": "nemesis-claw-strat-2",
+        "name": "Proclama de terror",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los enemigos a 3\" de tus agentes no pueden usar repeticiones de mando gratuitas."
+      },
+      {
+        "id": "nemesis-claw-fire-3",
+        "name": "Vox-alarido",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Interfiere una activación enemiga obligando a activar otro agente distinto si falla el chequeo."
+      },
+      {
+        "id": "nemesis-claw-fire-4",
+        "name": "Desollamiento brutal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Convierte dos éxitos normales en críticos tras cargar contra un enemigo aislado."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "nemesis-claw-visionary",
+        "name": "Visionario",
+        "codename": "",
+        "role": "Líder profético de los Amos de la Noche",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-01.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-visionary-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "nemesis-claw-visionary-w2",
+            "name": "Hoja sierra de Nostramo",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Presciencia Oscura",
+            "description": "Usa visiones prescientes para anular repeticiones rivales y anticipar la iniciativa del combate."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Líder profético de los Amos de la Noche"
+        ]
+      },
+      {
+        "id": "nemesis-claw-fearmonger",
+        "name": "Sembrador del Miedo",
+        "codename": "",
+        "role": "Saboteador y alquimista del terror",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-02.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-fearmonger-w1",
+            "name": "Pistola bólter con mira",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Silenciosa",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "nemesis-claw-fearmonger-w2",
+            "name": "Granada de terrorquímica",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "nemesis-claw-fearmonger-w3",
+            "name": "Hoja corrompida",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vial de Terrorquímica",
+            "description": "Envenena marcadores de objetivo con químicos del terror que infligen heridas mortales al enemigo al activarse cerca."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Saboteador y alquimista del terror"
+        ]
+      },
+      {
+        "id": "nemesis-claw-ventrilokar",
+        "name": "Ventrilokar",
+        "codename": "",
+        "role": "Portador de icono imitador de voces",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          {
+            "id": "nemesis-claw-ventrilokar-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "nemesis-claw-ventrilokar-w2",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Eco Engañoso",
+            "description": "Su macabro icono imita transmisiones enemigas para obligar a un agente rival a cambiar su orden o retroceder."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Portador de icono imitador de voces"
+        ]
+      },
+      {
+        "id": "nemesis-claw-skinthief",
+        "name": "Ladrón de Pieles",
+        "codename": "",
+        "role": "Verdugo especializado en terror cuerpo a cuerpo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-04.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-skinthief-w1",
+            "name": "Guja sierra de Nostramo",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Desollador Implacable",
+            "description": "Aterroriza a los enemigos heridos e impide que retrocedan fácilmente de su guja sierra."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Verdugo especializado en terror cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "nemesis-claw-gunner",
+        "name": "Artillero Garra Némesis",
+        "codename": "",
+        "role": "Especialista en fuego antiblindaje",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-05.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-gunner-w1",
+            "name": "Rifle de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "nemesis-claw-gunner-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Emboscada Nocturna",
+            "description": "Despliega armamento de plasma, fusión o lanzallamas desde posiciones ocultas en la penumbra."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Especialista en fuego antiblindaje"
+        ]
+      },
+      {
+        "id": "nemesis-claw-heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Apoyo pesado de supresión",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-07.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-heavy-gunner-w1",
+            "name": "Bólter pesado",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "nemesis-claw-heavy-gunner-w2",
+            "name": "Lanzamisiles",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Pesada",
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "nemesis-claw-heavy-gunner-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego de Supresión",
+            "description": "Mantiene fuego sostenido de bólter pesado o lanzamisiles para suprimir pasillos y zonas abiertas."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Apoyo pesado de supresión"
+        ]
+      },
+      {
+        "id": "nemesis-claw-screecher",
+        "name": "Aullador",
+        "codename": "",
+        "role": "Cazador veloz con garras relámpago",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-09.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-screecher-w1",
+            "name": "Garras relámpago",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Grito de Caza",
+            "description": "Emite un chillido sónico ensordecedor que bloquea las repeticiones de ataque del rival durante el combate cercano."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Cazador veloz con garras relámpago"
+        ]
+      },
+      {
+        "id": "nemesis-claw-warrior",
+        "name": "Guerrero Garra Némesis",
+        "codename": "",
+        "role": "Marine del Caos terrorista de primera linea",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/nemesis-claw/op-10.jpg",
+        "weapons": [
+          {
+            "id": "nemesis-claw-warrior-w1",
+            "name": "Bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "nemesis-claw-warrior-w2",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "nemesis-claw-warrior-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "En la Medianoche Vestido",
+            "description": "Aprovecha la oscuridad y el terreno elevado para permanecer oculto hasta el instante del asalto."
+          }
+        ],
+        "keywords": [
+          "Garra Némesis",
+          "Caos",
+          "Marine del Caos terrorista de primera linea"
+        ]
+      }
+    ]
+  },
+  "novitiates": {
+    "slug": "novitiates",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Seguridad",
+    "factionRules": [
+      {
+        "name": "Actos de Fe",
+        "description": "Generan puntos de Fe al inicio del turno para modificar resultados de dados o convertir fallos en éxitos."
+      },
+      {
+        "name": "Devoción incandescente",
+        "description": "Las Noviciadas potencian sus lanzallamas y cargas cuerpo a cuerpo al gastar puntos de Fe."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "novitiates-strat-1",
+        "name": "Milagro del Emperador",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Gana 1D3 puntos de Fe adicionales en la fase de estrategia para todo tu comando."
+      },
+      {
+        "id": "novitiates-strat-2",
+        "name": "Defensoras de la Fe",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Mejora la salvación de tus Noviciadas en marcadores de objetivo mediante fervor sagrado."
+      },
+      {
+        "id": "novitiates-fire-3",
+        "name": "Golpe de redención",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Gasta puntos de Fe para ascender un dado de ataque en combate a éxito crítico."
+      },
+      {
+        "id": "novitiates-fire-4",
+        "name": "Intercesión sagrada",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Evita la primera baja de una Noviciada cercana dejándola con 1 herida restante."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "novitiates-superior",
+        "name": "Novicia Superior",
+        "codename": "",
+        "role": "Comandante veterana del Adepta Sororitas",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/novitiates/op-01.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-superior-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "novitiates-superior-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Guía de la Fe",
+            "description": "Genera puntos de Fe adicionales y ordena a las novicias cercanas avanzar o combatir con fervor renovado."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Comandante veterana del Adepta Sororitas"
+        ]
+      },
+      {
+        "id": "novitiates-militant",
+        "name": "Novicia Militante",
+        "codename": "",
+        "role": "Tropa devota de asalto y cobertura",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-03.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-militant-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-militant-w2",
+            "name": "Rifle automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "novitiates-militant-w3",
+            "name": "Hoja de Novicia",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fervor Militante",
+            "description": "Gasta puntos de Fe para mejorar tiradas de ataque o salvación al disputar objetivos sagrados."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Tropa devota de asalto y cobertura"
+        ]
+      },
+      {
+        "id": "novitiates-dialogus",
+        "name": "Dialoga",
+        "codename": "",
+        "role": "Oradora litúrgica e inspiradora de fe",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-04.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-dialogus-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-dialogus-w2",
+            "name": "Báculo de Dialoga",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Aturdidor"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Oratoria Sagrada",
+            "description": "Recita himnos sagrados para generar puntos de Fe extra y otorgar más acciones a una hermana cercana."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Oradora litúrgica e inspiradora de fe"
+        ]
+      },
+      {
+        "id": "novitiates-duellist",
+        "name": "Duelista",
+        "codename": "",
+        "role": "Esgrimista ágil de vanguardia",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-05.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-duellist-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-duellist-w2",
+            "name": "Hojas de duelo",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Incesante"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Parada Maestra",
+            "description": "Bloquea golpes enemigos con precisión letal y contraataca inmediatamente en combate cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Esgrimista ágil de vanguardia"
+        ]
+      },
+      {
+        "id": "novitiates-hospitaller",
+        "name": "Hospitalaria",
+        "codename": "",
+        "role": "Médica de campo y sanadora sagrada",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-07.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-hospitaller-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-hospitaller-w2",
+            "name": "Sierra quirúrgica",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cuidados de Campo",
+            "description": "Restaura heridas de las novicias aliadas cercanas y puede evitar la primera incapacitación cercana por ronda."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Médica de campo y sanadora sagrada"
+        ]
+      },
+      {
+        "id": "novitiates-penitent",
+        "name": "Penitente",
+        "codename": "",
+        "role": "Fanática de choque con arma pesada",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-08.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-penitent-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-penitent-w2",
+            "name": "Eviscerador de Penitente",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Voto de Redencion",
+            "description": "Su fanatismo le permite ignorar heridas graves y cargar contra él enemigo con su eviscerador sierra."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Fanática de choque con arma pesada"
+        ]
+      },
+      {
+        "id": "novitiates-purgatus",
+        "name": "Purgatus",
+        "codename": "",
+        "role": "Especialista purificadora con lanzallamas",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-11.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-purgatus-w1",
+            "name": "Lanzallamas del Ministorum",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "novitiates-purgatus-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Llama Purificadora",
+            "description": "Purifica posiciones fortificadas con promethium sagrado que ignora la cobertura enemiga."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Especialista purificadora con lanzallamas"
+        ]
+      },
+      {
+        "id": "novitiates-condemnor",
+        "name": "Condenadora",
+        "codename": "",
+        "role": "Cazadora de psíquicos con ballesta sagrada",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-12.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-condemnor-w1",
+            "name": "Lanzaestacas Condemnor",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "novitiates-condemnor-w2",
+            "name": "Vara anuladora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vara Anuladora",
+            "description": "Sus virotes bendecidos y su vara anuladora castigan severamente a hechiceros y líderes enemigos."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Cazadora de psíquicos con ballesta sagrada"
+        ]
+      }
+    ]
+  },
+  "pathfinders": {
+    "slug": "pathfinders",
+    "teamSize": 12,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Marcadores Telemétricos",
+        "description": "Colocan marcadores telemétricos sobre enemigos visibles para otorgar repeticiones, ignorar cobertura e incrementar letalidad."
+      },
+      {
+        "name": "El Arte de la Guerra",
+        "description": "Alternan entre Kauyon y Mont'ka para potenciar disparos estacionarios o avances agresivos."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "pathfinders-strat-1",
+        "name": "Fuego coordinado Mont'ka",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Rastreadores que reposicionen ganan Equilibrado con sus carabinas de pulso a 6\"."
+      },
+      {
+        "id": "pathfinders-strat-2",
+        "name": "Emboscada Kauyon",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Rastreadores inmóviles ganan Incesante frente a enemigos con marcadores telemétricos."
+      },
+      {
+        "id": "pathfinders-fire-3",
+        "name": "Red de drones",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Transfiere un impacto sufrido por un Rastreador a un dron aliado a 3\" o menos."
+      },
+      {
+        "id": "pathfinders-fire-4",
+        "name": "Señal telemétrica digna",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Añade 2 marcadores telemétricos extra a un blanco visible tras activar al Especialista en Comunicaciones."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "pathfinders-shasui",
+        "name": "Shas'ui Rastreador",
+        "codename": "",
+        "role": "Líder táctico de exploración T'au",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-01.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-shasui-w1",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-shasui-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Arte de la Guerra",
+            "description": "Coordina el fuego marcado del comando y concede un punto de acción adicional a un rastreador cercano."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Líder táctico de exploración T'au"
+        ]
+      },
+      {
+        "id": "pathfinders-comms-specialist",
+        "name": "Especialista en Comunicaciones",
+        "codename": "",
+        "role": "Enlace de transmisiones y apoyo táctico",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-02.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-comms-specialist-w1",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-comms-specialist-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal de Mando",
+            "description": "Transmite ordenes a larga distancia para otorgar más acciones a rastreadores aliados y coordinar designadores láser."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Enlace de transmisiones y apoyo táctico"
+        ]
+      },
+      {
+        "id": "pathfinders-drone-controller",
+        "name": "Controlador de Drones",
+        "codename": "",
+        "role": "Operador remoto de red de drones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-03.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-drone-controller-w1",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-drone-controller-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Enlace de Drones",
+            "description": "Enlaza su consola táctica con los drones del comando para mejorar su puntería y permitir acciones de misión."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Operador remoto de red de drones"
+        ]
+      },
+      {
+        "id": "pathfinders-marksman",
+        "name": "Tirador Selecto",
+        "codename": "",
+        "role": "Francotirador de largo alcance",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-05.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-marksman-w1",
+            "name": "Rifle acelerador de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Letal 5+",
+              "Penetración 1",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "pathfinders-marksman-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Óptica de Francotirador",
+            "description": "Emplea ópticas de precisión para abatir objetivos ocultos y mejorar la letalidad de su rifle acelerador."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Francotirador de largo alcance"
+        ]
+      },
+      {
+        "id": "pathfinders-weapons-expert",
+        "name": "Experto en Armas",
+        "codename": "",
+        "role": "Artillero antiblindaje de precisión",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-07.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-weapons-expert-w1",
+            "name": "Rifle de iones",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "pathfinders-weapons-expert-w2",
+            "name": "Rifle acelerador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada",
+              "Letal 5+",
+              "Penetración 1",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "pathfinders-weapons-expert-w3",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Armamento Experimental",
+            "description": "Equipa rifles de iones sobrecargados o rifles aceleradores capaces de perforar las armaduras más pesadas."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Artillero antiblindaje de precisión"
+        ]
+      }
+    ]
+  },
+  "phobos-strike-team": {
+    "slug": "phobos-strike-team",
+    "teamSize": 6,
+    "archetypesEs": "Infiltración, Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Guerra de Guerrilla",
+        "description": "Pueden cambiar su orden al activarse, ejecutar acciones de Guardia y retirarse tras hostigar objetivos."
+      },
+      {
+        "name": "Especialistas Phobos",
+        "description": "Combinan visores Occulus, minas Haywire y despliegue avanzado para controlar todo el tablero."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "phobos-strike-team-strat-1",
+        "name": "Vanguardia",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus agentes Phobos ignoran terreno ligero al mover y suman +1\" a Reposicionar."
+      },
+      {
+        "id": "phobos-strike-team-strat-2",
+        "name": "Doctrina de sigilo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Phobos con orden de Ocultarse retienen un éxito de defensa adicional en cobertura."
+      },
+      {
+        "id": "phobos-strike-team-fire-3",
+        "name": "Fuego de supresión táctico",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un agente en Guardia dispara inmediatamente aunque tenga orden de Ocultarse."
+      },
+      {
+        "id": "phobos-strike-team-fire-4",
+        "name": "Desenganche táctico",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Retrocede hasta 3\" tras combatir cuerpo a cuerpo para evitar quedar expuesto."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "infiltrator-sergeant",
+        "name": "Sargento Infiltrador",
+        "codename": "",
+        "role": "Líder Táctico",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-01.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-sergeant-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-sergeant-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ventaja táctica",
+            "description": "Una vez por batalla puede repetir una tirada de iniciativa si está en la zona de combate, o usar una estratagema de tiroteo por 0 PM."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Líder Táctico"
+        ]
+      },
+      {
+        "id": "incursor-sergeant",
+        "name": "Sargento Incursor",
+        "codename": "",
+        "role": "Líder de Asalto",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-02.jpg",
+        "weapons": [
+          {
+            "id": "incursor-sergeant-w1",
+            "name": "Carabina bólter Occulus",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "incursor-sergeant-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Visor Occulus",
+            "description": "Ignora los modificadores de cobertura ligera al disparar y permite coordinar el avance inicial del comando."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Líder de Asalto"
+        ]
+      },
+      {
+        "id": "reiver-sergeant",
+        "name": "Sargento Reiver",
+        "codename": "",
+        "role": "Líder de Choque",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-03.jpg",
+        "weapons": [
+          {
+            "id": "reiver-sergeant-w1",
+            "name": "Pistola bólter de edición especial",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "reiver-sergeant-w2",
+            "name": "Cuchillo de combate",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tropas del terror",
+            "description": "Los enemigos a 3 pulgadas o menos reducen en 1 su control de objetivos y sus tiradas de combate sufren penalización."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Líder de Choque"
+        ]
+      },
+      {
+        "id": "infiltrator-helix-adept",
+        "name": "Adepto Helix Infiltrador",
+        "codename": "",
+        "role": "Médico de Campo",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-05.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-helix-adept-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-helix-adept-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Guantelete Helix",
+            "description": "Una vez por punto de inflexión evita que un aliado Phobos a 3 pulgadas quede incapacitado, dejandolo con 1D3 heridas."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Médico de Campo"
+        ]
+      },
+      {
+        "id": "infiltrator-saboteur",
+        "name": "Saboteador Infiltrador",
+        "codename": "",
+        "role": "Especialista en Explosivos",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-06.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-saboteur-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-saboteur-w2",
+            "name": "Detonador remoto",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Área 2\"",
+              "Silenciosa",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "infiltrator-saboteur-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Carga de demolición",
+            "description": "Coloca un marcador de explosivos en el terreno que puede detonar a distancia mediante su detonador remoto."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Especialista en Explosivos"
+        ]
+      },
+      {
+        "id": "infiltrator-veteran",
+        "name": "Veterano Infiltrador",
+        "codename": "",
+        "role": "Veterano de Vanguardia",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-07.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-veteran-w1",
+            "name": "Carabina bólter personalizada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+",
+              "Equilibrado"
+            ]
+          },
+          {
+            "id": "infiltrator-veteran-w2",
+            "name": "Cuchillo de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Equipo personalizado",
+            "description": "Selecciona dos mejoras permanentes de arma al inicio de la batalla para su carabina bólter personalizada y su cuchillo."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Veterano de Vanguardia"
+        ]
+      },
+      {
+        "id": "incursor-marksman",
+        "name": "Tirador Incursor",
+        "codename": "",
+        "role": "Tirador de Precisión",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-10.jpg",
+        "weapons": [
+          {
+            "id": "incursor-marksman-w1",
+            "name": "Carabina bólter de tirador Stalker",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "incursor-marksman-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Rastrear objetivo",
+            "description": "Puede realizar la acción de Guardia incluso con orden de Ocultarse para interceptar enemigos en movimiento."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Tirador de Precisión"
+        ]
+      },
+      {
+        "id": "incursor-minelayer",
+        "name": "Minador Incursor",
+        "codename": "",
+        "role": "Control de Zona",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-11.jpg",
+        "weapons": [
+          {
+            "id": "incursor-minelayer-w1",
+            "name": "Carabina bólter Occulus",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "incursor-minelayer-w2",
+            "name": "Mina Haywire",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "incursor-minelayer-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Despliegue de mina Haywire",
+            "description": "Coloca una mina de proximidad que estalla automaticamente cuando un operativo enemigo entra en su radio."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Control de Zona"
+        ]
+      }
+    ]
+  },
+  "plague-marines": {
+    "slug": "plague-marines",
+    "teamSize": 6,
+    "archetypesEs": "Seguridad, Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Asquerosamente Resistente",
+        "description": "Tiran 1D6 por cada punto de daño sufrido; con 5+ ignoran ese daño por completo."
+      },
+      {
+        "name": "Aura de Contagio",
+        "description": "Aplican marcadores de Veneno en combate y disparos corruptos que reducen la resistencia rival."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "plague-marines-strat-1",
+        "name": "Nube de moscas",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Considera Oscurecido a cualquier Marine de Plaga a más de 6\" del tirador enemigo."
+      },
+      {
+        "id": "plague-marines-strat-2",
+        "name": "Contagio virulento",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los enemigos con marcadores de Veneno sufren 1D3 heridas mortales al inicio de su activación."
+      },
+      {
+        "id": "plague-marines-fire-3",
+        "name": "Resiliencia putrefacta",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Mejora la tirada de Asquerosamente Resistente a 4+ durante una secuencia de combate."
+      },
+      {
+        "id": "plague-marines-fire-4",
+        "name": "Marcha inexorable",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Marine de Plaga ignora el modificador de Movimiento por Herido y dispara tras mover."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "champion",
+        "name": "Campeón Marine de Plaga",
+        "codename": "",
+        "role": "Líder Pútrido",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/plague-marines/op-01.jpg",
+        "weapons": [
+          {
+            "id": "champion-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "champion-w2",
+            "name": "Espada de plaga",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Veneno"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Asquerosamente resistente",
+            "description": "Al recibir daño, tira 1D6 por cada herida perdida y con 5+ la ignora; además aplica marcadores de veneno."
+          }
+        ],
+        "keywords": [
+          "Marines de Plaga",
+          "Caos",
+          "Líder Pútrido"
+        ]
+      },
+      {
+        "id": "icon-bearer",
+        "name": "Portador del Icono",
+        "codename": "",
+        "role": "Estandarte de Contagio",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/plague-marines/op-02.jpg",
+        "weapons": [
+          {
+            "id": "icon-bearer-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "icon-bearer-w2",
+            "name": "Cuchillo de plaga",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Veneno"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Icono del Contagio",
+            "description": "Suma 1 a su LPA al controlar marcadores de objetivo y potencia el alcance del aura de contagio de Nurgle."
+          }
+        ],
+        "keywords": [
+          "Marines de Plaga",
+          "Caos",
+          "Estandarte de Contagio"
+        ]
+      },
+      {
+        "id": "fighter",
+        "name": "Luchador de Plaga",
+        "codename": "",
+        "role": "Especialista Cuerpo a Cuerpo",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/plague-marines/op-03.jpg",
+        "weapons": [
+          {
+            "id": "fighter-w1",
+            "name": "Mayal de la Corrupción",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Choque",
+              "Veneno"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Furia purulenta",
+            "description": "Sus golpes críticos con el mayal eliminan éxitos enemigos y propagan marcadores de veneno en combate."
+          }
+        ],
+        "keywords": [
+          "Marines de Plaga",
+          "Caos",
+          "Especialista Cuerpo a Cuerpo"
+        ]
+      },
+      {
+        "id": "heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Apoyo Quimico",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/plague-marines/op-04.jpg",
+        "weapons": [
+          {
+            "id": "heavy-gunner-w1",
+            "name": "Escupidor de plaga",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\"",
+              "Veneno"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w2",
+            "name": "Cuchillo de plaga",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Veneno"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Lluvia corrosiva",
+            "description": "Satura posiciones atrincheradas ignorando cobertura e infectando multiples objetivos a corto alcance."
+          }
+        ],
+        "keywords": [
+          "Marines de Plaga",
+          "Caos",
+          "Apoyo Quimico"
+        ]
+      },
+      {
+        "id": "malignant-plaguecaster",
+        "name": "Lanzaplagas Maligno",
+        "codename": "",
+        "role": "Psíquico de Nurgle",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/plague-marines/op-02.jpg",
+        "weapons": [
+          {
+            "id": "malignant-plaguecaster-w1",
+            "name": "Viento de plaga",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Saturación",
+              "Ráfaga 1\"",
+              "Veneno"
+            ]
+          },
+          {
+            "id": "malignant-plaguecaster-w2",
+            "name": "Báculo corrupto",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque",
+              "Aturdidor",
+              "Veneno"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Miasma venenoso",
+            "description": "Acción psíquica que inflige marcadores de veneno a enemigos visibles o regenera heridas de un aliado cercano."
+          }
+        ],
+        "keywords": [
+          "Marines de Plaga",
+          "Caos",
+          "Psíquico de Nurgle"
+        ]
+      }
+    ]
+  },
+  "ratlings": {
+    "slug": "ratlings",
+    "teamSize": 11,
+    "archetypesEs": "Seguridad, Infiltración",
+    "factionRules": [
+      {
+        "name": "Francotiradores Abhumanos",
+        "description": "Los Ratlings disparan y se ocultan tras cobertura mediante su maniobra de Escabullirse tras disparar."
+      },
+      {
+        "name": "Escolta Ogryn / Bullgryn",
+        "description": "Cuentan con guardaespaldas Ogryn y Bullgryn de alta resistencia para proteger la retaguardia."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "ratlings-strat-1",
+        "name": "Tiro certero y retirada",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tras realizar una acción de Disparar, los Ratlings ejecutan una acción gratuita de Correr de 2\"."
+      },
+      {
+        "id": "ratlings-strat-2",
+        "name": "Suministros ocultos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus francotiradores ganan Letal 5+ en el primer disparo realizado desde cobertura."
+      },
+      {
+        "id": "ratlings-fire-3",
+        "name": "¡Cuidado, pequeñín!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Bullgryn o Ogryn a 3\" intercepta una carga dirigida contra un Ratling cercano."
+      },
+      {
+        "id": "ratlings-fire-4",
+        "name": "Ojo de águila",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Ignora el estado Oscurecido del objetivo al disparar con un rifle de francotirador Ratling."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "fixer",
+        "name": "Reparador",
+        "codename": "",
+        "role": "Líder Contrabandista",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/ratlings/op-01.jpg",
+        "weapons": [
+          {
+            "id": "fixer-w1",
+            "name": "Rifle de francotirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "fixer-w2",
+            "name": "Rifle de batalla",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "fixer-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Suministros de contrabando",
+            "description": "Coordina el despliegue de la escuadra y redistribuye munición especial y artilugios entre los Ratlings."
+          }
+        ],
+        "keywords": [
+          "Ratlings",
+          "Imperium",
+          "Líder Contrabandista"
+        ]
+      },
+      {
+        "id": "battlemutt",
+        "name": "Perro de Combate",
+        "codename": "",
+        "role": "Bestia Exploradora",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 4,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/ratlings/op-02.jpg",
+        "weapons": [
+          {
+            "id": "battlemutt-w1",
+            "name": "Fauces afiladas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Olfato de caza",
+            "description": "Detecta operativos ocultos a corto alcance y protege a los francotiradores trabando amenazas en combate."
+          }
+        ],
+        "keywords": [
+          "Ratlings",
+          "Imperium",
+          "Bestia Exploradora"
+        ]
+      },
+      {
+        "id": "bomber",
+        "name": "Bombardero",
+        "codename": "",
+        "role": "Saboteador de Trampas",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/ratlings/op-03.jpg",
+        "weapons": [
+          {
+            "id": "bomber-w1",
+            "name": "Rifle de francotirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Pesada",
+              "Silenciosa",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "bomber-w2",
+            "name": "Brazo biónico",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcadores de cable trampa",
+            "description": "Despliega marcadores de cable trampa explosivos que detonan cuando un enemigo cruza el paso."
+          }
+        ],
+        "keywords": [
+          "Ratlings",
+          "Imperium",
+          "Saboteador de Trampas"
+        ]
+      },
+      {
+        "id": "bullgryn",
+        "name": "Bullgryn",
+        "codename": "",
+        "role": "Muro de Escudo",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 16,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/ratlings/op-04.jpg",
+        "weapons": [
+          {
+            "id": "bullgryn-w1",
+            "name": "Guantelete granadero",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "bullgryn-w2",
+            "name": "Maza de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escudo losa y proteccion",
+            "description": "Su escudo losa mejora su salvación a 3+ y bloquea ataques enemigos mientras protege la linea frontal."
+          }
+        ],
+        "keywords": [
+          "Ratlings",
+          "Imperium",
+          "Muro de Escudo"
+        ]
+      },
+      {
+        "id": "ogryn",
+        "name": "Ogryn",
+        "codename": "",
+        "role": "Fuerza de Choque",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 16,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/ratlings/op-05.jpg",
+        "weapons": [
+          {
+            "id": "ogryn-w1",
+            "name": "Cañón destripador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "ogryn-w2",
+            "name": "Bayoneta pesada",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Avalancha abhumana",
+            "description": "Causa daño mortal al cargar y absorbe fuego pesado gracias a su enorme reserva de heridas."
+          }
+        ],
+        "keywords": [
+          "Ratlings",
+          "Imperium",
+          "Fuerza de Choque"
+        ]
+      }
+    ]
+  },
+  "raveners": {
+    "slug": "raveners",
+    "teamSize": 5,
+    "archetypesEs": "Infiltración, Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Red de Túneles",
+        "description": "Emergen desde marcadores de túnel subterráneos para emboscar por sorpresa y reaparecer en otros sectores."
+      },
+      {
+        "name": "Sinapsis depredadora",
+        "description": "El Ravener Prime coordina emboscadas múltiples y mantiene la ferocidad de la prole."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "raveners-strat-1",
+        "name": "Excavación veloz",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Coloca un nuevo marcador de túnel hasta a 6\" de un Ravener al iniciar la fase de estrategia."
+      },
+      {
+        "id": "raveners-strat-2",
+        "name": "Frenesí subterráneo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Raveners que emergen de un túnel ganan Equilibrado y +1 ataque al cargar."
+      },
+      {
+        "id": "raveners-fire-3",
+        "name": "Emboscada sísmica",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Interrumpe el movimiento enemigo haciendo emerger un Ravener desde un túnel a 3\"."
+      },
+      {
+        "id": "raveners-fire-4",
+        "name": "Repliegue bajo tierra",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Retira un Ravener herido hacia la red de túneles tras combatir para curar 1D3 heridas."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "ravener-prime",
+        "name": "Ravener Prime",
+        "codename": "",
+        "role": "Líder Sinaptico",
+        "apl": 3,
+        "mov": 7,
+        "save": 5,
+        "wounds": 21,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/raveners/op-01.jpg",
+        "weapons": [
+          {
+            "id": "ravener-prime-w1",
+            "name": "Garras segadoras y pinzas aceradas",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Desgarradora",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "ravener-prime-w2",
+            "name": "Hoja caudal",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Depredador sinaptico",
+            "description": "Dirige los túneles de la prole y coordina emboscadas subterráneas desde los marcadores de túnel."
+          }
+        ],
+        "keywords": [
+          "Mantifex",
+          "Xenos",
+          "Líder Sinaptico"
+        ]
+      },
+      {
+        "id": "tremorscythe",
+        "name": "Tremorscythe",
+        "codename": "",
+        "role": "Emboscador Sísmico",
+        "apl": 3,
+        "mov": 7,
+        "save": 5,
+        "wounds": 20,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/raveners/op-02.jpg",
+        "weapons": [
+          {
+            "id": "tremorscythe-w1",
+            "name": "Garras segadoras",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Emboscada subterránea",
+            "description": "Puede interrumpir activaciones enemigas emergiendo desde túneles cercanos cuando un rival se aproxima."
+          }
+        ],
+        "keywords": [
+          "Mantifex",
+          "Xenos",
+          "Emboscador Sísmico"
+        ]
+      },
+      {
+        "id": "venomspitter",
+        "name": "Escupeveneno",
+        "codename": "",
+        "role": "Artillero Biológico",
+        "apl": 3,
+        "mov": 7,
+        "save": 5,
+        "wounds": 20,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/raveners/op-03.jpg",
+        "weapons": [
+          {
+            "id": "venomspitter-w1",
+            "name": "Descarga venenosa",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Saturación",
+              "Veneno"
+            ]
+          },
+          {
+            "id": "venomspitter-w2",
+            "name": "Garras segadoras",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "venomspitter-w3",
+            "name": "Cola tenaza",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Glándulas ácidas",
+            "description": "Sus disparos corrosivos atraviesan cobertura e intoxican a multiples enemigos cercanos al impacto."
+          }
+        ],
+        "keywords": [
+          "Mantifex",
+          "Xenos",
+          "Artillero Biológico"
+        ]
+      },
+      {
+        "id": "wrecker",
+        "name": "Demoledor",
+        "codename": "",
+        "role": "Asaltante Acorazado",
+        "apl": 3,
+        "mov": 7,
+        "save": 5,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/raveners/op-04.jpg",
+        "weapons": [
+          {
+            "id": "wrecker-w1",
+            "name": "Maza osea",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración 1",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "wrecker-w2",
+            "name": "Garras segadoras y pinzas trituradoras",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Caparazon reforzado",
+            "description": "Reduce el daño entrante y aplasta objetivos en cuerpo a cuerpo con sus pinzas trituradoras."
+          }
+        ],
+        "keywords": [
+          "Mantifex",
+          "Xenos",
+          "Asaltante Acorazado"
+        ]
+      },
+      {
+        "id": "ravener-warrior",
+        "name": "Guerrero Ravener",
+        "codename": "",
+        "role": "Cazador Subterráneo",
+        "apl": 3,
+        "mov": 7,
+        "save": 5,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/raveners/op-05.jpg",
+        "weapons": [
+          {
+            "id": "ravener-warrior-w1",
+            "name": "Garras segadoras",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "ravener-warrior-w2",
+            "name": "Cola tenaza",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Excavador veloz",
+            "description": "Puede entrar y salir de la red de túneles subterraneos para flanquear rápidamente cualquier sector."
+          }
+        ],
+        "keywords": [
+          "Mantifex",
+          "Xenos",
+          "Cazador Subterráneo"
+        ]
+      }
+    ]
+  },
+  "sanctifiers": {
+    "slug": "sanctifiers",
+    "teamSize": 11,
+    "archetypesEs": "Seguridad, Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Fervor Purificador",
+        "description": "El Confesor emite sermones que otorgan repeticiones cuerpo a cuerpo e inmunidad al miedo."
+      },
+      {
+        "name": "Llamas consagradas",
+        "description": "Sus lanzallamas y reliquias incendian objetivos aplicando marcadores de combustión continua."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "sanctifiers-strat-1",
+        "name": "Sermón de purificación",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Santificadores a 6\" del Confesor ganan Equilibrado al combatir contra herejes o xenos."
+      },
+      {
+        "id": "sanctifiers-strat-2",
+        "name": "Fuego bendito",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todas las armas incendiarias del comando aumentan su daño normal en +1 este turno."
+      },
+      {
+        "id": "sanctifiers-fire-3",
+        "name": "Milagro ardiente",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "La Milagrista inflige 1D3 heridas mortales en área cuando un enemigo termina en cobertura."
+      },
+      {
+        "id": "sanctifiers-fire-4",
+        "name": "Mártir de la Fe",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Santificador incapacitado realiza un ataque gratuito con su arma de combate antes de caer."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "confessor",
+        "name": "Confesor",
+        "codename": "",
+        "role": "Líder Eclesiástico",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/sanctifiers/op-01.jpg",
+        "weapons": [
+          {
+            "id": "confessor-w1",
+            "name": "Maza de Censura",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Sermón del Ministorum",
+            "description": "Emite un aura de fervor que permite a los Santificadores cercanos repetir ataques en combate cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Líder Eclesiástico"
+        ]
+      },
+      {
+        "id": "cherub",
+        "name": "Querubín",
+        "codename": "",
+        "role": "Familiar Volador",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-02.jpg",
+        "weapons": [
+          {
+            "id": "cherub-w1",
+            "name": "Incentivador",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vuelo protector",
+            "description": "Vuela ignorando terreno y estimula la devocion de aliados cercanos para otorgar bonificaciones de activación."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Familiar Volador"
+        ]
+      },
+      {
+        "id": "death-cult-assassin",
+        "name": "Asesina del Culto de la Muerte",
+        "codename": "",
+        "role": "Duelista Letal",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-06.jpg",
+        "weapons": [
+          {
+            "id": "death-cult-assassin-w1",
+            "name": "Cuchillos arrojadizos",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "death-cult-assassin-w2",
+            "name": "Hojas rituales",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Postura de hojas",
+            "description": "Bloquea automaticamente un golpe enemigo al inicio del combate gracias a su maestría con dos espadas."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Duelista Letal"
+        ]
+      },
+      {
+        "id": "drill-abbot",
+        "name": "Abad Instructor",
+        "codename": "",
+        "role": "Disciplinario de Schola",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-07.jpg",
+        "weapons": [
+          {
+            "id": "drill-abbot-w1",
+            "name": "Gran martillo",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cráneo anulador",
+            "description": "Impide que enemigos a 4 pulgadas aumenten su LPA y protege a los aliados cercanos de penalizaciones por herida."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Disciplinario de Schola"
+        ]
+      },
+      {
+        "id": "miraculist",
+        "name": "Milagrista",
+        "codename": "",
+        "role": "Canalizadora de Fe",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-08.jpg",
+        "weapons": [
+          {
+            "id": "miraculist-w1",
+            "name": "Fuego sagrado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "miraculist-w2",
+            "name": "Manos ardientes",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Devastadora 2"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Milagro viviente",
+            "description": "Desata llamas sagradas que aplican marcadores de combustion continua sobre enemigos alcanzados."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Canalizadora de Fe"
+        ]
+      },
+      {
+        "id": "missionary",
+        "name": "Misionero",
+        "codename": "",
+        "role": "Purificador Armado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-09.jpg",
+        "weapons": [
+          {
+            "id": "missionary-w1",
+            "name": "Lanzallamas del Ministorum",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "missionary-w2",
+            "name": "Rifle de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 2",
+              "Devastadora 4"
+            ]
+          },
+          {
+            "id": "missionary-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Reliquia sagrada y brasero",
+            "description": "Porta una reliquia sagrada o brasero de fuego bendito para purgar posiciones con llamas consagradas."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Purificador Armado"
+        ]
+      },
+      {
+        "id": "persecutor",
+        "name": "Perseguidor",
+        "codename": "",
+        "role": "Verdugo Fanático",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "persecutor-w1",
+            "name": "Lanzallamas de mano",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "persecutor-w2",
+            "name": "Eviscerador",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Caza de herejes",
+            "description": "Combina descargas incendiarias a quemarropa con tajos devastadores de su sierra pesada a dos manos."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Verdugo Fanático"
+        ]
+      },
+      {
+        "id": "salvationist",
+        "name": "Salvacionista",
+        "codename": "",
+        "role": "Médico Devoto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/sanctifiers/op-16.jpg",
+        "weapons": [
+          {
+            "id": "salvationist-w1",
+            "name": "Báculo de almas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Botiquin de salvación",
+            "description": "Atiende a los operativos Santificadores heridos dentro de su alcance de control restaurando heridas vitales."
+          }
+        ],
+        "keywords": [
+          "Santificadores",
+          "Imperium",
+          "Médico Devoto"
+        ]
+      }
+    ]
+  },
+  "scout-squad": {
+    "slug": "scout-squad",
+    "teamSize": 9,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Despliegue Avanzado",
+        "description": "Los Exploradores Astartes colocan trampas, mirillas y líneas de tiro antes del primer turno."
+      },
+      {
+        "name": "Entrenamiento de Capítulo",
+        "description": "Pueden cambiar su orden al activarse y beneficiarse de cobertura adicional en terreno ligero."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "scout-squad-strat-1",
+        "name": "Reconocimiento previo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Reposiciona gratis hasta dos Exploradores antes de tirar la iniciativa del primer turno."
+      },
+      {
+        "id": "scout-squad-strat-2",
+        "name": "Emboscada de flanco",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Exploradores con orden de Ocultarse ganan Letal 5+ en su primer disparo."
+      },
+      {
+        "id": "scout-squad-fire-3",
+        "name": "Trampa de cordón",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Detona una trampa colocada por el Rastreador cuando un enemigo cruce a 2\"."
+      },
+      {
+        "id": "scout-squad-fire-4",
+        "name": "Disciplina de Neófito",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Realiza una acción gratuita de Correr tras completar una acción de misión."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "sergeant",
+        "name": "Sargento",
+        "codename": "",
+        "role": "Líder táctico del Escuadrón Scout",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 11,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/scout-squad/op-01.jpg",
+        "weapons": [
+          {
+            "id": "sergeant-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "sergeant-w2",
+            "name": "Rifle bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "sergeant-w3",
+            "name": "Escopeta Astartes",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "sergeant-w4",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mando de reconocimiento",
+            "description": "Una vez por batalla puede usar un ardid estratégico de Escuadrón Scout por 0 PM y emitir órdenes de despliegue avanzado."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exploradores",
+          "Imperium",
+          "Líder táctico del Escuadrón Scout"
+        ]
+      },
+      {
+        "id": "heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Especialista en armamento pesado y fuego de supresión",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/scout-squad/op-02.jpg",
+        "weapons": [
+          {
+            "id": "heavy-gunner-w1",
+            "name": "Lanzamisiles (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w2",
+            "name": "Lanzamisiles (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Penetración 1",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w3",
+            "name": "Bólter pesado",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Penetración Crítica 1"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w4",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "heavy-gunner-w5",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Apoyo pesado de escuadra",
+            "description": "Proporciona cobertura anticarro o de saturación con su lanzamisiles o bólter pesado."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exploradores",
+          "Imperium",
+          "Especialista en armamento pesado y fuego de supresión"
+        ]
+      },
+      {
+        "id": "hunter",
+        "name": "Cazador",
+        "codename": "",
+        "role": "Asaltante ágil equipado con lanzagarfios",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/scout-squad/op-06.jpg",
+        "weapons": [
+          {
+            "id": "hunter-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "hunter-w2",
+            "name": "Hoja de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Lanzagarfios táctico",
+            "description": "Puede escalar terrenos elevados y atravesar huecos verticales ignorando penalizaciones de distancia vertical con el lanzagarfios."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exploradores",
+          "Imperium",
+          "Asaltante ágil equipado con lanzagarfios"
+        ]
+      },
+      {
+        "id": "sniper",
+        "name": "Francotirador",
+        "codename": "",
+        "role": "Tirador de precisión oculto tras capa de camuflaje",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/scout-squad/op-07.jpg",
+        "weapons": [
+          {
+            "id": "sniper-w1",
+            "name": "Rifle de francotirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 3",
+              "Pesada",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "sniper-w2",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "sniper-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Capa de camuflaje",
+            "description": "La capa de camuflaje le otorga salvación mejorada en cobertura y evita ser elegido como objetivo a larga distancia cuando está oculto."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exploradores",
+          "Imperium",
+          "Tirador de precisión oculto tras capa de camuflaje"
+        ]
+      },
+      {
+        "id": "tracker",
+        "name": "Rastreador",
+        "codename": "",
+        "role": "Observador avanzado equipado con auspex de rastreo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/scout-squad/op-08.jpg",
+        "weapons": [
+          {
+            "id": "tracker-w1",
+            "name": "Rifle bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "tracker-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Auspex de exploración",
+            "description": "Puede escanear a un enemigo visible a 8 pulgadas para que los disparos aliados contra ese objetivo ignoren ocultación y cobertura leve."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exploradores",
+          "Imperium",
+          "Observador avanzado equipado con auspex de rastreo"
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Neófito versátil de vanguardia e infiltración",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 10,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/scout-squad/op-09.jpg",
+        "weapons": [
+          {
+            "id": "warrior-w1",
+            "name": "Escopeta Astartes",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "warrior-w2",
+            "name": "Rifle bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "warrior-w3",
+            "name": "Hoja de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Entrenamiento neófito",
+            "description": "Puede elegir libremente entre escopeta Astartes, rifle bólter o pistola bólter con hoja de combate según la misión."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exploradores",
+          "Imperium",
+          "Neófito versátil de vanguardia e infiltración"
+        ]
+      }
+    ]
+  },
+  "spectre-squad": {
+    "slug": "spectre-squad",
+    "teamSize": 11,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Operaciones Encubiertas",
+        "description": "Mantienen el sigilo en infiltración profunda y anulan la detección enemiga a larga distancia."
+      },
+      {
+        "name": "Eliminación Selectiva",
+        "description": "Obtienen repeticiones de impacto frente a líderes y especialistas enemigos aislados."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "spectre-squad-strat-1",
+        "name": "Protocolo fantasma",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus agentes mantienen orden de Ocultarse aunque disparen armas con Silenciosa en cobertura."
+      },
+      {
+        "id": "spectre-squad-strat-2",
+        "name": "Fuego quirúrgico",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas de precisión de la Escuadra Espectro ganan Penetración Crítica 1."
+      },
+      {
+        "id": "spectre-squad-fire-3",
+        "name": "Extracción táctica",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Ejecuta una maniobra de Retroceder por 1 PA menos tras quedar trabado en combate."
+      },
+      {
+        "id": "spectre-squad-fire-4",
+        "name": "Designación letal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Otorga Saturación a todos los disparos aliados contra un objetivo marcado este turno."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "veteran-sergeant",
+        "name": "Sargento Veterano",
+        "codename": "",
+        "role": "Comandante curtido en reconocimiento e infiltración",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-01.jpg",
+        "weapons": [
+          {
+            "id": "veteran-sergeant-w1",
+            "name": "Carabina láser con mira",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Equilibrado"
+            ]
+          },
+          {
+            "id": "veteran-sergeant-w2",
+            "name": "Brazo biónico",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Brazo biónico y mando",
+            "description": "Puede emitir una orden táctica gratuita por turno a los agentes cercanos dentro de 6 pulgadas y golpear con su brazo biónico."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Comandante curtido en reconocimiento e infiltración"
+        ]
+      },
+      {
+        "id": "gunner",
+        "name": "Artillero Espectro",
+        "codename": "",
+        "role": "Especialista en armas especiales de asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-02.jpg",
+        "weapons": [
+          {
+            "id": "gunner-w1",
+            "name": "Rifle de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "gunner-w2",
+            "name": "Rifle de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "gunner-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Armamento especial de escuadra",
+            "description": "Porta un rifle de plasma o un rifle de fusión para neutralizar infantería pesada y blindaje ligero."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Especialista en armas especiales de asalto"
+        ]
+      },
+      {
+        "id": "stub-gunner",
+        "name": "Artillero de Tronador",
+        "codename": "",
+        "role": "Operador de fuego rápido y supresión ligera",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-03.jpg",
+        "weapons": [
+          {
+            "id": "stub-gunner-w1",
+            "name": "Tronador automático",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "stub-gunner-w2",
+            "name": "Culatazo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Fuego de supresión automático",
+            "description": "Satura corredores y posiciones enemigas con ráfagas sostenidas de su tronador automático."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Operador de fuego rápido y supresión ligera"
+        ]
+      },
+      {
+        "id": "sharpshooter",
+        "name": "Tirador Selecto",
+        "codename": "",
+        "role": "Francotirador sigiloso de largo alcance",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-04.jpg",
+        "weapons": [
+          {
+            "id": "sharpshooter-w1",
+            "name": "Rifle láser largo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 3",
+              "Pesada",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "sharpshooter-w2",
+            "name": "Culatazo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disparo desde ocultación",
+            "description": "Dispara sin perder la orden de ocultación al usar su rifle láser largo desde posición estacionaria."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Francotirador sigiloso de largo alcance"
+        ]
+      },
+      {
+        "id": "field-medicae",
+        "name": "Médico de Campaña",
+        "codename": "",
+        "role": "Sanitario táctico de primeros auxilios y reanimación",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-05.jpg",
+        "weapons": [
+          {
+            "id": "field-medicae-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "field-medicae-w2",
+            "name": "Culatazo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Equipo médico de campaña",
+            "description": "Una vez por punto de inflexión puede evitar la incapacidad de un aliado cercano y restaurarle heridas en combate."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Sanitario táctico de primeros auxilios y reanimación"
+        ]
+      },
+      {
+        "id": "grenadier",
+        "name": "Granadero",
+        "codename": "",
+        "role": "Especialista en explosivos tácticos y demolición",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-06.jpg",
+        "weapons": [
+          {
+            "id": "grenadier-w1",
+            "name": "Carabina láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Equilibrado"
+            ]
+          },
+          {
+            "id": "grenadier-w2",
+            "name": "Granada de fragmentación",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "grenadier-w3",
+            "name": "Culatazo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Arnés de granadas",
+            "description": "Lleva granadas de fragmentación y perforantes sin coste adicional de equipo para despejar cobertura."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Especialista en explosivos tácticos y demolición"
+        ]
+      },
+      {
+        "id": "heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Especialista anticarro con lanzamisiles portátil",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-07.jpg",
+        "weapons": [
+          {
+            "id": "heavy-gunner-w1",
+            "name": "Lanzamisiles (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w2",
+            "name": "Lanzamisiles (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Penetración 1",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "heavy-gunner-w3",
+            "name": "Pistola láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "heavy-gunner-w4",
+            "name": "Culatazo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Batería de misiles portátil",
+            "description": "Alterna proyectiles perforantes contra blindados y cargas de fragmentación contra grupos enemigos."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Especialista anticarro con lanzamisiles portátil"
+        ]
+      },
+      {
+        "id": "trooper",
+        "name": "Soldado",
+        "codename": "",
+        "role": "Infantería ligera de línea e infiltración",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/spectre-squad/op-10.jpg",
+        "weapons": [
+          {
+            "id": "trooper-w1",
+            "name": "Carabina láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Equilibrado"
+            ]
+          },
+          {
+            "id": "trooper-w2",
+            "name": "Culatazo",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación de escuadra",
+            "description": "Puede activarse en parejas mediante acción coordinada para asegurar marcadores de objetivo."
+          }
+        ],
+        "keywords": [
+          "Escuadra Espectro",
+          "Imperium",
+          "Infantería ligera de línea e infiltración"
+        ]
+      }
+    ]
+  },
+  "tempestus-aquilons": {
+    "slug": "tempestus-aquilons",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Inserción Aérea",
+        "description": "Despliegan mediante descenso gravítico desde reserva aérea para golpear la retaguardia enemiga."
+      },
+      {
+        "name": "Servo-torreta de apoyo",
+        "description": "Coordinan fuego de supresión con su torreta autónoma y armas potenciadas de alta energía."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "tempestus-aquilons-strat-1",
+        "name": "Descenso coordinado",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Despliega hasta dos Aquilons desde la zona de aterrizaje en cualquier sector abierto."
+      },
+      {
+        "id": "tempestus-aquilons-strat-2",
+        "name": "Fuego gravítico",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las carabinas láser potenciadas ganan Penetración 1 tras aterrizar o reposicionar."
+      },
+      {
+        "id": "tempestus-aquilons-fire-3",
+        "name": "¡Gloria al Militarum!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Permite disparar inmediatamente al Aquilon recién aterrizado antes de que el enemigo reaccione."
+      },
+      {
+        "id": "tempestus-aquilons-fire-4",
+        "name": "Descarga de servo-torreta",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "La servo-torreta realiza un ataque de vigilancia gratuito contra un enemigo que mueva a 6\"."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "tempestor",
+        "name": "Tempestor",
+        "codename": "",
+        "role": "Líder de salto aéreo del comando Aquilon",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/tempestus-aquilons/op-01.jpg",
+        "weapons": [
+          {
+            "id": "tempestor-w1",
+            "name": "Pistola láser de disparo rápido",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "tempestor-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mando de descenso orbital",
+            "description": "Coordina el descenso por gravedad y puede ejecutar una orden táctica gratuita por punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Tempestus Aquilons",
+          "Imperium",
+          "Líder de salto aéreo del comando Aquilon"
+        ]
+      },
+      {
+        "id": "grenadier",
+        "name": "Granadero",
+        "codename": "",
+        "role": "Zapador de asalto con bomba de fusión",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/tempestus-aquilons/op-02.jpg",
+        "weapons": [
+          {
+            "id": "grenadier-w1",
+            "name": "Bomba de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Devastadora 3",
+              "Penetración 2",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "grenadier-w2",
+            "name": "Pistola láser de disparo rápido",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "grenadier-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Especialista en cargas de fusión",
+            "description": "Puede detonar su bomba de fusión a corto alcance para destruir objetivos fuertemente blindados."
+          }
+        ],
+        "keywords": [
+          "Tempestus Aquilons",
+          "Imperium",
+          "Zapador de asalto con bomba de fusión"
+        ]
+      },
+      {
+        "id": "gunner-melta",
+        "name": "Artillero con Carabina de Fusión",
+        "codename": "",
+        "role": "Cazador de blindados tras inserción aérea",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/tempestus-aquilons/op-03.jpg",
+        "weapons": [
+          {
+            "id": "gunner-melta-w1",
+            "name": "Carabina de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Devastadora 4",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "gunner-melta-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Inserción gravítica de fusión",
+            "description": "Desciende cerca de la vanguardia enemiga para vaporizar objetivos blindados con su carabina de fusión."
+          }
+        ],
+        "keywords": [
+          "Tempestus Aquilons",
+          "Imperium",
+          "Cazador de blindados tras inserción aérea"
+        ]
+      },
+      {
+        "id": "gunner-plasma",
+        "name": "Artillero con Carabina de Plasma",
+        "codename": "",
+        "role": "Especialista en fuego de plasma de élite",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/tempestus-aquilons/op-04.jpg",
+        "weapons": [
+          {
+            "id": "gunner-plasma-w1",
+            "name": "Carabina de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "gunner-plasma-w2",
+            "name": "Carabina de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "gunner-plasma-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Descarga de plasma aéreo",
+            "description": "Puede sobrecargar su carabina de plasma tras aterrizar para castigar unidades de élite enemigas."
+          }
+        ],
+        "keywords": [
+          "Tempestus Aquilons",
+          "Imperium",
+          "Especialista en fuego de plasma de élite"
+        ]
+      },
+      {
+        "id": "precursor",
+        "name": "Precursor",
+        "codename": "",
+        "role": "Asaltante de choque con daga Tempestus",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/tempestus-aquilons/op-05.jpg",
+        "weapons": [
+          {
+            "id": "precursor-w1",
+            "name": "Pistola láser de disparo rápido",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "precursor-w2",
+            "name": "Daga Tempestus",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Asalto de vanguardia",
+            "description": "Puede cargar inmediatamente tras desplegar por paracaídas gravítico y combatir con letalidad en cuerpo a cuerpo."
+          }
+        ],
+        "keywords": [
+          "Tempestus Aquilons",
+          "Imperium",
+          "Asaltante de choque con daga Tempestus"
+        ]
+      }
+    ]
+  },
+  "vespid-stingwings": {
+    "slug": "vespid-stingwings",
+    "teamSize": 10,
+    "archetypesEs": "Reconocimiento / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Vuelo Insectoide",
+        "description": "Ignoran obstáculos verticales y terreno elevado al volar por encima del campo de batalla."
+      },
+      {
+        "name": "Comunión del Bien Supremo",
+        "description": "El Dron de Supervisión enlaza al enjambre para mejorar su puntería al atacar objetivos."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "vespid-stingwings-strat-1",
+        "name": "Enjambre en picado",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Véspid que vuelen más de 4\" ganan Equilibrado en su próximo disparo de neutrones."
+      },
+      {
+        "id": "vespid-stingwings-strat-2",
+        "name": "Exoesqueleto quitinoso",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Ignora el modificador de Penetración 1 mientras el Véspid esté en terreno elevado."
+      },
+      {
+        "id": "vespid-stingwings-fire-3",
+        "name": "Sobrecarga de neutrones",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Aumenta en +1 el daño crítico del bláster de neutrones en disparos a 6\" o menos."
+      },
+      {
+        "id": "vespid-stingwings-fire-4",
+        "name": "Vuelo evasivo",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Desplázate hasta 3\" en vuelo tras recibir fuego enemigo sin quedar expuesto."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "strain-leader",
+        "name": "Líder de Cepa",
+        "codename": "",
+        "role": "Comandante alado con yelmo de comunión T'au",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/vespid-stingwings/op-01.jpg",
+        "weapons": [
+          {
+            "id": "strain-leader-w1",
+            "name": "Bláster de neutrones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Devastadora 2",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "strain-leader-w2",
+            "name": "Garras quitinosas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Yelmo de comunión",
+            "description": "Canaliza puntos de comunión para coordinar a los Vespid cercanos y puede volar por encima de terreno impasable."
+          }
+        ],
+        "keywords": [
+          "Alas Aguijón Véspid",
+          "Xenos",
+          "Comandante alado con yelmo de comunión T'au"
+        ]
+      },
+      {
+        "id": "swarmguard",
+        "name": "Guardaenjambre",
+        "codename": "",
+        "role": "Hostigador aéreo de corto alcance con lanzallamas",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/vespid-stingwings/op-02.jpg",
+        "weapons": [
+          {
+            "id": "swarmguard-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "swarmguard-w2",
+            "name": "Garras quitinosas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Descenso incendiario",
+            "description": "Vuela sobre la cobertura enemiga para purgar posiciones atrincheradas con su lanzallamas."
+          }
+        ],
+        "keywords": [
+          "Alas Aguijón Véspid",
+          "Xenos",
+          "Hostigador aéreo de corto alcance con lanzallamas"
+        ]
+      },
+      {
+        "id": "shadestrain",
+        "name": "Velo Sombrío",
+        "codename": "",
+        "role": "Infiltrador alado equipado con aguijón y granada de neutrones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/vespid-stingwings/op-03.jpg",
+        "weapons": [
+          {
+            "id": "shadestrain-w1",
+            "name": "Aguijón de neutrones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Devastadora 2",
+              "Penetración 1",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "shadestrain-w2",
+            "name": "Granada de neutrones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "shadestrain-w3",
+            "name": "Garras quitinosas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Camuflaje aéreo",
+            "description": "Su visor de camuflaje dificulta los ataques a distancia mientras permanece oculto y vuela entre coberturas."
+          }
+        ],
+        "keywords": [
+          "Alas Aguijón Véspid",
+          "Xenos",
+          "Infiltrador alado equipado con aguijón y granada de neutrones"
+        ]
+      },
+      {
+        "id": "oversight-drone",
+        "name": "Dron de Supervisión",
+        "codename": "",
+        "role": "Dron de enlace táctico y designación de objetivos T'au",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/vespid-stingwings/op-04.jpg",
+        "weapons": [],
+        "rules": [
+          {
+            "name": "Enlace de supervisión T'au",
+            "description": "Permite a los Vespid cercanos repetir tiradas de ataque o ejecutar acciones de misión mediante enlace de telemetría."
+          }
+        ],
+        "keywords": [
+          "Alas Aguijón Véspid",
+          "Xenos",
+          "Dron de enlace táctico y designación de objetivos T'au"
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Tropa de asalto alada con bláster de neutrones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/vespid-stingwings/op-01.jpg",
+        "weapons": [
+          {
+            "id": "warrior-w1",
+            "name": "Bláster de neutrones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Devastadora 2",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warrior-w2",
+            "name": "Garras quitinosas",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Alas membranosas",
+            "description": "Se desplaza volando sobre obstáculos del campo de batalla y satura a la infantería con armamento de neutrones."
+          }
+        ],
+        "keywords": [
+          "Alas Aguijón Véspid",
+          "Xenos",
+          "Tropa de asalto alada con bláster de neutrones"
+        ]
+      }
+    ]
+  },
+  "void-dancer-troupe": {
+    "slug": "void-dancer-troupe",
+    "teamSize": 8,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Saedath Teatral",
+        "description": "Representan una obra trágica o épica (Saedath) que otorga bonificaciones progresivas al cumplir actos heroicos."
+      },
+      {
+        "name": "Cinturones Flip-Belt",
+        "description": "Atraviesan muros ligeros, escenografía y zonas de control con salvación invulnerable de 4+."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "void-dancer-troupe-strat-1",
+        "name": "Crescendo de Cegorach",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todos los Arlequines ganan +1\" de Movimiento y Equilibrado en combate este turno."
+      },
+      {
+        "id": "void-dancer-troupe-strat-2",
+        "name": "Ilusión prismática",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los disparos realizados a más de 6\" contra tus Arlequines sufren Oscurecimiento."
+      },
+      {
+        "id": "void-dancer-troupe-fire-3",
+        "name": "Acto culminante",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Completa inmediatamente el Saedath realizando una segunda carga o golpe crítico."
+      },
+      {
+        "id": "void-dancer-troupe-fire-4",
+        "name": "Cortina de sombras",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "El Vidente de Sombras anula la línea visual hacia un Arlequín aliado hasta la próxima activación."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "lead-player",
+        "name": "Intérprete Principal",
+        "codename": "",
+        "role": "Líder acrobático de la Compañía Arlequín",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/void-dancer-troupe/op-01.jpg",
+        "weapons": [
+          {
+            "id": "lead-player-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "lead-player-w2",
+            "name": "Beso del arlequín",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 7,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cinturón gravitatorio y alegoría",
+            "description": "Atraviesa escenografía e ignora terrenos verticales gracias a su cinturón gravitatorio y su campo holográfico de 4+."
+          }
+        ],
+        "keywords": [
+          "Compañía Danzarina del Vacío",
+          "Xenos",
+          "Líder acrobático de la Compañía Arlequín"
+        ]
+      },
+      {
+        "id": "death-jester",
+        "name": "Bufón de la Muerte",
+        "codename": "",
+        "role": "Artillero pesado y ejecutor psicológico arlequín",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/void-dancer-troupe/op-02.jpg",
+        "weapons": [
+          {
+            "id": "death-jester-w1",
+            "name": "Cañón aullador",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada",
+              "Devastadora 2"
+            ]
+          },
+          {
+            "id": "death-jester-w2",
+            "name": "Hoja aulladora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Muerte cruel y campo holográfico",
+            "description": "Sus disparos de cañón aullador causan detonaciones bioquímicas que castigan a los enemigos agrupados."
+          }
+        ],
+        "keywords": [
+          "Compañía Danzarina del Vacío",
+          "Xenos",
+          "Artillero pesado y ejecutor psicológico arlequín"
+        ]
+      },
+      {
+        "id": "player-kiss",
+        "name": "Intérprete con Beso",
+        "codename": "",
+        "role": "Duelista arlequín letal en combate cuerpo a cuerpo",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/void-dancer-troupe/op-03.jpg",
+        "weapons": [
+          {
+            "id": "player-kiss-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "player-kiss-w2",
+            "name": "Beso del arlequín",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 7,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Campo holográfico",
+            "description": "Cuenta con salvación invulnerable de 4+ por campo holográfico y puede saltar obstáculos sin penalización de movimiento."
+          }
+        ],
+        "keywords": [
+          "Compañía Danzarina del Vacío",
+          "Xenos",
+          "Duelista arlequín letal en combate cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "player-caress",
+        "name": "Intérprete con Caricia",
+        "codename": "",
+        "role": "Acróbata de choque especializado en desgarrar blindaje",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/void-dancer-troupe/op-05.jpg",
+        "weapons": [
+          {
+            "id": "player-caress-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "player-caress-w2",
+            "name": "Caricia del arlequín",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora",
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Danza de la muerte",
+            "description": "Atraviesa muros y barreras con su cinturón gravitatorio para atacar por sorpresa con su caricia del arlequín."
+          }
+        ],
+        "keywords": [
+          "Compañía Danzarina del Vacío",
+          "Xenos",
+          "Acróbata de choque especializado en desgarrar blindaje"
+        ]
+      },
+      {
+        "id": "player-neuro",
+        "name": "Intérprete con Disruptor",
+        "codename": "",
+        "role": "Hostigador arlequín con disruptor neuronal",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/void-dancer-troupe/op-07.jpg",
+        "weapons": [
+          {
+            "id": "player-neuro-w1",
+            "name": "Disruptor neuronal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Choque"
+            ]
+          },
+          {
+            "id": "player-neuro-w2",
+            "name": "Hoja del arlequín",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disrupción psíquica",
+            "description": "Incapacita sistemas nerviosos con su disruptor neuronal antes de rematar en combate con su hoja arlequín."
+          }
+        ],
+        "keywords": [
+          "Compañía Danzarina del Vacío",
+          "Xenos",
+          "Hostigador arlequín con disruptor neuronal"
+        ]
+      },
+      {
+        "id": "shadowseer",
+        "name": "Vidente de Sombras",
+        "codename": "",
+        "role": "Psíquico ilusionista protector de la compañía",
+        "apl": 3,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/void-dancer-troupe/op-09.jpg",
+        "weapons": [
+          {
+            "id": "shadowseer-w1",
+            "name": "Disruptor neuronal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Choque"
+            ]
+          },
+          {
+            "id": "shadowseer-w2",
+            "name": "Granada alucinógena",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Silenciosa",
+              "Choque"
+            ]
+          },
+          {
+            "id": "shadowseer-w3",
+            "name": "Báculo de bruma",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Velo de lágrimas",
+            "description": "Proyecta un velo de lágrimas psíquico que reduce la visibilidad enemiga sobre los arlequines aliados cercanos."
+          }
+        ],
+        "keywords": [
+          "Compañía Danzarina del Vacío",
+          "Xenos",
+          "Psíquico ilusionista protector de la compañía"
+        ]
+      }
+    ]
+  },
+  "warpcoven": {
+    "slug": "warpcoven",
+    "teamSize": 5,
+    "archetypesEs": "Reconocimiento / Seguridad",
+    "factionRules": [
+      {
+        "name": "Hechicería de Tzeentch",
+        "description": "Cada Hechicero domina disciplinas psíquicas (Fuego Disforme, Destino o Tempus) con bendiciones y ataques mortales."
+      },
+      {
+        "name": "Todo es Polvo",
+        "description": "Los Marines Rúbrica ganan +1 a su salvación frente a armas de daño normal 3 o inferior."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "warpcoven-strat-1",
+        "name": "Bendición del Arquitecto",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Lanza un poder psíquico adicional sin coste de PA durante la activación de un Hechicero."
+      },
+      {
+        "id": "warpcoven-strat-2",
+        "name": "Salva infernal",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los bólteres infernales de los Marines Rúbrica ganan Incesante."
+      },
+      {
+        "id": "warpcoven-fire-3",
+        "name": "Reflejo temporal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Repite todos los dados de defensa de un Hechicero frente a un ataque enemigo."
+      },
+      {
+        "id": "warpcoven-fire-4",
+        "name": "Furia Tzaangor",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un Tzaangor gana Letal 5+ y +1 daño crítico al cargar junto a un Hechicero."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "warpcoven-hechicero",
+        "name": "Hechicero",
+        "codename": "",
+        "role": "Líder psíquico",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-01.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-hechicero-w1",
+            "name": "Pistola bólter infernal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w2",
+            "name": "Rayo funesto (Psíquica)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Psíquica",
+              "Devastadora 2",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w3",
+            "name": "Báculo de fuerza",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Psíquica",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Disciplina del Cambio",
+            "description": "Posee salvación invulnerable de 5+ y elige una disciplina psíquica (Destino, Tempyrion o Fuego Disforme) al desplegar, desbloqueando poderes psíquicos adicionales y bendiciones de Tzeentch."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Líder psíquico"
+        ]
+      },
+      {
+        "id": "warpcoven-rubrica-artillero",
+        "name": "Marine Rúbrica Artillero",
+        "codename": "",
+        "role": "Artillero pesado",
+        "apl": 3,
+        "mov": 6,
+        "save": 2,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-02.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-rubrica-artillero-w1",
+            "name": "Lanzallamas disforme",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Penetración 1",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "warpcoven-rubrica-artillero-w2",
+            "name": "Cañón segador de almas",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warpcoven-rubrica-artillero-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Autómata del Hechicero",
+            "description": "Armadura rúbrica con salvación 2+ que reduce el daño normal recibido a distancia. Sufre menos 1 LPA si no hay un Hechicero aliado a 9 pulgadas o menos."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Artillero pesado"
+        ]
+      },
+      {
+        "id": "warpcoven-rubrica-portaicono",
+        "name": "Marine Rúbrica Portaestandarte",
+        "codename": "",
+        "role": "Portaestandarte arcano",
+        "apl": 3,
+        "mov": 6,
+        "save": 2,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-03.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-rubrica-portaicono-w1",
+            "name": "Bólter infernal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warpcoven-rubrica-portaicono-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Icono de Llamas",
+            "description": "Suma 1 a su LPA al determinar el control de marcadores de objetivo y amplifica el alcance de las acciones psíquicas de los Hechiceros aliados cercanos."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Portaestandarte arcano"
+        ]
+      },
+      {
+        "id": "warpcoven-rubrica-guerrero",
+        "name": "Marine Rúbrica Guerrero",
+        "codename": "",
+        "role": "Infantería blindada",
+        "apl": 3,
+        "mov": 6,
+        "save": 2,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-04.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-rubrica-guerrero-w1",
+            "name": "Bólter infernal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warpcoven-rubrica-guerrero-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Todo es polvo",
+            "description": "Su armadura rúbrica resiste impactos a distancia de armas sin penetración, aunque resta 1 a su LPA mientras no tenga un Hechicero amigo a 9 pulgadas o menos."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Infantería blindada"
+        ]
+      },
+      {
+        "id": "warpcoven-tzaangor-campeon",
+        "name": "Campeón Tzaangor",
+        "codename": "",
+        "role": "Campeón cuerpo a cuerpo",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-05.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-tzaangor-campeon-w1",
+            "name": "Gran hoja",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "warpcoven-tzaangor-campeon-w2",
+            "name": "Gran hacha",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Salvajismo mutante",
+            "description": "Cuenta como media selección al formar el comando (puedes elegir dos Tzaangors por un espacio) y obtiene bonificación al combatir inmediatamente después de cargar."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Campeón cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "warpcoven-tzaangor-guerrero",
+        "name": "Guerrero Tzaangor",
+        "codename": "",
+        "role": "Hostigador bestial",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-06.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-tzaangor-guerrero-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "warpcoven-tzaangor-guerrero-w2",
+            "name": "Espadas Tzaangor",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado"
+            ]
+          },
+          {
+            "id": "warpcoven-tzaangor-guerrero-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Manada implacable",
+            "description": "Cuenta como media selección al reclutar el comando y permite desplegar incursiones numerosas para capturar marcadores tempranos."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Hostigador bestial"
+        ]
+      },
+      {
+        "id": "warpcoven-tzaangor-portaicono",
+        "name": "Portaestandarte Tzaangor",
+        "codename": "",
+        "role": "Portaicono mutante",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-07.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-tzaangor-portaicono-w1",
+            "name": "Daga",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Estandarte de mutación",
+            "description": "Cuenta como media selección al reclutar el comando y suma 1 a su LPA al calcular el control de marcadores de objetivo en la zona de aniquilación."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Portaicono mutante"
+        ]
+      }
+    ]
+  },
+  "wolf-scouts": {
+    "slug": "wolf-scouts",
+    "teamSize": 6,
+    "archetypesEs": "Reconocimiento / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Sentidos de Fenris",
+        "description": "Ignoran Oscurecido a corto alcance y detectan infiltradores enemigos en cobertura."
+      },
+      {
+        "name": "Cacería Salvaje",
+        "description": "El Sacerdote Rúnico invoca tormentas protectoras mientras los cazadores flanquean objetivos."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "wolf-scouts-strat-1",
+        "name": "Tormenta de Fenris",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "El Sacerdote Rúnico proyecta un aura de 6\" que considera Oscurecidos a todos los aliados."
+      },
+      {
+        "id": "wolf-scouts-strat-2",
+        "name": "Rastreo implacable",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los Exploradores Lobo ganan +1\" al Cargar y Desgarradora contra enemigos aislados."
+      },
+      {
+        "id": "wolf-scouts-fire-3",
+        "name": "Mordisco del lobo",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "El Lobo Fenrisiano realiza un ataque gratuito cuando un aliado carga al mismo objetivo."
+      },
+      {
+        "id": "wolf-scouts-fire-4",
+        "name": "Contraataque feroz",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Permite combatir primero al recibir una carga si el Explorador tiene orden de Trabarse."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "wolf-scouts-lider-manada",
+        "name": "Líder de Manada",
+        "codename": "",
+        "role": "Líder de escuadra",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-01.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-lider-manada-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "wolf-scouts-lider-manada-w2",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Líder veterano",
+            "description": "Permite repetir la tirada de iniciativa al inicio del punto de inflexión y combate con fiereza contra los enemigos más resistentes dentro de la Tormenta Elemental."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Líder de escuadra"
+        ]
+      },
+      {
+        "id": "wolf-scouts-lobo-fenrisiano",
+        "name": "Lobo Fenrisiano",
+        "codename": "",
+        "role": "Bestia de caza",
+        "apl": 2,
+        "mov": 8,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 60,
+        "portraitUrl": "/operatives/wolf-scouts/op-02.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-lobo-fenrisiano-w1",
+            "name": "Colmillos",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Depredador de Fenris",
+            "description": "Puede realizar la acción de Cargar incluso con orden de Ocultarse y emplear el gambito estratégico Abalanzarse para trabar a enemigos clave en combate."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Bestia de caza"
+        ]
+      },
+      {
+        "id": "wolf-scouts-portacolmillos",
+        "name": "Portacolmillos",
+        "codename": "",
+        "role": "Sanador de campo",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-03.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-portacolmillos-w1",
+            "name": "Pistola bólter Absolvor",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración Crítica 1"
+            ]
+          },
+          {
+            "id": "wolf-scouts-portacolmillos-w2",
+            "name": "Hoja de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cirugía espiritual",
+            "description": "Asiste a los Exploradores Lobo cercanos restaurando heridas en combate y fortaleciendo su aguante cuando operan dentro de la Tormenta Elemental."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Sanador de campo"
+        ]
+      },
+      {
+        "id": "wolf-scouts-ojogelido",
+        "name": "Ojo Gélido",
+        "codename": "",
+        "role": "Tirador de precisión",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-05.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-ojogelido-w1",
+            "name": "Carabina bólter Instigator",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Silenciosa",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "wolf-scouts-ojogelido-w2",
+            "name": "Hoja de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vigilancia silenciosa",
+            "description": "Combina disparos con la regla Silenciosa y acciones de Guardia de alta precisión mientras permanece posicionado dentro de la Tormenta Elemental."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Tirador de precisión"
+        ]
+      },
+      {
+        "id": "wolf-scouts-artillero",
+        "name": "Artillero Lobo",
+        "codename": "",
+        "role": "Artillero de plasma",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-06.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-artillero-w1",
+            "name": "Rifle de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "wolf-scouts-artillero-w2",
+            "name": "Rifle de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Penetración 1",
+              "Sobrecalentamiento"
+            ]
+          },
+          {
+            "id": "wolf-scouts-artillero-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tormenta canalizada",
+            "description": "Al disparar su rifle de plasma en sobrecarga completamente dentro del área de la Tormenta Elemental, pierde la regla Sobrecalentamiento y gana Castigadora."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Artillero de plasma"
+        ]
+      },
+      {
+        "id": "wolf-scouts-maestro-trampas",
+        "name": "Maestro de Trampas",
+        "codename": "",
+        "role": "Zapador táctico",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-07.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-maestro-trampas-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "wolf-scouts-maestro-trampas-w2",
+            "name": "Mina disruptora",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wolf-scouts-maestro-trampas-w3",
+            "name": "Hoja de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Mina disruptora",
+            "description": "Coloca un marcador de mina disruptora que detona al entrar un enemigo en su zona de control, restándole 1 LPA e infligiendo daño mortal agravado cerca de la tormenta."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Zapador táctico"
+        ]
+      },
+      {
+        "id": "wolf-scouts-sacerdote-runico",
+        "name": "Sacerdote Rúnico Skjald",
+        "codename": "",
+        "role": "Psíquico rúnico",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-08.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-sacerdote-runico-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "wolf-scouts-sacerdote-runico-w2",
+            "name": "Báculo rúnico",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Psíquica",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Invocar la Tormenta",
+            "description": "Puede invocar o reubicar el marcador de Tormenta Elemental durante el punto de inflexión y proteger a sus compañeros otorgándoles oscurecimiento dentro de la tempestad."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Psíquico rúnico"
+        ]
+      },
+      {
+        "id": "wolf-scouts-cazador",
+        "name": "Cazador",
+        "codename": "",
+        "role": "Explorador de asalto",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wolf-scouts/op-09.jpg",
+        "weapons": [
+          {
+            "id": "wolf-scouts-cazador-w1",
+            "name": "Pistola de plasma",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "wolf-scouts-cazador-w2",
+            "name": "Hoja de combate",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cacería implacable",
+            "description": "Especialistas repetibles del comando que aprovechan la Tormenta Elemental para cargar desde ocultamiento y dominar los flancos en combate cercano."
+          }
+        ],
+        "keywords": [
+          "Exploradores Lobo",
+          "Imperium",
+          "Explorador de asalto"
+        ]
+      }
+    ]
+  },
+  "wrecka-krew": {
+    "slug": "wrecka-krew",
+    "teamSize": 8,
+    "archetypesEs": "Buscar y Destruir / Seguridad",
+    "factionRules": [
+      {
+        "name": "Racha Destroza",
+        "description": "Cada 6 en ataque genera dados de Racha Destroza que puedes gastar en repetir tiradas o potenciar detonaciones."
+      },
+      {
+        "name": "Brutalidad Orka",
+        "description": "Los martillos rompetanques y baterías de kohetes demuelen blindajes y coberturas."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "wrecka-krew-strat-1",
+        "name": "¡A martillazos!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus martillos rompetanques ganan +1 ataque al cargar contra objetivos con salvación 3+ o mejor."
+      },
+      {
+        "id": "wrecka-krew-strat-2",
+        "name": "¡Más pólvora!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Gana 2 puntos de Racha Destroza adicionales al inicio de la fase de tiroteo."
+      },
+      {
+        "id": "wrecka-krew-fire-3",
+        "name": "¡Kabooom!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Activa el Garrapato Bomba inmediatamente para estallar en medio de una formación enemiga."
+      },
+      {
+        "id": "wrecka-krew-fire-4",
+        "name": "¡Aguanta el golpe!",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Reduce a la mitad el daño de un impacto crítico enemigo usando pura terquedad orka."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "wrecka-krew-demolisha",
+        "name": "Chiko Demolisha",
+        "codename": "",
+        "role": "Demolicionista de asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wrecka-krew/op-01.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-demolisha-w1",
+            "name": "Martillo rompetanques (golpe)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "wrecka-krew-demolisha-w2",
+            "name": "Martillo rompetanques (detonación)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+",
+              "Limitada 1",
+              "Detonar*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Detonación rompetanques",
+            "description": "Su martillo rompetanques puede detonar en combate para infligir daño explosivo masivo a todo objetivo en su zona de control y abrir brechas en la escenografía."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Demolicionista de asalto"
+        ]
+      },
+      {
+        "id": "wrecka-krew-luchador",
+        "name": "Chiko Luchador",
+        "codename": "",
+        "role": "Guerrero de choque",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-luchador-w1",
+            "name": "Martillo aplastante",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "A tope de energía",
+            "description": "Al combatir o disparar bajo orden de Trabarse, gana +1 LPA gracias a la regla de facción A tope de energía y genera puntos Destroza con cada resultado de 6."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Guerrero de choque"
+        ]
+      },
+      {
+        "id": "wrecka-krew-nob-jefe",
+        "name": "Nob Jefe Destroza",
+        "codename": "",
+        "role": "Líder del comando",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 14,
+        "baseMm": 40,
+        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-nob-jefe-w1",
+            "name": "Pistola kohete",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 5,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Área 1\""
+            ]
+          },
+          {
+            "id": "wrecka-krew-nob-jefe-w2",
+            "name": "Martillo aplastante",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Furor Destroza",
+            "description": "Dirige la carga brutal de la Krew Destroza y gasta puntos Destroza acumulados para convertir fallos de ataque en éxitos devastadores."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Líder del comando"
+        ]
+      },
+      {
+        "id": "wrecka-krew-krusha",
+        "name": "Chiko Krusha",
+        "codename": "",
+        "role": "Bruto blindado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wrecka-krew/op-01.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-krusha-w1",
+            "name": "Nudilleras explosivas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Brutal",
+              "Choque",
+              "Empujón*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Blindado hasta los dientes",
+            "description": "Con su blindaje reforzado, los oponentes no pueden retener dados de ataque por debajo de 6 como éxitos críticos al dispararle o combatir contra él."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Bruto blindado"
+        ]
+      },
+      {
+        "id": "wrecka-krew-artillero-kazatanques",
+        "name": "Artillero Kazatanques",
+        "codename": "",
+        "role": "Artillero explosivo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-artillero-kazatanques-w1",
+            "name": "Lanzakohetes pesado",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\"",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "wrecka-krew-artillero-kazatanques-w2",
+            "name": "Lanzakohetes",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 5,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\""
+            ]
+          },
+          {
+            "id": "wrecka-krew-artillero-kazatanques-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Racha kompetitiva",
+            "description": "Una vez por acción de Disparar, si dispara contra un enemigo al que ya disparó otro aliado en este punto de inflexión, gana 1 punto Destroza adicional."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Artillero explosivo"
+        ]
+      },
+      {
+        "id": "wrecka-krew-kohetero-kazatanques",
+        "name": "Kohetero Kazatanques",
+        "codename": "",
+        "role": "Especialista en bombardeo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wrecka-krew/op-02.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-kohetero-kazatanques-w1",
+            "name": "Batería de kohetes",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 5,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada",
+              "Limitada 1",
+              "Implacable"
+            ]
+          },
+          {
+            "id": "wrecka-krew-kohetero-kazatanques-w2",
+            "name": "Lanzakohetes",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 5,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\""
+            ]
+          },
+          {
+            "id": "wrecka-krew-kohetero-kazatanques-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Onda de choque",
+            "description": "Despliega un marcador de pulso con su kohete de pulso para crear una onda de choque que reduce el movimiento y empeora los impactos de los enemigos cercanos."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Especialista en bombardeo"
+        ]
+      },
+      {
+        "id": "wrecka-krew-garrapato-bomba",
+        "name": "Garrapato Bomba",
+        "codename": "",
+        "role": "Bomba viviente",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wrecka-krew/op-01.jpg",
+        "weapons": [
+          {
+            "id": "wrecka-krew-garrapato-bomba-w1",
+            "name": "Explosivos",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\"",
+              "Limitada 1",
+              "Explosivo*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Bum!",
+            "description": "Agente prescindible que no otorga puntos de baja al rival. Al quedar incapacitado sin haber detonado, tira 1D6 y con 4+ dispara gratis sus explosivos antes de retirarse."
+          }
+        ],
+        "keywords": [
+          "Krew Destroza",
+          "Xenos",
+          "Bomba viviente"
+        ]
+      }
+    ]
+  },
+  "wyrmblade": {
+    "slug": "wyrmblade",
+    "teamSize": 14,
+    "archetypesEs": "Infiltración / Buscar y Destruir",
+    "factionRules": [
+      {
+        "name": "Sombra del Culto",
+        "description": "Los Neófitos pueden regresar a Ocultarse tras disparar o cambiar de posición en emboscadas subterráneas."
+      },
+      {
+        "name": "Agentes Asesinos",
+        "description": "El Kelermorph, el Locus y los Sanctus actúan como asesinos independientes letales a corta y larga distancia."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "wyrmblade-strat-1",
+        "name": "Desde las alcantarillas",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Despliega hasta dos Neófitos desde los bordes laterales durante el punto de inflexión 1."
+      },
+      {
+        "id": "wyrmblade-strat-2",
+        "name": "Fuego de emboscada",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Tus Neófitos ganan Equilibrado al disparar contra enemigos que ya movieron este turno."
+      },
+      {
+        "id": "wyrmblade-fire-3",
+        "name": "Duelo del Kelermorph",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Dispara gratuitamente con todas las pistolas del Kelermorph cuando un enemigo se acerque a 6\"."
+      },
+      {
+        "id": "wyrmblade-fire-4",
+        "name": "Guardia del Locus",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "El Locus intercepta un combate cercano dirigido a un especialista amigo adyacente."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "wyrmblade-kelermorph",
+        "name": "Kelermorph",
+        "codename": "",
+        "role": "Agente pistolero del Culto",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wyrmblade/op-01.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-kelermorph-w1",
+            "name": "Pistolas automáticas Liberator (corto alcance)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "wyrmblade-kelermorph-w2",
+            "name": "Pistolas automáticas Liberator (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Penetración Crítica 1",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "wyrmblade-kelermorph-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Pistolero experto",
+            "description": "Puede realizar dos acciones de Disparar durante su activación y, con su perfil hipersensorial a corta distancia, ignora cobertura leve y oscurecimiento."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Agente pistolero del Culto"
+        ]
+      },
+      {
+        "id": "wyrmblade-locus",
+        "name": "Locus",
+        "codename": "",
+        "role": "Agente espadachín del Culto",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wyrmblade/op-02.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-locus-w1",
+            "name": "Cola barbada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 3\"",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "wyrmblade-locus-w2",
+            "name": "Hojas de Locus",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Espadachín experto",
+            "description": "Puede ejecutar dos acciones de Combatir en su activación e intervenir rápidamente para interceptar enemigos que carguen contra aliados próximos."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Agente espadachín del Culto"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-artillero",
+        "name": "Neófito Artillero",
+        "codename": "",
+        "role": "Artillero especialista",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wyrmblade/op-03.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-artillero-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-artillero-w2",
+            "name": "Lanzagranadas (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-artillero-w3",
+            "name": "Lanzatelarañas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 12\"",
+              "Severo",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-artillero-w4",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Emboscada de neófito",
+            "description": "Combina fuego especial de emboscada desde cobertura y aprovecha los ardides del Culto Genestealer para ocultarse tras disparar."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Artillero especialista"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-portaicono",
+        "name": "Neófito Portaestandarte",
+        "codename": "",
+        "role": "Portaicono del Culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wyrmblade/op-06.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-portaicono-w1",
+            "name": "Rifle automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-portaicono-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Icono del Culto",
+            "description": "Aumenta en 1 su atributo de LPA al determinar el control de marcadores de objetivo e inspira a los Neófitos cercanos en la fase de tiroteo."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Portaicono del Culto"
+        ]
+      },
+      {
+        "id": "wyrmblade-sanctus-francotirador",
+        "name": "Sanctus Francotirador",
+        "codename": "",
+        "role": "Asesino francotirador",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wyrmblade/op-07.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-sanctus-francotirador-w1",
+            "name": "Rifle de francotirador Sanctus (móvil)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-sanctus-francotirador-w2",
+            "name": "Rifle de francotirador Sanctus (estacionario)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 3",
+              "Pesada",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "wyrmblade-sanctus-francotirador-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Visión de almas del familiar",
+            "description": "Por 1 PA marca a un enemigo visible con Visión de almas del familiar: su rifle ignora oscurecimiento y gana Saturación contra ese objetivo."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Asesino francotirador"
+        ]
+      },
+      {
+        "id": "wyrmblade-sanctus-garra",
+        "name": "Garra Sanctus",
+        "codename": "",
+        "role": "Asesino cuerpo a cuerpo",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wyrmblade/op-08.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-sanctus-garra-w1",
+            "name": "Biodaga Sanctus",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 4+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Sombra reptante y Asesinar",
+            "description": "Puede Cargar con orden de Ocultarse y realizar un Impulso o Destrabarse gratis tras combatir. Por 2 PA ejecuta Asesinar contra enemigos fuera de línea de visión."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Asesino cuerpo a cuerpo"
+        ]
+      }
+    ]
+  },
+  "xv26-stealth-battlesuits": {
+    "slug": "xv26-stealth-battlesuits",
+    "teamSize": 7,
+    "archetypesEs": "Infiltración / Reconocimiento",
+    "factionRules": [
+      {
+        "name": "Campos de Camuflaje Óptico",
+        "description": "Mientras estén en cobertura o a más de 6\", los disparos enemigos sufren penalización de Oscurecido."
+      },
+      {
+        "name": "Baliza de Guiado",
+        "description": "La Estrella Guía y el Designador coordinan ataques quirúrgicos desde cualquier ángulo."
+      }
+    ],
+    "ploys": [
+      {
+        "id": "xv26-stealth-battlesuits-strat-1",
+        "name": "Interferencia electromagnética",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Los disparos realizados desde más de 6\" contra tus XV26 no pueden retener críticos."
+      },
+      {
+        "id": "xv26-stealth-battlesuits-strat-2",
+        "name": "Protocolo de infiltración",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Todas las armaduras de sigilo pueden realizar una acción gratuita de Correr tras disparar."
+      },
+      {
+        "id": "xv26-stealth-battlesuits-fire-3",
+        "name": "Sobrecarga de cañón rotativo",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Otorga Incesante y Saturación a un cañón rotativo hasta el final de la activación."
+      },
+      {
+        "id": "xv26-stealth-battlesuits-fire-4",
+        "name": "Despliegue de baliza",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Reposiciona un dron o armadura amiga hasta 6\" alrededor de la Estrella Guía."
+      }
+    ],
+    "operatives": [
+      {
+        "id": "xv26-shasvre",
+        "name": "Shas'vre",
+        "codename": "",
+        "role": "Líder de equipo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-01.jpg",
+        "weapons": [
+          {
+            "id": "xv26-shasvre-w1",
+            "name": "Cañón rotativo (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante"
+            ]
+          },
+          {
+            "id": "xv26-shasvre-w2",
+            "name": "Bláster de fusión (corto alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Devastadora 4",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "xv26-shasvre-w3",
+            "name": "Pistola de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "xv26-shasvre-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Controlador de drones XV26",
+            "description": "Coordina los drones MV15 y MV75 mediante Controlador de drones y realiza Marcado telemétrico concentrado por 1 PA para potenciar los disparos del equipo."
+          }
+        ],
+        "keywords": [
+          "Armaduras de Sigilo XV26",
+          "Xenos",
+          "Líder de equipo"
+        ]
+      },
+      {
+        "id": "xv26-infiltrator",
+        "name": "Infiltrador",
+        "codename": "",
+        "role": "Armadura de sigilo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-02.jpg",
+        "weapons": [
+          {
+            "id": "xv26-infiltrator-w1",
+            "name": "Cañón rotativo (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante"
+            ]
+          },
+          {
+            "id": "xv26-infiltrator-w2",
+            "name": "Cañón rotativo (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "xv26-infiltrator-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Campos de sigilo",
+            "description": "Especialista repetible equipado con campos de sigilo ópticos que lo vuelven indetectable a larga distancia mientras mantiene orden de Ocultarse."
+          }
+        ],
+        "keywords": [
+          "Armaduras de Sigilo XV26",
+          "Xenos",
+          "Armadura de sigilo"
+        ]
+      },
+      {
+        "id": "xv26-neutraliser",
+        "name": "Neutralizador",
+        "codename": "",
+        "role": "Saboteador táctico",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-03.jpg",
+        "weapons": [
+          {
+            "id": "xv26-neutraliser-w1",
+            "name": "Bláster de fusión (corto alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Devastadora 4",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "xv26-neutraliser-w2",
+            "name": "Bláster de fusión (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 12\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "xv26-neutraliser-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Lanzagranadas de fotones e interferencia",
+            "description": "Dispara granadas de fotones por 1 PA para desorientar enemigos visibles y emplea interferencia de sistemas para frustrar jugadas y activaciones rivales."
+          }
+        ],
+        "keywords": [
+          "Armaduras de Sigilo XV26",
+          "Xenos",
+          "Saboteador táctico"
+        ]
+      },
+      {
+        "id": "xv26-designator",
+        "name": "Designador",
+        "codename": "",
+        "role": "Observador de blancos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-04.jpg",
+        "weapons": [
+          {
+            "id": "xv26-designator-w1",
+            "name": "Cañón rotativo (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante"
+            ]
+          },
+          {
+            "id": "xv26-designator-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcador telemétrico",
+            "description": "Mantiene línea de visión sobre objetivos enemigos para aplicar marcadores telemétricos que mejoran los impactos y anulan la cobertura aliada."
+          }
+        ],
+        "keywords": [
+          "Armaduras de Sigilo XV26",
+          "Xenos",
+          "Observador de blancos"
+        ]
+      },
+      {
+        "id": "xv26-liberator",
+        "name": "Liberador",
+        "codename": "",
+        "role": "Especialista en explosivos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-06.jpg",
+        "weapons": [
+          {
+            "id": "xv26-liberator-w1",
+            "name": "Bláster de fusión (corto alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Devastadora 4",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "xv26-liberator-w2",
+            "name": "Bomba PEM",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Devastadora 2",
+              "Limitada 1"
+            ]
+          },
+          {
+            "id": "xv26-liberator-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Granadero táctico",
+            "description": "Granadero táctico armado con bomba PEM y explosivos avanzados para neutralizar objetivos acorazados y posiciones enemigas fortificadas."
+          }
+        ],
+        "keywords": [
+          "Armaduras de Sigilo XV26",
+          "Xenos",
+          "Especialista en explosivos"
+        ]
+      },
+      {
+        "id": "xv26-lodestar",
+        "name": "Estrella Guía",
+        "codename": "",
+        "role": "Baliza de despliegue",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-08.jpg",
+        "weapons": [
+          {
+            "id": "xv26-lodestar-w1",
+            "name": "Cañón rotativo (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante"
+            ]
+          },
+          {
+            "id": "xv26-lodestar-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Baliza de guiado",
+            "description": "Transporta la Baliza de guiado para generar puntos de mando adicionales y activa contramedidas eléctricas que disuaden el fuego enemigo."
+          }
+        ],
+        "keywords": [
+          "Armaduras de Sigilo XV26",
+          "Xenos",
+          "Baliza de despliegue"
+        ]
+      }
+    ]
+  }
+};
+
+export const REAL_FACTION_ROSTERS: Record<string, RealFactionRosterBundle> =
+  Object.fromEntries(
+    Object.entries(RAW_ROSTERS).map(([slug, bundle]) => [
+      slug,
+      {
+        ...bundle,
+        operatives: validateManifestPortraits(slug, bundle.operatives),
+      },
+    ]),
+  );

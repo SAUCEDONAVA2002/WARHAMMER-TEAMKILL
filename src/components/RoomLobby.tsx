@@ -66,23 +66,119 @@ export interface RoomLobbyProps {
 const TEAM_COLORS = [
   { hex: "#c93a08", label: "Brasa" },
   { hex: "#2f80ed", label: "Cobalto" },
-  { hex: "#2e7d32", label: "Vipera" },
-  { hex: "#d9822b", label: "Ambar" },
+  { hex: "#2e7d32", label: "Víbora" },
+  { hex: "#d9822b", label: "Ámbar" },
   { hex: "#9b51e0", label: "Disformidad" },
-  { hex: "#b92c32", label: "Carmesi" },
+  { hex: "#b92c32", label: "Carmesí" },
 ] as const;
 
-function buildAvatarPreset(label: string, bg: string, fg: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${bg}"/><path d="M8 8h48v40l-8 8H8z" fill="none" stroke="${fg}" stroke-width="3"/><text x="32" y="39" text-anchor="middle" font-family="Arial Narrow,sans-serif" font-weight="900" font-size="22" fill="${fg}">${label}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+function isRealPhoto(url: string | undefined | null): url is string {
+  const trimmed = typeof url === "string" ? url.trim() : "";
+  return trimmed.length > 0 && !trimmed.startsWith("data:image/svg+xml");
 }
 
-const AVATAR_PRESETS = [
-  { id: "aq", label: "AQ", url: buildAvatarPreset("AQ", "#141110", "#ff8a4d") },
-  { id: "kt", label: "KT", url: buildAvatarPreset("KT", "#1c1412", "#ffb340") },
-  { id: "sk", label: "SK", url: buildAvatarPreset("SK", "#1b1214", "#ff8a8e") },
-  { id: "xn", label: "XN", url: buildAvatarPreset("XN", "#111914", "#a3d97e") },
-] as const;
+function leadCleanMiniature(faction?: FactionData): string | null {
+  const opPortrait = faction?.operatives[0]?.portraitUrl;
+  if (
+    opPortrait &&
+    !opPortrait.includes("/factions/") &&
+    !opPortrait.includes("reglas-breves")
+  ) {
+    return opPortrait;
+  }
+  const heroClean = faction?.heroImages.find(
+    (s) => !s.includes("/factions/") && !s.includes("reglas-breves"),
+  );
+  return heroClean ?? null;
+}
+
+function FactionSvgIcon({
+  svg,
+  label,
+  className = "h-7 w-7",
+}: {
+  svg?: string;
+  label: string;
+  className?: string;
+}) {
+  if (!svg) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`inline-flex shrink-0 items-center justify-center text-[var(--accent-text)] ${className}`}
+      >
+        <Shield className="h-5 w-5" />
+      </span>
+    );
+  }
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      className={`inline-flex shrink-0 items-center justify-center text-[var(--accent-text)] [&>svg]:h-full [&>svg]:w-full ${className}`}
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  );
+}
+
+function LobbyPlayerAvatar({
+  player,
+  faction,
+}: {
+  player: PlayerRecord;
+  faction?: FactionData;
+}) {
+  const hasRealPhoto = isRealPhoto(player.avatarUrl);
+  const miniature = leadCleanMiniature(faction);
+
+  const [photoError, setPhotoError] = useState(false);
+  const [miniError, setMiniError] = useState(false);
+
+  useEffect(() => {
+    setPhotoError(false);
+  }, [player.avatarUrl]);
+
+  useEffect(() => {
+    setMiniError(false);
+  }, [miniature]);
+
+  const factionName = faction?.name ?? player.factionId;
+
+  return (
+    <div
+      className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-[var(--surface)]"
+      style={{ borderColor: player.colorHex || "#c93a08" }}
+    >
+      {hasRealPhoto && !photoError ? (
+        <img
+          src={player.avatarUrl}
+          alt=""
+          onError={() => setPhotoError(true)}
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth === 0) setPhotoError(true);
+          }}
+          className="h-full w-full object-cover"
+        />
+      ) : miniature && !miniError ? (
+        <img
+          src={miniature}
+          alt=""
+          onError={() => setMiniError(true)}
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth === 0) setMiniError(true);
+          }}
+          className="h-full w-full bg-[#0a0807] object-contain p-0.5"
+        />
+      ) : (
+        <FactionSvgIcon
+          svg={faction?.iconSvg}
+          label={factionName}
+          className="h-8 w-8 p-1"
+        />
+      )}
+    </div>
+  );
+}
 
 function compressImageToDataUrl(file: File, maxSize = 128): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -90,7 +186,7 @@ function compressImageToDataUrl(file: File, maxSize = 128): Promise<string> {
     reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error("Formato de imagen no valido."));
+      img.onerror = () => reject(new Error("Formato de imagen no válido."));
       img.onload = () => {
         const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
         const width = Math.max(1, Math.round(img.width * scale));
@@ -100,7 +196,7 @@ function compressImageToDataUrl(file: File, maxSize = 128): Promise<string> {
         canvas.height = height;
         const ctx = canvas.getContext("2d");
         if (!ctx) {
-          reject(new Error("Canvas no disponible."));
+          reject(new Error("Lienzo de imagen no disponible."));
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
@@ -121,7 +217,7 @@ function extractRoomCode(raw: string): string {
       return param.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 6);
     }
   } catch {
-    // Plain room code string
+    return trimmed.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 6);
   }
   return trimmed.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 6);
 }
@@ -144,15 +240,20 @@ export function RoomLobby({
   onOpenHistory,
 }: RoomLobbyProps) {
   const [entryTab, setEntryTab] = useState<"create" | "join">(
-    initialRoomCode ? "join" : "create"
+    initialRoomCode ? "join" : "create",
   );
   const [displayName, setDisplayName] = useState("Comandante");
   const [factionId, setFactionId] = useState(factions[0]?.id ?? "");
   const [colorHex, setColorHex] = useState<string>(TEAM_COLORS[0].hex);
-  const [avatarUrl, setAvatarUrl] = useState<string>(AVATAR_PRESETS[0].url);
-  const [avatarInputMode, setAvatarInputMode] = useState<"preset" | "url">("preset");
+  const [avatarUrl, setAvatarUrl] = useState<string>("");
+  const [avatarInputMode, setAvatarInputMode] = useState<"upload" | "url">(
+    "upload",
+  );
   const [customAvatarUrl, setCustomAvatarUrl] = useState("");
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [previewImgError, setPreviewImgError] = useState(false);
+  const [selectedFactionMiniError, setSelectedFactionMiniError] =
+    useState(false);
 
   const [mode, setMode] = useState<RoomMode>("complete");
   const [teamFormat, setTeamFormat] = useState<TeamFormat>("duel");
@@ -232,14 +333,14 @@ export function RoomLobby({
             setScannerOpen(false);
           }
         },
-        () => {}
+        () => {},
       )
       .catch((err: unknown) => {
         if (!active) return;
         const message =
           err instanceof Error && err.name === "NotAllowedError"
-            ? "Permiso de camara denegado. Introduce el codigo de sala manualmente."
-            : "No se pudo abrir la camara en este dispositivo. Usa el codigo manual.";
+            ? "Permiso de cámara denegado. Introduce el código de sala manualmente."
+            : "No se pudo abrir la cámara en este dispositivo. Usa el código manual.";
         setScannerError(message);
       });
 
@@ -254,8 +355,8 @@ export function RoomLobby({
           .finally(() => {
             try {
               instance.clear();
-            } catch {
-              // Ignore cleanup errors when DOM unmounts
+            } catch (clearErr: unknown) {
+              void clearErr;
             }
           });
       }
@@ -270,16 +371,22 @@ export function RoomLobby({
     return map;
   }, [factions]);
 
+  const selectedFaction = factionsById[factionId] ?? factions[0];
+  const selectedFactionMiniature = leadCleanMiniature(selectedFaction);
+
   const activePlayers = useMemo(
     () =>
       players
         .filter((p) => !p.isSpectator)
         .slice()
         .sort((a, b) => a.teamSlot - b.teamSlot),
-    [players]
+    [players],
   );
 
-  const spectators = useMemo(() => players.filter((p) => p.isSpectator), [players]);
+  const spectators = useMemo(
+    () => players.filter((p) => p.isSpectator),
+    [players],
+  );
 
   const duplicateFactionCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -291,23 +398,44 @@ export function RoomLobby({
 
   const currentPlayer = useMemo(
     () => players.find((p) => p.id === currentPlayerId) ?? null,
-    [players, currentPlayerId]
+    [players, currentPlayerId],
   );
 
   const effectiveAvatar =
-    avatarInputMode === "url" && customAvatarUrl.trim() ? customAvatarUrl.trim() : avatarUrl;
+    avatarInputMode === "url" && customAvatarUrl.trim()
+      ? customAvatarUrl.trim()
+      : avatarUrl;
 
-  const handleAvatarUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  useEffect(() => {
+    setPreviewImgError(false);
+  }, [effectiveAvatar]);
+
+  useEffect(() => {
+    setSelectedFactionMiniError(false);
+  }, [selectedFactionMiniature]);
+
+  const handleAvatarUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     const file = event.target.files?.[0];
     if (!file) return;
     setUploadError(null);
     try {
       const compressed = await compressImageToDataUrl(file, 128);
       setAvatarUrl(compressed);
-      setAvatarInputMode("preset");
+      setAvatarInputMode("upload");
     } catch (err: unknown) {
-      setUploadError(err instanceof Error ? err.message : "Error al procesar la imagen.");
+      setUploadError(
+        err instanceof Error ? err.message : "Error al procesar la imagen.",
+      );
     }
+  };
+
+  const handleClearCustomAvatar = () => {
+    setAvatarUrl("");
+    setCustomAvatarUrl("");
+    setPreviewImgError(false);
+    setUploadError(null);
   };
 
   const handleCopy = async (kind: "code" | "link") => {
@@ -327,7 +455,7 @@ export function RoomLobby({
     const safeName = displayName.trim() || "Comandante";
     void onCreateRoom({
       displayName: safeName,
-      avatarUrl: effectiveAvatar,
+      avatarUrl: isRealPhoto(effectiveAvatar) ? effectiveAvatar : "",
       factionId: factionId || factions[0]?.id || "",
       colorHex,
       mode,
@@ -340,12 +468,13 @@ export function RoomLobby({
     event.preventDefault();
     const cleanedCode = extractRoomCode(joinCode);
     if (cleanedCode.length < 4) return;
-    const safeName = displayName.trim() || (isSpectator ? "Espectador" : "Comandante");
+    const safeName =
+      displayName.trim() || (isSpectator ? "Espectador" : "Comandante");
     void onJoinRoom({
       code: cleanedCode,
       isSpectator,
       displayName: safeName,
-      avatarUrl: effectiveAvatar,
+      avatarUrl: isRealPhoto(effectiveAvatar) ? effectiveAvatar : "",
       factionId: factionId || factions[0]?.id || "",
       colorHex,
     });
@@ -364,10 +493,10 @@ export function RoomLobby({
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-text)]">
-              Sala de Espera Tactica
+              Sala de Espera Táctica
             </p>
             <h1 className="font-sheet text-2xl font-black uppercase tracking-wide text-[var(--text)] sm:text-3xl">
-              Operacion {room.code}
+              Operación {room.code}
             </h1>
           </div>
 
@@ -420,8 +549,8 @@ export function RoomLobby({
           >
             <Users className="h-5 w-5 shrink-0 text-[var(--amber)]" />
             <p>
-              Sala completa (4/4 jugadores). Un quinto jugador sera rechazado; nuevos accesos solo
-              podran entrar como espectador.
+              Sala completa (4/4 jugadores). Un quinto jugador será rechazado;
+              nuevos accesos solo podrán entrar como espectador.
             </p>
           </div>
         ) : null}
@@ -431,7 +560,7 @@ export function RoomLobby({
             <div className="flex w-full items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
                 <QrCode className="h-4 w-4 text-[var(--accent-text)]" />
-                Acceso Rapido
+                Acceso Rápido
               </span>
               <span className="rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-semibold uppercase text-[var(--dim)]">
                 {room.mode === "complete" ? "Completo" : "Simplificado"}
@@ -442,16 +571,20 @@ export function RoomLobby({
               {qrDataUrl ? (
                 <img
                   src={qrDataUrl}
-                  alt={`Codigo QR de la sala ${room.code}`}
+                  alt={`Código QR de la sala ${room.code}`}
                   className="h-full w-full object-contain"
                 />
               ) : (
-                <span className="text-xs font-semibold text-[#070606]">Generando QR...</span>
+                <span className="text-xs font-semibold text-[#070606]">
+                  Generando QR...
+                </span>
               )}
             </div>
 
             <div className="w-full text-center">
-              <p className="text-xs uppercase tracking-widest text-[var(--dim)]">Codigo de sala</p>
+              <p className="text-xs uppercase tracking-widest text-[var(--dim)]">
+                Código de sala
+              </p>
               <p className="font-sheet tabular-nums mt-1 text-4xl font-black tracking-[0.22em] text-[var(--text)]">
                 {room.code}
               </p>
@@ -471,7 +604,7 @@ export function RoomLobby({
                 ) : (
                   <>
                     <Copy className="h-4 w-4 text-[var(--accent-text)]" />
-                    <span>Codigo</span>
+                    <span>Código</span>
                   </>
                 )}
               </button>
@@ -517,20 +650,22 @@ export function RoomLobby({
 
           <div className="flex flex-col gap-4">
             <div className="clip-corner border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
                   Comandos Conectados ({activePlayers.length}/4)
                 </h2>
                 <span className="tabular-nums text-xs text-[var(--dim)]">
-                  Minimo recomendado: {minPlayers}
+                  Mínimo recomendado: {minPlayers}
                 </span>
               </div>
 
               <ul className="flex flex-col gap-3">
                 {activePlayers.map((player) => {
                   const faction = factionsById[player.factionId];
-                  const isRepeated = (duplicateFactionCounts[player.factionId] ?? 0) > 1;
-                  factionSeenIndex[player.factionId] = (factionSeenIndex[player.factionId] ?? 0) + 1;
+                  const isRepeated =
+                    (duplicateFactionCounts[player.factionId] ?? 0) > 1;
+                  factionSeenIndex[player.factionId] =
+                    (factionSeenIndex[player.factionId] ?? 0) + 1;
                   const repeatNum = factionSeenIndex[player.factionId];
                   const isMe = player.id === currentPlayerId;
 
@@ -538,23 +673,13 @@ export function RoomLobby({
                     <li
                       key={player.id}
                       className="flex flex-wrap items-center justify-between gap-3 rounded border border-[var(--border)] bg-[var(--bg)] p-3"
-                      style={{ borderLeftWidth: "4px", borderLeftColor: player.colorHex }}
+                      style={{
+                        borderLeftWidth: "4px",
+                        borderLeftColor: player.colorHex,
+                      }}
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <div
-                          className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded border bg-[var(--surface)]"
-                          style={{ borderColor: player.colorHex }}
-                        >
-                          {player.avatarUrl ? (
-                            <img
-                              src={player.avatarUrl}
-                              alt={player.displayName}
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <Shield className="h-5 w-5 text-[var(--dim)]" />
-                          )}
-                        </div>
+                        <LobbyPlayerAvatar player={player} faction={faction} />
 
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
@@ -564,21 +689,21 @@ export function RoomLobby({
                             {player.isHost ? (
                               <span className="inline-flex items-center gap-1 rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--amber)]">
                                 <Crown className="h-3.5 w-3.5" />
-                                Host
+                                Anfitrión
                               </span>
                             ) : null}
                             {isMe ? (
                               <span className="rounded bg-[var(--accent)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[var(--on-accent)]">
-                                Tu
+                                Tú
                               </span>
                             ) : null}
                           </div>
 
                           <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--dim)]">
-                            <span
-                              aria-hidden="true"
-                              className="inline-block h-2.5 w-2.5 rounded-full"
-                              style={{ backgroundColor: player.colorHex }}
+                            <FactionSvgIcon
+                              svg={faction?.iconSvg}
+                              label={faction?.name ?? player.factionId}
+                              className="h-4 w-4"
                             />
                             <span className="truncate">
                               {faction?.name ?? player.factionId}
@@ -601,13 +726,18 @@ export function RoomLobby({
                               className="inline-flex overflow-hidden rounded border border-[var(--border)]"
                             >
                               {(["A", "B"] as const).map((group) => {
-                                const selected = (player.teamGroup ?? (player.teamSlot <= 2 ? "A" : "B")) === group;
+                                const selected =
+                                  (player.teamGroup ??
+                                    (player.teamSlot <= 2 ? "A" : "B")) ===
+                                  group;
                                 return (
                                   <button
                                     key={group}
                                     type="button"
                                     disabled={busy}
-                                    onClick={() => void onChangeTeamGroup(group)}
+                                    onClick={() =>
+                                      void onChangeTeamGroup(group)
+                                    }
                                     className={`min-h-[44px] px-3 text-xs font-black uppercase ${
                                       selected
                                         ? "bg-[var(--accent)] text-[var(--on-accent)]"
@@ -621,7 +751,9 @@ export function RoomLobby({
                             </div>
                           ) : (
                             <span className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-bold uppercase text-[var(--text)]">
-                              Equipo {player.teamGroup ?? (player.teamSlot <= 2 ? "A" : "B")}
+                              Equipo{" "}
+                              {player.teamGroup ??
+                                (player.teamSlot <= 2 ? "A" : "B")}
                             </span>
                           )
                         ) : null}
@@ -674,7 +806,11 @@ export function RoomLobby({
                   }`}
                 >
                   <Check className="h-4 w-4" />
-                  <span>{currentPlayer.ready ? "Listo confirmado" : "Marcar como Listo"}</span>
+                  <span>
+                    {currentPlayer.ready
+                      ? "Listo confirmado"
+                      : "Marcar como Listo"}
+                  </span>
                 </button>
               ) : null}
 
@@ -690,7 +826,7 @@ export function RoomLobby({
                 </button>
               ) : (
                 <div className="flex min-h-[48px] flex-1 items-center justify-center rounded border border-[var(--border)] bg-[var(--surface)] px-4 text-center text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
-                  Esperando a que el anfitrion lance la partida
+                  Esperando a que el anfitrión lance la partida
                 </div>
               )}
             </div>
@@ -700,6 +836,9 @@ export function RoomLobby({
     );
   }
 
+  const showCustomAvatarPreview =
+    isRealPhoto(effectiveAvatar) && !previewImgError;
+
   return (
     <section className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 py-5 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
@@ -708,7 +847,7 @@ export function RoomLobby({
             Warhammer 40,000 Kill Team
           </p>
           <h1 className="font-sheet text-3xl font-black uppercase tracking-wider text-[var(--text)]">
-            TEAM KILL // Centro de Mando
+            TEAM KILL · Centro de Mando
           </h1>
         </div>
 
@@ -720,7 +859,7 @@ export function RoomLobby({
               className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)]"
             >
               <BookOpen className="h-4 w-4 text-[var(--accent-text)]" />
-              <span>Biblioteca (47)</span>
+              <span>Biblioteca ({factions.length})</span>
             </button>
           ) : null}
           {onOpenHistory ? (
@@ -780,7 +919,9 @@ export function RoomLobby({
       </div>
 
       <form
-        onSubmit={entryTab === "create" ? handleCreateSubmit : handleJoinSubmit}
+        onSubmit={
+          entryTab === "create" ? handleCreateSubmit : handleJoinSubmit
+        }
         className="grid grid-cols-1 gap-5 lg:grid-cols-2"
       >
         <div className="clip-corner flex flex-col gap-4 border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
@@ -797,26 +938,71 @@ export function RoomLobby({
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Ej. Sargento Vance"
-              className="rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm font-normal normal-case text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+              className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm font-normal normal-case text-[var(--text)] focus:border-[var(--accent)]"
             />
           </label>
 
           {!(entryTab === "join" && isSpectator) ? (
             <>
               <label className="flex flex-col gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
-                <span>Comando / Faccion</span>
+                <span>Comando / Facción</span>
                 <select
                   value={factionId}
                   onChange={(e) => setFactionId(e.target.value)}
-                  className="rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm font-normal normal-case text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                  className="min-h-[44px] rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 pr-9 text-sm font-normal normal-case text-[var(--text)] focus:border-[var(--accent)]"
                 >
                   {factions.map((f) => (
                     <option key={f.id} value={f.id}>
-                      {f.name} ({f.allegiance}){f.hasFullDatasheets ? " [Completo]" : ""}
+                      {f.name}
                     </option>
                   ))}
                 </select>
               </label>
+
+              {selectedFaction ? (
+                <div className="flex items-center gap-3 rounded border border-[var(--border-subtle)] bg-[#0a0807] p-2.5">
+                  <div
+                    className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded border bg-[#121519]"
+                    style={{ borderColor: colorHex }}
+                  >
+                    {selectedFactionMiniature && !selectedFactionMiniError ? (
+                      <img
+                        src={selectedFactionMiniature}
+                        alt=""
+                        onError={() => setSelectedFactionMiniError(true)}
+                        onLoad={(e) => {
+                          if (e.currentTarget.naturalWidth === 0) {
+                            setSelectedFactionMiniError(true);
+                          }
+                        }}
+                        className="h-full w-full object-contain p-0.5"
+                      />
+                    ) : (
+                      <FactionSvgIcon
+                        svg={selectedFaction.iconSvg}
+                        label={selectedFaction.name}
+                        className="h-9 w-9 p-1"
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <FactionSvgIcon
+                        svg={selectedFaction.iconSvg}
+                        label={selectedFaction.name}
+                        className="h-4 w-4"
+                      />
+                      <p className="break-words text-xs font-black uppercase leading-tight tracking-wide text-[var(--text)]">
+                        {selectedFaction.name}
+                      </p>
+                    </div>
+                    <p className="mt-0.5 text-xs text-[var(--dim)]">
+                      {selectedFaction.allegiance} · {selectedFaction.teamSize}{" "}
+                      agentes
+                    </p>
+                  </div>
+                </div>
+              ) : null}
 
               <div>
                 <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
@@ -853,27 +1039,29 @@ export function RoomLobby({
           ) : null}
 
           <div>
-            <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--dim)]">Avatar</p>
-              <div className="flex gap-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
+                Foto de perfil (opcional)
+              </p>
+              <div className="flex gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setAvatarInputMode("preset")}
-                  className={`min-h-[36px] rounded px-2.5 text-xs font-bold ${
-                    avatarInputMode === "preset"
-                      ? "bg-[var(--surface-2)] text-[var(--text)]"
-                      : "text-[var(--dim)]"
+                  onClick={() => setAvatarInputMode("upload")}
+                  className={`min-h-[44px] rounded border px-3 text-xs font-bold uppercase ${
+                    avatarInputMode === "upload"
+                      ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--text)]"
+                      : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
                   }`}
                 >
-                  Presets / Subir
+                  Archivo
                 </button>
                 <button
                   type="button"
                   onClick={() => setAvatarInputMode("url")}
-                  className={`min-h-[36px] rounded px-2.5 text-xs font-bold ${
+                  className={`min-h-[44px] rounded border px-3 text-xs font-bold uppercase ${
                     avatarInputMode === "url"
-                      ? "bg-[var(--surface-2)] text-[var(--text)]"
-                      : "text-[var(--dim)]"
+                      ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--text)]"
+                      : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
                   }`}
                 >
                   URL
@@ -881,27 +1069,34 @@ export function RoomLobby({
               </div>
             </div>
 
-            {avatarInputMode === "preset" ? (
-              <div className="flex flex-wrap items-center gap-2.5">
-                {AVATAR_PRESETS.map((preset) => {
-                  const selected = avatarUrl === preset.url;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => setAvatarUrl(preset.url)}
-                      aria-label={`Avatar ${preset.label}`}
-                      aria-pressed={selected}
-                      className={`h-12 w-12 overflow-hidden rounded border-2 p-0.5 ${
-                        selected ? "border-[var(--accent)]" : "border-[var(--border)]"
-                      }`}
-                    >
-                      <img src={preset.url} alt="" className="h-full w-full rounded-sm object-cover" />
-                    </button>
-                  );
-                })}
+            <div className="flex flex-wrap items-center gap-3">
+              <div
+                className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-[var(--bg)]"
+                style={{ borderColor: colorHex }}
+              >
+                {showCustomAvatarPreview ? (
+                  <img
+                    src={effectiveAvatar}
+                    alt=""
+                    onError={() => setPreviewImgError(true)}
+                    onLoad={(e) => {
+                      if (e.currentTarget.naturalWidth === 0) {
+                        setPreviewImgError(true);
+                      }
+                    }}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <FactionSvgIcon
+                    svg={selectedFaction?.iconSvg}
+                    label={selectedFaction?.name ?? "Facción"}
+                    className="h-9 w-9 p-1"
+                  />
+                )}
+              </div>
 
-                <label className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded border border-dashed border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--dim)] hover:border-[var(--accent)] hover:text-[var(--text)]">
+              {avatarInputMode === "upload" ? (
+                <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded border border-dashed border-[var(--border)] bg-[var(--bg)] px-3.5 text-xs font-bold uppercase text-[var(--dim)] hover:border-[var(--accent)] hover:text-[var(--text)]">
                   <Upload className="h-4 w-4 text-[var(--accent-text)]" />
                   <span>Subir foto</span>
                   <input
@@ -911,26 +1106,39 @@ export function RoomLobby({
                     className="sr-only"
                   />
                 </label>
+              ) : (
+                <input
+                  type="url"
+                  value={customAvatarUrl}
+                  onChange={(e) => setCustomAvatarUrl(e.target.value)}
+                  placeholder="https://..."
+                  aria-label="URL de foto de perfil"
+                  className="min-h-[44px] min-w-[180px] flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--accent)]"
+                />
+              )}
 
-                {avatarUrl && !AVATAR_PRESETS.some((p) => p.url === avatarUrl) ? (
-                  <img
-                    src={avatarUrl}
-                    alt="Vista previa avatar"
-                    className="h-12 w-12 rounded border border-[var(--accent)] object-cover"
-                  />
-                ) : null}
-              </div>
-            ) : (
-              <input
-                type="url"
-                value={customAvatarUrl}
-                onChange={(e) => setCustomAvatarUrl(e.target.value)}
-                placeholder="https://..."
-                className="w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
-              />
-            )}
+              {effectiveAvatar ? (
+                <button
+                  type="button"
+                  onClick={handleClearCustomAvatar}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold uppercase text-[var(--dim)] hover:text-[var(--text)]"
+                >
+                  <X className="h-4 w-4" />
+                  <span>Usar facción</span>
+                </button>
+              ) : null}
+            </div>
+
+            <p className="mt-1.5 text-xs text-[var(--dim)]">
+              {showCustomAvatarPreview
+                ? "Foto personalizada activa."
+                : "Sin foto propia: se usará el emblema y la figurita de tu facción."}
+            </p>
+
             {uploadError ? (
-              <p className="mt-1.5 text-xs text-[var(--danger-text)]">{uploadError}</p>
+              <p className="mt-1.5 text-xs text-[var(--danger-text)]">
+                {uploadError}
+              </p>
             ) : null}
           </div>
         </div>
@@ -939,7 +1147,7 @@ export function RoomLobby({
           {entryTab === "create" ? (
             <div className="flex flex-col gap-4">
               <h2 className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
-                Configuracion de Partida
+                Configuración de Partida
               </h2>
 
               <fieldset className="flex flex-col gap-2">
@@ -949,8 +1157,16 @@ export function RoomLobby({
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: "complete", title: "Completo", desc: "LPA, reacciones y registro" },
-                      { id: "simplified", title: "Simplificado", desc: "Agil, sin registro LPA" },
+                      {
+                        id: "complete",
+                        title: "Completo",
+                        desc: "LPA, reacciones y registro",
+                      },
+                      {
+                        id: "simplified",
+                        title: "Simplificado",
+                        desc: "Ágil, sin registro LPA",
+                      },
                     ] as const
                   ).map((item) => (
                     <button
@@ -964,8 +1180,12 @@ export function RoomLobby({
                           : "border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
                       }`}
                     >
-                      <span className="text-sm font-black uppercase">{item.title}</span>
-                      <span className="text-xs text-[var(--dim)]">{item.desc}</span>
+                      <span className="text-sm font-black uppercase">
+                        {item.title}
+                      </span>
+                      <span className="text-xs text-[var(--dim)]">
+                        {item.desc}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -1007,7 +1227,10 @@ export function RoomLobby({
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      { id: "detailed", label: "Desglosado (Crit/Tac/Kill)" },
+                      {
+                        id: "detailed",
+                        label: "Desglosado (Crit/Tac/Kill)",
+                      },
                       { id: "simple", label: "Simple (+1 / -1)" },
                     ] as const
                   ).map((item) => (
@@ -1035,16 +1258,18 @@ export function RoomLobby({
               </h2>
 
               <label className="flex flex-col gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
-                <span>Codigo de sala (4 a 6 caracteres)</span>
+                <span>Código de sala (4 a 6 caracteres)</span>
                 <input
                   type="text"
                   required
                   minLength={4}
                   maxLength={6}
                   value={joinCode}
-                  onChange={(e) => setJoinCode(extractRoomCode(e.target.value))}
+                  onChange={(e) =>
+                    setJoinCode(extractRoomCode(e.target.value))
+                  }
                   placeholder="EJ. KT40K"
-                  className="font-sheet tabular-nums rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-3 text-center text-2xl font-black uppercase tracking-[0.25em] text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                  className="font-sheet tabular-nums min-h-[48px] rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-3 text-center text-2xl font-black uppercase tracking-[0.25em] text-[var(--text)] focus:border-[var(--accent)]"
                 />
               </label>
 
@@ -1061,19 +1286,24 @@ export function RoomLobby({
                 ) : (
                   <>
                     <Camera className="h-4 w-4 text-[var(--accent-text)]" />
-                    <span>Escanear QR con camara</span>
+                    <span>Escanear QR con cámara</span>
                   </>
                 )}
               </button>
 
               {scannerOpen ? (
                 <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
-                  <div id={scannerRegionId} className="w-full overflow-hidden rounded" />
+                  <div
+                    id={scannerRegionId}
+                    className="w-full overflow-hidden rounded"
+                  />
                   {scannerError ? (
-                    <p className="mt-2 text-xs text-[var(--danger-text)]">{scannerError}</p>
+                    <p className="mt-2 text-xs text-[var(--danger-text)]">
+                      {scannerError}
+                    </p>
                   ) : (
                     <p className="mt-2 text-center text-xs text-[var(--dim)]">
-                      Apunta al codigo QR del anfitrion.
+                      Apunta al código QR del anfitrión.
                     </p>
                   )}
                 </div>

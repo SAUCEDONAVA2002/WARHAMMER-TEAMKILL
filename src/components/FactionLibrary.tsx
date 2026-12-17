@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -6,13 +6,14 @@ import {
   ChevronDown,
   Crosshair,
   Images,
+  ScrollText,
   Search,
   Shield,
-  Sparkles,
   Swords,
   X,
 } from "lucide-react";
 import { FACTIONS } from "../data/factions";
+import { StatIcon } from "./OperativeCard";
 import { WEAPON_RULE_GLOSSARY, lookupWeaponRule } from "../data/glossary";
 import type { FactionData, OperativeTemplate } from "../types/game";
 
@@ -25,17 +26,76 @@ export interface FactionLibraryProps {
 }
 
 type AllegianceFilter = "Todas" | "Imperium" | "Caos" | "Xenos";
-type DetailTab = "operatives" | "gallery" | "ploys" | "glossary";
+type DetailTab = "operatives" | "ploys" | "miniatures" | "glossary";
 
-function FactionEmblem({ svg, name, size = "md" }: { svg?: string; name: string; size?: "sm" | "md" }) {
-  const box = size === "sm" ? "h-8 w-8 p-1" : "h-10 w-10 p-1.5";
+function isCleanMiniatureUrl(src: string | undefined | null): src is string {
+  if (!src) return false;
+  const trimmed = src.trim();
+  if (!trimmed) return false;
+  if (trimmed.includes("/factions/") || trimmed.includes("reglas-breves")) {
+    return false;
+  }
+  return (
+    trimmed.startsWith("/operatives/") || trimmed.startsWith("/deathwatch/")
+  );
+}
+
+function getCleanMiniatures(faction: FactionData): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const op of faction.operatives) {
+    if (isCleanMiniatureUrl(op.portraitUrl) && !seen.has(op.portraitUrl)) {
+      seen.add(op.portraitUrl);
+      result.push(op.portraitUrl);
+    }
+  }
+
+  for (const img of faction.heroImages) {
+    if (isCleanMiniatureUrl(img) && !seen.has(img)) {
+      seen.add(img);
+      result.push(img);
+    }
+  }
+
+  return result;
+}
+
+function getLeadMiniature(faction: FactionData): string | null {
+  const opPortrait = faction.operatives
+    .map((op) => op.portraitUrl)
+    .find(isCleanMiniatureUrl);
+  if (opPortrait) return opPortrait;
+  const heroClean = faction.heroImages.find(isCleanMiniatureUrl);
+  return heroClean ?? null;
+}
+
+function FactionEmblem({
+  svg,
+  name,
+  size = "md",
+}: {
+  svg?: string;
+  name: string;
+  size?: "sm" | "md" | "lg";
+}) {
+  const box =
+    size === "lg"
+      ? "h-20 w-20 p-3 border-[var(--border-subtle)] bg-[#141110]"
+      : size === "sm"
+        ? "h-8 w-8 p-1 border-[var(--border)] bg-[var(--bg)]"
+        : "h-10 w-10 p-1.5 border-[var(--border)] bg-[var(--bg)]";
+
+  const iconSize =
+    size === "lg" ? "h-11 w-11" : size === "sm" ? "h-4 w-4" : "h-5 w-5";
+
   if (!svg) {
     return (
       <span
         aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--accent-text)] ${box}`}
+        className={`inline-flex shrink-0 items-center justify-center rounded border text-[var(--accent-text)] ${box}`}
       >
-        <Shield className="h-5 w-5" />
+        <Shield className={iconSize} />
       </span>
     );
   }
@@ -43,164 +103,334 @@ function FactionEmblem({ svg, name, size = "md" }: { svg?: string; name: string;
     <span
       role="img"
       aria-label={name}
-      className={`inline-flex shrink-0 items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--accent-text)] [&>svg]:h-full [&>svg]:w-full ${box}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded border text-[var(--accent-text)] [&>svg]:h-full [&>svg]:w-full ${box}`}
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
 }
 
-function OperativeCard({
-  operative,
-  activeRuleKey,
-  onToggleRule,
+function FactionGridCard({
+  faction,
+  onSelect,
 }: {
-  operative: OperativeTemplate;
-  activeRuleKey: string | null;
-  onToggleRule: (ruleLabel: string) => void;
+  faction: FactionData;
+  onSelect: () => void;
 }) {
+  const hero = getLeadMiniature(faction);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [hero]);
+
+  const showHero = Boolean(hero) && !imgError;
+
   return (
-    <article className="clip-corner border border-[var(--border)] bg-[var(--surface)] p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
-        <div className="flex items-center gap-3">
-          {operative.portraitUrl ? (
-            <img
-              src={operative.portraitUrl}
-              alt={operative.name}
-              loading="lazy"
-              className="h-14 w-14 shrink-0 rounded border border-[var(--border)] bg-[var(--bg)] object-cover object-top"
-            />
-          ) : (
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]">
-              <Shield className="h-6 w-6" />
-            </div>
-          )}
-          <div>
-            <h3 className="font-sheet text-lg font-black uppercase tracking-wide text-[var(--text)]">
-              {operative.name}
-            </h3>
+    <button
+      type="button"
+      onClick={onSelect}
+      className="clip-corner group flex flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--accent)] focus:border-[var(--accent)]"
+    >
+      <div className="relative flex h-52 w-full items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#121519] p-2">
+        {showHero && hero ? (
+          <img
+            src={hero}
+            alt=""
+            onError={() => setImgError(true)}
+            onLoad={(e) => {
+              if (e.currentTarget.naturalWidth === 0) {
+                setImgError(true);
+              }
+            }}
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <FactionEmblem svg={faction.iconSvg} name={faction.name} size="lg" />
+        )}
+
+        <span
+          className={`absolute right-2.5 top-2.5 rounded border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+            faction.hasFullDatasheets
+              ? "border-[var(--life)]/50 bg-[#19321b]/95 text-[var(--life)]"
+              : "border-[var(--border-subtle)] bg-[#070606]/90 text-[var(--dim)]"
+          }`}
+        >
+          {faction.hasFullDatasheets ? "Hojas completas" : "Ficha táctica"}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+        <div className="flex items-start gap-2.5">
+          <FactionEmblem svg={faction.iconSvg} name={faction.name} size="sm" />
+          <div className="min-w-0">
+            <h2 className="font-sheet break-words text-lg font-black uppercase leading-tight tracking-wide text-[var(--text)]">
+              {faction.name}
+            </h2>
             <p className="text-xs text-[var(--dim)]">
-              {operative.role} · Peana {operative.baseMm}mm
+              {faction.allegiance} · {faction.teamSize} agentes
             </p>
           </div>
         </div>
 
-        <dl className="tabular-nums grid grid-cols-4 gap-1.5 text-center">
-          <div className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-            <dt className="text-[10px] font-bold uppercase text-[var(--dim)]">LPA</dt>
-            <dd className="text-sm font-black text-[var(--amber)]">{operative.apl}</dd>
+        <p className="line-clamp-2 text-xs leading-relaxed text-[var(--dim)]">
+          {faction.summary}
+        </p>
+      </div>
+    </button>
+  );
+}
+
+function LibraryOperativeSheet({
+  operative,
+  factionIconSvg,
+  factionName,
+}: {
+  operative: OperativeTemplate;
+  factionIconSvg?: string;
+  factionName: string;
+}) {
+  const cleanPortrait = isCleanMiniatureUrl(operative.portraitUrl)
+    ? operative.portraitUrl
+    : null;
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [cleanPortrait]);
+
+  const showPortrait = Boolean(cleanPortrait) && !imgError;
+  const glossaryItems = Array.from(
+    new Set(operative.weapons.flatMap((weapon) => weapon.rules)),
+  ).flatMap((label) => {
+    const match = lookupWeaponRule(label);
+    return match ? [{ label, entry: match.entry }] : [];
+  });
+
+  return (
+    <article className="clip-corner overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+      <header className="bg-[var(--accent)] px-3.5 py-2.5 text-[var(--on-accent)]">
+        <h3 className="font-sheet text-xl font-black uppercase leading-tight tracking-wide">
+          {operative.name}
+        </h3>
+        <p className="mt-0.5 text-xs font-bold uppercase tracking-wider text-[var(--on-accent)]/90">
+          {operative.role} · Peana {operative.baseMm} mm
+        </p>
+      </header>
+
+      <div className="grid grid-cols-[42%_1fr] items-stretch border-b border-[var(--border)] sm:grid-cols-[176px_1fr]">
+        <div className="relative flex aspect-[4/5] items-center justify-center self-start overflow-hidden border-r border-[var(--border-subtle)] bg-[#121519]">
+          {showPortrait && cleanPortrait ? (
+            <img
+              src={cleanPortrait}
+              alt=""
+              onError={() => setImgError(true)}
+              onLoad={(e) => {
+                if (e.currentTarget.naturalWidth === 0) {
+                  setImgError(true);
+                }
+              }}
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          ) : (
+            <FactionEmblem svg={factionIconSvg} name={factionName} size="lg" />
+          )}
+        </div>
+
+        <dl className="tabular-nums grid grid-cols-2 gap-2 p-3 text-center">
+          <div className="flex flex-col justify-center rounded border border-[var(--border-subtle)] bg-[var(--surface-2)] px-2 py-2">
+            <dt className="flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]">
+              <StatIcon kind="lpa" />
+              <span>LPA</span>
+            </dt>
+            <dd className="font-sheet mt-0.5 text-2xl font-black text-[var(--amber)]">
+              {operative.apl}
+            </dd>
           </div>
-          <div className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-            <dt className="text-[10px] font-bold uppercase text-[var(--dim)]">MOV</dt>
-            <dd className="text-sm font-black text-[var(--text)]">{operative.mov}&quot;</dd>
+          <div className="flex flex-col justify-center rounded border border-[var(--border-subtle)] bg-[var(--surface-2)] px-2 py-2">
+            <dt className="flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]">
+              <StatIcon kind="mov" />
+              <span>MOV.</span>
+            </dt>
+            <dd className="font-sheet mt-0.5 text-2xl font-black text-[var(--text)]">
+              {operative.mov}&quot;
+            </dd>
           </div>
-          <div className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-            <dt className="text-[10px] font-bold uppercase text-[var(--dim)]">SALV</dt>
-            <dd className="text-sm font-black text-[var(--text)]">{operative.save}+</dd>
+          <div className="flex flex-col justify-center rounded border border-[var(--border-subtle)] bg-[var(--surface-2)] px-2 py-2">
+            <dt className="flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]">
+              <StatIcon kind="salv" />
+              <span>SALV.</span>
+            </dt>
+            <dd className="font-sheet mt-0.5 text-2xl font-black text-[var(--text)]">
+              {operative.save}+
+            </dd>
           </div>
-          <div className="rounded border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-            <dt className="text-[10px] font-bold uppercase text-[var(--dim)]">H</dt>
-            <dd className="text-sm font-black text-[var(--life)]">{operative.wounds}</dd>
+          <div className="flex flex-col justify-center rounded border border-[var(--border-subtle)] bg-[var(--surface-2)] px-2 py-2">
+            <dt className="flex items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[var(--dim)]">
+              <StatIcon kind="heridas" />
+              <span>HERIDAS</span>
+            </dt>
+            <dd className="font-sheet mt-0.5 text-2xl font-black text-[var(--life)]">
+              {operative.wounds}
+            </dd>
           </div>
         </dl>
       </div>
 
       {operative.weapons.length > 0 ? (
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[460px] border-collapse text-left text-xs">
+        <div className="px-3 py-2.5 sm:px-4">
+          <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
+              <tr className="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--accent-text)]">
                 <th className="py-2 pr-2 font-bold">Arma</th>
-                <th className="px-2 py-2 text-center font-bold">ATK</th>
-                <th className="px-2 py-2 text-center font-bold">IMP</th>
-                <th className="px-2 py-2 text-center font-bold">DN</th>
-                <th className="py-2 pl-2 font-bold">Reglas</th>
+                <th className="w-10 px-1 py-2 text-center font-bold">ATAQ.</th>
+                <th className="w-11 px-1 py-2 text-center font-bold">IMP.</th>
+                <th className="w-12 py-2 pl-1 text-center font-bold">Daño</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border)]/50">
+            <tbody>
               {operative.weapons.map((weapon) => (
-                <tr key={weapon.id}>
-                  <td className="py-2.5 pr-2 font-semibold text-[var(--text)]">
-                    <span className="inline-flex items-center gap-1.5">
-                      {weapon.kind === "ranged" ? (
-                        <Crosshair className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" />
-                      ) : (
-                        <Swords className="h-3.5 w-3.5 shrink-0 text-[var(--amber)]" />
-                      )}
-                      <span>{weapon.name}</span>
-                    </span>
-                  </td>
-                  <td className="tabular-nums px-2 py-2.5 text-center font-bold text-[var(--text)]">
-                    {weapon.atk}
-                  </td>
-                  <td className="tabular-nums px-2 py-2.5 text-center font-bold text-[var(--text)]">
-                    {weapon.hit}+
-                  </td>
-                  <td className="tabular-nums px-2 py-2.5 text-center font-bold text-[var(--accent-text)]">
-                    {weapon.dmgNormal}/{weapon.dmgCrit}
-                  </td>
-                  <td className="py-2.5 pl-2">
-                    {weapon.rules.length === 0 ? (
-                      <span className="text-[var(--dim)]">-</span>
-                    ) : (
-                      <div className="flex flex-wrap gap-1.5">
-                        {weapon.rules.map((rule) => {
-                          const match = lookupWeaponRule(rule);
-                          const isSelected = activeRuleKey === rule;
-                          if (!match) {
-                            return (
-                              <span
-                                key={rule}
-                                className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] text-[var(--dim)]"
-                              >
-                                {rule}
-                              </span>
-                            );
-                          }
-                          return (
-                            <button
-                              key={rule}
-                              type="button"
-                              onClick={() => onToggleRule(rule)}
-                              className={`min-h-[32px] rounded border px-2 py-0.5 text-[11px] font-semibold transition-colors ${
-                                isSelected
-                                  ? "border-[var(--amber)] bg-[var(--surface-2)] text-[var(--amber)]"
-                                  : "border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--accent)]"
-                              }`}
-                            >
-                              {rule}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </td>
-                </tr>
+                <Fragment key={weapon.id}>
+                  <tr
+                    className={
+                      weapon.rules.length === 0
+                        ? "border-b border-[var(--border-subtle)]"
+                        : ""
+                    }
+                  >
+                    <td className="py-2.5 pr-2 font-semibold text-[var(--text)]">
+                      <span className="inline-flex items-start gap-1.5">
+                        {weapon.kind === "ranged" ? (
+                          <Crosshair className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" />
+                        ) : (
+                          <Swords className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--amber)]" />
+                        )}
+                        <span className="break-words leading-snug">
+                          {weapon.name}
+                        </span>
+                      </span>
+                    </td>
+                    <td className="tabular-nums px-1 py-2.5 text-center font-bold text-[var(--text)]">
+                      {weapon.atk}
+                    </td>
+                    <td className="tabular-nums px-1 py-2.5 text-center font-bold text-[var(--text)]">
+                      {weapon.hit}+
+                    </td>
+                    <td className="tabular-nums py-2.5 pl-1 text-center font-bold text-[var(--accent-text)]">
+                      {weapon.dmgNormal}/{weapon.dmgCrit}
+                    </td>
+                  </tr>
+                  {weapon.rules.length > 0 ? (
+                    <tr className="border-b border-[var(--border-subtle)]">
+                      <td colSpan={4} className="pb-2.5 text-xs leading-snug text-[var(--dim)]">
+                        <span className="font-bold uppercase tracking-wide text-[var(--accent-text)]">
+                          Reglas:{" "}
+                        </span>
+                        {weapon.rules.join(", ")}
+                      </td>
+                    </tr>
+                  ) : null}
+                </Fragment>
               ))}
             </tbody>
           </table>
         </div>
       ) : null}
 
+      {glossaryItems.length > 0 ? (
+        <details className="group mx-3 border-t border-dashed border-[var(--border)]">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 py-2 [&::-webkit-details-marker]:hidden">
+            <span className="font-sheet flex-1 text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
+              Qué significan sus reglas de armas
+            </span>
+            <span className="text-xs font-semibold text-[var(--dim)] group-open:hidden">
+              Ver
+            </span>
+            <span className="hidden text-xs font-semibold text-[var(--dim)] group-open:inline">
+              Ocultar
+            </span>
+          </summary>
+          <dl className="space-y-1.5 pb-2.5 text-[13px] leading-snug">
+            {glossaryItems.map(({ label, entry }) => (
+              <div key={label} className="flex flex-wrap gap-x-2">
+                <dt className="shrink-0 font-bold text-[var(--text)]">{label}:</dt>
+                <dd className="min-w-0 flex-1 text-[var(--dim)]">
+                  {entry.shortSummary}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
+
       {operative.rules.length > 0 ? (
-        <div className="mt-3 flex flex-col gap-2 border-t border-[var(--border)] pt-3">
+        <div className="flex flex-col gap-2 border-t border-[var(--border)] p-3 sm:px-4">
           {operative.rules.map((rule) => (
-            <div key={rule.name} className="rounded bg-[var(--bg)] p-2.5 text-xs">
+            <div
+              key={rule.name}
+              className="rounded border border-[var(--border-subtle)] bg-[var(--bg)] p-2.5 text-xs"
+            >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold uppercase tracking-wide text-[var(--accent-text)]">
                   {rule.name}
                 </span>
                 {typeof rule.apCost === "number" ? (
-                  <span className="tabular-nums rounded bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-bold text-[var(--amber)]">
+                  <span className="tabular-nums shrink-0 rounded bg-[var(--surface-2)] px-2 py-0.5 text-[11px] font-bold text-[var(--amber)]">
                     {rule.apCost} PA
                   </span>
                 ) : null}
               </div>
-              <p className="mt-1 leading-relaxed text-[var(--dim)]">{rule.description}</p>
+              <p className="mt-1 leading-relaxed text-[var(--dim)]">
+                {rule.description}
+              </p>
             </div>
           ))}
         </div>
       ) : null}
     </article>
+  );
+}
+
+function MiniatureGalleryTile({
+  src,
+  index,
+  onOpen,
+}: {
+  src: string;
+  index: number;
+  onOpen: (src: string) => void;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [src]);
+
+  if (imgError) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(src)}
+      className="group relative flex flex-col overflow-hidden rounded border border-[var(--border)] bg-[#0a0807] text-left hover:border-[var(--accent)] focus:border-[var(--accent)]"
+    >
+      <div className="flex h-60 w-full items-center justify-center p-3">
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          onError={() => setImgError(true)}
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth === 0) {
+              setImgError(true);
+            }
+          }}
+          className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+        />
+      </div>
+      <span className="w-full border-t border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
+        Miniatura {index + 1}
+      </span>
+    </button>
   );
 }
 
@@ -215,10 +445,11 @@ export function FactionLibrary({
   const [allegiance, setAllegiance] = useState<AllegianceFilter>("Todas");
   const [onlyFull, setOnlyFull] = useState(false);
 
-  const [selectedFactionId, setSelectedFactionId] = useState<string | null>(initialFactionId);
+  const [selectedFactionId, setSelectedFactionId] = useState<string | null>(
+    initialFactionId,
+  );
   const [detailTab, setDetailTab] = useState<DetailTab>("operatives");
   const [glossaryQuery, setGlossaryQuery] = useState("");
-  const [activeRuleHint, setActiveRuleHint] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -228,6 +459,25 @@ export function FactionLibrary({
     }
   }, [initialFactionId]);
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (lightboxImage) {
+        setLightboxImage(null);
+        return;
+      }
+      if (onClose) {
+        onClose();
+        return;
+      }
+      if (selectedFactionId) {
+        setSelectedFactionId(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxImage, onClose, selectedFactionId]);
+
   const filteredFactions = useMemo(() => {
     const q = search.trim().toLowerCase();
     return factions.filter((f) => {
@@ -236,15 +486,20 @@ export function FactionLibrary({
       if (!q) return true;
       return (
         f.name.toLowerCase().includes(q) ||
-        f.englishName.toLowerCase().includes(q) ||
-        f.summary.toLowerCase().includes(q)
+        f.summary.toLowerCase().includes(q) ||
+        f.allegiance.toLowerCase().includes(q)
       );
     });
   }, [factions, search, allegiance, onlyFull]);
 
   const selectedFaction = useMemo(
     () => factions.find((f) => f.id === selectedFactionId) ?? null,
-    [factions, selectedFactionId]
+    [factions, selectedFactionId],
+  );
+
+  const cleanMiniatures = useMemo(
+    () => (selectedFaction ? getCleanMiniatures(selectedFaction) : []),
+    [selectedFaction],
   );
 
   const factionUsedRuleKeys = useMemo(() => {
@@ -269,7 +524,7 @@ export function FactionLibrary({
           (item) =>
             item.name.toLowerCase().includes(q) ||
             item.shortSummary.toLowerCase().includes(q) ||
-            item.officialRule.toLowerCase().includes(q)
+            item.officialRule.toLowerCase().includes(q),
         )
       : all;
 
@@ -281,33 +536,38 @@ export function FactionLibrary({
     });
   }, [glossaryQuery, factionUsedRuleKeys]);
 
-  const activeRuleMatch = activeRuleHint ? lookupWeaponRule(activeRuleHint) : null;
-
   if (selectedFaction) {
-    const strategyPloys = selectedFaction.ploys.filter((p) => p.kind === "strategy");
-    const firefightPloys = selectedFaction.ploys.filter((p) => p.kind === "firefight");
+    const strategyPloys = selectedFaction.ploys.filter(
+      (p) => p.kind === "strategy",
+    );
+    const firefightPloys = selectedFaction.ploys.filter(
+      (p) => p.kind === "firefight",
+    );
 
     return (
-      <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 sm:px-6">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
-          <div className="flex items-center gap-3">
+      <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-3 py-4 sm:px-6">
+        <header className="grid grid-cols-[1fr_auto] items-center gap-3 border-b border-[var(--border)] pb-3">
+          <div className="contents">
             <button
               type="button"
               onClick={() => {
                 setSelectedFactionId(null);
-                setActiveRuleHint(null);
               }}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)]"
+              className="inline-flex min-h-[44px] items-center justify-self-start gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-bold uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Facciones</span>
             </button>
 
-            <FactionEmblem svg={selectedFaction.iconSvg} name={selectedFaction.name} />
+            <div className="col-span-2 row-start-2 flex min-w-0 items-center gap-2.5">
+            <FactionEmblem
+              svg={selectedFaction.iconSvg}
+              name={selectedFaction.name}
+            />
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-sheet truncate text-xl font-black uppercase tracking-wide text-[var(--text)] sm:text-2xl">
+                <h1 className="font-sheet break-words text-xl font-black uppercase leading-tight tracking-wide text-[var(--text)] sm:text-2xl">
                   {selectedFaction.name}
                 </h1>
                 <span className="rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold uppercase text-[var(--dim)]">
@@ -315,12 +575,13 @@ export function FactionLibrary({
                 </span>
               </div>
               <p className="text-xs text-[var(--dim)]">
-                {selectedFaction.englishName} · Escuadra de {selectedFaction.teamSize} agentes
+                Comando de {selectedFaction.teamSize} agentes
               </p>
+            </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="col-start-2 row-start-1 flex items-center gap-2">
             {onSelectFaction ? (
               <button
                 type="button"
@@ -328,7 +589,7 @@ export function FactionLibrary({
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-[var(--accent)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)]"
               >
                 <CheckCircle2 className="h-4 w-4" />
-                <span>Elegir Faccion</span>
+                <span>Elegir Facción</span>
               </button>
             ) : null}
             {onClose ? (
@@ -350,15 +611,31 @@ export function FactionLibrary({
 
         <div
           role="tablist"
-          aria-label="Secciones de faccion"
+          aria-label="Secciones de facción"
           className="grid grid-cols-2 gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] p-1.5 sm:grid-cols-4"
         >
           {(
             [
-              { id: "operatives", label: `Agentes (${selectedFaction.operatives.length})`, icon: Shield },
-              { id: "gallery", label: `Galeria (${selectedFaction.heroImages.length})`, icon: Images },
-              { id: "ploys", label: "Ardides y Reglas", icon: Sparkles },
-              { id: "glossary", label: "Glosario Armas", icon: BookOpen },
+              {
+                id: "operatives",
+                label: `Agentes (${selectedFaction.operatives.length})`,
+                icon: Shield,
+              },
+              {
+                id: "ploys",
+                label: "Ardides y Reglas",
+                icon: ScrollText,
+              },
+              {
+                id: "miniatures",
+                label: `Miniaturas (${cleanMiniatures.length})`,
+                icon: Images,
+              },
+              {
+                id: "glossary",
+                label: "Glosario",
+                icon: BookOpen,
+              },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -370,7 +647,7 @@ export function FactionLibrary({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setDetailTab(tab.id)}
-                className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2.5 text-xs font-black uppercase tracking-wider transition-colors ${
+                className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded px-2 text-xs font-black uppercase tracking-wider transition-colors ${
                   active
                     ? "bg-[var(--accent)] text-[var(--on-accent)]"
                     : "text-[var(--dim)] hover:text-[var(--text)]"
@@ -383,77 +660,22 @@ export function FactionLibrary({
           })}
         </div>
 
-        {activeRuleMatch && detailTab === "operatives" ? (
-          <div
-            role="status"
-            className="flex items-start justify-between gap-3 rounded border border-[var(--amber)] bg-[#221a0f] p-3.5 text-xs"
-          >
-            <div>
-              <p className="font-bold uppercase tracking-wider text-[var(--amber)]">
-                {activeRuleMatch.label} ({activeRuleMatch.entry.patternHint})
-              </p>
-              <p className="mt-1 leading-relaxed text-[var(--text)]">
-                {activeRuleMatch.entry.officialRule}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setActiveRuleHint(null)}
-              aria-label="Cerrar detalle de regla"
-              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--dim)]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        ) : null}
-
         {detailTab === "operatives" ? (
           selectedFaction.operatives.length > 0 ? (
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3.5">
               {selectedFaction.operatives.map((op) => (
-                <OperativeCard
+                <LibraryOperativeSheet
                   key={op.id}
                   operative={op}
-                  activeRuleKey={activeRuleHint}
-                  onToggleRule={(rule) =>
-                    setActiveRuleHint((prev) => (prev === rule ? null : rule))
-                  }
+                  factionIconSvg={selectedFaction.iconSvg}
+                  factionName={selectedFaction.name}
                 />
               ))}
             </div>
           ) : (
             <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
-              Esta faccion cuenta con ficha tactica resumida. Consulta la pestana de Ardides y
-              Galeria para su referencia visual.
-            </div>
-          )
-        ) : null}
-
-        {detailTab === "gallery" ? (
-          selectedFaction.heroImages.length > 0 ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {selectedFaction.heroImages.map((src, idx) => (
-                <button
-                  key={`${src}-${idx}`}
-                  type="button"
-                  onClick={() => setLightboxImage(src)}
-                  className="group relative overflow-hidden rounded border border-[var(--border)] bg-[var(--surface)] text-left focus:border-[var(--accent)]"
-                >
-                  <img
-                    src={src}
-                    alt={`${selectedFaction.name} referencia ${idx + 1}`}
-                    loading="lazy"
-                    className="h-64 w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
-                  />
-                  <span className="absolute bottom-2 right-2 rounded bg-[#070606]/85 px-2 py-1 text-[11px] font-bold uppercase text-[var(--text)]">
-                    Lamina {idx + 1}
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
-              Sin laminas de galeria cargadas para esta faccion.
+              Esta facción cuenta con ficha táctica resumida. Consulta las
+              pestañas de Ardides y Miniaturas.
             </div>
           )
         ) : null}
@@ -462,13 +684,18 @@ export function FactionLibrary({
           <div className="flex flex-col gap-4">
             <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
               <h2 className="font-sheet mb-3 text-lg font-black uppercase tracking-wider text-[var(--accent-text)]">
-                Reglas de Faccion
+                Reglas de Facción
               </h2>
               {selectedFaction.factionRules.length > 0 ? (
                 <div className="flex flex-col gap-2.5">
                   {selectedFaction.factionRules.map((rule) => (
-                    <article key={rule.name} className="rounded bg-[var(--bg)] p-3">
-                      <h3 className="text-sm font-bold uppercase text-[var(--text)]">{rule.name}</h3>
+                    <article
+                      key={rule.name}
+                      className="rounded border border-[var(--border-subtle)] bg-[var(--bg)] p-3"
+                    >
+                      <h3 className="text-sm font-bold uppercase text-[var(--text)]">
+                        {rule.name}
+                      </h3>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
                         {rule.description}
                       </p>
@@ -476,25 +703,30 @@ export function FactionLibrary({
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[var(--dim)]">Sin reglas especiales registradas.</p>
+                <p className="text-xs text-[var(--dim)]">
+                  Sin reglas especiales registradas.
+                </p>
               )}
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-4">
                 <h2 className="font-sheet mb-3 text-lg font-black uppercase tracking-wider text-[var(--amber)]">
-                  Ardides Estrategicos
+                  Ardides Estratégicos
                 </h2>
                 {strategyPloys.length > 0 ? (
                   <div className="flex flex-col gap-2.5">
                     {strategyPloys.map((ploy) => (
-                      <article key={ploy.id} className="rounded bg-[var(--bg)] p-3">
+                      <article
+                        key={ploy.id}
+                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg)] p-3"
+                      >
                         <div className="flex items-center justify-between gap-2">
                           <h3 className="text-sm font-bold uppercase text-[var(--text)]">
                             {ploy.name}
                           </h3>
-                          <span className="tabular-nums rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-black text-[var(--amber)]">
-                            {ploy.cpCost} PC
+                          <span className="tabular-nums shrink-0 rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-black text-[var(--amber)]">
+                            {ploy.cpCost} PM
                           </span>
                         </div>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
@@ -504,7 +736,9 @@ export function FactionLibrary({
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[var(--dim)]">Sin ardides estrategicos registrados.</p>
+                  <p className="text-xs text-[var(--dim)]">
+                    Sin ardides estratégicos registrados.
+                  </p>
                 )}
               </div>
 
@@ -515,13 +749,16 @@ export function FactionLibrary({
                 {firefightPloys.length > 0 ? (
                   <div className="flex flex-col gap-2.5">
                     {firefightPloys.map((ploy) => (
-                      <article key={ploy.id} className="rounded bg-[var(--bg)] p-3">
+                      <article
+                        key={ploy.id}
+                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg)] p-3"
+                      >
                         <div className="flex items-center justify-between gap-2">
                           <h3 className="text-sm font-bold uppercase text-[var(--text)]">
                             {ploy.name}
                           </h3>
-                          <span className="tabular-nums rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-black text-[var(--amber)]">
-                            {ploy.cpCost} PC
+                          <span className="tabular-nums shrink-0 rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-black text-[var(--amber)]">
+                            {ploy.cpCost} PM
                           </span>
                         </div>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
@@ -531,11 +768,32 @@ export function FactionLibrary({
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[var(--dim)]">Sin ardides de tiroteo registrados.</p>
+                  <p className="text-xs text-[var(--dim)]">
+                    Sin ardides de tiroteo registrados.
+                  </p>
                 )}
               </div>
             </div>
           </div>
+        ) : null}
+
+        {detailTab === "miniatures" ? (
+          cleanMiniatures.length > 0 ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {cleanMiniatures.map((src, idx) => (
+                <MiniatureGalleryTile
+                  key={`${src}-${idx}`}
+                  src={src}
+                  index={idx}
+                  onOpen={setLightboxImage}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-6 text-center text-sm text-[var(--dim)]">
+              Sin recortes de miniaturas cargados para esta facción.
+            </div>
+          )
         ) : null}
 
         {detailTab === "glossary" ? (
@@ -546,8 +804,8 @@ export function FactionLibrary({
                 type="search"
                 value={glossaryQuery}
                 onChange={(e) => setGlossaryQuery(e.target.value)}
-                placeholder="Buscar regla (ej. Letal)..."
-                className="w-full rounded border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-9 pr-3 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                placeholder="Buscar regla..."
+                className="min-h-[44px] w-full rounded border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-9 pr-3 text-sm text-[var(--text)] focus:border-[var(--accent)]"
               />
             </label>
 
@@ -557,26 +815,31 @@ export function FactionLibrary({
                 return (
                   <details
                     key={item.key}
-                    open={usedByFaction}
                     className="group rounded border border-[var(--border)] bg-[var(--surface)]"
                   >
                     <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-bold text-[var(--text)]">{item.name}</span>
+                        <span className="font-bold text-[var(--text)]">
+                          {item.name}
+                        </span>
                         <span className="rounded bg-[var(--bg)] px-2 py-0.5 text-xs text-[var(--dim)]">
                           {item.patternHint}
                         </span>
                         {usedByFaction ? (
                           <span className="rounded bg-[var(--accent)] px-2 py-0.5 text-[11px] font-bold uppercase text-[var(--on-accent)]">
-                            En esta faccion
+                            En esta facción
                           </span>
                         ) : null}
                       </div>
                       <ChevronDown className="h-4 w-4 shrink-0 text-[var(--dim)] transition-transform group-open:rotate-180" />
                     </summary>
                     <div className="border-t border-[var(--border)] px-4 py-3 text-xs leading-relaxed">
-                      <p className="font-semibold text-[var(--amber)]">{item.shortSummary}</p>
-                      <p className="mt-1.5 text-[var(--dim)]">{item.officialRule}</p>
+                      <p className="font-semibold text-[var(--amber)]">
+                        {item.shortSummary}
+                      </p>
+                      <p className="mt-1.5 text-[var(--dim)]">
+                        {item.officialRule}
+                      </p>
                     </div>
                   </details>
                 );
@@ -589,26 +852,27 @@ export function FactionLibrary({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Vista ampliada de lamina"
+            aria-label="Vista ampliada de miniatura"
             onClick={() => setLightboxImage(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#070606]/90 p-4"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90dvh] max-w-3xl overflow-hidden rounded border border-[var(--border)] bg-[var(--surface)]"
+              className="relative max-h-[90dvh] max-w-3xl overflow-hidden rounded border border-[var(--border)] bg-[#0a0807] p-2"
             >
               <button
                 type="button"
                 onClick={() => setLightboxImage(null)}
                 aria-label="Cerrar imagen ampliada"
-                className="absolute right-2 top-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded bg-[#070606]/85 text-[var(--text)]"
+                className="absolute right-2 top-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[#070606]/90 text-[var(--text)]"
               >
                 <X className="h-5 w-5" />
               </button>
               <img
                 src={lightboxImage}
-                alt={selectedFaction.name}
-                className="max-h-[88dvh] w-auto object-contain"
+                alt=""
+                onError={() => setLightboxImage(null)}
+                className="max-h-[84dvh] w-auto object-contain"
               />
             </div>
           </div>
@@ -618,12 +882,9 @@ export function FactionLibrary({
   }
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6">
+    <section className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-3 py-4 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-text)]">
-            Codex Kill Team
-          </p>
           <h1 className="font-sheet text-2xl font-black uppercase tracking-wide text-[var(--text)] sm:text-3xl">
             {title} ({filteredFactions.length}/{factions.length})
           </h1>
@@ -649,13 +910,17 @@ export function FactionLibrary({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar facción (ej. Kasrkin)..."
-            className="w-full rounded border border-[var(--border)] bg-[var(--bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+            placeholder="Buscar facción..."
+            className="min-h-[44px] w-full rounded border border-[var(--border)] bg-[var(--bg)] py-2.5 pl-9 pr-3 text-sm text-[var(--text)] focus:border-[var(--accent)]"
           />
         </label>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div role="group" aria-label="Filtrar por bando" className="flex flex-wrap gap-1.5">
+          <div
+            role="group"
+            aria-label="Filtrar por bando"
+            className="flex flex-wrap gap-1.5"
+          >
             {(["Todas", "Imperium", "Caos", "Xenos"] as const).map((item) => (
               <button
                 key={item}
@@ -691,66 +956,16 @@ export function FactionLibrary({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredFactions.map((faction) => {
-            const hero = faction.heroImages[0];
-            return (
-              <button
-                key={faction.id}
-                type="button"
-                onClick={() => {
-                  setSelectedFactionId(faction.id);
-                  setDetailTab("operatives");
-                }}
-                className="clip-corner group flex flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface)] text-left transition-colors hover:border-[var(--accent)] focus:border-[var(--accent)] focus:outline-none"
-              >
-                <div className="relative h-48 w-full overflow-hidden bg-[var(--bg)]">
-                  {hero ? (
-                    <img
-                      src={hero}
-                      alt={faction.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[var(--dim)]">
-                      <Shield className="h-10 w-10 opacity-40" />
-                    </div>
-                  )}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#141110] to-transparent"
-                  />
-                  <span
-                    className={`absolute right-2.5 top-2.5 rounded px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
-                      faction.hasFullDatasheets
-                        ? "bg-[#19321b]/95 text-[var(--life)]"
-                        : "bg-[#070606]/90 text-[var(--dim)]"
-                    }`}
-                  >
-                    {faction.hasFullDatasheets ? "Hojas completas" : "Resumen"}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between gap-3 p-4">
-                  <div className="flex items-start gap-2.5">
-                    <FactionEmblem svg={faction.iconSvg} name={faction.name} size="sm" />
-                    <div className="min-w-0">
-                      <h2 className="font-sheet truncate text-lg font-black uppercase tracking-wide text-[var(--text)]">
-                        {faction.name}
-                      </h2>
-                      <p className="text-xs text-[var(--dim)]">
-                        {faction.allegiance} · {faction.teamSize} agentes
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="line-clamp-2 text-xs leading-relaxed text-[var(--dim)]">
-                    {faction.summary}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+          {filteredFactions.map((faction) => (
+            <FactionGridCard
+              key={faction.id}
+              faction={faction}
+              onSelect={() => {
+                setSelectedFactionId(faction.id);
+                setDetailTab("operatives");
+              }}
+            />
+          ))}
         </div>
       )}
     </section>

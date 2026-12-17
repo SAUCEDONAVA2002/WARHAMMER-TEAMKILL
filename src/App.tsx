@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Dices, RefreshCw, Sparkles, X } from "lucide-react";
+import { Dices, RefreshCw, ShieldCheck, X } from "lucide-react";
 import { FACTIONS, FACTION_MAP, getFactionById } from "./data/factions";
 import {
   backend,
@@ -12,7 +12,9 @@ import type {
   BroadcastFxEvent,
   CombatRollState,
   DiceDieResult,
+  FactionData,
   MatchHistoryRecord,
+  OperativeTemplate,
   RoomSnapshot,
   RulesVersionRecord,
 } from "./types/game";
@@ -51,6 +53,51 @@ const DEFAULT_RULES_VERSION: RulesVersionRecord = {
   pendingReviewCount: 0,
 };
 
+const GENERIC_PLACEHOLDER_CODENAMES = new Set([
+  "Comandante de Celda",
+  "Vanguardia Alfa",
+  "Apoyo Pesado",
+  "Ojo Avanzado",
+  "Operativo Táctico",
+]);
+
+function isCleanPortraitUrl(url: string | undefined | null): url is string {
+  const trimmed = typeof url === "string" ? url.trim() : "";
+  return (
+    trimmed.length > 0 &&
+    !trimmed.includes("/factions/") &&
+    !trimmed.includes("reglas-breves")
+  );
+}
+
+function resolveCleanOperativePortrait(
+  operative: OperativeTemplate,
+  cleanPool: string[],
+  index: number,
+): string {
+  if (isCleanPortraitUrl(operative.portraitUrl)) {
+    return operative.portraitUrl.trim();
+  }
+  if (cleanPool.length > 0) {
+    return cleanPool[index % cleanPool.length] ?? "";
+  }
+  return "";
+}
+
+function formatOperativeSeedName(operative: OperativeTemplate): string {
+  const codename = operative.codename?.trim() ?? "";
+  if (
+    codename &&
+    codename !== operative.name &&
+    codename !== operative.role &&
+    !GENERIC_PLACEHOLDER_CODENAMES.has(codename) &&
+    !operative.name.includes(codename)
+  ) {
+    return `${operative.name} (${codename})`.slice(0, 60);
+  }
+  return operative.name.slice(0, 60);
+}
+
 function parseRoomCodeFromUrl(): string {
   if (typeof window === "undefined") return "";
   const raw = new URLSearchParams(window.location.search).get("room") ?? "";
@@ -67,8 +114,8 @@ function syncRoomParamInUrl(roomCode: string | null): void {
       url.searchParams.delete("room");
     }
     window.history.replaceState(null, "", url.toString());
-  } catch {
-    // Ignore history API restrictions
+  } catch (err: unknown) {
+    void err;
   }
 }
 
@@ -103,62 +150,103 @@ function saveStoredSession(session: StoredSession | null): void {
     } else {
       window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
     }
-  } catch {
-    // Ignore storage quota errors
+  } catch (err: unknown) {
+    void err;
   }
 }
 
-function buildOperativeSeedsForFaction(factionId: string): OperativeSeedInput[] {
+function collectCleanFactionPortraits(faction: FactionData): string[] {
+  const seen = new Set<string>();
+  const pool: string[] = [];
+  for (const op of faction.operatives) {
+    if (isCleanPortraitUrl(op.portraitUrl) && !seen.has(op.portraitUrl)) {
+      seen.add(op.portraitUrl);
+      pool.push(op.portraitUrl);
+    }
+  }
+  for (const hero of faction.heroImages) {
+    if (isCleanPortraitUrl(hero) && !seen.has(hero)) {
+      seen.add(hero);
+      pool.push(hero);
+    }
+  }
+  return pool;
+}
+
+function buildOperativeSeedsForFaction(
+  factionId: string,
+): OperativeSeedInput[] {
   const faction = getFactionById(factionId) ?? FACTIONS[0];
   if (!faction) return [];
 
-  if (faction.id === "kasrkin") {
+  const cleanPool = collectCleanFactionPortraits(faction);
+
+  if (faction.id === "kasrkin" && faction.operatives.length < 10) {
     const byId = new Map(faction.operatives.map((op) => [op.id, op]));
     const kasrkinPlan: Array<{ templateId: string; customName?: string }> = [
       { templateId: "sargento-kasrkin", customName: "Sargento Kolson Reeve" },
-      { templateId: "medico-combate-kasrkin", customName: "Medico Dario Venn" },
-      { templateId: "demoliciones-kasrkin", customName: "Demoliciones Marta Kade" },
+      {
+        templateId: "medico-combate-kasrkin",
+        customName: "Médico Darío Venn",
+      },
+      {
+        templateId: "demoliciones-kasrkin",
+        customName: "Demoliciones Marta Kade",
+      },
       { templateId: "explorador-kasrkin", customName: "Explorador Lena Voss" },
-      { templateId: "francotirador-kasrkin", customName: "Francotirador Pavel Orsk" },
-      { templateId: "vocosoldado-kasrkin", customName: "Vocosoldado Ana Mirek" },
+      {
+        templateId: "francotirador-kasrkin",
+        customName: "Francotirador Pavel Orsk",
+      },
+      {
+        templateId: "vocosoldado-kasrkin",
+        customName: "Vocosoldado Ana Mirek",
+      },
       { templateId: "artillero-kasrkin", customName: "Artillero (Plasma)" },
-      { templateId: "artillero-kasrkin", customName: "Artillero (Fusion)" },
-      { templateId: "artillero-kasrkin", customName: "Artillero (Lanzagranadas)" },
-      { templateId: "soldado-kasrkin", customName: "Soldado Tomas Rell" },
+      { templateId: "artillero-kasrkin", customName: "Artillero (Fusión)" },
+      {
+        templateId: "artillero-kasrkin",
+        customName: "Artillero (Lanzagranadas)",
+      },
+      { templateId: "soldado-kasrkin", customName: "Soldado Tomás Rell" },
     ];
 
-    const seeds: OperativeSeedInput[] = [];
-    kasrkinPlan.forEach((entry, index) => {
-      const tpl = byId.get(entry.templateId) ?? faction.operatives[0];
-      if (!tpl) return;
-      seeds.push({
-        templateId: tpl.id,
-        customName: (entry.customName ?? tpl.codename ?? tpl.name).slice(0, 60),
-        role: tpl.role,
-        maxWounds: tpl.wounds,
-        baseApl: tpl.apl,
-        portraitUrl: tpl.portraitUrl,
-        sortOrder: index,
+    if (kasrkinPlan.every((entry) => byId.has(entry.templateId))) {
+      const seeds: OperativeSeedInput[] = [];
+      kasrkinPlan.forEach((entry, index) => {
+        const tpl = byId.get(entry.templateId) ?? faction.operatives[0];
+        if (!tpl) return;
+        seeds.push({
+          templateId: tpl.id,
+          customName: (
+            entry.customName ?? formatOperativeSeedName(tpl)
+          ).slice(0, 60),
+          role: tpl.role,
+          maxWounds: tpl.wounds,
+          baseApl: tpl.apl,
+          portraitUrl: resolveCleanOperativePortrait(tpl, cleanPool, index),
+          sortOrder: index,
+        });
       });
-    });
-    return seeds;
+      return seeds;
+    }
   }
 
   return faction.operatives.map((op, index) => ({
     templateId: op.id,
-    customName: (op.codename ? `${op.name} (${op.codename})` : op.name).slice(
-      0,
-      60,
-    ),
+    customName: formatOperativeSeedName(op),
     role: op.role,
     maxWounds: op.wounds,
     baseApl: op.apl,
-    portraitUrl: op.portraitUrl,
+    portraitUrl: resolveCleanOperativePortrait(op, cleanPool, index),
     sortOrder: index,
   }));
 }
 
-function buildLobbyDiceDemo(seed: string, withCritAndHot: boolean): {
+function buildLobbyDiceDemo(
+  seed: string,
+  withCritAndHot: boolean,
+): {
   attackDice: DiceDieResult[];
   defenseDice: DiceDieResult[];
   hotRoll: CombatRollState["hotRoll"];
@@ -188,8 +276,8 @@ function buildLobbyDiceDemo(seed: string, withCritAndHot: boolean): {
   for (const def of defenseDice) {
     if (!def.isSuccess) continue;
     const target = def.isCrit
-      ? attackDice.find((a) => a.isCrit && !a.cancelledBy) ??
-        attackDice.find((a) => a.isSuccess && !a.cancelledBy)
+      ? (attackDice.find((a) => a.isCrit && !a.cancelledBy) ??
+        attackDice.find((a) => a.isSuccess && !a.cancelledBy))
       : attackDice.find((a) => a.isSuccess && !a.isCrit && !a.cancelledBy);
     if (target) {
       target.cancelledBy = def.id;
@@ -254,8 +342,8 @@ export function App() {
     try {
       const status = await backend.fetchRulesStatus();
       setRulesStatus(status);
-    } catch {
-      // Rules status endpoint optional when offline
+    } catch (err: unknown) {
+      void err;
     } finally {
       setCheckingRules(false);
     }
@@ -265,12 +353,31 @@ export function App() {
     try {
       const items = await backend.fetchMatchHistory();
       setMatchHistory(items);
-    } catch {
-      // Ignore transient offline history failure
+    } catch (err: unknown) {
+      void err;
     }
   }, []);
 
-  // Restore saved room session on mount
+  useEffect(() => {
+    if (!dicePreviewOpen && !vsPreviewOpen && !activeClash) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (dicePreviewOpen) {
+        setDicePreviewOpen(false);
+        return;
+      }
+      if (activeClash) {
+        setActiveClash(null);
+        return;
+      }
+      if (vsPreviewOpen) {
+        setVsPreviewOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [dicePreviewOpen, vsPreviewOpen, activeClash]);
+
   useEffect(() => {
     let active = true;
 
@@ -313,7 +420,6 @@ export function App() {
     };
   }, [initialRoomCode, loadRulesStatus]);
 
-  // Realtime subscription + automatic full snapshot re-read on reconnect
   useEffect(() => {
     if (!session?.roomCode) return;
 
@@ -441,8 +547,8 @@ export function App() {
     try {
       const fresh = await backend.fetchSnapshot(snapshot.room.code);
       setSnapshot(fresh);
-    } catch {
-      // Ignore refresh failure
+    } catch (err: unknown) {
+      void err;
     }
   };
 
@@ -458,7 +564,9 @@ export function App() {
       setSnapshot(next);
     } catch (err: unknown) {
       setLobbyError(
-        err instanceof Error ? err.message : "No se pudo lanzar la pantalla VS.",
+        err instanceof Error
+          ? err.message
+          : "No se pudo lanzar la pantalla VS.",
       );
     } finally {
       setLobbyBusy(false);
@@ -514,7 +622,7 @@ export function App() {
         setLobbyError(
           err instanceof Error
             ? err.message
-            : "No se pudo cambiar la faccion del comando.",
+            : "No se pudo cambiar la facción del comando.",
         );
       }
     }
@@ -566,7 +674,7 @@ export function App() {
     return [
       {
         id: "demo-1",
-        displayName: "Vigia de la Muerte",
+        displayName: "Vigía de la Muerte",
         colorHex: "#c93a08",
         roll: rolls[0] ?? 5,
       },
@@ -600,7 +708,7 @@ export function App() {
         <div className="flex flex-col items-center gap-3 rounded border border-[var(--border)] bg-[var(--surface)] px-6 py-5 text-center">
           <RefreshCw className="h-6 w-6 animate-spin text-[var(--accent-text)]" />
           <p className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
-            Reconectando sala tactica...
+            Reconectando sala táctica...
           </p>
         </div>
       </main>
@@ -623,7 +731,7 @@ export function App() {
                   </strong>
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--dim)]">
-                  <Sparkles className="h-3.5 w-3.5 text-[var(--amber)]" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--amber)]" />
                   <span>
                     Reglas actualizadas a{" "}
                     <strong className="text-[var(--text)]">
@@ -686,7 +794,9 @@ export function App() {
           players={snapshot.players}
           factionsById={FACTION_MAP}
           teamFormat={snapshot.room.teamFormat}
-          isHost={activeClash || vsPreviewOpen ? true : Boolean(currentPlayer?.isHost)}
+          isHost={
+            activeClash || vsPreviewOpen ? true : Boolean(currentPlayer?.isHost)
+          }
           clashAgents={activeClash}
           onContinue={() => {
             if (activeClash) {
@@ -700,7 +810,6 @@ export function App() {
         />
       ) : null}
 
-      {/* Faction Library Modal Overlay */}
       {libraryOpen ? (
         <div
           role="dialog"
@@ -723,7 +832,6 @@ export function App() {
         </div>
       ) : null}
 
-      {/* Match History & Rules Updates Modal */}
       <MatchHistoryModal
         open={historyOpen}
         onClose={() => setHistoryOpen(false)}
@@ -742,7 +850,6 @@ export function App() {
         initialTab={historyInitialTab}
       />
 
-      {/* Lobby 3D Dice Preview Modal */}
       {dicePreviewOpen ? (
         <div
           role="dialog"
@@ -757,13 +864,14 @@ export function App() {
           >
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2.5">
-                <Dices className="h-5 w-5 text-[var(--amber)]" />
+                <Dices className="h-5 w-5 shrink-0 text-[var(--amber)]" />
                 <div>
                   <h2 className="font-sheet text-xl font-black uppercase text-[var(--text)]">
                     Dado Warhammer 3D
                   </h2>
                   <p className="text-xs text-[var(--dim)]">
-                    Prueba fisica 3D con calavera en el 6, criticos y sobrecalentamiento
+                    Prueba física 3D con calavera en el 6, críticos y
+                    sobrecalentamiento
                   </p>
                 </div>
               </div>
@@ -771,7 +879,7 @@ export function App() {
                 type="button"
                 onClick={() => setDicePreviewOpen(false)}
                 aria-label="Cerrar vista previa del dado"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--text)]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--accent)]"
               >
                 <X className="h-5 w-5" />
               </button>

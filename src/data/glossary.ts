@@ -199,10 +199,75 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Si retienes al menos un éxito crítico en la tirada de ataque, puedes convertir uno de tus dados fallidos en un éxito normal.",
   },
+  Impetuosa: {
+    key: "Impetuosa",
+    name: "Impetuosa",
+    patternHint: "Impetuosa",
+    shortSummary: "Disparo rápido tras avanzar en campo abierto.",
+    officialRule:
+      "Permite mantener la presión ofensiva tras Reposicionar, reduciendo restricciones de movimiento al disparar según el perfil del arma.",
+  },
+  Limitada: {
+    key: "Limitada",
+    name: "Limitada",
+    patternHint: "Limitada x",
+    shortSummary: "Solo puede usarse un máximo de x veces por batalla.",
+    officialRule:
+      "Esta arma tiene munición o cargas restringidas: el agente solo puede seleccionarla para atacar un máximo de x veces durante toda la partida.",
+  },
+  "Psíquica": {
+    key: "Psíquica",
+    name: "Psíquica",
+    patternHint: "Psíquica",
+    shortSummary: "Ataque canalizado desde la Disformidad.",
+    officialRule:
+      "Los ataques realizados con esta arma se consideran acciones psíquicas a efectos de habilidades antipsíquicas y bonificadores de hechicería.",
+  },
+  Veneno: {
+    key: "Veneno",
+    name: "Veneno",
+    patternHint: "Veneno",
+    shortSummary: "Intoxica al blanco infligiendo desgaste continuo.",
+    officialRule:
+      "Cuando un ataque con esta arma inflige daño al blanco, este recibe un marcador de Veneno que causa daño adicional al activarse o sufrir impactos.",
+  },
+  Abrasadora: {
+    key: "Abrasadora",
+    name: "Abrasadora",
+    patternHint: "Abrasadora",
+    shortSummary: "Fuego disforme que quema al objetivo tras impactar.",
+    officialRule:
+      "Al retener éxitos críticos con esta arma, aplica efectos incendiarios adicionales que dañan al objetivo al final de su activación.",
+  },
+  "Detonar*": {
+    key: "Detonar*",
+    name: "Detonar*",
+    patternHint: "Detonar*",
+    shortSummary: "Explosión a quemarropa con riesgo para el atacante.",
+    officialRule:
+      "Al usar este perfil de demolición en combate cercano, aplica su efecto explosivo en el punto de impacto siguiendo las condiciones de la hoja de datos.",
+  },
+  "Empujón*": {
+    key: "Empujón*",
+    name: "Empujón*",
+    patternHint: "Empujón*",
+    shortSummary: "Desplaza al rival fuera de posición al golpear.",
+    officialRule:
+      "Cuando golpeas con un éxito usando esta arma en combate, puedes empujar al agente rival fuera de tu zona de control según la regla de la unidad.",
+  },
+  "Explosivo*": {
+    key: "Explosivo*",
+    name: "Explosivo*",
+    patternHint: "Explosivo*",
+    shortSummary: "Carga viviente que estalla contra varios blancos.",
+    officialRule:
+      "Al activar la detonación, realiza un ataque explosivo contra todos los agentes en alcance cercano y retira la carga viviente tras resolver la secuencia.",
+  },
 };
 
 const RULE_PREFIX_ORDER = [
   "Críticos de penetración",
+  "Penetración crítica",
   "Posición oculta*",
   "Sobrecalentamiento",
   "Desgarradora",
@@ -215,6 +280,13 @@ const RULE_PREFIX_ORDER = [
   "Castigador",
   "Aturdidor",
   "Penetración",
+  "Impetuosa",
+  "Abrasadora",
+  "Explosivo*",
+  "Limitada",
+  "Psíquica",
+  "Empujón*",
+  "Detonar*",
   "Escudo*",
   "Alcance",
   "Ráfaga",
@@ -224,9 +296,15 @@ const RULE_PREFIX_ORDER = [
   "Severo",
   "Brutal",
   "Buscar",
+  "Veneno",
   "Letal",
   "Área",
 ] as const;
+
+const RULE_ALIASES: Record<string, string> = {
+  "penetración crítica": "Críticos de penetración",
+  "torrente": "Ráfaga",
+};
 
 export function lookupWeaponRule(
   rawRule: string,
@@ -240,9 +318,14 @@ export function lookupWeaponRule(
   const normalized = cleaned.toLowerCase();
   for (const key of RULE_PREFIX_ORDER) {
     if (normalized.startsWith(key.toLowerCase())) {
-      const entry = WEAPON_RULE_GLOSSARY[key];
+      const targetKey = RULE_ALIASES[key.toLowerCase()] ?? key;
+      const entry = WEAPON_RULE_GLOSSARY[targetKey];
       if (entry) return { label: cleaned, entry };
     }
+  }
+  if (normalized.startsWith("torrente")) {
+    const entry = WEAPON_RULE_GLOSSARY["Ráfaga"];
+    if (entry) return { label: cleaned, entry };
   }
   return null;
 }
@@ -376,7 +459,7 @@ export interface QuickRuleSection {
   blocks: QuickRuleBlock[];
 }
 
-export const QUICK_RULES_SHEET_URL = "/deathwatch/reglas-breves.jpg";
+export const QUICK_RULES_SHEET_URL = "";
 
 export const QUICK_RULES_SECTIONS: QuickRuleSection[] = [
   {

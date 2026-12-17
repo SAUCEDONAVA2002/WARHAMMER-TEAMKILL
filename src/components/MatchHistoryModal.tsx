@@ -75,7 +75,9 @@ export function MatchHistoryModal({
   initialTab = "history",
 }: MatchHistoryModalProps) {
   const [activeTab, setActiveTab] = useState<"history" | "rules">(initialTab);
-  const [rivalryScope, setRivalryScope] = useState<"players" | "factions">("players");
+  const [rivalryScope, setRivalryScope] = useState<"players" | "factions">(
+    "players",
+  );
   const [approvingId, setApprovingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -117,7 +119,10 @@ export function MatchHistoryModal({
       }
     }
     return Array.from(map.values()).sort(
-      (a, b) => b.wins - a.wins || b.totalVp - a.totalVp || a.label.localeCompare(b.label, "es")
+      (a, b) =>
+        b.wins - a.wins ||
+        b.totalVp - a.totalVp ||
+        a.label.localeCompare(b.label, "es"),
     );
   }, [matches]);
 
@@ -137,7 +142,10 @@ export function MatchHistoryModal({
         };
         current.matches += 1;
         current.totalVp += p.vp;
-        if (p.displayName === match.winnerName && p.factionId === match.winnerFactionId) {
+        if (
+          p.displayName === match.winnerName &&
+          p.factionId === match.winnerFactionId
+        ) {
           current.wins += 1;
         } else {
           current.losses += 1;
@@ -146,23 +154,27 @@ export function MatchHistoryModal({
       }
     }
     return Array.from(map.values()).sort(
-      (a, b) => b.wins - a.wins || b.totalVp - a.totalVp || a.label.localeCompare(b.label, "es")
+      (a, b) =>
+        b.wins - a.wins ||
+        b.totalVp - a.totalVp ||
+        a.label.localeCompare(b.label, "es"),
     );
   }, [matches, factionsById]);
 
   const pendingQueue = useMemo(
     () => rulesReviewQueue.filter((item) => item.status === "pending"),
-    [rulesReviewQueue]
+    [rulesReviewQueue],
   );
 
   const resolvedQueue = useMemo(
     () => rulesReviewQueue.filter((item) => item.status !== "pending"),
-    [rulesReviewQueue]
+    [rulesReviewQueue],
   );
 
   if (!open) return null;
 
-  const activeRivalryRows = rivalryScope === "players" ? playerRivalry : factionRivalry;
+  const activeRivalryRows =
+    rivalryScope === "players" ? playerRivalry : factionRivalry;
 
   const handleApprove = async (itemId: string) => {
     if (!onApproveReviewItem) return;
@@ -188,7 +200,7 @@ export function MatchHistoryModal({
       >
         <header className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--amber)]">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--amber)]">
               {activeTab === "history" ? (
                 <History className="h-5 w-5" />
               ) : (
@@ -197,7 +209,7 @@ export function MatchHistoryModal({
             </span>
             <div>
               <h2 className="font-sheet text-xl font-black uppercase tracking-wide text-[var(--text)]">
-                Archivo Tactico
+                Archivo Táctico
               </h2>
               <p className="text-xs text-[var(--dim)]">
                 Reglas activas: {rulesVersion.version}
@@ -217,7 +229,7 @@ export function MatchHistoryModal({
 
         <div
           role="tablist"
-          aria-label="Pestanas de archivo"
+          aria-label="Pestañas de archivo"
           className="grid grid-cols-2 gap-1.5 border-b border-[var(--border)] bg-[var(--bg)] p-2"
         >
           <button
@@ -225,14 +237,14 @@ export function MatchHistoryModal({
             role="tab"
             aria-selected={activeTab === "history"}
             onClick={() => setActiveTab("history")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-3 text-xs font-black uppercase tracking-wider ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-2.5 text-xs font-black uppercase tracking-wider ${
               activeTab === "history"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--dim)] hover:text-[var(--text)]"
             }`}
           >
-            <Trophy className="h-4 w-4" />
-            <span>Historial y Rivalidad</span>
+            <Trophy className="h-4 w-4 shrink-0" />
+            <span className="truncate">Historial y Rivalidad</span>
           </button>
 
           <button
@@ -240,14 +252,14 @@ export function MatchHistoryModal({
             role="tab"
             aria-selected={activeTab === "rules"}
             onClick={() => setActiveTab("rules")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-3 text-xs font-black uppercase tracking-wider ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded px-2.5 text-xs font-black uppercase tracking-wider ${
               activeTab === "rules"
                 ? "bg-[var(--accent)] text-[var(--on-accent)]"
                 : "text-[var(--dim)] hover:text-[var(--text)]"
             }`}
           >
-            <RefreshCw className="h-4 w-4" />
-            <span>Actualizaciones</span>
+            <RefreshCw className="h-4 w-4 shrink-0" />
+            <span className="truncate">Actualizaciones</span>
             {pendingQueue.length > 0 ? (
               <span className="tabular-nums rounded-full bg-[var(--amber)] px-2 py-0.5 text-[11px] font-black text-[#070606]">
                 {pendingQueue.length}
@@ -256,21 +268,26 @@ export function MatchHistoryModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5">
           {activeTab === "history" ? (
             <div className="flex flex-col gap-5">
-              <section className="rounded border border-[var(--border)] bg-[var(--bg)] p-4">
+              <section className="rounded border border-[var(--border)] bg-[var(--bg)] p-3.5 sm:p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-sheet flex items-center gap-2 text-base font-black uppercase tracking-wider text-[var(--amber)]">
-                    <Swords className="h-4 w-4" />
+                    <Swords className="h-4 w-4 shrink-0" />
                     <span>Resumen de Rivalidad</span>
                   </h3>
 
-                  <div className="inline-flex overflow-hidden rounded border border-[var(--border)]">
+                  <div
+                    role="group"
+                    aria-label="Agrupar rivalidad por"
+                    className="inline-flex overflow-hidden rounded border border-[var(--border)]"
+                  >
                     <button
                       type="button"
+                      aria-pressed={rivalryScope === "players"}
                       onClick={() => setRivalryScope("players")}
-                      className={`min-h-[36px] px-3 text-xs font-bold uppercase ${
+                      className={`min-h-[44px] px-3 text-xs font-bold uppercase ${
                         rivalryScope === "players"
                           ? "bg-[var(--surface-2)] text-[var(--text)]"
                           : "bg-[var(--bg)] text-[var(--dim)]"
@@ -280,8 +297,9 @@ export function MatchHistoryModal({
                     </button>
                     <button
                       type="button"
+                      aria-pressed={rivalryScope === "factions"}
                       onClick={() => setRivalryScope("factions")}
-                      className={`min-h-[36px] px-3 text-xs font-bold uppercase ${
+                      className={`min-h-[44px] px-3 text-xs font-bold uppercase ${
                         rivalryScope === "factions"
                           ? "bg-[var(--surface-2)] text-[var(--text)]"
                           : "bg-[var(--bg)] text-[var(--dim)]"
@@ -294,49 +312,57 @@ export function MatchHistoryModal({
 
                 {activeRivalryRows.length === 0 ? (
                   <p className="text-xs text-[var(--dim)]">
-                    Todavia no hay partidas finalizadas para calcular rivalidad.
+                    Todavía no hay partidas finalizadas para calcular rivalidad.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[380px] border-collapse text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
-                          <th className="py-2 pr-2 font-bold">
-                            {rivalryScope === "players" ? "Jugador" : "Faccion"}
-                          </th>
-                          <th className="px-2 py-2 text-center font-bold">Victorias</th>
-                          <th className="px-2 py-2 text-center font-bold">Derrotas</th>
-                          <th className="px-2 py-2 text-center font-bold">% Vic.</th>
-                          <th className="py-2 pl-2 text-right font-bold">VP Total</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[var(--border)]/50">
-                        {activeRivalryRows.map((row) => {
-                          const winRate =
-                            row.matches > 0 ? Math.round((row.wins / row.matches) * 100) : 0;
-                          return (
-                            <tr key={row.key}>
-                              <td className="py-2.5 pr-2 font-bold text-[var(--text)]">
-                                {row.label}
-                              </td>
-                              <td className="tabular-nums px-2 py-2.5 text-center font-black text-[var(--life)]">
-                                {row.wins}
-                              </td>
-                              <td className="tabular-nums px-2 py-2.5 text-center font-bold text-[var(--danger-text)]">
-                                {row.losses}
-                              </td>
-                              <td className="tabular-nums px-2 py-2.5 text-center text-[var(--dim)]">
-                                {winRate}%
-                              </td>
-                              <td className="tabular-nums py-2.5 pl-2 text-right font-bold text-[var(--amber)]">
-                                {row.totalVp}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
+                        <th className="py-2 pr-2 font-bold">
+                          {rivalryScope === "players" ? "Jugador" : "Facción"}
+                        </th>
+                        <th className="px-1.5 py-2 text-center font-bold">
+                          Vict.
+                        </th>
+                        <th className="px-1.5 py-2 text-center font-bold">
+                          Derr.
+                        </th>
+                        <th className="px-1.5 py-2 text-center font-bold">
+                          %
+                        </th>
+                        <th className="py-2 pl-1.5 text-right font-bold">
+                          VP
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {activeRivalryRows.map((row) => {
+                        const winRate =
+                          row.matches > 0
+                            ? Math.round((row.wins / row.matches) * 100)
+                            : 0;
+                        return (
+                          <tr key={row.key}>
+                            <td className="break-words py-2.5 pr-2 font-bold text-[var(--text)]">
+                              {row.label}
+                            </td>
+                            <td className="tabular-nums px-1.5 py-2.5 text-center font-black text-[var(--life)]">
+                              {row.wins}
+                            </td>
+                            <td className="tabular-nums px-1.5 py-2.5 text-center font-bold text-[var(--danger-text)]">
+                              {row.losses}
+                            </td>
+                            <td className="tabular-nums px-1.5 py-2.5 text-center text-[var(--dim)]">
+                              {winRate}%
+                            </td>
+                            <td className="tabular-nums py-2.5 pl-1.5 text-right font-bold text-[var(--amber)]">
+                              {row.totalVp}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 )}
               </section>
 
@@ -347,35 +373,39 @@ export function MatchHistoryModal({
 
                 {matches.length === 0 ? (
                   <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-6 text-center text-sm text-[var(--dim)]">
-                    Aun no hay partidas registradas en el historial.
+                    Aún no hay partidas registradas en el historial.
                   </div>
                 ) : (
                   <ul className="flex flex-col gap-3">
                     {matches.map((match) => {
                       const winnerFaction =
-                        factionsById[match.winnerFactionId]?.name ?? match.winnerFactionId;
+                        factionsById[match.winnerFactionId]?.name ??
+                        match.winnerFactionId;
                       return (
                         <li
                           key={match.id}
                           className="rounded border border-[var(--border)] bg-[var(--bg)] p-3.5"
                         >
-                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)]/60 pb-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
                             <div className="flex items-center gap-2">
-                              <Trophy className="h-4 w-4 text-[var(--amber)]" />
+                              <Trophy className="h-4 w-4 shrink-0 text-[var(--amber)]" />
                               <span className="text-sm font-black uppercase text-[var(--text)]">
                                 {match.winnerName}
                               </span>
-                              <span className="text-xs text-[var(--dim)]">({winnerFaction})</span>
+                              <span className="text-xs text-[var(--dim)]">
+                                ({winnerFaction})
+                              </span>
                             </div>
                             <span className="tabular-nums flex items-center gap-1 text-xs text-[var(--dim)]">
-                              <Clock className="h-3.5 w-3.5" />
+                              <Clock className="h-3.5 w-3.5 shrink-0" />
                               {formatDate(match.finishedAt)}
                             </span>
                           </div>
 
                           <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                             {match.playersSummary.map((p, idx) => {
-                              const factionName = factionsById[p.factionId]?.name ?? p.factionId;
+                              const factionName =
+                                factionsById[p.factionId]?.name ?? p.factionId;
                               return (
                                 <div
                                   key={`${match.id}-${idx}`}
@@ -402,9 +432,21 @@ export function MatchHistoryModal({
 
                           <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-wider text-[var(--dim)]">
                             <span>Sala {match.roomCode}</span>
-                            <span className="tabular-nums">{match.roundsPlayed} rondas</span>
-                            <span>{match.teamFormat === "2v2" ? "2 vs 2" : match.teamFormat === "ffa" ? "FFA" : "1 vs 1"}</span>
-                            <span>{match.mode === "complete" ? "Completo" : "Simplificado"}</span>
+                            <span className="tabular-nums">
+                              {match.roundsPlayed} rondas
+                            </span>
+                            <span>
+                              {match.teamFormat === "2v2"
+                                ? "2 vs 2"
+                                : match.teamFormat === "ffa"
+                                  ? "Todos vs Todos"
+                                  : "1 vs 1"}
+                            </span>
+                            <span>
+                              {match.mode === "complete"
+                                ? "Completo"
+                                : "Simplificado"}
+                            </span>
                           </div>
                         </li>
                       );
@@ -419,13 +461,14 @@ export function MatchHistoryModal({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
-                      Pipeline Warhammer Community
+                      Sincronización Warhammer Community
                     </p>
                     <h3 className="font-sheet mt-0.5 text-xl font-black uppercase text-[var(--text)]">
-                      Version activa: {rulesVersion.version}
+                      Versión activa: {rulesVersion.version}
                     </h3>
                     <p className="mt-1 text-xs text-[var(--dim)]">
-                      Fuente: {rulesVersion.source} · Actualizado {formatDate(rulesVersion.updatedAt)}
+                      Fuente: {rulesVersion.source} · Actualizado{" "}
+                      {formatDate(rulesVersion.updatedAt)}
                     </p>
                   </div>
 
@@ -436,8 +479,12 @@ export function MatchHistoryModal({
                       onClick={() => void onCheckRulesUpdate()}
                       className="inline-flex min-h-[44px] items-center gap-2 rounded border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-xs font-black uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)] disabled:opacity-50"
                     >
-                      <RefreshCw className={`h-4 w-4 ${checkingRules ? "animate-spin" : ""}`} />
-                      <span>{checkingRules ? "Comprobando..." : "Comprobar ahora"}</span>
+                      <RefreshCw
+                        className={`h-4 w-4 ${checkingRules ? "animate-spin" : ""}`}
+                      />
+                      <span>
+                        {checkingRules ? "Comprobando..." : "Comprobar ahora"}
+                      </span>
                     </button>
                   ) : null}
                 </div>
@@ -450,25 +497,28 @@ export function MatchHistoryModal({
               </section>
 
               <section className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <h3 className="font-sheet text-base font-black uppercase tracking-wider text-[var(--amber)]">
-                    Cola de Revision Pendiente ({pendingQueue.length})
+                    Cola de Revisión Pendiente ({pendingQueue.length})
                   </h3>
-                  <span className="tabular-nums text-xs text-[var(--dim)]">
-                    rules_review_queue
+                  <span className="text-xs text-[var(--dim)]">
+                    Revisión manual
                   </span>
                 </div>
 
                 {pendingQueue.length === 0 ? (
                   <div className="flex items-center gap-3 rounded border border-[var(--border)] bg-[var(--bg)] p-4 text-sm text-[var(--life)]">
                     <CheckCircle2 className="h-5 w-5 shrink-0" />
-                    <p>No hay cambios pendientes de aprobacion. Tus reglas estan al dia.</p>
+                    <p>
+                      No hay cambios pendientes de aprobación. Tus reglas están
+                      al día.
+                    </p>
                   </div>
                 ) : (
                   <ul className="flex flex-col gap-3">
                     {pendingQueue.map((item) => {
                       const factionName = item.factionId
-                        ? factionsById[item.factionId]?.name ?? item.factionId
+                        ? (factionsById[item.factionId]?.name ?? item.factionId)
                         : "Reglas Generales";
                       const isWorking = approvingId === item.id;
 
@@ -510,12 +560,14 @@ export function MatchHistoryModal({
                               <span />
                             )}
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               {onDismissReviewItem ? (
                                 <button
                                   type="button"
                                   disabled={isWorking}
-                                  onClick={() => void onDismissReviewItem(item.id)}
+                                  onClick={() =>
+                                    void onDismissReviewItem(item.id)
+                                  }
                                   className="inline-flex min-h-[44px] items-center rounded border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-bold uppercase text-[var(--dim)] hover:text-[var(--text)] disabled:opacity-50"
                                 >
                                   Descartar
@@ -530,7 +582,11 @@ export function MatchHistoryModal({
                                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded bg-[var(--heal)] px-4 text-xs font-black uppercase tracking-wider text-[var(--on-accent)] hover:opacity-95 disabled:opacity-50"
                                 >
                                   <CheckCircle2 className="h-4 w-4" />
-                                  <span>{isWorking ? "Aplicando..." : "Aprobar en un toque"}</span>
+                                  <span>
+                                    {isWorking
+                                      ? "Aplicando..."
+                                      : "Aprobar en un toque"}
+                                  </span>
                                 </button>
                               ) : null}
                             </div>
@@ -553,7 +609,9 @@ export function MatchHistoryModal({
                         key={item.id}
                         className="flex items-center justify-between gap-3 rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
                       >
-                        <span className="truncate text-[var(--dim)]">{item.title}</span>
+                        <span className="truncate text-[var(--dim)]">
+                          {item.title}
+                        </span>
                         <span
                           className={`shrink-0 rounded px-2 py-0.5 text-[11px] font-bold uppercase ${
                             item.status === "approved"
@@ -561,7 +619,9 @@ export function MatchHistoryModal({
                               : "bg-[var(--surface-2)] text-[var(--dim)]"
                           }`}
                         >
-                          {item.status === "approved" ? "Aprobado" : "Descartado"}
+                          {item.status === "approved"
+                            ? "Aprobado"
+                            : "Descartado"}
                         </span>
                       </li>
                     ))}

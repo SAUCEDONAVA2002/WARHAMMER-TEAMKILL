@@ -6,23 +6,15 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
-const deathwatchAssetsDir = path.join(rootDir, "public", "deathwatch");
 const extractScriptPath = path.join(rootDir, "scripts", "extract-assets.mjs");
 
-if (!existsSync(deathwatchAssetsDir)) {
-  if (existsSync(extractScriptPath)) {
-    console.log("[dev] Extrayendo assets iniciales de Kill Team...");
-    const result = spawnSync(process.execPath, [extractScriptPath], {
-      cwd: rootDir,
-      stdio: "inherit",
-    });
-    if (result.status !== 0) {
-      process.exit(result.status ?? 1);
-    }
-  } else {
-    console.warn(
-      "[dev] public/deathwatch no existe y no se encontro scripts/extract-assets.mjs; continuando.",
-    );
+if (existsSync(extractScriptPath)) {
+  const result = spawnSync(process.execPath, [extractScriptPath], {
+    cwd: rootDir,
+    stdio: "inherit",
+  });
+  if (result.status !== 0) {
+    process.exit(result.status ?? 1);
   }
 }
 

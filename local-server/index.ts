@@ -1092,7 +1092,7 @@ async function handleApiRequest(
       ],
     );
     const player = playerRes.rows[0];
-    if (!player) throw new HttpError(500, "PLAYER_FAILED", "No se pudo registrar al anfitrion.");
+    if (!player) throw new HttpError(500, "PLAYER_FAILED", "No se pudo registrar al anfitrión.");
 
     await insertOperativesForPlayer(db, room.id, player.id, body.operatives ?? []);
 
@@ -1336,7 +1336,7 @@ async function handleApiRequest(
       activePlayers[0]?.id ??
       null;
 
-    // Al iniciar Ronda 1, KT24 otorga 2 PM iniciales + 1 PM de Punto de Inflexion 1 = 3 PM
+    // Al iniciar Ronda 1, KT24 otorga 2 PM iniciales + 1 PM de Punto de Inflexión 1 = 3 PM
     await db.query(
       `UPDATE public.players
        SET command_points = CASE WHEN command_points = 0 THEN 3 ELSE command_points END
@@ -1356,7 +1356,7 @@ async function handleApiRequest(
 
     await db.query(
       `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
-       VALUES ($1, $2, 1, 'round', 'Partida iniciada. Punto de Inflexion 1.', '{}'::jsonb)`,
+       VALUES ($1, $2, 1, 'round', 'Partida iniciada. Punto de Inflexión 1.', '{}'::jsonb)`,
       [room.id, actor.id],
     );
 
@@ -1369,7 +1369,7 @@ async function handleApiRequest(
         roomId: room.id,
         actorPlayerId: actor.id,
         amount: 1,
-        label: "Punto de Inflexion 1",
+        label: "Punto de Inflexión 1",
         timestamp: Date.now(),
       },
     });
@@ -1790,8 +1790,8 @@ async function handleApiRequest(
           room.round,
           incapacitated ? "incapacitated" : "damage",
           incapacitated
-            ? `${nextCustomName} recibio ${dmgDiff} de dano y quedo INCAPACITADO.`
-            : `${nextCustomName} recibio ${dmgDiff} de dano (${remainingAfter}/${op.max_wounds} heridas).`,
+            ? `${nextCustomName} recibió ${dmgDiff} de daño y quedó INCAPACITADO.`
+            : `${nextCustomName} recibió ${dmgDiff} de daño (${remainingAfter}/${op.max_wounds} heridas).`,
           JSON.stringify({ delta: dmgDiff, damage: nextDamage }),
         ],
       );
@@ -1827,7 +1827,7 @@ async function handleApiRequest(
           op.player_id,
           op.id,
           room.round,
-          `${nextCustomName} curo ${healed} heridas (${remainingAfter}/${op.max_wounds}).`,
+          `${nextCustomName} curó ${healed} heridas (${remainingAfter}/${op.max_wounds}).`,
           JSON.stringify({ healed, damage: nextDamage }),
         ],
       );
@@ -1849,7 +1849,7 @@ async function handleApiRequest(
           op.player_id,
           op.id,
           room.round,
-          `${nextCustomName} uso Contraaccion (1 LPA).`,
+          `${nextCustomName} usó Contraacción (1 LPA).`,
         ],
       );
     }
@@ -1875,7 +1875,7 @@ async function handleApiRequest(
     const actor = await assertActivePlayer(db, room.id, body.playerId);
     const summary = body.summary?.trim();
     if (!summary) {
-      throw new HttpError(400, "EMPTY_SUMMARY", "Resumen de accion requerido.");
+      throw new HttpError(400, "EMPTY_SUMMARY", "Resumen de acción requerido.");
     }
 
     if (body.operativeId && body.apCost && body.apCost > 0) {
@@ -2215,7 +2215,7 @@ async function handleApiRequest(
         roomId: room.id,
         actorPlayerId: actor.id,
         amount: snapshot.room.round,
-        label: `Punto de Inflexion ${snapshot.room.round}`,
+        label: `Punto de Inflexión ${snapshot.room.round}`,
         timestamp: Date.now(),
       },
     });

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "kill-team": {
+      "command": "node",
+      "args": [
+        "mcp-kill-team/server.mjs"
+      ]
+    }
+  }
+}

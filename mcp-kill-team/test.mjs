@@ -1,6 +1,7 @@
 // Prueba real: initialize + tools/list + llamadas
 import { spawn } from "node:child_process";
-const srv = spawn("node", ["server.mjs"], { cwd: new URL(".", import.meta.url).pathname });
+import { fileURLToPath } from "node:url";
+const srv = spawn(process.execPath, ["server.mjs"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
 let buf = ""; const pending = new Map();
 srv.stdout.setEncoding("utf8");
 srv.stdout.on("data", (c) => { buf += c; let i;
@@ -17,7 +18,8 @@ console.log("initialize:", init.result.serverInfo);
 srv.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
 const tools = await call("tools/list", {});
 console.log("tools:", tools.result.tools.map(t => t.name).join(", "));
-for (const [name, args] of [["app_info", {}], ["list_factions", {}],
+for (const [name, args] of [["app_info", {}], ["repo_status", { limit: 3 }], ["list_factions", {}],
+    ["list_operatives", { query: "plague" }], ["pending_tweaks", {}],
     ["roll_dice", { count: 4, seed: 42, target: 3 }],
     ["combat_roll", { atk: 4, hit: 3, save: 3, penetration: 1, seed: 42 }],
     ["search_rules", { query: "letal" }]]) {

@@ -15,8 +15,8 @@ siempre con la app multijugador de Kill Team del repo privado
 - `pending_tweaks` — tweaks pendientes locales
 - `app_info` — repo, rutas y conteos
 
-Los datos salen de la app (`src/data/factions.ts`, `glossary.ts`). Por defecto busca
-la app en `../app-antigravity`; si el clon está en otro lado, define `KT_APP_DIR`.
+Los datos salen de la app (`src/data/factions.ts`, `factionRealRosters.ts`, `glossary.ts`).
+Por defecto busca la app en la carpeta superior (o en `../app-antigravity`); si el clon está en otro lado, define `KT_APP_DIR`.
 
 ## Registrarlo
 
@@ -43,4 +43,4 @@ En el workspace de Muse la ruta es
 node test.mjs   # initialize + tools/list + llamadas reales
 ```
 
-Sin secretos: `repo_status` usa el CLI de GitHub ya autenticado si existe.
+Sin secretos: `repo_status` lee el historial con `git` del clon local.

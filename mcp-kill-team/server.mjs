@@ -8,7 +8,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const APP_DIR = process.env.KT_APP_DIR || join(HERE, "..", "app-antigravity");
+const APP_DIR = process.env.KT_APP_DIR ||
+  [join(HERE, ".."), join(HERE, "..", "app-antigravity")].find((d) => existsSync(join(d, "src", "data"))) ||
+  join(HERE, "..");
 const REPO = "SAUCEDONAVA2002/WARHAMMER-TEAMKILL";
 
 function readApp(rel) {
@@ -17,6 +19,7 @@ function readApp(rel) {
 }
 const factionsSrc = readApp("src/data/factions.ts");
 const glossarySrc = readApp("src/data/glossary.ts");
+const rostersSrc = readApp("src/data/factionRealRosters.ts").replace(/\r/g, "");
 
 function parseFactions() {
   const out = [];
@@ -32,6 +35,15 @@ function parseOperatives() {
   let m;
   while ((m = re.exec(factionsSrc)))
     out.push({ name: `${m[2]} "${m[1]}"`, lpa: +m[3], mov: +m[4], salv: +m[5], heridas: +m[6] });
+  // Las otras 45 facciones: RAW_ROSTERS es un literal JSON dentro del archivo.
+  const at = rostersSrc.indexOf("const RAW_ROSTERS");
+  if (at >= 0) {
+    const start = rostersSrc.indexOf("{", rostersSrc.indexOf("=", at));
+    const rosters = JSON.parse(rostersSrc.slice(start, rostersSrc.indexOf("\n};", start) + 2));
+    for (const { slug, operatives } of Object.values(rosters))
+      for (const o of operatives)
+        out.push({ name: `${o.name} [${slug}]`, lpa: o.apl, mov: o.mov, salv: o.save, heridas: o.wounds });
+  }
   return out;
 }
 
@@ -48,7 +60,7 @@ function rng(seed) {
 const d6 = (r) => 1 + Math.floor(r() * 6);
 
 const TOOLS = [
-  { name: "repo_status", description: "Últimos commits del repo privado WARHAMMER-TEAMKILL",
+  { name: "repo_status", description: "Últimos commits del clon local de WARHAMMER-TEAMKILL",
     inputSchema: { type: "object", properties: { limit: { type: "number", default: 8 } } } },
   { name: "list_factions", description: "Lista las facciones de la app (47) con id y nombre en español",
     inputSchema: { type: "object", properties: {} } },
@@ -76,12 +88,8 @@ function callTool(name, args = {}) {
   switch (name) {
     case "repo_status": {
       try {
-        const out = execFileSync("/opt/hatch/bin/github",
-          ["call-read-tool", "--name", "list_commits", "--arguments-json",
-           JSON.stringify({ owner: "SAUCEDONAVA2002", repo: "WARHAMMER-TEAMKILL", perPage: args.limit || 8 })],
+        return execFileSync("git", ["-C", APP_DIR, "log", `-${Math.trunc(args.limit) || 8}`, "--date=iso", "--format=%h %ad %s"],
           { encoding: "utf8", timeout: 30000 });
-        const commits = JSON.parse(JSON.parse(out).result.content[0].text);
-        return commits.map(c => `${c.sha.slice(0,7)} ${c.commit.author.date} ${c.commit.message.split("\n")[0]}`).join("\n");
       } catch (e) { return `No pude leer el repo: ${e.message}`; }
     }
     case "list_factions": {
@@ -128,11 +136,11 @@ function callTool(name, args = {}) {
         critThrough, hitThrough, seed: args.seed ?? null });
     }
     case "pending_tweaks": {
-      const files = ["../../your_files/prompt-tweaks-kill-team-antigravity.md",
-                     "../../your_files/tweak-dados-4-jugadores.md"];
+      const files = ["PROMPT-TWEAKS-ANTIGRAVITY.md", "TWEAK-DADOS-4-JUGADORES.md",
+                     "TWEAKS-AUDITORIA-2026-12-16.md"];
       const parts = [];
       for (const f of files) {
-        const p = join(HERE, f);
+        const p = join(APP_DIR, f);
         if (existsSync(p)) parts.push(`=== ${f} ===\n` + readFileSync(p, "utf8").slice(0, 6000));
       }
       return parts.length ? parts.join("\n\n") : "Sin archivos de tweaks locales; revisa PROMPT-TWEAKS-ANTIGRAVITY.md en el repo.";

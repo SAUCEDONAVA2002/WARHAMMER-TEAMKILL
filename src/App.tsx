@@ -502,15 +502,9 @@ export function App() {
         : buildOperativeSeedsForFaction(input.factionId).filter(
             (_, index) => !input.excludedOperatives.includes(index),
           );
-      const current = await backend.fetchSnapshot(input.code).catch(() => null);
-      const taken = new Set(current?.players.map((p) => p.displayName));
-      let displayName = input.displayName;
-      for (let n = 2; taken.has(displayName); n += 1) {
-        displayName = `${input.displayName} ${n}`;
-      }
       const res = await backend.joinRoom({
         code: input.code,
-        displayName,
+        displayName: input.displayName,
         avatarUrl: input.avatarUrl,
         factionId: input.factionId,
         colorHex: input.colorHex,
@@ -523,7 +517,19 @@ export function App() {
       };
       saveStoredSession(nextSession);
       setSession(nextSession);
-      setSnapshot(res.snapshot);
+      // Antes de unirse la sala no es legible en Supabase: el nombre repetido se corrige después.
+      const taken = new Set(
+        res.snapshot.players.filter((p) => p.id !== res.playerId).map((p) => p.displayName),
+      );
+      let displayName = input.displayName;
+      for (let n = 2; taken.has(displayName); n += 1) {
+        displayName = `${input.displayName} ${n}`;
+      }
+      setSnapshot(
+        displayName === input.displayName || input.isSpectator
+          ? res.snapshot
+          : await backend.updatePlayer(res.snapshot.room.code, res.playerId, { displayName }),
+      );
       syncRoomParamInUrl(res.snapshot.room.code);
     } catch (err: unknown) {
       setLobbyError(

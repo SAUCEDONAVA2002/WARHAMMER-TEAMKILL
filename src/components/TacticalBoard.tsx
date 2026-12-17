@@ -299,8 +299,16 @@ export function TacticalBoard({
   onTriggerClash,
   onLeaveRoom,
 }: TacticalBoardProps) {
-  const { room, players, operatives, logs, activeCombat, lastUndo, rulesVersion } =
-    snapshot;
+  const { room, players, logs, activeCombat, lastUndo, rulesVersion } = snapshot;
+
+  // Cambios propios que ya se ven en pantalla y todavía se están guardando.
+  const [pending, setPending] = useState<Record<string, Partial<OperativeState>>>({});
+  const pendingCount = useRef<Record<string, number>>({});
+  const writeChain = useRef<Promise<void>>(Promise.resolve());
+  const operatives = useMemo(
+    () => snapshot.operatives.map((o) => (pending[o.id] ? { ...o, ...pending[o.id] } : o)),
+    [snapshot.operatives, pending],
+  );
 
   const activePlayers = useMemo(
     () =>
@@ -787,69 +795,58 @@ export function TacticalBoard({
     );
   };
 
-  const handleOperativeDamage = (op: OperativeState, delta: number) => {
+  const writeOperative = (
+    op: OperativeState,
+    change: Partial<
+      Pick<OperativeState, "damage" | "activated" | "reacted" | "orderState" | "aplModifier">
+    >,
+  ) => {
     if (!canEdit || op.playerId !== currentPlayerId) return;
-    void runBackendAction(() =>
-      backend.updateOperative(room.code, op.id, {
-        actorPlayerId: currentPlayerId,
-        ...(delta >= 0
-          ? { damageDelta: delta }
-          : { healDelta: Math.abs(delta) }),
-      }),
-    );
+    setActionError(null);
+    setPending((prev) => ({ ...prev, [op.id]: { ...prev[op.id], ...change } }));
+    pendingCount.current[op.id] = (pendingCount.current[op.id] ?? 0) + 1;
+    // En fila: dos toques seguidos no deben pisarse.
+    writeChain.current = writeChain.current.then(async () => {
+      try {
+        const next = await backend.updateOperative(room.code, op.id, {
+          actorPlayerId: currentPlayerId,
+          ...change,
+        });
+        onSnapshotChange(next);
+      } catch (err: unknown) {
+        setActionError(err instanceof Error ? err.message : "Error de sincronización.");
+      } finally {
+        pendingCount.current[op.id] -= 1;
+        if (pendingCount.current[op.id] === 0) {
+          setPending(({ [op.id]: _saved, ...rest }) => rest);
+        }
+      }
+    });
+  };
+
+  const handleOperativeDamage = (op: OperativeState, delta: number) => {
+    writeOperative(op, { damage: clamp(op.damage + delta, 0, op.maxWounds) });
   };
 
   const handleOperativeSetDamage = (op: OperativeState, damage: number) => {
-    if (!canEdit || op.playerId !== currentPlayerId) return;
-    void runBackendAction(() =>
-      backend.updateOperative(room.code, op.id, {
-        actorPlayerId: currentPlayerId,
-        damage: clamp(damage, 0, op.maxWounds),
-      }),
-    );
+    writeOperative(op, { damage: clamp(damage, 0, op.maxWounds) });
   };
 
   const handleToggleActivated = (op: OperativeState) => {
-    if (!canEdit || op.playerId !== currentPlayerId) return;
-    void runBackendAction(() =>
-      backend.updateOperative(room.code, op.id, {
-        actorPlayerId: currentPlayerId,
-        activated: !op.activated,
-      }),
-    );
+    writeOperative(op, { activated: !op.activated });
   };
 
   const handleToggleReaction = (op: OperativeState) => {
-    if (!canEdit || op.playerId !== currentPlayerId) return;
-    void runBackendAction(() =>
-      backend.updateOperative(room.code, op.id, {
-        actorPlayerId: currentPlayerId,
-        reacted: !op.reacted,
-      }),
-    );
+    writeOperative(op, { reacted: !op.reacted });
   };
 
   const handleToggleOrder = (op: OperativeState) => {
-    if (!canEdit || op.playerId !== currentPlayerId) return;
-    const nextOrder = op.orderState === "engage" ? "conceal" : "engage";
-    void runBackendAction(() =>
-      backend.updateOperative(room.code, op.id, {
-        actorPlayerId: currentPlayerId,
-        orderState: nextOrder,
-      }),
-    );
+    writeOperative(op, { orderState: op.orderState === "engage" ? "conceal" : "engage" });
   };
 
   const handleAdjustApl = (op: OperativeState, delta: number) => {
-    if (!canEdit || op.playerId !== currentPlayerId) return;
     const nextMod = clamp(op.aplModifier + delta, -1, 1);
-    if (nextMod === op.aplModifier) return;
-    void runBackendAction(() =>
-      backend.updateOperative(room.code, op.id, {
-        actorPlayerId: currentPlayerId,
-        aplModifier: nextMod,
-      }),
-    );
+    if (nextMod !== op.aplModifier) writeOperative(op, { aplModifier: nextMod });
   };
 
   const handleSpendAction = (

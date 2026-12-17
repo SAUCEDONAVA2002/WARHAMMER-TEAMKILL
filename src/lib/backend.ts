@@ -1522,11 +1522,19 @@ export async function updateOperative(
     return res.snapshot;
   }
 
-  const before = await fetchSnapshot(code);
-  const op = before.operatives.find((o) => o.id === operativeId);
-  if (!op) {
+  await getCurrentUserId();
+  const sb = getSupabaseClient();
+  const [opRes, roomRes] = await Promise.all([
+    sb.from("operatives").select("*").eq("id", operativeId).maybeSingle(),
+    sb.from("rooms").select("*").eq("code", code).maybeSingle(),
+  ]);
+  if (opRes.error) throw mapSupabaseError(opRes.error);
+  if (roomRes.error) throw mapSupabaseError(roomRes.error);
+  if (!opRes.data || !roomRes.data) {
     throw new BackendError("Agente no encontrado.", "OPERATIVE_NOT_FOUND", 404);
   }
+  const op = mapOperativeRow(opRes.data);
+  const room = mapRoomRow(roomRes.data);
   const actorId = patch.actorPlayerId ?? op.playerId;
 
   let nextDamage = op.damage;
@@ -1554,7 +1562,6 @@ export async function updateOperative(
       : op.medicSavedThisRound;
   const nextCustomName = patch.customName?.trim() || op.customName;
 
-  const sb = getSupabaseClient();
   const previousState: Record<string, unknown> = {
     damage: op.damage,
     aplModifier: op.aplModifier,
@@ -1566,17 +1573,16 @@ export async function updateOperative(
     customName: op.customName,
   };
 
-  const { error: undoErr } = await sb.from("undo_stack").insert({
-    room_id: before.room.id,
+  const undoWrite = sb.from("undo_stack").insert({
+    room_id: room.id,
     player_id: op.playerId,
     label: `Cambio en ${op.customName}`,
     table_name: "operatives",
     record_id: op.id,
     previous_state: previousState,
   });
-  if (undoErr) throw mapSupabaseError(undoErr);
 
-  const { error: updateErr } = await sb
+  const updateWrite = sb
     .from("operatives")
     .update({
       damage: nextDamage,
@@ -1589,7 +1595,9 @@ export async function updateOperative(
       custom_name: nextCustomName,
     })
     .eq("id", op.id);
-  if (updateErr) throw mapSupabaseError(updateErr);
+  const [undoRes, updateRes] = await Promise.all([undoWrite, updateWrite]);
+  if (undoRes.error) throw mapSupabaseError(undoRes.error);
+  if (updateRes.error) throw mapSupabaseError(updateRes.error);
 
   const dmgDiff = nextDamage - op.damage;
   if (dmgDiff > 0) {
@@ -1602,10 +1610,10 @@ export async function updateOperative(
       remainingAfter <= op.maxWounds / 2;
 
     await sb.from("action_logs").insert({
-      room_id: before.room.id,
+      room_id: room.id,
       player_id: op.playerId,
       operative_id: op.id,
-      round: before.room.round,
+      round: room.round,
       kind: incapacitated ? "incapacitated" : "damage",
       summary: incapacitated
         ? `${nextCustomName} recibió ${dmgDiff} de daño y quedó INCAPACITADO.`
@@ -1615,7 +1623,7 @@ export async function updateOperative(
 
     await broadcastFx(code, {
       type: incapacitated ? "incapacitated" : "damage",
-      roomId: before.room.id,
+      roomId: room.id,
       actorPlayerId: actorId,
       targetOperativeId: op.id,
       targetPlayerId: op.playerId,
@@ -1624,7 +1632,7 @@ export async function updateOperative(
     if (becameWounded) {
       await broadcastFx(code, {
         type: "wounded",
-        roomId: before.room.id,
+        roomId: room.id,
         actorPlayerId: actorId,
         targetOperativeId: op.id,
         targetPlayerId: op.playerId,
@@ -1634,10 +1642,10 @@ export async function updateOperative(
     const healed = Math.abs(dmgDiff);
     const remainingAfter = op.maxWounds - nextDamage;
     await sb.from("action_logs").insert({
-      room_id: before.room.id,
+      room_id: room.id,
       player_id: op.playerId,
       operative_id: op.id,
-      round: before.room.round,
+      round: room.round,
       kind: "heal",
       summary: `${nextCustomName} curó ${healed} heridas (${remainingAfter}/${op.maxWounds}).`,
       payload: { healed, damage: nextDamage },
@@ -1645,7 +1653,7 @@ export async function updateOperative(
 
     await broadcastFx(code, {
       type: "heal",
-      roomId: before.room.id,
+      roomId: room.id,
       actorPlayerId: actorId,
       targetOperativeId: op.id,
       targetPlayerId: op.playerId,
@@ -1653,10 +1661,10 @@ export async function updateOperative(
     });
   } else if (nextReacted && !op.reacted) {
     await sb.from("action_logs").insert({
-      room_id: before.room.id,
+      room_id: room.id,
       player_id: op.playerId,
       operative_id: op.id,
-      round: before.room.round,
+      round: room.round,
       kind: "reaction",
       summary: `${nextCustomName} usó Contraacción (1 LPA).`,
       payload: {},

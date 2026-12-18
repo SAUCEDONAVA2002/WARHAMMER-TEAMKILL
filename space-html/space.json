@@ -1,0 +1,8 @@
+{
+  "description": "La app Kill Team multijugador dentro de Muse: salas con código, 47 facciones, VS, tablero con Mi comando, dados por color y reglas en español.",
+  "entry": "client/dist/index.html",
+  "name": "Kill Team",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "mcp-kill-team"
+}

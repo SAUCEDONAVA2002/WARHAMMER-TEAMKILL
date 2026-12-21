@@ -6,28 +6,35 @@
 
 :root {
   color-scheme: dark;
-  --bg: #070606;
-  --surface: #141110;
-  --surface-2: #26201c;
-  --text: #fffaf2;
-  --dim: #b5a693;
-  --border: #7a6858;
-  --border-subtle: #463a30;
-  --accent: #c93a08;
-  --accent-text: #ff8a4d;
-  --on-accent: #ffffff;
-  --danger: #b92c32;
+  --bg: #0a0705;
+  --surface: #161009;
+  --surface-2: #241a10;
+  --text: #f7efe1;
+  --dim: #b8a991;
+  --border: #7d6549;
+  --border-subtle: #40311f;
+  --accent: #ff5a00;
+  --accent-text: #ff8640;
+  --on-accent: #160800;
+  --danger: #c4323a;
   --danger-text: #ff8a8e;
   --amber: #ffb340;
-  --life: #a3d97e;
+  --life: #8fd661;
+  --on-life: #0c1a05;
   --heal: #2e7d32;
+  --conceal: #9fc3e8;
   --radius: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  --t-tap: 120ms;
+  --t-ui: 220ms;
+  --t-scene: 480ms;
 }
 
 @layer base {
   html,
   body {
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
     margin: 0;
     padding: 0;
@@ -35,6 +42,14 @@
     overflow-x: hidden;
     /* clip no crea contenedor de scroll: sin esto position: sticky no se pega. */
     overflow-x: clip;
+  }
+
+  body {
+    background-image:
+      linear-gradient(rgb(255 122 26 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 122 26 / 0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,
@@ -57,6 +72,79 @@
     outline-offset: 2px;
   }
 }
+
+.hud-cut {
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.hud-cut-sm {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.hud-octagon {
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+/* clip-path recorta el outline: el foco de las piezas cortadas va por dentro. */
+:is(.hud-cut, .hud-cut-sm, .hud-octagon):focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -5px;
+}
+
+.hud-panel {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgb(255 122 26 / 0.07), transparent 42%), var(--surface);
+}
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--accent);
+  pointer-events: none;
+}
+.hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hud-panel::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+
+.hud-reticle {
+  background:
+    radial-gradient(circle at 50% 42%, transparent 0 30%, rgb(255 90 0 / 0.32) 30.6% 31.2%, transparent 31.8% 44%, rgb(255 90 0 / 0.2) 44.6% 45.2%, transparent 45.8%),
+    linear-gradient(rgb(255 122 26 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgb(255 122 26 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--surface);
+}
+.hud-stripes {
+  background-image: repeating-linear-gradient(-45deg, var(--accent) 0 8px, #000 8px 16px);
+}
+.scroll-strip { scrollbar-width: none; overscroll-behavior-x: contain; }
+.scroll-strip::-webkit-scrollbar { display: none; }
+
+.hud-press { transition: transform var(--t-tap) var(--ease-out), background-color var(--t-tap) linear; touch-action: manipulation; }
+.hud-press:active:not(:disabled) { transform: scale(0.96); }
+
+@keyframes hud-rise { from { opacity: 0; transform: translateY(14px); } }
+.fx-rise { animation: hud-rise var(--t-ui) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 8) * 40ms); }
+@keyframes hud-from-left { from { opacity: 0; transform: translateX(-32px); } }
+.fx-left { animation: hud-from-left var(--t-scene) var(--ease-out) both; }
+@keyframes hud-from-right { from { opacity: 0; transform: translateX(32px); } }
+.fx-right { animation: hud-from-right var(--t-scene) var(--ease-out) both; }
+@keyframes hud-pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.14); } }
+.fx-pop { display: inline-block; animation: hud-pop 280ms var(--ease-out); }
+@keyframes hud-sheet { from { opacity: 0; transform: translateY(100%); } }
+.fx-sheet { animation: hud-sheet 300ms var(--ease-out); }
+@keyframes hud-fade { from { opacity: 0; } }
+.fx-fade { animation: hud-fade var(--t-ui) linear; }
+@keyframes hud-scan { from { transform: translateY(-100%); opacity: 0.9; } to { transform: translateY(100%); opacity: 0; } }
+.fx-scan { position: relative; overflow: hidden; }
+.fx-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 60%, rgb(255 134 64 / 0.4));
+  animation: hud-scan 700ms var(--ease-out) both;
+}
+
+.hud-sheet::backdrop { background: rgb(4 2 1 / 0.78); animation: hud-fade var(--t-ui) linear; }
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -212,6 +300,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .fx-rise,
+  .fx-left,
+  .fx-right,
+  .fx-sheet { animation-name: hud-fade; animation-delay: 0ms; }
+  .fx-pop,
+  .fx-scan::after { animation: none; }
+  .fx-scan::after { opacity: 0; }
+  .hud-press:active:not(:disabled) { transform: none; }
   .animate-pulse-danger,
   .animate-card-in,
   .animate-battle-shake,

@@ -249,6 +249,15 @@ export interface RoomSnapshot {
   activeCombat: CombatRollState | null;
   lastUndo: UndoEntry | null;
   rulesVersion: RulesVersionRecord;
+  map?: RoomMapRecord | null;
+}
+
+/** El mapa se regenera igual en cada teléfono a partir de estos datos. */
+export interface RoomMapRecord {
+  seed: string;
+  players: 2 | 3 | 4;
+  density: "low" | "medium" | "high";
+  generatorVersion: number;
 }
 
 export interface BroadcastFxEvent {

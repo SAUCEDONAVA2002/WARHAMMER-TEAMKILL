@@ -177,7 +177,7 @@ export function Scorebug({
   const scoreSummary = activePlayers
     .map((p) => {
       const h = squadHealth(board.opsOf(p.id));
-      return `${p.displayName} ${scoreOf(p)} puntos de victoria, ${h.standing} de ${h.total} en pie`;
+      return `${p.displayName} ${scoreOf(p)} ${scoreOf(p) === 1 ? "punto" : "puntos"} de victoria, ${h.standing} de ${h.total} en pie`;
     })
     .join("; ");
 
@@ -384,7 +384,7 @@ export function Scorebug({
             <button
               type="button"
               onClick={onOpenPloys}
-              aria-label={`${current.commandPoints} puntos de mando. Ver ardides.`}
+              aria-label={`${current.commandPoints} ${current.commandPoints === 1 ? "punto" : "puntos"} de mando. Ver ardides.`}
               className="hud-press flex w-11 flex-col items-center justify-center gap-0.5"
             >
               <ScoreDigits value={current.commandPoints} className="text-2xl text-[var(--accent-text)]" />

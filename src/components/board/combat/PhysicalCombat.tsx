@@ -86,8 +86,8 @@ function BriefPanel({ title, brief, rerolls }: { title: string; brief: Brief; re
       <h3 className="font-sheet text-lg font-bold uppercase leading-tight text-[var(--accent-text)]">{title}</h3>
       <div className="mt-1 flex items-end justify-between gap-3">
         <p className="font-sheet shrink-0 font-bold leading-none">
-          <span className="text-[52px] leading-[0.85] tabular-nums">{brief.dice}</span>
-          <span className="ml-1 text-xl uppercase">{brief.dice === 1 ? "dado" : "dados"}</span>
+          <span className="text-[52px] leading-[0.85] tabular-nums">{brief.dice}</span>{" "}
+          <span className="text-xl uppercase">{brief.dice === 1 ? "dado" : "dados"}</span>
         </p>
         <dl className="font-sheet flex gap-4 text-right font-bold leading-none">
           {brief.facts.map(([label, value]) => (

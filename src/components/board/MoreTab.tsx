@@ -255,7 +255,7 @@ export function MoreTab({
             <Row
               icon={<ScrollText aria-hidden="true" className="h-6 w-6" />}
               label="Qué ha pasado"
-              detail={`${snapshot.logs.length} apuntes`}
+              detail={`${snapshot.logs.length} ${snapshot.logs.length === 1 ? "apunte" : "apuntes"}`}
               onClick={() => setSheet("log")}
             />
             <Row icon={<BookOpen aria-hidden="true" className="h-6 w-6" />} label="Biblioteca de facciones" onClick={onOpenLibrary} />

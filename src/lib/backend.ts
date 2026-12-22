@@ -1437,7 +1437,7 @@ export async function updateOperative(
       operative_id: op.id,
       round: room.round,
       kind: "heal",
-      summary: `${nextCustomName} curó ${healed} heridas (${remainingAfter}/${op.maxWounds}).`,
+      summary: `${nextCustomName} curó ${healed} ${healed === 1 ? "herida" : "heridas"} (${remainingAfter}/${op.maxWounds}).`,
       payload: { healed, damage: nextDamage },
     });
 

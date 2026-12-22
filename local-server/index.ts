@@ -859,7 +859,7 @@ async function handleApiRequest(
     const body = await readJsonBody<{ decision?: "approved" | "rejected" }>(req);
     const decision = body.decision;
     if (decision !== "approved" && decision !== "rejected") {
-      throw new HttpError(400, "INVALID_DECISION", "Decision invalida.");
+      throw new HttpError(400, "INVALID_DECISION", "Decisión inválida.");
     }
     await execRpcAsUser(
       db,
@@ -946,7 +946,7 @@ async function handleApiRequest(
       [
         room.id,
         player.id,
-        `${displayName} creo la sala ${code}.`,
+        `${displayName} creó la sala ${code}.`,
         JSON.stringify({ code }),
       ],
     );
@@ -1062,8 +1062,8 @@ async function handleApiRequest(
         playerRow.id,
         room.round,
         asSpectator
-          ? `${displayName} entro como espectador.`
-          : `${displayName} se unio a la sala.`,
+          ? `${displayName} entró como espectador.`
+          : `${displayName} se unió a la sala.`,
         JSON.stringify({ isSpectator: asSpectator }),
       ],
     );
@@ -1434,7 +1434,7 @@ async function handleApiRequest(
           room.id,
           body.playerId,
           room.round,
-          `${targetPlayer?.displayName ?? "Jugador"} lanzo iniciativa: ${roll}.`,
+          `${targetPlayer?.displayName ?? "Jugador"} lanzó iniciativa: ${roll}.`,
           JSON.stringify({ roll }),
         ],
       );
@@ -1674,7 +1674,7 @@ async function handleApiRequest(
           op.player_id,
           op.id,
           room.round,
-          `${nextCustomName} curó ${healed} heridas (${remainingAfter}/${op.max_wounds}).`,
+          `${nextCustomName} curó ${healed} ${healed === 1 ? "herida" : "heridas"} (${remainingAfter}/${op.max_wounds}).`,
           JSON.stringify({ healed, damage: nextDamage }),
         ],
       );

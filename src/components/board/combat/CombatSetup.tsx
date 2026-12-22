@@ -304,7 +304,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
         {step === "dice" && attacker && target && selected ? (
           <div className="flex flex-col gap-2">
             <p className="font-sheet text-center text-xl font-bold leading-tight tabular-nums">
-              {selected.weapon.atk} dados a{" "}
+              {selected.weapon.atk} {selected.weapon.atk === 1 ? "dado" : "dados"} a{" "}
               <span className={hurt ? "text-[var(--danger-text)]" : "text-[var(--accent-text)]"}>
                 {getEffectiveHit(selected.weapon.hit, hurt)}+
               </span>

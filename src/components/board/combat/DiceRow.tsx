@@ -60,7 +60,7 @@ export function DiceRow({
       <p className="font-sheet w-[74px] shrink-0 text-base font-bold uppercase leading-tight">
         {title}
         <span className="block text-[13px] text-[var(--dim)]">
-          {!allShown ? `${dice.length} dados` : kept === 1 ? "1 queda" : `${kept} quedan`}
+          {!allShown ? `${dice.length} ${dice.length === 1 ? "dado" : "dados"}` : kept === 1 ? "1 queda" : `${kept} quedan`}
         </span>
       </p>
       <ul className="flex flex-wrap gap-1">

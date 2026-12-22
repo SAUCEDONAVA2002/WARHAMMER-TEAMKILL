@@ -271,7 +271,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
         </p>
       ) : null}
 
-      <div className="combat-cta mt-auto flex flex-col gap-2 border-t border-[var(--border)] bg-[var(--bg)]!">
+      <div className="combat-cta static! mt-auto flex flex-col gap-2 border-t border-[var(--border)] bg-[var(--bg)]!">
         {mySide ? (
           <>
             <DamageCounter

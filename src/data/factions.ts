@@ -47,15 +47,6 @@ const SVG_ICONS = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C7 6 5 11 7 17L12 21L17 17C19 11 17 6 12 3Z"/><path d="M9 10L12 14L15 10"/></svg>',
 } as const;
 
-export const KASRKIN_ROSTER_LIMITS = {
-  teamSize: 10,
-  leaderId: "sargento-kasrkin",
-  repeatableIds: ["soldado-kasrkin"] as string[],
-  maxByTemplateId: {
-    "artillero-kasrkin": 4,
-  } as Record<string, number>,
-};
-
 const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
   {
     id: "sargento-vigia",
@@ -1206,7 +1197,7 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     accentColor: "#4a7796",
     iconSvg: SVG_ICONS.aquila,
     summary: "Especialistas en combates en espacios cerrados con escudos de abordaje y sopletes de fusión.",
-    teamSize: 12,
+    teamSize: 11,
   },
   {
     id: "inquisitorial-agents",
@@ -1356,7 +1347,7 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     accentColor: "#3f759c",
     iconSvg: SVG_ICONS.aquila,
     summary: "Paracaidistas de élite del Militarum Tempestus con inserción aérea y servo-torreta.",
-    teamSize: 10,
+    teamSize: 11,
   },
   {
     id: "vespid-stingwings",

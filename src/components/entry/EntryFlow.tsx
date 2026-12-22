@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronLeft } from "lucide-react";
+import { defaultSquad, squadCount, type Squad } from "../../data/rosterLimits";
 import type { OperativeSeedInput } from "../../lib/backend";
 import type { FactionData } from "../../types/game";
 import { HudButton, IconButton } from "../hud";
@@ -33,7 +34,7 @@ const STEP_NAME: Record<StepId, string> = {
 
 export interface EntryFlowProps {
   factions: FactionData[];
-  getRoster: (factionId: string) => OperativeSeedInput[];
+  getRoster: (factionId: string, squad?: Squad) => OperativeSeedInput[];
   initialRoomCode: string;
   error: EntryError | null;
   busy: boolean;
@@ -61,7 +62,7 @@ export function EntryFlow({
   onPreviewDice,
 }: EntryFlowProps) {
   const [profile, setProfile] = useState(() => loadProfile(factions));
-  const [excluded, setExcluded] = useState<ReadonlySet<number>>(new Set());
+  const [customSquad, setCustomSquad] = useState<Squad | null>(null);
   const [settings, setSettings] = useState<MatchSettings>({
     mode: "complete",
     teamFormat: "duel",
@@ -84,8 +85,8 @@ export function EntryFlow({
   const isLastStep = position === steps.length - 1;
 
   const faction = factions.find((f) => f.id === profile.factionId) ?? factions[0];
-  const roster = useMemo(() => getRoster(profile.factionId), [getRoster, profile.factionId]);
-  const included = roster.length - excluded.size;
+  const squad = useMemo(() => customSquad ?? (faction ? defaultSquad(faction) : {}), [customSquad, faction]);
+  const included = squadCount(squad);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -125,7 +126,7 @@ export function EntryFlow({
       avatarUrl: isRealPhoto(profile.avatarUrl) ? profile.avatarUrl : "",
       factionId: faction?.id ?? "",
       colorHex: profile.colorHex,
-      excludedOperatives: [...excluded],
+      squad,
     };
     if (intent === "create") onCreateRoom({ ...identity, ...settings });
     else onJoinRoom({ ...identity, code, isSpectator: spectator });
@@ -255,23 +256,17 @@ export function EntryFlow({
             onSelect={(factionId) => {
               if (factionId === profile.factionId) return;
               updateProfile({ factionId });
-              setExcluded(new Set());
+              setCustomSquad(null);
             }}
           />
         ) : null}
-        {step === "agents" ? (
+        {step === "agents" && faction ? (
           <AgentsStep
             faction={faction}
-            roster={roster}
-            excluded={excluded}
-            onToggle={(index) =>
-              setExcluded((prev) => {
-                const next = new Set(prev);
-                if (!next.delete(index)) next.add(index);
-                return next;
-              })
-            }
-            onIncludeAll={() => setExcluded(new Set())}
+            squad={squad}
+            getRoster={getRoster}
+            onChange={setCustomSquad}
+            onReset={customSquad ? () => setCustomSquad(null) : null}
           />
         ) : null}
       </main>

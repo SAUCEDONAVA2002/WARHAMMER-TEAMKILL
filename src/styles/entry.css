@@ -188,9 +188,9 @@
   pointer-events: none;
   box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
-.en-card[aria-pressed="true"]::after, .en-card[aria-checked="true"]::after { box-shadow: inset 0 0 0 3px var(--accent); }
+.en-card[data-in="true"]::after, .en-card[aria-pressed="true"]::after, .en-card[aria-checked="true"]::after { box-shadow: inset 0 0 0 3px var(--accent); }
 .en-art { transform-origin: 50% 100%; transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) linear; }
-.en-card[aria-pressed="false"] .en-art { transform: scale(0.94); }
+.en-card[data-in="false"] .en-art, .en-card[aria-pressed="false"] .en-art { transform: scale(0.94); }
 @keyframes en-flash { from { opacity: 0.55; } to { opacity: 0; } }
 .en-flash { position: absolute; inset: 0; pointer-events: none; background: var(--text); animation: en-flash 260ms linear both; }
 .en-lazy { content-visibility: auto; contain-intrinsic-size: auto 176px; }

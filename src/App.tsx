@@ -61,9 +61,7 @@ function toEntryError(err: unknown, fallback: string): EntryError {
 }
 
 function pickOperatives(input: CreateRoomInput | JoinRoomInput) {
-  return buildOperativeSeedsForFaction(input.factionId).filter(
-    (_, index) => !input.excludedOperatives.includes(index),
-  );
+  return buildOperativeSeedsForFaction(input.factionId, input.squad);
 }
 
 /** Antes de unirse la sala no es legible en Supabase: nombre y color repetidos se corrigen después. */
@@ -233,7 +231,7 @@ export function App() {
 
   const createRoom = (input: CreateRoomInput) =>
     run(async () => {
-      const { excludedOperatives: _excluded, ...room } = input;
+      const { squad: _squad, ...room } = input;
       const res = await backend.createRoom({ ...room, turnTimerSeconds: 0, operatives: pickOperatives(input) });
       enterRoom(res.snapshot, res.playerId);
     }, "No se pudo crear la sala.");

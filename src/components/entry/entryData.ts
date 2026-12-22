@@ -1,3 +1,4 @@
+import type { Squad } from "../../data/rosterLimits";
 import type { FactionData, RoomMode, TeamFormat } from "../../types/game";
 
 export interface PlayerProfileInput {
@@ -14,13 +15,13 @@ export interface MatchSettings {
 }
 
 export interface CreateRoomInput extends PlayerProfileInput, MatchSettings {
-  excludedOperatives: number[];
+  squad: Squad;
 }
 
 export interface JoinRoomInput extends PlayerProfileInput {
   code: string;
   isSpectator: boolean;
-  excludedOperatives: number[];
+  squad: Squad;
 }
 
 export interface EntryError {

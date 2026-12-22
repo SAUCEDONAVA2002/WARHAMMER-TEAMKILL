@@ -179,9 +179,9 @@ export function BalancePanel({ balance, seats, isVolkus }: BalancePanelProps) {
 }
 
 function volkusBoxes({ players }: GeneratedMap): string {
-  if (players === 2) return "Una caja de Killzone: Volkus. Nombres y letras son los de los mapas oficiales.";
-  if (players === 4) return "Dos cajas de Killzone: Volkus, una por tablero.";
-  return "Salen de dos cajas de Killzone: Volkus. Los Stronghold no se usan: tres no caben en el hexágono.";
+  return players === 4
+    ? "Dos cajas de Killzone: Volkus, una por tablero."
+    : "Una caja de Killzone: Volkus. Nombres y letras son los de los mapas oficiales.";
 }
 
 interface PieceListProps {

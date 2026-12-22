@@ -257,4 +257,8 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
     zoomBy: (factor: number) => glideTo({ ...current, zoom: current.zoom * factor }),
     turnBoard: () => {
       setChosenTurn((turn + 1) % 4);
- 
+      setView(HOME);
+    },
+    handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp },
+  };
+}

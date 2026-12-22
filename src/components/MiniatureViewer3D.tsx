@@ -170,18 +170,24 @@ function loadModel({ three, loader }: Engine, file: string): Promise<RawModel> {
 function pieceMatrix(
   three: Three,
   piece: KitPiece,
+  model: RawModel,
   models: RawModel[],
   matrices: THREE.Matrix4[],
 ): THREE.Matrix4 {
-  const parent = piece.parent ?? 0;
   const matrix = new three.Matrix4();
+  if (piece.parent !== undefined) matrix.copy(matrices[piece.parent]);
   if (piece.anchor) {
-    const anchor = models[parent]?.anchors.get(piece.anchor);
+    const anchor = models[piece.parent ?? 0].anchors.get(piece.anchor);
     if (!anchor) throw new Error(`Falta el anclaje ${piece.anchor}`);
-    matrix.copy(matrices[parent]).multiply(anchor);
+    matrix.multiply(anchor);
   }
-  const yaw = new three.Matrix4().makeRotationY(((piece.yawDeg ?? 0) * Math.PI) / 180);
-  matrix.multiply(yaw);
+  const turn = new three.Matrix4().makeRotationY(((piece.yawDeg ?? 0) * Math.PI) / 180);
+  const pivot = piece.pivot ? model.anchors.get(piece.pivot) : undefined;
+  if (pivot) {
+    matrix.multiply(pivot).multiply(turn).multiply(pivot.clone().invert());
+  } else {
+    matrix.multiply(turn);
+  }
   const scale = piece.scale ?? 1;
   return matrix.scale(new three.Vector3(scale, scale, scale));
 }
@@ -192,7 +198,6 @@ function assembleFigure(
   kit: MiniatureKit,
   models: RawModel[],
 ): { group: THREE.Group; glow: THREE.MeshStandardMaterial } {
-  const slotColors = PAINT_SLOTS.map((slot) => new three.Color(kit.colors[slot]));
   const buckets = ["polished", "matte", "glow"].map(() => ({
     position: [] as number[],
     normal: [] as number[],
@@ -209,8 +214,11 @@ function assembleFigure(
 
   kit.pieces.forEach((piece, pieceIndex) => {
     const model = models[pieceIndex];
-    const matrix = pieceMatrix(three, piece, models, matrices);
+    const matrix = pieceMatrix(three, piece, model, models, matrices);
     matrices.push(matrix);
+    const slotColors = PAINT_SLOTS.map(
+      (slot) => new three.Color(piece.colors?.[slot] ?? kit.colors[slot]),
+    );
     const normalMatrix = new three.Matrix3().getNormalMatrix(matrix);
     for (const name of piece.parts ?? model.parts.keys()) {
       const part = model.parts.get(name);
@@ -656,7 +664,6 @@ export function MiniatureViewer3D({
   operative,
   factionName,
   factionColor,
-  allegiance = "Imperium",
   portraitUrl,
   stlCatalogUrl,
   stlCatalogLabel,

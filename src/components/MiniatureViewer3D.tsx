@@ -1,7 +1,16 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
+import type * as THREE from "three";
 import { ExternalLink, Eye, EyeOff, RotateCcw } from "lucide-react";
+import {
+  type KitPiece,
+  type MiniatureKit,
+  PAINT_SLOTS,
+  type PaintSlot,
+  getMiniatureKit,
+  modelUrl,
+} from "../lib/miniatureKit";
 import type { OperativeTemplate } from "../types/game";
+import { MiniPortrait } from "./hud/MiniPortrait";
 
 export interface MiniatureViewer3DProps {
   operative: OperativeTemplate;
@@ -36,7 +45,238 @@ function radToDeg(rad: number): number {
   return clampAngleDeg((clampYawRad(rad) * 180) / Math.PI);
 }
 
-function createWarzoneBaseTexture(): THREE.CanvasTexture {
+type Three = typeof THREE;
+
+interface Engine {
+  three: Three;
+  loader: import("three/examples/jsm/loaders/GLTFLoader.js").GLTFLoader;
+}
+
+interface RawPart {
+  position: Float32Array;
+  normal: Float32Array;
+  /** Por vértice: ranura de color, oclusión, filo y un byte libre. */
+  paint: Uint8Array;
+  index: Uint16Array;
+}
+
+interface RawModel {
+  parts: Map<string, RawPart>;
+  anchors: Map<string, THREE.Matrix4>;
+}
+
+interface Stage {
+  rotate: (rad: number) => void;
+  showHolo: (visible: boolean) => void;
+  dispose: () => void;
+}
+
+interface StageOptions {
+  container: HTMLDivElement;
+  kit: MiniatureKit;
+  operative: OperativeTemplate;
+  factionColor: string;
+  portrait?: string;
+  yaw: number;
+  holo: boolean;
+  wounded: boolean;
+  incapacitated: boolean;
+  reducedMotion: boolean;
+  signal: AbortSignal;
+  onContextLost: () => void;
+}
+
+type ViewerStatus = "loading" | "ready" | "error";
+
+const STATUS_TEXT: Record<ViewerStatus, string> = {
+  loading: "Cargando miniatura",
+  ready: "Miniatura lista",
+  error: "Modelo 3D no disponible. Se muestra la foto.",
+};
+
+const FIGURE_FLOOR_Y = 0.165;
+const ENTER_MS = 480;
+const FRAME_MS = 1000 / 30;
+const POLISHED_SLOTS: ReadonlySet<PaintSlot> = new Set(["armor", "armor2", "trim", "metal"]);
+
+let enginePromise: Promise<Engine> | null = null;
+/** Datos de CPU compartidos entre aperturas. Lo que sube a la GPU es de cada visor y se libera al cerrarlo. */
+const modelCache = new Map<string, Promise<RawModel>>();
+
+function loadEngine(): Promise<Engine> {
+  enginePromise ??= Promise.all([
+    import("three"),
+    import("three/examples/jsm/loaders/GLTFLoader.js"),
+    import("three/examples/jsm/libs/meshopt_decoder.module.js"),
+  ])
+    .then(([three, { GLTFLoader }, { MeshoptDecoder }]) => {
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      return { three, loader };
+    })
+    .catch((error: unknown) => {
+      enginePromise = null;
+      throw error;
+    });
+  return enginePromise;
+}
+
+function loadModel({ three, loader }: Engine, file: string): Promise<RawModel> {
+  const cached = modelCache.get(file);
+  if (cached) return cached;
+  const pending = loader
+    .loadAsync(modelUrl(file))
+    .then(({ scene }) => {
+      scene.updateMatrixWorld(true);
+      const model: RawModel = { parts: new Map(), anchors: new Map() };
+      scene.traverse((node) => {
+        if (node instanceof three.Mesh) {
+          const geometry: THREE.BufferGeometry = node.geometry;
+          const position = geometry.getAttribute("position");
+          const normal = geometry.getAttribute("normal");
+          const paint = geometry.getAttribute("_pintura");
+          const index = geometry.getIndex();
+          if (!index) return;
+          const point = new three.Vector3();
+          const part: RawPart = {
+            position: new Float32Array(position.count * 3),
+            normal: new Float32Array(position.count * 3),
+            paint: new Uint8Array(position.count * 4),
+            index: Uint16Array.from(index.array),
+          };
+          for (let i = 0; i < position.count; i += 1) {
+            point.fromBufferAttribute(position, i).applyMatrix4(node.matrixWorld);
+            point.toArray(part.position, i * 3);
+            point.fromBufferAttribute(normal, i).toArray(part.normal, i * 3);
+            part.paint[i * 4] = paint.getX(i);
+            part.paint[i * 4 + 1] = paint.getY(i);
+            part.paint[i * 4 + 2] = paint.getZ(i);
+          }
+          model.parts.set(node.name, part);
+        } else if (node.name.startsWith("ancla_")) {
+          model.anchors.set(node.name.slice("ancla_".length), node.matrixWorld.clone());
+        }
+      });
+      return model;
+    })
+    .catch((error: unknown) => {
+      modelCache.delete(file);
+      throw error;
+    });
+  modelCache.set(file, pending);
+  return pending;
+}
+
+function pieceMatrix(
+  three: Three,
+  piece: KitPiece,
+  models: RawModel[],
+  matrices: THREE.Matrix4[],
+): THREE.Matrix4 {
+  const parent = piece.parent ?? 0;
+  const matrix = new three.Matrix4();
+  if (piece.anchor) {
+    const anchor = models[parent]?.anchors.get(piece.anchor);
+    if (!anchor) throw new Error(`Falta el anclaje ${piece.anchor}`);
+    matrix.copy(matrices[parent]).multiply(anchor);
+  }
+  const yaw = new three.Matrix4().makeRotationY(((piece.yawDeg ?? 0) * Math.PI) / 180);
+  matrix.multiply(yaw);
+  const scale = piece.scale ?? 1;
+  return matrix.scale(new three.Vector3(scale, scale, scale));
+}
+
+/** Une todas las piezas en tres mallas (pulido, mate y brillo) con el color pintado por vértice. */
+function assembleFigure(
+  three: Three,
+  kit: MiniatureKit,
+  models: RawModel[],
+): { group: THREE.Group; glow: THREE.MeshStandardMaterial } {
+  const slotColors = PAINT_SLOTS.map((slot) => new three.Color(kit.colors[slot]));
+  const buckets = ["polished", "matte", "glow"].map(() => ({
+    position: [] as number[],
+    normal: [] as number[],
+    color: [] as number[],
+    index: [] as number[],
+  }));
+  const bucketOf = PAINT_SLOTS.map((slot) =>
+    slot === "glow" ? 2 : POLISHED_SLOTS.has(slot) ? 0 : 1,
+  );
+  const matrices: THREE.Matrix4[] = [];
+  const point = new three.Vector3();
+  const color = new three.Color();
+  let floor = Number.POSITIVE_INFINITY;
+
+  kit.pieces.forEach((piece, pieceIndex) => {
+    const model = models[pieceIndex];
+    const matrix = pieceMatrix(three, piece, models, matrices);
+    matrices.push(matrix);
+    const normalMatrix = new three.Matrix3().getNormalMatrix(matrix);
+    for (const name of piece.parts ?? model.parts.keys()) {
+      const part = model.parts.get(name);
+      if (!part) throw new Error(`Falta la pieza ${name} en ${piece.file}`);
+      const count = part.position.length / 3;
+      const remap = new Uint32Array(count);
+      for (let i = 0; i < count; i += 1) {
+        const slot = part.paint[i * 4];
+        const bucket = buckets[bucketOf[slot]];
+        remap[i] = bucket.position.length / 3;
+        point.fromArray(part.position, i * 3).applyMatrix4(matrix);
+        if (pieceIndex === 0) floor = Math.min(floor, point.y);
+        bucket.position.push(point.x, point.y, point.z);
+        point.fromArray(part.normal, i * 3).applyMatrix3(normalMatrix).normalize();
+        bucket.normal.push(point.x, point.y, point.z);
+        const wash = 0.22 + 0.78 * (part.paint[i * 4 + 1] / 255);
+        const zenith = 0.9 + 0.16 * point.y;
+        const edge = (part.paint[i * 4 + 2] / 255) * 0.3;
+        color.copy(slotColors[slot]).multiplyScalar(wash * zenith);
+        bucket.color.push(
+          color.r + (slotColors[slot].r * 0.7 + 0.12) * edge,
+          color.g + (slotColors[slot].g * 0.7 + 0.12) * edge,
+          color.b + (slotColors[slot].b * 0.7 + 0.12) * edge,
+        );
+      }
+      for (let i = 0; i < part.index.length; i += 3) {
+        const a = part.index[i];
+        const bucket = buckets[bucketOf[part.paint[a * 4]]];
+        bucket.index.push(remap[a], remap[part.index[i + 1]], remap[part.index[i + 2]]);
+      }
+    }
+  });
+
+  const glow = new three.MeshStandardMaterial({
+    color: 0x000000,
+    emissive: new three.Color(kit.colors.glow),
+    emissiveIntensity: 1.3,
+    roughness: 0.3,
+  });
+  const materials = [
+    new three.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.22 }),
+    new three.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0 }),
+    glow,
+  ];
+  const group = new three.Group();
+  buckets.forEach((bucket, i) => {
+    if (bucket.index.length === 0) {
+      materials[i].dispose();
+      return;
+    }
+    const geometry = new three.BufferGeometry();
+    geometry.setAttribute("position", new three.Float32BufferAttribute(bucket.position, 3));
+    geometry.setAttribute("normal", new three.Float32BufferAttribute(bucket.normal, 3));
+    if (i !== 2) geometry.setAttribute("color", new three.Float32BufferAttribute(bucket.color, 3));
+    geometry.setIndex(bucket.index);
+    const mesh = new three.Mesh(geometry, materials[i]);
+    mesh.position.y = -floor;
+    mesh.castShadow = i !== 2;
+    mesh.receiveShadow = i !== 2;
+    group.add(mesh);
+  });
+  group.scale.setScalar(kit.scale);
+  return { group, glow };
+}
+
+function createWarzoneBaseTexture(three: Three): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement("canvas");
   canvas.width = size;
@@ -86,12 +326,13 @@ function createWarzoneBaseTexture(): THREE.CanvasTexture {
     ctx.stroke();
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  const tex = new three.CanvasTexture(canvas);
+  tex.colorSpace = three.SRGBColorSpace;
   return tex;
 }
 
 function createHoloFallbackTexture(
+  three: Three,
   codename: string,
   role: string,
   accentHex: string,
@@ -145,35 +386,270 @@ function createHoloFallbackTexture(
     ctx.fillText(role.slice(0, 24), w / 2, 246);
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  const tex = new three.CanvasTexture(canvas);
+  tex.colorSpace = three.SRGBColorSpace;
   return tex;
 }
 
-function disposeMaterialSafely(material: THREE.Material): void {
-  if (material instanceof THREE.MeshStandardMaterial) {
-    material.map?.dispose();
-    material.bumpMap?.dispose();
-    material.emissiveMap?.dispose();
-    material.roughnessMap?.dispose();
-    material.metalnessMap?.dispose();
-    material.alphaMap?.dispose();
-  } else if (material instanceof THREE.MeshBasicMaterial) {
-    material.map?.dispose();
-    material.alphaMap?.dispose();
-  }
-  material.dispose();
+function disposeScene(three: Three, scene: THREE.Scene): void {
+  scene.traverse((object) => {
+    if (!(object instanceof three.Mesh)) return;
+    object.geometry.dispose();
+    const material: THREE.Material = object.material;
+    if (
+      material instanceof three.MeshStandardMaterial ||
+      material instanceof three.MeshBasicMaterial
+    ) {
+      material.map?.dispose();
+    }
+    material.dispose();
+  });
 }
 
-function pickVisorHex(factionColor: string): number {
-  const color = new THREE.Color(factionColor || "#c93a08");
-  const hsl = { h: 0, s: 0, l: 0 };
-  color.getHSL(hsl);
-  // Warm reds/oranges get cool tactical cyan lenses; cool blues/greens get amber-orange lenses
-  if (hsl.h < 0.14 || hsl.h > 0.85) {
-    return 0x45e6ff;
+async function mountStage(options: StageOptions): Promise<Stage> {
+  const { container, kit, operative, factionColor, incapacitated, reducedMotion } = options;
+  const engine = await loadEngine();
+  const { three } = engine;
+  const models = await Promise.all(kit.pieces.map((piece) => loadModel(engine, piece.file)));
+  options.signal.throwIfAborted();
+  const figure = assembleFigure(three, kit, models);
+
+  const renderer = new three.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = three.SRGBColorSpace;
+  renderer.toneMapping = three.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.3;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = three.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  container.replaceChildren(renderer.domElement);
+
+  const scene = new three.Scene();
+  scene.add(new three.AmbientLight(0xf3ece4, 0.95));
+  const keyLight = new three.DirectionalLight(0xfff5e8, 2.4);
+  keyLight.position.set(2.8, 4.6, 3.6);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.left = -2.4;
+  keyLight.shadow.camera.right = 2.4;
+  keyLight.shadow.camera.top = 2.4;
+  keyLight.shadow.camera.bottom = -2.4;
+  keyLight.shadow.camera.far = 14;
+  keyLight.shadow.normalBias = 0.02;
+  scene.add(keyLight);
+  const rimLight = new three.DirectionalLight(new three.Color(factionColor || "#c93a08"), 1.6);
+  rimLight.position.set(-3.2, 2.5, -2.6);
+  scene.add(rimLight);
+  const fillLight = new three.DirectionalLight(0x9fb8d8, 0.8);
+  fillLight.position.set(-2.2, 1.6, 2.8);
+  scene.add(fillLight);
+
+  const ground = new three.Mesh(
+    new three.CircleGeometry(1.75, 48),
+    new three.MeshStandardMaterial({ color: 0x0b0908, roughness: 0.96, metalness: 0.05 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const turntable = new three.Group();
+  turntable.rotation.y = clampYawRad(options.yaw);
+  scene.add(turntable);
+
+  const baseScale = Math.max(0.84, Math.min(1.42, (operative.baseMm || 32) / 32));
+  const baseRadius = 0.7 * baseScale;
+  const baseRim = new three.Mesh(
+    new three.CylinderGeometry(baseRadius * 0.91, baseRadius, 0.14, 48),
+    new three.MeshStandardMaterial({ color: 0x100d0c, roughness: 0.52, metalness: 0.18 }),
+  );
+  baseRim.position.y = 0.07;
+  baseRim.castShadow = true;
+  baseRim.receiveShadow = true;
+  turntable.add(baseRim);
+  const baseTop = new three.Mesh(
+    new three.CylinderGeometry(baseRadius * 0.9, baseRadius * 0.9, 0.03, 48),
+    new three.MeshStandardMaterial({
+      map: createWarzoneBaseTexture(three),
+      roughness: 0.92,
+      metalness: 0.05,
+    }),
+  );
+  baseTop.position.y = 0.15;
+  baseTop.receiveShadow = true;
+  turntable.add(baseTop);
+
+  if (options.wounded || incapacitated) {
+    const statusRing = new three.Mesh(
+      new three.RingGeometry(baseRadius * 1.02, baseRadius * 1.1, 48),
+      new three.MeshBasicMaterial({
+        color: incapacitated ? 0xb92c32 : 0xffb340,
+        transparent: true,
+        opacity: 0.78,
+        side: three.DoubleSide,
+      }),
+    );
+    statusRing.rotation.x = -Math.PI / 2;
+    statusRing.position.y = 0.015;
+    turntable.add(statusRing);
   }
-  return 0xff8a2b;
+
+  figure.group.position.y = FIGURE_FLOOR_Y;
+  turntable.add(figure.group);
+  if (incapacitated) figure.glow.emissiveIntensity = 0.15;
+
+  const bounds = new three.Box3().setFromObject(figure.group);
+  const reach = Math.max(
+    baseRadius,
+    Math.hypot(
+      Math.max(-bounds.min.x, bounds.max.x),
+      Math.max(-bounds.min.z, bounds.max.z) * 0.6,
+    ),
+  );
+
+  const holoGroup = new three.Group();
+  holoGroup.position.set(baseRadius + 0.42, 1.08, -0.2);
+  holoGroup.rotation.y = -0.32;
+  holoGroup.visible = options.holo;
+  turntable.add(holoGroup);
+  const plaqueMaterial = new three.MeshBasicMaterial({
+    map: createHoloFallbackTexture(
+      three,
+      operative.codename || operative.name,
+      operative.role,
+      factionColor,
+    ),
+    transparent: true,
+    opacity: 0.92,
+    side: three.DoubleSide,
+  });
+  const plaque = new three.Mesh(new three.PlaneGeometry(0.68, 0.86), plaqueMaterial);
+  holoGroup.add(plaque);
+  const plaqueFrame = new three.Mesh(
+    new three.BoxGeometry(0.73, 0.91, 0.02),
+    new three.MeshBasicMaterial({ color: 0xffb340, transparent: true, opacity: 0.35 }),
+  );
+  plaqueFrame.position.z = -0.015;
+  holoGroup.add(plaqueFrame);
+  const emitter = new three.Mesh(
+    new three.CylinderGeometry(0.06, 0.08, 0.06, 14),
+    new three.MeshStandardMaterial({ color: 0x3b3f45, roughness: 0.38, metalness: 0.72 }),
+  );
+  emitter.position.y = -0.52;
+  holoGroup.add(emitter);
+
+  const camera = new three.PerspectiveCamera(34, 1, 0.1, 40);
+  const frameCamera = () => {
+    const width = Math.max(220, container.clientWidth);
+    const height = Math.max(200, container.clientHeight);
+    const tan = Math.tan((17 * Math.PI) / 180);
+    const halfHeight = Math.max(0.86, bounds.max.y / 2 + 0.12);
+    const distance = Math.max(halfHeight / tan, (reach + 0.1) / (tan * (width / height))) + 0.45;
+    camera.aspect = width / height;
+    camera.position.set(0, halfHeight + distance * 0.17, distance);
+    camera.lookAt(0, halfHeight - 0.06, 0);
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  };
+
+  let disposed = false;
+  let rafId = 0;
+  let onScreen = true;
+  let lastFrameMs = 0;
+  const startMs = performance.now();
+  const animated = !reducedMotion && !incapacitated;
+
+  const draw = (shadows: boolean) => {
+    if (disposed) return;
+    if (shadows) renderer.shadowMap.needsUpdate = true;
+    renderer.render(scene, camera);
+  };
+  const tick = (nowMs: number) => {
+    rafId = window.requestAnimationFrame(tick);
+    if (nowMs - lastFrameMs < FRAME_MS - 2) return;
+    lastFrameMs = nowMs;
+    const elapsed = nowMs - startMs;
+    const progress = Math.min(1, Math.max(0, elapsed / ENTER_MS));
+    const eased = 1 - (1 - progress) ** 3;
+    const seconds = elapsed / 1000;
+    figure.group.scale.setScalar(kit.scale * (0.9 + 0.1 * eased));
+    figure.group.rotation.y = (1 - eased) * -0.6 + Math.sin(seconds * 0.7) * 0.035 * eased;
+    figure.group.rotation.z = Math.sin(seconds * 1.1) * 0.008 * eased;
+    figure.glow.emissiveIntensity = 1.3 + Math.sin(seconds * 2.4) * 0.25;
+    draw(true);
+  };
+  const updateLoop = () => {
+    const shouldRun = animated && onScreen && !document.hidden && !disposed;
+    if (shouldRun && rafId === 0) {
+      rafId = window.requestAnimationFrame(tick);
+    } else if (!shouldRun && rafId !== 0) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  if (options.portrait?.trim()) {
+    new three.TextureLoader().setCrossOrigin("anonymous").load(options.portrait, (texture) => {
+      if (disposed) {
+        texture.dispose();
+        return;
+      }
+      texture.colorSpace = three.SRGBColorSpace;
+      plaqueMaterial.map?.dispose();
+      plaqueMaterial.map = texture;
+      const ratio = texture.image.width / texture.image.height / (0.68 / 0.86);
+      plaque.scale.set(Math.min(1, ratio), Math.min(1, 1 / ratio), 1);
+      draw(false);
+    });
+  }
+
+  const resizeObserver = new ResizeObserver(() => {
+    frameCamera();
+    draw(false);
+  });
+  resizeObserver.observe(container);
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    updateLoop();
+  });
+  visibilityObserver.observe(container);
+  document.addEventListener("visibilitychange", updateLoop);
+  const handleContextLost = (event: Event) => {
+    event.preventDefault();
+    options.onContextLost();
+  };
+  renderer.domElement.addEventListener("webglcontextlost", handleContextLost);
+
+  frameCamera();
+  draw(true);
+  updateLoop();
+
+  return {
+    rotate: (rad) => {
+      turntable.rotation.y = rad;
+      if (rafId === 0) draw(true);
+    },
+    showHolo: (visible) => {
+      holoGroup.visible = visible;
+      if (rafId === 0) draw(true);
+    },
+    dispose: () => {
+      disposed = true;
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", updateLoop);
+      renderer.domElement.removeEventListener("webglcontextlost", handleContextLost);
+      disposeScene(three, scene);
+      keyLight.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
+    },
+  };
 }
 
 export function MiniatureViewer3D({
@@ -191,20 +667,16 @@ export function MiniatureViewer3D({
 }: MiniatureViewer3DProps) {
   const sliderId = useId();
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const miniatureGroupRef = useRef<THREE.Group | null>(null);
-  const holoMeshRef = useRef<THREE.Group | null>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const sceneRef = useRef<THREE.Scene | null>(null);
-  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-
-  const yawRef = useRef<number>(0);
+  const stageRef = useRef<Stage | null>(null);
+  const yawRef = useRef(0);
   const dragActiveRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartYawRef = useRef(0);
 
   const [angleDeg, setAngleDeg] = useState(0);
   const [showHolo, setShowHolo] = useState(showHoloPortraitDefault);
-  const [webglError, setWebglError] = useState(false);
+  const [status, setStatus] = useState<ViewerStatus>("loading");
+  const showHoloRef = useRef(showHolo);
 
   const effectivePortrait = portraitUrl ?? operative.portraitUrl;
 
@@ -213,616 +685,69 @@ export function MiniatureViewer3D({
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
 
-  const archetype = useMemo(() => {
-    const hintText = [
-      operative.model3dHint ?? "",
-      operative.role,
-      operative.name,
-      ...operative.keywords,
-      ...operative.weapons.map((w) => `${w.name} ${w.rules.join(" ")}`),
-    ].join(" ");
-
-    const primaryWeapon = operative.weapons[0];
-    const hasShield =
-      /escudo|shield/i.test(hintText) ||
-      operative.rules.some((r) => /escudo|shield/i.test(r.name));
-
-    return {
-      isHeavy:
-        operative.baseMm >= 40 ||
-        /heavy|pesad|gravis|terminator|custod|breacher|ogryn|meganob|destroyer/i.test(
-          hintText,
-        ),
-      isSniper:
-        /sniper|francotirador|eliminator|recon|scout|stealth|camo|ranger/i.test(
-          hintText,
-        ),
-      isLeader:
-        /lider|leader|sargento|sergeant|captain|justicar|nob|exarch|sybarite|alpha|princeps/i.test(
-          hintText,
-        ),
-      isPsyker: /psyker|psiquic|sorcerer|hechicero|warlock|weirdboy/i.test(hintText),
-      isMedic: /medic|medico|apothecary|chirurgeon|hospitaller/i.test(hintText),
-      isMelee: primaryWeapon?.kind === "melee" || hasShield,
-      hasShield,
-      isPlasmaOrMelta:
-        /plasma|melta|fusion|sobrecalentamiento|hot|ion|warp/i.test(hintText),
-    };
-  }, [operative]);
+  const kit = useMemo(() => getMiniatureKit(operative), [operative]);
 
   const syncMiniRotation = (rad: number) => {
     const clamped = clampYawRad(rad);
     yawRef.current = clamped;
     setAngleDeg(radToDeg(clamped));
-    if (miniatureGroupRef.current) {
-      // Strict Y-axis-only rotation: X and Z are permanently locked to 0
-      miniatureGroupRef.current.rotation.set(0, clamped, 0);
-    }
-    if (rendererRef.current && sceneRef.current && cameraRef.current) {
-      rendererRef.current.render(sceneRef.current, cameraRef.current);
-    }
+    stageRef.current?.rotate(clamped);
   };
 
   useEffect(() => {
-    if (holoMeshRef.current) {
-      holoMeshRef.current.visible = showHolo;
-    }
-    if (rendererRef.current && sceneRef.current && cameraRef.current) {
-      rendererRef.current.render(sceneRef.current, cameraRef.current);
-    }
+    showHoloRef.current = showHolo;
+    stageRef.current?.showHolo(showHolo);
   }, [showHolo]);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    setWebglError(false);
-
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      });
-    } catch {
-      setWebglError(true);
-      return;
-    }
-
-    const width = Math.max(220, container.clientWidth);
-    const height = Math.max(200, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    container.innerHTML = "";
-    container.appendChild(renderer.domElement);
-    rendererRef.current = renderer;
-
-    const scene = new THREE.Scene();
-    sceneRef.current = scene;
-
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 30);
-    camera.position.set(0, 1.82, 4.35);
-    camera.lookAt(0, 1.0, 0);
-    cameraRef.current = camera;
-
-    // Grimdark studio lighting
-    const ambient = new THREE.AmbientLight(0xf3ece4, 0.72);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.0);
-    keyLight.position.set(2.8, 4.6, 3.6);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
-    keyLight.shadow.bias = -0.0005;
-    scene.add(keyLight);
-
-    const rimColor = new THREE.Color(factionColor || "#c93a08");
-    const rimLight = new THREE.DirectionalLight(rimColor, 1.15);
-    rimLight.position.set(-3.2, 2.5, -2.6);
-    scene.add(rimLight);
-
-    const fillLight = new THREE.DirectionalLight(0x9fb8d8, 0.55);
-    fillLight.position.set(-2.2, 1.6, 2.8);
-    scene.add(fillLight);
-
-    // Subtle tabletop plinth shadow catcher
-    const stageGeo = new THREE.CircleGeometry(1.75, 48);
-    const stageMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0908,
-      roughness: 0.96,
-      metalness: 0.05,
-    });
-    const stageMesh = new THREE.Mesh(stageGeo, stageMat);
-    stageMesh.rotation.x = -Math.PI / 2;
-    stageMesh.receiveShadow = true;
-    scene.add(stageMesh);
-
-    // Root turntable group (strictly Y-axis rotation only)
-    const miniGroup = new THREE.Group();
-    miniGroup.rotation.set(0, clampYawRad(yawRef.current), 0);
-    scene.add(miniGroup);
-    miniatureGroupRef.current = miniGroup;
-
-    // Materials
-    const primaryColor = new THREE.Color(factionColor || "#c93a08");
-    const shadedArmorColor = primaryColor.clone().multiplyScalar(0.58);
-    const trimHex =
-      allegiance === "Imperium"
-        ? 0xc89a3c
-        : allegiance === "Caos"
-          ? 0xb57438
-          : 0x9aa6b2;
-    const visorHex = pickVisorHex(factionColor);
-
-    const armorMat = new THREE.MeshStandardMaterial({
-      color: primaryColor,
-      roughness: 0.42,
-      metalness: 0.28,
-    });
-    const armorShadeMat = new THREE.MeshStandardMaterial({
-      color: shadedArmorColor,
-      roughness: 0.5,
-      metalness: 0.24,
-    });
-    const trimMat = new THREE.MeshStandardMaterial({
-      color: trimHex,
-      roughness: 0.3,
-      metalness: 0.78,
-    });
-    const gunmetalMat = new THREE.MeshStandardMaterial({
-      color: 0x3b3f45,
-      roughness: 0.38,
-      metalness: 0.72,
-    });
-    const jointMat = new THREE.MeshStandardMaterial({
-      color: 0x1e1b19,
-      roughness: 0.78,
-      metalness: 0.2,
-    });
-    const leatherMat = new THREE.MeshStandardMaterial({
-      color: 0x35251a,
-      roughness: 0.82,
-      metalness: 0.06,
-    });
-    const visorMat = new THREE.MeshStandardMaterial({
-      color: visorHex,
-      emissive: visorHex,
-      emissiveIntensity: incapacitated ? 0.15 : 1.45,
-      roughness: 0.18,
-      metalness: 0.1,
-    });
-    const energyMat = new THREE.MeshStandardMaterial({
-      color: 0x4ae8ff,
-      emissive: 0x22b8e6,
-      emissiveIntensity: 1.25,
-      roughness: 0.2,
-      metalness: 0.15,
-    });
-
-    // 1. Tactical Circular Base (28mm / 32mm / 40mm proportional)
-    const baseMm = operative.baseMm || 32;
-    const baseScale = Math.max(0.84, Math.min(1.42, baseMm / 32));
-    const baseRadius = 0.7 * baseScale;
-
-    const rimGeo = new THREE.CylinderGeometry(baseRadius * 0.91, baseRadius, 0.14, 48);
-    const rimMat = new THREE.MeshStandardMaterial({
-      color: 0x100d0c,
-      roughness: 0.52,
-      metalness: 0.18,
-    });
-    const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-    rimMesh.position.y = 0.07;
-    rimMesh.castShadow = true;
-    rimMesh.receiveShadow = true;
-    miniGroup.add(rimMesh);
-
-    const baseTopTex = createWarzoneBaseTexture();
-    const baseTopGeo = new THREE.CylinderGeometry(
-      baseRadius * 0.9,
-      baseRadius * 0.9,
-      0.03,
-      48,
-    );
-    const baseTopMat = new THREE.MeshStandardMaterial({
-      map: baseTopTex,
-      roughness: 0.92,
-      metalness: 0.05,
-    });
-    const baseTopMesh = new THREE.Mesh(baseTopGeo, baseTopMat);
-    baseTopMesh.position.y = 0.15;
-    baseTopMesh.receiveShadow = true;
-    miniGroup.add(baseTopMesh);
-
-    if (wounded || incapacitated) {
-      const statusRingGeo = new THREE.RingGeometry(
-        baseRadius * 1.02,
-        baseRadius * 1.1,
-        48,
-      );
-      const statusRingMat = new THREE.MeshBasicMaterial({
-        color: incapacitated ? 0xb92c32 : 0xffb340,
-        transparent: true,
-        opacity: 0.78,
-        side: THREE.DoubleSide,
-      });
-      const statusRing = new THREE.Mesh(statusRingGeo, statusRingMat);
-      statusRing.rotation.x = -Math.PI / 2;
-      statusRing.position.y = 0.015;
-      miniGroup.add(statusRing);
-    }
-
-    // Tactical concrete rubble chunk on base
-    const rubbleGeo = new THREE.BoxGeometry(0.24 * baseScale, 0.09, 0.18 * baseScale);
-    const rubbleMat = new THREE.MeshStandardMaterial({
-      color: 0x4b433b,
-      roughness: 0.95,
-      metalness: 0.04,
-    });
-    const rubbleMesh = new THREE.Mesh(rubbleGeo, rubbleMat);
-    rubbleMesh.position.set(-0.26 * baseScale, 0.19, 0.18 * baseScale);
-    rubbleMesh.rotation.y = 0.35;
-    rubbleMesh.castShadow = true;
-    miniGroup.add(rubbleMesh);
-
-    // Spent brass casing bits
-    const casingGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.06, 10);
-    const casing1 = new THREE.Mesh(casingGeo, trimMat);
-    casing1.rotation.z = Math.PI / 2;
-    casing1.rotation.y = 0.6;
-    casing1.position.set(0.28 * baseScale, 0.18, 0.24 * baseScale);
-    miniGroup.add(casing1);
-
-    // 2. Miniature Sculpted Body
-    const bulk = archetype.isHeavy ? 1.18 : archetype.isSniper ? 0.92 : 1.0;
-    const figureGroup = new THREE.Group();
-    figureGroup.position.y = 0.16;
-    miniGroup.add(figureGroup);
-
-    const addPart = (
-      geo: THREE.BufferGeometry,
-      mat: THREE.Material,
-      x: number,
-      y: number,
-      z: number,
-      rx = 0,
-      ry = 0,
-      rz = 0,
-    ): THREE.Mesh => {
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(x, y, z);
-      mesh.rotation.set(rx, ry, rz);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      figureGroup.add(mesh);
-      return mesh;
-    };
-
-    // Boots & Greaves
-    for (const side of [-1, 1] as const) {
-      const lx = side * 0.17 * bulk;
-      const lz = side === -1 ? 0.04 : -0.03;
-      addPart(new THREE.BoxGeometry(0.16 * bulk, 0.11, 0.25), armorShadeMat, lx, 0.055, lz + 0.03);
-      addPart(new THREE.CylinderGeometry(0.085 * bulk, 0.105 * bulk, 0.34, 16), armorMat, lx, 0.27, lz);
-      addPart(new THREE.SphereGeometry(0.08 * bulk, 14, 12), trimMat, lx, 0.44, lz + 0.05);
-      addPart(new THREE.CylinderGeometry(0.095 * bulk, 0.082 * bulk, 0.24, 16), armorShadeMat, lx, 0.56, lz);
-    }
-
-    // Pelvis & Utility Belt
-    addPart(new THREE.BoxGeometry(0.42 * bulk, 0.15, 0.24 * bulk), jointMat, 0, 0.72, 0);
-    addPart(new THREE.BoxGeometry(0.45 * bulk, 0.075, 0.27 * bulk), leatherMat, 0, 0.81, 0);
-    addPart(new THREE.BoxGeometry(0.11, 0.08, 0.04), trimMat, 0, 0.81, 0.14 * bulk);
-    addPart(new THREE.BoxGeometry(0.09, 0.1, 0.07), leatherMat, -0.22 * bulk, 0.79, 0.05);
-    addPart(new THREE.BoxGeometry(0.09, 0.1, 0.07), leatherMat, 0.22 * bulk, 0.79, 0.05);
-
-    // Armored Torso & Chestplate
-    addPart(new THREE.BoxGeometry(0.42 * bulk, 0.24, 0.26 * bulk), jointMat, 0, 0.94, 0);
-    addPart(new THREE.BoxGeometry(0.52 * bulk, 0.3, 0.32 * bulk), armorMat, 0, 1.15, 0.01);
-    // Gorget / Collar guard
-    addPart(new THREE.CylinderGeometry(0.18 * bulk, 0.21 * bulk, 0.08, 18), trimMat, 0, 1.31, 0.01);
-    // Chest emblem V-chevron
-    addPart(new THREE.BoxGeometry(0.14 * bulk, 0.032, 0.04), trimMat, -0.07 * bulk, 1.18, 0.17 * bulk, 0, 0, -0.34);
-    addPart(new THREE.BoxGeometry(0.14 * bulk, 0.032, 0.04), trimMat, 0.07 * bulk, 1.18, 0.17 * bulk, 0, 0, 0.34);
-
-    // Dorsal Power Pack / Cloak
-    addPart(new THREE.BoxGeometry(0.36 * bulk, 0.34, 0.18), armorShadeMat, 0, 1.16, -0.22 * bulk);
-    for (const side of [-1, 1] as const) {
-      addPart(
-        new THREE.CylinderGeometry(0.055, 0.045, 0.18, 14),
-        gunmetalMat,
-        side * 0.21 * bulk,
-        1.32,
-        -0.25 * bulk,
-        -0.35,
-        0,
-        side * -0.4,
-      );
-    }
-    if (archetype.isSniper) {
-      addPart(
-        new THREE.CylinderGeometry(0.24 * bulk, 0.38 * bulk, 0.92, 16, 1, true, Math.PI * 0.65, Math.PI * 0.7),
-        leatherMat,
-        0,
-        0.84,
-        -0.26 * bulk,
-        0.16,
-      );
-    }
-
-    // Layered Curved Pauldrons (Hombreras)
-    for (const side of [-1, 1] as const) {
-      const px = side * 0.36 * bulk;
-      addPart(
-        new THREE.SphereGeometry(0.18 * bulk, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.62),
-        archetype.isMedic && side === 1 ? trimMat : armorMat,
-        px,
-        1.25,
-        0,
-        0,
-        0,
-        side * -0.42,
-      );
-      addPart(
-        new THREE.TorusGeometry(0.16 * bulk, 0.025 * bulk, 10, 22, Math.PI * 1.15),
-        trimMat,
-        px,
-        1.21,
-        0,
-        Math.PI / 2,
-        side * 0.4,
-        side * -0.2,
-      );
-    }
-
-    // Helmet with glowing tactical visor
-    addPart(new THREE.SphereGeometry(0.155, 20, 16), armorMat, 0, 1.48, 0.02);
-    addPart(new THREE.BoxGeometry(0.22, 0.12, 0.17), armorShadeMat, 0, 1.41, 0.06);
-    addPart(new THREE.BoxGeometry(0.05, 0.08, 0.22), trimMat, 0, 1.59, 0.02);
-    // Respirator grille
-    addPart(new THREE.CylinderGeometry(0.045, 0.055, 0.07, 12), gunmetalMat, 0, 1.39, 0.145, Math.PI / 2);
-    // Glowing Visor Eyes
-    const visorMesh = addPart(
-      new THREE.BoxGeometry(0.17, 0.036, 0.04),
-      visorMat,
-      0,
-      1.47,
-      0.158,
-    );
-
-    // Leader crest / iron halo
-    if (archetype.isLeader) {
-      addPart(
-        new THREE.TorusGeometry(0.21, 0.018, 8, 24, Math.PI * 1.35),
-        trimMat,
-        0,
-        1.56,
-        -0.06,
-        0,
-        0,
-        -Math.PI * 0.175,
-      );
-      addPart(new THREE.BoxGeometry(0.04, 0.18, 0.28), trimMat, 0, 1.67, -0.02, -0.15);
-    }
-
-    // Arms & Tactical Weaponry
-    if (archetype.isMelee) {
-      // Right arm + Power Sword / Chainsword
-      addPart(new THREE.CylinderGeometry(0.065 * bulk, 0.06 * bulk, 0.34, 14), armorMat, -0.34 * bulk, 1.07, 0.12, -0.75, 0, 0.15);
-      addPart(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 10), leatherMat, -0.36 * bulk, 0.98, 0.26, 0.4, 0, 0);
-      addPart(new THREE.BoxGeometry(0.12, 0.032, 0.04), trimMat, -0.36 * bulk, 1.05, 0.31, 0.4, 0, 0);
-      addPart(new THREE.BoxGeometry(0.035, 0.66, 0.075), energyMat, -0.36 * bulk, 1.34, 0.42, 0.4, 0, 0);
-
-      // Left arm + Storm Shield or Bolt Pistol
-      addPart(new THREE.CylinderGeometry(0.065 * bulk, 0.06 * bulk, 0.32, 14), armorMat, 0.35 * bulk, 1.08, 0.14, -0.55, 0, -0.2);
-      if (archetype.hasShield) {
-        addPart(new THREE.BoxGeometry(0.38, 0.56, 0.05), armorMat, 0.41 * bulk, 1.05, 0.31, 0, -0.45, 0);
-        addPart(new THREE.BoxGeometry(0.41, 0.59, 0.03), trimMat, 0.41 * bulk, 1.05, 0.295, 0, -0.45, 0);
-        addPart(new THREE.BoxGeometry(0.08, 0.32, 0.07), trimMat, 0.41 * bulk, 1.05, 0.32, 0, -0.45, 0);
-      } else {
-        addPart(new THREE.BoxGeometry(0.08, 0.12, 0.24), gunmetalMat, 0.38 * bulk, 1.04, 0.34, 0.15, -0.15, 0);
-      }
-    } else {
-      // Ranged aiming pose
-      addPart(new THREE.CylinderGeometry(0.065 * bulk, 0.06 * bulk, 0.34, 14), armorMat, -0.32 * bulk, 1.08, 0.14, -0.95, 0.35, 0);
-      addPart(new THREE.CylinderGeometry(0.065 * bulk, 0.06 * bulk, 0.34, 14), armorMat, 0.31 * bulk, 1.07, 0.15, -0.88, -0.45, 0);
-
-      // Main rifle / bolter / plasma / sniper
-      const barrelLen = archetype.isSniper ? 0.88 : 0.48;
-      addPart(new THREE.BoxGeometry(0.1, 0.14, 0.38), gunmetalMat, 0.02, 1.07, 0.34, 0, -0.1, 0);
-      addPart(new THREE.BoxGeometry(0.065, 0.15, 0.09), trimMat, 0.03, 0.96, 0.37, 0.15, -0.1, 0);
-      addPart(
-        new THREE.CylinderGeometry(0.028, 0.032, barrelLen, 14),
-        gunmetalMat,
-        0.0,
-        1.09,
-        0.38 + barrelLen * 0.42,
-        Math.PI / 2,
-        0,
-        0.1,
-      );
-      // Scope
-      addPart(
-        new THREE.CylinderGeometry(0.024, 0.024, 0.22, 12),
-        trimMat,
-        0.02,
-        1.17,
-        0.36,
-        Math.PI / 2,
-        0,
-        0.1,
-      );
-
-      if (archetype.isPlasmaOrMelta) {
-        addPart(
-          new THREE.BoxGeometry(0.082, 0.06, 0.2),
-          energyMat,
-          0.02,
-          1.13,
-          0.39,
-          0,
-          -0.1,
-          0,
-        );
-      }
-
-      if (archetype.isPsyker) {
-        // Off-hand psychic force staff
-        addPart(new THREE.CylinderGeometry(0.022, 0.022, 1.55, 12), trimMat, 0.46 * bulk, 0.85, 0.14);
-        addPart(new THREE.SphereGeometry(0.085, 16, 14), energyMat, 0.46 * bulk, 1.66, 0.14);
-      }
-    }
-
-    // 3. Optional Holographic Portrait Plaque inside the 3D scene
-    const holoGroup = new THREE.Group();
-    holoGroup.position.set(baseRadius + 0.42, 1.08, -0.2);
-    holoGroup.rotation.set(0, -0.32, 0);
-    holoGroup.visible = showHolo;
-    miniGroup.add(holoGroup);
-    holoMeshRef.current = holoGroup;
-
-    const fallbackTex = createHoloFallbackTexture(
-      operative.codename || operative.name,
-      operative.role,
+    const controller = new AbortController();
+    let stage: Stage | null = null;
+    setStatus("loading");
+    mountStage({
+      container,
+      kit,
+      operative,
       factionColor,
-    );
-
-    const plaqueGeo = new THREE.PlaneGeometry(0.68, 0.86);
-    const plaqueMat = new THREE.MeshBasicMaterial({
-      map: fallbackTex,
-      transparent: true,
-      opacity: 0.92,
-      side: THREE.DoubleSide,
-    });
-    const plaqueMesh = new THREE.Mesh(plaqueGeo, plaqueMat);
-    holoGroup.add(plaqueMesh);
-
-    const frameGeo = new THREE.BoxGeometry(0.73, 0.91, 0.02);
-    const frameMat = new THREE.MeshBasicMaterial({
-      color: 0xffb340,
-      transparent: true,
-      opacity: 0.35,
-    });
-    const frameMesh = new THREE.Mesh(frameGeo, frameMat);
-    frameMesh.position.z = -0.015;
-    holoGroup.add(frameMesh);
-
-    // Holo emitter projector pod on the plinth
-    const emitterGeo = new THREE.CylinderGeometry(0.06, 0.08, 0.06, 14);
-    const emitterMesh = new THREE.Mesh(emitterGeo, gunmetalMat);
-    emitterMesh.position.set(0, -0.52, 0);
-    holoGroup.add(emitterMesh);
-
-    let portraitTexLoaded: THREE.Texture | null = null;
-    let disposed = false;
-
-    if (effectivePortrait && effectivePortrait.trim().length > 0) {
-      const loader = new THREE.TextureLoader();
-      loader.setCrossOrigin("anonymous");
-      loader.load(
-        effectivePortrait,
-        (tex) => {
-          if (disposed) {
-            tex.dispose();
-            return;
-          }
-          tex.colorSpace = THREE.SRGBColorSpace;
-          portraitTexLoaded = tex;
-          plaqueMat.map = tex;
-          plaqueMat.needsUpdate = true;
-          renderer.render(scene, camera);
-        },
-        undefined,
-        () => {
-          // Keep clean procedural codename plaque if external portrait fails
-        },
-      );
-    }
-
-    renderer.render(scene, camera);
-
-    // Subtle visor glow pulse (NO rotation on X/Y/Z!) when reduced motion is off
-    let rafId = 0;
-    const startMs = performance.now();
-    if (!prefersReducedMotion && !incapacitated) {
-      const tick = (nowMs: number) => {
-        if (disposed) return;
-        const sec = (nowMs - startMs) / 1000;
-        visorMat.emissiveIntensity = 1.25 + Math.sin(sec * 2.4) * 0.25;
-        energyMat.emissiveIntensity = 1.1 + Math.cos(sec * 2.1) * 0.22;
-        if (miniatureGroupRef.current) {
-          miniatureGroupRef.current.rotation.set(0, clampYawRad(yawRef.current), 0);
+      portrait: effectivePortrait,
+      yaw: yawRef.current,
+      holo: showHoloRef.current,
+      wounded,
+      incapacitated,
+      reducedMotion: prefersReducedMotion,
+      signal: controller.signal,
+      onContextLost: () => setStatus("error"),
+    })
+      .then((mounted) => {
+        if (controller.signal.aborted) {
+          mounted.dispose();
+          return;
         }
-        renderer.render(scene, camera);
-        rafId = window.requestAnimationFrame(tick);
-      };
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    const resizeObserver = new ResizeObserver((entries) => {
-      if (disposed) return;
-      const entry = entries[0];
-      if (!entry) return;
-      const w = Math.max(220, Math.floor(entry.contentRect.width));
-      const h = Math.max(200, Math.floor(entry.contentRect.height));
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      renderer.render(scene, camera);
-    });
-    resizeObserver.observe(container);
-
-    // Keep reference check clean
-    void visorMesh;
+        stage = mounted;
+        stageRef.current = mounted;
+        mounted.rotate(yawRef.current);
+        mounted.showHolo(showHoloRef.current);
+        setStatus("ready");
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.warn("Visor 3D no disponible", error);
+        setStatus("error");
+      });
 
     return () => {
-      disposed = true;
-      if (rafId !== 0) {
-        window.cancelAnimationFrame(rafId);
-      }
-      resizeObserver.disconnect();
-
-      portraitTexLoaded?.dispose();
-      fallbackTex.dispose();
-      baseTopTex.dispose();
-
-      scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          obj.geometry.dispose();
-          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          for (const mat of mats) {
-            disposeMaterialSafely(mat);
-          }
-        }
-      });
-
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
-
-      miniatureGroupRef.current = null;
-      holoMeshRef.current = null;
-      rendererRef.current = null;
-      sceneRef.current = null;
-      cameraRef.current = null;
+      controller.abort();
+      stage?.dispose();
+      stageRef.current = null;
     };
   }, [
-    allegiance,
-    archetype,
     effectivePortrait,
     factionColor,
     incapacitated,
-    operative.baseMm,
-    operative.codename,
-    operative.name,
-    operative.role,
+    kit,
+    operative,
     prefersReducedMotion,
     wounded,
   ]);
@@ -936,16 +861,29 @@ export function MiniatureViewer3D({
       >
         <div ref={containerRef} className="h-full w-full" aria-hidden="true" />
 
-        {webglError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
-            <span className="text-sm font-semibold text-[var(--text)]">
-              {operative.name}
-            </span>
-            <span className="text-xs text-[var(--dim)]">
-              Visor WebGL no disponible en este navegador.
-            </span>
-          </div>
-        )}
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-[var(--t-ui)]"
+          style={{ opacity: status === "ready" ? 0 : 1 }}
+          aria-hidden={status === "ready"}
+        >
+          <MiniPortrait
+            src={effectivePortrait}
+            alt={status === "ready" ? "" : `Foto de ${operative.name}`}
+            eager
+            fallback={<span className="text-sm font-semibold text-[var(--text)]">{operative.name}</span>}
+            className="h-full w-full"
+          />
+        </div>
+        <p
+          role="status"
+          className={
+            status === "ready"
+              ? "sr-only"
+              : "pointer-events-none absolute left-3 top-2 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs font-semibold text-[var(--text)]"
+          }
+        >
+          {STATUS_TEXT[status]}
+        </p>
 
         <div
           className="pointer-events-none absolute bottom-2 left-3 rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums"

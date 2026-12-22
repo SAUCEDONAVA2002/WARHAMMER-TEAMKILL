@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { openOwnSurface, openSharedSurface, type DiceSurface } from "./diceSurface";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { CombatRollState, DiceDieResult } from "../types/game";
 
-export type DiceTheme = "bone" | "orange" | "green" | "purple";
+export type DiceTheme = "bone" | "orange" | "green" | "purple" | "blue" | "red" | "amber";
 
 export interface DiceThemeMeta {
   id: DiceTheme;
@@ -41,6 +42,9 @@ export const DICE_THEME_ORDER: readonly DiceTheme[] = [
   "orange",
   "green",
   "purple",
+  "blue",
+  "red",
+  "amber",
 ];
 
 const DICE_THEME_PALETTES: Record<DiceTheme, DiceThemePalette> = {
@@ -152,34 +156,90 @@ const DICE_THEME_PALETTES: Record<DiceTheme, DiceThemePalette> = {
     skullTeethHex: "#f8f2ff",
     skullCheekRgba: "rgba(56, 22, 98, 0.45)",
   },
+  blue: {
+    id: "blue",
+    label: "Azul Cobalto",
+    swatchHex: "#2f80ed",
+    accentHex: "#8fc1ff",
+    bodyCenterHex: "#3f8df2",
+    bodyMidHex: "#2a72d4",
+    bodyEdgeHex: "#123f82",
+    trimStrokeRgba: "rgba(8, 26, 62, 0.46)",
+    trimHighlightRgba: "rgba(196, 222, 255, 0.26)",
+    fleckDarkRgba: "rgba(8, 26, 62, 0.15)",
+    fleckLightRgba: "rgba(196, 222, 255, 0.13)",
+    pipFillHex: "#f3f8ff",
+    pipInnerShadowRgba: "rgba(8, 26, 62, 0.74)",
+    pipDepthGradientTopRgba: "rgba(8, 26, 62, 0.36)",
+    pipRimHighlightRgba: "rgba(196, 222, 255, 0.4)",
+    pipOutlineRgba: "rgba(8, 26, 62, 0.82)",
+    skullRingOuterHex: "#f0c869",
+    skullRingInnerHex: "#f3f8ff",
+    skullGradTopHex: "#f3f8ff",
+    skullGradMidHex: "#ebd392",
+    skullGradBotHex: "#ae8230",
+    skullOutlineHex: "#123f82",
+    skullEyeGlowHex: "#ffb340",
+    skullTeethHex: "#f3f8ff",
+    skullCheekRgba: "rgba(8, 26, 62, 0.44)",
+  },
+  red: {
+    id: "red",
+    label: "Rojo Carmesí",
+    swatchHex: "#b92c32",
+    accentHex: "#ff8a8e",
+    bodyCenterHex: "#cc3a40",
+    bodyMidHex: "#ab272d",
+    bodyEdgeHex: "#5f1015",
+    trimStrokeRgba: "rgba(44, 6, 9, 0.46)",
+    trimHighlightRgba: "rgba(255, 200, 200, 0.26)",
+    fleckDarkRgba: "rgba(44, 6, 9, 0.15)",
+    fleckLightRgba: "rgba(255, 200, 200, 0.13)",
+    pipFillHex: "#fff4f0",
+    pipInnerShadowRgba: "rgba(44, 6, 9, 0.74)",
+    pipDepthGradientTopRgba: "rgba(44, 6, 9, 0.36)",
+    pipRimHighlightRgba: "rgba(255, 200, 200, 0.4)",
+    pipOutlineRgba: "rgba(44, 6, 9, 0.82)",
+    skullRingOuterHex: "#ffd875",
+    skullRingInnerHex: "#fff4f0",
+    skullGradTopHex: "#fff4f0",
+    skullGradMidHex: "#ebd392",
+    skullGradBotHex: "#ae8230",
+    skullOutlineHex: "#5f1015",
+    skullEyeGlowHex: "#ffb340",
+    skullTeethHex: "#fff4f0",
+    skullCheekRgba: "rgba(44, 6, 9, 0.44)",
+  },
+  amber: {
+    id: "amber",
+    label: "Ámbar",
+    swatchHex: "#d9822b",
+    accentHex: "#ffc27a",
+    bodyCenterHex: "#ee9a40",
+    bodyMidHex: "#d47d26",
+    bodyEdgeHex: "#85480c",
+    trimStrokeRgba: "rgba(56, 28, 4, 0.46)",
+    trimHighlightRgba: "rgba(255, 226, 184, 0.26)",
+    fleckDarkRgba: "rgba(56, 28, 4, 0.15)",
+    fleckLightRgba: "rgba(255, 226, 184, 0.13)",
+    pipFillHex: "#fffaf0",
+    pipInnerShadowRgba: "rgba(56, 28, 4, 0.74)",
+    pipDepthGradientTopRgba: "rgba(56, 28, 4, 0.36)",
+    pipRimHighlightRgba: "rgba(255, 226, 184, 0.4)",
+    pipOutlineRgba: "rgba(56, 28, 4, 0.82)",
+    skullRingOuterHex: "#fff1c9",
+    skullRingInnerHex: "#fffaf0",
+    skullGradTopHex: "#fffaf0",
+    skullGradMidHex: "#ebd392",
+    skullGradBotHex: "#ae8230",
+    skullOutlineHex: "#85480c",
+    skullEyeGlowHex: "#ff5a3a",
+    skullTeethHex: "#fffaf0",
+    skullCheekRgba: "rgba(56, 28, 4, 0.44)",
+  },
 };
 
-export const DICE_THEMES: Record<DiceTheme, DiceThemeMeta> = {
-  bone: {
-    id: "bone",
-    label: DICE_THEME_PALETTES.bone.label,
-    swatchHex: DICE_THEME_PALETTES.bone.swatchHex,
-    accentHex: DICE_THEME_PALETTES.bone.accentHex,
-  },
-  orange: {
-    id: "orange",
-    label: DICE_THEME_PALETTES.orange.label,
-    swatchHex: DICE_THEME_PALETTES.orange.swatchHex,
-    accentHex: DICE_THEME_PALETTES.orange.accentHex,
-  },
-  green: {
-    id: "green",
-    label: DICE_THEME_PALETTES.green.label,
-    swatchHex: DICE_THEME_PALETTES.green.swatchHex,
-    accentHex: DICE_THEME_PALETTES.green.accentHex,
-  },
-  purple: {
-    id: "purple",
-    label: DICE_THEME_PALETTES.purple.label,
-    swatchHex: DICE_THEME_PALETTES.purple.swatchHex,
-    accentHex: DICE_THEME_PALETTES.purple.accentHex,
-  },
-};
+export const DICE_THEMES: Readonly<Record<DiceTheme, DiceThemeMeta>> = DICE_THEME_PALETTES;
 
 export function slotToDiceTheme(slot?: number | null): DiceTheme {
   if (typeof slot !== "number" || !Number.isFinite(slot)) return "bone";
@@ -216,8 +276,11 @@ export function colorHexToDiceTheme(colorHex?: string | null): DiceTheme | null 
 
   if (hue >= 75 && hue <= 165) return "green";
   if (hue >= 245 && hue <= 320) return "purple";
-  if (hue >= 34 && hue <= 74) return "bone";
-  if (hue < 34 || hue >= 335) return "orange";
+  if (hue > 185 && hue < 245) return "blue";
+  if (hue >= 46 && hue <= 74) return "bone";
+  if (hue >= 24 && hue < 46) return "amber";
+  if (hue < 8 || hue >= 345) return "red";
+  if (hue < 24) return "orange";
   return null;
 }
 
@@ -301,6 +364,8 @@ export interface WarhammerDice3DProps {
   seed?: string;
   rollKey?: string | number;
   compact?: boolean;
+  /** Solo los dados, sin marco ni leyenda: ocupa el alto y ancho de quien lo contiene. */
+  bare?: boolean;
   onRollComplete?: () => void;
 }
 
@@ -777,6 +842,7 @@ export function WarhammerDice3D({
   seed = "kt24-roll",
   rollKey,
   compact = false,
+  bare = false,
   onRollComplete,
 }: WarhammerDice3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -1046,31 +1112,23 @@ export function WarhammerDice3D({
     setSettled(prefersReducedMotion);
     setWebglError(false);
 
-    let renderer: THREE.WebGLRenderer;
+    let surface: DiceSurface;
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      });
+      surface = bare ? openSharedSurface() : openOwnSurface();
     } catch {
       setWebglError(true);
       setSettled(true);
       return;
     }
 
-    const width = Math.max(240, container.clientWidth);
-    const height = Math.max(160, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const minWidth = bare ? 64 : 240;
+    const minHeight = bare ? 64 : 160;
+    const width = Math.max(minWidth, container.clientWidth);
+    const height = Math.max(minHeight, container.clientHeight);
+    surface.resize(width, height);
 
     container.innerHTML = "";
-    container.appendChild(renderer.domElement);
+    container.appendChild(surface.element);
 
     const scene = new THREE.Scene();
 
@@ -1085,8 +1143,9 @@ export function WarhammerDice3D({
       minTargetZ = Math.min(minTargetZ, d.targetZ);
       maxTargetZ = Math.max(maxTargetZ, d.targetZ);
     }
-    const wallMinX = minTargetX - 0.16;
-    const wallMaxX = maxTargetX + 0.16;
+    const wallMargin = bare ? 3 : 0.16;
+    const wallMinX = minTargetX - wallMargin;
+    const wallMaxX = maxTargetX + wallMargin;
     const wallMinZ = minTargetZ - 0.16;
     const wallMaxZ = maxTargetZ + 0.16;
 
@@ -1109,8 +1168,8 @@ export function WarhammerDice3D({
           const startSpotZ = clamp(d.targetZ * 0.82 + 0.35, wallMinZ, wallMaxZ);
           const spots: Array<[number, number, number]> = [
             [d.targetX, 0.4, d.targetZ],
-            [startSpotX, 1.95, startSpotZ],
           ];
+          if (!bare) spots.push([startSpotX, 1.95, startSpotZ]);
           for (const [sx, sy, sz] of spots) {
             for (const [ox, oz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) {
               probe.set(sx + ox, sy, sz + oz).project(camera);
@@ -1120,7 +1179,7 @@ export function WarhammerDice3D({
         }
         return true;
       };
-      let dist = mode === "initiative" ? 7.4 : 7.8;
+      let dist = bare ? 3 : mode === "initiative" ? 7.4 : 7.8;
       while (dist < 40 && !fits(dist)) dist += 0.3;
       fits(dist);
     };
@@ -1152,11 +1211,9 @@ export function WarhammerDice3D({
     scene.add(fillLight);
 
     const trayGeo = new THREE.PlaneGeometry(24, 18);
-    const trayMat = new THREE.MeshStandardMaterial({
-      color: 0x221c18,
-      roughness: 0.92,
-      metalness: 0.08,
-    });
+    const trayMat = bare
+      ? new THREE.ShadowMaterial({ opacity: 0.5 })
+      : new THREE.MeshStandardMaterial({ color: 0x221c18, roughness: 0.92, metalness: 0.08 });
     const trayMesh = new THREE.Mesh(trayGeo, trayMat);
     trayMesh.rotation.x = -Math.PI / 2;
     trayMesh.receiveShadow = true;
@@ -1226,8 +1283,10 @@ export function WarhammerDice3D({
         cubeMesh,
         haloMesh,
         faceMaterials,
-        startX: clamp(desc.targetX * 0.78 + (r1 - 0.5) * 0.28, wallMinX, wallMaxX),
-        startY: 1.65 + r2 * 0.25,
+        startX: bare
+          ? desc.targetX + (r1 < 0.5 ? -1 : 1) * 2.2
+          : clamp(desc.targetX * 0.78 + (r1 - 0.5) * 0.28, wallMinX, wallMaxX),
+        startY: bare ? 2.9 : 1.65 + r2 * 0.25,
         startZ: clamp(desc.targetZ * 0.82 + 0.35 + (r3 - 0.5) * 0.18, wallMinZ, wallMaxZ),
         targetYaw: (r1 - 0.5) * 0.42,
         spinTurnsX: 1 + Math.floor(r2 * 2),
@@ -1308,7 +1367,7 @@ export function WarhammerDice3D({
         handle.cubeMesh.rotation.set(handle.targetRx, 0, handle.targetRz);
         applyVisualResolution(handle, 0);
       }
-      renderer.render(scene, camera);
+      surface.render(scene, camera);
       onRollCompleteRef.current?.();
     }
 
@@ -1377,7 +1436,7 @@ export function WarhammerDice3D({
         }
       }
 
-      renderer.render(scene, camera);
+      surface.render(scene, camera);
 
       if (allDone && !announcedComplete) {
         announcedComplete = true;
@@ -1386,7 +1445,7 @@ export function WarhammerDice3D({
             beam.material.opacity = 0.78;
           }
         }
-        renderer.render(scene, camera);
+        surface.render(scene, camera);
         setSettled(true);
         onRollCompleteRef.current?.();
       }
@@ -1404,11 +1463,11 @@ export function WarhammerDice3D({
       if (disposed) return;
       const entry = entries[0];
       if (!entry) return;
-      const w = Math.max(240, Math.floor(entry.contentRect.width));
-      const h = Math.max(160, Math.floor(entry.contentRect.height));
+      const w = Math.max(minWidth, Math.floor(entry.contentRect.width));
+      const h = Math.max(minHeight, Math.floor(entry.contentRect.height));
       fitCamera(w, h);
-      renderer.setSize(w, h);
-      renderer.render(scene, camera);
+      surface.resize(w, h);
+      surface.render(scene, camera);
     });
     resizeObserver.observe(container);
 
@@ -1435,12 +1494,12 @@ export function WarhammerDice3D({
       }
       facePairs.clear();
 
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
+      surface.release();
+      if (surface.element.parentNode === container) {
+        container.removeChild(surface.element);
       }
     };
-  }, [cancellationPairs, defenseDice.length, descriptors, mode, prefersReducedMotion, seed, signature]);
+  }, [bare, cancellationPairs, defenseDice.length, descriptors, mode, prefersReducedMotion, seed, signature]);
 
   const viewportHeightClass = compact
     ? "h-44 sm:h-52"
@@ -1458,6 +1517,19 @@ export function WarhammerDice3D({
     const winners = rolled.filter((p) => (p.roll ?? 0) === maxVal);
     return { maxVal, tied: winners.length > 1, winnerIds: new Set(winners.map((w) => w.id)) };
   }, [initiativePlayers, mode]);
+
+  if (bare) {
+    return (
+      <div aria-hidden="true" className="relative h-full w-full">
+        <div ref={containerRef} className="h-full w-full" />
+        {webglError ? (
+          <span className="font-sheet absolute inset-0 flex items-center justify-center gap-2 text-7xl font-black">
+            {descriptors.map((d) => d.value).join(" ")}
+          </span>
+        ) : null}
+      </div>
+    );
+  }
 
   const atkThemeMeta = DICE_THEMES[combatThemes.attackerTheme];
   const defThemeMeta = DICE_THEMES[combatThemes.defenderTheme];

@@ -327,3 +327,17 @@
     animation-duration: 0.2s;
   }
 }
+
+/* Retrato completo: escala la foto para que quepa la caja del cuerpo y la centra; las figuras bajas quedan un poco por debajo del medio. */
+.mini-portrait { position: relative; display: block; overflow: hidden; container-type: size; background: repeating-linear-gradient(180deg, #0a0f12 0 2px, #10171a 2px 4px); }
+.mini-portrait > img { position: absolute; inset: 0; height: 100%; width: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; user-select: none; }
+.mini-portrait > img[data-framed] {
+  --mp-width: min(100cqw / var(--mp-w), 100cqh * var(--mp-ratio) / var(--mp-h));
+  inset: auto;
+  width: var(--mp-width);
+  height: calc(var(--mp-width) / var(--mp-ratio));
+  left: calc(50cqw - var(--mp-width) * var(--mp-x));
+  --mp-free: calc(100cqh - var(--mp-width) / var(--mp-ratio) * var(--mp-h));
+  top: calc(100cqh - var(--mp-width) / var(--mp-ratio) * var(--mp-y) - var(--mp-free) * 0.4);
+}
+.mini-portrait-empty { display: flex; align-items: center; justify-content: center; }

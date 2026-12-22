@@ -40,3 +40,10 @@ HUD sci-fi negro y naranja: esquinas cortadas, retícula fina, barras segmentada
 
 ## Piezas compartidas
 `src/components/hud/`: `HudPanel`, `HudButton`, `IconButton`, `HudChip`, `SegmentedBar`, `StatBlock`, `OrderIcon`, `BottomSheet`, `Pop`. Se usan antes de crear otras.
+
+## Retratos de miniaturas
+
+- Todo retrato de operativo se pinta con `MiniPortrait` (`src/components/hud/MiniPortrait.tsx`): cuerpo completo y centrado. Nunca `object-cover` sobre una miniatura.
+- La caja del cuerpo de cada foto está en `src/data/portraitFrames.ts`; una foto sin datos se muestra entera con `contain`.
+- El marco pone el tamaño. Para figuras altas conviene un marco vertical (3:4 o más alto).
+- Nada tapa el cuerpo: nombre y cifras van fuera del marco o sobre su franja vacía.

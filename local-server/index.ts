@@ -21,6 +21,7 @@ import type {
   UndoEntry,
   VpBreakdown,
 } from "../src/types/game";
+import { isMapRecord } from "../src/lib/mapGenerator";
 
 interface BunWsData {
   roomCode: string;
@@ -624,7 +625,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -647,7 +648,14 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
         [roomRow.id],
       ),
       getRulesVersionRecord(db),
+      db.query<{ map: unknown }>(
+        `SELECT payload->'map' AS map FROM public.action_logs
+         WHERE room_id = $1 AND kind = 'system' AND payload->'map' IS NOT NULL
+         ORDER BY created_at DESC LIMIT 1`,
+        [roomRow.id],
+      ),
     ]);
+  const map = mapRes.rows[0]?.map;
 
   return {
     room: mapRoom(roomRow),
@@ -657,6 +665,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     activeCombat: combatRes.rows[0] ? mapCombat(combatRes.rows[0]) : null,
     lastUndo: undoRes.rows[0] ? mapUndo(undoRes.rows[0]) : null,
     rulesVersion,
+    map: isMapRecord(map) ? map : null,
   };
 }
 

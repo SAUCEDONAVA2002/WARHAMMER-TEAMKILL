@@ -1,0 +1,1396 @@
+import type { RoomMapRecord } from "../types/game";
+
+export type MapPlayers = RoomMapRecord["players"];
+export type MapDensity = RoomMapRecord["density"];
+
+export const GENERATOR_VERSION = 1;
+
+/** Pulgadas desde el centro de la mesa: x a la derecha, y hacia abajo. */
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export type PieceKind = "ruin" | "container" | "wall" | "tower" | "barricade" | "crates";
+export type TerrainWeight = "heavy" | "light";
+
+export interface PieceSpec {
+  kind: PieceKind;
+  name: string;
+  plural: string;
+  weight: TerrainWeight;
+  width: number;
+  depth: number;
+  height: number;
+  vantage: boolean;
+  substitute: string;
+}
+
+export const PIECES: Record<PieceKind, PieceSpec> = {
+  ruin: {
+    kind: "ruin",
+    name: "Ruina en L",
+    plural: "Ruinas en L",
+    weight: "heavy",
+    width: 5,
+    depth: 5,
+    height: 5,
+    vantage: true,
+    substitute: "dos libros de pie en escuadra y una tapa encima",
+  },
+  container: {
+    kind: "container",
+    name: "Contenedor",
+    plural: "Contenedores",
+    weight: "heavy",
+    width: 5,
+    depth: 2.5,
+    height: 2.5,
+    vantage: true,
+    substitute: "una caja de zapatos chica o de medicinas",
+  },
+  wall: {
+    kind: "wall",
+    name: "Muro",
+    plural: "Muros",
+    weight: "heavy",
+    width: 6,
+    depth: 0.5,
+    height: 3,
+    vantage: false,
+    substitute: "un libro de bolsillo de pie",
+  },
+  tower: {
+    kind: "tower",
+    name: "Depósito",
+    plural: "Depósitos",
+    weight: "heavy",
+    width: 3,
+    depth: 3,
+    height: 4,
+    vantage: false,
+    substitute: "una taza boca abajo",
+  },
+  barricade: {
+    kind: "barricade",
+    name: "Barricada",
+    plural: "Barricadas",
+    weight: "light",
+    width: 3,
+    depth: 0.5,
+    height: 1,
+    vantage: false,
+    substitute: "un paquete de chicles o un marcador grueso",
+  },
+  crates: {
+    kind: "crates",
+    name: "Cajas",
+    plural: "Cajas",
+    weight: "light",
+    width: 2,
+    depth: 2,
+    height: 1.5,
+    vantage: false,
+    substitute: "un mazo de cartas acostado",
+  },
+};
+
+export const OBJECTIVE_RADIUS = 20 / 25.4;
+export const CONTROL_RADIUS = OBJECTIVE_RADIUS + 1;
+export const MIN_PASSAGE = 2;
+export const CORNER_ZONE_RADIUS = 7;
+
+const COS_60 = 0.5;
+const SIN_60 = 0.8660254037844386;
+const HEX_APOTHEM = 15;
+export const HEX_RADIUS = HEX_APOTHEM / SIN_60;
+
+/** Rectángulo orientado: centro, semiejes y vector unitario del eje largo. */
+interface Box {
+  cx: number;
+  cy: number;
+  hx: number;
+  hy: number;
+  ux: number;
+  uy: number;
+}
+
+export interface Placement {
+  /** Hacia el jugador: desde su borde o, en el hexágono, desde el centro de la mesa. */
+  along: { from: "ownEdge" | "center"; value: number };
+  across: { from: "left" | "right" | "axis" | "longEdge"; toward: "left" | "right" | null; value: number };
+}
+
+export interface MapPiece {
+  id: string;
+  letter: string;
+  kind: PieceKind;
+  /** Jugador en cuya zona de influencia está; null si queda entre dos. */
+  owner: number | null;
+  /** Jugador cuyo marco de medida se usa. */
+  frame: number;
+  center: Point;
+  outline: Point[];
+  floor: Point[] | null;
+  walls: Box[];
+  footprint: Box;
+}
+
+export interface MapObjective {
+  id: string;
+  number: number;
+  owner: number | null;
+  x: number;
+  y: number;
+  /** Desde el centro de la mesa, en el marco del dueño. */
+  along: number;
+  across: number;
+}
+
+export type DeploymentZone =
+  | { player: number; shape: "strip"; depth: number; width: number; outline: Point[]; anchor: Point }
+  | { player: number; shape: "corner"; depth: number; width: number; outline: Point[]; anchor: Point };
+
+export type BoardVariant = "short-edge" | "long-edge" | "hex" | "quarters";
+
+export interface GeneratedMap {
+  seed: string;
+  players: MapPlayers;
+  density: MapDensity;
+  generatorVersion: number;
+  code: string;
+  variant: BoardVariant;
+  width: number;
+  height: number;
+  playArea: Point[];
+  zones: DeploymentZone[];
+  objectives: MapObjective[];
+  pieces: MapPiece[];
+  score: number;
+}
+
+export interface GenerateMapInput {
+  seed: string;
+  players: MapPlayers;
+  density: MapDensity;
+}
+
+interface Transform {
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+}
+
+const IDENTITY: Transform = { a: 1, b: 0, c: 0, d: 1 };
+const HALF_TURN: Transform = { a: -1, b: 0, c: 0, d: -1 };
+const MIRROR_X: Transform = { a: -1, b: 0, c: 0, d: 1 };
+const MIRROR_Y: Transform = { a: 1, b: 0, c: 0, d: -1 };
+const THIRD_TURN: Transform = { a: -COS_60, b: -SIN_60, c: SIN_60, d: -COS_60 };
+const TWO_THIRDS_TURN: Transform = { a: -COS_60, b: SIN_60, c: -SIN_60, d: -COS_60 };
+
+/** Cada transformación lleva la zona del jugador 1 a la del jugador k. */
+const SYMMETRY: Record<MapPlayers, Transform[]> = {
+  2: [IDENTITY, HALF_TURN],
+  3: [IDENTITY, THIRD_TURN, TWO_THIRDS_TURN],
+  4: [IDENTITY, MIRROR_X, HALF_TURN, MIRROR_Y],
+};
+
+type Site = "own" | "axisX" | "axisY";
+interface Slot {
+  kind: PieceKind;
+  site: Site;
+}
+
+const own = (...kinds: PieceKind[]): Slot[] => kinds.map((kind) => ({ kind, site: "own" }));
+
+/** Las cantidades siguen al hueco libre entre zonas: a más zona de despliegue, menos piezas caben. */
+const RECIPES: Record<BoardVariant, Record<MapDensity, Slot[]>> = {
+  "short-edge": {
+    low: own("ruin", "container", "wall"),
+    medium: own("ruin", "container", "wall", "barricade"),
+    high: own("ruin", "container", "wall", "tower", "barricade"),
+  },
+  "long-edge": {
+    low: own("ruin", "container", "wall"),
+    medium: own("ruin", "container", "wall", "tower", "barricade"),
+    high: own("ruin", "container", "wall", "wall", "tower", "crates", "barricade"),
+  },
+  hex: {
+    low: own("ruin", "container", "crates"),
+    medium: own("ruin", "container", "wall", "crates"),
+    high: own("ruin", "container", "wall", "crates", "barricade"),
+  },
+  quarters: {
+    low: [
+      ...own("ruin", "container"),
+      { kind: "wall", site: "axisX" },
+      { kind: "wall", site: "axisY" },
+    ],
+    medium: [
+      ...own("ruin", "container", "wall"),
+      { kind: "container", site: "axisX" },
+      { kind: "wall", site: "axisY" },
+      { kind: "crates", site: "axisX" },
+    ],
+    high: [
+      ...own("ruin", "container", "wall", "crates", "barricade"),
+      { kind: "container", site: "axisX" },
+      { kind: "wall", site: "axisY" },
+    ],
+  },
+};
+
+const CANDIDATES = 60;
+const REFINEMENTS: Record<MapPlayers, number> = { 2: 320, 3: 320, 4: 480 };
+const PLACE_ATTEMPTS = 220;
+/** Rondas de búsqueda y la proporción de líneas limpias entre zonas con la que se da por bueno el mapa. */
+const EARLY_ROUNDS = 3;
+const MAX_ROUNDS = 12;
+const GOOD_CLEAR_LINES = 0.06;
+const TOLERABLE_CLEAR_LINES = 0.1;
+/** Solo si la receta completa no cabe tras tantos intentos se quita la última pieza ligera. */
+const ROUNDS_BEFORE_DROPPING = 12;
+/** Cada cuántas evaluaciones la búsqueda cede el hilo a la pantalla. */
+const YIELD_EVERY = 6;
+
+/**
+ * Solo sumas, productos y Math.sqrt: Math.sin, Math.cos y Math.hypot pueden diferir en el último
+ * bit entre navegadores y dos teléfonos dibujarían mapas distintos con el mismo código.
+ */
+function createRng(seed: string): () => number {
+  let state = 0x9e3779b9;
+  for (let i = 0; i < seed.length; i += 1) {
+    state = Math.imul(state ^ seed.charCodeAt(i), 0x85ebca6b) >>> 0;
+    state = (state ^ (state >>> 13)) >>> 0;
+  }
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const SEED_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export function createMapSeed(): string {
+  const bytes = new Uint8Array(5);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => SEED_ALPHABET[byte % SEED_ALPHABET.length]).join("");
+}
+
+function apply(t: Transform, p: Point): Point {
+  return { x: t.a * p.x + t.b * p.y, y: t.c * p.x + t.d * p.y };
+}
+
+function transformBox(t: Transform, box: Box): Box {
+  return {
+    cx: t.a * box.cx + t.b * box.cy,
+    cy: t.c * box.cx + t.d * box.cy,
+    hx: box.hx,
+    hy: box.hy,
+    ux: t.a * box.ux + t.b * box.uy,
+    uy: t.c * box.ux + t.d * box.uy,
+  };
+}
+
+function boxCorners(box: Box): Point[] {
+  const ax = box.ux * box.hx;
+  const ay = box.uy * box.hx;
+  const bx = -box.uy * box.hy;
+  const by = box.ux * box.hy;
+  return [
+    { x: box.cx + ax + bx, y: box.cy + ay + by },
+    { x: box.cx + ax - bx, y: box.cy + ay - by },
+    { x: box.cx - ax - bx, y: box.cy - ay - by },
+    { x: box.cx - ax + bx, y: box.cy - ay + by },
+  ];
+}
+
+function pointBoxDistance(px: number, py: number, box: Box): number {
+  const dx = px - box.cx;
+  const dy = py - box.cy;
+  const u = Math.max(0, Math.abs(dx * box.ux + dy * box.uy) - box.hx);
+  const v = Math.max(0, Math.abs(dy * box.ux - dx * box.uy) - box.hy);
+  return Math.sqrt(u * u + v * v);
+}
+
+function separatedOnAxis(a: Box, b: Box, nx: number, ny: number): boolean {
+  const reach = (box: Box) =>
+    box.hx * Math.abs(box.ux * nx + box.uy * ny) + box.hy * Math.abs(box.ux * ny - box.uy * nx);
+  return Math.abs((b.cx - a.cx) * nx + (b.cy - a.cy) * ny) >= reach(a) + reach(b);
+}
+
+function boxDistance(a: Box, b: Box): number {
+  const apart =
+    separatedOnAxis(a, b, a.ux, a.uy) ||
+    separatedOnAxis(a, b, -a.uy, a.ux) ||
+    separatedOnAxis(a, b, b.ux, b.uy) ||
+    separatedOnAxis(a, b, -b.uy, b.ux);
+  if (!apart) return 0;
+  let best = Infinity;
+  for (const p of boxCorners(a)) best = Math.min(best, pointBoxDistance(p.x, p.y, b));
+  for (const p of boxCorners(b)) best = Math.min(best, pointBoxDistance(p.x, p.y, a));
+  return best;
+}
+
+/** Una línea que solo roza una esquina no cuenta como tapada; evita empates por redondeo. */
+const GRAZE = 1e-6;
+
+function segmentHitsBox(ax: number, ay: number, bx: number, by: number, box: Box): boolean {
+  const dx = ax - box.cx;
+  const dy = ay - box.cy;
+  const ex = bx - ax;
+  const ey = by - ay;
+  const startU = dx * box.ux + dy * box.uy;
+  const startV = dy * box.ux - dx * box.uy;
+  const deltaU = ex * box.ux + ey * box.uy;
+  const deltaV = ey * box.ux - ex * box.uy;
+  let enter = 0;
+  let exit = 1;
+  for (let axis = 0; axis < 2; axis += 1) {
+    const start = axis === 0 ? startU : startV;
+    const delta = axis === 0 ? deltaU : deltaV;
+    const half = (axis === 0 ? box.hx : box.hy) - GRAZE;
+    if (Math.abs(delta) < 1e-9) {
+      if (Math.abs(start) > half) return false;
+      continue;
+    }
+    const t1 = (-half - start) / delta;
+    const t2 = (half - start) / delta;
+    enter = Math.max(enter, Math.min(t1, t2));
+    exit = Math.min(exit, Math.max(t1, t2));
+    if (enter > exit) return false;
+  }
+  return true;
+}
+
+interface Board {
+  players: MapPlayers;
+  variant: BoardVariant;
+  width: number;
+  height: number;
+  zoneDepth: number;
+  zoneWidth: number;
+}
+
+function boardFor(players: MapPlayers, longEdge: boolean): Board {
+  if (players === 2) {
+    return longEdge
+      ? { players, variant: "long-edge", width: 30, height: 22, zoneDepth: 3, zoneWidth: 30 }
+      : { players, variant: "short-edge", width: 22, height: 30, zoneDepth: 6, zoneWidth: 22 };
+  }
+  if (players === 3) {
+    return {
+      players,
+      variant: "hex",
+      width: 30,
+      height: 44,
+      zoneDepth: CORNER_ZONE_RADIUS,
+      zoneWidth: CORNER_ZONE_RADIUS,
+    };
+  }
+  return { players, variant: "quarters", width: 30, height: 44, zoneDepth: 12, zoneWidth: 6 };
+}
+
+/** Cuánto entra un punto en el área de juego; negativo si queda fuera. */
+function insideMargin(board: Board, x: number, y: number): number {
+  if (board.variant === "hex") {
+    return (
+      HEX_APOTHEM -
+      Math.max(Math.abs(x), Math.abs(x * COS_60 + y * SIN_60), Math.abs(x * COS_60 - y * SIN_60))
+    );
+  }
+  return Math.min(board.width / 2 - Math.abs(x), board.height / 2 - Math.abs(y));
+}
+
+function zoneBox(board: Board, player: number): Box {
+  const width = board.zoneWidth;
+  const depth = board.zoneDepth;
+  const cx = board.variant === "quarters" ? -(board.width - width) / 2 : 0;
+  const base: Box = {
+    cx,
+    cy: -(board.height - depth) / 2,
+    hx: width / 2,
+    hy: depth / 2,
+    ux: 1,
+    uy: 0,
+  };
+  return transformBox(SYMMETRY[board.players][player] ?? IDENTITY, base);
+}
+
+function zoneCorner(player: number): Point {
+  return apply(SYMMETRY[3][player] ?? IDENTITY, { x: 0, y: -HEX_RADIUS });
+}
+
+function pointZoneDistance(board: Board, player: number, x: number, y: number): number {
+  if (board.variant === "hex") {
+    const corner = zoneCorner(player);
+    const dx = x - corner.x;
+    const dy = y - corner.y;
+    return Math.max(0, Math.sqrt(dx * dx + dy * dy) - CORNER_ZONE_RADIUS);
+  }
+  return pointBoxDistance(x, y, zoneBox(board, player));
+}
+
+function boxZoneDistance(board: Board, player: number, box: Box): number {
+  if (board.variant === "hex") {
+    const corner = zoneCorner(player);
+    return pointBoxDistance(corner.x, corner.y, box) - CORNER_ZONE_RADIUS;
+  }
+  return boxDistance(box, zoneBox(board, player));
+}
+
+function boxTouchesZone(board: Board, player: number, box: Box): boolean {
+  if (board.variant === "hex") return boxZoneDistance(board, player, box) < -1e-6;
+  const zone = zoneBox(board, player);
+  const slack = 1e-6;
+  return (
+    Math.abs(box.cx - zone.cx) < box.hx + zone.hx - slack &&
+    Math.abs(box.cy - zone.cy) < box.hy + zone.hy - slack
+  );
+}
+
+/** Puntos de la zona en el marco del jugador 1; los de los demás se obtienen con su giro. */
+function zoneSamples(board: Board, spacing: number): Point[] {
+  const points: Point[] = [];
+  if (board.variant === "hex") {
+    for (let r = CORNER_ZONE_RADIUS - 0.7; r > 0.5; r -= spacing) {
+      for (const [dx, dy] of CORNER_DIRECTIONS) {
+        points.push({ x: dx * r, y: -HEX_RADIUS + dy * r });
+      }
+    }
+    return points;
+  }
+  const box = zoneBox(board, 0);
+  const columns = Math.max(2, Math.round((box.hx * 2 - 1.4) / spacing) + 1);
+  const rows = Math.max(1, Math.round((box.hy * 2 - 1.4) / spacing) + 1);
+  for (let i = 0; i < columns; i += 1) {
+    for (let j = 0; j < rows; j += 1) {
+      points.push({
+        x: box.cx - box.hx + 0.7 + ((box.hx * 2 - 1.4) * i) / (columns - 1),
+        y: box.cy + box.hy - 0.7 - (rows === 1 ? 0 : ((box.hy * 2 - 1.4) * j) / (rows - 1)),
+      });
+    }
+  }
+  return points;
+}
+
+/** Abanico de -50° a 50° dentro de la esquina de 120°. */
+const CORNER_DIRECTIONS: ReadonlyArray<readonly [number, number]> = [
+  [-0.766044443118978, 0.6427876096865394],
+  [-0.4226182617406994, 0.9063077870366499],
+  [0, 1],
+  [0.4226182617406994, 0.9063077870366499],
+  [0.766044443118978, 0.6427876096865394],
+];
+
+interface Shape {
+  walls: Box[];
+  outline: Point[];
+  floor: Point[] | null;
+}
+
+interface Orbit {
+  slot: Slot;
+  footprints: Box[];
+  walls: Box[];
+  shapes: Shape[];
+}
+
+type Turn = readonly [ux: number, uy: number];
+const TURNS: readonly Turn[] = [
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+  [0, -1],
+];
+
+const RUIN_WALL = 0.5;
+const RUIN_FLOOR = 4;
+
+function rectBox(x0: number, y0: number, x1: number, y1: number): Box {
+  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, ux: 1, uy: 0 };
+}
+
+/** Dibuja la pieza dentro de su huella, con un giro de cuartos de vuelta. */
+function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
+  const { width: w, depth: d, vantage } = PIECES[kind];
+  const place = (p: Point): Point => {
+    const lx = p.x - w / 2;
+    const ly = p.y - d / 2;
+    return {
+      x: footprint.cx + lx * turn[0] - ly * turn[1],
+      y: footprint.cy + lx * turn[1] + ly * turn[0],
+    };
+  };
+  const rect = (x0: number, y0: number, x1: number, y1: number) =>
+    [
+      { x: x0, y: y0 },
+      { x: x1, y: y0 },
+      { x: x1, y: y1 },
+      { x: x0, y: y1 },
+    ].map(place);
+
+  if (kind === "ruin") {
+    const placeBox = (box: Box): Box => {
+      const c = place({ x: box.cx, y: box.cy });
+      return { ...box, cx: c.x, cy: c.y, ux: turn[0], uy: turn[1] };
+    };
+    const end = RUIN_WALL + RUIN_FLOOR;
+    return {
+      walls: [rectBox(0, 0, w, RUIN_WALL), rectBox(0, RUIN_WALL, RUIN_WALL, d)].map(placeBox),
+      outline: [
+        { x: 0, y: 0 },
+        { x: w, y: 0 },
+        { x: w, y: RUIN_WALL },
+        { x: RUIN_WALL, y: RUIN_WALL },
+        { x: RUIN_WALL, y: d },
+        { x: 0, y: d },
+      ].map(place),
+      floor: rect(RUIN_WALL, RUIN_WALL, end, end),
+    };
+  }
+  const outline = rect(0, 0, w, d);
+  return { walls: [footprint], outline, floor: vantage ? outline : null };
+}
+
+function transformShape(t: Transform, shape: Shape): Shape {
+  return {
+    walls: shape.walls.map((box) => transformBox(t, box)),
+    outline: shape.outline.map((p) => apply(t, p)),
+    floor: shape.floor ? shape.floor.map((p) => apply(t, p)) : null,
+  };
+}
+
+function tooClose(a: Box, b: Box, gap: number): boolean {
+  const dx = a.cx - b.cx;
+  const dy = a.cy - b.cy;
+  const reach = a.hx + a.hy + b.hx + b.hy + gap;
+  if (dx * dx + dy * dy > reach * reach) return false;
+  return boxDistance(a, b) < gap - 1e-6;
+}
+
+type Rng = () => number;
+const randomInt = (rng: Rng, min: number, max: number) => min + Math.floor(rng() * (max - min + 1));
+
+/** Los objetivos caen en pulgadas enteras desde el centro, como en los mapas oficiales. */
+function randomObjective(board: Board, rng: Rng): Point {
+  if (board.variant === "short-edge") {
+    return { x: randomInt(rng, 3, 8) * (rng() < 0.5 ? -1 : 1), y: -randomInt(rng, 1, 5) };
+  }
+  if (board.variant === "long-edge") {
+    return { x: randomInt(rng, 5, 11) * (rng() < 0.5 ? -1 : 1), y: -randomInt(rng, 0, 4) };
+  }
+  if (board.variant === "hex") {
+    return { x: randomInt(rng, -6, 6), y: -randomInt(rng, 3, 7) };
+  }
+  return { x: -randomInt(rng, 3, 9), y: -randomInt(rng, 3, 9) };
+}
+
+function objectivesAreValid(board: Board, base: Point): boolean {
+  const copies = SYMMETRY[board.players].map((t) => apply(t, base));
+  if (insideMargin(board, base.x, base.y) < 3 - 1e-6) return false;
+  for (let player = 0; player < board.players; player += 1) {
+    if (pointZoneDistance(board, player, base.x, base.y) < 2.5) return false;
+  }
+  if (base.x * base.x + base.y * base.y < 36 - 1e-6) return false;
+  return copies.every((copy, i) => {
+    if (i === 0) return true;
+    const dx = copy.x - base.x;
+    const dy = copy.y - base.y;
+    return dx * dx + dy * dy >= 36 - 1e-6;
+  });
+}
+
+/** Deja despejada toda el área de control: nadie disputa el objetivo a través de un muro. */
+const OBJECTIVE_CLEARANCE = 2;
+
+function randomFootprint(board: Board, slot: Slot, turn: Turn, rng: Rng): Box | null {
+  const spec = PIECES[slot.kind];
+  const spanX = turn[0] !== 0 ? spec.width : spec.depth;
+  const spanY = turn[0] !== 0 ? spec.depth : spec.width;
+  const at = (x0: number, y0: number) => rectBox(x0, y0, x0 + spanX, y0 + spanY);
+  const halfW = board.width / 2;
+  const halfH = board.height / 2;
+
+  if (slot.site === "axisX") {
+    return at(-spanX / 2, -halfH + randomEdgeGap(rng, halfH - Math.ceil(spanY)));
+  }
+  if (slot.site === "axisY") {
+    return at(-halfW + randomEdgeGap(rng, halfW - Math.ceil(spanX)), -spanY / 2);
+  }
+
+  if (board.variant === "hex") {
+    const near = randomInt(rng, 1, 12);
+    const lateral = randomInt(rng, 0, 11);
+    const side = randomInt(rng, -1, 1);
+    const x0 = side === 0 ? -spanX / 2 : side > 0 ? lateral : -lateral - spanX;
+    const box = at(x0, -near - spanY);
+    return Math.abs(box.cx) <= -box.cy * 2 * SIN_60 ? box : null;
+  }
+
+  const y0 = -halfH + randomEdgeGap(rng, halfH);
+  const fromSide = randomEdgeGap(rng, halfW);
+  if (board.variant === "quarters") {
+    const box = at(-halfW + fromSide, y0);
+    return box.cx + box.hx <= 0 && box.cy + box.hy <= 0 ? box : null;
+  }
+  const box = at(rng() < 0.5 ? -halfW + fromSide : halfW - fromSide - spanX, y0);
+  return box.cy <= 0 ? box : null;
+}
+
+function orbitTransforms(board: Board, site: Site): Transform[] {
+  if (site === "axisX") return [IDENTITY, MIRROR_Y];
+  if (site === "axisY") return [IDENTITY, MIRROR_X];
+  return SYMMETRY[board.players];
+}
+
+/** Contra el borde no hay paso que cuidar: o la pieza queda a ras, o deja sitio para una peana. */
+function leavesEdgePassage(board: Board, box: Box): boolean {
+  return edgeGaps(board, box).every((gap) => gap > -1e-6 && (gap < 1e-6 || gap >= MIN_PASSAGE - 1e-6));
+}
+
+function edgeGaps(board: Board, box: Box): number[] {
+  if (board.variant === "hex") {
+    return boxCorners(box).map((corner) => {
+      const gap = insideMargin(board, corner.x, corner.y);
+      return gap < MIN_PASSAGE - 1e-6 ? -1 : gap;
+    });
+  }
+  return [
+    board.width / 2 - Math.abs(box.cx) - box.hx,
+    board.height / 2 - Math.abs(box.cy) - box.hy,
+  ];
+}
+
+const randomEdgeGap = (rng: Rng, max: number): number => {
+  const gap = randomInt(rng, MIN_PASSAGE - 1, max);
+  return gap < MIN_PASSAGE ? 0 : gap;
+};
+
+function footprintFits(board: Board, copies: Box[], others: Orbit[], objectives: Point[]): boolean {
+  const base = copies[0]!;
+  if (!leavesEdgePassage(board, base)) return false;
+  for (const objective of objectives) {
+    if (pointBoxDistance(objective.x, objective.y, base) < OBJECTIVE_CLEARANCE - 1e-6) return false;
+  }
+  for (let player = 0; player < board.players; player += 1) {
+    if (boxTouchesZone(board, player, base)) return false;
+  }
+  for (let i = 1; i < copies.length; i += 1) {
+    if (tooClose(base, copies[i]!, MIN_PASSAGE)) return false;
+  }
+  for (const other of others) {
+    for (const copy of other.footprints) if (tooClose(base, copy, MIN_PASSAGE)) return false;
+  }
+  return true;
+}
+
+function placeSlot(
+  board: Board,
+  slot: Slot,
+  others: Orbit[],
+  objectives: Point[],
+  rng: Rng,
+  attempts: number,
+): Orbit | null {
+  const transforms = orbitTransforms(board, slot.site);
+  for (let i = 0; i < attempts; i += 1) {
+    const turn = TURNS[randomInt(rng, 0, 3)]!;
+    const base = randomFootprint(board, slot, turn, rng);
+    if (!base) continue;
+    const footprints = transforms.map((t) => transformBox(t, base));
+    if (!footprintFits(board, footprints, others, objectives)) continue;
+    const shape = buildShape(slot.kind, base, turn);
+    const shapes = transforms.map((t) => transformShape(t, shape));
+    return { slot, footprints, shapes, walls: shapes.flatMap((copy) => copy.walls) };
+  }
+  return null;
+}
+
+interface Layout {
+  objective: Point;
+  orbits: Orbit[];
+}
+
+function layoutObjectives(board: Board, objective: Point): Point[] {
+  return [{ x: 0, y: 0 }, ...SYMMETRY[board.players].map((t) => apply(t, objective))];
+}
+
+function randomLayout(board: Board, slots: Slot[], rng: Rng): Layout | null {
+  let objective: Point | null = null;
+  for (let i = 0; i < PLACE_ATTEMPTS && !objective; i += 1) {
+    const candidate = randomObjective(board, rng);
+    if (objectivesAreValid(board, candidate)) objective = candidate;
+  }
+  if (!objective) return null;
+  const objectives = layoutObjectives(board, objective);
+  const orbits: Orbit[] = [];
+  for (const slot of slots) {
+    const orbit = placeSlot(board, slot, orbits, objectives, rng, PLACE_ATTEMPTS);
+    if (!orbit) return null;
+    orbits.push(orbit);
+  }
+  return { objective, orbits };
+}
+
+type LineTest = (a: Point, b: Point) => boolean;
+
+/** Prueba primero el muro que tapó la línea anterior: las líneas vecinas suelen compartirlo. */
+function lineBlocker(walls: Box[]): LineTest {
+  let last = 0;
+  return (a, b) => {
+    const recent = walls[last];
+    if (recent && segmentHitsBox(a.x, a.y, b.x, b.y, recent)) return true;
+    for (let i = 0; i < walls.length; i += 1) {
+      if (i !== last && segmentHitsBox(a.x, a.y, b.x, b.y, walls[i]!)) {
+        last = i;
+        return true;
+      }
+    }
+    return false;
+  };
+}
+
+interface ScoringSamples {
+  own: Point[];
+  rivals: Point[][];
+  open: Point[];
+}
+
+function scoringSamples(board: Board): ScoringSamples {
+  const spacing = board.variant === "short-edge" ? 4 : board.variant === "hex" ? 3 : 3.4;
+  const base = zoneSamples(board, spacing);
+  const open: Point[] = [];
+  for (let y = 0; y <= board.height / 2; y += 2) {
+    for (let x = -board.width / 2 + 2; x <= board.width / 2 - 2; x += 2) {
+      if (insideMargin(board, x, -y) >= 1.5) open.push({ x, y: -y });
+    }
+  }
+  return {
+    own: base,
+    rivals: SYMMETRY[board.players].slice(1).map((t) => base.map((p) => apply(t, p))),
+    open,
+  };
+}
+
+interface Score {
+  score: number;
+  clearLines: number;
+}
+
+/** Más alto es mejor. Mide solo al jugador 1: la equidad la comprueba evaluateMap para todos. */
+function scoreLayout(board: Board, layout: Layout, samples: ScoringSamples): Score {
+  const isHeavy = (orbit: Orbit) => PIECES[orbit.slot.kind].weight === "heavy";
+  const isBlocked = lineBlocker(layout.orbits.filter(isHeavy).flatMap((orbit) => orbit.walls));
+  const footprints = layout.orbits.flatMap((orbit) => orbit.footprints);
+  const objectives = layoutObjectives(board, layout.objective);
+
+  let clear = 0;
+  let worstRival = 0;
+  const exposed = samples.own.map(() => 0);
+  for (const rival of samples.rivals) {
+    let rivalClear = 0;
+    for (let i = 0; i < samples.own.length; i += 1) {
+      for (const to of rival) {
+        if (isBlocked(samples.own[i]!, to)) continue;
+        rivalClear += 1;
+        exposed[i] = 1;
+      }
+    }
+    clear += rivalClear;
+    worstRival = Math.max(worstRival, rivalClear);
+  }
+  const pairs = samples.own.length * samples.own.length;
+
+  let seen = 0;
+  for (const from of samples.own) {
+    for (const objective of objectives) if (!isBlocked(from, objective)) seen += 1;
+  }
+  const seenShare = seen / (samples.own.length * objectives.length);
+
+  let shelters = 0;
+  for (const orbit of layout.orbits) {
+    for (const box of orbit.footprints) {
+      if (boxZoneDistance(board, 0, box) <= 1.05) shelters += isHeavy(orbit) ? 1 : 0.5;
+    }
+  }
+
+  let bareObjectives = 0;
+  for (const objective of objectives.slice(0, 2)) {
+    let nearest = Infinity;
+    for (const box of footprints) {
+      nearest = Math.min(nearest, pointBoxDistance(objective.x, objective.y, box));
+    }
+    bareObjectives += Math.max(0, nearest - 3);
+  }
+
+  let openWorst = 0;
+  let openSum = 0;
+  for (const p of samples.open) {
+    let nearest = pointZoneDistance(board, 0, p.x, p.y);
+    for (const box of footprints) nearest = Math.min(nearest, pointBoxDistance(p.x, p.y, box));
+    openWorst = Math.max(openWorst, nearest);
+    openSum += Math.max(0, nearest - 3);
+  }
+
+  const exposedShare = exposed.reduce((sum, value) => sum + value, 0) / exposed.length;
+  const clearLines = clear / (pairs * samples.rivals.length);
+  const score =
+    100 -
+    170 * clearLines -
+    60 * (worstRival / pairs) -
+    12 * exposedShare -
+    50 * Math.max(0, seenShare - 0.35) -
+    20 * Math.max(0, 0.08 - seenShare) +
+    4 * Math.min(2, shelters) -
+    3 * bareObjectives -
+    2.5 * Math.max(0, openWorst - 4) -
+    8 * (openSum / samples.open.length);
+  return { score, clearLines };
+}
+
+interface ScoredLayout extends Score {
+  layout: Layout;
+}
+
+/** Mueve una sola pieza, con todas sus copias, o cambia de sitio los objetivos. */
+function mutateLayout(board: Board, layout: Layout, slots: Slot[], rng: Rng): Layout | null {
+  const index = randomInt(rng, 0, slots.length);
+  const slot = slots[index];
+  if (!slot) {
+    const objective = randomObjective(board, rng);
+    if (!objectivesAreValid(board, objective)) return null;
+    const footprints = layout.orbits.flatMap((orbit) => orbit.footprints);
+    const isClear = footprints.every(
+      (box) => pointBoxDistance(objective.x, objective.y, box) >= OBJECTIVE_CLEARANCE - 1e-6,
+    );
+    return isClear ? { objective, orbits: layout.orbits } : null;
+  }
+  const others = layout.orbits.filter((_, k) => k !== index);
+  const objectives = layoutObjectives(board, layout.objective);
+  const moved = placeSlot(board, slot, others, objectives, rng, 24);
+  if (!moved) return null;
+  return {
+    objective: layout.objective,
+    orbits: layout.orbits.map((orbit, k) => (k === index ? moved : orbit)),
+  };
+}
+
+function* searchLayout(board: Board, slots: Slot[], rng: Rng): Generator<void, ScoredLayout | null> {
+  const samples = scoringSamples(board);
+  let best: ScoredLayout | null = null;
+  for (let i = 0; i < CANDIDATES; i += 1) {
+    if (i % YIELD_EVERY === 0) yield;
+    const layout = randomLayout(board, slots, rng);
+    if (!layout) continue;
+    const result = scoreLayout(board, layout, samples);
+    if (!best || result.score > best.score) best = { layout, ...result };
+  }
+  if (!best) return null;
+
+  for (let i = 0; i < REFINEMENTS[board.players]; i += 1) {
+    if (i % YIELD_EVERY === 0) yield;
+    const layout = mutateLayout(board, best.layout, slots, rng);
+    if (!layout) continue;
+    const result = scoreLayout(board, layout, samples);
+    if (result.score > best.score) best = { layout, ...result };
+  }
+  return best;
+}
+
+function hexOutline(): Point[] {
+  const half = HEX_RADIUS / 2;
+  return [
+    { x: 0, y: -HEX_RADIUS },
+    { x: HEX_APOTHEM, y: -half },
+    { x: HEX_APOTHEM, y: half },
+    { x: 0, y: HEX_RADIUS },
+    { x: -HEX_APOTHEM, y: half },
+    { x: -HEX_APOTHEM, y: -half },
+  ];
+}
+
+const ARC_60: ReadonlyArray<readonly [number, number]> = [
+  [-SIN_60, 0.5],
+  [-0.7071067811865476, 0.7071067811865476],
+  [-0.5, SIN_60],
+  [-0.25881904510252074, 0.9659258262890683],
+  [0, 1],
+  [0.25881904510252074, 0.9659258262890683],
+  [0.5, SIN_60],
+  [0.7071067811865476, 0.7071067811865476],
+  [SIN_60, 0.5],
+];
+
+function buildZones(board: Board): DeploymentZone[] {
+  return SYMMETRY[board.players].map((t, player) => {
+    if (board.variant === "hex") {
+      const corner = { x: 0, y: -HEX_RADIUS };
+      const arc = ARC_60.map(([x, y]) => ({
+        x: x * CORNER_ZONE_RADIUS,
+        y: -HEX_RADIUS + y * CORNER_ZONE_RADIUS,
+      }));
+      return {
+        player,
+        shape: "corner",
+        depth: CORNER_ZONE_RADIUS,
+        width: CORNER_ZONE_RADIUS,
+        outline: [corner, ...arc].map((p) => apply(t, p)),
+        anchor: apply(t, corner),
+      };
+    }
+    const box = zoneBox(board, player);
+    const edge = zoneBox(board, 0);
+    return {
+      player,
+      shape: "strip",
+      depth: board.zoneDepth,
+      width: board.zoneWidth,
+      outline: boxCorners(box),
+      anchor: apply(t, { x: edge.cx, y: edge.cy - edge.hy }),
+    };
+  });
+}
+
+const LETTERS = "ABCDEFGHJKLM";
+const DENSITY_CODE: Record<MapDensity, string> = { low: "P", medium: "M", high: "D" };
+
+function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: number): GeneratedMap {
+  const transforms = SYMMETRY[board.players];
+  const pieces: MapPiece[] = layout.orbits.flatMap((orbit, index) => {
+    const letter = LETTERS[index] ?? `P${index}`;
+    return orbit.shapes.map((shape, copy) => {
+      const footprint = orbit.footprints[copy]!;
+      const shared = orbit.slot.site !== "own";
+      const frame = !shared ? copy : orbit.slot.site === "axisX" ? (copy === 0 ? 0 : 3) : copy;
+      return {
+        id: `${letter}${copy + 1}`,
+        letter,
+        kind: orbit.slot.kind,
+        owner: shared ? null : copy,
+        frame,
+        center: { x: footprint.cx, y: footprint.cy },
+        outline: shape.outline,
+        floor: shape.floor,
+        walls: shape.walls,
+        footprint,
+      };
+    });
+  });
+  const objectives: MapObjective[] = [
+    { id: "O1", number: 1, owner: null, x: 0, y: 0, along: 0, across: 0 },
+    ...transforms.map((t, player) => {
+      const p = apply(t, layout.objective);
+      return {
+        id: `O${player + 2}`,
+        number: player + 2,
+        owner: player,
+        x: p.x,
+        y: p.y,
+        along: -layout.objective.y,
+        across: board.variant === "quarters" ? -layout.objective.x : layout.objective.x,
+      };
+    }),
+  ];
+  return {
+    seed: input.seed,
+    players: input.players,
+    density: input.density,
+    generatorVersion: GENERATOR_VERSION,
+    code: `${input.players}${DENSITY_CODE[input.density]}-${input.seed}`,
+    variant: board.variant,
+    width: board.width,
+    height: board.height,
+    playArea:
+      board.variant === "hex"
+        ? hexOutline()
+        : boxCorners(rectBox(-board.width / 2, -board.height / 2, board.width / 2, board.height / 2)),
+    zones: buildZones(board),
+    objectives,
+    pieces,
+    score,
+  };
+}
+
+/** Igual que generateMap, pero por tramos: quien la recorre decide cuánto trabaja en cada cuadro. */
+export function* generateMapSteps(input: GenerateMapInput): Generator<void, GeneratedMap> {
+  const rng = createRng(`${GENERATOR_VERSION}:${input.players}:${input.density}:${input.seed}`);
+  const board = boardFor(input.players, rng() < 0.5);
+  let slots = RECIPES[board.variant][input.density];
+  let best: ScoredLayout | null = null;
+  for (let round = 1; ; round += 1) {
+    const found: ScoredLayout | null = yield* searchLayout(board, slots, rng);
+    if (found && (!best || found.score > best.score)) best = found;
+    const limit = round < EARLY_ROUNDS ? GOOD_CLEAR_LINES : TOLERABLE_CLEAR_LINES;
+    if (best && (best.clearLines <= limit || round >= MAX_ROUNDS)) {
+      return assemble(input, board, best.layout, best.score);
+    }
+    if (!best && round % ROUNDS_BEFORE_DROPPING === 0) slots = slots.slice(0, -1);
+  }
+}
+
+export function generateMap(input: GenerateMapInput): GeneratedMap {
+  const steps = generateMapSteps(input);
+  for (;;) {
+    const step = steps.next();
+    if (step.done) return step.value;
+  }
+}
+
+function boardOf(map: GeneratedMap): Board {
+  return boardFor(map.players, map.variant === "long-edge");
+}
+
+export interface PlayerBalance {
+  player: number;
+  /** Pulgadas caminando desde la zona, rodeando el terreno. */
+  nearestObjective: number;
+  centerObjective: number;
+  objectiveTotal: number;
+  rivalGap: number;
+  coverPieces: number;
+  coverInches: number;
+  /** De 0 a 1: líneas rectas desde zonas rivales que llegan sin cruzar terreno pesado. */
+  exposure: number;
+  objectiveView: number;
+  /** Pulgadas cuadradas a las que este jugador llega antes que nadie. */
+  territory: number;
+  firstMove: number;
+}
+
+export type BalanceMetric = Exclude<keyof PlayerBalance, "player">;
+
+export interface MapBalance {
+  players: PlayerBalance[];
+  spread: Record<BalanceMetric, number>;
+  worstSpread: number;
+  narrowestPassage: number;
+  clearLineShare: number;
+}
+
+/** Media peana de 25 mm: con pasos de 2" la red siempre encuentra camino. */
+const BASE_CLEARANCE = 0.49;
+const COVER_RANGE = 6;
+
+interface Lattice {
+  points: Point[];
+  links: number[][];
+}
+
+/**
+ * Red triangular centrada en la mesa: es igual a sí misma al girarla 120° o reflejarla, así que la
+ * medición no favorece a nadie por la orientación de la cuadrícula.
+ */
+function walkLattice(board: Board, solids: Box[]): Lattice {
+  const points: Point[] = [];
+  const index = new Map<number, number>();
+  const rows = Math.ceil(board.height / 2 / SIN_60);
+  const columns = Math.ceil(board.width / 2) + 1;
+  const key = (twiceX: number, row: number) => (row + 64) * 256 + twiceX + 128;
+  for (let row = -rows; row <= rows; row += 1) {
+    for (let twiceX = -columns * 2; twiceX <= columns * 2; twiceX += 1) {
+      if ((twiceX + row) % 2 !== 0) continue;
+      const x = twiceX / 2;
+      const y = row * SIN_60;
+      if (insideMargin(board, x, y) < BASE_CLEARANCE) continue;
+      if (solids.some((box) => pointBoxDistance(x, y, box) < BASE_CLEARANCE)) continue;
+      index.set(key(twiceX, row), points.length);
+      points.push({ x, y });
+    }
+  }
+  const links: number[][] = points.map(() => []);
+  const ring: ReadonlyArray<readonly [number, number]> = [
+    [2, 0],
+    [1, 1],
+    [-1, 1],
+    [-2, 0],
+    [-1, -1],
+    [1, -1],
+  ];
+  for (const [id, node] of index) {
+    const row = Math.floor(id / 256) - 64;
+    const twiceX = (id % 256) - 128;
+    const near = ring.map(([dx, dy]) => index.get(key(twiceX + dx, row + dy)));
+    const list = links[node]!;
+    near.forEach((neighbour, i) => {
+      if (neighbour === undefined) return;
+      list.push(neighbour, 1);
+      const next = near[(i + 1) % 6];
+      const a = ring[i]!;
+      const b = ring[(i + 1) % 6]!;
+      const far = index.get(key(twiceX + a[0] + b[0], row + a[1] + b[1]));
+      if (next !== undefined && far !== undefined) list.push(far, 2 * SIN_60);
+    });
+  }
+  return { points, links };
+}
+
+function walkFrom(lattice: Lattice, sources: number[]): Float64Array {
+  const distance = new Float64Array(lattice.points.length).fill(Infinity);
+  let frontier = sources.map((node) => ({ node, cost: 0 }));
+  for (const source of sources) distance[source] = 0;
+  while (frontier.length > 0) {
+    const next: Array<{ node: number; cost: number }> = [];
+    for (const { node, cost } of frontier) {
+      if (cost > distance[node]!) continue;
+      const list = lattice.links[node]!;
+      for (let i = 0; i < list.length; i += 2) {
+        const target = list[i]!;
+        const total = cost + list[i + 1]!;
+        if (total < distance[target]! - 1e-9) {
+          distance[target] = total;
+          next.push({ node: target, cost: total });
+        }
+      }
+    }
+    frontier = next;
+  }
+  return distance;
+}
+
+function perimeterNear(board: Board, player: number, outline: Point[]): number {
+  const step = 0.25;
+  let inches = 0;
+  outline.forEach((from, i) => {
+    const to = outline[(i + 1) % outline.length]!;
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const length = Math.sqrt(dx * dx + dy * dy);
+    const parts = Math.max(1, Math.round(length / step));
+    for (let k = 0; k < parts; k += 1) {
+      const t = (k + 0.5) / parts;
+      if (pointZoneDistance(board, player, from.x + dx * t, from.y + dy * t) <= COVER_RANGE + 1e-6) {
+        inches += length / parts;
+      }
+    }
+  });
+  return inches;
+}
+
+/** Mide a cada jugador por su cuenta, a partir de la geometría final y sin suponer simetría. */
+export function evaluateMap(map: GeneratedMap): MapBalance {
+  const board = boardOf(map);
+  const solids = map.pieces.flatMap((piece) => piece.walls);
+  const isBlocked = lineBlocker(
+    map.pieces.filter((piece) => PIECES[piece.kind].weight === "heavy").flatMap((piece) => piece.walls),
+  );
+  const samples = SYMMETRY[map.players].map((t) => zoneSamples(board, 2.2).map((p) => apply(t, p)));
+  const lattice = walkLattice(board, solids);
+  const walks = map.zones.map((_, player) => {
+    const sources: number[] = [];
+    lattice.points.forEach((p, node) => {
+      if (pointZoneDistance(board, player, p.x, p.y) < 1e-6) sources.push(node);
+    });
+    return walkFrom(lattice, sources);
+  });
+
+  const walkTo = (player: number, target: Point): number => {
+    let best = Infinity;
+    lattice.points.forEach((p, node) => {
+      const dx = p.x - target.x;
+      const dy = p.y - target.y;
+      const offset = Math.sqrt(dx * dx + dy * dy);
+      if (offset <= 1.2) best = Math.min(best, walks[player]![node]! + offset);
+    });
+    return best;
+  };
+
+  const nodeArea = SIN_60;
+  const territory = map.zones.map(() => 0);
+  lattice.points.forEach((_, node) => {
+    let nearest = Infinity;
+    for (const walk of walks) nearest = Math.min(nearest, walk[node]!);
+    if (nearest === Infinity) return;
+    const leaders = walks.flatMap((walk, player) => (walk[node]! <= nearest + 1e-6 ? [player] : []));
+    for (const player of leaders) territory[player]! += nodeArea / leaders.length;
+  });
+
+  let clearLines = 0;
+  let totalLines = 0;
+  const players = map.zones.map((_, player): PlayerBalance => {
+    let clear = 0;
+    let lines = 0;
+    let rivalGap = Infinity;
+    samples.forEach((rival, other) => {
+      if (other === player) return;
+      for (const from of rival) {
+        for (const to of samples[player]!) {
+          lines += 1;
+          if (!isBlocked(from, to)) clear += 1;
+        }
+      }
+      lattice.points.forEach((p, node) => {
+        if (pointZoneDistance(board, other, p.x, p.y) < 1e-6) {
+          rivalGap = Math.min(rivalGap, walks[player]![node]!);
+        }
+      });
+    });
+    clearLines += clear;
+    totalLines += lines;
+
+    let seen = 0;
+    for (const from of samples[player]!) {
+      for (const objective of map.objectives) if (!isBlocked(from, objective)) seen += 1;
+    }
+
+    const reach = map.objectives.map((objective) => walkTo(player, objective));
+    const cover = map.pieces.map((piece) => perimeterNear(board, player, piece.outline));
+    let firstMove = 0;
+    walks[player]!.forEach((cost) => {
+      if (cost > 0 && cost <= COVER_RANGE + 1e-6) firstMove += nodeArea;
+    });
+
+    return {
+      player,
+      nearestObjective: Math.min(...reach),
+      centerObjective: reach[0]!,
+      objectiveTotal: reach.reduce((sum, value) => sum + value, 0),
+      rivalGap,
+      coverPieces: cover.filter((inches) => inches > 0).length,
+      coverInches: cover.reduce((sum, inches) => sum + inches, 0),
+      exposure: clear / lines,
+      objectiveView: seen / (samples[player]!.length * map.objectives.length),
+      territory: territory[player]!,
+      firstMove,
+    };
+  });
+
+  const spreadOf = (metric: BalanceMetric): number => {
+    const values = players.map((p) => p[metric]);
+    const max = Math.max(...values);
+    const min = Math.min(...values);
+    if (max - min < 1e-9) return 0;
+    const isShare = metric === "exposure" || metric === "objectiveView";
+    return isShare ? max - min : (max - min) / max;
+  };
+  const spread: Record<BalanceMetric, number> = {
+    nearestObjective: spreadOf("nearestObjective"),
+    centerObjective: spreadOf("centerObjective"),
+    objectiveTotal: spreadOf("objectiveTotal"),
+    rivalGap: spreadOf("rivalGap"),
+    coverPieces: spreadOf("coverPieces"),
+    coverInches: spreadOf("coverInches"),
+    exposure: spreadOf("exposure"),
+    objectiveView: spreadOf("objectiveView"),
+    territory: spreadOf("territory"),
+    firstMove: spreadOf("firstMove"),
+  };
+
+  let narrowestPassage = Infinity;
+  map.pieces.forEach((piece, i) => {
+    for (const gap of edgeGaps(board, piece.footprint)) {
+      if (gap > 1e-6 || gap < -1e-6) narrowestPassage = Math.min(narrowestPassage, gap);
+    }
+    for (const other of map.pieces.slice(i + 1)) {
+      narrowestPassage = Math.min(narrowestPassage, boxDistance(piece.footprint, other.footprint));
+    }
+  });
+
+  return {
+    players,
+    spread,
+    worstSpread: Math.max(...Object.values(spread)),
+    narrowestPassage,
+    clearLineShare: clearLines / totalLines,
+  };
+}
+
+export interface OwnerFrame {
+  /** Unitario desde el centro hacia el jugador. */
+  along: Point;
+  /** Unitario hacia su izquierda, de pie en su lado y mirando al centro; en 4, hacia su borde largo. */
+  left: Point;
+}
+
+export function ownerFrame(players: MapPlayers, player: number): OwnerFrame {
+  const t = SYMMETRY[players][player] ?? IDENTITY;
+  return {
+    along: apply(t, { x: 0, y: -1 }),
+    left: apply(t, { x: players === 4 ? -1 : 1, y: 0 }),
+  };
+}
+
+export interface FrameBounds {
+  near: number;
+  far: number;
+  right: number;
+  left: number;
+}
+
+export function boundsInFrame(points: Point[], frame: OwnerFrame): FrameBounds {
+  const along = points.map((p) => p.x * frame.along.x + p.y * frame.along.y);
+  const left = points.map((p) => p.x * frame.left.x + p.y * frame.left.y);
+  return {
+    near: Math.min(...along),
+    far: Math.max(...along),
+    right: Math.min(...left),
+    left: Math.max(...left),
+  };
+}
+
+export function toInches(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/** Las dos medidas que bastan para colocar la pieza. */
+export function measurePiece(map: GeneratedMap, piece: MapPiece): Placement {
+  const bounds = boundsInFrame(piece.outline, ownerFrame(map.players, piece.frame));
+  const halfW = map.width / 2;
+  const halfH = map.height / 2;
+  const centered = Math.abs(bounds.left + bounds.right) < 1e-6;
+
+  if (map.variant === "hex") {
+    const along = { from: "center", value: toInches(bounds.near) } as const;
+    if (centered) return { along, across: { from: "axis", toward: null, value: 0 } };
+    return bounds.right >= -1e-6
+      ? { along, across: { from: "axis", toward: "left", value: toInches(bounds.right) } }
+      : { along, across: { from: "axis", toward: "right", value: toInches(-bounds.left) } };
+  }
+
+  const along =
+    Math.abs(bounds.near + bounds.far) < 1e-6
+      ? ({ from: "center", value: 0 } as const)
+      : ({ from: "ownEdge", value: toInches(halfH - bounds.far) } as const);
+  if (map.variant === "quarters") {
+    return centered
+      ? { along, across: { from: "axis", toward: null, value: 0 } }
+      : { along, across: { from: "longEdge", toward: null, value: toInches(halfW - bounds.left) } };
+  }
+  const fromLeft = toInches(halfW - bounds.left);
+  const fromRight = toInches(halfW + bounds.right);
+  return fromLeft <= fromRight
+    ? { along, across: { from: "left", toward: null, value: fromLeft } }
+    : { along, across: { from: "right", toward: null, value: fromRight } };
+}
+
+export interface PieceCount {
+  spec: PieceSpec;
+  count: number;
+}
+
+export function countPieces(map: GeneratedMap): PieceCount[] {
+  return Object.values(PIECES).flatMap((spec) => {
+    const count = map.pieces.filter((piece) => piece.kind === spec.kind).length;
+    return count > 0 ? [{ spec, count }] : [];
+  });
+}
+
+export function densityLabel(density: MapDensity): string {
+  return { low: "Poco terreno", medium: "Terreno medio", high: "Mucho terreno" }[density];
+}
+
+export function isMapRecord(value: unknown): value is RoomMapRecord {
+  if (!value || typeof value !== "object") return false;
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.seed === "string" &&
+    record.seed.length > 0 &&
+    record.seed.length <= 40 &&
+    (record.players === 2 || record.players === 3 || record.players === 4) &&
+    (record.density === "low" || record.density === "medium" || record.density === "high") &&
+    typeof record.generatorVersion === "number"
+  );
+}

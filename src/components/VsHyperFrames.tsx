@@ -1,7 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Crosshair, Play, Shield, Swords, Users } from "lucide-react";
+import { ArrowLeft, Dices, LogOut, Play } from "lucide-react";
 import type { FactionData, PlayerRecord, TeamFormat } from "../types/game";
+import { FORMAT_LABEL, isRealPhoto, leadPortrait } from "./entry/entryData";
+import { getActivePlayers } from "./entry/initiativeState";
+import { LeaveSheet } from "./entry/LeaveSheet";
+import { ActionBar, ErrorNote, FactionEmblem, FitText, Portrait, WaitingDots } from "./entry/pieces";
+import { bandStyle, SeamMark, Seams } from "./entry/stage";
+import { HudButton, IconButton } from "./hud";
 
 export interface ClashAgentsInfo {
   attackerName: string;
@@ -11,330 +17,91 @@ export interface ClashAgentsInfo {
   weaponName: string;
 }
 
+interface VsExit {
+  code: string;
+  onLeave: () => void;
+  onBackToRoom?: () => void;
+}
+
 export interface VsHyperFramesProps {
   players: PlayerRecord[];
-  factionsById: Record<string, FactionData>;
+  factionsById: Readonly<Record<string, FactionData>>;
   teamFormat: TeamFormat;
-  onContinue: () => void;
-  isHost: boolean;
+  purpose: "start" | "preview" | "clash";
+  canContinue: boolean;
+  busy?: boolean;
+  errorMessage?: string | null;
   clashAgents?: ClashAgentsInfo | null;
+  exit?: VsExit;
+  onContinue: () => void;
 }
 
-function isRealPhoto(url: string | undefined | null): url is string {
-  const trimmed = typeof url === "string" ? url.trim() : "";
-  return trimmed.length > 0 && !trimmed.startsWith("data:image/svg+xml");
-}
-
-function leadMiniature(faction?: FactionData): string | null {
-  return (
-    faction?.operatives[0]?.portraitUrl ||
-    faction?.heroImages.find((s) => !s.includes("/factions/")) ||
-    faction?.heroImages[0] ||
-    null
-  );
-}
-
-interface FactionIconProps {
-  svg?: string;
-  label: string;
-  size?: "sm" | "md" | "lg" | "xl";
-}
-
-function FactionIcon({ svg, label, size = "sm" }: FactionIconProps) {
-  const boxClass =
-    size === "xl"
-      ? "h-16 w-16 p-2.5 sm:h-20 sm:w-20"
-      : size === "lg"
-        ? "h-10 w-10 p-1.5"
-        : size === "md"
-          ? "h-8 w-8 p-1.5"
-          : "h-6 w-6 p-1";
-
-  const fallbackIconClass =
-    size === "xl"
-      ? "h-10 w-10"
-      : size === "lg"
-        ? "h-7 w-7"
-        : size === "md"
-          ? "h-5 w-5"
-          : "h-4 w-4";
-
-  if (!svg) {
-    return (
-      <span
-        aria-hidden="true"
-        className={`inline-flex shrink-0 items-center justify-center text-[var(--accent-text)] ${boxClass}`}
-      >
-        <Shield className={fallbackIconClass} />
-      </span>
-    );
-  }
-
-  return (
-    <span
-      role="img"
-      aria-label={label}
-      className={`inline-flex shrink-0 items-center justify-center text-[var(--accent-text)] [&>svg]:h-full [&>svg]:w-full ${boxClass}`}
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
-  );
-}
-
-interface FighterCardProps {
-  player: PlayerRecord;
-  faction?: FactionData;
-  align?: "left" | "right" | "center";
-  compact?: boolean;
-  dataSlot: string;
-}
-
-function FighterCard({
-  player,
-  faction,
-  align = "left",
-  compact = false,
-  dataSlot,
-}: FighterCardProps) {
-  const heroImage = leadMiniature(faction);
-  const hasRealAvatar = isRealPhoto(player.avatarUrl);
-  const color = player.colorHex || faction?.accentColor || "#c93a08";
-
-  const [imgError, setImgError] = useState(false);
-  const [avatarError, setAvatarError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [heroImage]);
-
-  useEffect(() => {
-    setAvatarError(false);
-  }, [player.avatarUrl]);
-
-  const showHero = Boolean(heroImage) && !imgError;
-  const showPhoto = hasRealAvatar && !avatarError;
-  const factionLabel = faction?.name ?? player.factionId;
-
-  return (
-    <article
-      data-vs-card={dataSlot}
-      className="clip-corner relative flex min-w-0 flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface)]"
-      style={{
-        boxShadow:
-          "inset 0 0 0 1px rgba(255,250,242,0.06), 0 12px 32px rgba(0,0,0,0.7)",
-      }}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none h-1.5 w-full shrink-0"
-        style={{ backgroundColor: color }}
-      />
-
-      <div
-        className={`relative flex w-full items-end justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#121519] ${
-          compact
-            ? "h-32 sm:h-40"
-            : "h-44 sm:h-64 md:h-72"
-        }`}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            background: `radial-gradient(circle at 50% 65%, ${color} 0%, transparent 70%)`,
-          }}
-        />
-
-        {showHero && heroImage ? (
-          <img
-            src={heroImage}
-            alt=""
-            onError={() => setImgError(true)}
-            onLoad={(e) => {
-              if (e.currentTarget.naturalWidth === 0) {
-                setImgError(true);
-              }
-            }}
-            className="relative z-10 h-full w-full object-contain object-bottom p-1.5 sm:p-2"
-          />
-        ) : (
-          <div className="relative z-10 flex h-full w-full items-center justify-center">
-            <FactionIcon svg={faction?.iconSvg} label={factionLabel} size="xl" />
-          </div>
-        )}
-
-      </div>
-
-      <div
-        className={`relative z-10 flex flex-1 flex-col justify-between gap-2.5 p-2.5 sm:p-4 ${
-          align === "right"
-            ? "items-center text-center sm:items-end sm:text-right"
-            : align === "center"
-              ? "items-center text-center"
-              : "items-center text-center sm:items-start sm:text-left"
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-center gap-1">
-          {player.teamGroup ? (
-            <span
-              className="rounded px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-[var(--text)] sm:px-2 sm:text-xs"
-              style={{ border: `1px solid ${color}` }}
-            >
-              Eq. {player.teamGroup}
-            </span>
-          ) : null}
-          <span className="tabular-nums rounded border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--dim)] sm:px-2 sm:text-xs">
-            Jugador {player.teamSlot}
-          </span>
-        </div>
-
-        <div
-          className={`flex w-full min-w-0 flex-col items-center gap-2 sm:gap-3 ${
-            align === "right"
-              ? "sm:flex-row-reverse"
-              : align === "center"
-                ? "sm:flex-col"
-                : "sm:flex-row"
-          }`}
-        >
-          {showPhoto ? (
-            <div
-              className="relative h-14 w-14 shrink-0 overflow-hidden rounded border-2 bg-[var(--bg)]"
-              style={{ borderColor: color }}
-            >
-              <img
-                src={player.avatarUrl}
-                alt=""
-                onError={() => setAvatarError(true)}
-                onLoad={(e) => {
-                  if (e.currentTarget.naturalWidth === 0) {
-                    setAvatarError(true);
-                  }
-                }}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ) : null}
-
-          <div className="w-full min-w-0">
-            <h2 className="font-sheet text-[13px] font-black uppercase leading-tight tracking-wide text-[var(--text)] [overflow-wrap:anywhere] min-[360px]:text-[15px] sm:text-2xl md:text-3xl">
-              {player.displayName}
-            </h2>
-            <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)] sm:text-xs">
-              {faction?.allegiance ?? "Comando"}
-            </p>
-          </div>
-        </div>
-
-        <div
-          className={`flex w-full min-w-0 items-center justify-center gap-1.5 rounded border border-[var(--border-subtle)] bg-[#0c0a09] px-2 py-1.5 sm:w-auto sm:gap-2 sm:px-3 sm:py-2 ${
-            align === "right" ? "sm:flex-row-reverse" : "sm:flex-row"
-          }`}
-        >
-          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[var(--border-subtle)] bg-[var(--bg)]">
-            <FactionIcon svg={faction?.iconSvg} label={factionLabel} size="sm" />
-          </span>
-          <p className="min-w-0 break-words text-xs font-bold uppercase leading-tight tracking-wide text-[var(--text)] sm:text-sm">
-            {factionLabel}
-          </p>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function ClashAgentCard({
-  name,
-  portraitUrl,
-  roleLabel,
-  align,
-}: {
+interface Fighter {
+  id: string;
   name: string;
-  portraitUrl: string;
-  roleLabel: "Atacante" | "Defensor";
-  align: "left" | "right";
-}) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [portraitUrl]);
-
-  const isAttacker = roleLabel === "Atacante";
-  const borderColor = isAttacker ? "border-[var(--accent)]" : "border-[var(--danger)]";
-  const badgeBg = isAttacker ? "bg-[var(--accent)]" : "bg-[var(--danger)]";
-  const glowColor = isAttacker ? "#c93a08" : "#b92c32";
-  const showPortrait = Boolean(portraitUrl) && !imgError;
-
-  return (
-    <article
-      data-vs-card={align}
-      className={`clip-corner relative flex min-w-0 flex-col overflow-hidden border-2 bg-[var(--surface)] ${borderColor}`}
-    >
-      <div className="relative flex h-44 w-full items-end justify-center overflow-hidden border-b border-[var(--border-subtle)] bg-[#0a0807] sm:h-64">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            background: `radial-gradient(circle at 50% 65%, ${glowColor} 0%, transparent 70%)`,
-          }}
-        />
-        {showPortrait ? (
-          <img
-            src={portraitUrl}
-            alt=""
-            onError={() => setImgError(true)}
-            onLoad={(e) => {
-              if (e.currentTarget.naturalWidth === 0) {
-                setImgError(true);
-              }
-            }}
-            className="relative z-10 h-full w-full object-contain object-bottom p-2"
-          />
-        ) : (
-          <div className="relative z-10 flex h-full w-full items-center justify-center text-[var(--accent-text)]">
-            {isAttacker ? (
-              <Crosshair className="h-14 w-14 opacity-75" />
-            ) : (
-              <Shield className="h-14 w-14 opacity-75" />
-            )}
-          </div>
-        )}
-      </div>
-
-      <div
-        className={`flex flex-1 flex-col justify-between gap-2 p-3 sm:p-4 ${
-          align === "right"
-            ? "items-center text-center sm:items-end sm:text-right"
-            : "items-center text-center sm:items-start sm:text-left"
-        }`}
-      >
-        <span
-          className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-[var(--on-accent)] sm:px-2.5 sm:py-1 sm:text-xs ${badgeBg}`}
-        >
-          {isAttacker ? (
-            <Crosshair className="h-3.5 w-3.5 shrink-0" />
-          ) : (
-            <Shield className="h-3.5 w-3.5 shrink-0" />
-          )}
-          <span>{roleLabel}</span>
-        </span>
-        <h2 className="font-sheet w-full break-words text-xl font-black uppercase leading-tight tracking-wide text-[var(--text)] sm:text-3xl">
-          {name}
-        </h2>
-      </div>
-    </article>
-  );
+  detail: string;
+  colorHex: string;
+  portrait: string;
+  photo?: string;
+  faction?: FactionData;
+  tag?: string;
 }
 
-function VsEmblem({ className = "" }: { className?: string }) {
+const CLASH_COLORS = { attacker: "#ff5a00", defender: "#c4323a" } as const;
+const SPARKS = 14;
+
+function playerFighters(
+  players: PlayerRecord[],
+  factionsById: VsHyperFramesProps["factionsById"],
+  isTeams: boolean,
+): Fighter[] {
+  return getActivePlayers(players).map((player) => {
+    const faction = factionsById[player.factionId];
+    const group = player.teamGroup ?? (player.teamSlot <= 2 ? "A" : "B");
+    return {
+      id: player.id,
+      name: player.displayName,
+      detail: faction?.name ?? player.factionId,
+      colorHex: player.colorHex,
+      portrait: leadPortrait(faction),
+      photo: isRealPhoto(player.avatarUrl) ? player.avatarUrl : undefined,
+      faction,
+      tag: isTeams ? `Equipo ${group}` : undefined,
+    };
+  });
+}
+
+function clashFighters(clash: ClashAgentsInfo): Fighter[] {
+  return [
+    {
+      id: "attacker",
+      name: clash.attackerName,
+      detail: clash.weaponName,
+      colorHex: CLASH_COLORS.attacker,
+      portrait: clash.attackerPortrait,
+      tag: "Ataca",
+    },
+    {
+      id: "defender",
+      name: clash.defenderName,
+      detail: "Recibe el ataque",
+      colorHex: CLASH_COLORS.defender,
+      portrait: clash.defenderPortrait,
+      tag: "Defiende",
+    },
+  ];
+}
+
+function VsMark({ size }: { size: "lg" | "sm" }) {
   return (
     <div
       data-vs-badge
-      className={`z-30 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--amber)] bg-[#070606] shadow-[0_0_28px_rgba(201,58,8,0.9)] sm:h-20 sm:w-20 md:h-24 md:w-24 ${className}`}
+      className={`hud-octagon flex items-center justify-center bg-[var(--amber)] ${size === "lg" ? "h-[88px] w-[88px]" : "h-12 w-12"}`}
     >
       <span
-        className="font-sheet text-2xl font-black italic tracking-tighter text-[var(--accent-text)] sm:text-4xl md:text-5xl"
-        style={{ textShadow: "0 0 16px #c93a08" }}
+        className={`hud-octagon font-sheet flex items-center justify-center bg-[var(--bg)] font-black italic leading-none text-[var(--text)] ${
+          size === "lg" ? "h-[82px] w-[82px] text-5xl" : "h-[42px] w-[42px] text-2xl"
+        }`}
       >
         VS
       </span>
@@ -346,373 +113,206 @@ export function VsHyperFrames({
   players,
   factionsById,
   teamFormat,
-  onContinue,
-  isHost,
+  purpose,
+  canContinue,
+  busy = false,
+  errorMessage = null,
   clashAgents = null,
+  exit,
+  onContinue,
 }: VsHyperFramesProps) {
-  const rootRef = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const timeline = useRef<gsap.core.Timeline | null>(null);
+  const [leaving, setLeaving] = useState(false);
 
-  const activePlayers = useMemo(
-    () =>
-      players
-        .filter((p) => !p.isSpectator)
-        .slice()
-        .sort((a, b) => a.teamSlot - b.teamSlot),
-    [players],
-  );
+  const isTeams = teamFormat === "2v2";
+  const fighters = clashAgents ? clashFighters(clashAgents) : playerFighters(players, factionsById, isTeams);
+  const count = Math.max(2, fighters.length);
+  const cast = fighters.map((f) => f.id).join();
 
-  const teamA = useMemo(
-    () =>
-      activePlayers.filter(
-        (p) =>
-          p.teamGroup === "A" || (p.teamGroup === null && p.teamSlot <= 2),
-      ),
-    [activePlayers],
-  );
-
-  const teamB = useMemo(
-    () =>
-      activePlayers.filter(
-        (p) => p.teamGroup === "B" || (p.teamGroup === null && p.teamSlot > 2),
-      ),
-    [activePlayers],
-  );
-
-  const isClash = Boolean(clashAgents);
-  const playerCount = activePlayers.length;
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>("[data-vs-card]");
-      const badge = root.querySelector<HTMLElement>("[data-vs-badge]");
-      const slash = root.querySelector<HTMLElement>("[data-vs-slash]");
-      const footer = root.querySelector<HTMLElement>("[data-vs-footer]");
-      const weaponPill = root.querySelector<HTMLElement>("[data-vs-weapon]");
+      const landscape = window.matchMedia("(orientation: landscape)").matches;
+      const bands = gsap.utils.toArray<HTMLElement>("[data-vs-band]");
+      const plates = gsap.utils.toArray<HTMLElement>("[data-vs-plate]");
+      const impact = 0.36;
+      const fromSide = (index: number) => (index % 2 === 0 ? -1 : 1);
 
-      if (reducedMotion) {
-        gsap.set(
-          [...cards, badge, slash, footer, weaponPill].filter(Boolean),
-          {
-            opacity: 1,
-            x: 0,
-            y: 0,
-            scale: 1,
-          },
-        );
-        return;
-      }
-
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-      if (slash) {
-        tl.fromTo(
-          slash,
-          { scaleY: 0, opacity: 0 },
-          { scaleY: 1, opacity: 1, duration: 0.35 },
+      const tl = gsap.timeline();
+      timeline.current = tl;
+      bands.forEach((band, index) => {
+        tl.from(
+          band,
+          { [landscape ? "yPercent" : "xPercent"]: 105 * fromSide(index), duration: impact, ease: "power3.in" },
           0,
         );
-      }
-
-      cards.forEach((card, index) => {
-        const slot = card.dataset.vsCard ?? "";
-        const fromX =
-          slot === "left" || slot === "a" || slot === "tl" || slot === "bl"
-            ? -64
-            : slot === "right" ||
-                slot === "b" ||
-                slot === "tr" ||
-                slot === "br"
-              ? 64
-              : 0;
-        const fromY =
-          slot === "top" || slot === "tl" || slot === "tr"
-            ? -28
-            : slot === "bottom" || slot === "bl" || slot === "br"
-              ? 28
-              : 0;
-
+      });
+      tl.from("[data-vs-art]", { scale: 1.32, duration: 1.15, ease: "expo.out" }, impact);
+      tl.fromTo("[data-vs-flash]", { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, impact);
+      tl.fromTo(
+        "[data-vs-stage]",
+        { x: -9, y: 5 },
+        { x: 0, y: 0, duration: 0.42, ease: "elastic.out(1.4, 0.22)" },
+        impact,
+      );
+      tl.from("[data-vs-seams]", { opacity: 0, duration: 0.08 }, impact);
+      tl.from("[data-vs-badge]", { scale: 3.2, opacity: 0, rotate: -24, duration: 0.42, ease: "back.out(1.9)" }, impact + 0.06);
+      gsap.utils.toArray<HTMLElement>("[data-vs-spark]").forEach((spark, index) => {
+        const angle = (index / SPARKS) * Math.PI * 2 + 0.3;
+        const reach = 110 + (index % 4) * 42;
         tl.fromTo(
-          card,
-          { opacity: 0, x: fromX, y: fromY, scale: 0.94 },
-          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.48 },
-          0.06 + index * 0.08,
+          spark,
+          { x: 0, y: 0, scale: 1, opacity: 1 },
+          {
+            x: Math.cos(angle) * reach,
+            y: Math.sin(angle) * reach,
+            scale: 0.2,
+            opacity: 0,
+            duration: 0.55 + (index % 3) * 0.12,
+            ease: "power3.out",
+          },
+          impact + 0.04,
         );
       });
-
-      if (badge) {
-        tl.fromTo(
-          badge,
-          { opacity: 0, scale: 2.2, rotate: -12 },
-          {
-            opacity: 1,
-            scale: 1,
-            rotate: 0,
-            duration: 0.45,
-            ease: "back.out(1.7)",
-          },
-          0.28,
+      plates.forEach((plate, index) => {
+        tl.from(
+          plate,
+          { xPercent: 110 * fromSide(index), opacity: 0, duration: 0.42, ease: "expo.out" },
+          impact + 0.14 + index * 0.07,
         );
-      }
+      });
+    }, root);
 
-      if (weaponPill) {
-        tl.fromTo(
-          weaponPill,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.32 },
-          0.44,
-        );
-      }
+    return () => {
+      timeline.current = null;
+      ctx.revert();
+    };
+  }, [cast]);
 
-      // El pie con «Comenzar batalla» queda fuera de la línea de tiempo: la acción principal se ve desde el primer fotograma.
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, [
-    isClash,
-    playerCount,
-    teamFormat,
-    clashAgents?.attackerName,
-    clashAgents?.defenderName,
-  ]);
-
-  const formatLabel = isClash
-    ? "CHOQUE DE COMBATE"
-    : teamFormat === "2v2"
-      ? "OPERACIÓN 2 VS 2"
-      : playerCount === 3
-        ? "TRIDENTE TÁCTICO"
-        : playerCount >= 4
-          ? "TODOS CONTRA TODOS (4)"
-          : "DUELO DE COMANDOS";
+  const isClash = purpose === "clash";
+  const title = isClash
+    ? "Choque"
+    : isTeams
+      ? FORMAT_LABEL["2v2"]
+      : fighters.length > 2
+        ? `${fighters.length} comandos`
+        : "Duelo";
+  const action = {
+    start: { label: busy ? "Desplegando" : "Comenzar batalla", icon: Play },
+    preview: { label: "Volver a la partida", icon: ArrowLeft },
+    clash: { label: "Tirar los dados", icon: Dices },
+  }[purpose];
+  const ActionIcon = action.icon;
 
   return (
     <section
       ref={rootRef}
       role="dialog"
       aria-modal="true"
-      aria-label={formatLabel}
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[var(--bg)] px-2.5 py-4 sm:px-8 sm:py-6"
+      aria-label={`${title}: ${fighters.map((f) => f.name).join(" contra ")}`}
+      className="fx-fade fixed inset-0 z-50 flex h-[100dvh] flex-col bg-[var(--bg)] pt-[env(safe-area-inset-top)]"
     >
       <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 18% 25%, rgba(201, 58, 8, 0.28), transparent 46%), radial-gradient(circle at 82% 75%, rgba(185, 44, 50, 0.26), transparent 46%)",
-        }}
-      />
-
-      <div
-        data-vs-slash
-        aria-hidden="true"
-        className="pointer-events-none fixed left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[var(--accent)] to-transparent opacity-50"
-      />
-
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[var(--accent)] bg-[var(--surface)] text-[var(--accent-text)]">
-            {isClash ? (
-              <Swords className="h-5 w-5" />
-            ) : (
-              <Users className="h-5 w-5" />
-            )}
-          </span>
-          <h1 className="font-sheet break-words text-base font-black uppercase leading-tight tracking-wider text-[var(--text)] sm:text-2xl">
-            {formatLabel}
-          </h1>
-        </div>
-
-        <span className="tabular-nums shrink-0 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--dim)]">
-          {isClash ? "Combate" : `${playerCount} Jugadores`}
-        </span>
-      </header>
-
-      <div className="relative z-10 mx-auto my-auto flex w-full max-w-6xl flex-col items-center justify-center py-4 sm:py-6">
-        {clashAgents ? (
-          <div className="flex w-full flex-col gap-4">
-            <div className="relative grid w-full grid-cols-2 items-stretch gap-2.5 sm:gap-6 md:gap-10">
-              <ClashAgentCard
-                name={clashAgents.attackerName}
-                portraitUrl={clashAgents.attackerPortrait}
-                roleLabel="Atacante"
-                align="left"
-              />
-
-              <VsEmblem className="pointer-events-none absolute left-1/2 top-[88px] -translate-x-1/2 -translate-y-1/2 sm:top-[128px]" />
-
-              <ClashAgentCard
-                name={clashAgents.defenderName}
-                portraitUrl={clashAgents.defenderPortrait}
-                roleLabel="Defensor"
-                align="right"
-              />
-            </div>
-
-            <div data-vs-weapon className="flex justify-center">
-              <div className="inline-flex items-center gap-2 rounded border border-[var(--amber)] bg-[var(--surface)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--text)] sm:text-sm">
-                <Swords className="h-4 w-4 shrink-0 text-[var(--amber)]" />
-                <span>Arma: {clashAgents.weaponName}</span>
-              </div>
-            </div>
-          </div>
-        ) : teamFormat === "2v2" && playerCount >= 3 ? (
-          <div className="relative grid w-full grid-cols-2 items-start gap-2.5 sm:gap-6 lg:grid-cols-[1fr_auto_1fr]">
-            <div className="flex min-w-0 flex-col gap-2.5">
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-1">
-                <span className="font-sheet text-xs font-black uppercase tracking-widest text-[var(--accent-text)] sm:text-sm">
-                  Escuadra A
-                </span>
-                <span className="tabular-nums text-[11px] text-[var(--dim)]">
-                  {teamA.length}
-                </span>
-              </div>
-              {teamA.map((player) => (
-                <FighterCard
-                  key={player.id}
-                  player={player}
-                  faction={factionsById[player.factionId]}
-                  align="left"
-                  compact
-                  dataSlot="a"
-                />
-              ))}
-            </div>
-
-            <VsEmblem className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:static lg:my-auto lg:translate-x-0 lg:translate-y-0" />
-
-            <div className="flex min-w-0 flex-col gap-2.5">
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-1 sm:flex-row-reverse">
-                <span className="font-sheet text-xs font-black uppercase tracking-widest text-[var(--danger-text)] sm:text-sm">
-                  Escuadra B
-                </span>
-                <span className="tabular-nums text-[11px] text-[var(--dim)]">
-                  {teamB.length}
-                </span>
-              </div>
-              {teamB.map((player) => (
-                <FighterCard
-                  key={player.id}
-                  player={player}
-                  faction={factionsById[player.factionId]}
-                  align="right"
-                  compact
-                  dataSlot="b"
-                />
-              ))}
-            </div>
-          </div>
-        ) : playerCount === 3 ? (
-          <div className="relative flex w-full flex-col items-center gap-4">
-            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-              {activePlayers.map((player, index) => (
-                <FighterCard
-                  key={player.id}
-                  player={player}
-                  faction={factionsById[player.factionId]}
-                  align={
-                    index === 0 ? "left" : index === 2 ? "right" : "center"
-                  }
-                  compact
-                  dataSlot={
-                    index === 0 ? "left" : index === 2 ? "right" : "top"
-                  }
-                />
-              ))}
-            </div>
+        data-vs-stage
+        className="en-stage"
+        onPointerDown={() => timeline.current?.progress(1)}
+      >
+        {fighters.map((fighter, index) => {
+          const nameFirst = index % 2 === 0;
+          return (
             <div
-              data-vs-badge
-              className="flex items-center gap-2 rounded-full border-2 border-[var(--amber)] bg-[#070606] px-5 py-2 shadow-[0_0_24px_rgba(201,58,8,0.65)]"
+              key={fighter.id}
+              data-vs-band
+              data-count={count}
+              data-side={nameFirst ? "a" : "b"}
+              className="en-band en-vs"
+              style={bandStyle(index, count, fighter.colorHex)}
             >
-              <Swords className="h-5 w-5 text-[var(--amber)]" />
-              <span className="font-sheet text-lg font-black uppercase tracking-widest text-[var(--accent-text)]">
-                TRIDENTE VS
-              </span>
-            </div>
-          </div>
-        ) : playerCount >= 4 ? (
-          <div className="relative grid w-full grid-cols-2 gap-2.5 sm:gap-5">
-            {activePlayers.slice(0, 4).map((player, index) => {
-              const slotMap = ["tl", "tr", "bl", "br"] as const;
-              const align = index % 2 === 0 ? "left" : "right";
-              return (
-                <FighterCard
-                  key={player.id}
-                  player={player}
-                  faction={factionsById[player.factionId]}
-                  align={align}
-                  compact
-                  dataSlot={slotMap[index]}
-                />
-              );
-            })}
-            <VsEmblem className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
-          </div>
-        ) : (
-          <div className="relative grid w-full grid-cols-2 items-stretch gap-2.5 sm:gap-6 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-8">
-            {activePlayers[0] ? (
-              <FighterCard
-                player={activePlayers[0]}
-                faction={factionsById[activePlayers[0].factionId]}
-                align="left"
-                dataSlot="left"
-              />
-            ) : null}
-
-            <VsEmblem className="pointer-events-none absolute left-1/2 top-[92px] -translate-x-1/2 -translate-y-1/2 sm:top-[132px] md:static md:translate-x-0 md:translate-y-0" />
-
-            {activePlayers[1] ? (
-              <FighterCard
-                player={activePlayers[1]}
-                faction={factionsById[activePlayers[1].factionId]}
-                align="right"
-                dataSlot="right"
-              />
-            ) : (
-              <div
-                data-vs-card="right"
-                className="flex min-h-[220px] items-center justify-center rounded border border-dashed border-[var(--border)] bg-[var(--surface)] p-4 text-center text-xs text-[var(--dim)] sm:text-sm"
-              >
-                Esperando oponente...
+              <div className="en-band-tint" />
+              <div className="en-vs-half">
+                <div data-vs-art className="en-vs-art">
+                  <FactionEmblem faction={fighter.faction} className="en-vs-crest" />
+                  <Portrait eager blend src={fighter.portrait} faction={fighter.faction} className="h-full w-full" />
+                </div>
+                <div data-vs-plate className="en-vs-name">
+                  <div className={`en-plate w-full ${nameFirst ? "en-plate-left" : "en-plate-right"}`}>
+                    {fighter.tag ? (
+                      <p className="mb-0.5 text-[13px] font-bold leading-tight text-[var(--amber)]">{fighter.tag}</p>
+                    ) : null}
+                    <div className={`flex items-center gap-2.5 ${nameFirst ? "" : "flex-row-reverse"}`}>
+                      {fighter.photo ? (
+                        <Portrait eager src="" photo={fighter.photo} className="h-11 w-11 shrink-0" />
+                      ) : null}
+                      <div className="min-w-0 flex-1">
+                        <h2>
+                          <FitText max={count === 2 ? "2.375rem" : "1.75rem"}>{fighter.name}</FitText>
+                        </h2>
+                        <p className="mt-1 text-[15px] font-semibold leading-tight text-[var(--dim)]">{fighter.detail}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          );
+        })}
+        <Seams count={count} />
+        {Array.from({ length: count - 1 }, (_, i) => i + 1)
+          .filter((index) => !isTeams || isClash || index === Math.ceil(count / 2))
+          .map((index) => (
+            <SeamMark key={index} index={index} count={count}>
+              <VsMark size={count === 2 || isTeams ? "lg" : "sm"} />
+            </SeamMark>
+          ))}
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10">
+          {Array.from({ length: SPARKS }, (_, i) => (
+            <span key={i} data-vs-spark className="absolute h-1.5 w-1.5 bg-[var(--amber)] opacity-0" />
+          ))}
+        </div>
+        <div aria-hidden="true" data-vs-flash className="pointer-events-none absolute inset-0 z-10 bg-[var(--text)] opacity-0" />
       </div>
 
-      <footer
-        data-vs-footer
-        className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 border-t border-[var(--border)] pt-3.5 sm:flex-row"
-      >
-        <p className="text-center text-xs text-[var(--dim)] sm:text-left sm:text-sm">
-          {isClash
-            ? "Confirma los combatientes para pasar a la tirada de dados."
-            : isHost
-              ? "Cuando estéis en la mesa, empieza la partida."
-              : "Esperando a que el anfitrión inicie la partida."}
-        </p>
+      <ActionBar>
+        {errorMessage ? <ErrorNote key={errorMessage}>{errorMessage}</ErrorNote> : null}
+        <div className="flex items-stretch gap-2">
+          {exit ? (
+            <IconButton label="Salir" className="h-auto! w-14! shrink-0" onClick={() => setLeaving(true)}>
+              <LogOut aria-hidden="true" className="h-5 w-5 -scale-x-100" />
+            </IconButton>
+          ) : null}
+          {canContinue ? (
+            <HudButton
+              autoFocus
+              tone="primary"
+              size="lg"
+              disabled={busy}
+              className="en-cta min-w-0 flex-1"
+              icon={<ActionIcon aria-hidden="true" className="h-5 w-5" />}
+              onClick={onContinue}
+            >
+              {action.label}
+            </HudButton>
+          ) : (
+            <p role="status" className="flex min-h-[56px] flex-1 items-center justify-center gap-2 text-[15px] font-semibold">
+              Esperando a que comience la batalla <WaitingDots />
+            </p>
+          )}
+        </div>
+      </ActionBar>
 
-        <button
-          type="button"
-          onClick={onContinue}
-          disabled={!isClash && !isHost}
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded bg-[var(--accent)] px-6 py-3 text-sm font-black uppercase tracking-wider text-[var(--on-accent)] transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:border disabled:border-[var(--border)] disabled:bg-[var(--surface-2)] disabled:text-[var(--dim)] disabled:opacity-100 sm:w-auto"
-        >
-          <Play className="h-4 w-4 shrink-0" />
-          <span>
-            {isClash
-              ? "Resolver Combate"
-              : isHost
-                ? "Comenzar Batalla"
-                : "Esperando anfitrión"}
-          </span>
-        </button>
-      </footer>
+      {exit ? (
+        <LeaveSheet
+          open={leaving}
+          code={exit.code}
+          onClose={() => setLeaving(false)}
+          onLeave={exit.onLeave}
+          onBackToRoom={exit.onBackToRoom}
+        />
+      ) : null}
     </section>
   );
 }

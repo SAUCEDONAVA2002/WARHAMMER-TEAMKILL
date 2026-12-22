@@ -157,6 +157,14 @@ describe("reglas de arma", () => {
     partial(fight(2), { resolvedDamage: 2, attackerDamageTaken: 0 });
   });
 
+  test("no gasta un crítico en bloquear un éxito normal si puede hacerlo con otro normal", () => {
+    const result = resolveFight(
+      { dice: dice([4, 3, 4, 6], 3), rules: [], dmgNormal: 4, dmgCrit: 5, woundsRemaining: 9 },
+      { dice: dice([5, 5, 6, 5], 3, 6, "def"), rules: [], dmgNormal: 3, dmgCrit: 4, woundsRemaining: 14 },
+    );
+    partial(result, { resolvedDamage: 9, attackerDamageTaken: 7 });
+  });
+
   test("Brutal impide bloquear con éxitos normales", () => {
     const result = resolveFight(
       { dice: dice([5, 5]), rules: ["Brutal"], dmgNormal: 3, dmgCrit: 4, woundsRemaining: 10 },

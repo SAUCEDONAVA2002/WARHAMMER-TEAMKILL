@@ -773,7 +773,7 @@ export function resolveFight(attacker: FightSide, defender: FightSide): FightRes
       }
 
       if (candidates.length === 0) return null;
-      candidates.sort((a, b) => b.prevented - a.prevented);
+      candidates.sort((a, b) => b.prevented - a.prevented || Number(a.blocker.isCrit) - Number(b.blocker.isCrit));
       return candidates[0];
     };
 

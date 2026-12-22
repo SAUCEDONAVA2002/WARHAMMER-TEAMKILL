@@ -27,7 +27,7 @@ export function FactionGrid({ factions, tokens, onSelect }: FactionGridProps) {
                 <span className="text-[var(--accent-text)]">
                   <FactionEmblem svg={faction.iconSvg} className="block h-4 w-4" />
                 </span>
-                {faction.allegiance} · {faction.teamSize} agentes
+                {faction.allegiance} · Escuadra de {faction.teamSize}
               </p>
               {faction.hasFullDatasheets ? null : (
                 <p className="font-sheet text-xs font-bold uppercase text-[var(--amber)]">Ficha táctica</p>
@@ -36,7 +36,7 @@ export function FactionGrid({ factions, tokens, onSelect }: FactionGridProps) {
             <button
               type="button"
               className="lib-hit"
-              aria-label={`Ver facción ${faction.name}, ${faction.allegiance}, ${faction.teamSize} agentes`}
+              aria-label={`Ver facción ${faction.name}, ${faction.allegiance}, escuadra de ${faction.teamSize}`}
               onClick={(event) => {
                 const figure = event.currentTarget.parentElement?.querySelector(".lib-figure");
                 onSelect(faction.id, (figure ?? event.currentTarget).getBoundingClientRect());

@@ -74,7 +74,7 @@ export function FactionDetail({
             </span>
             <p className="font-sheet text-lg font-bold uppercase leading-tight">
               {faction.allegiance}
-              <span className="block text-sm text-[var(--dim)]">{faction.teamSize} agentes</span>
+              <span className="block text-sm text-[var(--dim)]">Escuadra de {faction.teamSize}</span>
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">{faction.summary}</p>

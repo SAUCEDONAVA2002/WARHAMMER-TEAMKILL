@@ -10,3 +10,4 @@ public/operatives/
 .playwright-mcp/
 *.log
 models/
+!public/models/

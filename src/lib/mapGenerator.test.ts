@@ -1,0 +1,317 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import {
+  CONTROL_RADIUS,
+  CORNER_ZONE_RADIUS,
+  HEX_RADIUS,
+  MIN_PASSAGE,
+  PIECES,
+  countPieces,
+  evaluateMap,
+  generateMap,
+  isMapRecord,
+  measurePiece,
+  type BalanceMetric,
+  type GeneratedMap,
+  type MapDensity,
+  type MapPiece,
+  type MapPlayers,
+  type Point,
+} from "./mapGenerator";
+
+const PLAYERS: MapPlayers[] = [2, 3, 4];
+const DENSITIES: MapDensity[] = ["low", "medium", "high"];
+const SEEDS: Record<MapPlayers, number> = { 2: 80, 3: 80, 4: 40 };
+const TOLERANCE = 0.005;
+const SLOW = { timeout: 60_000 };
+const EPSILON = 1e-4;
+
+const EXPECTED_PIECES: Record<GeneratedMap["variant"], Record<MapDensity, number>> = {
+  "short-edge": { low: 6, medium: 8, high: 10 },
+  "long-edge": { low: 6, medium: 10, high: 14 },
+  hex: { low: 9, medium: 12, high: 15 },
+  quarters: { low: 12, medium: 18, high: 24 },
+};
+
+/** Esquinas de la huella rectangular, sacadas del dibujo y no de las cajas internas del generador. */
+function hull(piece: MapPiece): Point[] {
+  if (piece.kind !== "ruin") return piece.outline;
+  const [corner, armA, , , , armB] = piece.outline;
+  assert.ok(corner && armA && armB);
+  return [corner, armA, { x: armA.x + armB.x - corner.x, y: armA.y + armB.y - corner.y }, armB];
+}
+
+const edges = (polygon: Point[]) =>
+  polygon.map((from, i) => [from, polygon[(i + 1) % polygon.length]!] as const);
+
+function pointToSegment(p: Point, a: Point, b: Point): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+}
+
+function contains(polygon: Point[], p: Point): boolean {
+  let sign = 0;
+  for (const [a, b] of edges(polygon)) {
+    const cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+    if (Math.abs(cross) < EPSILON) continue;
+    if (sign !== 0 && Math.sign(cross) !== sign) return false;
+    sign = Math.sign(cross);
+  }
+  return true;
+}
+
+function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
+  const side = (p: Point, q: Point, r: Point) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+
+function polygonGap(a: Point[], b: Point[]): number {
+  if (a.some((p) => contains(b, p)) || b.some((p) => contains(a, p))) return 0;
+  let best = Infinity;
+  for (const [a1, a2] of edges(a)) {
+    for (const [b1, b2] of edges(b)) {
+      if (segmentsCross(a1, a2, b1, b2)) return 0;
+      best = Math.min(
+        best,
+        pointToSegment(a1, b1, b2),
+        pointToSegment(a2, b1, b2),
+        pointToSegment(b1, a1, a2),
+        pointToSegment(b2, a1, a2),
+      );
+    }
+  }
+  return best;
+}
+
+function assertPlayable(map: GeneratedMap, label: string): void {
+  const hulls = map.pieces.map(hull);
+  hulls.forEach((polygon, i) => {
+    const piece = map.pieces[i]!;
+    for (const p of polygon) {
+      assert.ok(contains(map.playArea, p), `${label}: ${piece.id} sale del área de juego`);
+    }
+    for (let k = i + 1; k < hulls.length; k += 1) {
+      const gap = polygonGap(polygon, hulls[k]!);
+      assert.ok(gap >= MIN_PASSAGE - EPSILON, `${label}: ${piece.id} y ${map.pieces[k]!.id} a ${gap}"`);
+    }
+    for (const objective of map.objectives) {
+      const gap = Math.min(...edges(polygon).map(([a, b]) => pointToSegment(objective, a, b)));
+      assert.ok(gap >= CONTROL_RADIUS, `${label}: ${piece.id} invade el objetivo ${objective.number}`);
+      assert.ok(!contains(polygon, objective), `${label}: objetivo ${objective.number} dentro de ${piece.id}`);
+    }
+    for (const zone of map.zones) {
+      if (zone.shape === "corner") {
+        const reach = Math.min(...edges(polygon).map(([a, b]) => pointToSegment(zone.anchor, a, b)));
+        assert.ok(reach >= CORNER_ZONE_RADIUS - EPSILON, `${label}: ${piece.id} entra en una zona`);
+      } else {
+        const inner = polygon.map((p) => ({
+          x: p.x + (piece.center.x - p.x) * 0.001,
+          y: p.y + (piece.center.y - p.y) * 0.001,
+        }));
+        assert.ok(polygonGap(inner, zone.outline) > 0, `${label}: ${piece.id} entra en una zona`);
+      }
+    }
+  });
+}
+
+for (const players of PLAYERS) {
+  describe(`${players} jugadores`, () => {
+    for (const density of DENSITIES) {
+      test(`${density}: ${SEEDS[players]} semillas jugables, completas y parejas`, SLOW, () => {
+        let clearLines = 0;
+        for (let i = 0; i < SEEDS[players]; i += 1) {
+          const map = generateMap({ seed: `T${i}`, players, density });
+          const label = `${players}/${density}/T${i}`;
+          assertPlayable(map, label);
+          assert.equal(map.pieces.length, EXPECTED_PIECES[map.variant][density], `${label}: faltan piezas`);
+          assert.equal(map.objectives.length, players + 1);
+
+          const balance = evaluateMap(map);
+          assert.equal(balance.players.length, players);
+          for (const [metric, spread] of Object.entries(balance.spread)) {
+            assert.ok(spread <= TOLERANCE, `${label}: ${metric as BalanceMetric} difiere ${spread}`);
+          }
+          for (const player of balance.players) {
+            assert.ok(Number.isFinite(player.objectiveTotal), `${label}: objetivo inalcanzable`);
+            assert.ok(player.coverPieces >= 1, `${label}: jugador ${player.player} sin cobertura`);
+          }
+          assert.ok(balance.narrowestPassage >= MIN_PASSAGE - EPSILON, `${label}: paso estrecho`);
+          assert.ok(balance.clearLineShare < 0.18, `${label}: ${balance.clearLineShare} líneas limpias`);
+          clearLines += balance.clearLineShare;
+        }
+        const average = clearLines / SEEDS[players];
+        assert.ok(average < 0.06, `media de líneas limpias entre zonas: ${average}`);
+      });
+
+      test(`${density}: cada jugador pone su copia con las mismas medidas`, SLOW, () => {
+        for (let i = 0; i < 10; i += 1) {
+          const map = generateMap({ seed: `M${i}`, players, density });
+          for (const piece of map.pieces) {
+            const first = map.pieces.find((other) => other.letter === piece.letter)!;
+            assert.deepEqual(measurePiece(map, piece), measurePiece(map, first), piece.id);
+            const { along, across } = measurePiece(map, piece);
+            for (const value of [along.value, across.value]) {
+              assert.ok(Number.isInteger(value), `${piece.id}: ${value}" no cae en pulgada entera`);
+            }
+          }
+        }
+      });
+    }
+  });
+}
+
+/** Los pisos tienen entrantes, así que no basta con mirar de qué lado de cada arista cae el punto. */
+const isInside = (polygon: Point[], p: Point): boolean =>
+  edges(polygon).filter(([a, b]) => a.y > p.y !== b.y > p.y && p.x < a.x + ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y))
+    .length % 2 === 1;
+
+/** Todas las plantas se dibujan en el mismo sentido: girarlas lo conserva y reflejarlas lo invierte. */
+const signedArea = (outline: Point[]): number =>
+  edges(outline).reduce((sum, [a, b]) => sum + a.x * b.y - b.x * a.y, 0);
+
+/** Piezas de cada caja: con 2 jugadores se usa una y con 3 o 4, dos. */
+const VOLKUS_BOX = "ABCDEFGHIJK";
+const VOLKUS_SEEDS: Record<MapPlayers, number> = { 2: 6, 3: 4, 4: 4 };
+/** El más parejo de los seis mapas oficiales difiere 17 % con esta misma medición. */
+const VOLKUS_TOLERANCE = 0.17;
+
+describe("Killzone: Volkus", () => {
+  for (const players of PLAYERS) {
+    test(`${players} jugadores: usa piezas de la caja, deja pasos y queda parejo`, SLOW, () => {
+      for (let i = 0; i < VOLKUS_SEEDS[players]; i += 1) {
+        const map = generateMap({ seed: `T${i}`, players, density: "medium", scenario: "volkus" });
+        const label = `volkus/${players}/T${i}`;
+        const letters = map.pieces.map((piece) => piece.kind.slice(-1)).sort();
+        if (players === 2) assert.deepEqual(letters, [...VOLKUS_BOX], label);
+        if (players === 4) assert.deepEqual(letters, [...VOLKUS_BOX].flatMap((letter) => [letter, letter]), label);
+        for (const letter of letters) assert.ok(letters.filter((other) => other === letter).length <= 2, label);
+        assert.equal(new Set(map.pieces.map((piece) => piece.id)).size, map.pieces.length, label);
+
+        for (const piece of map.pieces) {
+          for (const p of piece.outline) assert.ok(contains(map.playArea, p), `${label}: ${piece.id} sale de la mesa`);
+          const [a, b, c] = piece.outline as [Point, Point, Point];
+          const isRightAngled = Math.abs((b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y)) < EPSILON;
+          assert.ok(isRightAngled, `${label}: ${piece.id} deformada`);
+          assert.ok(signedArea(piece.outline) > 0, `${label}: ${piece.id} sale en espejo y no se puede montar`);
+        }
+
+        for (const piece of map.pieces) {
+          const { along, across } = measurePiece(map, piece);
+          for (const value of [along.value, across.value]) {
+            assert.ok(Number.isInteger(value) && value >= 0, `${label}: ${piece.id} se mide a ${value}"`);
+          }
+          for (const { cx, cy } of piece.doors) {
+            const gap = Math.min(...edges(map.playArea).map(([a, b]) => pointToSegment({ x: cx, y: cy }, a, b)));
+            assert.ok(gap >= MIN_PASSAGE - EPSILON, `${label}: la puerta de ${piece.id} da al borde`);
+          }
+          if (PIECES[piece.kind].shape === "block") continue;
+          for (const other of map.pieces) {
+            if (other.id === piece.id || !other.floor) continue;
+            for (const wall of piece.walls) {
+              for (const t of [-1, -0.5, 0, 0.5, 1]) {
+                const reach = (Math.max(wall.hx, wall.hy) - 0.05) * t;
+                const isLong = wall.hx > wall.hy;
+                const p = {
+                  x: wall.cx + reach * (isLong ? wall.ux : -wall.uy),
+                  y: wall.cy + reach * (isLong ? wall.uy : wall.ux),
+                };
+                assert.ok(!isInside(other.floor, p), `${label}: ${piece.id} atraviesa el piso de ${other.id}`);
+              }
+            }
+          }
+        }
+
+        for (const objective of map.objectives) {
+          for (const piece of map.pieces) {
+            const gap = Math.min(...edges(piece.outline).map(([a, b]) => pointToSegment(objective, a, b)));
+            assert.ok(gap >= CONTROL_RADIUS, `${label}: ${piece.id} invade el objetivo ${objective.number}`);
+          }
+        }
+
+        const balance = evaluateMap(map);
+        assert.ok(balance.narrowestPassage >= MIN_PASSAGE - EPSILON, `${label}: paso de ${balance.narrowestPassage}"`);
+        assert.ok(balance.worstSpread <= VOLKUS_TOLERANCE, `${label}: difieren ${balance.worstSpread}`);
+        assert.ok(balance.clearLineShare < 0.12, `${label}: ${balance.clearLineShare} líneas limpias`);
+        for (const player of balance.players) {
+          assert.ok(Number.isFinite(player.objectiveTotal), `${label}: objetivo inalcanzable`);
+          assert.ok(player.coverPieces >= 2, `${label}: jugador ${player.player} sin cobertura`);
+        }
+      }
+    });
+  }
+
+  test("con 4 jugadores, los lados de enfrente miden lo mismo", SLOW, () => {
+    const map = generateMap({ seed: "2V2", players: 4, density: "medium", scenario: "volkus" });
+    const { players } = evaluateMap(map);
+    for (const [a, b] of [[0, 2], [1, 3]] as const) {
+      assert.ok(Math.abs(players[a]!.territory - players[b]!.territory) < EPSILON);
+      assert.ok(Math.abs(players[a]!.objectiveTotal - players[b]!.objectiveTotal) < EPSILON);
+    }
+  });
+});
+
+describe("determinismo", () => {
+  test("la misma semilla da exactamente el mismo mapa", SLOW, () => {
+    for (const players of PLAYERS) {
+      for (const scenario of ["generic", "volkus"] as const) {
+        const input = { seed: "KT24Q", players, density: "medium", scenario } as const;
+        assert.deepEqual(generateMap(input), generateMap(input));
+      }
+    }
+  });
+
+  test("semillas distintas dan mapas distintos", SLOW, () => {
+    const layouts = new Set(
+      Array.from({ length: 20 }, (_, i) =>
+        JSON.stringify(generateMap({ seed: `V${i}`, players: 3, density: "medium" }).pieces),
+      ),
+    );
+    assert.ok(layouts.size >= 19, `solo ${layouts.size} mapas distintos de 20`);
+  });
+});
+
+describe("la evaluación no da por buena la simetría", () => {
+  for (const players of PLAYERS) {
+    test(`${players} jugadores: mover un objetivo o quitar una pieza se nota`, () => {
+      const map = generateMap({ seed: "SESGO", players, density: "medium" });
+      const objectives = map.objectives.map((o) => (o.owner === 0 ? { ...o, x: o.x * 0.5, y: o.y * 0.5 } : o));
+      assert.ok(evaluateMap({ ...map, objectives }).worstSpread > 0.02);
+      const pieces = map.pieces.filter((piece) => piece.id !== "A1");
+      assert.ok(evaluateMap({ ...map, pieces }).worstSpread > 0.02);
+    });
+  }
+});
+
+describe("geometría de tres jugadores", () => {
+  test("las esquinas quedan a 30 pulgadas entre sí y las zonas a 16", () => {
+    const map = generateMap({ seed: "HEX", players: 3, density: "medium" });
+    const corners = map.zones.map((zone) => zone.anchor);
+    corners.forEach((corner, i) => {
+      const next = corners[(i + 1) % 3]!;
+      const apart = Math.hypot(corner.x - next.x, corner.y - next.y);
+      assert.ok(Math.abs(apart - 30) < EPSILON);
+      assert.ok(Math.abs(apart - 2 * CORNER_ZONE_RADIUS - 16) < EPSILON);
+      assert.ok(Math.abs(Math.hypot(corner.x, corner.y) - HEX_RADIUS) < EPSILON);
+    });
+  });
+});
+
+test("la lista de piezas suma las del plano y la ruina es simétrica para poder reflejarla", () => {
+  const map = generateMap({ seed: "LISTA", players: 4, density: "high" });
+  assert.equal(
+    countPieces(map).reduce((sum, item) => sum + item.count, 0),
+    map.pieces.length,
+  );
+  assert.equal(PIECES.ruin.width, PIECES.ruin.depth);
+});
+
+test("isMapRecord descarta registros incompletos o de otra forma", () => {
+  assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1 }));
+  assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "volkus" }));
+  assert.ok(!isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "otro" }));
+  for (const bad of [null, "x", {}, { seed: "", players: 2, density: "low", generatorVersion: 1 }, { seed: "A", players: 5, density: "low", generatorVersion: 1 }]) {
+    assert.equal(isMapRecord(bad), false);
+  }
+});

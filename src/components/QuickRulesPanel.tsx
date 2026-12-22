@@ -1,209 +1,178 @@
-import { ChevronDown } from "lucide-react";
-import { CORE_ACTIONS, QUICK_RULES_SECTIONS } from "../data/glossary";
+import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { Crosshair, Flag, Footprints, Shield } from "lucide-react";
+import { HudButton, OrderIcon } from "./hud";
+import { ChipStrip, type ChipOption } from "./library/ChipStrip";
+import { Disclosure } from "./library/Disclosure";
+import { RULE_ENTRIES, searchableText, TOPICS, type RuleEntry, type TopicId } from "./library/ruleEntries";
+import { RuleRow } from "./library/RuleRow";
+import { SearchHeader } from "./library/SearchHeader";
+import { matchesAll, queryTokens } from "./library/text";
+import "../styles/library.css";
 
-const ORDER_COMPARISON_ROWS = [
-  {
-    aspect: "Blanco de disparo",
-    engage: "Sí (si es visible)",
-    conceal: "No en cobertura",
-  },
-  {
-    aspect: "Disparar",
-    engage: "Permitido",
-    conceal: "Solo Silenciosa",
-  },
-  {
-    aspect: "Cargar",
-    engage: "Permitido",
-    conceal: "Prohibido",
-  },
-  {
-    aspect: "Contraacción",
-    engage: 'Sí (1 PA, máx 2")',
-    conceal: "No puede reaccionar",
-  },
-] as const;
+type TopicFilter = "todas" | TopicId;
 
-const CP_DISTRIBUTION_ROWS = [
-  { phase: "Inicio de batalla", amount: "2 PM cada jugador" },
-  { phase: "PI 1 (Estrategia)", amount: "+1 PM ambos jugadores" },
-  { phase: "PI 2 a 4 (Estrategia)", amount: "+1 PM iniciativa / +2 PM rival" },
-  { phase: "Coste estándar", amount: "1 PM por ardid o Repetición de mando" },
-] as const;
+const TOPIC_ICON: Record<TopicId, ReactNode> = {
+  turno: <Flag aria-hidden="true" className="h-5 w-5" />,
+  ordenes: <OrderIcon order="engage" className="h-6 w-6" />,
+  acciones: <Footprints aria-hidden="true" className="h-5 w-5" />,
+  armas: <Crosshair aria-hidden="true" className="h-5 w-5" />,
+  estado: <Shield aria-hidden="true" className="h-5 w-5" />,
+};
+
+const SUGGESTIONS = ["letal", "herido", "cargar"];
 
 export function QuickRulesPanel() {
-  return (
-    <div className="flex flex-col gap-3 rounded border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4">
-      <div className="border-b border-[var(--border)] pb-2.5">
-        <h3 className="font-sheet text-lg font-black uppercase tracking-wider text-[var(--text)]">
-          Reglas Breves KT24
-        </h3>
-        <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">
-          Resumen táctico completo en español para consultar sin salir de la partida.
-        </p>
-      </div>
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<TopicFilter>("todas");
+  const [openTopics, setOpenTopics] = useState<Partial<Record<TopicId, boolean>>>({});
+  const [openRules, setOpenRules] = useState<Record<string, boolean>>({});
 
-      {/* Tabla comparativa Trabarse vs Ocultarse */}
-      <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2.5">
-        <h4 className="font-sheet mb-2 text-sm font-bold uppercase tracking-wider text-[var(--accent-text)]">
-          Órdenes: Trabarse vs Ocultarse
-        </h4>
-        <table className="w-full border-collapse text-xs leading-snug">
-          <thead>
-            <tr className="border-b-2 border-[var(--accent-text)] text-left text-[11px] uppercase tracking-wide text-[var(--dim)]">
-              <th scope="col" className="py-1.5 pr-2 font-bold">
-                Regla
-              </th>
-              <th scope="col" className="py-1.5 px-1.5 font-bold text-[var(--accent-text)]">
-                Trabarse
-              </th>
-              <th scope="col" className="py-1.5 pl-1.5 font-bold text-[var(--amber)]">
-                Ocultarse
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {ORDER_COMPARISON_ROWS.map((row, idx) => (
-              <tr
-                key={row.aspect}
-                className={`border-b border-[var(--border)]/40 ${
-                  idx % 2 === 1 ? "bg-[var(--surface-2)]/60" : ""
-                }`}
-              >
-                <th scope="row" className="py-2 pr-2 text-left font-bold text-[var(--text)]">
-                  {row.aspect}
-                </th>
-                <td className="py-2 px-1.5 text-[var(--text)]">{row.engage}</td>
-                <td className="py-2 pl-1.5 text-[var(--dim)]">{row.conceal}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+  const tokens = useMemo(() => queryTokens(query), [query]);
+  const searching = tokens.length > 0;
+  const found = useMemo(
+    () => (tokens.length ? RULE_ENTRIES.filter((entry) => matchesAll(searchableText(entry), tokens)) : RULE_ENTRIES),
+    [tokens],
+  );
 
-      {/* Tabla de reparto de PM */}
-      <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2.5">
-        <h4 className="font-sheet mb-2 text-sm font-bold uppercase tracking-wider text-[var(--amber)]">
-          Reparto de Puntos de Mando (PM)
-        </h4>
-        <table className="w-full border-collapse text-xs leading-snug">
-          <thead>
-            <tr className="border-b-2 border-[var(--amber)] text-left text-[11px] uppercase tracking-wide text-[var(--dim)]">
-              <th scope="col" className="py-1.5 pr-2 font-bold">
-                Momento
-              </th>
-              <th scope="col" className="py-1.5 pl-2 font-bold">
-                PM recibidos
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {CP_DISTRIBUTION_ROWS.map((row, idx) => (
-              <tr
-                key={row.phase}
-                className={`border-b border-[var(--border)]/40 ${
-                  idx % 2 === 1 ? "bg-[var(--surface-2)]/60" : ""
-                }`}
-              >
-                <th scope="row" className="py-2 pr-2 text-left font-bold text-[var(--text)]">
-                  {row.phase}
-                </th>
-                <td className="py-2 pl-2 text-[var(--dim)]">{row.amount}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+  const chips = useMemo<ChipOption<TopicFilter>[]>(
+    () => [
+      { id: "todas", label: "Todas", count: found.length },
+      ...TOPICS.map((topic) => ({
+        id: topic.id,
+        label: topic.chip,
+        count: found.filter((entry) => entry.topic === topic.id).length,
+      })),
+    ],
+    [found],
+  );
 
-      {/* Secciones desplegables de reglas */}
-      <div className="flex flex-col gap-2">
-        {QUICK_RULES_SECTIONS.map((section) => (
-          <details
-            key={section.id}
-            className="group rounded border border-[var(--border)] bg-[var(--bg)]"
-          >
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold uppercase text-[var(--text)] [&::-webkit-details-marker]:hidden">
-              <span className="flex min-w-0 items-center gap-2">
-                <span className="shrink-0 rounded bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-black text-[var(--amber)]">
-                  {section.badge}
-                </span>
-                <span className="min-w-0 break-words leading-tight">{section.title}</span>
-              </span>
-              <ChevronDown
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-[var(--dim)] transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <div className="space-y-2 border-t border-[var(--border)] px-3 py-2.5 text-xs leading-relaxed text-[var(--dim)]">
-              {section.blocks.map((block, idx) => (
-                <div key={idx} className="space-y-1">
-                  {block.heading ? (
-                    <p className="font-bold uppercase text-[var(--accent-text)]">
-                      {block.heading}
-                    </p>
-                  ) : null}
-                  {block.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx} className="text-[var(--text)]">
-                      {p}
-                    </p>
-                  ))}
-                  {block.bullets ? (
-                    <ul className="list-disc space-y-1 pl-4">
-                      {block.bullets.map((b, bIdx) => (
-                        <li key={bIdx}>{b}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </details>
-        ))}
+  const shown = filter === "todas" ? found : found.filter((entry) => entry.topic === filter);
+  const groups = TOPICS.map((topic) => ({ ...topic, entries: shown.filter((entry) => entry.topic === topic.id) }))
+    .filter((group) => group.entries.length > 0);
 
-        {/* Acciones Básicas completas */}
-        <details className="group rounded border border-[var(--border)] bg-[var(--bg)]">
-          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold uppercase text-[var(--text)] [&::-webkit-details-marker]:hidden">
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="shrink-0 rounded bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-black text-[var(--accent-text)]">
-                PA
-              </span>
-              <span className="min-w-0 break-words leading-tight">
-                Acciones Básicas ({CORE_ACTIONS.length})
-              </span>
-            </span>
-            <ChevronDown
-              aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-[var(--dim)] transition-transform group-open:rotate-180"
+  const rows = (entries: RuleEntry[], animate: boolean) => (
+    <ul className="grid items-start gap-1.5 @min-[44rem]:grid-cols-2">
+      {entries.map((entry, index) => {
+        const open = openRules[entry.id] ?? (searching && shown.length === 1);
+        return (
+          <li key={entry.id} className={`min-w-0 ${animate ? "fx-rise" : ""}`} style={{ "--i": index } as CSSProperties}>
+            <RuleRow
+              entry={entry}
+              tokens={tokens}
+              open={open}
+              onToggle={() => setOpenRules((current) => ({ ...current, [entry.id]: !open }))}
             />
-          </summary>
-          <div className="space-y-2 border-t border-[var(--border)] p-2.5">
-            {CORE_ACTIONS.map((action) => (
-              <article key={action.id} className="border border-[var(--border)] bg-[var(--surface)]">
-                <header className="font-sheet flex items-center justify-between gap-2 bg-[var(--accent)] px-3 py-1.5 text-sm font-bold uppercase text-[var(--on-accent)]">
-                  <span className="min-w-0 break-words leading-tight">{action.name}</span>
-                  <span className="shrink-0 tabular-nums">{action.apCost} PA</span>
-                </header>
-                <div className="space-y-1.5 px-3 py-2 text-xs leading-relaxed">
-                  <p className="flex gap-2 text-[var(--text)]">
-                    <span aria-hidden="true" className="shrink-0 text-[var(--life)]">
-                      ▶
-                    </span>
-                    <span>{action.summary}</span>
-                  </p>
-                  {action.restrictions.map((restriction) => (
-                    <p key={restriction} className="flex gap-2 text-[var(--dim)]">
-                      <span aria-hidden="true" className="shrink-0 text-[var(--danger-text)]">
-                        ◆
-                      </span>
-                      <span>{restriction}</span>
-                    </p>
-                  ))}
-                </div>
-              </article>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const heading = (group: (typeof groups)[number]) => (
+    <h4 className="mb-1.5 flex items-center gap-2 text-xl font-bold uppercase leading-tight">
+      <span className="text-[var(--accent-text)]">{TOPIC_ICON[group.id]}</span>
+      {group.title}
+      <span className="text-base tabular-nums text-[var(--accent-text)]">{group.entries.length}</span>
+    </h4>
+  );
+
+  return (
+    <div className="@container flex min-w-0 flex-col gap-2.5">
+      <SearchHeader
+        open={searchOpen}
+        query={query}
+        onOpen={() => {
+          setSearchOpen(true);
+          setFilter("todas");
+        }}
+        onClose={() => {
+          setSearchOpen(false);
+          setQuery("");
+        }}
+        onQuery={(value) => {
+          setQuery(value);
+          setOpenRules({});
+        }}
+        label="Buscar regla"
+        placeholder="letal, herido, cargar"
+      >
+        <h3 className="text-2xl font-bold uppercase leading-tight">Reglas en español</h3>
+      </SearchHeader>
+
+      <ChipStrip label="Temas de reglas" options={chips} value={filter} onChange={setFilter} />
+
+      <p role="status" className={searching ? "text-[13px] text-[var(--dim)]" : "sr-only"}>
+        {searching ? `${shown.length} ${shown.length === 1 ? "resultado" : "resultados"} para «${query.trim()}»` : ""}
+      </p>
+
+      {shown.length === 0 ? (
+        <div className="hud-panel fx-fade p-4 text-center">
+          <p className="font-sheet text-xl font-bold uppercase">Sin reglas para «{query.trim()}»</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">Revisa la palabra o prueba una de estas.</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
+            {SUGGESTIONS.map((word) => (
+              <HudButton
+                key={word}
+                onClick={() => {
+                  setSearchOpen(true);
+                  setFilter("todas");
+                  setQuery(word);
+                }}
+              >
+                {word}
+              </HudButton>
             ))}
           </div>
-        </details>
-      </div>
+        </div>
+      ) : searching ? (
+        <div className="space-y-4">
+          {groups.map((group) => (
+            <section key={group.id}>
+              {heading(group)}
+              {rows(group.entries, false)}
+            </section>
+          ))}
+        </div>
+      ) : filter === "todas" ? (
+        <ul className="grid gap-2">
+          {groups.map((group, index) => {
+            const open = openTopics[group.id] ?? false;
+            return (
+              <li key={group.id} className="fx-rise min-w-0" style={{ "--i": index } as CSSProperties}>
+                <Disclosure
+                  sign="chevron"
+                  open={open}
+                  onToggle={() => setOpenTopics((current) => ({ ...current, [group.id]: !open }))}
+                  header={
+                    <>
+                      <span className="hud-octagon flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--surface-2)] text-[var(--accent-text)]">
+                        {TOPIC_ICON[group.id]}
+                      </span>
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="font-sheet text-lg font-bold uppercase leading-tight">{group.title}</span>
+                        <span className="text-[13px] leading-snug text-[var(--dim)]">{group.hint}</span>
+                      </span>
+                      <span className="font-sheet shrink-0 text-2xl font-bold tabular-nums text-[var(--accent-text)]">
+                        {group.entries.length}
+                      </span>
+                    </>
+                  }
+                >
+                  <div className="px-1.5 pb-1.5">{rows(group.entries, false)}</div>
+                </Disclosure>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        groups.map((group) => (
+          <section key={group.id}>
+            {heading(group)}
+            {rows(group.entries, true)}
+          </section>
+        ))
+      )}
     </div>
   );
 }

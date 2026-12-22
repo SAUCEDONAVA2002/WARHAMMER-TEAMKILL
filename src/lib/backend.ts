@@ -25,6 +25,7 @@ import type {
   UndoEntry,
   VpBreakdown,
 } from "../types/game";
+import { isMapRecord } from "./mapGenerator";
 
 export type ConnectionState = "connected" | "reconnecting" | "disconnected";
 
@@ -1151,6 +1152,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     undoRes,
     rulesRes,
     pendingRes,
+    mapRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1193,6 +1195,14 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .from("rules_review_queue")
       .select("id", { count: "exact", head: true })
       .eq("status", "pending"),
+    sb
+      .from("action_logs")
+      .select("payload")
+      .eq("room_id", roomRow.id)
+      .eq("kind", "system")
+      .not("payload->map", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(1),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1201,7 +1211,9 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (combatRes.error) throw mapSupabaseError(combatRes.error);
   if (undoRes.error) throw mapSupabaseError(undoRes.error);
   if (rulesRes.error) throw mapSupabaseError(rulesRes.error);
+  if (mapRes.error) throw mapSupabaseError(mapRes.error);
 
+  const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
   const rulesVersion: RulesVersionRecord = activeRule
     ? {
@@ -1229,6 +1241,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       : null,
     lastUndo: undoRes.data[0] ? mapUndoRow(undoRes.data[0]) : null,
     rulesVersion,
+    map: isMapRecord(map) ? map : null,
   };
 }
 

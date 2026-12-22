@@ -1,0 +1,57 @@
+import { LAST_ROUND } from "./boardUtils";
+import { BottomSheet, HudButton } from "../hud";
+
+export type ConfirmKind = "endRound" | "finish" | "leave";
+
+interface ConfirmSheetProps {
+  kind: ConfirmKind | null;
+  round: number;
+  code: string;
+  onCancel: () => void;
+  onConfirm: (kind: ConfirmKind) => void;
+}
+
+function copyFor(kind: ConfirmKind, round: number, code: string) {
+  if (kind === "endRound") {
+    return {
+      title: `¿Cerrar la ronda ${round}?`,
+      body: `Todos los agentes vuelven a estar por jugar, cada jugador recibe sus PM y empieza la estrategia de la ronda ${round + 1}. No se puede deshacer.`,
+      action: `Cerrar ronda ${round}`,
+    };
+  }
+  if (kind === "finish") {
+    return {
+      title: "¿Finalizar la partida?",
+      body: `${round < LAST_ROUND ? `Vais por la ronda ${round} de ${LAST_ROUND}. ` : ""}Se muestra el resultado y queda guardado en el historial.`,
+      action: "Finalizar",
+    };
+  }
+  return {
+    title: "¿Salir de la sala?",
+    body: `Este teléfono deja de seguir la partida. Para volver, entra con el código ${code}.`,
+    action: "Salir",
+  };
+}
+
+export function ConfirmSheet({ kind, round, code, onCancel, onConfirm }: ConfirmSheetProps) {
+  const copy = kind ? copyFor(kind, round, code) : null;
+  return (
+    <BottomSheet
+      open={kind !== null}
+      onClose={onCancel}
+      title={copy?.title ?? ""}
+      footer={
+        kind && copy ? (
+          <div className="grid grid-cols-2 gap-2">
+            <HudButton size="lg" autoFocus onClick={onCancel}>Cancelar</HudButton>
+            <HudButton size="lg" tone={kind === "leave" ? "danger" : "primary"} onClick={() => onConfirm(kind)}>
+              {copy.action}
+            </HudButton>
+          </div>
+        ) : null
+      }
+    >
+      <p className="pb-2 text-[17px] leading-relaxed">{copy?.body}</p>
+    </BottomSheet>
+  );
+}

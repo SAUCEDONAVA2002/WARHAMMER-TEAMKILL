@@ -1,0 +1,251 @@
+.map-planner {
+  /* Contiene al encabezado sr-only de la tabla: sin esto alarga la hoja entera. */
+  position: relative;
+  --board-ratio: 1.4;
+  /* Alto que deja la hoja (92dvh) después de su título, los controles y la barra de acciones. */
+  --plan-room: calc(92dvh - 316px);
+  --plan-line: color-mix(in oklab, var(--accent-text) 80%, var(--text));
+  container-type: inline-size;
+  container-name: planner;
+}
+.map-planner[data-mode="assembly"] { --plan-room: calc(92dvh - 440px); }
+.map-grid { display: grid; gap: 10px; }
+.map-top, .map-plan { min-width: 0; }
+.map-side { display: grid; gap: 28px; min-width: 0; align-content: start; padding-top: 14px; }
+
+/* Controles */
+.map-options { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.map-options > :first-child { flex: 3 1 126px; }
+.map-options > :last-child { flex: 4 1 150px; }
+.map-segments > div { display: flex; }
+.map-segments-legend { display: block; margin-bottom: 4px; font-size: 14px; color: var(--dim); }
+.map-segments button {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  touch-action: manipulation;
+  transition: background-color var(--t-tap) linear, color var(--t-tap) linear;
+}
+.map-segments button + button { margin-left: -1px; }
+.map-segments button:active { background: var(--surface-2); }
+.map-segments button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.map-segments button:focus-visible { z-index: 2; }
+
+/* Lámina */
+.plan { min-width: 0; }
+.plan-stage {
+  position: relative;
+  overflow: hidden;
+  height: min(max(240px, var(--plan-room)), calc((100cqw - 30px) * var(--board-ratio) + 30px));
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.plan-svg { display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.plan-svg[data-zoomed] { touch-action: none; cursor: grab; }
+.plan-svg text { font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 600; }
+.plan-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; padding-top: 8px; }
+.plan-toolbar-main { flex: 1 1 200px; min-width: 0; }
+
+.plan-table { fill: color-mix(in srgb, var(--surface) 82%, var(--bg)); }
+.plan-grid { fill: none; stroke: var(--text); stroke-opacity: 0.07; stroke-width: 1; }
+.plan-grid-strong { stroke-opacity: 0.2; }
+.plan-out { opacity: 0.9; }
+.plan-out-label { font-size: 13px; fill: var(--dim); }
+.plan-axis { stroke: var(--dim); stroke-opacity: 0.75; stroke-dasharray: 14 4 3 4; }
+.plan-axis[data-owned] { stroke: color-mix(in oklab, var(--pc) 72%, var(--text)); stroke-opacity: 0.9; }
+.plan-crosshair { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.plan-outline { fill: none; stroke: var(--dim); stroke-width: 2; }
+.plan-outline-play { stroke: var(--text); }
+.plan-seam { fill: none; stroke: var(--text); stroke-opacity: 0.45; stroke-width: 2; }
+
+.plan-zone path {
+  fill: color-mix(in srgb, var(--pc) 26%, transparent);
+  stroke: color-mix(in oklab, var(--pc) 72%, var(--text));
+  stroke-width: 1.5;
+}
+.plan-zone text {
+  fill: color-mix(in oklab, var(--pc) 45%, var(--text));
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.plan-zone path, .plan-zone text { transition: opacity var(--t-ui) linear; }
+.plan-zone[data-muted] path { opacity: 0.6; }
+
+.plan-piece { transform-box: fill-box; transform-origin: center; transition: opacity var(--t-ui) linear; }
+.plan-piece .plan-body { stroke: var(--text); stroke-width: 1.25; stroke-linejoin: round; }
+.plan-piece[data-weight="heavy"] .plan-body { fill: var(--dim); stroke: var(--dim); }
+.plan-piece[data-weight="light"] .plan-body { fill: var(--surface); }
+.plan-piece[data-under] .plan-body { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.plan-door { fill: var(--bg); stroke: var(--accent-text); stroke-width: 1.5; }
+.plan-floor { stroke: var(--dim); stroke-width: 1; }
+.plan-hatch-light { stroke: var(--text); stroke-opacity: 0.6; stroke-width: 1.5; }
+.plan-hatch-vantage { fill: none; stroke: var(--text); stroke-opacity: 0.32; }
+.plan-roof { opacity: 0.9; }
+.plan-hatch-out { stroke: var(--border-subtle); stroke-width: 1.5; }
+.plan-piece[data-weight="heavy"] .plan-roof { stroke: none; }
+.plan-tag {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.plan-tag-inside { fill: var(--bg); stroke: var(--dim); }
+.plan-piece[data-state="active"] .plan-body { fill: var(--accent); stroke: var(--accent-text); }
+.plan-piece[data-state="active"][data-weight="light"] .plan-body { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.plan-piece[data-state="active"] .plan-tag-inside { fill: var(--on-accent); stroke: var(--accent); }
+.plan-piece[data-state="muted"] { opacity: 0.42; }
+.plan-piece[data-state="ghost"] { opacity: 0.16; }
+.plan-piece[data-state="ghost"] .plan-tag { display: none; }
+
+.plan-control { fill: color-mix(in srgb, var(--pc, var(--text)) 14%, transparent); stroke: color-mix(in oklab, var(--pc, var(--text)) 60%, var(--text)); stroke-dasharray: 3 3; }
+.plan-token { fill: var(--bg); stroke: color-mix(in oklab, var(--pc, var(--text)) 60%, var(--text)); stroke-width: 2; }
+.plan-objective { transform-box: fill-box; transform-origin: center; transition: opacity var(--t-ui) linear; }
+.plan-objective text { fill: var(--text); font-size: 14px; font-weight: 700; }
+.plan-objective[data-muted] { opacity: 0.45; }
+
+.plan-dim-line { stroke: var(--plan-line); stroke-width: 1.75; stroke-dasharray: 1; }
+.plan-dim-extension { stroke: var(--plan-line); stroke-opacity: 0.6; stroke-width: 1; }
+.plan-dim-arrow { fill: var(--plan-line); }
+.plan-dim-tick { fill: none; stroke: var(--plan-line); stroke-width: 1.75; }
+.plan-dim-label rect { fill: var(--bg); }
+.plan-svg .plan-dim-label text { fill: var(--plan-line); font-weight: 700; }
+.plan-dim-size { --plan-line: var(--text); }
+.plan-dim-guide { --plan-line: var(--dim); }
+
+.plan-ruler path { fill: var(--surface-2); }
+.plan-ruler line { stroke: var(--dim); }
+.plan-ruler text { fill: var(--text); font-size: 12px; }
+
+/* Datos de la lámina */
+.map-seats { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.map-seats li { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.map-seat-dot { width: 14px; height: 14px; flex: none; border: 2px solid color-mix(in oklab, var(--pc) 72%, var(--text)); background: color-mix(in srgb, var(--pc) 45%, var(--bg)); }
+.map-title-block { border: 1px solid var(--border); }
+.map-title-block dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-subtle); }
+.map-title-block dl > div { padding: 6px 10px 8px; background: var(--surface); }
+.map-title-block dt { font-size: 14px; color: var(--dim); }
+.map-title-block dd { font-size: 19px; font-weight: 600; line-height: 1.15; }
+.map-title-block ul { display: grid; gap: 8px; padding: 10px; border-top: 1px solid var(--border-subtle); font-size: 15px; line-height: 1.3; }
+.map-title-block li { display: flex; align-items: center; gap: 10px; }
+.map-swatch { width: 34px; height: 24px; flex: none; overflow: visible; }
+.map-title-block .plan-piece, .map-pieces .plan-piece { animation: none; }
+
+.map-block > h3, .map-card h3 { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.map-block > p { margin-top: 4px; }
+.map-fine { font-size: 15px; line-height: 1.4; color: var(--dim); }
+.map-balance { width: 100%; margin: 10px 0; border-collapse: collapse; }
+.map-balance th, .map-balance td { padding: 8px 0 8px 10px; border-top: 1px solid var(--border-subtle); vertical-align: middle; }
+.map-balance thead th { border-top: 0; color: color-mix(in oklab, var(--pc) 50%, var(--text)); font-size: 15px; font-weight: 600; line-height: 1.15; text-align: right; vertical-align: bottom; }
+.map-balance abbr { text-decoration: none; }
+.map-balance tbody th { padding-left: 0; font-size: 15px; font-weight: 500; line-height: 1.25; text-align: left; }
+.map-balance td { font-size: 19px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.map-pieces { display: grid; gap: 14px; margin-top: 10px; }
+.map-pieces li { display: flex; gap: 12px; }
+.map-pieces .map-swatch { margin-top: 2px; }
+
+/* Medidas de una pieza y pasos del montaje */
+.map-card ul { display: grid; gap: 4px; margin: 4px 0 6px; font-size: 18px; font-weight: 500; line-height: 1.3; }
+.map-step { min-height: min(204px, 25dvh); }
+.map-progress-track { display: flex; gap: 3px; margin-top: 8px; }
+.map-progress-track span { flex: 1; height: 5px; background: var(--border-subtle); transition: background-color var(--t-ui) linear; }
+.map-progress-track span[data-state="done"] { background: var(--dim); }
+.map-progress-track span[data-state="now"] { background: var(--accent); }
+.map-step h3 { font-size: 27px; }
+.map-step ul { margin-top: 10px; font-size: 19px; }
+.map-piece-ids { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.map-piece-ids button { min-width: 44px; padding: 0 8px; border: 1px solid var(--border); background: var(--surface); font-size: 18px; font-weight: 600; }
+.map-piece-ids button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+
+/* Barra de acciones, siempre a la mano del pulgar */
+.map-actions {
+  position: sticky;
+  z-index: 3;
+  bottom: -16px;
+  margin: 6px -16px -16px;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+.map-status { min-height: 1.35em; margin-top: 8px; font-size: 15px; line-height: 1.35; color: var(--dim); }
+.map-status:empty { display: none; }
+.map-notice { margin-bottom: 10px; font-size: 15px; line-height: 1.35; }
+.map-status button, .map-notice button {
+  min-height: 44px;
+  margin: -11px 0;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.map-empty { display: grid; gap: 8px; place-content: center; min-height: 240px; max-width: 42ch; margin: 0 auto; text-align: center; }
+.map-loading { width: 44px; height: 60px; margin: 0 auto; border: 2px solid var(--accent); }
+
+@container planner (max-width: 330px) {
+  .map-options { column-gap: 8px; }
+  .map-options > :last-child { flex-basis: 140px; }
+  .plan-toolbar-main { flex-basis: 100%; }
+  .map-segments button { font-size: 16px; }
+  .map-actions .hud-press { padding-inline: 8px; font-size: 17px; }
+}
+@container planner (min-width: 600px) {
+  .map-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; }
+  .map-plan { position: sticky; top: 0; grid-area: 1 / 1 / -1 / 2; align-self: start; }
+  .map-top { grid-area: 1 / 2; }
+  .map-side { grid-area: 2 / 2; padding-bottom: 128px; }
+  .map-actions { grid-area: 1 / 2 / -1 / 3; align-self: end; margin-left: 0; padding-left: 0; }
+  .plan-stage { height: min(max(200px, calc(92dvh - 140px)), calc((50cqw - 42px) * var(--board-ratio) + 30px)); }
+}
+@media (max-height: 500px) {
+  .map-actions { padding-block: 8px; }
+  .map-actions .hud-press { min-height: 44px; }
+  .map-status { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes plan-trace { from { stroke-dashoffset: 1; } }
+  @keyframes plan-fade { from { opacity: 0; } }
+  @keyframes plan-drop { from { opacity: 0; transform: translateY(-16px) scale(1.12); } }
+  @keyframes plan-land { from { opacity: 0.3; transform: translateY(-20px) scale(1.18); } }
+  @keyframes plan-pop { from { opacity: 0; transform: scale(0.4); } }
+  @keyframes plan-sweep { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+  @keyframes map-turn { to { transform: rotate(360deg); } }
+
+  .plan-outline { stroke-dasharray: 1; animation: plan-trace var(--t-scene) var(--ease-out) backwards; }
+  .plan-grid, .plan-axis, .plan-out, .plan-out-label, .plan-crosshair { animation: plan-fade var(--t-ui) linear 120ms backwards; }
+  .plan-zone { animation: plan-fade var(--t-ui) linear 200ms backwards; }
+  .plan-piece { animation: plan-drop 300ms var(--ease-snap) backwards; animation-delay: calc(240ms + var(--i) * 40ms); }
+  .plan-objective { animation: plan-pop 260ms var(--ease-snap) backwards; animation-delay: calc(320ms + var(--i) * 40ms); }
+  [data-mode="assembly"] .plan-piece[data-state="active"] { animation: plan-land 360ms var(--ease-snap) backwards; }
+  .plan-dim-line { animation: plan-trace 280ms var(--ease-out) backwards; animation-delay: calc(min(var(--i), 8) * 40ms); }
+  .plan-dim-extension, .plan-dim-arrow, .plan-dim-tick { animation: plan-fade 160ms linear backwards; animation-delay: calc(120ms + min(var(--i), 8) * 40ms); }
+  .plan-dim-label { animation: plan-fade 160ms linear backwards; animation-delay: calc(100ms + min(var(--i), 8) * 40ms); }
+  .plan-scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 70%, color-mix(in srgb, var(--accent-text) 45%, transparent));
+    animation: plan-sweep 700ms var(--ease-out) infinite;
+  }
+  .map-loading { background: linear-gradient(var(--accent), var(--accent)) 0 0 / 100% 2px no-repeat; animation: plan-fade 600ms var(--ease-out) infinite alternate; }
+  .map-spin { animation: map-turn 700ms linear infinite; }
+}

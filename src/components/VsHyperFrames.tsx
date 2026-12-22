@@ -168,7 +168,7 @@ export function VsHyperFrames({
   const action = {
     start: { label: busy ? "Desplegando" : "Comenzar batalla", icon: Play },
     preview: { label: "Volver a la partida", icon: ArrowLeft },
-    clash: { label: "Tirar los dados", icon: Dices },
+    clash: { label: "Ir a la tirada", icon: Dices },
   }[purpose];
   const ActionIcon = action.icon;
 

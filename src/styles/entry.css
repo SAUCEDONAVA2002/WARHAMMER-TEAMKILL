@@ -88,7 +88,7 @@
 .en-photo { position: relative; display: block; overflow: hidden; }
 .en-photo > img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 20%; user-select: none; }
 /* La foto se funde con el color del jugador sin dejar ver su rectángulo */
-.en-blend { background: transparent; }
+.en-blend { background: transparent; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 .en-blend > img {
   mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent), linear-gradient(transparent, #000 12%);
   mask-composite: intersect;

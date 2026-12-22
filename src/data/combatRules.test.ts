@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { COMBAT_RULES, combatRulesFor, counteractsWithAnyOrder } from "./combatRules";
+import { COMBAT_RULES, combatRulesFor, concealedShot, counteractsWithAnyOrder } from "./combatRules";
 import { FACTION_MAP } from "./factions";
 
 test("toda regla apunta a una facción y a agentes que existen", () => {
@@ -34,4 +34,23 @@ test("reaccionar con cualquier orden depende del equipo o del agente", () => {
   assert.equal(counteractsWithAnyOrder("scout-squad", "sergeant"), true);
   assert.equal(counteractsWithAnyOrder("scout-squad", "warrior"), false);
   assert.equal(counteractsWithAnyOrder("kasrkin", "soldado-kasrkin"), false);
+});
+
+test("con orden Oculto solo se dispara un arma Silenciosa", () => {
+  const rifle = { name: "Rifle láser", rules: [] };
+  const silent = { name: "Rifle láser", rules: ["Pesada", "Silenciosa"] };
+  const hidden = { activated: true, orderState: "conceal" } as const;
+  assert.equal(concealedShot("kasrkin", hidden, rifle), "blocked");
+  assert.equal(concealedShot("kasrkin", hidden, silent), "clear");
+  assert.equal(concealedShot("kasrkin", { activated: true, orderState: "engage" }, rifle), "clear");
+  assert.equal(concealedShot("kasrkin", { activated: false, orderState: "conceal" }, rifle), "pending");
+});
+
+test("el perfil estático de los rifles Ratling puede ser Silencioso y no se bloquea", () => {
+  const hidden = { activated: true, orderState: "conceal" } as const;
+  const rifles = FACTION_MAP.ratlings.operatives.flatMap((operative) => operative.weapons).filter((weapon) => /^Rifle /.test(weapon.name));
+  const conditional = rifles.filter((weapon) => concealedShot("ratlings", hidden, weapon) === "conditional");
+  assert.ok(conditional.length > 0);
+  assert.ok(conditional.every((weapon) => weapon.name.endsWith("(estático)")));
+  assert.equal(concealedShot("ratlings", hidden, { name: "Rifle de batalla", rules: [] }), "blocked");
 });

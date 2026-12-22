@@ -263,9 +263,333 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Al activar la detonación, realiza un ataque explosivo contra todos los agentes en alcance cercano y retira la carga viviente tras resolver la secuencia.",
   },
+  "Antorcha aérea*": {
+    key: "Antorcha aérea*",
+    name: "Antorcha aérea*",
+    patternHint: "Antorcha aérea*",
+    shortSummary: "Solo se usa durante la acción Asalto de Antorcha Aérea.",
+    officialRule:
+      "Solo puede usarse durante la acción Asalto de Antorcha Aérea. No elijas un blanco válido: dispara contra cada agente dentro de la zona de la antorcha, salvo los que estén por completo bajo terreno elevado. No cuentan como a cubierto ni oscurecidos. Resuelve cada secuencia por separado, del agente más lejano al más cercano.",
+  },
+  "Quemamentes*": {
+    key: "Quemamentes*",
+    name: "Quemamentes*",
+    patternHint: "Quemamentes*",
+    shortSummary: "Con daño crítico, el blanco recibe una ficha de Quemamentes.",
+    officialRule:
+      "Al resolver los dados de ataque, si infliges daño con algún éxito crítico, el blanco gana una de tus fichas de Quemamentes si no la tiene ya. Su efecto está en la hoja de datos del agente.",
+  },
+  "Salva*": {
+    key: "Salva*",
+    name: "Salva*",
+    patternHint: "Salva*",
+    shortSummary: "Dispara a hasta dos blancos válidos distintos.",
+    officialRule:
+      "Elige hasta dos blancos válidos distintos que no estén en la zona de control de agentes amigos. Dispara contra ambos en el orden que quieras y tira cada secuencia por separado.",
+  },
+  "Antipsíquico*": {
+    key: "Antipsíquico*",
+    name: "Antipsíquico*",
+    patternHint: "Antipsíquico*",
+    shortSummary: "Gana Letal 5+ contra agentes PSÍQUICOS.",
+    officialRule:
+      "Cuando se use esta arma contra un agente con la palabra clave PSÍQUICO, tiene la regla Letal 5+.",
+  },
+  "Destierro dimensional*": {
+    key: "Destierro dimensional*",
+    name: "Destierro dimensional*",
+    patternHint: "Destierro dimensional*",
+    shortSummary: "Tira 2D6: si superas las heridas restantes, el blanco cae.",
+    officialRule:
+      "Después de usar esta arma, si infligiste daño o retuviste algún éxito crítico, tira 2D6. Si el resultado es mayor que las heridas restantes del blanco, queda incapacitado, por encima de las reglas que lo impedirían.",
+  },
+  "Magnificar*": {
+    key: "Magnificar*",
+    name: "Magnificar*",
+    patternHint: "Magnificar*",
+    shortSummary: "Dispara a través de otro agente amigo que vea al blanco.",
+    officialRule:
+      "Al disparar, si este agente ve al blanco y también ve a otro Apprentek o Criptek amigo con orden de Enfrentarse y fuera de la zona de control enemiga, puedes usar esta regla. Consulta el efecto completo en la hoja de datos.",
+  },
+  "Crueldad humillante*": {
+    key: "Crueldad humillante*",
+    name: "Crueldad humillante*",
+    patternHint: "Crueldad humillante*",
+    shortSummary: 'El blanco herido pierde 2" de Movimiento y empeora su Impacto en 1.',
+    officialRule:
+      'Si el blanco no queda incapacitado pero recibe daño, gana una de tus fichas de Crueldad humillante si no la tiene ya. Mientras la tenga, resta 2" a su Movimiento y empeora en 1 el Impacto de sus armas.',
+  },
+  "Cazacabezas*": {
+    key: "Cazacabezas*",
+    name: "Cazacabezas*",
+    patternHint: "Cazacabezas*",
+    shortSummary: "Al incapacitar, recupera D3 heridas y sube su daño crítico.",
+    officialRule:
+      "Cuando este agente incapacita a otro con esta arma, tira un D3. Recupera esa cantidad de heridas, salvo que tenga una ficha de Frenesí, y hasta el final de la batalla suma el resultado al daño crítico de su Hiendecráneos, con máximo de 8.",
+  },
+  "Golpes feroces*": {
+    key: "Golpes feroces*",
+    name: "Golpes feroces*",
+    patternHint: "Golpes feroces*",
+    shortSummary: "Gana Incesante cuando combate.",
+    officialRule:
+      "Cuando este agente combate, esta arma tiene la regla Incesante.",
+  },
+  "Personalizada*": {
+    key: "Personalizada*",
+    name: "Personalizada*",
+    patternHint: "Personalizada*",
+    shortSummary: "Elige hasta dos reglas para esta arma antes de la batalla.",
+    officialRule:
+      "Al terminar de elegir agentes, escoge hasta dos de estas reglas para esta arma durante toda la batalla: Equilibrado, Letal 5+, Críticos de penetración 1, Desgarradora o Saturación.",
+  },
+  "Modificada*": {
+    key: "Modificada*",
+    name: "Modificada*",
+    patternHint: "Modificada*",
+    shortSummary: "Elige hasta dos mejoras para esta arma antes de la batalla.",
+    officialRule:
+      "Al terminar de elegir agentes, escoge hasta dos de estas mejoras para toda la batalla: +1 al daño normal, +1 al daño crítico, Equilibrado, Brutal, Letal 5+ o Desgarradora.",
+  },
+  "Reprimir*": {
+    key: "Reprimir*",
+    name: "Reprimir*",
+    patternHint: "Reprimir*",
+    shortSummary: "Cada bloqueo detiene dos éxitos; al contraatacar resuelve primero.",
+    officialRule:
+      "Cada uno de tus bloqueos puede bloquear dos éxitos sin resolver en vez de uno. Si este agente contraataca, tú resuelves el primer dado de ataque.",
+  },
+  "Hipersentido*": {
+    key: "Hipersentido*",
+    name: "Hipersentido*",
+    patternHint: "Hipersentido*",
+    shortSummary: "Los enemigos no pueden estar oscurecidos.",
+    officialRule:
+      "Cuando este agente dispara con este perfil, los agentes enemigos no pueden estar oscurecidos.",
+  },
+  "Terrorquímica*": {
+    key: "Terrorquímica*",
+    name: "Terrorquímica*",
+    patternHint: "Terrorquímica*",
+    shortSummary: "Con daño crítico, el blanco recibe una ficha de Terrorquímica.",
+    officialRule:
+      "Al resolver los dados de ataque, si infliges daño con algún éxito crítico, incluido el de Devastadora, el blanco gana una de tus fichas de Terrorquímica si no la tiene ya. Su efecto está en las reglas del equipo.",
+  },
+  "Zarpazo*": {
+    key: "Zarpazo*",
+    name: "Zarpazo*",
+    patternHint: "Zarpazo*",
+    shortSummary: "Tras combatir, puede combatir gratis contra otro enemigo.",
+    officialRule:
+      "Después de combatir con este perfil, si el agente no queda incapacitado, puede hacer de inmediato otra acción de Combate gratis con el mismo perfil. Solo puede combatir una vez por activación contra cada enemigo en su zona de control.",
+  },
+  "Festín*": {
+    key: "Festín*",
+    name: "Festín*",
+    patternHint: "Festín*",
+    shortSummary: "Contra heridos: +1 ataque y Letal 5+.",
+    officialRule:
+      "Cuando se use esta arma contra un agente herido, suma 1 a sus Ataques y tiene la regla Letal 5+.",
+  },
+  "Aplastar*": {
+    key: "Aplastar*",
+    name: "Aplastar*",
+    patternHint: "Aplastar*",
+    shortSummary: 'Al golpear, empuja al enemigo 1" y lo sigue.',
+    officialRule:
+      'Cada vez que golpees, puedes mover al enemigo hasta 1" en línea recta alejándolo de este agente. Después mueve a este agente hasta 1" en línea recta, y debe terminar en la zona de control de ese enemigo.',
+  },
+  "Pulsa*": {
+    key: "Pulsa*",
+    name: "Pulsa*",
+    patternHint: "Pulsa*",
+    shortSummary: "Coloca una ficha de Pulsa que acumula puntos y hace daño.",
+    officialRule:
+      "No elijas un blanco válido: coloca tu marcador de Pulsa a la vista de este agente. Gana 1 punto de Pulsa y 1 más por cada éxito de ataque, con máximo de 3 adicionales. El daño se resuelve según la hoja de datos.",
+  },
+  "Drenar vida*": {
+    key: "Drenar vida*",
+    name: "Drenar vida*",
+    patternHint: "Drenar vida*",
+    shortSummary: "El daño que inflige cura a un aliado cercano.",
+    officialRule:
+      'Al elegir esta arma puedes usar esta regla. Elige un Legionario amigo visible y a 6" o menos: por cada dado de ataque que inflija daño, recupera 1 herida. Consulta el efecto de los críticos en la hoja de datos.',
+  },
+  "Apuntado*": {
+    key: "Apuntado*",
+    name: "Apuntado*",
+    patternHint: "Apuntado*",
+    shortSummary: 'No se usa si el agente se movió más de 3".',
+    officialRule:
+      'Este agente no puede usar esta arma en una activación en la que se haya movido más de 3", ni moverse más de 3" en una activación en la que la haya usado. No impide la acción de Guardia.',
+  },
+  "Golpe al alma*": {
+    key: "Golpe al alma*",
+    name: "Golpe al alma*",
+    patternHint: "Golpe al alma*",
+    shortSummary: "La defensa se compara con el LPA del blanco, no con su Salvación.",
+    officialRule:
+      "Los dados de defensa se leen distinto: cada resultado igual o menor que el LPA del blanco es un éxito y los mayores fallan. Un 1 siempre es éxito crítico y un 6 siempre falla. La app no hace este cambio sola.",
+  },
+  "Enredar*": {
+    key: "Enredar*",
+    name: "Enredar*",
+    patternHint: "Enredar*",
+    shortSummary: "Cada bloqueo detiene dos éxitos rivales en combate.",
+    officialRule:
+      "Cuando este agente combate o contraataca con esta arma, cada uno de tus bloqueos puede bloquear dos éxitos sin resolver en vez de uno.",
+  },
+  "Aguijón*": {
+    key: "Aguijón*",
+    name: "Aguijón*",
+    patternHint: "Aguijón*",
+    shortSummary: 'Si incapacita, daña a quienes estén a 2".',
+    officialRule:
+      'Cuando un enemigo queda incapacitado por esta arma, antes de retirarlo inflige D3 de daño a cada otro agente visible para él y a 2" o menos. Tira por separado para cada uno. Si alguno cae por esta regla, se repite.',
+  },
+  "Machacar*": {
+    key: "Machacar*",
+    name: "Machacar*",
+    patternHint: "Machacar*",
+    shortSummary: "Al golpear, una tirada enfrentada puede sumar hasta 3 de daño.",
+    officialRule:
+      "Cada vez que golpees, tú y tu oponente tiran un dado. Suma 1 a tu resultado si el blanco tiene 9 Heridas o menos. Si ganas, inflige daño adicional igual a la diferencia, con máximo de 3.",
+  },
+  "Tóxica*": {
+    key: "Tóxica*",
+    name: "Tóxica*",
+    patternHint: "Tóxica*",
+    shortSummary: "+1 a ambos daños contra envenenados.",
+    officialRule:
+      "Cuando se use esta arma contra un enemigo que ya tenía una de tus fichas de Veneno al empezar la acción, suma 1 a su daño normal y a su daño crítico.",
+  },
+  "Contraataque*": {
+    key: "Contraataque*",
+    name: "Contraataque*",
+    patternHint: "Contraataque*",
+    shortSummary: "Bloquear con un crítico también inflige daño crítico.",
+    officialRule:
+      "Cada vez que bloquees con un éxito crítico, también puedes infligir al enemigo de esa secuencia el daño crítico de esta arma.",
+  },
+  "Furia ferviente*": {
+    key: "Furia ferviente*",
+    name: "Furia ferviente*",
+    patternHint: "Furia ferviente*",
+    shortSummary: "Gana Incesante cuando combate.",
+    officialRule:
+      "Cuando este agente combate con esta arma, tiene la regla Incesante.",
+  },
+  "Impacto de fuerza*": {
+    key: "Impacto de fuerza*",
+    name: "Impacto de fuerza*",
+    patternHint: "Impacto de fuerza*",
+    shortSummary: "Gana Brutal si cargó en esta activación.",
+    officialRule:
+      "Cuando este agente combate con esta arma, si hizo la acción de Carga durante la activación, tiene la regla Brutal.",
+  },
+  "Haz*": {
+    key: "Haz*",
+    name: "Haz*",
+    patternHint: "Haz*",
+    shortSummary: "Cada crítico daña a los demás agentes en la línea del haz.",
+    officialRule:
+      "Al disparar, cada éxito crítico retenido inflige de inmediato D3 de daño a cada otro agente situado en una misma línea de haz. Tira por separado para cada uno. El blanco no se ve afectado.",
+  },
+  "Ofrenda de sangre*": {
+    key: "Ofrenda de sangre*",
+    name: "Ofrenda de sangre*",
+    patternHint: "Ofrenda de sangre*",
+    shortSummary: "El primer golpe crítico da una ficha de Sangre.",
+    officialRule:
+      "Cuando este agente combate o contraataca con esta arma, la primera vez que golpees con un éxito crítico en la secuencia, ganas una ficha de Sangre.",
+  },
+  "Llamas*": {
+    key: "Llamas*",
+    name: "Llamas*",
+    patternHint: "Llamas*",
+    shortSummary: "Con daño crítico, el blanco arde y recibe D3 al activarse.",
+    officialRule:
+      "Si infliges daño con algún éxito crítico, el blanco gana una de tus fichas de Llamas si no la tiene ya. Cuando se active un agente con esa ficha, inflígele D3 de daño. Luego su jugador decide cómo apagarla según las reglas del equipo.",
+  },
+  "Envuelto en llamas*": {
+    key: "Envuelto en llamas*",
+    name: "Envuelto en llamas*",
+    patternHint: "Envuelto en llamas*",
+    shortSummary: "Ataca solo alrededor de quien la usa.",
+    officialRule:
+      "Puede dispararse en la zona de control de un enemigo. No elijas un blanco válido: este agente es siempre el blanco principal, pero solo disparas contra los blancos secundarios.",
+  },
+  "Ráfaga gemela*": {
+    key: "Ráfaga gemela*",
+    name: "Ráfaga gemela*",
+    patternHint: "Ráfaga gemela*",
+    shortSummary: "Dispara a hasta dos blancos válidos distintos.",
+    officialRule:
+      'Elige hasta dos blancos válidos distintos que no estén en la zona de control de agentes amigos. Dispara contra ambos en el orden que quieras y tira cada secuencia por separado. Ráfaga 0" significa que no hay blancos secundarios.',
+  },
+  "Ritual*": {
+    key: "Ritual*",
+    name: "Ritual*",
+    patternHint: "Ritual*",
+    shortSummary: "El primer daño en combate aumenta su Depósito de Sangre.",
+    officialRule:
+      "Cuando se use esta arma, la primera vez que inflijas daño a un agente en su zona de control durante la secuencia, puedes aumentar el Depósito de Sangre de este agente. Se suma a las reglas normales para aumentarlo.",
+  },
+  "Arrastrar*": {
+    key: "Arrastrar*",
+    name: "Arrastrar*",
+    patternHint: "Arrastrar*",
+    shortSummary: 'Mueve al blanco 2" por cada éxito no bloqueado.',
+    officialRule:
+      'Al disparar, antes de infligir daño, puedes mover al blanco hasta 2" por cada éxito de ataque no bloqueado. Debe terminar lo más cerca posible de este agente.',
+  },
+  "Bípode*": {
+    key: "Bípode*",
+    name: "Bípode*",
+    patternHint: "Bípode*",
+    shortSummary: "Gana Incesante si el agente no se ha movido.",
+    officialRule:
+      "Al disparar con esta arma, si el agente no se ha movido durante la activación, o si es una contraacción, tiene la regla Incesante. Puede moverse después de disparar.",
+  },
 };
 
 const RULE_PREFIX_ORDER = [
+  "Antorcha aérea*",
+  "Quemamentes*",
+  "Salva*",
+  "Antipsíquico*",
+  "Destierro dimensional*",
+  "Magnificar*",
+  "Crueldad humillante*",
+  "Cazacabezas*",
+  "Golpes feroces*",
+  "Personalizada*",
+  "Modificada*",
+  "Reprimir*",
+  "Hipersentido*",
+  "Terrorquímica*",
+  "Zarpazo*",
+  "Festín*",
+  "Aplastar*",
+  "Pulsa*",
+  "Drenar vida*",
+  "Apuntado*",
+  "Golpe al alma*",
+  "Enredar*",
+  "Aguijón*",
+  "Machacar*",
+  "Tóxica*",
+  "Contraataque*",
+  "Furia ferviente*",
+  "Impacto de fuerza*",
+  "Haz*",
+  "Ofrenda de sangre*",
+  "Llamas*",
+  "Envuelto en llamas*",
+  "Ráfaga gemela*",
+  "Ritual*",
+  "Arrastrar*",
+  "Bípode*",
   "Críticos de penetración",
   "Penetración crítica",
   "Posición oculta*",
@@ -315,7 +639,7 @@ export function lookupWeaponRule(
   const exact = WEAPON_RULE_GLOSSARY[cleaned];
   if (exact) return { label: cleaned, entry: exact };
 
-  const normalized = cleaned.toLowerCase();
+  const normalized = cleaned.toLowerCase().replace(/^\d+"\s*/, "");
   for (const key of RULE_PREFIX_ORDER) {
     if (normalized.startsWith(key.toLowerCase())) {
       const targetKey = RULE_ALIASES[key.toLowerCase()] ?? key;

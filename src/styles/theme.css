@@ -332,7 +332,7 @@
 .mini-portrait { position: relative; display: block; overflow: hidden; container-type: size; background: repeating-linear-gradient(180deg, #0a0f12 0 2px, #10171a 2px 4px); }
 .mini-portrait > img { position: absolute; inset: 0; height: 100%; width: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; user-select: none; }
 .mini-portrait > img[data-framed] {
-  --mp-width: min(100cqw / var(--mp-w), 100cqh * var(--mp-ratio) / var(--mp-h));
+  --mp-width: min(94cqw / var(--mp-w), 92cqh * var(--mp-ratio) / var(--mp-h));
   inset: auto;
   width: var(--mp-width);
   height: calc(var(--mp-width) / var(--mp-ratio));

@@ -9,11 +9,19 @@ function TurnFlash({ color }: { color: string | null }) {
   ) : null;
 }
 
+/** Las hojas y la tirada son diálogos modales: solo otra capa superior se ve por encima. */
+function raise(node: HTMLDivElement | null) {
+  if (node && "showPopover" in node) node.showPopover();
+}
+
+const LAYER =
+  "pointer-events-none fixed inset-0 z-40 m-0 flex h-full max-h-none w-full max-w-none items-center overflow-hidden border-0 bg-transparent p-0";
+
 export function MomentLayer({ moment }: { moment: Moment | null }) {
   if (!moment) return null;
   if (moment.kind === "turn") {
     return (
-      <div key={moment.key} aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden">
+      <div key={moment.key} ref={raise} popover="manual" aria-hidden="true" className={`${LAYER} justify-center`}>
         <TurnFlash color={moment.color} />
         <div className="fx-label w-full px-6 text-center font-sheet font-black uppercase italic leading-none text-[var(--text)] [text-shadow:0_4px_0_var(--bg),0_0_40px_var(--bg)]">
           <span className={moment.detail ? "block text-[clamp(28px,8vw,60px)]" : "block text-[clamp(60px,20vw,150px)]"}>
@@ -25,7 +33,7 @@ export function MomentLayer({ moment }: { moment: Moment | null }) {
     );
   }
   return (
-    <div key={moment.key} aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 flex items-center overflow-hidden">
+    <div key={moment.key} ref={raise} popover="manual" aria-hidden="true" className={LAYER}>
       <TurnFlash color={moment.color} />
       <div className="fx-sweep relative w-full border-y-4 border-[var(--accent)] bg-[var(--bg)] py-5 text-center">
         <span className="hud-stripes absolute inset-x-0 top-0 h-1.5 opacity-60" />

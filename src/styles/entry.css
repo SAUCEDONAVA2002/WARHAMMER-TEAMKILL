@@ -353,6 +353,13 @@
 .en-vs:not([data-count="2"])[data-side="b"] .en-vs-name { right: 0; top: var(--b-top); height: var(--b-size); }
 .en-vs:not([data-count="2"])[data-side="a"] .en-vs-art { left: 57%; right: 0; top: var(--b-top); height: calc(var(--b-size) - 8px); }
 .en-vs:not([data-count="2"])[data-side="b"] .en-vs-art { left: 0; right: 57%; top: var(--a-top); height: calc(var(--a-size) - 8px); }
+/* Teléfonos bajos: en el duelo el nombre va al lado de la figura para no quitarle altura */
+@media (max-height: 620px) and (orientation: portrait) {
+  .en-vs[data-count="2"][data-side="a"] .en-vs-half { flex-direction: row-reverse; bottom: 59.5%; }
+  .en-vs[data-count="2"][data-side="b"] .en-vs-half { flex-direction: row; top: 59.5%; }
+  .en-vs[data-count="2"][data-side] .en-vs-name { width: 58%; }
+  .en-vs[data-count="2"][data-side] .en-vs-art { margin: 0; }
+}
 @media (orientation: landscape) {
   .en-vs.en-vs.en-vs .en-vs-half { display: flex; flex-direction: column; inset: 12px auto 10px var(--top); width: var(--size); }
   .en-vs.en-vs.en-vs .en-vs-art { position: relative; inset: auto; height: auto; margin: 0 0 8px; }

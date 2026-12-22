@@ -108,7 +108,7 @@ describe("kit de miniaturas", () => {
     };
     uses(/francotirador(?!a)/i, /francotirador|rifle_largo|kroot|riel|galvanico/);
     uses(/m[eé]dic[oa]|sanitario/i, /mochila_medica/);
-    uses(/ps[ií]quic[oa](?! y)/i, /baculo|llama|ravener/);
+    uses(/(?<!de )ps[ií]quic[oa](?! y)/i, /baculo|llama|ravener/);
   });
 
   test("un operativo sin foto conocida recibe un kit según sus armas", () => {

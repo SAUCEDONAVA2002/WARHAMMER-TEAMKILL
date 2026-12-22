@@ -95,8 +95,13 @@ const STATUS_TEXT: Record<ViewerStatus, string> = {
 };
 
 const FIGURE_FLOOR_Y = 0.165;
+const HOLO_SCALE = 0.72;
+/** La foto queda por detrás de la figura para no taparla. */
+const HOLO_Z = -0.7;
 const ENTER_MS = 480;
 const FRAME_MS = 1000 / 30;
+/** Cuánto se apagan los colores para que parezcan pintura acrílica y no plástico. */
+const PAINT_MUTE = 0.3;
 const POLISHED_SLOTS: ReadonlySet<PaintSlot> = new Set(["armor", "armor2", "trim", "metal"]);
 
 let enginePromise: Promise<Engine> | null = null;
@@ -210,15 +215,18 @@ function assembleFigure(
   const matrices: THREE.Matrix4[] = [];
   const point = new three.Vector3();
   const color = new three.Color();
+  const gray = new three.Color();
   let floor = Number.POSITIVE_INFINITY;
 
   kit.pieces.forEach((piece, pieceIndex) => {
     const model = models[pieceIndex];
     const matrix = pieceMatrix(three, piece, model, models, matrices);
     matrices.push(matrix);
-    const slotColors = PAINT_SLOTS.map(
-      (slot) => new three.Color(piece.colors?.[slot] ?? kit.colors[slot]),
-    );
+    const slotColors = PAINT_SLOTS.map((slot) => {
+      const paint = new three.Color(piece.colors?.[slot] ?? kit.colors[slot]);
+      const luminance = 0.2126 * paint.r + 0.7152 * paint.g + 0.0722 * paint.b;
+      return paint.lerp(gray.setRGB(luminance, luminance, luminance), PAINT_MUTE);
+    });
     const normalMatrix = new three.Matrix3().getNormalMatrix(matrix);
     for (const name of piece.parts ?? model.parts.keys()) {
       const part = model.parts.get(name);
@@ -519,10 +527,10 @@ async function mountStage(options: StageOptions): Promise<Stage> {
   );
 
   const holoGroup = new three.Group();
-  holoGroup.position.set(baseRadius + 0.42, 1.08, -0.2);
   holoGroup.rotation.y = -0.32;
+  holoGroup.scale.setScalar(HOLO_SCALE);
   holoGroup.visible = options.holo;
-  turntable.add(holoGroup);
+  scene.add(holoGroup);
   const plaqueMaterial = new three.MeshBasicMaterial({
     map: createHoloFallbackTexture(
       three,
@@ -560,6 +568,8 @@ async function mountStage(options: StageOptions): Promise<Stage> {
     camera.position.set(0, halfHeight + distance * 0.17, distance);
     camera.lookAt(0, halfHeight - 0.06, 0);
     camera.updateProjectionMatrix();
+    const holoReach = (distance - HOLO_Z) * tan * camera.aspect;
+    holoGroup.position.set(holoReach - 0.42 * HOLO_SCALE, halfHeight * 1.2, HOLO_Z);
     renderer.setSize(width, height);
   };
 
@@ -610,6 +620,8 @@ async function mountStage(options: StageOptions): Promise<Stage> {
       plaqueMaterial.map = texture;
       const ratio = texture.image.width / texture.image.height / (0.68 / 0.86);
       plaque.scale.set(Math.min(1, ratio), Math.min(1, 1 / ratio), 1);
+      plaqueFrame.scale.copy(plaque.scale);
+      emitter.position.y = -0.46 * plaque.scale.y - 0.06;
       draw(false);
     });
   }

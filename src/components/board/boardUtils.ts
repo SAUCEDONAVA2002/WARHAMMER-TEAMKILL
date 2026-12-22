@@ -98,6 +98,16 @@ export function squadHealth(ops: OperativeState[]): SquadHealth {
   );
 }
 
+/** Agentes en pie sin activar de cada jugador, para avisar antes de cerrar la ronda. Null si no queda ninguno. */
+export function pendingText(players: PlayerRecord[], operatives: OperativeState[], viewerId: string): string | null {
+  const parts = players.flatMap((player) => {
+    const { pending } = squadHealth(operatives.filter((op) => op.playerId === player.id));
+    if (pending === 0) return [];
+    return `${pending} ${pending === 1 ? "agente" : "agentes"} de ${player.id === viewerId ? "tu comando" : player.displayName}`;
+  });
+  return parts.length > 0 ? `Sin activar: ${new Intl.ListFormat("es").format(parts)}.` : null;
+}
+
 export function teamOf(player: PlayerRecord): "A" | "B" {
   return player.teamGroup ?? (player.teamSlot <= 2 ? "A" : "B");
 }

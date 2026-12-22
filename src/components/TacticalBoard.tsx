@@ -16,6 +16,7 @@ import { BoardNav } from "./board/BoardNav";
 import {
   isStanding,
   LAST_ROUND,
+  pendingText,
   resolveAgentAction,
   resolvePortrait,
   splitAgentName,
@@ -428,7 +429,14 @@ export function TacticalBoard({
           }}
         />
         <PloySheet open={ploysOpen} ploys={viewFaction?.ploys ?? []} board={board} onClose={() => setPloysOpen(false)} />
-        <ConfirmSheet kind={confirm} round={room.round} code={room.code} onCancel={() => setConfirm(null)} onConfirm={runConfirm} />
+        <ConfirmSheet
+          kind={confirm}
+          round={room.round}
+          code={room.code}
+          pending={pendingText(board.activePlayers, board.operatives, currentPlayerId)}
+          onCancel={() => setConfirm(null)}
+          onConfirm={runConfirm}
+        />
 
         {agent && agentOwner ? (
           <AgentSheet

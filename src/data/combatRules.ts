@@ -118,7 +118,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-penal-legionnaire"], role: "any", text: "Contra un enemigo herido, sus armas ganan Implacable." },
   { factionId: "inquisitorial-agents", needs: "inquisitorial-hexorcist", role: "any", text: 'Un enemigo visible a 6" o menos de tu Hexorcista no puede repetir dados.' },
 
-  { factionId: "kasrkin", role: "attack", kind: "shoot", text: "Sus armas a distancia tienen Severo. Si no se mueve, puede disparar 2 veces con pistola bólter o arma láser de alta potencia." },
+  { factionId: "kasrkin", role: "attack", kind: "shoot", text: "Si no se mueve, puede disparar 2 veces con pistola bólter o arma láser de alta potencia." },
   { factionId: "kasrkin", role: "any", kind: "fight", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
   { factionId: "kasrkin", role: "defend", kind: "shoot", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
   { factionId: "kasrkin", onlyFor: ["francotirador-kasrkin"], role: "defend", kind: "shoot", text: NO_SATURATE },

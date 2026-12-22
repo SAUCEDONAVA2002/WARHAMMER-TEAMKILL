@@ -245,9 +245,9 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
         </div>
       ) : null}
 
+      <TeamRules board={board} attacker={attacker} defender={defender} mode={combat.mode} />
       <RuleList title={`Reglas de ${combat.weaponName}`} rules={combat.weaponRules} />
       {isFight && reply ? <RuleList title={`Reglas de ${reply.name}`} rules={reply.rules} /> : null}
-      <TeamRules board={board} attacker={attacker} defender={defender} mode={combat.mode} />
       {parsed.hot && !isFight && !hot && spread ? (
         <p className="text-[15px] leading-snug text-[var(--amber)]">
           Sobrecalentamiento ya se tiró con el primer blanco: aquí no se repite.

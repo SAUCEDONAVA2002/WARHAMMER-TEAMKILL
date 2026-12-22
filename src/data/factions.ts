@@ -1474,7 +1474,13 @@ const CORE_FACTIONS: FactionData[] = [
       },
     ],
     ploys: KASRKIN_PLOYS,
-    operatives: KASRKIN_OPERATIVES,
+    // Regla de facción: todas sus armas a distancia tienen Severo.
+    operatives: KASRKIN_OPERATIVES.map((operative) => ({
+      ...operative,
+      weapons: operative.weapons.map((weapon) =>
+        weapon.kind === "ranged" ? { ...weapon, rules: [...weapon.rules, "Severo"] } : weapon,
+      ),
+    })),
   },
 ];
 

@@ -7,6 +7,7 @@ import {
   replyDamage,
   rerollDice,
   rerollOffers,
+  rollInApp,
   settleFight,
   settlePhysical,
   sideOf,
@@ -300,6 +301,22 @@ describe("dados físicos", () => {
     assert.equal(combat.attackDice.length, 1);
     assert.deepEqual(combat.attackDice[0].setup?.physical, { attacks: 4, replyAttacks: 3 });
     assert.equal(combat.attackDice[0].setup?.reply?.name, "Puños");
+  });
+
+  test("una tirada física pendiente se puede tirar en la app y da lo mismo que si se hubiera tirado ahí", () => {
+    const spread = { primaryId: "a", doneIds: ["a"] };
+    const starts: CombatStart[] = [
+      FIGHT,
+      { ...SHOT, weaponRules: ["Ráfaga 2\"", "Letal 5+"], inCover: true, obscured: true, stormShield: true, spread },
+    ];
+    for (const start of starts) {
+      const physical = startCombat({ ...start, physical: true }, "x", PM);
+      const rolled = rollInApp(physical, PM);
+      assert.deepEqual(rolled, startCombat(start, "x", PM));
+      assert.deepEqual(rollInApp(physical, PM), rolled);
+      assert.throws(() => rollInApp(rolled, PM));
+      assert.throws(() => rollInApp({ ...physical, status: "resolved" }, PM));
+    }
   });
 
   test("el daño escrito no pasa de las heridas de cada uno", () => {

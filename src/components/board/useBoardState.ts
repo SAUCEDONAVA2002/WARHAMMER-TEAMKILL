@@ -278,6 +278,9 @@ export function useBoardState({
   const keepCombat = (combat: CombatRollState, side: CombatSide) =>
     combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));
 
+  const rollInApp = (combat: CombatRollState) =>
+    combatStep(() => backend.rollCombatInApp(room.code, combat.id, currentPlayerId));
+
   const discardCombat = (combat: CombatRollState) =>
     combatStep(() => backend.discardCombatRoll(room.code, combat.id, currentPlayerId));
 
@@ -346,8 +349,11 @@ export function useBoardState({
       if (canEdit && phase !== room.phase) void updateRoom({ phase });
     },
     physicalDice: snapshot.physicalDice === true,
-    setPhysicalDice: (physical: boolean) =>
-      run(() => backend.logAction(room.code, diceModeEntry(currentPlayerId, physical))),
+    setPhysicalDice: (physical: boolean) => {
+      if (canEdit && current?.isHost) {
+        void run(() => backend.logAction(room.code, diceModeEntry(currentPlayerId, physical)));
+      }
+    },
     advanceRound: () => run(() => backend.advanceRound(room.code, currentPlayerId)),
     finishMatch: () => updateRoom({ status: "finished" }),
     rematch: (skipVs: boolean) => run(() => backend.rematchRoom(room.code, currentPlayerId, { skipVs })),
@@ -355,6 +361,7 @@ export function useBoardState({
     createCombat,
     rerollCombat,
     keepCombat,
+    rollInApp,
     discardCombat,
     resolveCombat,
   };

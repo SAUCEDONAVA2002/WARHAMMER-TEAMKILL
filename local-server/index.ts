@@ -35,6 +35,8 @@ import {
   keepDice,
   rerollDice,
   rerollSummary,
+  rollInApp,
+  rollInAppSummary,
   settleFight,
   settlePhysical,
   sideContext,
@@ -1876,6 +1878,31 @@ async function handleApiRequest(
       );
     });
 
+    const snapshot = await loadRoomSnapshot(db, code);
+    broadcastToRoom(code, { type: "snapshot", snapshot });
+    return jsonRes({ snapshot });
+  }
+
+  const combatAppRollMatch = subPath.match(/^combat\/([^/]+)\/app-roll$/);
+  if (method === "POST" && combatAppRollMatch?.[1]) {
+    const combatId = combatAppRollMatch[1];
+    const body = await readJsonBody<{ playerId?: string }>(req);
+    const actor = await assertActivePlayer(db, room.id, body.playerId);
+    await db.transaction(async (tx) => {
+      const combat = await lockCombat(tx, room.id, combatId, actor.id);
+      await saveCombat(tx, combat.id, rollInApp(combat, await loadCombatContext(tx, room.id, combat)));
+      await tx.query(
+        `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, 'combat', $4, $5::jsonb)`,
+        [
+          room.id,
+          actor.id,
+          room.round,
+          rollInAppSummary(actor.display_name, combat.weaponName),
+          JSON.stringify({ combatId: combat.id }),
+        ],
+      );
+    });
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
     return jsonRes({ snapshot });

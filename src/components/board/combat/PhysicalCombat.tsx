@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Minus, Plus, RotateCcw } from "lucide-react";
+import { Dices, Minus, Plus, RotateCcw } from "lucide-react";
 import { lookupWeaponRule } from "../../../data/glossary";
 import { teamCanReroll } from "../../../data/teamRerolls";
 import { COMMAND_REROLL_COST, combatSetup, rollsHot, sideOf } from "../../../lib/combatStages";
@@ -230,6 +230,22 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
           />
         )}
       </div>
+
+      {mySide ? (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm leading-snug text-[var(--dim)]">
+            ¿No tienes dados a mano? La app tira este ataque y su {isFight ? "réplica" : "defensa"}.
+          </p>
+          <HudButton
+            disabled={board.busy}
+            onClick={() => void board.rollInApp(combat)}
+            icon={<Dices aria-hidden="true" className="h-5 w-5" />}
+            className="shrink-0"
+          >
+            Tirar en la app
+          </HudButton>
+        </div>
+      ) : null}
 
       {mySide ? (
         <div className="flex items-center justify-between gap-3">

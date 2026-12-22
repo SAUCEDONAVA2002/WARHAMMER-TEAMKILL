@@ -34,6 +34,8 @@ import {
   keepDice,
   rerollDice,
   rerollSummary,
+  rollInApp,
+  rollInAppSummary,
   settleFight,
   settlePhysical,
   sideContext,
@@ -1886,6 +1888,52 @@ export async function keepCombatDice(
   return fetchSnapshot(code);
 }
 
+/** Tira en la app un ataque que esperaba dados físicos. */
+export async function rollCombatInApp(
+  roomCode: string,
+  combatRollId: string,
+  playerId: string,
+): Promise<RoomSnapshot> {
+  const code = normalizeCode(roomCode);
+  if (!isSupabaseConfigured()) {
+    const res = await localFetch<{ snapshot: RoomSnapshot }>(
+      `/api/rooms/${encodeURIComponent(code)}/combat/${encodeURIComponent(combatRollId)}/app-roll`,
+      { method: "POST", body: JSON.stringify({ playerId }) },
+    );
+    return res.snapshot;
+  }
+
+  const before = await fetchSnapshot(code);
+  const combat = activeCombatOf(before, combatRollId, playerId);
+  let next: CombatPatch;
+  try {
+    next = rollInApp(combat, combatContext(before, combat));
+  } catch (err: unknown) {
+    throw stageError(err);
+  }
+  const sb = getSupabaseClient();
+  const { data, error } = await sb
+    .from("combat_rolls")
+    .update(combatPatchRow(next))
+    .eq("id", combat.id)
+    .eq("status", "defense_ready")
+    .not("attack_dice->0->setup->physical", "is", null)
+    .select("id");
+  if (error) throw mapSupabaseError(error);
+  const player = before.players.find((p) => p.id === playerId);
+  if (data.length > 0 && player) {
+    await sb.from("action_logs").insert({
+      room_id: before.room.id,
+      player_id: playerId,
+      round: before.room.round,
+      kind: "combat",
+      summary: rollInAppSummary(player.displayName, combat.weaponName),
+      payload: { combatId: combat.id },
+    });
+  }
+  return fetchSnapshot(code);
+}
+
 /** Descarta la tirada para toda la sala, sin aplicar daño. */
 export async function discardCombatRoll(
   roomCode: string,
@@ -2648,6 +2696,7 @@ export const backend = {
   createCombatRoll,
   rerollCombatDice,
   keepCombatDice,
+  rollCombatInApp,
   discardCombatRoll,
   resolveCombatRoll,
   advanceRound,

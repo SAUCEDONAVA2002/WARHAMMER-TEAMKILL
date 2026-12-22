@@ -300,6 +300,35 @@ function startPhysical(input: CombatStart, seed: string, critThreshold: number):
   };
 }
 
+/** Pasa a dados de la app una tirada física pendiente. Usa su semilla: pedirlo dos veces da los mismos dados. */
+export function rollInApp(combat: StagedCombat, context: CombatContext): StagedCombat {
+  const { physical, reply, stormShield, spread } = combatSetup(combat);
+  if (combat.status !== "defense_ready" || !physical) {
+    throw new CombatStageError("Esta tirada ya no espera dados físicos.", "STAGE_CLOSED");
+  }
+  return startCombat(
+    {
+      mode: combat.mode,
+      weaponRules: combat.weaponRules,
+      attacks: physical.attacks,
+      hitThreshold: combat.hitThreshold,
+      saveThreshold: combat.saveThreshold,
+      dmgNormal: combat.dmgNormal,
+      dmgCrit: combat.dmgCrit,
+      inCover: combat.inCover,
+      obscured: combat.obscured,
+      stormShield,
+      spread,
+      reply: reply && { ...reply, attacks: physical.replyAttacks },
+    },
+    combat.seed,
+    context,
+  );
+}
+
+export const rollInAppSummary = (playerName: string, weaponName: string): string =>
+  `${playerName} tira con los dados de la app el ataque con ${weaponName}.`;
+
 export interface TypedDamage {
   /** Al objetivo. */
   dealt: number;

@@ -106,7 +106,7 @@ export function App() {
   const [busy, setBusy] = useState(false);
 
   const [vsPreviewOpen, setVsPreviewOpen] = useState(false);
-  const [activeClash, setActiveClash] = useState<ClashAgentsInfo | null>(null);
+  const [activeClash, setActiveClash] = useState<{ agents: ClashAgentsInfo; roll: () => void } | null>(null);
   const [dicePreviewOpen, setDicePreviewOpen] = useState(false);
   const [library, setLibrary] = useState<{ factionId: string | null } | null>(null);
 
@@ -355,8 +355,10 @@ export function App() {
   const vsPurpose = activeClash ? "clash" : vsPreviewOpen ? "preview" : status === "vs" ? "start" : null;
 
   const continueFromVs = () => {
-    if (activeClash) setActiveClash(null);
-    else if (vsPreviewOpen) setVsPreviewOpen(false);
+    if (activeClash) {
+      setActiveClash(null);
+      activeClash.roll();
+    } else if (vsPreviewOpen) setVsPreviewOpen(false);
     else void startBattle();
   };
 
@@ -407,7 +409,7 @@ export function App() {
               onOpenLibrary={openLibrary}
               onOpenHistory={openHistory}
               onOpenVs={() => setVsPreviewOpen(true)}
-              onTriggerClash={setActiveClash}
+              onTriggerClash={(agents, roll) => setActiveClash({ agents, roll })}
               onLeaveRoom={leaveRoom}
             />
           </InitiativeGate>
@@ -423,7 +425,8 @@ export function App() {
           canContinue={vsPurpose !== "start" || isPlayer}
           busy={busy}
           errorMessage={vsPurpose === "start" ? error?.message : null}
-          clashAgents={activeClash}
+          clashAgents={activeClash?.agents}
+          onBack={activeClash ? () => setActiveClash(null) : undefined}
           exit={
             vsPurpose === "start"
               ? {

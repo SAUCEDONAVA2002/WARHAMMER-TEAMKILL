@@ -150,8 +150,10 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     setStep("target");
   };
 
+  const inLaunch = useRef(false);
   const launch = async () => {
-    if (!attacker || !target || !selected || !canLaunch) return;
+    if (!attacker || !target || !selected || !canLaunch || live || inLaunch.current) return;
+    inLaunch.current = true;
     const base = { attacker, defender: target, weapon: selected.weapon, physical: board.physicalDice };
     const { blast, torrent } = parseWeaponRules(selected.weapon.rules);
     const spread = blast > 0 || torrent > 0 ? { primaryId: target.op.id, doneIds: [target.op.id] } : undefined;
@@ -165,6 +167,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     } catch (err: unknown) {
       onError(actionErrorText(err, "No se lanzaron los dados. Revisa la conexión y repítelo."));
     } finally {
+      inLaunch.current = false;
       setLaunching(false);
     }
   };

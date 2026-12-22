@@ -55,7 +55,8 @@ export interface TacticalBoardProps {
   onOpenLibrary: (initialFactionId?: string | null) => void;
   onOpenHistory: (initialTab?: "history" | "rules") => void;
   onOpenVs: () => void;
-  onTriggerClash: (clash: ClashAgentsInfo) => void;
+  /** `roll` lanza el ataque que se ve en el choque. */
+  onTriggerClash: (clash: ClashAgentsInfo, roll: () => void) => void;
   onLeaveRoom: () => void;
 }
 
@@ -185,16 +186,23 @@ export function TacticalBoard({
     goTo("combat");
   };
 
+  // El choque queda abierto un rato: al tirar vale la sala de ese momento, no la de cuando se abrió.
+  const launchNow = useRef(flow.launch);
+  useEffect(() => {
+    launchNow.current = flow.launch;
+  });
+
   const previewClash = () => {
     const { attacker, target, selected } = flow;
     if (!attacker || !target || !selected) return;
-    onTriggerClash({
+    const clash = {
       attackerName: attacker.op.customName || attacker.template.name,
       attackerPortrait: resolvePortrait(attacker.op, attacker.template) ?? "",
       defenderName: target.op.customName || target.template.name,
       defenderPortrait: resolvePortrait(target.op, target.template) ?? "",
       weaponName: selected.weapon.name,
-    });
+    };
+    onTriggerClash(clash, () => void launchNow.current());
   };
 
   const requestEndRound = () => setConfirm(room.round >= LAST_ROUND ? "finish" : "endRound");

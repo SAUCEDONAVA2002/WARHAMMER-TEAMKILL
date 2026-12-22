@@ -39,6 +39,7 @@ import { useFallNotices } from "./board/useFallNotices";
 import { useTurnTimer } from "./board/useTurnTimer";
 import { HudButton, HudChip } from "./hud";
 import { canCounteract } from "../lib/kt24Rules";
+import { isSoundOn, saveSoundOn } from "../lib/sound";
 import { QuickRulesPanel } from "./QuickRulesPanel";
 import type { ClashAgentsInfo } from "./VsHyperFrames";
 
@@ -56,17 +57,8 @@ export interface TacticalBoardProps {
   onLeaveRoom: () => void;
 }
 
-const SOUND_KEY = "kt_turn_sound";
 const NOTICE_MS = 2600;
 const COMBAT_HINT_MS = 6000;
-
-function readSound(): boolean {
-  try {
-    return window.localStorage.getItem(SOUND_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
 
 export function TacticalBoard({
   snapshot,
@@ -93,7 +85,7 @@ export function TacticalBoard({
   const [ploysOpen, setPloysOpen] = useState(false);
   const [confirm, setConfirm] = useState<ConfirmKind | null>(null);
   const [resultHidden, setResultHidden] = useState(false);
-  const [soundOn, setSoundOn] = useState(readSound);
+  const [soundOn, setSoundOn] = useState(isSoundOn);
   const [callEndTurn, setCallEndTurn] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -214,11 +206,7 @@ export function TacticalBoard({
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
-    try {
-      window.localStorage.setItem(SOUND_KEY, next ? "on" : "off");
-    } catch {
-      setNotice("El teléfono no dejó guardar esta preferencia.");
-    }
+    if (!saveSoundOn(next)) setNotice("El teléfono no dejó guardar esta preferencia.");
   };
 
   const agent = agentId ? board.operatives.find((op) => op.id === agentId) : undefined;

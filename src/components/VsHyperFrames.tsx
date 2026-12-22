@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, Dices, LogOut, Play } from "lucide-react";
+import versusVoice from "../assets/audio/versus.mp3";
+import { loadClip, playClip } from "../lib/sound";
 import type { FactionData, PlayerRecord, TeamFormat } from "../types/game";
 import { FORMAT_LABEL, isRealPhoto, leadPortrait } from "./entry/entryData";
 import { getActivePlayers } from "./entry/initiativeState";
@@ -145,8 +147,14 @@ export function VsHyperFrames({
   useLayoutEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
-    if (!root || !canvas || prefersStillness()) return;
-    const current = createVsShow(root, canvas, { count, isTeams: oneBadge });
+    if (!root || !canvas) return;
+    const announce = () => void playClip(versusVoice);
+    if (prefersStillness()) {
+      announce();
+      return;
+    }
+    void loadClip(versusVoice)?.catch(() => undefined);
+    const current = createVsShow(root, canvas, { count, isTeams: oneBadge, onStamp: announce });
     show.current = current;
     return () => {
       show.current = null;

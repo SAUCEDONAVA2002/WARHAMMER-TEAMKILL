@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { playTurnChime } from "../../lib/sound";
 import { isStanding, LAST_ROUND } from "./boardUtils";
 import type { BoardState } from "./useBoardState";
 
@@ -12,42 +13,6 @@ export interface Moment {
 }
 
 const MOMENT_MS = 1600;
-const TONES_HZ = [587, 784, 1175];
-const TONE_GAP_S = 0.16;
-
-let audio: AudioContext | null = null;
-
-/** iOS solo deja sonar si el audio se abre con un toque; el turno llega después, sin toque. */
-function unlockAudio(): void {
-  const AudioCtx =
-    window.AudioContext ??
-    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AudioCtx) return;
-  audio ??= new AudioCtx();
-  if (audio.state !== "running") void audio.resume();
-}
-
-function playTurnChime(): void {
-  unlockAudio();
-  const ctx = audio;
-  if (!ctx) return;
-  TONES_HZ.forEach((frequency, index) => {
-    const last = index === TONES_HZ.length - 1;
-    const at = ctx.currentTime + 0.02 + index * TONE_GAP_S;
-    const end = at + (last ? 0.6 : 0.22);
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(frequency, at);
-    gain.gain.setValueAtTime(0.001, at);
-    gain.gain.exponentialRampToValueAtTime(0.35, at + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, end);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(at);
-    osc.stop(end);
-  });
-}
 
 /** Avisos grandes: salen del estado de la sala, así cada teléfono los ve una sola vez. */
 export function useBoardMoments(board: BoardState, soundOn: boolean): Moment | null {
@@ -94,11 +59,6 @@ export function useBoardMoments(board: BoardState, soundOn: boolean): Moment | n
     // Solo reacciona a cambios de ronda, fase o turno; el resto se lee en ese instante.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room.round, room.phase, room.activePlayerId, room.status]);
-
-  useEffect(() => {
-    window.addEventListener("pointerdown", unlockAudio);
-    return () => window.removeEventListener("pointerdown", unlockAudio);
-  }, []);
 
   useEffect(() => {
     if (!moment) return;

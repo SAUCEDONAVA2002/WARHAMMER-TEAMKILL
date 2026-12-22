@@ -23,9 +23,11 @@ interface VsCast {
   count: number;
   /** Dos equipos comparten un único sello en la costura central. */
   isTeams: boolean;
+  /** Cae el primer sello VS. */
+  onStamp: () => void;
 }
 
-export function createVsShow(root: HTMLElement, canvas: HTMLCanvasElement, { count, isTeams }: VsCast): VsShow {
+export function createVsShow(root: HTMLElement, canvas: HTMLCanvasElement, { count, isTeams, onStamp }: VsCast): VsShow {
   const fx = createStageFx(canvas, count);
   const pick = (selector: string) => gsap.utils.toArray<HTMLElement>(selector, root);
   const stage = pick("[data-vs-stage]");
@@ -128,6 +130,7 @@ export function createVsShow(root: HTMLElement, canvas: HTMLCanvasElement, { cou
     badges.forEach((badge, index) => {
       const hit = (isTeams ? impactOf(lastBand) : impactOf(index + 1)) + STAMP_S;
       const seam = Number(badge.dataset.seam ?? 0);
+      if (index === 0) effect(hit, onStamp);
       timeline
         .from(badge, { scale: 3, rotate: -26, opacity: 0, duration: STAMP_S, ease: "power3.in" }, hit - STAMP_S)
         .fromTo(badge, { scale: 0.86 }, { scale: 1, duration: 0.5, ease: "elastic.out(1.2, 0.4)", immediateRender: false }, hit);

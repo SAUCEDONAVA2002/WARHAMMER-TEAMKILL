@@ -722,6 +722,7 @@ const COMMANDS: Record<string, Command> = {
   raveners: {
     family: "ravener",
     parts: ["cola"],
+    yaw: 32,
     head: ["sierpe"],
     colors: { armor: "#93b5dc", armor2: "#2f3350", trim: "#8a2438", skin: "#d2479a", bone: "#dbe4ee", glow: "#ffd24a" },
     ops: {

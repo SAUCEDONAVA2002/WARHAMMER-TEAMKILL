@@ -182,7 +182,12 @@ export function App() {
   useEffect(() => {
     if (!roomCode) return;
     void Promise.allSettled([loadVs(), loadBoard(), loadInitiative()]);
-    return backend.subscribeRoom(roomCode, setSnapshot, setLatestFxEvent, setConnectionState);
+    const receiveSnapshot = (next: RoomSnapshot) => {
+      setSnapshot(next);
+      // Tras un corte breve el socket puede seguir vivo y no avisar que volvió: si llegan datos, hay conexión.
+      setConnectionState("connected");
+    };
+    return backend.subscribeRoom(roomCode, receiveSnapshot, setLatestFxEvent, setConnectionState);
   }, [roomCode]);
 
   useEffect(() => {

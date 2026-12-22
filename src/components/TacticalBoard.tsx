@@ -57,6 +57,7 @@ export interface TacticalBoardProps {
 
 const SOUND_KEY = "kt_turn_sound";
 const NOTICE_MS = 2600;
+const COMBAT_HINT_MS = 6000;
 
 function readSound(): boolean {
   try {
@@ -95,6 +96,7 @@ export function TacticalBoard({
   const [callEndTurn, setCallEndTurn] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [localError, setLocalError] = useState<string | null>(null);
+  const [seenCombatId, setSeenCombatId] = useState<string | null>(null);
 
   const flow = useCombatFlow(board, setLocalError);
   const moment = useBoardMoments(board, soundOn);
@@ -116,6 +118,14 @@ export function TacticalBoard({
     const timeout = window.setTimeout(() => setNotice(null), NOTICE_MS);
     return () => window.clearTimeout(timeout);
   }, [notice]);
+
+  // El aviso flota sobre los filtros: se retira solo y el botón de Combate sigue en ámbar.
+  const combatHintId = combatHint?.id ?? null;
+  useEffect(() => {
+    if (!combatHintId) return;
+    const timeout = window.setTimeout(() => setSeenCombatId(combatHintId), COMBAT_HINT_MS);
+    return () => window.clearTimeout(timeout);
+  }, [combatHintId]);
 
   const goTo = (next: BoardTab) => {
     if (next === tab) {
@@ -262,7 +272,7 @@ export function TacticalBoard({
                 {localError ?? board.error}
               </Toast>
             ) : null}
-            {combatHint ? (
+            {combatHint && combatHint.id !== seenCombatId ? (
               <Toast tone="combat" action={{ label: "Ver dados", run: () => goTo("combat") }}>
                 {combatHint.defenderPlayerId === currentPlayerId ? "Te atacan con " : "Ataque en curso con "}
                 {combatHint.weaponName}

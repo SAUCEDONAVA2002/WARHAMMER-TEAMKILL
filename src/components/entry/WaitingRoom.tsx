@@ -92,7 +92,7 @@ export function WaitingRoom({
     );
   };
 
-  const mapStale = Boolean(map) && map?.players !== active.length;
+  const mapStale = Boolean(map) && map?.players !== Math.max(2, active.length);
   const mapSummary = !map
     ? "Sin mapa. Genera uno equilibrado antes de empezar."
     : mapStale

@@ -302,10 +302,10 @@ const COMMANDS: Record<string, Command> = {
   "celestian-insidiants": {
     family: "tunica",
     parts: SISTER_PARTS,
-    head: ["calva", "pelo_corto"],
+    head: ["rostro", "bob"],
     colors: { armor: "#2d2e36", armor2: "#4a2024", trim: "#cfa64e", cloth: "#28262d", cloth2: "#b32a26", hair: "#efece4", glow: "#ffb04a" },
     ops: {
-      "op-01": { right: "alto:maza", left: "frente:pistola" },
+      "op-01": { right: "alto:maza", left: "frente:pistola", colors: { hair: "#3a2922" } },
       "op-02": { right: "baston:relicario", left: "frente:pistola" },
       "op-03": { head: ["capucha"], right: "baston:relicario", left: "abajo:libro" },
       "op-04": { right: "guardia:espada", left: "escudo:escudo", crown: ["velas"], colors: { armor: "#3a3338" } },
@@ -394,7 +394,7 @@ const COMMANDS: Record<string, Command> = {
       "op-02": { family: "perro", parts: ["cola", "blindaje", "arnes"], head: ["mastin"], colors: { skin: "#3a3533", armor: "#c4692e", armor2: "#33405a" } },
       "op-03": { family: "esbelto", parts: ["tabardo"], head: ["calva", "pelo_mono"], right: "alto:sable", left: "guardia:cuchillo", colors: { armor: "#1f8058", cloth: "#b3312a", cloth2: "#2a2c33", hair: "#a583b8" } },
       "op-04": { family: "mecanicus", parts: ["piernas_tunica"], head: ["sacerdote"], right: "frente:pistola_plasma", left: "abajo:garra_mec", back: ["tanques"], colors: { cloth: "#7a2f3c", armor2: "#c08a5c" } },
-      "op-05": { right: "frente:jeringa", left: "abajo:maletin", back: ["mochila_medica"], colors: { cloth: "#f0ece2", hair: "#8a4a2a" } },
+      "op-05": { head: ["rostro", "bob"], right: "frente:jeringa", left: "abajo:maletin", back: ["mochila_medica"], colors: { cloth: "#f0ece2", hair: "#8a4a2a" } },
       "op-06": { right: "frente:pistola_ligera", left: "guardia:escopeta" },
       "op-07": { parts: ["placas"], head: ["casco"], right: "rifle:rotativa" },
     },
@@ -539,15 +539,15 @@ const COMMANDS: Record<string, Command> = {
   "blades-of-khaine": {
     family: "esbelto",
     parts: ["hombreras", "tabardo"],
-    head: ["yelmo_alto", "penacho"],
+    head: ["yelmo_alto", "melena"],
     colors: { trim: "#d9a93f", leather: "#6a4a30", bone: "#cfd4d8", glow: "#ffb03a" },
     ops: {
-      "op-01": { right: "guardia:espada", left: "frente:shuriken", colors: AVENGER },
-      "op-02": { parts: ["hombreras"], right: "rifle:shuriken", colors: AVENGER },
+      "op-01": { head: ["yelmo_aspecto", "cresta"], right: "guardia:espada", left: "frente:shuriken", colors: AVENGER },
+      "op-02": { parts: ["hombreras"], head: ["yelmo_aspecto", "cresta"], right: "rifle:shuriken", colors: AVENGER },
       "op-03": { right: "alto:sable", left: "guardia:sable", colors: { ...BANSHEE, armor2: "#2f7a4c" } },
       "op-04": { right: "alto:sable", left: "frente:pistola_xenos", colors: BANSHEE },
-      "op-05": { head: ["yelmo_alto"], right: "guardia:espada_sierra", left: "frente:garra_mec", colors: SCORPION },
-      "op-06": { parts: ["hombreras"], head: ["yelmo_alto"], right: "guardia:espada_sierra", left: "frente:pistola_xenos", colors: SCORPION },
+      "op-05": { head: ["yelmo_alto", "mandibulas"], right: "guardia:espada_sierra", left: "frente:garra_mec", colors: SCORPION },
+      "op-06": { parts: ["hombreras"], head: ["yelmo_alto", "mandibulas"], right: "guardia:espada_sierra", left: "frente:pistola_xenos", colors: SCORPION },
     },
   },
   "nemesis-claw": {
@@ -601,9 +601,9 @@ const COMMANDS: Record<string, Command> = {
   kasrkin: {
     family: "soldado",
     parts: ["placas"],
-    head: ["casco"],
+    head: ["asalto"],
     right: "rifle:rifle",
-    colors: { armor: "#3f6238", armor2: "#33402f", trim: "#8f9468", cloth: "#a08660", cloth2: "#4c6140", leather: "#443327", glow: "#6fe0ff" },
+    colors: { armor: "#3f6238", armor2: "#33402f", trim: "#8f9468", cloth: "#a08660", cloth2: "#7d6b4a", leather: "#443327", glow: "#6fe0ff" },
     ops: {
       "op-01": { right: "alto:espada_sierra", left: "frente:pistola_plasma" },
       "op-03": { right: "frente:pistola_ligera", left: "abajo:maletin", back: ["mochila_medica"], colors: { bone: "#eceae0" } },
@@ -621,11 +621,11 @@ const COMMANDS: Record<string, Command> = {
     colors: { armor: "#a83a2a", armor2: "#5a6040", trim: "#c08a42", cloth: "#6f6e44", cloth2: "#5a4c38", skin: "#7dbb35", bone: "#e6dcb4", glow: "#ff4a2a" },
     ops: {
       "op-01": { right: "frente:garra_mec", left: "frente:pistola", scale: 1.08 },
-      "op-02": { head: ["orko", "casco"], right: "dos:martillo", colors: { armor: "#5f6e44" } },
+      "op-02": { parts: ["correaje"], head: ["orko", "casco"], right: "dos:martillo", colors: { armor: "#5f6e44" } },
       "op-03": { right: "rifle:lanzallamas", back: ["tanques"] },
       "op-04": { right: "frente:pistola_plasma", left: "abajo:auspex", back: ["radio"] },
-      "op-05": { right: "rifle:dakka" },
-      "op-06": { scale: 0.62, right: "dos:guja", back: ["mochila_campo"] },
+      "op-05": { parts: ["chaleco", "correaje"], right: "rifle:dakka" },
+      "op-06": { parts: ["correaje"], head: ["grot", "gorro"], scale: 0.62, right: "dos:guja", colors: { skin: "#6d8f3a", cloth: "#4d5238" } },
       "op-07": { right: "rifle:kohete" },
     },
   },
@@ -683,7 +683,7 @@ const COMMANDS: Record<string, Command> = {
     head: ["draco"],
     colors: { armor: "#27b59a", armor2: "#1c7f70", trim: "#e0a83c", cloth: "#7d3f34", cloth2: "#6a3430", leather: "#7a5234", bone: "#eee4d0", glow: "#ffb03a" },
     ops: {
-      "op-01": { rider: { ...EXODITE_RIDER, head: ["yelmo_alto", "penacho"], right: "alto:espada", left: "frente:pistola_xenos" } },
+      "op-01": { rider: { ...EXODITE_RIDER, head: ["yelmo_alto", "melena"], right: "alto:espada", left: "frente:pistola_xenos" } },
       "op-02": { rider: { ...EXODITE_RIDER, right: "baston:baculo_hueso", left: "abierta:llama" } },
       "op-03": { rider: { ...EXODITE_RIDER, head: ["capucha"], right: "apunta:rifle_largo", colors: { ...EXODITE_RIDER.colors, cloth: "#eee4d0" } } },
       "op-04": { parts: ["cresta"], scale: 0.86, colors: { armor: "#7f56a8", armor2: "#4f3a78", trim: "#e88a3a" } },
@@ -710,7 +710,7 @@ const COMMANDS: Record<string, Command> = {
     right: "rifle:cristalino",
     colors: { armor: "#226296", armor2: "#1b3a55", trim: "#cf8648", metal: "#6f7a80", cloth: "#d6ca92", cloth2: "#1f2c3a", skin: "#e6cdb8", hair: "#1f3a34", bone: "#8a9296", glow: "#6affa8" },
     ops: {
-      "op-01": { head: ["kabala", "penacho"], right: "guardia:sable", left: "frente:pistola_xenos", colors: { hair: "#3fae72" } },
+      "op-01": { head: ["kabala", "melena"], right: "guardia:sable", left: "frente:pistola_xenos", colors: { hair: "#3fae72" } },
       "op-03": { head: ["calva", "pelo_mono"], right: "rifle:plasma", colors: { hair: "#2f8a5c" } },
       "op-04": { head: ["calva"], right: "frente:jeringa", left: "guardia:cristalino", back: ["mochila_medica"] },
       "op-05": { head: ["calva", "pelo_mono"], right: "alto:latigo", left: "frente:pistola_xenos", colors: { hair: "#7a2430" } },
@@ -750,7 +750,7 @@ const COMMANDS: Record<string, Command> = {
     head: ["toca"],
     colors: { armor: "#3a3b46", armor2: "#6a6e78", trim: "#cfa64e", cloth: "#8f5a34", cloth2: "#f3efe6", hair: "#efece4", glow: "#ffb04a" },
     ops: {
-      "op-01": { parts: ["piernas_falda", "hombreras", "capa"], head: ["calva", "pelo_corto"], crown: ["halo"], right: "guardia:espada", left: "frente:pistola_plasma", colors: { cloth: "#a32c2a", cloth2: "#7a2430", glow: "#6fe0ff" } },
+      "op-01": { parts: ["piernas_falda", "hombreras", "capa"], head: ["rostro", "bob"], crown: ["halo"], right: "guardia:espada", left: "frente:pistola_plasma", colors: { cloth: "#a32c2a", cloth2: "#7a2430", glow: "#6fe0ff" } },
       "op-02": { right: "rifle:rifle" },
       "op-03": { right: "baston:baculo_psi", left: "abierta:libro" },
       "op-04": { right: "alto:espada", left: "guardia:sable" },
@@ -840,7 +840,7 @@ const COMMANDS: Record<string, Command> = {
   "tempestus-aquilons": {
     family: "soldado",
     parts: ["placas"],
-    head: ["casco"],
+    head: ["asalto"],
     back: ["propulsor"],
     colors: { armor: "#3c5a4a", armor2: "#33373d", trim: "#a03530", cloth: "#3f4a45", cloth2: "#4a5f55", leather: "#33302e", glow: "#ffb04a" },
     ops: {

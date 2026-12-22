@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type * as THREE from "three";
-import { ExternalLink, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { ExternalLink, Image as PhotoIcon, RotateCcw } from "lucide-react";
 import {
   type KitPiece,
   type MiniatureKit,
@@ -10,6 +10,7 @@ import {
   modelUrl,
 } from "../lib/miniatureKit";
 import type { OperativeTemplate } from "../types/game";
+import { HudButton } from "./hud";
 import { MiniPortrait } from "./hud/MiniPortrait";
 
 export interface MiniatureViewer3DProps {
@@ -568,8 +569,12 @@ async function mountStage(options: StageOptions): Promise<Stage> {
     camera.position.set(0, halfHeight + distance * 0.17, distance);
     camera.lookAt(0, halfHeight - 0.06, 0);
     camera.updateProjectionMatrix();
-    const holoReach = (distance - HOLO_Z) * tan * camera.aspect;
-    holoGroup.position.set(holoReach - 0.42 * HOLO_SCALE, halfHeight * 1.2, HOLO_Z);
+    const holoReach = (distance - HOLO_Z) * tan;
+    holoGroup.position.set(
+      holoReach * camera.aspect - 0.42 * HOLO_SCALE,
+      halfHeight - 0.18 + holoReach - 0.52 * HOLO_SCALE,
+      HOLO_Z,
+    );
     renderer.setSize(width, height);
   };
 
@@ -695,6 +700,7 @@ export function MiniatureViewer3D({
   const [angleDeg, setAngleDeg] = useState(0);
   const [showHolo, setShowHolo] = useState(showHoloPortraitDefault);
   const [status, setStatus] = useState<ViewerStatus>("loading");
+  const [turned, setTurned] = useState(false);
   const showHoloRef = useRef(showHolo);
 
   const effectivePortrait = portraitUrl ?? operative.portraitUrl;
@@ -710,6 +716,7 @@ export function MiniatureViewer3D({
     const clamped = clampYawRad(rad);
     yawRef.current = clamped;
     setAngleDeg(radToDeg(clamped));
+    setTurned(true);
     stageRef.current?.rotate(clamped);
   };
 
@@ -772,6 +779,7 @@ export function MiniatureViewer3D({
   ]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (status !== "ready") return;
     dragActiveRef.current = true;
     dragStartXRef.current = e.clientX;
     dragStartYawRef.current = yawRef.current;
@@ -780,7 +788,6 @@ export function MiniatureViewer3D({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragActiveRef.current) return;
-    // Strictly horizontal drag -> strictly Y rotation clamped to [-PI/2, +PI/2]
     const dx = e.clientX - dragStartXRef.current;
     syncMiniRotation(dragStartYawRef.current + dx * 0.011);
   };
@@ -794,6 +801,7 @@ export function MiniatureViewer3D({
   };
 
   const handleViewportKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (status !== "ready") return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       syncMiniRotation(degToRad(angleDeg - 5));
@@ -809,169 +817,132 @@ export function MiniatureViewer3D({
     }
   };
 
-  const viewportHeight = compact ? "h-56 sm:h-64" : "h-72 sm:h-80";
+  const viewportHeight = compact
+    ? "h-56 sm:h-64"
+    : "h-[clamp(14rem,calc(92dvh_-_19rem),36rem)]";
+  const ready = status === "ready";
 
   return (
-    <div
-      className="overflow-hidden rounded-lg border bg-[var(--surface)]"
-      style={{ borderColor: "var(--border)" }}
-    >
-      {/* Header Bar */}
-      <div
-        className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2"
-        style={{ borderColor: "var(--border)" }}
-      >
-        <div className="min-w-0">
-          <div className="font-sheet truncate text-sm font-bold tracking-wide text-[var(--text)] uppercase">
-            {operative.name}
-          </div>
-          <div className="truncate text-xs text-[var(--dim)]">
-            {factionName} · Peana {operative.baseMm}mm · {operative.role}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          {effectivePortrait && (
-            <button
-              type="button"
-              onClick={() => setShowHolo((prev) => !prev)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[var(--amber)] focus-visible:outline-offset-2"
-              style={{
-                borderColor: showHolo ? "var(--amber)" : "var(--border)",
-                background: "var(--surface-2)",
-                color: showHolo ? "var(--amber)" : "var(--dim)",
-              }}
-              aria-pressed={showHolo}
-            >
-              {showHolo ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-              <span>Holo</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => syncMiniRotation(0)}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded border px-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-[var(--amber)] focus-visible:outline-offset-2"
-            style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
-            aria-label="Centrar ángulo de miniatura a 0 grados"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>0°</span>
-          </button>
-        </div>
+    <div className="flex flex-col gap-3">
+      <div>
+        <p className="font-sheet text-xl font-bold uppercase leading-tight text-[var(--text)]">
+          {operative.name}
+        </p>
+        <p className="text-sm leading-snug text-[var(--dim)]">
+          {factionName} · Peana {operative.baseMm} mm · {operative.role}
+        </p>
       </div>
 
-      {/* Interactive 3D Viewport (Strict Y-axis [-90°, +90°]) */}
       <div
         role="region"
-        aria-label={`Visor 3D de ${operative.name}, rotación horizontal limitada de -90 a +90 grados`}
-        tabIndex={0}
+        aria-label={
+          status === "error"
+            ? `Foto de ${operative.name}`
+            : `Figura 3D de ${operative.name}. Arrastra o usa las flechas para girar`
+        }
+        tabIndex={ready ? 0 : undefined}
         onKeyDown={handleViewportKeyDown}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        className={`relative w-full cursor-grab select-none active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-[var(--amber)] focus-visible:outline-offset-[-2px] ${viewportHeight}`}
-        style={{
-          touchAction: "pan-y",
-          background:
-            "radial-gradient(circle at 50% 42%, rgba(201, 58, 8, 0.14), rgba(7, 6, 6, 0.96) 72%)",
-        }}
+        className={`relative w-full select-none bg-[var(--bg)] focus-visible:outline-2 focus-visible:outline-[var(--amber)] focus-visible:outline-offset-[-2px] ${
+          ready ? "cursor-grab active:cursor-grabbing" : ""
+        } ${viewportHeight}`}
+        style={{ touchAction: "pan-y" }}
       >
         <div ref={containerRef} className="h-full w-full" aria-hidden="true" />
 
         <div
           className="pointer-events-none absolute inset-0 transition-opacity duration-[var(--t-ui)]"
-          style={{ opacity: status === "ready" ? 0 : 1 }}
-          aria-hidden={status === "ready"}
+          style={{ opacity: ready ? 0 : 1 }}
+          aria-hidden={ready}
         >
           <MiniPortrait
             src={effectivePortrait}
-            alt={status === "ready" ? "" : `Foto de ${operative.name}`}
+            alt={ready ? "" : `Foto de ${operative.name}`}
             eager
             fallback={<span className="text-sm font-semibold text-[var(--text)]">{operative.name}</span>}
             className="h-full w-full"
           />
         </div>
+
         <p
-          role="status"
-          className={
-            status === "ready"
-              ? "sr-only"
-              : "pointer-events-none absolute left-3 top-2 rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs font-semibold text-[var(--text)]"
-          }
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-2 text-center text-sm font-semibold text-[var(--text)] transition-opacity duration-[var(--t-ui)]"
+          style={{ opacity: ready && !turned ? 1 : 0 }}
         >
-          {STATUS_TEXT[status]}
+          Arrastra para girar
         </p>
-
-        <div
-          className="pointer-events-none absolute bottom-2 left-3 rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums"
-          style={{
-            borderColor: "var(--border)",
-            background: "rgba(20, 17, 16, 0.86)",
-            color: "var(--dim)",
-          }}
-        >
-          Arrastra horizontalmente · Eje Y: {angleDeg > 0 ? `+${angleDeg}°` : `${angleDeg}°`}
-        </div>
       </div>
 
-      {/* Accessible Slider Control (-90° to +90°) + Optional Faction STL Link */}
-      <div
-        className="flex flex-col gap-2.5 border-t px-3 py-2.5"
-        style={{ borderColor: "var(--border)", background: "var(--surface)" }}
+      <p
+        role="status"
+        className={
+          ready
+            ? "sr-only"
+            : `text-center text-base font-semibold text-[var(--text)] ${status === "loading" ? "min-h-[100px]" : ""}`
+        }
       >
-        <div className="flex items-center gap-3">
-          <label
-            htmlFor={sliderId}
-            className="shrink-0 text-xs font-semibold uppercase tracking-wide text-[var(--dim)]"
-          >
-            Giro Y
-          </label>
-          <span className="w-8 text-right text-[11px] tabular-nums text-[var(--dim)]">
-            -90°
-          </span>
-          <input
-            id={sliderId}
-            type="range"
-            min={-90}
-            max={90}
-            step={1}
-            value={angleDeg}
-            onChange={(e) => syncMiniRotation(degToRad(Number(e.target.value)))}
-            aria-label={`Ángulo horizontal de la miniatura ${operative.name} entre -90 y +90 grados`}
-            className="min-h-[44px] w-full cursor-pointer accent-[#c93a08]"
-          />
-          <span className="w-8 text-[11px] tabular-nums text-[var(--dim)]">+90°</span>
-          <span
-            className="w-12 rounded border px-1.5 py-1 text-center text-xs font-bold tabular-nums"
-            style={{
-              borderColor: "var(--border)",
-              background: "var(--surface-2)",
-              color: "var(--accent-text)",
-            }}
-          >
-            {angleDeg > 0 ? `+${angleDeg}°` : `${angleDeg}°`}
-          </span>
-        </div>
+        {STATUS_TEXT[status]}
+      </p>
 
-        {stlCatalogUrl && (
-          <a
-            href={stlCatalogUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded border px-3 py-2 text-xs font-bold uppercase tracking-wide transition-colors hover:border-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-[var(--amber)] focus-visible:outline-offset-2"
-            style={{
-              borderColor: "var(--border)",
-              background: "var(--surface-2)",
-              color: "var(--text)",
-            }}
-          >
-            <ExternalLink className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
-            <span>{stlCatalogLabel ?? `Catálogo STL de ${factionName}`}</span>
-          </a>
-        )}
-      </div>
+      {ready ? (
+        <>
+          <div className="flex items-center gap-3">
+            <label
+              htmlFor={sliderId}
+              className="font-sheet shrink-0 text-base font-bold uppercase text-[var(--text)]"
+            >
+              Girar
+            </label>
+            <input
+              id={sliderId}
+              type="range"
+              min={-90}
+              max={90}
+              step={1}
+              value={angleDeg}
+              onChange={(e) => syncMiniRotation(degToRad(Number(e.target.value)))}
+              aria-valuetext={`${angleDeg} grados`}
+              className="min-h-[44px] w-full cursor-pointer accent-[var(--accent)]"
+            />
+          </div>
+          <div className="flex gap-2">
+            {effectivePortrait ? (
+              <HudButton
+                className="flex-1"
+                style={{ color: showHolo ? "var(--amber)" : "var(--dim)" }}
+                aria-pressed={showHolo}
+                onClick={() => setShowHolo((prev) => !prev)}
+                icon={<PhotoIcon aria-hidden="true" className="h-5 w-5" />}
+              >
+                Foto
+              </HudButton>
+            ) : null}
+            <HudButton
+              className="flex-1"
+              disabled={angleDeg === 0}
+              onClick={() => syncMiniRotation(0)}
+              icon={<RotateCcw aria-hidden="true" className="h-5 w-5" />}
+            >
+              De frente
+            </HudButton>
+          </div>
+        </>
+      ) : null}
+
+      {stlCatalogUrl ? (
+        <a
+          href={stlCatalogUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hud-cut-sm hud-press font-sheet inline-flex min-h-[44px] items-center justify-center gap-2 bg-[var(--surface-2)] px-4 text-base font-bold uppercase leading-tight text-[var(--text)]"
+        >
+          <ExternalLink aria-hidden="true" className="h-5 w-5 shrink-0" />
+          {stlCatalogLabel ?? `Catálogo STL de ${factionName}`}
+        </a>
+      ) : null}
     </div>
   );
 }

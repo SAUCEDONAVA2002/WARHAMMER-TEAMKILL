@@ -16,6 +16,7 @@ import type {
   OperativeOrder,
   OperativeState,
   PlayerRecord,
+  RerollRule,
   RoomMode,
   RoomRecord,
   RoomSnapshot,
@@ -25,6 +26,26 @@ import type {
   UndoEntry,
   VpBreakdown,
 } from "../types/game";
+import {
+  COMMAND_REROLL_COST,
+  combatSetup,
+  CombatStageError,
+  DISCARDED_COMBAT,
+  keepDice,
+  rerollDice,
+  rerollSummary,
+  settleFight,
+  settlePhysical,
+  sideContext,
+  sideOf,
+  startCombat,
+  type CombatContext,
+  type CombatPatch,
+  type CombatSide,
+  type CombatStart,
+  type TypedDamage,
+} from "./combatStages";
+import { createSeed, parseWeaponRules } from "./kt24Rules";
 import { isMapRecord } from "./mapGenerator";
 
 export type ConnectionState = "connected" | "reconnecting" | "disconnected";
@@ -119,37 +140,30 @@ export interface LogActionInput {
   apCost?: number;
 }
 
-export interface CreateCombatRollInput {
-  mode: CombatMode;
+export interface CreateCombatRollInput extends CombatStart {
   attackerPlayerId: string;
   defenderPlayerId: string;
   attackerOperativeId: string;
   defenderOperativeId: string;
   weaponName: string;
-  weaponRules: string[];
-  attacks: number;
-  hitThreshold: number;
-  critThreshold?: number;
-  saveThreshold: number;
-  dmgNormal: number;
-  dmgCrit: number;
-  piercing?: number;
-  inCover?: boolean;
-  obscured?: boolean;
 }
 
-export interface RollCombatDefenseInput {
-  playerId?: string;
-  defenderAttacks?: number;
-  defenderHitThreshold?: number;
-  defenderCritThreshold?: number;
+export interface RerollCombatDiceInput {
+  playerId: string;
+  rule: RerollRule;
+  dieIds: string[];
+}
+
+export interface KeepCombatDiceInput {
+  playerId: string;
+  /** De quién se cierra la decisión: la propia, o la del rival si dejó de responder. */
+  side: CombatSide;
 }
 
 export interface ResolveCombatRollInput {
   playerId?: string;
-  meleePairs?: CombatRollState["meleePairs"];
-  resolvedDamage?: number;
-  hasCriticalBanner?: "attack" | "defense" | null;
+  /** Solo con dados de verdad; con los de la app el daño ya está calculado. */
+  typed?: TypedDamage;
 }
 
 export interface RematchOptions {
@@ -859,256 +873,6 @@ function mapSupabaseError(error: { message: string; code?: string }): BackendErr
     );
   }
   return new BackendError(error.message, error.code ?? "SUPABASE_ERROR", 400);
-}
-
-function createSeededRng(seedHex: string): () => number {
-  let state = 0x9e3779b9;
-  for (let i = 0; i < seedHex.length; i += 1) {
-    state = Math.imul(state ^ seedHex.charCodeAt(i), 0x85ebca6b) >>> 0;
-  }
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function rollSeededD6(rng: () => number): number {
-  return Math.floor(rng() * 6) + 1;
-}
-
-function randomHexSeed(): string {
-  const bytes = new Uint8Array(12);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function parseRuleNumber(rules: string[], pattern: RegExp): number | null {
-  for (const rule of rules) {
-    const match = rule.match(pattern);
-    if (match?.[1]) {
-      const parsed = Number.parseInt(match[1], 10);
-      if (Number.isFinite(parsed)) return parsed;
-    }
-  }
-  return null;
-}
-
-function hasRule(rules: string[], pattern: RegExp): boolean {
-  return rules.some((rule) => pattern.test(rule));
-}
-
-function buildAttackDice(params: {
-  seed: string;
-  attacks: number;
-  hitThreshold: number;
-  critThreshold: number;
-  dmgNormal: number;
-  weaponRules: string[];
-  obscured: boolean;
-}): {
-  attackDice: DiceDieResult[];
-  hotRoll: CombatRollState["hotRoll"];
-  hasCriticalBanner: "attack" | null;
-} {
-  const rng = createSeededRng(params.seed);
-  const lethalOverride = parseRuleNumber(
-    params.weaponRules,
-    /^(?:Letal|Lethal)\s+(\d+)\+$/i,
-  );
-  const effectiveCrit = clamp(lethalOverride ?? params.critThreshold, 2, 6);
-  const effectiveHit = clamp(params.hitThreshold, 2, 6);
-  const isHot = hasRule(params.weaponRules, /Sobrecalentamiento|Hot/i);
-  const hasRending = hasRule(params.weaponRules, /Desgarradora|Rending/i);
-  const hasSevere = hasRule(params.weaponRules, /Severo|Severe/i);
-  const hasPunishing = hasRule(params.weaponRules, /Castigadora|Punishing/i);
-
-  const dice: DiceDieResult[] = [];
-  let minVal = 6;
-  let hasOne = false;
-
-  for (let i = 0; i < Math.max(1, params.attacks); i += 1) {
-    const value = rollSeededD6(rng);
-    if (value < minVal) minVal = value;
-    if (value === 1) hasOne = true;
-
-    const rawCrit = !params.obscured && value >= effectiveCrit;
-    const isSuccess = value >= effectiveHit || value >= effectiveCrit;
-    dice.push({
-      id: `atk-${i}-${value}`,
-      value,
-      isSuccess,
-      isCrit: rawCrit,
-      cancelledBy: null,
-      isHotFail: isHot && value === 1,
-    });
-  }
-
-  if (hasRending && !params.obscured && dice.some((d) => d.isCrit)) {
-    const normalHit = dice.find((d) => d.isSuccess && !d.isCrit);
-    if (normalHit) normalHit.isCrit = true;
-  }
-
-  if (hasSevere && !params.obscured && !dice.some((d) => d.isCrit)) {
-    const normalHit = dice.find((d) => d.isSuccess && !d.isCrit);
-    if (normalHit) normalHit.isCrit = true;
-  }
-
-  if (hasPunishing && dice.some((d) => d.isCrit)) {
-    const failDie = dice.find((d) => !d.isSuccess);
-    if (failDie) failDie.isSuccess = true;
-  }
-
-  if (params.obscured) {
-    const normalToDiscard = dice.find((d) => d.isSuccess && !d.isCrit);
-    if (normalToDiscard) normalToDiscard.cancelledBy = "obscured";
-  }
-
-  const hotRoll: CombatRollState["hotRoll"] = isHot
-    ? {
-        triggered: hasOne,
-        dieValue: hasOne ? 1 : minVal,
-        selfDamage: hasOne ? Math.max(0, params.dmgNormal) : 0,
-        threshold: effectiveHit,
-      }
-    : null;
-
-  return {
-    attackDice: dice,
-    hotRoll,
-    hasCriticalBanner: dice.some((d) => d.isCrit && !d.cancelledBy)
-      ? "attack"
-      : null,
-  };
-}
-
-function resolveShootDefenseAndDamage(params: {
-  seed: string;
-  attackDice: DiceDieResult[];
-  saveThreshold: number;
-  piercing: number;
-  weaponRules: string[];
-  inCover: boolean;
-  dmgNormal: number;
-  dmgCrit: number;
-}): {
-  attackDice: DiceDieResult[];
-  defenseDice: DiceDieResult[];
-  resolvedDamage: number;
-  hasCriticalBanner: "attack" | "defense" | null;
-} {
-  const rng = createSeededRng(`${params.seed}:def`);
-  const atkDice = params.attackDice.map((d) => ({ ...d }));
-
-  const hasAtkCrit = atkDice.some((d) => d.isCrit && !d.cancelledBy);
-  const piercingCrits =
-    parseRuleNumber(
-      params.weaponRules,
-      /(?:Penetración Crítica|Piercing Crits)\s+(\d+)/i,
-    ) ?? 0;
-  const totalPiercing = params.piercing + (hasAtkCrit ? piercingCrits : 0);
-  const hasSaturate = hasRule(params.weaponRules, /Saturación|Saturate/i);
-
-  const defenseCount = Math.max(0, 3 - totalPiercing);
-  const defDice: DiceDieResult[] = [];
-  const effectiveSave = clamp(params.saveThreshold, 2, 6);
-
-  const useCoverAuto = params.inCover && !hasSaturate && defenseCount > 0;
-  if (useCoverAuto) {
-    defDice.push({
-      id: "def-cover",
-      value: effectiveSave,
-      isSuccess: true,
-      isCrit: false,
-      autoRetained: true,
-    });
-  }
-
-  const rolledCount = useCoverAuto ? defenseCount - 1 : defenseCount;
-  for (let i = 0; i < rolledCount; i += 1) {
-    const value = rollSeededD6(rng);
-    const isCrit = value === 6;
-    const isSuccess = value >= effectiveSave || isCrit;
-    defDice.push({
-      id: `def-${i}-${value}`,
-      value,
-      isSuccess,
-      isCrit,
-    });
-  }
-
-  const defCrits = defDice.filter((d) => d.isCrit);
-  const defNormals = defDice.filter((d) => d.isSuccess && !d.isCrit);
-  let defenseCritCancelledSomething = false;
-
-  for (const defCrit of defCrits) {
-    const targetCrit = atkDice.find((d) => d.isCrit && !d.cancelledBy);
-    if (targetCrit) {
-      targetCrit.cancelledBy = defCrit.id;
-      defenseCritCancelledSomething = true;
-      continue;
-    }
-    const targetNormal = atkDice.find((d) => d.isSuccess && !d.cancelledBy);
-    if (targetNormal) {
-      targetNormal.cancelledBy = defCrit.id;
-      defenseCritCancelledSomething = true;
-    }
-  }
-
-  const unusedNormals: DiceDieResult[] = [];
-  for (const defNorm of defNormals) {
-    const targetNormal = atkDice.find(
-      (d) => d.isSuccess && !d.isCrit && !d.cancelledBy,
-    );
-    if (targetNormal) {
-      targetNormal.cancelledBy = defNorm.id;
-    } else {
-      unusedNormals.push(defNorm);
-    }
-  }
-
-  while (unusedNormals.length >= 2) {
-    const d1 = unusedNormals.shift();
-    const d2 = unusedNormals.shift();
-    const targetCrit = atkDice.find((d) => d.isCrit && !d.cancelledBy);
-    if (targetCrit && d1 && d2) {
-      targetCrit.cancelledBy = `${d1.id}+${d2.id}`;
-    } else {
-      break;
-    }
-  }
-
-  let totalDamage = 0;
-  let remainingCrits = 0;
-  for (const die of atkDice) {
-    if (die.isSuccess && !die.cancelledBy) {
-      if (die.isCrit) {
-        totalDamage += params.dmgCrit;
-        remainingCrits += 1;
-      } else {
-        totalDamage += params.dmgNormal;
-      }
-    }
-  }
-
-  let banner: "attack" | "defense" | null = null;
-  if (defenseCritCancelledSomething && remainingCrits === 0) {
-    banner = "defense";
-  } else if (remainingCrits > 0) {
-    banner = "attack";
-  } else if (defenseCritCancelledSomething) {
-    banner = "defense";
-  }
-
-  return {
-    attackDice: atkDice,
-    defenseDice: defDice,
-    resolvedDamage: totalDamage,
-    hasCriticalBanner: banner,
-  };
 }
 
 function isBroadcastFxEvent(value: unknown): value is BroadcastFxEvent {
@@ -1869,24 +1633,8 @@ export async function createCombatRoll(
   }
 
   const before = await fetchSnapshot(code);
-  const seed = randomHexSeed();
-  const parsedPiercing =
-    input.piercing ??
-    parseRuleNumber(
-      input.weaponRules,
-      /^(?:Penetración|Piercing|AP)\s*(\d+)$/i,
-    ) ??
-    0;
-
-  const rolled = buildAttackDice({
-    seed,
-    attacks: input.attacks,
-    hitThreshold: input.hitThreshold,
-    critThreshold: input.critThreshold ?? 6,
-    dmgNormal: input.dmgNormal,
-    weaponRules: input.weaponRules,
-    obscured: Boolean(input.obscured),
-  });
+  const seed = createSeed();
+  const rolled = startCombat(input, seed, combatContext(before, input));
 
   const sb = getSupabaseClient();
   const { error } = await sb.from("combat_rolls").insert({
@@ -1897,22 +1645,17 @@ export async function createCombatRoll(
     attacker_operative_id: input.attackerOperativeId,
     defender_operative_id: input.defenderOperativeId,
     weapon_name: input.weaponName,
-    weapon_rules: input.weaponRules,
+    weapon_rules: rolled.weaponRules,
     seed,
-    hit_threshold: clamp(input.hitThreshold, 2, 6),
-    crit_threshold: clamp(input.critThreshold ?? 6, 2, 6),
-    save_threshold: clamp(input.saveThreshold, 2, 6),
-    dmg_normal: Math.max(0, input.dmgNormal),
-    dmg_crit: Math.max(0, input.dmgCrit),
-    piercing: Math.max(0, parsedPiercing),
-    in_cover: Boolean(input.inCover),
-    obscured: Boolean(input.obscured),
-    attack_dice: rolled.attackDice,
-    defense_dice: [],
-    hot_roll: rolled.hotRoll,
-    resolved_damage: 0,
-    has_critical_banner: rolled.hasCriticalBanner,
-    status: "defense_ready",
+    hit_threshold: rolled.hitThreshold,
+    crit_threshold: rolled.critThreshold,
+    save_threshold: rolled.saveThreshold,
+    dmg_normal: rolled.dmgNormal,
+    dmg_crit: rolled.dmgCrit,
+    piercing: parseWeaponRules(rolled.weaponRules).piercing,
+    in_cover: rolled.inCover,
+    obscured: rolled.obscured,
+    ...combatPatchRow(rolled),
   });
   if (error) throw mapSupabaseError(error);
 
@@ -1924,109 +1667,245 @@ export async function createCombatRoll(
     targetOperativeId: input.defenderOperativeId,
     label: input.weaponName,
   });
-  if (rolled.hasCriticalBanner === "attack") {
-    await broadcastFx(code, {
-      type: "crit",
-      roomId: before.room.id,
-      actorPlayerId: input.attackerPlayerId,
-      targetOperativeId: input.defenderOperativeId,
-      label: "¡EXITO CRITICO!",
-    });
-  }
 
   return fetchSnapshot(code);
 }
 
-export async function rollCombatDefense(
+function combatPatchRow(combat: CombatPatch) {
+  return {
+    attack_dice: combat.attackDice,
+    defense_dice: combat.defenseDice,
+    hot_roll: combat.hotRoll,
+    melee_pairs: combat.meleePairs ?? null,
+    resolved_damage: combat.resolvedDamage,
+    has_critical_banner: combat.hasCriticalBanner,
+    status: combat.status,
+  };
+}
+
+function combatContext(
+  snapshot: RoomSnapshot,
+  combat: Pick<
+    CombatRollState,
+    "attackerPlayerId" | "defenderPlayerId" | "attackerOperativeId" | "defenderOperativeId"
+  >,
+): CombatContext {
+  const side = (playerId: string, operativeId: string) => {
+    const player = snapshot.players.find((p) => p.id === playerId);
+    const operative = snapshot.operatives.find((op) => op.id === operativeId);
+    if (!player || !operative) {
+      throw new BackendError("Falta un agente de esta tirada.", "INVALID_COMBAT", 404);
+    }
+    return sideContext(player, operative);
+  };
+  return {
+    attacker: side(combat.attackerPlayerId, combat.attackerOperativeId),
+    defender: side(combat.defenderPlayerId, combat.defenderOperativeId),
+  };
+}
+
+function stageError(err: unknown): unknown {
+  return err instanceof CombatStageError ? new BackendError(err.message, err.code, 409) : err;
+}
+
+function activeCombatOf(snapshot: RoomSnapshot, combatRollId: string, playerId: string) {
+  const combat = snapshot.activeCombat;
+  if (!combat || combat.id !== combatRollId) {
+    throw new BackendError("Tirada de combate no encontrada.", "COMBAT_NOT_FOUND", 404);
+  }
+  if (playerId !== combat.attackerPlayerId && playerId !== combat.defenderPlayerId) {
+    throw new BackendError("Solo deciden quienes participan en el combate.", "FORBIDDEN_COMBAT", 403);
+  }
+  return combat;
+}
+
+/**
+ * Guarda el paso siguiente solo si nadie movió antes esos dados: `rev` cambia con cada decisión.
+ * En cuerpo a cuerpo cada lado escribe sus dados, y quien cierra el último calcula el daño.
+ */
+async function saveCombatStep(
+  before: RoomSnapshot,
+  combat: CombatRollState,
+  side: CombatSide,
+  next: CombatPatch,
+): Promise<boolean> {
+  const sb = getSupabaseClient();
+  const column = side === "attacker" ? "attack_dice" : "defense_dice";
+  const dice = side === "attacker" ? combat.attackDice : combat.defenseDice;
+  const nextDice = side === "attacker" ? next.attackDice : next.defenseDice;
+  const { data, error } = await sb
+    .from("combat_rolls")
+    .update(combat.mode === "fight" ? { [column]: nextDice } : combatPatchRow(next))
+    .eq("id", combat.id)
+    .eq("status", "rolling")
+    .filter(`${column}->0->>rev`, "eq", String(dice[0]?.rev))
+    .select();
+  if (error) throw mapSupabaseError(error);
+  const row = data[0];
+  if (!row) return false;
+
+  const settled = settleFight(mapCombatRollRow(row), combatContext(before, combat));
+  if (settled) {
+    const { error: settleErr } = await sb
+      .from("combat_rolls")
+      .update(combatPatchRow(settled))
+      .eq("id", combat.id)
+      .eq("status", "rolling");
+    if (settleErr) throw mapSupabaseError(settleErr);
+  }
+  return true;
+}
+
+export async function rerollCombatDice(
   roomCode: string,
   combatRollId: string,
-  input: RollCombatDefenseInput = {},
+  input: RerollCombatDiceInput,
 ): Promise<RoomSnapshot> {
   const code = normalizeCode(roomCode);
   if (!isSupabaseConfigured()) {
     const res = await localFetch<{ snapshot: RoomSnapshot }>(
-      `/api/rooms/${encodeURIComponent(code)}/combat/${encodeURIComponent(combatRollId)}/defense`,
-      {
-        method: "POST",
-        body: JSON.stringify(input),
-      },
+      `/api/rooms/${encodeURIComponent(code)}/combat/${encodeURIComponent(combatRollId)}/reroll`,
+      { method: "POST", body: JSON.stringify(input) },
     );
     return res.snapshot;
   }
 
   const before = await fetchSnapshot(code);
-  const combat = before.activeCombat;
-  if (!combat || combat.id !== combatRollId) {
-    throw new BackendError(
-      "Tirada de combate no encontrada.",
-      "COMBAT_NOT_FOUND",
-      404,
-    );
+  const combat = activeCombatOf(before, combatRollId, input.playerId);
+  const side: CombatSide = sideOf(combat, input.playerId) ?? "defender";
+  const player = before.players.find((p) => p.id === input.playerId);
+  if (!player) throw new BackendError("Jugador no encontrado.", "PLAYER_NOT_FOUND", 404);
+
+  let next: CombatPatch;
+  try {
+    next = rerollDice(combat, side, input.rule, input.dieIds, combatContext(before, combat));
+  } catch (err: unknown) {
+    throw stageError(err);
   }
-  const actorId = input.playerId ?? combat.defenderPlayerId;
+
   const sb = getSupabaseClient();
-
-  if (combat.mode === "fight") {
-    const rng = createSeededRng(`${combat.seed}:melee-def`);
-    const count = Math.max(1, input.defenderAttacks ?? 3);
-    const hit = clamp(input.defenderHitThreshold ?? combat.saveThreshold, 2, 6);
-    const crit = clamp(input.defenderCritThreshold ?? 6, 2, 6);
-    const defDice: DiceDieResult[] = [];
-    for (let i = 0; i < count; i += 1) {
-      const value = rollSeededD6(rng);
-      defDice.push({
-        id: `def-${i}-${value}`,
-        value,
-        isSuccess: value >= hit || value >= crit,
-        isCrit: value >= crit,
-      });
-    }
-    const { error } = await sb
-      .from("combat_rolls")
-      .update({ defense_dice: defDice })
-      .eq("id", combat.id);
+  const cost = input.rule === "command" ? COMMAND_REROLL_COST : 0;
+  const left = player.commandPoints - cost;
+  if (cost > 0) {
+    const { data, error } = await sb
+      .from("players")
+      .update({ command_points: left })
+      .eq("id", player.id)
+      .eq("command_points", player.commandPoints)
+      .select("id");
     if (error) throw mapSupabaseError(error);
-  } else {
-    const resolved = resolveShootDefenseAndDamage({
-      seed: combat.seed,
-      attackDice: combat.attackDice,
-      saveThreshold: combat.saveThreshold,
-      piercing: combat.piercing,
-      weaponRules: combat.weaponRules,
-      inCover: combat.inCover,
-      dmgNormal: combat.dmgNormal,
-      dmgCrit: combat.dmgCrit,
-    });
-
-    const { error } = await sb
-      .from("combat_rolls")
-      .update({
-        attack_dice: resolved.attackDice,
-        defense_dice: resolved.defenseDice,
-        resolved_damage: resolved.resolvedDamage,
-        has_critical_banner: resolved.hasCriticalBanner,
-      })
-      .eq("id", combat.id);
-    if (error) throw mapSupabaseError(error);
-
-    if (resolved.hasCriticalBanner === "defense") {
-      await broadcastFx(code, {
-        type: "crit",
-        roomId: before.room.id,
-        actorPlayerId: actorId,
-        targetOperativeId: combat.attackerOperativeId,
-        label: "¡DEFENSA CRITICA!",
-      });
+    if (data.length === 0) {
+      throw new BackendError("Tus PM cambiaron mientras decidías. Revísalos y repite.", "CP_CHANGED", 409);
     }
   }
 
-  await broadcastFx(code, {
-    type: "dice",
-    roomId: before.room.id,
-    actorPlayerId: actorId,
-    label: "Defensa",
+  const saved = await saveCombatStep(before, combat, side, next).catch(async (err: unknown) => {
+    if (cost > 0) await refundCommandPoints(player.id, cost);
+    throw err;
   });
+  if (!saved) {
+    if (cost > 0) await refundCommandPoints(player.id, cost);
+    return fetchSnapshot(code);
+  }
 
+  if (cost > 0) {
+    const { error } = await sb.from("undo_stack").insert({
+      room_id: before.room.id,
+      player_id: player.id,
+      label: `PM de ${player.displayName}`,
+      table_name: "players",
+      record_id: player.id,
+      previous_state: {
+        victoryPoints: player.victoryPoints,
+        vpBreakdown: player.vpBreakdown,
+        commandPoints: player.commandPoints,
+      },
+    });
+    if (error) throw mapSupabaseError(error);
+  }
+  await sb.from("action_logs").insert({
+    room_id: before.room.id,
+    player_id: player.id,
+    round: before.room.round,
+    kind: cost > 0 ? "cp" : "combat",
+    summary: rerollSummary(player.displayName, input.rule, input.dieIds.length),
+    payload: { combatId: combat.id, rule: input.rule, ...(cost > 0 ? { delta: -cost, total: left } : {}) },
+  });
+  return fetchSnapshot(code);
+}
+
+async function refundCommandPoints(playerId: string, amount: number): Promise<void> {
+  const sb = getSupabaseClient();
+  const { data, error } = await sb.from("players").select("command_points").eq("id", playerId).single();
+  if (error) throw mapSupabaseError(error);
+  const { error: refundErr } = await sb
+    .from("players")
+    .update({ command_points: data.command_points + amount })
+    .eq("id", playerId);
+  if (refundErr) throw mapSupabaseError(refundErr);
+}
+
+export async function keepCombatDice(
+  roomCode: string,
+  combatRollId: string,
+  input: KeepCombatDiceInput,
+): Promise<RoomSnapshot> {
+  const code = normalizeCode(roomCode);
+  if (!isSupabaseConfigured()) {
+    const res = await localFetch<{ snapshot: RoomSnapshot }>(
+      `/api/rooms/${encodeURIComponent(code)}/combat/${encodeURIComponent(combatRollId)}/keep`,
+      { method: "POST", body: JSON.stringify(input) },
+    );
+    return res.snapshot;
+  }
+
+  const before = await fetchSnapshot(code);
+  const combat = activeCombatOf(before, combatRollId, input.playerId);
+  let next: CombatPatch;
+  try {
+    next = keepDice(combat, input.side, combatContext(before, combat));
+  } catch (err: unknown) {
+    throw stageError(err);
+  }
+  await saveCombatStep(before, combat, input.side, next);
+  return fetchSnapshot(code);
+}
+
+/** Descarta la tirada para toda la sala, sin aplicar daño. */
+export async function discardCombatRoll(
+  roomCode: string,
+  combatRollId: string,
+  playerId: string,
+): Promise<RoomSnapshot> {
+  const code = normalizeCode(roomCode);
+  if (!isSupabaseConfigured()) {
+    const res = await localFetch<{ snapshot: RoomSnapshot }>(
+      `/api/rooms/${encodeURIComponent(code)}/combat/${encodeURIComponent(combatRollId)}/discard`,
+      { method: "POST", body: JSON.stringify({ playerId }) },
+    );
+    return res.snapshot;
+  }
+
+  const before = await fetchSnapshot(code);
+  const combat = activeCombatOf(before, combatRollId, playerId);
+  const sb = getSupabaseClient();
+  const { data, error } = await sb
+    .from("combat_rolls")
+    .update(combatPatchRow(DISCARDED_COMBAT))
+    .eq("id", combat.id)
+    .neq("status", "resolved")
+    .select("id");
+  if (error) throw mapSupabaseError(error);
+  if (data.length > 0) {
+    await sb.from("action_logs").insert({
+      room_id: before.room.id,
+      player_id: playerId,
+      round: before.room.round,
+      kind: "combat",
+      summary: `${combat.weaponName}: tirada descartada, sin daño.`,
+      payload: { combatId: combat.id },
+    });
+  }
   return fetchSnapshot(code);
 }
 
@@ -2057,26 +1936,35 @@ export async function resolveCombatRoll(
     );
   }
 
-  const actorId = input.playerId ?? combat.attackerPlayerId;
-  const finalDamage = Math.max(
-    0,
-    input.resolvedDamage !== undefined
-      ? input.resolvedDamage
-      : combat.resolvedDamage,
-  );
-  const finalBanner =
-    input.hasCriticalBanner !== undefined
-      ? input.hasCriticalBanner
-      : combat.hasCriticalBanner;
+  if (combat.status === "rolling") {
+    throw new BackendError("Todavía faltan dados por decidir.", "COMBAT_ROLLING", 409);
+  }
 
+  if (combat.status === "resolved") return before;
+
+  const actorId = input.playerId ?? combat.attackerPlayerId;
   const sb = getSupabaseClient();
+  let final: CombatPatch = combat;
+  if (combatSetup(combat).physical) {
+    final = settlePhysical(combat, input.typed ?? { dealt: 0, taken: 0 }, combatContext(before, combat));
+    const { data, error: typedErr } = await sb
+      .from("combat_rolls")
+      .update({ hot_roll: final.hotRoll })
+      .eq("id", combat.id)
+      .neq("status", "resolved")
+      .select("id");
+    if (typedErr) throw mapSupabaseError(typedErr);
+    if (data.length === 0) return fetchSnapshot(code);
+  }
+  const finalDamage = final.resolvedDamage;
+
   const { error } = await sb.rpc("resolve_combat_roll_tx", {
     p_combat_id: combat.id,
     p_actor_player_id: actorId,
     p_defense_dice: combat.defenseDice,
-    p_melee_pairs: input.meleePairs ?? null,
+    p_melee_pairs: final.meleePairs ?? null,
     p_resolved_damage: finalDamage,
-    p_has_critical_banner: finalBanner,
+    p_has_critical_banner: combat.hasCriticalBanner,
     p_status: "resolved",
   });
   if (error) throw mapSupabaseError(error);
@@ -2743,7 +2631,9 @@ export const backend = {
   updatePlayerScore,
   logAction,
   createCombatRoll,
-  rollCombatDefense,
+  rerollCombatDice,
+  keepCombatDice,
+  discardCombatRoll,
   resolveCombatRoll,
   advanceRound,
   undoLastChange,

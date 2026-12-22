@@ -18,49 +18,102 @@ const TILE: Record<DieState, string> = {
 const WORD: Record<DieState, string> = {
   crit: "crítico",
   success: "éxito",
-  blocked: "bloqueado",
+  blocked: "bloq.",
   fail: "fallo",
 };
+
+function dieWord(die: DiceDieResult, state: DieState, keptWord: string): string {
+  if (die.cancelledBy === "obscured") return "desc.";
+  if (die.autoRetained && state === "success") return keptWord;
+  return WORD[state];
+}
+
+export interface DicePick {
+  selected: ReadonlySet<string>;
+  canPick: (die: DiceDieResult) => boolean;
+  onToggle: (die: DiceDieResult) => void;
+}
 
 export function DiceRow({
   title,
   dice,
   revealed,
   offset = 0,
+  keptWord = "cobert.",
+  pick,
 }: {
   title: string;
   dice: DiceDieResult[];
-  revealed: boolean;
+  /** Todos, ninguno, o los que ya cayeron. */
+  revealed: boolean | ((die: DiceDieResult) => boolean);
   offset?: number;
+  /** Cómo se llama un éxito guardado sin tirar. */
+  keptWord?: string;
+  /** Si está, los dados se tocan para elegir cuáles repetir. */
+  pick?: DicePick;
 }) {
+  const isShown = typeof revealed === "function" ? revealed : () => revealed;
+  const allShown = dice.every(isShown);
   const kept = dice.filter((d) => dieState(d) === "success" || dieState(d) === "crit").length;
   return (
     <div className="flex min-h-[58px] items-center gap-2">
       <p className="font-sheet w-[74px] shrink-0 text-base font-bold uppercase leading-tight">
         {title}
         <span className="block text-[13px] text-[var(--dim)]">
-          {!revealed ? `${dice.length} dados` : kept === 1 ? "1 queda" : `${kept} quedan`}
+          {!allShown ? `${dice.length} dados` : kept === 1 ? "1 queda" : `${kept} quedan`}
         </span>
       </p>
       <ul className="flex flex-wrap gap-1">
         {dice.map((die, index) => {
+          const shown = isShown(die);
           const state = dieState(die);
+          const again = die.rerolledFrom !== undefined;
+          const word = dieWord(die, state, keptWord);
+          const face = (
+            <>
+              <span className="flex items-baseline gap-1">
+                {again ? (
+                  <span aria-hidden="true" className={`text-base font-semibold line-through decoration-2 ${shown ? "" : "text-[var(--dim)]"}`}>
+                    {die.rerolledFrom}
+                  </span>
+                ) : null}
+                <span aria-hidden={!shown} className={`text-2xl font-bold tabular-nums ${shown && state === "blocked" ? "line-through decoration-[3px]" : ""}`}>
+                  {shown ? die.value : "0"}
+                </span>
+              </span>
+              <span aria-hidden={!shown} className="mt-0.5 inline-block text-xs font-bold">
+                {word}
+              </span>
+              {again && shown ? <span className="sr-only">, repetido, antes {die.rerolledFrom}</span> : null}
+            </>
+          );
+          const tile = `font-sheet flex w-[46px] flex-col items-center py-1 leading-none ${
+            shown ? TILE[state] : "bg-[var(--surface-2)] text-[var(--surface-2)]"
+          }`;
+          const on = pick?.selected.has(die.id) ?? false;
           return (
             <li
-              key={die.id}
-              className={`font-sheet flex w-[46px] flex-col items-center py-1 leading-none ${
-                revealed ? `fx-die ${TILE[state]}` : "bg-[var(--surface-2)] text-[var(--surface-2)]"
-              }`}
-              style={{ "--i": index + offset } as CSSProperties}
+              key={`${die.id}:${die.rerolledFrom ?? ""}`}
+              className={shown ? "fx-die" : ""}
+              style={{ "--i": pick ? 0 : index + offset } as CSSProperties}
             >
-              <span aria-hidden={!revealed} className={`text-2xl font-bold tabular-nums ${revealed && state === "blocked" ? "line-through decoration-[3px]" : ""}`}>{revealed ? die.value : "0"}</span>
-              <span aria-hidden={!revealed} className="mt-0.5 inline-block text-xs font-bold">
-                {die.autoRetained && state !== "blocked" ? "cobert." : state === "blocked" ? "bloq." : WORD[state]}
-              </span>
+              {pick && shown && pick.canPick(die) ? (
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`Repetir el ${die.value}, ${word}`}
+                  onClick={() => pick.onToggle(die)}
+                  className={`${tile} hud-press min-h-[52px] ${on ? "outline-3 outline-offset-2 outline-[var(--accent)]" : ""}`}
+                >
+                  {face}
+                </button>
+              ) : (
+                <div className={`${tile} ${pick ? "min-h-[52px] opacity-60" : ""}`}>{face}</div>
+              )}
             </li>
           );
         })}
-        {revealed && dice.length === 0 ? <li className="text-sm text-[var(--dim)]">Sin dados</li> : null}
+        {allShown && dice.length === 0 ? <li className="text-sm text-[var(--dim)]">Sin dados</li> : null}
       </ul>
     </div>
   );

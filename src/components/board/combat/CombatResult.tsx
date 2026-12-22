@@ -6,7 +6,8 @@ import { isStanding, resolvePortrait, splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
 import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
-import type { CombatOutcome } from "./useCombatFlow";
+import { SpreadPrompt } from "./SpreadPrompt";
+import type { CombatFlow, CombatOutcome } from "./useCombatFlow";
 
 interface CasualtyProps {
   op: OperativeState;
@@ -55,17 +56,20 @@ function Casualty({ op, before, board, paired, owed = 0 }: CasualtyProps) {
 
 interface CombatResultProps {
   board: BoardState;
+  flow: CombatFlow;
   outcome: CombatOutcome;
   onMarkPlayed: (op: OperativeState) => void;
-  onAgain: () => void;
 }
 
-export function CombatResult({ board, outcome, onMarkPlayed, onAgain }: CombatResultProps) {
+export function CombatResult({ board, flow, outcome, onMarkPlayed }: CombatResultProps) {
   const attacker = board.operatives.find((op) => op.id === outcome.attackerId);
   const defender = board.operatives.find((op) => op.id === outcome.defenderId);
   if (!attacker || !defender) return null;
   const attackerHit = getRemainingWounds(attacker.maxWounds, attacker.damage) < outcome.attackerBefore;
   const isOwner = board.canEdit && attacker.playerId === board.current?.id;
+  if (isOwner && outcome.spread && isStanding(attacker)) {
+    return <SpreadPrompt board={board} flow={flow} outcome={outcome} spread={outcome.spread} attacker={attacker} />;
+  }
   const owed = attackerHit ? 0 : outcome.replyDamage;
   const bothHit = attackerHit || owed > 0;
   const canNote = isOwner && owed > 0;
@@ -102,7 +106,7 @@ export function CombatResult({ board, outcome, onMarkPlayed, onAgain }: CombatRe
         <HudButton
           tone={canNote || canMark || !board.canEdit ? "secondary" : "primary"}
           size={canNote || canMark ? "md" : "lg"}
-          onClick={onAgain}
+          onClick={flow.restart}
           icon={<Crosshair aria-hidden="true" className="h-5 w-5" />}
           className="w-full"
         >

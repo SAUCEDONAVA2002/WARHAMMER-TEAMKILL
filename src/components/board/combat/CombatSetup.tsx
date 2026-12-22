@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowLeft, Check, Dices, Eye, Flame, ShieldHalf, Swords } from "lucide-react";
+import { ArrowLeft, Check, Dices, Eye, Flame, ShieldHalf, Swords, Target } from "lucide-react";
 import { getEffectiveHit, isWounded, parseWeaponRules } from "../../../lib/kt24Rules";
 import type { FactionData, OperativeState } from "../../../types/game";
 import { HudButton, HudChip, IconButton, OrderIcon } from "../../hud";
@@ -67,7 +67,7 @@ function StageSlot({
   );
 }
 
-function Toggle({
+export function Toggle({
   pressed,
   icon,
   title,
@@ -326,7 +326,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                   onClick={() => flow.setObscured((on) => !on)}
                   icon={<Eye aria-hidden="true" className="h-8 w-8 shrink-0" />}
                   title="Oscurecido"
-                  effect="El ataque no consigue críticos."
+                  effect="Sin críticos, y el ataque descarta un éxito."
                 />
               </>
             ) : (
@@ -356,6 +356,16 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
               </fieldset>
             )}
 
+            {selected.mode === "shoot" && (rules.torrent > 0 || rules.blast > 0) ? (
+              <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--amber)]">
+                <Target aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+                {rules.blast > 0
+                  ? `Área ${rules.blast}": después de este blanco disparas también a todos los agentes que vea a ${rules.blast}" o menos, los tuyos incluidos.`
+                  : rules.torrentTargets
+                    ? `Ráfaga gemela ${rules.torrent}": después de este blanco puedes disparar a otro rival a ${rules.torrent}" o menos de él.`
+                    : `Ráfaga ${rules.torrent}": después de este blanco puedes disparar a otros rivales a ${rules.torrent}" o menos de él.`}
+              </p>
+            ) : null}
             {rules.hot ? (
               <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--danger-text)]">
                 <Flame aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
@@ -392,7 +402,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
             icon={<Dices aria-hidden="true" className={`h-7 w-7 ${flow.launching ? "fx-tumble" : ""}`} />}
             className="fx-rise w-full"
           >
-            {flow.launching ? "Lanzando" : "Lanzar dados"}
+            {flow.launching ? "Lanzando" : board.physicalDice ? "Ver qué tirar" : "Lanzar dados"}
           </HudButton>
         </div>
       ) : null}

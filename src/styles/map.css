@@ -59,6 +59,36 @@
 .plan-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; padding-top: 8px; }
 .plan-toolbar-main { flex: 1 1 200px; min-width: 0; }
 
+/* Pantalla completa: la misma lámina ocupa la ventana, con sus controles abajo. */
+.plan[data-full] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--bg);
+  color: var(--text);
+}
+.plan[data-full] .plan-stage { flex: 1 1 0; height: auto; min-height: 0; border-width: 0 0 1px; }
+.plan[data-full] .plan-svg { touch-action: none; }
+.plan[data-full] .plan-toolbar { padding: 8px; }
+@media (max-width: 480px) { .plan[data-full] .plan-toolbar-main { flex-basis: 100%; } }
+.plan-full-enter { position: absolute; top: 4px; right: 4px; }
+.plan-full-toggle { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent-text); }
+@media (max-height: 500px) and (orientation: landscape) {
+  .plan[data-full] { flex-direction: row; }
+  .plan[data-full] .plan-stage { border-width: 0 1px 0 0; }
+  .plan[data-full] .plan-toolbar { width: 118px; align-content: flex-start; justify-content: center; }
+  .plan[data-full] .plan-toolbar-main { flex: 0 0 100%; }
+  .plan[data-full] .map-segments > div { flex-direction: column; }
+}
+
 .plan-table { fill: color-mix(in srgb, var(--surface) 82%, var(--bg)); }
 .plan-grid { fill: none; stroke: var(--text); stroke-opacity: 0.07; stroke-width: 1; }
 .plan-grid-strong { stroke-opacity: 0.2; }

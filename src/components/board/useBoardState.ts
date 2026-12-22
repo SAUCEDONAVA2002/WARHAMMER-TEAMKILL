@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import {
   backend,
+  type CreateCombatRollInput,
   type UpdateOperativeInput,
   type UpdatePlayerScoreInput,
   type UpdateRoomInput,
@@ -11,11 +12,12 @@ import type {
   OperativeState,
   OperativeTemplate,
   PlayerRecord,
+  RerollRule,
   RoomSnapshot,
   VpBreakdown,
 } from "../../types/game";
+import type { CombatSide, TypedDamage } from "../../lib/combatStages";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, resolveTemplate, teamOf } from "./boardUtils";
-import { resolveMeleeFromDice } from "./combat/meleeResolution";
 
 const MAX_CP = 20;
 
@@ -26,7 +28,6 @@ type OperativeChange = Pick<
 type ScoreChange = Pick<UpdatePlayerScoreInput, "victoryPoints" | "commandPoints"> & {
   vpBreakdown?: VpBreakdown;
 };
-export type NewCombat = Omit<CombatRollState, "id" | "roomId" | "createdAt">;
 
 export const VP_CATEGORIES = [
   { key: "critOp", label: "Crítica", max: 6 },
@@ -216,82 +217,45 @@ export function useBoardState({
   const updateRoom = (change: Omit<UpdateRoomInput, "actorPlayerId">) =>
     run(() => backend.updateRoom(room.code, { actorPlayerId: currentPlayerId, ...change }));
 
-  const createCombat = async (combat: NewCombat): Promise<void> => {
+  const createCombat = async (combat: CreateCombatRollInput): Promise<void> => {
     setError(null);
     setBusy(true);
     try {
-      const created = await backend.createCombatRoll(room.code, {
-        mode: combat.mode,
-        attackerPlayerId: combat.attackerPlayerId,
-        defenderPlayerId: combat.defenderPlayerId,
-        attackerOperativeId: combat.attackerOperativeId,
-        defenderOperativeId: combat.defenderOperativeId,
-        weaponName: combat.weaponName,
-        weaponRules: combat.weaponRules,
-        attacks: Math.max(1, combat.attackDice.length),
-        hitThreshold: combat.hitThreshold,
-        critThreshold: combat.critThreshold,
-        saveThreshold: combat.saveThreshold,
-        dmgNormal: combat.dmgNormal,
-        dmgCrit: combat.dmgCrit,
-        piercing: combat.piercing,
-        inCover: combat.inCover,
-        obscured: combat.obscured,
-      });
-      onSnapshotChange(
-        created.activeCombat
-          ? await backend.rollCombatDefense(room.code, created.activeCombat.id, {
-              playerId: combat.defenderPlayerId,
-              defenderAttacks: Math.max(1, combat.defenseDice.length),
-              defenderHitThreshold: combat.saveThreshold,
-            })
-          : created,
-      );
+      onSnapshotChange(await backend.createCombatRoll(room.code, combat));
     } finally {
       setBusy(false);
     }
   };
 
-  const combat = useMemo<CombatRollState | null>(() => {
-    if (!activeCombat || activeCombat.mode !== "fight" || activeCombat.status === "resolved") {
-      return activeCombat;
-    }
-    const attacker = operatives.find((o) => o.id === activeCombat.attackerOperativeId);
-    const defender = operatives.find((o) => o.id === activeCombat.defenderOperativeId);
-    const templateFor = (op: OperativeState | undefined) => {
-      const owner = op ? playersById[op.playerId] : undefined;
-      return op ? resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined) : undefined;
-    };
-    const melee = resolveMeleeFromDice(
-      activeCombat,
-      { op: attacker, template: templateFor(attacker) },
-      { op: defender, template: templateFor(defender) },
-    );
-    return {
-      ...activeCombat,
-      meleePairs: melee.meleePairs,
-      resolvedDamage: melee.resolvedDamage,
-      hasCriticalBanner: melee.hasCriticalBanner,
-    };
-  }, [activeCombat, operatives, playersById, factionsById]);
+  // Un segundo toque antes de que la pantalla cambie no debe gastar otro PM.
+  const inCombatStep = useRef(false);
+  const combatStep = async (action: () => Promise<RoomSnapshot>): Promise<boolean> => {
+    if (inCombatStep.current) return false;
+    inCombatStep.current = true;
+    const done = await run(action);
+    inCombatStep.current = false;
+    return done;
+  };
 
-  const resolveCombat = (resolved: CombatRollState) =>
-    run(() =>
-      backend.resolveCombatRoll(room.code, resolved.id, {
-        playerId: currentPlayerId,
-        resolvedDamage: resolved.resolvedDamage,
-        ...(resolved.mode === "fight"
-          ? { meleePairs: resolved.meleePairs, hasCriticalBanner: resolved.hasCriticalBanner }
-          : {}),
-      }),
-    );
+  const rerollCombat = (combat: CombatRollState, rule: RerollRule, dieIds: string[]) =>
+    combatStep(() => backend.rerollCombatDice(room.code, combat.id, { playerId: currentPlayerId, rule, dieIds }));
+
+  const keepCombat = (combat: CombatRollState, side: CombatSide) =>
+    combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));
+
+  const discardCombat = (combat: CombatRollState) =>
+    combatStep(() => backend.discardCombatRoll(room.code, combat.id, currentPlayerId));
+
+  const resolveCombat = (combat: CombatRollState, typed?: TypedDamage) =>
+    combatStep(() => backend.resolveCombatRoll(room.code, combat.id, { playerId: currentPlayerId, typed }));
 
   return {
     ...derived,
     room,
     players,
     operatives,
-    combat,
+    combat: activeCombat,
+    physicalDice: false,
     canEdit,
     isMyTurn,
     nextPlayer,
@@ -348,6 +312,9 @@ export function useBoardState({
     rematch: (skipVs: boolean) => run(() => backend.rematchRoom(room.code, currentPlayerId, { skipVs })),
     undo: () => run(() => backend.undoLastChange(room.code, currentPlayerId)),
     createCombat,
+    rerollCombat,
+    keepCombat,
+    discardCombat,
     resolveCombat,
   };
 }

@@ -21,6 +21,30 @@ import type {
   UndoEntry,
   VpBreakdown,
 } from "../src/types/game";
+import type {
+  CreateCombatRollInput,
+  KeepCombatDiceInput,
+  RerollCombatDiceInput,
+  ResolveCombatRollInput,
+} from "../src/lib/backend";
+import {
+  COMMAND_REROLL_COST,
+  combatSetup,
+  CombatStageError,
+  DISCARDED_COMBAT,
+  keepDice,
+  rerollDice,
+  rerollSummary,
+  settleFight,
+  settlePhysical,
+  sideContext,
+  sideOf,
+  startCombat,
+  type CombatContext,
+  type CombatPatch,
+  type CombatSide,
+} from "../src/lib/combatStages";
+import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
 import { isMapRecord } from "../src/lib/mapGenerator";
 
 interface BunWsData {
@@ -284,46 +308,6 @@ function secureRandomD6(): number {
   const buf = new Uint32Array(1);
   crypto.getRandomValues(buf);
   return ((buf[0] ?? 0) % 6) + 1;
-}
-
-function createSeededRng(seedHex: string): () => number {
-  let state = 0x9e3779b9;
-  for (let i = 0; i < seedHex.length; i += 1) {
-    state = Math.imul(state ^ seedHex.charCodeAt(i), 0x85ebca6b) >>> 0;
-  }
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function rollSeededD6(rng: () => number): number {
-  return Math.floor(rng() * 6) + 1;
-}
-
-function randomHexSeed(): string {
-  const bytes = new Uint8Array(12);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function parseRuleNumber(rules: string[], pattern: RegExp): number | null {
-  for (const rule of rules) {
-    const match = rule.match(pattern);
-    if (match?.[1]) {
-      const parsed = Number.parseInt(match[1], 10);
-      if (Number.isFinite(parsed)) return parsed;
-    }
-  }
-  return null;
-}
-
-function hasRule(rules: string[], pattern: RegExp): boolean {
-  return rules.some((rule) => pattern.test(rule));
 }
 
 function jsonRes(body: unknown, status = 200): Response {
@@ -743,226 +727,70 @@ async function insertOperativesForPlayer(
   }
 }
 
-function buildAttackDice(params: {
-  seed: string;
-  attacks: number;
-  hitThreshold: number;
-  critThreshold: number;
-  dmgNormal: number;
-  weaponRules: string[];
-  obscured: boolean;
-}): {
-  attackDice: DiceDieResult[];
-  hotRoll: CombatRollState["hotRoll"];
-  hasCriticalBanner: "attack" | null;
-} {
-  const rng = createSeededRng(params.seed);
-  const lethalOverride = parseRuleNumber(
-    params.weaponRules,
-    /^(?:Letal|Lethal)\s+(\d+)\+$/i,
-  );
-  const effectiveCrit = clamp(
-    lethalOverride ?? params.critThreshold,
-    2,
-    6,
-  );
-  const effectiveHit = clamp(params.hitThreshold, 2, 6);
-  const isHot = hasRule(params.weaponRules, /Sobrecalentamiento|Hot/i);
-  const hasRending = hasRule(params.weaponRules, /Desgarradora|Rending/i);
-  const hasSevere = hasRule(params.weaponRules, /Severo|Severe/i);
-  const hasPunishing = hasRule(params.weaponRules, /Castigadora|Punishing/i);
+type CombatPlayers = Pick<
+  CombatRollState,
+  "attackerPlayerId" | "defenderPlayerId" | "attackerOperativeId" | "defenderOperativeId"
+>;
 
-  const dice: DiceDieResult[] = [];
-  let minVal = 6;
-  let hasOne = false;
+type Queryable = Pick<PGlite, "query">;
 
-  for (let i = 0; i < Math.max(1, params.attacks); i += 1) {
-    const value = rollSeededD6(rng);
-    if (value < minVal) minVal = value;
-    if (value === 1) hasOne = true;
-
-    const rawCrit = !params.obscured && value >= effectiveCrit;
-    const isSuccess = value >= effectiveHit || value >= effectiveCrit;
-    dice.push({
-      id: `atk-${i}-${value}`,
-      value,
-      isSuccess,
-      isCrit: rawCrit,
-      cancelledBy: null,
-      isHotFail: isHot && value === 1,
-    });
-  }
-
-  if (hasRending && !params.obscured && dice.some((d) => d.isCrit)) {
-    const normalHit = dice.find((d) => d.isSuccess && !d.isCrit);
-    if (normalHit) normalHit.isCrit = true;
-  }
-
-  if (hasSevere && !params.obscured && !dice.some((d) => d.isCrit)) {
-    const normalHit = dice.find((d) => d.isSuccess && !d.isCrit);
-    if (normalHit) normalHit.isCrit = true;
-  }
-
-  if (hasPunishing && dice.some((d) => d.isCrit)) {
-    const failDie = dice.find((d) => !d.isSuccess);
-    if (failDie) {
-      failDie.isSuccess = true;
-    }
-  }
-
-  if (params.obscured) {
-    const normalToDiscard = dice.find((d) => d.isSuccess && !d.isCrit);
-    if (normalToDiscard) {
-      normalToDiscard.cancelledBy = "obscured";
-    }
-  }
-
-  const hotRoll: CombatRollState["hotRoll"] = isHot
-    ? {
-        triggered: hasOne,
-        dieValue: hasOne ? 1 : minVal,
-        selfDamage: hasOne ? Math.max(0, params.dmgNormal) : 0,
-        threshold: effectiveHit,
-      }
-    : null;
-
+async function loadCombatContext(db: Queryable, roomId: string, combat: CombatPlayers): Promise<CombatContext> {
+  const side = async (playerId: string, operativeId: string) => {
+    const res = await db.query<PlayerDbRow & { max_wounds: number; damage: number }>(
+      `SELECT p.*, o.max_wounds, o.damage
+       FROM public.players p JOIN public.operatives o ON o.player_id = p.id
+       WHERE p.id = $1 AND o.id = $2 AND p.room_id = $3`,
+      [playerId, operativeId, roomId],
+    );
+    const row = res.rows[0];
+    if (!row) throw new HttpError(404, "INVALID_COMBAT", "Falta un agente de esta tirada.");
+    return sideContext(
+      { commandPoints: row.command_points, factionId: row.faction_id },
+      { maxWounds: row.max_wounds, damage: row.damage },
+    );
+  };
   return {
-    attackDice: dice,
-    hotRoll,
-    hasCriticalBanner: dice.some((d) => d.isCrit && !d.cancelledBy)
-      ? "attack"
-      : null,
+    attacker: await side(combat.attackerPlayerId, combat.attackerOperativeId),
+    defender: await side(combat.defenderPlayerId, combat.defenderOperativeId),
   };
 }
 
-function resolveShootDefenseAndDamage(params: {
-  seed: string;
-  attackDice: DiceDieResult[];
-  saveThreshold: number;
-  piercing: number;
-  weaponRules: string[];
-  inCover: boolean;
-  dmgNormal: number;
-  dmgCrit: number;
-}): {
-  attackDice: DiceDieResult[];
-  defenseDice: DiceDieResult[];
-  resolvedDamage: number;
-  hasCriticalBanner: "attack" | "defense" | null;
-} {
-  const rng = createSeededRng(`${params.seed}:def`);
-  const atkDice = params.attackDice.map((d) => ({ ...d }));
-
-  const hasAtkCrit = atkDice.some((d) => d.isCrit && !d.cancelledBy);
-  const piercingCrits =
-    parseRuleNumber(
-      params.weaponRules,
-      /(?:Penetración Crítica|Piercing Crits)\s+(\d+)/i,
-    ) ?? 0;
-  const totalPiercing =
-    params.piercing + (hasAtkCrit ? piercingCrits : 0);
-  const hasSaturate = hasRule(
-    params.weaponRules,
-    /Saturación|Saturate/i,
+async function saveCombat(db: Queryable, combatId: string, combat: CombatPatch): Promise<void> {
+  await db.query(
+    `UPDATE public.combat_rolls
+     SET attack_dice = $1::jsonb, defense_dice = $2::jsonb, hot_roll = $3::jsonb, melee_pairs = $4::jsonb,
+         resolved_damage = $5, has_critical_banner = $6, status = $7
+     WHERE id = $8`,
+    [
+      JSON.stringify(combat.attackDice),
+      JSON.stringify(combat.defenseDice),
+      combat.hotRoll ? JSON.stringify(combat.hotRoll) : null,
+      combat.meleePairs ? JSON.stringify(combat.meleePairs) : null,
+      combat.resolvedDamage,
+      combat.hasCriticalBanner,
+      combat.status,
+      combatId,
+    ],
   );
+}
 
-  const defenseCount = Math.max(0, 3 - totalPiercing);
-  const defDice: DiceDieResult[] = [];
-  const effectiveSave = clamp(params.saveThreshold, 2, 6);
-
-  const useCoverAuto = params.inCover && !hasSaturate && defenseCount > 0;
-  if (useCoverAuto) {
-    defDice.push({
-      id: "def-cover",
-      value: effectiveSave,
-      isSuccess: true,
-      isCrit: false,
-      autoRetained: true,
-    });
+/** Bloquea la tirada mientras se decide: dos teléfonos, o dos toques, no la mueven a la vez. */
+async function lockCombat(
+  db: Queryable,
+  roomId: string,
+  combatId: string,
+  playerId: string,
+): Promise<CombatRollState> {
+  const res = await db.query<CombatRollDbRow>(
+    `SELECT * FROM public.combat_rolls WHERE id = $1 AND room_id = $2 FOR UPDATE`,
+    [combatId, roomId],
+  );
+  const row = res.rows[0];
+  if (!row) throw new HttpError(404, "COMBAT_NOT_FOUND", "Tirada de combate no encontrada.");
+  if (playerId !== row.attacker_player_id && playerId !== row.defender_player_id) {
+    throw new HttpError(403, "FORBIDDEN_COMBAT", "Solo deciden quienes participan en el combate.");
   }
-
-  const rolledCount = useCoverAuto ? defenseCount - 1 : defenseCount;
-  for (let i = 0; i < rolledCount; i += 1) {
-    const value = rollSeededD6(rng);
-    const isCrit = value === 6;
-    const isSuccess = value >= effectiveSave || isCrit;
-    defDice.push({
-      id: `def-${i}-${value}`,
-      value,
-      isSuccess,
-      isCrit,
-    });
-  }
-
-  const defCrits = defDice.filter((d) => d.isCrit);
-  const defNormals = defDice.filter((d) => d.isSuccess && !d.isCrit);
-  let defenseCritCancelledSomething = false;
-
-  for (const defCrit of defCrits) {
-    const targetCrit = atkDice.find((d) => d.isCrit && !d.cancelledBy);
-    if (targetCrit) {
-      targetCrit.cancelledBy = defCrit.id;
-      defenseCritCancelledSomething = true;
-      continue;
-    }
-    const targetNormal = atkDice.find((d) => d.isSuccess && !d.cancelledBy);
-    if (targetNormal) {
-      targetNormal.cancelledBy = defCrit.id;
-      defenseCritCancelledSomething = true;
-    }
-  }
-
-  const unusedNormals: DiceDieResult[] = [];
-  for (const defNorm of defNormals) {
-    const targetNormal = atkDice.find(
-      (d) => d.isSuccess && !d.isCrit && !d.cancelledBy,
-    );
-    if (targetNormal) {
-      targetNormal.cancelledBy = defNorm.id;
-    } else {
-      unusedNormals.push(defNorm);
-    }
-  }
-
-  while (unusedNormals.length >= 2) {
-    const d1 = unusedNormals.shift();
-    const d2 = unusedNormals.shift();
-    const targetCrit = atkDice.find((d) => d.isCrit && !d.cancelledBy);
-    if (targetCrit && d1 && d2) {
-      targetCrit.cancelledBy = `${d1.id}+${d2.id}`;
-    } else {
-      break;
-    }
-  }
-
-  let totalDamage = 0;
-  let remainingCrits = 0;
-  for (const die of atkDice) {
-    if (die.isSuccess && !die.cancelledBy) {
-      if (die.isCrit) {
-        totalDamage += params.dmgCrit;
-        remainingCrits += 1;
-      } else {
-        totalDamage += params.dmgNormal;
-      }
-    }
-  }
-
-  let banner: "attack" | "defense" | null = null;
-  if (defenseCritCancelledSomething && remainingCrits === 0) {
-    banner = "defense";
-  } else if (remainingCrits > 0) {
-    banner = "attack";
-  } else if (defenseCritCancelledSomething) {
-    banner = "defense";
-  }
-
-  return {
-    attackDice: atkDice,
-    defenseDice: defDice,
-    resolvedDamage: totalDamage,
-    hasCriticalBanner: banner,
-  };
+  return mapCombat(row);
 }
 
 async function handleApiRequest(
@@ -1916,25 +1744,7 @@ async function handleApiRequest(
   }
 
   if (method === "POST" && subPath === "combat") {
-    const body = await readJsonBody<{
-      mode?: CombatMode;
-      attackerPlayerId?: string;
-      defenderPlayerId?: string;
-      attackerOperativeId?: string;
-      defenderOperativeId?: string;
-      weaponName?: string;
-      weaponRules?: string[];
-      attacks?: number;
-      hitThreshold?: number;
-      critThreshold?: number;
-      saveThreshold?: number;
-      dmgNormal?: number;
-      dmgCrit?: number;
-      piercing?: number;
-      inCover?: boolean;
-      obscured?: boolean;
-    }>(req);
-
+    const body = await readJsonBody<CreateCombatRollInput>(req);
     if (
       !body.attackerPlayerId ||
       !body.defenderPlayerId ||
@@ -1943,67 +1753,41 @@ async function handleApiRequest(
     ) {
       throw new HttpError(400, "INVALID_COMBAT", "Faltan datos de atacante/defensor.");
     }
-
     await assertActivePlayer(db, room.id, body.attackerPlayerId);
 
-    const seed = randomHexSeed();
-    const weaponRules = body.weaponRules ?? [];
-    const hitThreshold = clamp(body.hitThreshold ?? 3, 2, 6);
-    const critThreshold = clamp(body.critThreshold ?? 6, 2, 6);
-    const saveThreshold = clamp(body.saveThreshold ?? 3, 2, 6);
-    const dmgNormal = Math.max(0, body.dmgNormal ?? 3);
-    const dmgCrit = Math.max(0, body.dmgCrit ?? 4);
-    const parsedPiercing =
-      body.piercing ??
-      parseRuleNumber(weaponRules, /^(?:Penetración|Piercing|AP)\s*(\d+)$/i) ??
-      0;
-
-    const rolled = buildAttackDice({
-      seed,
-      attacks: body.attacks ?? 4,
-      hitThreshold,
-      critThreshold,
-      dmgNormal,
-      weaponRules,
-      obscured: Boolean(body.obscured),
-    });
-
-    await db.query(
+    const seed = createSeed();
+    const rolled = startCombat(body, seed, await loadCombatContext(db, room.id, body));
+    const inserted = await db.query<{ id: string }>(
       `INSERT INTO public.combat_rolls (
         room_id, mode, attacker_player_id, defender_player_id,
         attacker_operative_id, defender_operative_id, weapon_name, weapon_rules,
         seed, hit_threshold, crit_threshold, save_threshold, dmg_normal, dmg_crit,
-        piercing, in_cover, obscured, attack_dice, defense_dice, hot_roll,
-        resolved_damage, has_critical_banner, status
-      ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8::jsonb,
-        $9, $10, $11, $12, $13, $14,
-        $15, $16, $17, $18::jsonb, '[]'::jsonb, $19::jsonb,
-        0, $20, 'defense_ready'
-      )`,
+        piercing, in_cover, obscured
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+      RETURNING id`,
       [
         room.id,
-        body.mode === "fight" ? "fight" : "shoot",
+        rolled.mode,
         body.attackerPlayerId,
         body.defenderPlayerId,
         body.attackerOperativeId,
         body.defenderOperativeId,
         body.weaponName || "Arma",
-        JSON.stringify(weaponRules),
+        JSON.stringify(rolled.weaponRules),
         seed,
-        hitThreshold,
-        critThreshold,
-        saveThreshold,
-        dmgNormal,
-        dmgCrit,
-        Math.max(0, parsedPiercing),
-        Boolean(body.inCover),
-        Boolean(body.obscured),
-        JSON.stringify(rolled.attackDice),
-        rolled.hotRoll ? JSON.stringify(rolled.hotRoll) : null,
-        rolled.hasCriticalBanner,
+        rolled.hitThreshold,
+        rolled.critThreshold,
+        rolled.saveThreshold,
+        rolled.dmgNormal,
+        rolled.dmgCrit,
+        parseWeaponRules(rolled.weaponRules).piercing,
+        rolled.inCover,
+        rolled.obscured,
       ],
     );
+    const combatId = inserted.rows[0]?.id;
+    if (!combatId) throw new HttpError(500, "INVALID_COMBAT", "No se guardó la tirada.");
+    await saveCombat(db, combatId, rolled);
 
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
@@ -2019,130 +1803,104 @@ async function handleApiRequest(
         timestamp: Date.now(),
       },
     });
-    if (rolled.hasCriticalBanner === "attack") {
-      broadcastToRoom(code, {
-        type: "fx",
-        event: {
-          type: "crit",
-          roomId: room.id,
-          actorPlayerId: body.attackerPlayerId,
-          targetOperativeId: body.defenderOperativeId,
-          label: "¡EXITO CRITICO!",
-          timestamp: Date.now(),
-        },
-      });
-    }
     return jsonRes({ snapshot }, 201);
   }
 
-  const combatDefenseMatch = subPath.match(/^combat\/([^/]+)\/defense$/);
-  if (method === "POST" && combatDefenseMatch?.[1]) {
-    const combatId = combatDefenseMatch[1];
-    const body = await readJsonBody<{
-      playerId?: string;
-      defenderAttacks?: number;
-      defenderHitThreshold?: number;
-      defenderCritThreshold?: number;
-    }>(req);
+  const combatStepMatch = subPath.match(/^combat\/([^/]+)\/(reroll|keep)$/);
+  if (method === "POST" && combatStepMatch?.[1]) {
+    const combatId = combatStepMatch[1];
+    const body = await readJsonBody<Partial<RerollCombatDiceInput & KeepCombatDiceInput>>(req);
+    const actor = await assertActivePlayer(db, room.id, body.playerId);
 
-    const cRes = await db.query<CombatRollDbRow>(
-      `SELECT * FROM public.combat_rolls WHERE id = $1 AND room_id = $2 LIMIT 1`,
-      [combatId, room.id],
-    );
-    const combat = cRes.rows[0];
-    if (!combat) {
-      throw new HttpError(404, "COMBAT_NOT_FOUND", "Tirada de combate no encontrada.");
-    }
+    await db.transaction(async (tx) => {
+      const combat = await lockCombat(tx, room.id, combatId, actor.id);
+      const context = await loadCombatContext(tx, room.id, combat);
+      const own: CombatSide = sideOf(combat, actor.id) ?? "defender";
+      const rule = combatStepMatch[2] === "reroll" ? body.rule : undefined;
+      const next = rule
+        ? rerollDice(combat, own, rule, body.dieIds ?? [], context)
+        : keepDice(combat, body.side ?? own, context);
+      await saveCombat(tx, combat.id, settleFight(next, context) ?? next);
+      if (!rule) return;
 
-    const actorId = body.playerId ?? combat.defender_player_id;
-    await assertActivePlayer(db, room.id, actorId);
-
-    if (combat.mode === "fight") {
-      const rng = createSeededRng(`${combat.seed}:melee-def`);
-      const count = Math.max(1, body.defenderAttacks ?? 3);
-      const hit = clamp(body.defenderHitThreshold ?? combat.save_threshold, 2, 6);
-      const crit = clamp(body.defenderCritThreshold ?? 6, 2, 6);
-      const defDice: DiceDieResult[] = [];
-      for (let i = 0; i < count; i += 1) {
-        const value = rollSeededD6(rng);
-        defDice.push({
-          id: `def-${i}-${value}`,
-          value,
-          isSuccess: value >= hit || value >= crit,
-          isCrit: value >= crit,
-        });
+      const spends = rule === "command";
+      const left = actor.command_points - COMMAND_REROLL_COST;
+      if (spends) {
+        const paid = await tx.query(
+          `UPDATE public.players SET command_points = $1 WHERE id = $2 AND command_points = $3 RETURNING id`,
+          [left, actor.id, actor.command_points],
+        );
+        if (paid.rows.length === 0) {
+          throw new HttpError(409, "CP_CHANGED", "Tus PM cambiaron mientras decidías. Revísalos y repite.");
+        }
+        await tx.query(
+          `INSERT INTO public.undo_stack (room_id, player_id, label, table_name, record_id, previous_state)
+           VALUES ($1, $2, $3, 'players', $2, $4::jsonb)`,
+          [
+            room.id,
+            actor.id,
+            `PM de ${actor.display_name}`,
+            JSON.stringify({
+              victoryPoints: actor.victory_points,
+              vpBreakdown: actor.vp_breakdown,
+              commandPoints: actor.command_points,
+            }),
+          ],
+        );
       }
-      await db.query(
-        `UPDATE public.combat_rolls SET defense_dice = $1::jsonb WHERE id = $2`,
-        [JSON.stringify(defDice), combat.id],
-      );
-    } else {
-      const resolved = resolveShootDefenseAndDamage({
-        seed: combat.seed,
-        attackDice: combat.attack_dice,
-        saveThreshold: combat.save_threshold,
-        piercing: combat.piercing,
-        weaponRules: combat.weapon_rules,
-        inCover: combat.in_cover,
-        dmgNormal: combat.dmg_normal,
-        dmgCrit: combat.dmg_crit,
-      });
-
-      await db.query(
-        `UPDATE public.combat_rolls
-         SET attack_dice = $1::jsonb,
-             defense_dice = $2::jsonb,
-             resolved_damage = $3,
-             has_critical_banner = $4
-         WHERE id = $5`,
+      await tx.query(
+        `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, $4, $5, $6::jsonb)`,
         [
-          JSON.stringify(resolved.attackDice),
-          JSON.stringify(resolved.defenseDice),
-          resolved.resolvedDamage,
-          resolved.hasCriticalBanner,
-          combat.id,
+          room.id,
+          actor.id,
+          room.round,
+          spends ? "cp" : "combat",
+          rerollSummary(actor.display_name, rule, body.dieIds?.length ?? 0),
+          JSON.stringify({
+            combatId: combat.id,
+            rule,
+            ...(spends ? { delta: -COMMAND_REROLL_COST, total: left } : {}),
+          }),
         ],
       );
-
-      if (resolved.hasCriticalBanner === "defense") {
-        broadcastToRoom(code, {
-          type: "fx",
-          event: {
-            type: "crit",
-            roomId: room.id,
-            actorPlayerId: actorId,
-            targetOperativeId: combat.attacker_operative_id,
-            label: "¡DEFENSA CRITICA!",
-            timestamp: Date.now(),
-          },
-        });
-      }
-    }
+    });
 
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
-    broadcastToRoom(code, {
-      type: "fx",
-      event: {
-        type: "dice",
-        roomId: room.id,
-        actorPlayerId: actorId,
-        label: "Defensa",
-        timestamp: Date.now(),
-      },
+    return jsonRes({ snapshot });
+  }
+
+  const combatDiscardMatch = subPath.match(/^combat\/([^/]+)\/discard$/);
+  if (method === "POST" && combatDiscardMatch?.[1]) {
+    const combatId = combatDiscardMatch[1];
+    const body = await readJsonBody<{ playerId?: string }>(req);
+    const actor = await assertActivePlayer(db, room.id, body.playerId);
+    await db.transaction(async (tx) => {
+      const combat = await lockCombat(tx, room.id, combatId, actor.id);
+      if (combat.status === "resolved") return;
+      await saveCombat(tx, combat.id, DISCARDED_COMBAT);
+      await tx.query(
+        `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, 'combat', $4, $5::jsonb)`,
+        [
+          room.id,
+          actor.id,
+          room.round,
+          `${combat.weaponName}: tirada descartada, sin daño.`,
+          JSON.stringify({ combatId: combat.id }),
+        ],
+      );
     });
+    const snapshot = await loadRoomSnapshot(db, code);
+    broadcastToRoom(code, { type: "snapshot", snapshot });
     return jsonRes({ snapshot });
   }
 
   const combatResolveMatch = subPath.match(/^combat\/([^/]+)\/resolve$/);
   if (method === "POST" && combatResolveMatch?.[1]) {
     const combatId = combatResolveMatch[1];
-    const body = await readJsonBody<{
-      playerId?: string;
-      meleePairs?: CombatRollState["meleePairs"];
-      resolvedDamage?: number;
-      hasCriticalBanner?: "attack" | "defense" | null;
-    }>(req);
+    const body = await readJsonBody<ResolveCombatRollInput>(req);
 
     const cRes = await db.query<CombatRollDbRow>(
       `SELECT * FROM public.combat_rolls WHERE id = $1 AND room_id = $2 LIMIT 1`,
@@ -2156,16 +1914,25 @@ async function handleApiRequest(
     const actorId = body.playerId ?? combat.attacker_player_id;
     const actor = await assertActivePlayer(db, room.id, actorId);
 
-    const finalDamage = Math.max(
-      0,
-      body.resolvedDamage !== undefined
-        ? body.resolvedDamage
-        : combat.resolved_damage,
-    );
-    const finalBanner =
-      body.hasCriticalBanner !== undefined
-        ? body.hasCriticalBanner
-        : combat.has_critical_banner;
+    if (combat.status === "rolling") {
+      throw new HttpError(409, "COMBAT_ROLLING", "Todavía faltan dados por decidir.");
+    }
+    if (combat.status === "resolved") return jsonRes({ snapshot: await loadRoomSnapshot(db, code) });
+
+    const stored = mapCombat(combat);
+    let final: CombatPatch = stored;
+    if (combatSetup(stored).physical) {
+      final = settlePhysical(
+        stored,
+        body.typed ?? { dealt: 0, taken: 0 },
+        await loadCombatContext(db, room.id, stored),
+      );
+      await db.query(
+        `UPDATE public.combat_rolls SET hot_roll = $1::jsonb WHERE id = $2 AND status <> 'resolved'`,
+        [final.hotRoll ? JSON.stringify(final.hotRoll) : null, combat.id],
+      );
+    }
+    const finalDamage = final.resolvedDamage;
 
     await execRpcAsUser(
       db,
@@ -2175,9 +1942,9 @@ async function handleApiRequest(
         combat.id,
         actorId,
         JSON.stringify(combat.defense_dice),
-        body.meleePairs ? JSON.stringify(body.meleePairs) : null,
+        final.meleePairs ? JSON.stringify(final.meleePairs) : null,
         finalDamage,
-        finalBanner,
+        combat.has_critical_banner,
       ],
     );
 
@@ -2386,6 +2153,9 @@ async function main(): Promise<void> {
         } catch (err) {
           if (err instanceof HttpError) {
             return jsonRes({ error: err.message, code: err.code }, err.status);
+          }
+          if (err instanceof CombatStageError) {
+            return jsonRes({ error: err.message, code: err.code }, 409);
           }
           const message =
             err instanceof Error ? err.message : "Error interno del servidor";

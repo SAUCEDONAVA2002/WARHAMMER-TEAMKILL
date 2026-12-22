@@ -57,6 +57,23 @@ function byTime(a: ActionLogEntry, b: ActionLogEntry): number {
   return rankInTransaction(a) - rankInTransaction(b);
 }
 
+/** Cambia con cada dado tirado y con cada empate; vacío si en esta ronda todavía no tiró nadie. */
+export function rollProgress({ rolls, tie, voidedKey }: InitiativeState): string {
+  return [...Object.values(tie?.rolls ?? {}), ...Object.values(rolls)]
+    .map((roll) => roll.key)
+    .concat(voidedKey ?? [])
+    .join();
+}
+
+/**
+ * "skip": elegir sin tirar, solo mientras no haya ninguna tirada. "unblock": ya se tiró, pero lleva un
+ * rato parada porque alguien no responde.
+ */
+export function skipOffer(state: InitiativeState, isHost: boolean, waited: boolean): "skip" | "unblock" | null {
+  if (rollProgress(state) !== "") return waited ? "unblock" : null;
+  return isHost || waited ? "skip" : null;
+}
+
 export function deriveInitiative(snapshot: RoomSnapshot): InitiativeState {
   const { room, logs, operatives } = snapshot;
   if (room.status !== "playing" || room.phase !== "strategy") return DONE;

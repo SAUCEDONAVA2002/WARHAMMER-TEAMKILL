@@ -120,3 +120,8 @@ export function resolveAgentAction(
   if (op.reacted) return { kind: "reacted" };
   return { kind: canReact ? "react" : "no-react" };
 }
+
+/** Sin red, fetch lanza un TypeError con texto del navegador en inglés. */
+export function actionErrorText(err: unknown, fallback: string): string {
+  return err instanceof Error && !(err instanceof TypeError) ? err.message : fallback;
+}

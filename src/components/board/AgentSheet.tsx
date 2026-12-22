@@ -76,6 +76,8 @@ function StatRail({ op, board, onOpen3D }: { op: OperativeState; board: BoardSta
   );
 }
 
+const DIAL_IDLE_MS = 900;
+
 function WoundDial({
   op,
   editable,
@@ -92,6 +94,14 @@ function WoundDial({
     if (draft !== null) onSetDamage(op.maxWounds - draft);
     setDraft(null);
   };
+  const latestCommit = useRef(commit);
+  latestCommit.current = commit;
+  // Un lector de pantalla mueve la barra sin puntero ni teclado: se guarda al quedarse quieta.
+  useEffect(() => {
+    if (draft === null) return;
+    const timer = window.setTimeout(() => latestCommit.current(), DIAL_IDLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [draft]);
   return (
     <div className="flex items-center gap-3">
       <span className="font-sheet shrink-0 text-lg font-bold uppercase leading-none text-[var(--dim)]">Heridas</span>
@@ -106,6 +116,7 @@ function WoundDial({
             aria-label="Fijar heridas restantes"
             onChange={(e) => setDraft(Number(e.target.value))}
             onPointerUp={commit}
+            onPointerCancel={commit}
             onKeyUp={commit}
             onBlur={commit}
             className="wound-dial absolute inset-0 h-11 w-full cursor-pointer"
@@ -265,6 +276,8 @@ export function AgentSheet({
       ref={dialogRef}
       aria-label={`Ficha de ${name}`}
       onCancel={(event) => {
+        // React sube el «cancel» del visor 3D, que es otro diálogo dentro de este.
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         if (renaming) setRenaming(false);
         else onClose();
@@ -462,7 +475,7 @@ export function AgentSheet({
         </footer>
       </div>
 
-      <BottomSheet open={viewerOpen} onClose={() => setViewerOpen(false)} title={name}>
+      <BottomSheet open={viewerOpen} onClose={() => setViewerOpen(false)} title="Figura en 3D">
         <Suspense fallback={<p role="status" className="flex h-72 items-center justify-center text-[var(--dim)]">Cargando la miniatura</p>}>
           <MiniatureViewer3D
             operative={template}

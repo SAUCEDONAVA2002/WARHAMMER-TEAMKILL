@@ -37,6 +37,8 @@ interface DiceThemePalette extends DiceThemeMeta {
   skullCheekRgba: string;
 }
 
+const NO_INITIATIVE_PLAYERS: InitiativeDiceEntry[] = [];
+
 export const DICE_THEME_ORDER: readonly DiceTheme[] = [
   "bone",
   "orange",
@@ -831,7 +833,7 @@ export function WarhammerDice3D({
   defenseDice = [],
   hotRoll = null,
   hasCriticalBanner,
-  initiativePlayers = [],
+  initiativePlayers = NO_INITIATIVE_PLAYERS,
   attackerDiceTheme,
   defenderDiceTheme,
   attackerSlot,

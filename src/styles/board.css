@@ -125,6 +125,18 @@
   background: linear-gradient(transparent, var(--bg) 22%);
 }
 
+/* Teléfono bajo: figuras, dados y botón a la vez, sin desplazar. */
+@media (max-height: 600px) {
+  .live-dice { height: 92px; }
+  .casualty-art { height: 116px; }
+  .casualty { gap: 4px; }
+}
+
+/* Cinco dados en una sola línea a 320 px. */
+@media (max-width: 359px) {
+  .live-rows ul > li { width: 38px; }
+}
+
 /* Teléfono en horizontal: el enfrentamiento a la izquierda y las opciones a la derecha. */
 @media (max-height: 500px) and (min-width: 640px) {
   .combat-setup[data-staged="true"] {
@@ -136,6 +148,19 @@
   .combat-setup[data-staged="true"] > .combat-lead { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: 0; }
   .combat-setup[data-staged="true"] > .combat-step { grid-area: 1 / 2; }
   .combat-setup[data-staged="true"] > .combat-cta { grid-area: 2 / 2; padding-bottom: 8px; }
+  .combat-live {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+  .combat-live > .live-corners { grid-area: 1 / 1; }
+  .combat-live > .live-dice { grid-area: 2 / 1 / 4 / 2; height: auto; }
+  .combat-live > .live-rows { grid-area: 1 / 2 / 3 / 3; }
+  .combat-live > .combat-cta { grid-area: 3 / 2; padding-bottom: 8px; }
+  .casualty { flex-direction: row; gap: 12px; }
+  .casualty > .casualty-art { flex-shrink: 0; width: 112px; height: 128px; }
+  .result-actions { flex-direction: row; align-items: center; padding-bottom: 8px; }
 }
 
 /* Escenas a pantalla completa: no capturan toques */

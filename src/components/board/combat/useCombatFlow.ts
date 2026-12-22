@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getRemainingWounds } from "../../../lib/kt24Rules";
 import type { CombatMode, OperativeState, WeaponProfile } from "../../../types/game";
-import { isStanding } from "../boardUtils";
+import { actionErrorText, isStanding } from "../boardUtils";
 import type { BoardState } from "../useBoardState";
 import { replyDamage } from "./meleeResolution";
 import { buildFight, buildShooting, FALLBACK_MELEE_WEAPON, type Fighter } from "./buildCombat";
@@ -125,7 +125,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
           : buildFight({ ...base, defenderWeapon }),
       );
     } catch (err: unknown) {
-      onError(err instanceof Error ? err.message : "No se pudieron lanzar los dados. Vuelve a intentarlo.");
+      onError(actionErrorText(err, "No se lanzaron los dados. Revisa la conexión y repítelo."));
     } finally {
       setLaunching(false);
     }

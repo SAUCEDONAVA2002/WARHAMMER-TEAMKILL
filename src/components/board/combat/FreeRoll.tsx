@@ -12,6 +12,7 @@ import {
 } from "../../WarhammerDice3D";
 import type { BoardState } from "../useBoardState";
 import { createCombatSeed } from "./buildCombat";
+import { NO_INITIATIVE } from "./CombatLive";
 import { DiceRow } from "./DiceRow";
 
 const DEFENSE_DICE = 3;
@@ -182,6 +183,7 @@ export function FreeRoll({ board, onClose }: { board: BoardState; onClose: () =>
           <WarhammerDice3D
             bare
             mode="combat"
+            initiativePlayers={NO_INITIATIVE}
             dice={roll.attack}
             defenseDice={roll.defense}
             hasCriticalBanner={null}

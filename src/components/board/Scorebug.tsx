@@ -235,7 +235,7 @@ export function Scorebug({
       <FitText
         text={turnTitle}
         max={19}
-        className={`font-sheet font-bold uppercase ${isMyTurn && !allActivated ? "text-[var(--life)]" : ""}`}
+        className={`font-sheet font-bold uppercase ${isMyTurn && !allActivated && !finished ? "text-[var(--life)]" : ""}`}
       />
       <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs font-semibold leading-none text-[var(--dim)] tabular-nums">
         {timer.enabled ? (

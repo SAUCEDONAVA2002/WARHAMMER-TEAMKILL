@@ -14,7 +14,7 @@ import type {
   RoomSnapshot,
   VpBreakdown,
 } from "../../types/game";
-import { clamp, isStanding, MAX_VP_TOTAL, resolveTemplate, teamOf } from "./boardUtils";
+import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, resolveTemplate, teamOf } from "./boardUtils";
 import { resolveMeleeFromDice } from "./combat/meleeResolution";
 
 const MAX_CP = 20;
@@ -40,7 +40,7 @@ function sumVp({ critOp, tacOp, killOp, primaryOp }: VpBreakdown): number {
 }
 
 function errorText(err: unknown): string {
-  return err instanceof Error ? err.message : "No se pudo guardar el cambio. Revisa la conexión.";
+  return actionErrorText(err, "No se guardó el cambio. Revisa la conexión y repítelo.");
 }
 
 /** Cambios propios que ya se ven en pantalla y todavía se están guardando. */

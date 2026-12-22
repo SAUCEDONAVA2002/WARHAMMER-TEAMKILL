@@ -126,7 +126,9 @@ export function MoreTab({
   onError,
 }: MoreTabProps) {
   const [sheet, setSheet] = useState<"map" | "log" | null>(null);
-  const { room, activePlayers, isMyTurn, canEdit, isSpectator, current, nextPlayer } = board;
+  const { room, activePlayers, canEdit, isSpectator, current, nextPlayer } = board;
+  const finished = room.status === "finished";
+  const isMyTurn = board.isMyTurn && !finished;
   const connection = CONNECTION[connectionState];
   const active = room.activePlayerId ? board.playersById[room.activePlayerId] : undefined;
   const isHost = !isSpectator && (current?.isHost ?? false);
@@ -181,7 +183,7 @@ export function MoreTab({
               <p className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[13px] text-[var(--dim)]">Turno</span>
                 <span className={`font-sheet block text-xl font-bold ${isMyTurn ? "text-[var(--life)]" : ""}`}>
-                  {isMyTurn ? "Te toca" : (active?.displayName ?? "Nadie")}
+                  {finished ? "Partida terminada" : isMyTurn ? "Te toca" : (active?.displayName ?? "Nadie")}
                 </span>
               </p>
               {canEdit && activePlayers.length <= 2 ? (

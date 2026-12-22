@@ -12,6 +12,9 @@ import { replyDamage } from "./meleeResolution";
 
 type DiceModule = typeof import("../../WarhammerDice3D");
 
+/** El componente crea una lista nueva en cada render si no recibe una, y los dados vuelven a caer. */
+export const NO_INITIATIVE: [] = [];
+
 export const loadDice = (): Promise<DiceModule> => import("../../WarhammerDice3D");
 
 const DEFENSE_WAIT_MS = 900;
@@ -141,11 +144,11 @@ export function CombatLive({ board, combat, revealed, onReveal, onDismiss, onApp
   const defenderName = splitAgentName(defender.customName).name;
 
   return (
-    <div className="relative flex min-h-full flex-col gap-2">
+    <div className="combat-live relative flex min-h-full flex-col gap-2">
       <h2 className="sr-only">
         {attackerName} ataca a {defenderName} con {combat.weaponName}
       </h2>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] items-start gap-2">
+      <div className="live-corners grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] items-start gap-2">
         <Corner op={attacker} board={board} damage={revealed ? selfDamage : null} owed={revealed ? replyDamage(combat) : 0} side="left" />
         <div className={`flex flex-col items-center justify-center gap-1 text-center ${FRAME_HEIGHT}`}>
           <FitText text={combat.weaponName} max={revealed ? 14 : 19} lines={revealed ? 2 : 3} className="font-sheet font-bold uppercase" />
@@ -169,11 +172,12 @@ export function CombatLive({ board, combat, revealed, onReveal, onDismiss, onApp
         <Corner op={defender} board={board} damage={revealed ? combat.resolvedDamage : null} side="right" />
       </div>
 
-      <div className="hud-reticle relative h-[clamp(112px,24dvh,300px)] shrink-0 overflow-hidden border-y border-[var(--border-subtle)]">
+      <div className="live-dice hud-reticle relative h-[clamp(112px,24dvh,300px)] shrink-0 overflow-hidden border-y border-[var(--border-subtle)]">
         {diceReady && Dice ? (
           <Dice
             bare
             mode="combat"
+            initiativePlayers={NO_INITIATIVE}
             dice={thrown.attackDice}
             defenseDice={thrown.defenseDice}
             hotRoll={thrown.hotRoll}
@@ -193,7 +197,7 @@ export function CombatLive({ board, combat, revealed, onReveal, onDismiss, onApp
         )}
       </div>
 
-      <div aria-live="polite" className="flex flex-col gap-1.5">
+      <div aria-live="polite" className="live-rows flex flex-col gap-1.5">
         <DiceRow title="Ataque" dice={combat.attackDice} revealed={revealed} />
         <DiceRow
           title={combat.mode === "shoot" ? "Defensa" : "Réplica"}

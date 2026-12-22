@@ -12,7 +12,7 @@ function shareUrlFor(code: string): string {
 }
 
 export function RoomInvite({ code, onError }: { code: string; onError: (message: string) => void }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"code" | "link" | null>(null);
   const [qrOpen, setQrOpen] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
   const url = shareUrlFor(code);
@@ -30,22 +30,22 @@ export function RoomInvite({ code, onError }: { code: string; onError: (message:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [qrOpen, url]);
 
-  const copy = async (text: string) => {
+  const copy = async (what: "code" | "link") => {
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(what === "code" ? code : url);
+      setCopied(what);
+      window.setTimeout(() => setCopied(null), 1800);
     } catch {
       onError(`El teléfono no dejó copiar. El código es ${code}.`);
     }
   };
 
   const share = async () => {
-    if (!navigator.share) return copy(url);
+    if (!navigator.share) return copy("link");
     try {
       await navigator.share({ title: "Partida de Kill Team", text: `Únete con el código ${code}`, url });
     } catch (err: unknown) {
-      if (!(err instanceof DOMException && err.name === "AbortError")) await copy(url);
+      if (!(err instanceof DOMException && err.name === "AbortError")) await copy("link");
     }
   };
 
@@ -54,14 +54,14 @@ export function RoomInvite({ code, onError }: { code: string; onError: (message:
       <div className="hud-cut flex items-center gap-1.5 bg-[var(--surface)] py-2 pl-4 pr-2">
         <p className="min-w-0 flex-1">
           <span className="block text-[13px] font-semibold leading-tight text-[var(--dim)]">
-            {copied ? "Copiado" : "Código de la sala"}
+            {copied === "code" ? "Código copiado" : copied === "link" ? "Enlace copiado" : "Código de la sala"}
           </span>
           <span className="font-sheet block whitespace-nowrap text-[clamp(22px,7.4vw,32px)] font-bold leading-none tracking-wide">
             {code}
           </span>
         </p>
-        <IconButton label="Copiar el código" onClick={() => void copy(code)}>
-          {copied ? (
+        <IconButton label="Copiar el código" onClick={() => void copy("code")}>
+          {copied === "code" ? (
             <Check aria-hidden="true" className="animate-check-pop h-5 w-5 text-[var(--life)]" strokeWidth={3} />
           ) : (
             <Copy aria-hidden="true" className="h-5 w-5" />
@@ -86,8 +86,8 @@ export function RoomInvite({ code, onError }: { code: string; onError: (message:
           <p className="max-w-xs text-center text-base leading-snug text-[var(--dim)]">
             Escanéalo con la cámara del otro teléfono para unirse o mirar la partida.
           </p>
-          <HudButton onClick={() => void copy(url)} icon={<Copy aria-hidden="true" className="h-5 w-5" />}>
-            {copied ? "Enlace copiado" : "Copiar el enlace"}
+          <HudButton onClick={() => void copy("link")} icon={<Copy aria-hidden="true" className="h-5 w-5" />}>
+            {copied === "link" ? "Enlace copiado" : "Copiar el enlace"}
           </HudButton>
         </div>
       </BottomSheet>

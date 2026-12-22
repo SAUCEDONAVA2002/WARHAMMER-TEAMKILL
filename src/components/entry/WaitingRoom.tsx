@@ -13,7 +13,7 @@ import { EmptySlot, PlayerSlot } from "./PlayerSlot";
 const MapPlanner = lazy(() => import("../map/MapPlanner").then((m) => ({ default: m.MapPlanner })));
 
 const MAX_PLAYERS = 4;
-const DENSITY_LABEL = { low: "poca cobertura", medium: "cobertura media", high: "mucha cobertura" } as const;
+const DENSITY_LABEL = { low: "poco terreno", medium: "terreno medio", high: "mucho terreno" } as const;
 
 export interface WaitingRoomProps {
   snapshot: RoomSnapshot;

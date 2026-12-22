@@ -126,7 +126,7 @@ export function EndScreen({ board, factionsById, onHide, onOpenHistory, onLeave 
           </div>
           <h2 id="fin-titulo" ref={titleRef} tabIndex={-1} className="relative mt-3 w-full text-center outline-none">
             <span data-end="title" className="block">
-              <FitText text={headline} max={64} min={26} className="font-black uppercase italic" />
+              <FitText text={headline} max={58} min={26} className="font-black uppercase italic" />
             </span>
           </h2>
           <p className="relative mt-1 text-[15px] text-[var(--dim)]">

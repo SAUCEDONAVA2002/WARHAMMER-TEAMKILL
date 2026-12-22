@@ -7,6 +7,7 @@ import { defenseCount, getRemainingWounds, parseWeaponRules, type ParsedWeaponRu
 import type { CombatRollState } from "../../../types/game";
 import { HudButton, IconButton } from "../../hud";
 import { splitAgentName } from "../boardUtils";
+import { FitText } from "../FitText";
 import type { BoardState } from "../useBoardState";
 import { Corner } from "./CombatLive";
 
@@ -197,7 +198,9 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
     <div className="flex min-h-full flex-col gap-3">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] items-start gap-2">
         <Corner op={attacker} board={board} damage={taken || null} side="left" compact />
-        <h2 className="font-sheet self-center text-center text-lg font-bold uppercase leading-tight">{combat.weaponName}</h2>
+        <h2 className="min-w-0 self-center text-center">
+          <FitText text={combat.weaponName} max={18} className="font-sheet font-bold uppercase" />
+        </h2>
         <Corner op={defender} board={board} damage={dealt || null} side="right" compact />
       </div>
 

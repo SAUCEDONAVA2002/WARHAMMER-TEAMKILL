@@ -922,7 +922,6 @@ export function MiniatureViewer3D({
             ) : null}
             <HudButton
               className="flex-1"
-              disabled={angleDeg === 0}
               onClick={() => syncMiniRotation(0)}
               icon={<RotateCcw aria-hidden="true" className="h-5 w-5" />}
             >

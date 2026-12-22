@@ -34,13 +34,28 @@ export function bandStyle(index: number, count: number, colorHex: string): CSSPr
   return vars;
 }
 
+export interface SeamLine {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+/** Costuras en fracciones del escenario, para lo que se dibuja fuera del SVG. */
+export function seamLines(count: number, landscape: boolean): SeamLine[] {
+  return Array.from({ length: count - 1 }, (_, i) => {
+    const [start, end] = edge(i + 1, count).map((value) => value / 100) as [number, number];
+    return landscape ? { x1: start, y1: 0, x2: end, y2: 1 } : { x1: 0, y1: start, x2: 1, y2: end };
+  });
+}
+
 export function Seams({ count }: { count: number }) {
   return (
-    <svg aria-hidden="true" data-vs-seams viewBox="0 0 100 100" preserveAspectRatio="none" className="en-seams">
+    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="en-seams">
       {Array.from({ length: count - 1 }, (_, i) => {
         const [start, end] = edge(i + 1, count);
         return (
-          <g key={i}>
+          <g key={i} data-vs-seam>
             <line data-dir="p" x1="0" y1={start} x2="100" y2={end} />
             <line data-dir="l" x1={start} y1="0" x2={end} y2="100" />
           </g>

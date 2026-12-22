@@ -22,10 +22,12 @@ export function PlayerSlot({ player, faction, isMe, agentCount, squadNumber, com
       data-compact={compact}
       data-player={player.id}
       className="en-slot en-arrive hud-cut-sm"
-      style={{
-        ["--team" as string]: player.colorHex,
-      }}
+      style={{ ["--team" as string]: player.colorHex, ["--i" as string]: player.teamSlot - 1 }}
     >
+      <svg aria-hidden="true" viewBox="0 0 100 100" className="en-slot-wave">
+        <polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" />
+      </svg>
+      <span aria-hidden="true" className="en-slot-cut" />
       <div className="en-slot-head">
         <span className="flex items-center gap-1.5 pl-3 text-sm font-bold">
           {compact ? <TeamDie colorHex={player.colorHex} size={22} /> : null}
@@ -59,7 +61,7 @@ export function PlayerSlot({ player, faction, isMe, agentCount, squadNumber, com
       />
 
       <div className="en-slot-info">
-        <FitText max="1.625rem">{player.displayName}</FitText>
+        <FitText letters max="1.625rem">{player.displayName}</FitText>
         <p className="mt-1 text-sm font-semibold leading-tight text-[var(--text)]">{factionName}</p>
         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <span className={compact ? "sr-only" : "flex items-center gap-1 text-sm text-[var(--dim)]"}>

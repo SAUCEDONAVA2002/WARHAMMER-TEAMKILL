@@ -8,7 +8,7 @@ import {
   type EntryError,
   type JoinRoomInput,
 } from "./components/entry/entryData";
-import { InitiativeGate } from "./components/entry/InitiativeGate";
+import { InitiativeGate, loadInitiative } from "./components/entry/InitiativeGate";
 import { LoadBoundary } from "./components/entry/LoadBoundary";
 import { buildOperativeSeedsForFaction } from "./components/entry/operativeSeeds";
 import {
@@ -19,6 +19,7 @@ import {
 } from "./components/entry/session";
 import { RestoringScreen } from "./components/entry/StatusScreen";
 import { leaveStepHistory } from "./components/entry/stepHistory";
+import { loadVs, VsCurtain } from "./components/entry/VsCurtain";
 import type { RulesReviewItem } from "./components/MatchHistoryModal";
 import { RoomLobby } from "./components/RoomLobby";
 import type { ClashAgentsInfo } from "./components/VsHyperFrames";
@@ -28,10 +29,8 @@ import type { BroadcastFxEvent, MatchHistoryRecord, RoomSnapshot, RulesVersionRe
 import "./styles/entry.css";
 
 const loadBoard = () => import("./components/TacticalBoard");
-const loadVs = () => import("./components/VsHyperFrames");
 
 const TacticalBoard = lazy(() => loadBoard().then((m) => ({ default: m.TacticalBoard })));
-const VsHyperFrames = lazy(() => loadVs().then((m) => ({ default: m.VsHyperFrames })));
 const FactionLibrary = lazy(() =>
   import("./components/FactionLibrary").then((m) => ({ default: m.FactionLibrary })),
 );
@@ -49,7 +48,6 @@ const DEFAULT_RULES_VERSION: RulesVersionRecord = {
 
 /** Conectar tarda un instante al entrar: solo es un corte si dura más que esto. */
 const OFFLINE_GRACE_MS = 2_500;
-
 
 type HistoryTab = "history" | "rules";
 type RestoreState = { status: "loading" | "failed"; session: StoredSession } | null;
@@ -183,7 +181,7 @@ export function App() {
   const roomCode = session?.roomCode;
   useEffect(() => {
     if (!roomCode) return;
-    void Promise.allSettled([loadVs(), loadBoard()]);
+    void Promise.allSettled([loadVs(), loadBoard(), loadInitiative()]);
     return backend.subscribeRoom(roomCode, setSnapshot, setLatestFxEvent, setConnectionState);
   }, [roomCode]);
 
@@ -411,32 +409,29 @@ export function App() {
         </LoadBoundary>
       ) : null}
 
-      {vsPurpose && snapshot ? (
-        <LoadBoundary label="Preparando">
-          <VsHyperFrames
-            key={vsPurpose}
-            players={snapshot.players}
-            factionsById={FACTION_MAP}
-            teamFormat={snapshot.room.teamFormat}
-            purpose={vsPurpose}
-            canContinue={vsPurpose !== "start" || isPlayer}
-            busy={busy}
-            errorMessage={vsPurpose === "start" ? error?.message : null}
-            clashAgents={activeClash}
-            exit={
-              vsPurpose === "start"
-                ? {
-                    code: snapshot.room.code,
-                    onLeave: leaveRoom,
-                    onBackToRoom: isPlayer
-                      ? () => void setRoomStatus("lobby", "No se pudo volver a la sala.")
-                      : undefined,
-                  }
-                : undefined
-            }
-            onContinue={continueFromVs}
-          />
-        </LoadBoundary>
+      {snapshot ? (
+        <VsCurtain
+          purpose={vsPurpose}
+          players={snapshot.players}
+          factionsById={FACTION_MAP}
+          teamFormat={snapshot.room.teamFormat}
+          canContinue={vsPurpose !== "start" || isPlayer}
+          busy={busy}
+          errorMessage={vsPurpose === "start" ? error?.message : null}
+          clashAgents={activeClash}
+          exit={
+            vsPurpose === "start"
+              ? {
+                  code: snapshot.room.code,
+                  onLeave: leaveRoom,
+                  onBackToRoom: isPlayer
+                    ? () => void setRoomStatus("lobby", "No se pudo volver a la sala.")
+                    : undefined,
+                }
+              : undefined
+          }
+          onContinue={continueFromVs}
+        />
       ) : null}
 
       {library ? (

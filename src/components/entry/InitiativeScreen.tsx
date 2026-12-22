@@ -1,14 +1,16 @@
-import { lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Crown, Dices, LogOut } from "lucide-react";
 import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
 import { BottomSheet, HudButton, IconButton } from "../hud";
 import type { InitiativeDiceEntry } from "../WarhammerDice3D";
 import { leadPortrait } from "./entryData";
 import { getActivePlayers, type InitiativeRoll, type InitiativeState } from "./initiativeState";
+import { createInitiativeShow, type InitiativeShow } from "./initiativeShow";
 import { LeaveSheet } from "./LeaveSheet";
 import { LoadBoundary } from "./LoadBoundary";
-import { ActionBar, buzz, ErrorNote, FitText, Portrait, TeamDie, WaitingDots } from "./pieces";
+import { ActionBar, buzz, ErrorNote, FitText, Letters, Portrait, TeamDie, WaitingDots } from "./pieces";
 import { bandStyle, Seams } from "./stage";
+import { prefersStillness } from "./stageFx";
 
 const WarhammerDice3D = lazy(() =>
   import("../WarhammerDice3D").then((m) => ({ default: m.WarhammerDice3D })),
@@ -27,7 +29,7 @@ function ThrownDie({
 }: {
   player: PlayerRecord;
   roll: InitiativeRoll;
-  onLanded: (key: string) => void;
+  onLanded: (key: string, playerId: string) => void;
 }) {
   const { id, displayName, colorHex } = player;
   const { value, key } = roll;
@@ -39,8 +41,8 @@ function ThrownDie({
   const land = useCallback(() => {
     if (reported.current) return;
     reported.current = true;
-    onLanded(key);
-  }, [key, onLanded]);
+    onLanded(key, id);
+  }, [id, key, onLanded]);
 
   useEffect(() => {
     const timer = window.setTimeout(land, LAND_LIMIT_MS);
@@ -102,6 +104,9 @@ export function InitiativeScreen({
   const [landed, setLanded] = useState<ReadonlySet<string>>(new Set());
   const [sheet, setSheet] = useState<"leave" | "skip" | null>(null);
   const [waitedLong, setWaitedLong] = useState(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const show = useRef<InitiativeShow | null>(null);
   const { room } = snapshot;
 
   const contenders = getActivePlayers(snapshot.players);
@@ -120,9 +125,36 @@ export function InitiativeScreen({
   const starter = contenders.find((p) => p.id === state.starterId);
   const canSkip = Boolean(me) && (Boolean(me?.isHost) || waitedLong);
 
-  const handleLanded = useCallback((key: string) => {
+  const handleLanded = useCallback((key: string, playerId: string) => {
     buzz(18);
+    show.current?.land(playerId);
     setLanded((prev) => new Set(prev).add(key));
+  }, []);
+
+  const bandCount = lineup.length;
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !canvas || bandCount < 2 || prefersStillness()) return;
+    const current = createInitiativeShow(root, canvas, bandCount);
+    show.current = current;
+    return () => {
+      show.current = null;
+      current.dispose();
+    };
+  }, [bandCount]);
+
+  const winnerId = winner?.id;
+  useEffect(() => {
+    if (winnerId) show.current?.crown(winnerId);
+  }, [winnerId]);
+
+  useLayoutEffect(() => {
+    if (leaving) show.current?.leave();
+  }, [leaving]);
+
+  useEffect(() => {
+    rootRef.current?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
@@ -164,10 +196,12 @@ export function InitiativeScreen({
 
   return (
     <section
+      ref={rootRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={`Iniciativa de la ronda ${room.round}`}
-      className={`fx-fade fixed inset-0 z-40 flex h-[100dvh] flex-col bg-[var(--bg)] ${leaving ? "en-leave" : ""}`}
+      className={`fixed inset-0 z-40 flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)] outline-none ${leaving ? "en-leave" : ""}`}
     >
       <header className="en-topbar shrink-0">
         <div className="mx-auto flex max-w-5xl items-center gap-3">
@@ -200,6 +234,7 @@ export function InitiativeScreen({
           return (
             <li
               key={player.id}
+              data-init-band={player.id}
               className={`en-band en-init-band ${nameLeft ? "fx-left" : "fx-right"}`}
               data-dim={Boolean(winner) && !isWinner}
               style={bandStyle(index, lineup.length, player.colorHex)}
@@ -223,10 +258,13 @@ export function InitiativeScreen({
                 )}
               </div>
               <div
+                data-init-info
                 className={`${nameLeft ? "en-col-a" : "en-col-b text-right"} en-init-info pointer-events-none`}
                 data-count={lineup.length}
               >
-                <Portrait eager blend src={leadPortrait(faction)} faction={faction} className="en-init-art" />
+                <div data-init-art className="en-init-art">
+                  <Portrait eager blend src={leadPortrait(faction)} faction={faction} className="h-full w-full" />
+                </div>
                 <div
                   className={`w-full from-[rgb(10_7_5/0.9)] from-40% to-transparent px-3.5 py-2 ${
                     nameLeft ? "bg-gradient-to-r" : "bg-gradient-to-l"
@@ -244,21 +282,16 @@ export function InitiativeScreen({
         })}
         <li aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Seams count={lineup.length} />
+          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         </li>
-        {tieRevealed && state.tie ? (
-          <li role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-            <span className="en-stamp font-sheet bg-[var(--amber)] px-5 py-2 text-4xl font-black uppercase leading-none text-[var(--on-accent)]">
-              Empate a {state.tie.value}
-            </span>
-          </li>
-        ) : null}
         {leaving && starter ? (
           <li
             role="status"
-            className="en-wipe absolute -inset-x-10 inset-y-0 z-20 flex items-center justify-center bg-[var(--accent)] text-[var(--on-accent)]"
+            data-init-panel
+            className="absolute -inset-x-10 top-1/2 z-20 flex min-h-[38%] -translate-y-1/2 items-center justify-center bg-[var(--accent)] py-8 text-[var(--on-accent)] [clip-path:polygon(0_14%,100%_0,100%_86%,0_100%)]"
           >
-            <span className="font-sheet skew-x-[18deg] px-12 text-center text-5xl font-black uppercase leading-[0.9]">
-              {starter.id === currentPlayerId ? "Empiezas tú" : `Empieza ${starter.displayName}`}
+            <span className="font-sheet px-12 text-center text-5xl font-black uppercase leading-[0.95]">
+              <Letters>{starter.id === currentPlayerId ? "Empiezas tú" : `Empieza ${starter.displayName}`}</Letters>
             </span>
           </li>
         ) : null}
@@ -266,6 +299,13 @@ export function InitiativeScreen({
 
       <ActionBar>
         {errorMessage ? <ErrorNote key={errorMessage}>{errorMessage}</ErrorNote> : null}
+        {tieRevealed && state.tie ? (
+          <p role="status" className="mb-2 flex justify-center">
+            <span className="en-stamp font-sheet bg-[var(--amber)] px-4 py-1.5 text-3xl font-black uppercase leading-none text-[var(--on-accent)]">
+              Empate a {state.tie.value}
+            </span>
+          </p>
+        ) : null}
         {iWon ? (
           <StarterChoice
             title={`Ganaste. ¿Quién empieza la ronda ${room.round}?`}

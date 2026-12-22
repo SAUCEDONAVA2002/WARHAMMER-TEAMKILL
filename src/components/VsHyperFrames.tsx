@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { ArrowLeft, Dices, LogOut, Play } from "lucide-react";
 import type { FactionData, PlayerRecord, TeamFormat } from "../types/game";
 import { FORMAT_LABEL, isRealPhoto, leadPortrait } from "./entry/entryData";
@@ -7,6 +6,8 @@ import { getActivePlayers } from "./entry/initiativeState";
 import { LeaveSheet } from "./entry/LeaveSheet";
 import { ActionBar, ErrorNote, FactionEmblem, FitText, Portrait, WaitingDots } from "./entry/pieces";
 import { bandStyle, SeamMark, Seams } from "./entry/stage";
+import { prefersStillness } from "./entry/stageFx";
+import { createVsShow, type VsShow } from "./entry/vsShow";
 import { HudButton, IconButton } from "./hud";
 
 export interface ClashAgentsInfo {
@@ -33,6 +34,8 @@ export interface VsHyperFramesProps {
   errorMessage?: string | null;
   clashAgents?: ClashAgentsInfo | null;
   exit?: VsExit;
+  /** Abre las franjas y deja pasar los toques a la pantalla siguiente. */
+  closing?: boolean;
   onContinue: () => void;
 }
 
@@ -47,8 +50,7 @@ interface Fighter {
   tag?: string;
 }
 
-const CLASH_COLORS = { attacker: "#ff5a00", defender: "#c4323a" } as const;
-const SPARKS = 14;
+const CLASH_COLORS = { attacker: "var(--accent)", defender: "var(--danger)" } as const;
 
 function playerFighters(
   players: PlayerRecord[],
@@ -92,16 +94,21 @@ function clashFighters(clash: ClashAgentsInfo): Fighter[] {
   ];
 }
 
-function VsMark({ size }: { size: "lg" | "sm" }) {
+const MARK_SIZE = {
+  lg: { frame: "h-[88px] w-[88px]", core: "h-[82px] w-[82px] text-5xl" },
+  md: { frame: "h-[62px] w-[62px]", core: "h-[56px] w-[56px] text-[2rem]" },
+  sm: { frame: "h-12 w-12", core: "h-[42px] w-[42px] text-2xl" },
+} as const;
+
+function VsMark({ size, seam }: { size: keyof typeof MARK_SIZE; seam: number }) {
   return (
     <div
       data-vs-badge
-      className={`hud-octagon flex items-center justify-center bg-[var(--amber)] ${size === "lg" ? "h-[88px] w-[88px]" : "h-12 w-12"}`}
+      data-seam={seam}
+      className={`hud-octagon flex items-center justify-center bg-[var(--amber)] ${MARK_SIZE[size].frame}`}
     >
       <span
-        className={`hud-octagon font-sheet flex items-center justify-center bg-[var(--bg)] font-black italic leading-none text-[var(--text)] ${
-          size === "lg" ? "h-[82px] w-[82px] text-5xl" : "h-[42px] w-[42px] text-2xl"
-        }`}
+        className={`hud-octagon font-sheet flex items-center justify-center bg-[var(--bg)] font-black italic leading-none text-[var(--text)] ${MARK_SIZE[size].core}`}
       >
         VS
       </span>
@@ -119,10 +126,12 @@ export function VsHyperFrames({
   errorMessage = null,
   clashAgents = null,
   exit,
+  closing = false,
   onContinue,
 }: VsHyperFramesProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const timeline = useRef<gsap.core.Timeline | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const show = useRef<VsShow | null>(null);
   const [leaving, setLeaving] = useState(false);
 
   const isTeams = teamFormat === "2v2";
@@ -130,70 +139,25 @@ export function VsHyperFrames({
   const count = Math.max(2, fighters.length);
   const cast = fighters.map((f) => f.id).join();
 
+  const isClash = purpose === "clash";
+  const oneBadge = isTeams && !isClash;
+
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      const landscape = window.matchMedia("(orientation: landscape)").matches;
-      const bands = gsap.utils.toArray<HTMLElement>("[data-vs-band]");
-      const plates = gsap.utils.toArray<HTMLElement>("[data-vs-plate]");
-      const impact = 0.36;
-      const fromSide = (index: number) => (index % 2 === 0 ? -1 : 1);
-
-      const tl = gsap.timeline();
-      timeline.current = tl;
-      bands.forEach((band, index) => {
-        tl.from(
-          band,
-          { [landscape ? "yPercent" : "xPercent"]: 105 * fromSide(index), duration: impact, ease: "power3.in" },
-          0,
-        );
-      });
-      tl.from("[data-vs-art]", { scale: 1.32, duration: 1.15, ease: "expo.out" }, impact);
-      tl.fromTo("[data-vs-flash]", { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, impact);
-      tl.fromTo(
-        "[data-vs-stage]",
-        { x: -9, y: 5 },
-        { x: 0, y: 0, duration: 0.42, ease: "elastic.out(1.4, 0.22)" },
-        impact,
-      );
-      tl.from("[data-vs-seams]", { opacity: 0, duration: 0.08 }, impact);
-      tl.from("[data-vs-badge]", { scale: 3.2, opacity: 0, rotate: -24, duration: 0.42, ease: "back.out(1.9)" }, impact + 0.06);
-      gsap.utils.toArray<HTMLElement>("[data-vs-spark]").forEach((spark, index) => {
-        const angle = (index / SPARKS) * Math.PI * 2 + 0.3;
-        const reach = 110 + (index % 4) * 42;
-        tl.fromTo(
-          spark,
-          { x: 0, y: 0, scale: 1, opacity: 1 },
-          {
-            x: Math.cos(angle) * reach,
-            y: Math.sin(angle) * reach,
-            scale: 0.2,
-            opacity: 0,
-            duration: 0.55 + (index % 3) * 0.12,
-            ease: "power3.out",
-          },
-          impact + 0.04,
-        );
-      });
-      plates.forEach((plate, index) => {
-        tl.from(
-          plate,
-          { xPercent: 110 * fromSide(index), opacity: 0, duration: 0.42, ease: "expo.out" },
-          impact + 0.14 + index * 0.07,
-        );
-      });
-    }, root);
-
+    const canvas = canvasRef.current;
+    if (!root || !canvas || prefersStillness()) return;
+    const current = createVsShow(root, canvas, { count, isTeams: oneBadge });
+    show.current = current;
     return () => {
-      timeline.current = null;
-      ctx.revert();
+      show.current = null;
+      current.dispose();
     };
-  }, [cast]);
+  }, [cast, count, oneBadge]);
 
-  const isClash = purpose === "clash";
+  useLayoutEffect(() => {
+    if (closing) show.current?.open();
+  }, [closing]);
+
   const title = isClash
     ? "Choque"
     : isTeams
@@ -213,13 +177,14 @@ export function VsHyperFrames({
       ref={rootRef}
       role="dialog"
       aria-modal="true"
+      inert={closing}
       aria-label={`${title}: ${fighters.map((f) => f.name).join(" contra ")}`}
-      className="fx-fade fixed inset-0 z-50 flex h-[100dvh] flex-col bg-[var(--bg)] pt-[env(safe-area-inset-top)]"
+      className={`fixed inset-0 z-50 flex h-[100dvh] flex-col overflow-hidden pt-[env(safe-area-inset-top)] ${closing ? "pointer-events-none" : "bg-[var(--bg)]"}`}
     >
       <div
         data-vs-stage
-        className="en-stage"
-        onPointerDown={() => timeline.current?.progress(1)}
+        className={`en-stage ${closing ? "bg-transparent!" : ""}`}
+        onPointerDown={() => show.current?.skip()}
       >
         {fighters.map((fighter, index) => {
           const nameFirst = index % 2 === 0;
@@ -235,13 +200,17 @@ export function VsHyperFrames({
               <div className="en-band-tint" />
               <div className="en-vs-half">
                 <div data-vs-art className="en-vs-art">
-                  <FactionEmblem faction={fighter.faction} className="en-vs-crest" />
-                  <Portrait eager blend src={fighter.portrait} faction={fighter.faction} className="h-full w-full" />
+                  <span data-vs-crest className="en-vs-crest">
+                    <FactionEmblem faction={fighter.faction} className="h-full w-full text-[var(--text)]!" />
+                  </span>
+                  <div data-vs-breath className="en-vs-breath">
+                    <Portrait eager blend src={fighter.portrait} faction={fighter.faction} className="h-full w-full" />
+                  </div>
                 </div>
                 <div data-vs-plate className="en-vs-name">
                   <div className={`en-plate w-full ${nameFirst ? "en-plate-left" : "en-plate-right"}`}>
                     {fighter.tag ? (
-                      <p className="mb-0.5 text-[13px] font-bold leading-tight text-[var(--amber)]">{fighter.tag}</p>
+                      <p data-vs-line className="mb-0.5 text-[13px] font-bold leading-tight text-[var(--amber)]">{fighter.tag}</p>
                     ) : null}
                     <div className={`flex items-center gap-2.5 ${nameFirst ? "" : "flex-row-reverse"}`}>
                       {fighter.photo ? (
@@ -249,31 +218,27 @@ export function VsHyperFrames({
                       ) : null}
                       <div className="min-w-0 flex-1">
                         <h2>
-                          <FitText max={count === 2 ? "2.375rem" : "1.75rem"}>{fighter.name}</FitText>
+                          <FitText letters max={count === 2 ? "2.375rem" : "1.75rem"}>{fighter.name}</FitText>
                         </h2>
-                        <p className="mt-1 text-[15px] font-semibold leading-tight text-[var(--dim)]">{fighter.detail}</p>
+                        <p data-vs-line className="mt-1 text-[15px] font-semibold leading-tight text-[var(--dim)]">{fighter.detail}</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
+              <div aria-hidden="true" data-vs-flash className="pointer-events-none absolute inset-0 bg-[var(--text)] opacity-0" />
             </div>
           );
         })}
         <Seams count={count} />
+        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
         {Array.from({ length: count - 1 }, (_, i) => i + 1)
-          .filter((index) => !isTeams || isClash || index === Math.ceil(count / 2))
+          .filter((index) => !oneBadge || index === Math.ceil(count / 2))
           .map((index) => (
             <SeamMark key={index} index={index} count={count}>
-              <VsMark size={count === 2 || isTeams ? "lg" : "sm"} />
+              <VsMark size={count === 2 ? "lg" : oneBadge ? "md" : "sm"} seam={index - 1} />
             </SeamMark>
           ))}
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10">
-          {Array.from({ length: SPARKS }, (_, i) => (
-            <span key={i} data-vs-spark className="absolute h-1.5 w-1.5 bg-[var(--amber)] opacity-0" />
-          ))}
-        </div>
-        <div aria-hidden="true" data-vs-flash className="pointer-events-none absolute inset-0 z-10 bg-[var(--text)] opacity-0" />
       </div>
 
       <ActionBar>
@@ -292,7 +257,10 @@ export function VsHyperFrames({
               disabled={busy}
               className="en-cta min-w-0 flex-1"
               icon={<ActionIcon aria-hidden="true" className="h-5 w-5" />}
-              onClick={onContinue}
+              onClick={() => {
+                show.current?.charge();
+                onContinue();
+              }}
             >
               {action.label}
             </HudButton>

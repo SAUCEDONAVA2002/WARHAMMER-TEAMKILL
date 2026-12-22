@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { backend } from "../../lib/backend";
 import type { FactionData, RoomSnapshot } from "../../types/game";
 import { describeError } from "./entryData";
-import { InitiativeScreen } from "./InitiativeScreen";
 import { deriveInitiative, type InitiativeState } from "./initiativeState";
+import { LoadBoundary } from "./LoadBoundary";
+import { LoadingScreen } from "./StatusScreen";
+
+export const loadInitiative = () => import("./InitiativeScreen");
+const InitiativeScreen = lazy(() => loadInitiative().then((m) => ({ default: m.InitiativeScreen })));
 
 const LEAVE_MS = 960;
 
@@ -31,12 +35,13 @@ export function InitiativeGate({
   const [busy, setBusy] = useState<"rolling" | "choosing" | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [watchedKey, setWatchedKey] = useState<string | null>(null);
-  const [closing, setClosing] = useState<InitiativeState | null>(null);
-  const lastOpen = useRef<InitiativeState | null>(null);
+  const [held, setHeld] = useState<InitiativeState | null>(null);
   const rerolled = useRef<string | null>(null);
 
   const { code, round } = snapshot.room;
   const isOpen = state.stage !== "done" && state.key !== watchedKey;
+  // Al resolverse conserva la última tirada para que la pantalla se despida sin volver a montarse.
+  if (isOpen && held !== state) setHeld(state);
 
   const run = useCallback(
     async (kind: "rolling" | "choosing", action: () => Promise<RoomSnapshot>) => {
@@ -79,44 +84,42 @@ export function InitiativeGate({
   }, [voidedKey, busy, roll]);
 
   useEffect(() => {
-    if (isOpen) {
-      lastOpen.current = state;
-      setClosing(null);
-      return;
-    }
-    if (!lastOpen.current) return;
-    setClosing({ ...lastOpen.current, starterId: state.starterId });
-    lastOpen.current = null;
-  }, [isOpen, state]);
-
-  useEffect(() => {
-    if (!closing) return;
-    const timer = window.setTimeout(() => setClosing(null), LEAVE_MS);
+    if (isOpen || !held) return;
+    const timer = window.setTimeout(() => setHeld(null), LEAVE_MS);
     return () => window.clearTimeout(timer);
-  }, [closing]);
+  }, [isOpen, held]);
 
-  const visible = isOpen ? state : closing;
+  const visible = isOpen ? state : held && { ...held, starterId: state.starterId };
   return (
     <>
       <div className="isolate" inert={isOpen}>
         {children}
       </div>
       {visible ? (
-        <InitiativeScreen
-          key={visible.key}
-          snapshot={snapshot}
-          state={visible}
-          factionsById={factionsById}
-          currentPlayerId={currentPlayerId}
-          busy={busy}
-          errorMessage={errorMessage}
-          offline={offline}
-          leaving={!isOpen}
-          onRoll={roll}
-          onChoose={choose}
-          onLeaveRoom={onLeaveRoom}
-          onWatchBoard={() => setWatchedKey(state.key)}
-        />
+        <LoadBoundary
+          label="Preparando los dados"
+          loading={
+            <div className="fixed inset-0 z-40 bg-[var(--bg)]">
+              <LoadingScreen label="Preparando los dados" />
+            </div>
+          }
+        >
+          <InitiativeScreen
+            key={visible.key}
+            snapshot={snapshot}
+            state={visible}
+            factionsById={factionsById}
+            currentPlayerId={currentPlayerId}
+            busy={busy}
+            errorMessage={errorMessage}
+            offline={offline}
+            leaving={!isOpen}
+            onRoll={roll}
+            onChoose={choose}
+            onLeaveRoom={onLeaveRoom}
+            onWatchBoard={() => setWatchedKey(state.key)}
+          />
+        </LoadBoundary>
       ) : null}
     </>
   );

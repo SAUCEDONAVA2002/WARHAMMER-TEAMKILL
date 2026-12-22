@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
@@ -11,23 +12,50 @@ import { MiniPortrait } from "../hud/MiniPortrait";
 
 type StyleWithVars = CSSProperties & Record<`--${string}`, string | number>;
 
+/** Letras sueltas para revelarlas una a una; el lector de pantalla recibe el texto entero. */
+export function Letters({ children }: { children: string }) {
+  let order = 0;
+  return (
+    <>
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true">
+        {children.split(/\s+/).map((word, wordIndex) => (
+          <Fragment key={wordIndex}>
+            {wordIndex > 0 ? " " : null}
+            <span className="en-word">
+              {[...word].map((letter, index) => (
+                <span key={index} data-letter className="en-letter" style={{ ["--l" as string]: order++ }}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+    </>
+  );
+}
+
 /** Ajusta el cuerpo a la palabra más larga para que ningún nombre se parta. */
 export function FitText({
   children,
   max = "1.5rem",
   min = "0.8125rem",
   className = "",
+  letters = false,
 }: {
   children: string;
   max?: string;
   min?: string;
   className?: string;
+  /** Divide el texto en letras para animarlas. */
+  letters?: boolean;
 }) {
   const longest = Math.max(1, ...children.split(/\s+/).map((word) => word.length));
   const style: StyleWithVars = { "--len": longest, "--max": max, "--min": min };
   return (
     <span className={`en-fit font-sheet ${className}`} style={style}>
-      <span>{children}</span>
+      <span>{letters ? <Letters>{children}</Letters> : children}</span>
     </span>
   );
 }

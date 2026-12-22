@@ -38,6 +38,7 @@ interface DiceThemePalette extends DiceThemeMeta {
 }
 
 const NO_INITIATIVE_PLAYERS: InitiativeDiceEntry[] = [];
+const NO_DICE: DiceDieResult[] = [];
 
 export const DICE_THEME_ORDER: readonly DiceTheme[] = [
   "bone",
@@ -829,8 +830,8 @@ function getOutcomeColors(
 
 export function WarhammerDice3D({
   mode = "combat",
-  dice = [],
-  defenseDice = [],
+  dice = NO_DICE,
+  defenseDice = NO_DICE,
   hotRoll = null,
   hasCriticalBanner,
   initiativePlayers = NO_INITIATIVE_PLAYERS,

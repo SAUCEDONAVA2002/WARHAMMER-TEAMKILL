@@ -36,8 +36,8 @@ function partial<T extends object>(actual: T, expected: Partial<T>): void {
 
 const side = (change: Partial<SideContext> = {}): SideContext => ({
   commandPoints: 0,
-  teamAttackReroll: false,
-  teamDefenseReroll: false,
+  teamAttackReroll: null,
+  teamDefenseReroll: null,
   woundsRemaining: 12,
   ...change,
 });
@@ -244,11 +244,37 @@ describe("repetir dados", () => {
     assert.deepEqual(rerollOffers(defending, "defender", context.defender).map((o) => o.rule), ["command"]);
   });
 
+  test("Repetición de mando se puede usar otra vez en la misma tirada, con otro dado", () => {
+    const combat = find(SHOT, PM, (c) => c.attackDice.every((d) => d.value < 6));
+    const once = rerollDice(combat, "attacker", "command", ["atk-0"], PM);
+    const onePm: CombatContext = { ...PM, attacker: side({ commandPoints: 1 }) };
+    assert.equal(rerollDice(once, "attacker", "command", ["atk-1"], onePm).attackDice[1].rerollRule, "command");
+  });
+
   test("sin PM no hay repetición de mando; con la regla del equipo, sí", () => {
-    const context = { attacker: side({ teamAttackReroll: true }), defender: side() };
+    const context = { attacker: side({ teamAttackReroll: "any" }), defender: side() };
     const combat = find(SHOT, context, (c) => c.status === "rolling");
     assert.throws(() => rerollDice(combat, "attacker", "command", ["atk-0"], context), /PM/);
     assert.equal(rerollDice(combat, "attacker", "team", ["atk-0", "atk-1"], context).attackDice[1].rerollRule, "team");
+  });
+
+  test("la regla del equipo respeta su tope aunque se use en varias veces", () => {
+    const single = { attacker: side({ teamAttackReroll: { single: 1, sameResult: 0 } }), defender: side() };
+    const one = find(SHOT, single, (c) => c.attackDice.every((d) => d.value < 6));
+    assert.throws(() => rerollDice(one, "attacker", "team", ["atk-0", "atk-1"], single), /como mucho 1 dado/);
+    assert.equal(rerollDice(one, "attacker", "team", ["atk-0"], single).status, "defense_ready");
+
+    const same = { attacker: side({ teamAttackReroll: { single: 0, sameResult: 1 } }), defender: side() };
+    const pairs = find(SHOT, same, (c) => c.attackDice.map((d) => d.value).join() === "2,2,3,3");
+    assert.throws(() => rerollDice(pairs, "attacker", "team", ["atk-0", "atk-2"], same));
+    const first = rerollDice(pairs, "attacker", "team", ["atk-0"], same);
+    assert.throws(() => rerollDice(first, "attacker", "team", ["atk-2"], same));
+    assert.equal(rerollDice(first, "attacker", "team", ["atk-1"], same).attackDice[1].rerolledFrom, 2);
+
+    const both = { attacker: side({ teamAttackReroll: { single: 1, sameResult: 1 } }), defender: side() };
+    const more = rerollDice(rerollDice(pairs, "attacker", "team", ["atk-2"], both), "attacker", "team", ["atk-0", "atk-1"], both);
+    assert.equal(more.attackDice[3].rerolledFrom, undefined);
+    assert.throws(() => rerollDice(more, "attacker", "team", ["atk-3"], { ...both, attacker: side({ teamAttackReroll: { single: 0, sameResult: 1 } }) }));
   });
 
   test("en cuerpo a cuerpo cada lado decide lo suyo y el daño sale igual en cualquier orden", () => {

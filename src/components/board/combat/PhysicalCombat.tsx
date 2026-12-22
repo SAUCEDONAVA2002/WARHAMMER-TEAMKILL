@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Dices, Minus, Plus, RotateCcw } from "lucide-react";
 import { lookupWeaponRule } from "../../../data/glossary";
-import { teamCanReroll } from "../../../data/teamRerolls";
+import { teamReroll, teamRerollText, type TeamReroll } from "../../../data/teamRerolls";
 import { COMMAND_REROLL_COST, combatSetup, rollsHot, sideOf } from "../../../lib/combatStages";
 import { defenseCount, getRemainingWounds, parseWeaponRules, type ParsedWeaponRules } from "../../../lib/kt24Rules";
 import type { CombatRollState } from "../../../types/game";
@@ -19,14 +19,12 @@ interface Brief {
   notes: string[];
 }
 
-const TEAM_REROLL = "Repetir: lo que permitan las reglas del equipo.";
-
-function rerollNotes(parsed: ParsedWeaponRules | null, byTeam: boolean): string[] {
+function rerollNotes(parsed: ParsedWeaponRules | null, team: TeamReroll | null): string[] {
   return [
     ...(parsed?.balanced ? ["Equilibrado: repite 1 dado."] : []),
     ...(parsed?.ceaseless ? ["Incesante: repite todos los que quieras de un mismo resultado."] : []),
     ...(parsed?.relentless ? ["Implacable: repite todos los que quieras."] : []),
-    ...(byTeam ? [TEAM_REROLL] : []),
+    ...(team ? [teamRerollText(team)] : []),
   ];
 }
 
@@ -186,7 +184,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
   const cp = me?.commandPoints ?? 0;
   const teamRerolls = (playerId: string, dice: "attack" | "defense") => {
     const player = board.playersById[playerId];
-    return player ? teamCanReroll(player.factionId, dice) : false;
+    return player ? teamReroll(player.factionId, dice) : null;
   };
 
   // La sala solo aplica el daño al objetivo; el de la réplica lo anota aquí quien atacó, o después con su botón.

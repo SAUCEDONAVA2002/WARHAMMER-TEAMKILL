@@ -9,7 +9,7 @@ import type {
   ReplyWeapon,
   RerollRule,
 } from "../types/game";
-import { teamCanReroll } from "../data/teamRerolls";
+import { teamReroll, teamRerollFits, teamRerollText, type TeamReroll } from "../data/teamRerolls";
 import {
   getRemainingWounds,
   parseWeaponRules,
@@ -32,9 +32,9 @@ export type CombatSide = "attacker" | "defender";
 
 export interface SideContext {
   commandPoints: number;
-  /** Su equipo tiene alguna regla propia para repetir dados de ataque o de defensa. */
-  teamAttackReroll: boolean;
-  teamDefenseReroll: boolean;
+  /** Lo que las reglas propias de su equipo dejan repetir de ataque o de defensa. */
+  teamAttackReroll: TeamReroll | null;
+  teamDefenseReroll: TeamReroll | null;
   woundsRemaining: number;
 }
 
@@ -46,8 +46,8 @@ export function sideContext(
 ): SideContext {
   return {
     commandPoints: player.commandPoints,
-    teamAttackReroll: teamCanReroll(player.factionId, "attack"),
-    teamDefenseReroll: teamCanReroll(player.factionId, "defense"),
+    teamAttackReroll: teamReroll(player.factionId, "attack"),
+    teamDefenseReroll: teamReroll(player.factionId, "defense"),
     woundsRemaining: getRemainingWounds(operative.maxWounds, operative.damage),
   };
 }
@@ -94,17 +94,37 @@ export interface RerollOffer {
   /** Cuántos dados admite de una vez; sin tope, cualquiera. */
   limit: number | null;
   sameValue: boolean;
+  /** Solo en la regla del equipo: su tope cuenta también lo ya repetido en esta tirada. */
+  team?: TeamReroll;
 }
 
 export const COMMAND_REROLL_COST = 1;
 
-const OFFERS: Record<RerollRule, RerollOffer> = {
+const OFFERS: Record<Exclude<RerollRule, "team">, RerollOffer> = {
   balanced: { rule: "balanced", limit: 1, sameValue: false },
   ceaseless: { rule: "ceaseless", limit: null, sameValue: true },
   relentless: { rule: "relentless", limit: null, sameValue: false },
   command: { rule: "command", limit: 1, sameValue: false },
-  team: { rule: "team", limit: null, sameValue: false },
 };
+
+/** Lo que había salido en los dados que un lado ya repitió con reglas de su equipo. */
+const teamResults = (dice: DiceDieResult[]): number[] =>
+  dice.flatMap((die) => (die.rerollRule === "team" && die.rerolledFrom !== undefined ? [die.rerolledFrom] : []));
+
+/** Si esos dados se pueden repetir juntos con esa regla. */
+export function offerFits(offer: RerollOffer, dice: DiceDieResult[], chosen: DiceDieResult[]): boolean {
+  if (!chosen.every(canRerollDie)) return false;
+  if (offer.team) return teamRerollFits(offer.team, [...teamResults(dice), ...chosen.map((die) => die.value)]);
+  if (offer.limit !== null && chosen.length > offer.limit) return false;
+  return !offer.sameValue || new Set(chosen.map((die) => die.value)).size <= 1;
+}
+
+function teamOffer(team: TeamReroll, dice: DiceDieResult[]): RerollOffer {
+  if (team === "any") return { rule: "team", limit: null, sameValue: false, team };
+  return team.sameResult > 0
+    ? { rule: "team", limit: null, sameValue: true, team }
+    : { rule: "team", limit: team.single - teamResults(dice).length, sameValue: false, team };
+}
 
 export class CombatStageError extends Error {
   constructor(
@@ -153,15 +173,20 @@ export function rerollOffers(combat: StagedCombat, side: CombatSide, context: Si
   const parsed = attacks
     ? parseWeaponRules(side === "attacker" ? combat.weaponRules : (combatSetup(combat).reply?.rules ?? []))
     : null;
-  const rules: RerollRule[] = [];
+  const rules: (keyof typeof OFFERS)[] = [];
   if (parsed) {
     for (const rule of ["balanced", "ceaseless", "relentless"] as const) {
       if (parsed[rule] && !used.has(rule)) rules.push(rule);
     }
   }
   if (context.commandPoints >= COMMAND_REROLL_COST) rules.push("command");
-  if (attacks ? context.teamAttackReroll : context.teamDefenseReroll) rules.push("team");
-  return rules.map((rule) => OFFERS[rule]);
+  const offers = rules.map((rule) => OFFERS[rule]);
+  const team = attacks ? context.teamAttackReroll : context.teamDefenseReroll;
+  if (team) {
+    const offer = teamOffer(team, dice);
+    if (open.some((die) => offerFits(offer, dice, [die]))) offers.push(offer);
+  }
+  return offers;
 }
 
 /** Sin nada que ganar no hay pregunta: todo críticos, o una defensa sin éxitos que parar. */
@@ -456,11 +481,15 @@ export function rerollDice(
   if (chosen.length === 0 || chosen.length !== new Set(dieIds).size || !chosen.every(canRerollDie)) {
     throw new CombatStageError("Elige dados que todavía se puedan repetir.", "INVALID_REROLL");
   }
-  if (offer.limit !== null && chosen.length > offer.limit) {
-    throw new CombatStageError(`Con esa regla se repite ${offer.limit} dado.`, "INVALID_REROLL");
-  }
-  if (offer.sameValue && new Set(chosen.map((die) => die.value)).size > 1) {
-    throw new CombatStageError("Con esa regla los dados tienen que haber sacado lo mismo.", "INVALID_REROLL");
+  if (!offerFits(offer, combat[key], chosen)) {
+    throw new CombatStageError(
+      offer.team
+        ? teamRerollText(offer.team)
+        : offer.sameValue
+          ? "Con esa regla los dados tienen que haber sacado lo mismo."
+          : `Con esa regla se repite ${offer.limit} dado.`,
+      "INVALID_REROLL",
+    );
   }
 
   const hit = side === "attacker" ? combat.hitThreshold : combat.saveThreshold;

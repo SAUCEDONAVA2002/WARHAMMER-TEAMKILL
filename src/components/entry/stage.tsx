@@ -28,6 +28,8 @@ export function bandStyle(index: number, count: number, colorHex: string): CSSPr
     "--size": `${size}%`,
     "--foot-left": `${((endA - top) / size) * 100}%`,
     "--foot-size": `${((endB - endA) / size) * 100}%`,
+    // Lo que la diagonal le quita a la columna en la esquina donde va el nombre.
+    "--cut": `${(startB - endB) / 4}%`,
     ...column("a", (startA * 3 + endA) / 4, (startB * 3 + endB) / 4),
     ...column("b", (startA + endA * 3) / 4, (startB + endB * 3) / 4),
   };

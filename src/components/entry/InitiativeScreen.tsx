@@ -21,6 +21,8 @@ const TOTAL_ROUNDS = 4;
 const UNBLOCK_AFTER_MS = 20_000;
 /** Con la pestaña en segundo plano o sin WebGL el dado puede no avisar que cayó. */
 const LAND_LIMIT_MS = 5_000;
+/** Espera a que termine la entrada de la pantalla antes de preparar el dado. */
+const WARM_UP_AFTER_MS = 900;
 
 function ThrownDie({
   player,
@@ -69,6 +71,30 @@ function ThrownDie({
         onRollComplete={land}
       />
     </LoadBoundary>
+  );
+}
+
+/** Tirada invisible que deja compilados los materiales: sin ella, la primera tirada real se congela. */
+function DieWarmUp({ player }: { player: PlayerRecord }) {
+  const { id, displayName, colorHex } = player;
+  const [ready, setReady] = useState(false);
+  const entries = useMemo<InitiativeDiceEntry[]>(
+    () => [{ id, displayName, colorHex, roll: 1 }],
+    [id, displayName, colorHex],
+  );
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), WARM_UP_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!ready) return null;
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-16 w-16 opacity-0">
+      <LoadBoundary label="Preparando el dado" loading={<></>} failure={null}>
+        <WarhammerDice3D bare mode="initiative" initiativePlayers={entries} seed="warm-up" />
+      </LoadBoundary>
+    </div>
   );
 }
 
@@ -144,6 +170,7 @@ export function InitiativeScreen({
     };
   }, [bandCount]);
 
+  const warmUpFor = winner ? undefined : (me ?? contenders[0]);
   const winnerId = winner?.id;
   useEffect(() => {
     if (winnerId) show.current?.crown(winnerId);
@@ -283,6 +310,7 @@ export function InitiativeScreen({
         <li aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Seams count={lineup.length} />
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+          {warmUpFor ? <DieWarmUp key={warmUpFor.id} player={warmUpFor} /> : null}
         </li>
         {leaving && starter ? (
           <li

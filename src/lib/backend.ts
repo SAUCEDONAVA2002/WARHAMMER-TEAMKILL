@@ -108,6 +108,8 @@ export interface UpdatePlayerScoreInput {
   vpBreakdown?: Partial<VpBreakdown>;
   commandPoints?: number;
   cpDelta?: number;
+  /** Lo calcula la app a partir de las bajas: no ocupa el botón de deshacer. */
+  automatic?: boolean;
 }
 
 export interface LogActionInput {
@@ -1730,14 +1732,14 @@ export async function updatePlayerScore(
     : target.vpBreakdown;
 
   let nextVp = target.victoryPoints;
-  if (patch.vpBreakdown) {
+  if (patch.victoryPoints !== undefined) {
+    nextVp = clamp(patch.victoryPoints, 0, 99);
+  } else if (patch.vpBreakdown) {
     nextVp =
       nextBreakdown.critOp +
       nextBreakdown.tacOp +
       nextBreakdown.killOp +
       nextBreakdown.primaryOp;
-  } else if (patch.victoryPoints !== undefined) {
-    nextVp = clamp(patch.victoryPoints, 0, 99);
   } else if (patch.vpDelta !== undefined) {
     nextVp = clamp(target.victoryPoints + patch.vpDelta, 0, 99);
   }
@@ -1750,22 +1752,24 @@ export async function updatePlayerScore(
   }
 
   const sb = getSupabaseClient();
-  const { error: undoErr } = await sb.from("undo_stack").insert({
-    room_id: before.room.id,
-    player_id: target.id,
-    label:
-      nextVp !== target.victoryPoints
-        ? `VP de ${target.displayName}`
-        : `PM de ${target.displayName}`,
-    table_name: "players",
-    record_id: target.id,
-    previous_state: {
-      victoryPoints: target.victoryPoints,
-      vpBreakdown: target.vpBreakdown,
-      commandPoints: target.commandPoints,
-    },
-  });
-  if (undoErr) throw mapSupabaseError(undoErr);
+  if (!patch.automatic) {
+    const { error: undoErr } = await sb.from("undo_stack").insert({
+      room_id: before.room.id,
+      player_id: target.id,
+      label:
+        nextVp !== target.victoryPoints
+          ? `VP de ${target.displayName}`
+          : `PM de ${target.displayName}`,
+      table_name: "players",
+      record_id: target.id,
+      previous_state: {
+        victoryPoints: target.victoryPoints,
+        vpBreakdown: target.vpBreakdown,
+        commandPoints: target.commandPoints,
+      },
+    });
+    if (undoErr) throw mapSupabaseError(undoErr);
+  }
 
   const { error: updateErr } = await sb
     .from("players")

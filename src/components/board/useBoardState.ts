@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   backend,
   type UpdateOperativeInput,
@@ -14,6 +14,7 @@ import type {
   RoomSnapshot,
   VpBreakdown,
 } from "../../types/game";
+import { killTallies, withKillOp } from "../../lib/killOp";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, resolveTemplate, teamOf } from "./boardUtils";
 import { resolveMeleeFromDice } from "./combat/meleeResolution";
 
@@ -23,7 +24,7 @@ type OperativeChange = Pick<
   UpdateOperativeInput,
   "damage" | "activated" | "reacted" | "orderState" | "aplModifier"
 >;
-type ScoreChange = Pick<UpdatePlayerScoreInput, "victoryPoints" | "commandPoints"> & {
+type ScoreChange = Pick<UpdatePlayerScoreInput, "victoryPoints" | "commandPoints" | "automatic"> & {
   vpBreakdown?: VpBreakdown;
 };
 export type NewCombat = Omit<CombatRollState, "id" | "roomId" | "createdAt">;
@@ -31,9 +32,14 @@ export type NewCombat = Omit<CombatRollState, "id" | "roomId" | "createdAt">;
 export const VP_CATEGORIES = [
   { key: "critOp", label: "Crítica", max: 6 },
   { key: "tacOp", label: "Táctica", max: 6 },
-  { key: "killOp", label: "Bajas", max: 6 },
+  { key: "killOp", label: "Bajas", max: 6, automatic: true },
   { key: "primaryOp", label: "Primaria", max: 3 },
-] as const satisfies ReadonlyArray<{ key: keyof VpBreakdown; label: string; max: number }>;
+] as const satisfies ReadonlyArray<{
+  key: keyof VpBreakdown;
+  label: string;
+  max: number;
+  automatic?: boolean;
+}>;
 
 function sumVp({ critOp, tacOp, killOp, primaryOp }: VpBreakdown): number {
   return critOp + tacOp + killOp + primaryOp;
@@ -84,7 +90,17 @@ export function useBoardState({
   const optimisticOps = useOptimistic(snapshot.operatives);
   const optimisticPlayers = useOptimistic(snapshot.players);
   const operatives = optimisticOps.merged;
-  const players = optimisticPlayers.merged;
+  const stored = optimisticPlayers.merged;
+
+  const kills = useMemo(
+    () =>
+      killTallies(stored, operatives, {
+        sideOf: (p) => (room.teamFormat === "2v2" ? teamOf(p) : p.id),
+        finished: room.status === "finished",
+      }),
+    [stored, operatives, room.teamFormat, room.status],
+  );
+  const players = useMemo(() => stored.map((p) => withKillOp(p, kills[p.id])), [stored, kills]);
 
   const derived = useMemo(() => {
     const playersById: Record<string, PlayerRecord> = Object.fromEntries(players.map((p) => [p.id, p]));
@@ -171,10 +187,8 @@ export function useBoardState({
   };
 
   const writeScore = (change: ScoreChange) => {
-    if (!canEdit || !current) return;
-    const shown = change.vpBreakdown
-      ? { ...change, victoryPoints: sumVp(change.vpBreakdown) }
-      : change;
+    if (isSpectator || !current || (!canEdit && !change.automatic)) return;
+    const { automatic: _automatic, ...shown } = change;
     optimisticPlayers.start(current.id, shown);
     enqueue(
       () => backend.updatePlayerScore(room.code, current.id, change),
@@ -188,8 +202,9 @@ export function useBoardState({
   };
 
   const setVp = (value: number) => {
-    const next = clamp(value, 0, MAX_VP_TOTAL);
-    if (current && next !== current.victoryPoints) writeScore({ victoryPoints: next });
+    if (!current) return;
+    const next = clamp(value, current.vpBreakdown.killOp, MAX_VP_TOTAL);
+    if (next !== current.victoryPoints) writeScore({ victoryPoints: next, vpBreakdown: current.vpBreakdown });
   };
 
   const adjustVpCategory = (key: keyof VpBreakdown, delta: number) => {
@@ -199,7 +214,12 @@ export function useBoardState({
     const value = current.vpBreakdown[key];
     const rest = sumVp(current.vpBreakdown) - value;
     const next = clamp(value + delta, 0, Math.min(category.max, Math.max(0, MAX_VP_TOTAL - rest)));
-    if (next !== value) writeScore({ vpBreakdown: { ...current.vpBreakdown, [key]: next } });
+    if (next !== value) {
+      writeScore({
+        victoryPoints: rest + next,
+        vpBreakdown: { ...current.vpBreakdown, [key]: next },
+      });
+    }
   };
 
   const adjustCp = (delta: number) => {
@@ -207,6 +227,17 @@ export function useBoardState({
     const next = clamp(current.commandPoints + delta, 0, MAX_CP);
     if (next !== current.commandPoints) writeScore({ commandPoints: next });
   };
+
+  // El total sale del estado de los agentes; se guarda para el historial y los demás teléfonos.
+  const savedKillOp = snapshot.players.find((p) => p.id === currentPlayerId)?.vpBreakdown.killOp;
+  const killOp = current?.vpBreakdown.killOp;
+  const inBattle = room.status === "playing" || room.status === "finished";
+  useEffect(() => {
+    if (!inBattle || !current || killOp === savedKillOp) return;
+    writeScore({ victoryPoints: current.victoryPoints, vpBreakdown: current.vpBreakdown, automatic: true });
+    // Solo reacciona al cambio de bajas; el resto se lee en ese instante.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [killOp, savedKillOp, inBattle]);
 
   const log = (summary: string, operativeId?: string, apCost?: number) =>
     run(() =>
@@ -291,6 +322,7 @@ export function useBoardState({
     room,
     players,
     operatives,
+    kills,
     combat,
     canEdit,
     isMyTurn,

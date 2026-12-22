@@ -35,6 +35,7 @@ import { ScoreSheet } from "./board/ScoreSheet";
 import { SquadTab } from "./board/SquadTab";
 import { useBoardMoments } from "./board/useBoardMoments";
 import { useBoardState } from "./board/useBoardState";
+import { useFallNotices } from "./board/useFallNotices";
 import { useTurnTimer } from "./board/useTurnTimer";
 import { HudButton, HudChip } from "./hud";
 import { canCounteract } from "../lib/kt24Rules";
@@ -100,6 +101,7 @@ export function TacticalBoard({
 
   const flow = useCombatFlow(board, setLocalError);
   const moment = useBoardMoments(board, soundOn);
+  const falls = useFallNotices(board);
   const scrollRef = useRef<HTMLElement>(null);
   const scrollByTab = useRef<Partial<Record<BoardTab, number>>>({});
 
@@ -278,6 +280,26 @@ export function TacticalBoard({
                 {combatHint.weaponName}
               </Toast>
             ) : null}
+            {falls.notices.map((fall) => (
+              <Toast
+                key={fall.id}
+                tone="info"
+                action={
+                  fall.commandPoints > 0
+                    ? {
+                        label: `+${fall.commandPoints} PM`,
+                        run: () => {
+                          board.adjustCp(fall.commandPoints);
+                          falls.dismiss(fall.id);
+                        },
+                      }
+                    : undefined
+                }
+                onClose={() => falls.dismiss(fall.id)}
+              >
+                {fall.text}
+              </Toast>
+            ))}
             {notice ? <Toast tone="info">{notice}</Toast> : null}
           </div>
         </header>

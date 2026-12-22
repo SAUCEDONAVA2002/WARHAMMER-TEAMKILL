@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Flag, Minus, Plus } from "lucide-react";
 import type { FactionData, PlayerRecord } from "../../types/game";
+import type { KillTally } from "../../lib/killOp";
 import { BottomSheet, IconButton } from "../hud";
 import type { BoardState } from "./useBoardState";
 import { VP_CATEGORIES } from "./useBoardState";
@@ -65,6 +66,29 @@ function Stepper({
           <Plus aria-hidden="true" className="h-5 w-5" />
         </IconButton>
       </div>
+    </div>
+  );
+}
+
+function KillOpRow({ tally }: { tally: KillTally }) {
+  const points = tally.grade + tally.bonus;
+  const progress =
+    tally.nextAt === null
+      ? `${tally.down} de ${tally.total} bajas`
+      : `${tally.down} de ${tally.total} bajas, siguiente punto con ${tally.nextAt}`;
+  return (
+    <div className="flex items-center justify-between gap-3 py-2.5">
+      <div className="min-w-0">
+        <span className="font-sheet block text-lg font-bold uppercase leading-tight">Bajas</span>
+        <span className="block text-sm leading-snug text-[var(--dim)] tabular-nums">
+          {progress}
+          {tally.bonus > 0 ? ", +1 por ser quien más tiene" : ""}. Se cuenta solo.
+        </span>
+      </div>
+      <span className="flex shrink-0 items-baseline gap-1 pr-[52px]">
+        <ScoreDigits value={points} className="text-3xl text-[var(--accent-text)]" />
+        <span className="text-sm text-[var(--dim)]">PV</span>
+      </span>
     </div>
   );
 }
@@ -153,6 +177,7 @@ interface ScoreSheetProps {
 
 export function ScoreSheet({ open, board, factionsById, onClose, onOpenRival }: ScoreSheetProps) {
   const { room, activePlayers, current, canEdit } = board;
+  const tally = current ? board.kills[current.id] : undefined;
   const teams = (["A", "B"] as const).map((team) => {
     const members = activePlayers.filter((p) => teamOf(p) === team);
     return {
@@ -183,13 +208,13 @@ export function ScoreSheet({ open, board, factionsById, onClose, onOpenRival }: 
               label="Puntos de victoria"
               unit="PV"
               value={current.victoryPoints}
-              canDecrease={current.victoryPoints > 0}
+              canDecrease={current.victoryPoints > current.vpBreakdown.killOp}
               canIncrease={current.victoryPoints < MAX_VP_TOTAL}
               onChange={(delta) => board.setVp(current.victoryPoints + delta)}
               onType={board.setVp}
             />
           ) : (
-            VP_CATEGORIES.map((cat) => (
+            VP_CATEGORIES.filter((cat) => !("automatic" in cat)).map((cat) => (
               <Stepper
                 key={cat.key}
                 label={cat.label}
@@ -204,6 +229,7 @@ export function ScoreSheet({ open, board, factionsById, onClose, onOpenRival }: 
               />
             ))
           )}
+          {tally && tally.total > 0 ? <KillOpRow tally={tally} /> : null}
           <Stepper
             label="Puntos de mando"
             unit="PM"

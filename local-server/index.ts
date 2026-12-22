@@ -1407,6 +1407,7 @@ async function handleApiRequest(
       vpBreakdown?: Partial<VpBreakdown>;
       commandPoints?: number;
       cpDelta?: number;
+      automatic?: boolean;
     }>(req);
 
     const prevBreakdown: VpBreakdown = target.vp_breakdown ?? {
@@ -1429,14 +1430,14 @@ async function handleApiRequest(
       : prevBreakdown;
 
     let nextVp = target.victory_points;
-    if (body.vpBreakdown) {
+    if (body.victoryPoints !== undefined) {
+      nextVp = clamp(body.victoryPoints, 0, 99);
+    } else if (body.vpBreakdown) {
       nextVp =
         nextBreakdown.critOp +
         nextBreakdown.tacOp +
         nextBreakdown.killOp +
         nextBreakdown.primaryOp;
-    } else if (body.victoryPoints !== undefined) {
-      nextVp = clamp(body.victoryPoints, 0, 99);
     } else if (body.vpDelta !== undefined) {
       nextVp = clamp(target.victory_points + body.vpDelta, 0, 99);
     }
@@ -1454,19 +1455,21 @@ async function handleApiRequest(
       commandPoints: target.command_points,
     };
 
-    await db.query(
-      `INSERT INTO public.undo_stack (room_id, player_id, label, table_name, record_id, previous_state)
-       VALUES ($1, $2, $3, 'players', $4, $5::jsonb)`,
-      [
-        room.id,
-        target.id,
-        nextVp !== target.victory_points
-          ? `VP de ${target.display_name}`
-          : `PM de ${target.display_name}`,
-        target.id,
-        JSON.stringify(previousState),
-      ],
-    );
+    if (!body.automatic) {
+      await db.query(
+        `INSERT INTO public.undo_stack (room_id, player_id, label, table_name, record_id, previous_state)
+         VALUES ($1, $2, $3, 'players', $4, $5::jsonb)`,
+        [
+          room.id,
+          target.id,
+          nextVp !== target.victory_points
+            ? `VP de ${target.display_name}`
+            : `PM de ${target.display_name}`,
+          target.id,
+          JSON.stringify(previousState),
+        ],
+      );
+    }
 
     await db.query(
       `UPDATE public.players

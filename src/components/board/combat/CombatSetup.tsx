@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Dices, Eye, Flame, ShieldHalf, Swords, Target } from "lucide-react";
 import { getEffectiveHit, isWounded, parseWeaponRules } from "../../../lib/kt24Rules";
 import type { FactionData, OperativeState } from "../../../types/game";
-import { HudButton, HudChip, IconButton, OrderIcon } from "../../hud";
+import { HudButton, HudChip, IconButton, ORDER_LABEL, OrderIcon } from "../../hud";
 import { isStanding, resolvePortrait, splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
 import { WeaponIcon } from "../icons";
@@ -123,9 +123,6 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
   const rules = parseWeaponRules(selected?.weapon.rules ?? []);
   const owner = ownerId ? board.playersById[ownerId] : undefined;
   const candidates = owner ? board.opsOf(owner.id).filter(isStanding) : [];
-  // La orden se elige al activarse: solo avisa si este agente ya la eligió en esta ronda.
-  const concealedShooter =
-    attacker?.op.activated && attacker.op.orderState === "conceal" && selected?.mode === "shoot" && !rules.silent;
 
   // Al llegar al último paso los dados ya están en el teléfono.
   useEffect(() => {
@@ -304,7 +301,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
         {step === "dice" && attacker && target && selected ? (
           <div className="flex flex-col gap-2">
             <p className="font-sheet text-center text-xl font-bold leading-tight tabular-nums">
-              {selected.weapon.atk} dados a{" "}
+              {selected.weapon.atk} {selected.weapon.atk === 1 ? "dado" : "dados"} a{" "}
               <span className={hurt ? "text-[var(--danger-text)]" : "text-[var(--accent-text)]"}>
                 {getEffectiveHit(selected.weapon.hit, hurt)}+
               </span>
@@ -374,10 +371,18 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 Sobrecalentamiento: se tira 1D6 más y puede dañar a quien dispara.
               </p>
             ) : null}
-            {concealedShooter ? (
+            {flow.concealed === "pending" ? (
               <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--conceal)]">
                 <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
-                Tu agente está Oculto: solo puede disparar armas Silenciosas.
+                Figura Oculto y esta arma no es Silenciosa: para disparar tiene que activarse {ORDER_LABEL.engage}.
+                {flow.engagesOnLaunch ? " Al tirar se cambia su orden." : " Pide a su dueño que cambie la orden."}
+              </p>
+            ) : null}
+            {flow.concealed === "conditional" ? (
+              <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--conceal)]">
+                <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
+                Está Oculto: esta arma solo es Silenciosa con el ardid de posiciones de francotirador, a más de 6" de
+                los enemigos y a 1" o menos de terreno pesado.
               </p>
             ) : null}
             {target.op.orderState === "conceal" && selected.mode === "shoot" ? (
@@ -395,7 +400,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
             ))}
             <TeamRules board={board} attacker={attacker.op} defender={target.op} mode={selected.mode} />
 
-            <HudButton icon={<Swords aria-hidden="true" className="h-5 w-5" />} onClick={onPreviewClash} className="self-center">
+            <HudButton icon={<Swords aria-hidden="true" className="h-5 w-5" />} disabled={!flow.canLaunch} onClick={onPreviewClash} className="self-center">
               Ver el choque
             </HudButton>
           </div>
@@ -404,10 +409,16 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
 
       {step === "dice" ? (
         <div className="combat-cta">
+          {flow.concealed === "blocked" ? (
+            <p role="alert" className="mb-2 flex items-start gap-2 text-[15px] leading-snug text-[var(--conceal)]">
+              <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
+              No puede disparar: está Oculto y esta arma no es Silenciosa. Si su orden es otra, cámbiala en su ficha.
+            </p>
+          ) : null}
           <HudButton
             tone="primary"
             size="lg"
-            disabled={flow.launching || board.busy}
+            disabled={!flow.canLaunch}
             onClick={() => void flow.launch()}
             icon={<Dices aria-hidden="true" className={`h-7 w-7 ${flow.launching ? "fx-tumble" : ""}`} />}
             className="fx-rise w-full"

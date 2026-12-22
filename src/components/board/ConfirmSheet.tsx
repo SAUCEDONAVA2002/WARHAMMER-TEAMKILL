@@ -7,23 +7,25 @@ interface ConfirmSheetProps {
   kind: ConfirmKind | null;
   round: number;
   code: string;
+  /** Quién tiene agentes en pie sin activar. */
+  pending: string | null;
   onCancel: () => void;
   onConfirm: (kind: ConfirmKind) => void;
 }
 
-function copyFor(kind: ConfirmKind, round: number, code: string) {
+function copyFor(kind: ConfirmKind, round: number, code: string, pending: string | null) {
   if (kind === "endRound") {
     return {
       title: `¿Cerrar la ronda ${round}?`,
       body: `Todos los agentes vuelven a estar por jugar, cada jugador recibe sus PM y empieza la estrategia de la ronda ${round + 1}. No se puede deshacer.`,
-      action: `Cerrar ronda ${round}`,
+      action: pending ? "Cerrar igualmente" : `Cerrar ronda ${round}`,
     };
   }
   if (kind === "finish") {
     return {
       title: "¿Finalizar la partida?",
       body: `${round < LAST_ROUND ? `Vais por la ronda ${round} de ${LAST_ROUND}. ` : ""}Se muestra el resultado y queda guardado en el historial.`,
-      action: "Finalizar",
+      action: pending ? "Finalizar igualmente" : "Finalizar",
     };
   }
   return {
@@ -33,8 +35,8 @@ function copyFor(kind: ConfirmKind, round: number, code: string) {
   };
 }
 
-export function ConfirmSheet({ kind, round, code, onCancel, onConfirm }: ConfirmSheetProps) {
-  const copy = kind ? copyFor(kind, round, code) : null;
+export function ConfirmSheet({ kind, round, code, pending, onCancel, onConfirm }: ConfirmSheetProps) {
+  const copy = kind ? copyFor(kind, round, code, pending) : null;
   return (
     <BottomSheet
       open={kind !== null}
@@ -51,6 +53,11 @@ export function ConfirmSheet({ kind, round, code, onCancel, onConfirm }: Confirm
         ) : null
       }
     >
+      {pending && kind !== "leave" ? (
+        <p role="alert" className="mb-3 border-l-4 border-[var(--amber)] bg-[var(--surface-2)] px-3 py-2 text-[17px] font-bold leading-snug">
+          {pending}
+        </p>
+      ) : null}
       <p className="pb-2 text-[17px] leading-relaxed">{copy?.body}</p>
     </BottomSheet>
   );

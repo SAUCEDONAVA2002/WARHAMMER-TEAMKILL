@@ -185,7 +185,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
           <FitText text={combat.weaponName} max={revealed ? 14 : 19} lines={revealed ? 2 : 3} className="font-sheet font-bold uppercase" />
           {revealed ? (
             <p className={`fx-slam font-sheet font-bold uppercase leading-none ${combat.resolvedDamage > 0 ? "text-[var(--danger-text)]" : "text-[var(--dim)]"}`}>
-              <span className="block text-[clamp(52px,10dvh,84px)] leading-[0.82] tabular-nums">{combat.resolvedDamage}</span>
+              <span className="block text-[clamp(52px,10dvh,84px)] leading-[0.82] tabular-nums">{combat.resolvedDamage}</span>{" "}
               <span className="mt-1 block text-lg">de daño</span>
             </p>
           ) : (
@@ -263,7 +263,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
             {strikes.length > 0 ? (
               <details className="board-sheet-body border-t border-[var(--border-subtle)]">
                 <summary className="font-sheet flex min-h-11 cursor-pointer list-none items-center text-lg font-bold text-[var(--accent-text)]">
-                  Ver los {strikes.length} golpes en orden
+                  {strikes.length === 1 ? "Ver el golpe" : `Ver los ${strikes.length} golpes en orden`}
                 </summary>
                 <ol className="pb-2 text-[15px]">
                   {strikes.map((s, i) => (

@@ -35,6 +35,8 @@ import {
   keepDice,
   rerollDice,
   rerollSummary,
+  rollInApp,
+  rollInAppSummary,
   settleFight,
   settlePhysical,
   sideContext,
@@ -859,7 +861,7 @@ async function handleApiRequest(
     const body = await readJsonBody<{ decision?: "approved" | "rejected" }>(req);
     const decision = body.decision;
     if (decision !== "approved" && decision !== "rejected") {
-      throw new HttpError(400, "INVALID_DECISION", "Decision invalida.");
+      throw new HttpError(400, "INVALID_DECISION", "Decisión inválida.");
     }
     await execRpcAsUser(
       db,
@@ -946,7 +948,7 @@ async function handleApiRequest(
       [
         room.id,
         player.id,
-        `${displayName} creo la sala ${code}.`,
+        `${displayName} creó la sala ${code}.`,
         JSON.stringify({ code }),
       ],
     );
@@ -1062,8 +1064,8 @@ async function handleApiRequest(
         playerRow.id,
         room.round,
         asSpectator
-          ? `${displayName} entro como espectador.`
-          : `${displayName} se unio a la sala.`,
+          ? `${displayName} entró como espectador.`
+          : `${displayName} se unió a la sala.`,
         JSON.stringify({ isSpectator: asSpectator }),
       ],
     );
@@ -1434,7 +1436,7 @@ async function handleApiRequest(
           room.id,
           body.playerId,
           room.round,
-          `${targetPlayer?.displayName ?? "Jugador"} lanzo iniciativa: ${roll}.`,
+          `${targetPlayer?.displayName ?? "Jugador"} lanzó iniciativa: ${roll}.`,
           JSON.stringify({ roll }),
         ],
       );
@@ -1674,7 +1676,7 @@ async function handleApiRequest(
           op.player_id,
           op.id,
           room.round,
-          `${nextCustomName} curó ${healed} heridas (${remainingAfter}/${op.max_wounds}).`,
+          `${nextCustomName} curó ${healed} ${healed === 1 ? "herida" : "heridas"} (${remainingAfter}/${op.max_wounds}).`,
           JSON.stringify({ healed, damage: nextDamage }),
         ],
       );
@@ -1876,6 +1878,31 @@ async function handleApiRequest(
       );
     });
 
+    const snapshot = await loadRoomSnapshot(db, code);
+    broadcastToRoom(code, { type: "snapshot", snapshot });
+    return jsonRes({ snapshot });
+  }
+
+  const combatAppRollMatch = subPath.match(/^combat\/([^/]+)\/app-roll$/);
+  if (method === "POST" && combatAppRollMatch?.[1]) {
+    const combatId = combatAppRollMatch[1];
+    const body = await readJsonBody<{ playerId?: string }>(req);
+    const actor = await assertActivePlayer(db, room.id, body.playerId);
+    await db.transaction(async (tx) => {
+      const combat = await lockCombat(tx, room.id, combatId, actor.id);
+      await saveCombat(tx, combat.id, rollInApp(combat, await loadCombatContext(tx, room.id, combat)));
+      await tx.query(
+        `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, 'combat', $4, $5::jsonb)`,
+        [
+          room.id,
+          actor.id,
+          room.round,
+          rollInAppSummary(actor.display_name, combat.weaponName),
+          JSON.stringify({ combatId: combat.id }),
+        ],
+      );
+    });
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
     return jsonRes({ snapshot });

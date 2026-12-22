@@ -157,7 +157,7 @@ export function EndScreen({ board, factionsById, onHide, onOpenHistory, onLeave 
                   </span>
                   <span className={`font-sheet text-5xl font-bold leading-none tabular-nums ${won ? "text-[var(--amber)]" : ""}`}>
                     <span data-count={scoreOf(p)}>{scoreOf(p)}</span>
-                    <span className="ml-1 text-base text-[var(--dim)]">PV</span>
+                    <span className="text-base text-[var(--dim)]"> PV</span>
                   </span>
                 </li>
               );

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Minus, Plus, RotateCcw } from "lucide-react";
+import { Dices, Minus, Plus, RotateCcw } from "lucide-react";
 import { lookupWeaponRule } from "../../../data/glossary";
-import { teamCanReroll } from "../../../data/teamRerolls";
+import { teamReroll, teamRerollText, type TeamReroll } from "../../../data/teamRerolls";
 import { COMMAND_REROLL_COST, combatSetup, rollsHot, sideOf } from "../../../lib/combatStages";
 import { defenseCount, getRemainingWounds, parseWeaponRules, type ParsedWeaponRules } from "../../../lib/kt24Rules";
 import type { CombatRollState } from "../../../types/game";
@@ -19,14 +19,12 @@ interface Brief {
   notes: string[];
 }
 
-const TEAM_REROLL = "Repetir: lo que permitan las reglas del equipo.";
-
-function rerollNotes(parsed: ParsedWeaponRules | null, byTeam: boolean): string[] {
+function rerollNotes(parsed: ParsedWeaponRules | null, team: TeamReroll | null): string[] {
   return [
     ...(parsed?.balanced ? ["Equilibrado: repite 1 dado."] : []),
     ...(parsed?.ceaseless ? ["Incesante: repite todos los que quieras de un mismo resultado."] : []),
     ...(parsed?.relentless ? ["Implacable: repite todos los que quieras."] : []),
-    ...(byTeam ? [TEAM_REROLL] : []),
+    ...(team ? [teamRerollText(team)] : []),
   ];
 }
 
@@ -86,8 +84,8 @@ function BriefPanel({ title, brief, rerolls }: { title: string; brief: Brief; re
       <h3 className="font-sheet text-lg font-bold uppercase leading-tight text-[var(--accent-text)]">{title}</h3>
       <div className="mt-1 flex items-end justify-between gap-3">
         <p className="font-sheet shrink-0 font-bold leading-none">
-          <span className="text-[52px] leading-[0.85] tabular-nums">{brief.dice}</span>
-          <span className="ml-1 text-xl uppercase">{brief.dice === 1 ? "dado" : "dados"}</span>
+          <span className="text-[52px] leading-[0.85] tabular-nums">{brief.dice}</span>{" "}
+          <span className="text-xl uppercase">{brief.dice === 1 ? "dado" : "dados"}</span>
         </p>
         <dl className="font-sheet flex gap-4 text-right font-bold leading-none">
           {brief.facts.map(([label, value]) => (
@@ -186,7 +184,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
   const cp = me?.commandPoints ?? 0;
   const teamRerolls = (playerId: string, dice: "attack" | "defense") => {
     const player = board.playersById[playerId];
-    return player ? teamCanReroll(player.factionId, dice) : false;
+    return player ? teamReroll(player.factionId, dice) : null;
   };
 
   // La sala solo aplica el daño al objetivo; el de la réplica lo anota aquí quien atacó, o después con su botón.
@@ -234,6 +232,22 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
       {mySide ? (
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm leading-snug text-[var(--dim)]">
+            ¿No tienes dados a mano? La app tira este ataque y su {isFight ? "réplica" : "defensa"}.
+          </p>
+          <HudButton
+            disabled={board.busy}
+            onClick={() => void board.rollInApp(combat)}
+            icon={<Dices aria-hidden="true" className="h-5 w-5" />}
+            className="shrink-0"
+          >
+            Tirar en la app
+          </HudButton>
+        </div>
+      ) : null}
+
+      {mySide ? (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm leading-snug text-[var(--dim)]">
             {cp >= COMMAND_REROLL_COST
               ? `Repetición de mando: repite 1 dado. Tienes ${cp} PM.`
               : "Repetición de mando: no te quedan PM."}
@@ -257,7 +271,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
         </p>
       ) : null}
 
-      <div className="combat-cta mt-auto flex flex-col gap-2 border-t border-[var(--border)] bg-[var(--bg)]!">
+      <div className="combat-cta static! mt-auto flex flex-col gap-2 border-t border-[var(--border)] bg-[var(--bg)]!">
         {mySide ? (
           <>
             <DamageCounter

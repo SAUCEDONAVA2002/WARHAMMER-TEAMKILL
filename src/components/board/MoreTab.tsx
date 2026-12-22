@@ -133,6 +133,7 @@ export function MoreTab({
   const connection = CONNECTION[connectionState];
   const active = room.activePlayerId ? board.playersById[room.activePlayerId] : undefined;
   const isHost = !isSpectator && (current?.isHost ?? false);
+  const host = board.players.find((p) => p.isHost);
   const { rulesVersion } = snapshot;
   const phaseIndex = PHASES.findIndex((p) => p.id === room.phase);
 
@@ -224,13 +225,21 @@ export function MoreTab({
               </div>
             ) : null}
             <Switch icon={<Volume2 aria-hidden="true" className="h-6 w-6" />} label="Sonido al tocarte" on={soundOn} onChange={onToggleSound} />
-            {canEdit ? (
+            {canEdit && isHost ? (
               <Switch
                 icon={<Dices aria-hidden="true" className="h-6 w-6" />}
                 label="Dados físicos"
                 on={board.physicalDice}
-                onChange={() => void board.setPhysicalDice(!board.physicalDice)}
+                onChange={() => board.setPhysicalDice(!board.physicalDice)}
               />
+            ) : !finished ? (
+              <p className="flex min-h-[54px] items-center gap-3 px-4 py-2">
+                <Dices aria-hidden="true" className="h-6 w-6 shrink-0 text-[var(--accent-text)]" />
+                <span className="font-sheet min-w-0 flex-1 text-xl font-bold leading-tight">Dados físicos</span>{" "}
+                <span className="text-right text-sm leading-snug text-[var(--dim)]">
+                  {board.physicalDice ? "Sí" : "No"}, lo decide {host?.displayName ?? "el anfitrión"}
+                </span>
+              </p>
             ) : null}
             {canEdit && room.round < LAST_ROUND ? (
               <Row icon={<Flag aria-hidden="true" className="h-6 w-6" />} label={`Cerrar la ronda ${room.round}`} onClick={() => onConfirm("endRound")} />
@@ -255,7 +264,7 @@ export function MoreTab({
             <Row
               icon={<ScrollText aria-hidden="true" className="h-6 w-6" />}
               label="Qué ha pasado"
-              detail={`${snapshot.logs.length} apuntes`}
+              detail={`${snapshot.logs.length} ${snapshot.logs.length === 1 ? "apunte" : "apuntes"}`}
               onClick={() => setSheet("log")}
             />
             <Row icon={<BookOpen aria-hidden="true" className="h-6 w-6" />} label="Biblioteca de facciones" onClick={onOpenLibrary} />

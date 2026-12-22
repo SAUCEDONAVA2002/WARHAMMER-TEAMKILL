@@ -7,6 +7,7 @@ import {
   replyDamage,
   rerollDice,
   rerollOffers,
+  rollInApp,
   settleFight,
   settlePhysical,
   sideOf,
@@ -35,8 +36,8 @@ function partial<T extends object>(actual: T, expected: Partial<T>): void {
 
 const side = (change: Partial<SideContext> = {}): SideContext => ({
   commandPoints: 0,
-  teamAttackReroll: false,
-  teamDefenseReroll: false,
+  teamAttackReroll: null,
+  teamDefenseReroll: null,
   woundsRemaining: 12,
   ...change,
 });
@@ -157,6 +158,14 @@ describe("reglas de arma", () => {
     partial(fight(2), { resolvedDamage: 2, attackerDamageTaken: 0 });
   });
 
+  test("no gasta un crítico en bloquear un éxito normal si puede hacerlo con otro normal", () => {
+    const result = resolveFight(
+      { dice: dice([4, 3, 4, 6], 3), rules: [], dmgNormal: 4, dmgCrit: 5, woundsRemaining: 9 },
+      { dice: dice([5, 5, 6, 5], 3, 6, "def"), rules: [], dmgNormal: 3, dmgCrit: 4, woundsRemaining: 14 },
+    );
+    partial(result, { resolvedDamage: 9, attackerDamageTaken: 7 });
+  });
+
   test("Brutal impide bloquear con éxitos normales", () => {
     const result = resolveFight(
       { dice: dice([5, 5]), rules: ["Brutal"], dmgNormal: 3, dmgCrit: 4, woundsRemaining: 10 },
@@ -235,11 +244,37 @@ describe("repetir dados", () => {
     assert.deepEqual(rerollOffers(defending, "defender", context.defender).map((o) => o.rule), ["command"]);
   });
 
+  test("Repetición de mando se puede usar otra vez en la misma tirada, con otro dado", () => {
+    const combat = find(SHOT, PM, (c) => c.attackDice.every((d) => d.value < 6));
+    const once = rerollDice(combat, "attacker", "command", ["atk-0"], PM);
+    const onePm: CombatContext = { ...PM, attacker: side({ commandPoints: 1 }) };
+    assert.equal(rerollDice(once, "attacker", "command", ["atk-1"], onePm).attackDice[1].rerollRule, "command");
+  });
+
   test("sin PM no hay repetición de mando; con la regla del equipo, sí", () => {
-    const context = { attacker: side({ teamAttackReroll: true }), defender: side() };
+    const context = { attacker: side({ teamAttackReroll: "any" }), defender: side() };
     const combat = find(SHOT, context, (c) => c.status === "rolling");
     assert.throws(() => rerollDice(combat, "attacker", "command", ["atk-0"], context), /PM/);
     assert.equal(rerollDice(combat, "attacker", "team", ["atk-0", "atk-1"], context).attackDice[1].rerollRule, "team");
+  });
+
+  test("la regla del equipo respeta su tope aunque se use en varias veces", () => {
+    const single = { attacker: side({ teamAttackReroll: { single: 1, sameResult: 0 } }), defender: side() };
+    const one = find(SHOT, single, (c) => c.attackDice.every((d) => d.value < 6));
+    assert.throws(() => rerollDice(one, "attacker", "team", ["atk-0", "atk-1"], single), /como mucho 1 dado/);
+    assert.equal(rerollDice(one, "attacker", "team", ["atk-0"], single).status, "defense_ready");
+
+    const same = { attacker: side({ teamAttackReroll: { single: 0, sameResult: 1 } }), defender: side() };
+    const pairs = find(SHOT, same, (c) => c.attackDice.map((d) => d.value).join() === "2,2,3,3");
+    assert.throws(() => rerollDice(pairs, "attacker", "team", ["atk-0", "atk-2"], same));
+    const first = rerollDice(pairs, "attacker", "team", ["atk-0"], same);
+    assert.throws(() => rerollDice(first, "attacker", "team", ["atk-2"], same));
+    assert.equal(rerollDice(first, "attacker", "team", ["atk-1"], same).attackDice[1].rerolledFrom, 2);
+
+    const both = { attacker: side({ teamAttackReroll: { single: 1, sameResult: 1 } }), defender: side() };
+    const more = rerollDice(rerollDice(pairs, "attacker", "team", ["atk-2"], both), "attacker", "team", ["atk-0", "atk-1"], both);
+    assert.equal(more.attackDice[3].rerolledFrom, undefined);
+    assert.throws(() => rerollDice(more, "attacker", "team", ["atk-3"], { ...both, attacker: side({ teamAttackReroll: { single: 0, sameResult: 1 } }) }));
   });
 
   test("en cuerpo a cuerpo cada lado decide lo suyo y el daño sale igual en cualquier orden", () => {
@@ -292,6 +327,22 @@ describe("dados físicos", () => {
     assert.equal(combat.attackDice.length, 1);
     assert.deepEqual(combat.attackDice[0].setup?.physical, { attacks: 4, replyAttacks: 3 });
     assert.equal(combat.attackDice[0].setup?.reply?.name, "Puños");
+  });
+
+  test("una tirada física pendiente se puede tirar en la app y da lo mismo que si se hubiera tirado ahí", () => {
+    const spread = { primaryId: "a", doneIds: ["a"] };
+    const starts: CombatStart[] = [
+      FIGHT,
+      { ...SHOT, weaponRules: ["Ráfaga 2\"", "Letal 5+"], inCover: true, obscured: true, stormShield: true, spread },
+    ];
+    for (const start of starts) {
+      const physical = startCombat({ ...start, physical: true }, "x", PM);
+      const rolled = rollInApp(physical, PM);
+      assert.deepEqual(rolled, startCombat(start, "x", PM));
+      assert.deepEqual(rollInApp(physical, PM), rolled);
+      assert.throws(() => rollInApp(rolled, PM));
+      assert.throws(() => rollInApp({ ...physical, status: "resolved" }, PM));
+    }
   });
 
   test("el daño escrito no pasa de las heridas de cada uno", () => {

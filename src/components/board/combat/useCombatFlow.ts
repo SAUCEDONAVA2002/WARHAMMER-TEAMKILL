@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { concealedShot } from "../../../data/combatRules";
 import { combatSetup, isDiscarded, replyDamage } from "../../../lib/combatStages";
 import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
 import type { CombatMode, CombatRollState, CombatSpread, OperativeState, WeaponProfile } from "../../../types/game";
@@ -91,6 +92,14 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   const selected =
     choices.find((c) => c.weapon.id === choice?.weaponId && c.mode === choice.mode) ?? null;
 
+  const concealed =
+    attacker && selected?.mode === "shoot"
+      ? concealedShot(board.playersById[attacker.op.playerId]?.factionId ?? "", attacker.op, selected.weapon)
+      : "clear";
+  /** Disparar obliga a activarse En guardia: al lanzar se corrige la orden que quedó de antes. */
+  const engagesOnLaunch = concealed === "pending" && attacker?.op.playerId === board.current?.id;
+  const canLaunch = !launching && !board.busy && concealed !== "blocked";
+
   const defenderMelee = target?.template.weapons.filter((w) => w.kind === "melee") ?? [];
   const defenderWeapons = defenderMelee.length > 0 ? defenderMelee : [FALLBACK_MELEE_WEAPON];
   const defenderWeapon =
@@ -143,11 +152,14 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     setStep("target");
   };
 
+  const inLaunch = useRef(false);
   const launch = async () => {
-    if (!attacker || !target || !selected) return;
+    if (!attacker || !target || !selected || !canLaunch || live || inLaunch.current) return;
+    inLaunch.current = true;
     const base = { attacker, defender: target, weapon: selected.weapon, physical: board.physicalDice };
     const { blast, torrent } = parseWeaponRules(selected.weapon.rules);
     const spread = blast > 0 || torrent > 0 ? { primaryId: target.op.id, doneIds: [target.op.id] } : undefined;
+    if (engagesOnLaunch) board.setOrder(attacker.op, "engage");
     setLaunching(true);
     try {
       await board.createCombat(
@@ -158,6 +170,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     } catch (err: unknown) {
       onError(actionErrorText(err, "No se lanzaron los dados. Revisa la conexión y repítelo."));
     } finally {
+      inLaunch.current = false;
       setLaunching(false);
     }
   };
@@ -258,6 +271,9 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     openWith,
     launch,
     launching,
+    canLaunch,
+    concealed,
+    engagesOnLaunch,
     spreadTo,
     endSpread: () => setOutcome((prev) => (prev ? { ...prev, spread: null } : prev)),
     live,

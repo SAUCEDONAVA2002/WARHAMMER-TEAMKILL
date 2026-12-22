@@ -4,7 +4,7 @@ import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
 import { BottomSheet, HudButton, IconButton } from "../hud";
 import { leadPortrait } from "./entryData";
 import { InitiativeDie } from "./InitiativeDie";
-import { getActivePlayers, type InitiativeState } from "./initiativeState";
+import { getActivePlayers, rollProgress, skipOffer, type InitiativeState } from "./initiativeState";
 import { createInitiativeShow, type InitiativeShow } from "./initiativeShow";
 import { LeaveSheet } from "./LeaveSheet";
 import { ActionBar, buzz, ErrorNote, FitText, Letters, Portrait, TeamDie, WaitingDots } from "./pieces";
@@ -12,7 +12,7 @@ import { bandStyle, Seams } from "./stage";
 import { prefersStillness } from "./stageFx";
 
 const TOTAL_ROUNDS = 4;
-/** Si el anfitrión no está, los demás también pueden destrabar la ronda pasado este tiempo. */
+/** Pasado este tiempo sin que nadie tire ni elija, cualquiera puede destrabar la ronda. */
 const UNBLOCK_AFTER_MS = 20_000;
 
 interface InitiativeScreenProps {
@@ -46,7 +46,7 @@ export function InitiativeScreen({
 }: InitiativeScreenProps) {
   const [landed, setLanded] = useState<ReadonlySet<string>>(new Set());
   const [sheet, setSheet] = useState<"leave" | "skip" | null>(null);
-  const [waitedLong, setWaitedLong] = useState(false);
+  const [stuckAt, setStuckAt] = useState<string | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const show = useRef<InitiativeShow | null>(null);
@@ -66,7 +66,8 @@ export function InitiativeScreen({
   const pending = contenders.filter((p) => !state.rolls[p.id]);
   const iMustRoll = Boolean(me && !state.rolls[me.id]) && (!showingTie || tieRevealed);
   const starter = contenders.find((p) => p.id === state.starterId);
-  const canSkip = Boolean(me) && (Boolean(me?.isHost) || waitedLong);
+  const progress = rollProgress(state);
+  const skip = me ? skipOffer(state, me.isHost, stuckAt === progress) : null;
 
   const handleLanded = useCallback((key: string, playerId: string) => {
     buzz(18);
@@ -101,9 +102,9 @@ export function InitiativeScreen({
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setWaitedLong(true), UNBLOCK_AFTER_MS);
+    const timer = window.setTimeout(() => setStuckAt(progress), UNBLOCK_AFTER_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [progress]);
 
   const iWon = winner?.id === currentPlayerId;
   useEffect(() => {
@@ -280,20 +281,20 @@ export function InitiativeScreen({
           <HudButton className="w-full" onClick={onWatchBoard}>
             Ver el tablero
           </HudButton>
-        ) : canSkip && !iWon ? (
+        ) : skip && !iWon ? (
           <button
             type="button"
             disabled={busy !== null}
             onClick={() => setSheet("skip")}
             className="hud-press mx-auto block min-h-[44px] px-3 text-[15px] font-semibold text-[var(--dim)] underline underline-offset-4"
           >
-            Elegir sin tirar
+            {skip === "skip" ? "Elegir sin tirar" : "Seguir sin esperar"}
           </button>
         ) : null}
       </ActionBar>
 
       <BottomSheet
-        open={sheet === "skip"}
+        open={sheet === "skip" && skip !== null}
         onClose={() => setSheet(null)}
         title={`¿Quién empieza la ronda ${room.round}?`}
       >

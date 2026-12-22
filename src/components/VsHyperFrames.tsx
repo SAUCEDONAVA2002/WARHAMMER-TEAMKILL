@@ -38,6 +38,8 @@ export interface VsHyperFramesProps {
   exit?: VsExit;
   /** Abre las franjas y deja pasar los toques a la pantalla siguiente. */
   closing?: boolean;
+  /** Cierra sin seguir adelante. */
+  onBack?: () => void;
   onContinue: () => void;
 }
 
@@ -129,6 +131,7 @@ export function VsHyperFrames({
   clashAgents = null,
   exit,
   closing = false,
+  onBack,
   onContinue,
 }: VsHyperFramesProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -255,6 +258,11 @@ export function VsHyperFrames({
           {exit ? (
             <IconButton label="Salir" className="h-auto! w-14! shrink-0" onClick={() => setLeaving(true)}>
               <LogOut aria-hidden="true" className="h-5 w-5 -scale-x-100" />
+            </IconButton>
+          ) : null}
+          {onBack ? (
+            <IconButton label="Volver sin tirar" className="h-auto! w-14! shrink-0" onClick={onBack}>
+              <ArrowLeft aria-hidden="true" className="h-5 w-5" />
             </IconButton>
           ) : null}
           {canContinue ? (

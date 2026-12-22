@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Dices } from "lucide-react";
+import { teamRerollText } from "../../../data/teamRerolls";
 import {
   canRerollDie,
   COMMAND_REROLL_COST,
+  offerFits,
   rerollOffers,
   sideContext,
   type CombatSide,
@@ -22,6 +24,7 @@ const RULE_LABEL: Record<RerollRule, string> = {
 };
 
 function hintFor(offer: RerollOffer): string {
+  if (offer.team) return teamRerollText(offer.team);
   if (offer.limit === 1) return "Toca el dado que quieras repetir.";
   if (offer.sameValue) return "Toca un dado: se eligen todos los que sacaron lo mismo.";
   return "Toca los dados que quieras repetir.";
@@ -43,16 +46,19 @@ export function useReroll(board: BoardState, combat: CombatRollState, side: Comb
 
   const toggle = (die: DiceDieResult) => {
     if (!offer) return;
-    const next = new Set(selected);
-    if (next.has(die.id)) next.delete(die.id);
-    else if (offer.limit === 1) return setPicked(new Set([die.id]));
-    else if (offer.sameValue && !dice.some((d) => next.has(d.id) && d.value === die.value)) {
-      return setPicked(new Set(dice.filter((d) => canRerollDie(d) && d.value === die.value).map((d) => d.id)));
-    } else next.add(die.id);
-    setPicked(next);
+    const fits = (list: DiceDieResult[]) => offerFits(offer, dice, list);
+    const chosen = dice.filter((d) => selected.has(d.id));
+    const alike = dice.filter((d) => canRerollDie(d) && d.value === die.value);
+    let next = [...chosen, die];
+    if (selected.has(die.id)) next = chosen.filter((d) => d.id !== die.id);
+    else if (offer.sameValue && !chosen.some((d) => d.value === die.value)) next = fits(alike) ? alike : [die];
+    else if (!fits(next)) next = [die];
+    setPicked(new Set(next.map((d) => d.id)));
   };
 
-  const pick: DicePick | undefined = offer ? { selected, canPick: canRerollDie, onToggle: toggle } : undefined;
+  const pick: DicePick | undefined = offer
+    ? { selected, canPick: (die) => offerFits(offer, dice, [die]), onToggle: toggle }
+    : undefined;
 
   return {
     offers,

@@ -1,3 +1,6 @@
+import { parseWeaponRules } from "../lib/kt24Rules";
+import type { OperativeState, WeaponProfile } from "../types/game";
+
 export type CombatRole = "attack" | "defend" | "any";
 export type CombatKind = "shoot" | "fight";
 
@@ -220,6 +223,23 @@ const COUNTERACT_ANY_ORDER: Readonly<Record<string, readonly string[] | "all">> 
 export function counteractsWithAnyOrder(factionId: string, templateId: string): boolean {
   const who = COUNTERACT_ANY_ORDER[factionId];
   return who === "all" || (who?.includes(templateId) ?? false);
+}
+
+/** "Posiciones de francotirador" (Ratlings) vuelve Silencioso el perfil estático de sus rifles según dónde estén. */
+const SILENT_BY_POSITION: Readonly<Record<string, RegExp>> = { ratlings: /^Rifle .*\(estático\)$/ };
+
+/**
+ * Con orden Oculto solo se dispara un arma Silenciosa. La orden se elige al activarse: si el agente aún
+ * no jugó esta ronda, la que figura puede ser la de la ronda anterior y no impide disparar.
+ */
+export function concealedShot(
+  factionId: string,
+  shooter: Pick<OperativeState, "activated" | "orderState">,
+  weapon: Pick<WeaponProfile, "name" | "rules">,
+): "clear" | "pending" | "conditional" | "blocked" {
+  if (shooter.orderState !== "conceal" || parseWeaponRules(weapon.rules).silent) return "clear";
+  if (!shooter.activated) return "pending";
+  return SILENT_BY_POSITION[factionId]?.test(weapon.name) ? "conditional" : "blocked";
 }
 
 export function combatRulesFor({

@@ -111,7 +111,10 @@ export function WaitingRoom({
             <p className="mt-0.5 text-[13px] leading-tight text-[var(--dim)]">
               {FORMAT_LABEL[room.teamFormat]}, {MODE_LABEL[room.mode].toLowerCase()}
               <span className="max-md:portrait:hidden">, </span>
-              <span className="max-md:portrait:block">{VP_LABEL[room.vpMode]}</span>
+              <span className="max-md:portrait:block">
+                {VP_LABEL[room.vpMode]}
+                {snapshot.physicalDice ? ", dados físicos" : ""}
+              </span>
             </p>
           </div>
           <IconButton label="Biblioteca de facciones" onClick={onOpenLibrary}>

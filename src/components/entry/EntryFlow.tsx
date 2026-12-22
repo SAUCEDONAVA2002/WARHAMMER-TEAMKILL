@@ -67,6 +67,7 @@ export function EntryFlow({
     mode: "complete",
     teamFormat: "duel",
     vpMode: "detailed",
+    physicalDice: false,
   });
   const [code, setCode] = useState(() => extractRoomCode(initialRoomCode));
   const [spectator, setSpectator] = useState(false);

@@ -14,6 +14,7 @@ import type {
   RoomSnapshot,
   VpBreakdown,
 } from "../../types/game";
+import { diceModeEntry } from "../../lib/diceMode";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 import { resolveMeleeFromDice } from "./combat/meleeResolution";
@@ -381,6 +382,9 @@ export function useBoardState({
     setPhase: (phase: typeof room.phase) => {
       if (canEdit && phase !== room.phase) void updateRoom({ phase });
     },
+    physicalDice: snapshot.physicalDice === true,
+    setPhysicalDice: (physical: boolean) =>
+      run(() => backend.logAction(room.code, diceModeEntry(currentPlayerId, physical))),
     advanceRound: () => run(() => backend.advanceRound(room.code, currentPlayerId)),
     finishMatch: () => updateRoom({ status: "finished" }),
     rematch: (skipVs: boolean) => run(() => backend.rematchRoom(room.code, currentPlayerId, { skipVs })),

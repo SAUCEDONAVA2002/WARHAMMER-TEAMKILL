@@ -250,6 +250,8 @@ export interface RoomSnapshot {
   lastUndo: UndoEntry | null;
   rulesVersion: RulesVersionRecord;
   map?: RoomMapRecord | null;
+  /** Los dados se tiran en la mesa y la app solo dice qué tirar. */
+  physicalDice?: boolean;
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

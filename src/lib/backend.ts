@@ -1155,6 +1155,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     rulesRes,
     pendingRes,
     mapRes,
+    diceRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1205,6 +1206,14 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .not("payload->map", "is", null)
       .order("created_at", { ascending: false })
       .limit(1),
+    sb
+      .from("action_logs")
+      .select("payload")
+      .eq("room_id", roomRow.id)
+      .eq("kind", "system")
+      .not("payload->physicalDice", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(1),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1214,6 +1223,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (undoRes.error) throw mapSupabaseError(undoRes.error);
   if (rulesRes.error) throw mapSupabaseError(rulesRes.error);
   if (mapRes.error) throw mapSupabaseError(mapRes.error);
+  if (diceRes.error) throw mapSupabaseError(diceRes.error);
 
   const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
@@ -1244,6 +1254,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     lastUndo: undoRes.data[0] ? mapUndoRow(undoRes.data[0]) : null,
     rulesVersion,
     map: isMapRecord(map) ? map : null,
+    physicalDice: diceRes.data[0]?.payload.physicalDice === true,
   };
 }
 

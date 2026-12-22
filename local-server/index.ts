@@ -625,7 +625,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -654,6 +654,12 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 1`,
         [roomRow.id],
       ),
+      db.query<{ physical: unknown }>(
+        `SELECT payload->'physicalDice' AS physical FROM public.action_logs
+         WHERE room_id = $1 AND kind = 'system' AND payload->'physicalDice' IS NOT NULL
+         ORDER BY created_at DESC LIMIT 1`,
+        [roomRow.id],
+      ),
     ]);
   const map = mapRes.rows[0]?.map;
 
@@ -666,6 +672,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     lastUndo: undoRes.rows[0] ? mapUndo(undoRes.rows[0]) : null,
     rulesVersion,
     map: isMapRecord(map) ? map : null,
+    physicalDice: diceRes.rows[0]?.physical === true,
   };
 }
 

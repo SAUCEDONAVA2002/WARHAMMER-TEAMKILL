@@ -13,6 +13,7 @@ import {
   NAME_MAX_LENGTH,
   TEAM_COLORS,
   VP_LABEL,
+  DICE_LABEL,
   type MatchSettings,
 } from "./entryData";
 import { FitText, Portrait, StepTitle, TeamDie } from "./pieces";
@@ -104,6 +105,15 @@ function MatchSettingsSheet({
           options={[
             { id: "detailed", title: "Por operación", desc: "Crítica, táctica, bajas y principal" },
             { id: "simple", title: "Simples", desc: "Un contador que sube y baja" },
+          ]}
+        />
+        <ChoiceGroup
+          legend="Dados"
+          value={settings.physicalDice ? "physical" : "app"}
+          onChange={(dice) => onChange({ ...settings, physicalDice: dice === "physical" })}
+          options={[
+            { id: "app", title: DICE_LABEL.app, desc: "La app tira y calcula el daño" },
+            { id: "physical", title: DICE_LABEL.physical, desc: "Tiras en la mesa y apuntas el daño" },
           ]}
         />
       </div>
@@ -378,7 +388,7 @@ export function ProfileStep({
               index={5}
               icon={<SlidersHorizontal aria-hidden="true" className="h-6 w-6" />}
               title={FORMAT_LABEL[settings.teamFormat]}
-              value={`${MODE_LABEL[settings.mode]}, ${VP_LABEL[settings.vpMode]}`}
+              value={`${MODE_LABEL[settings.mode]}, ${VP_LABEL[settings.vpMode]}${settings.physicalDice ? ", dados físicos" : ""}`}
               onClick={() => setSheet("settings")}
             />
           ) : null}

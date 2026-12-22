@@ -12,6 +12,7 @@ export interface MatchSettings {
   mode: RoomMode;
   teamFormat: TeamFormat;
   vpMode: "simple" | "detailed";
+  physicalDice: boolean;
 }
 
 export interface CreateRoomInput extends PlayerProfileInput, MatchSettings {
@@ -67,6 +68,8 @@ export const VP_LABEL: Record<MatchSettings["vpMode"], string> = {
   detailed: "PV por operación",
   simple: "PV simples",
 };
+
+export const DICE_LABEL = { app: "Dados en la app", physical: "Dados físicos" } as const;
 
 export function colorLabel(hex: string): string {
   return TEAM_COLORS.find((c) => c.hex === hex)?.label ?? "Propio";

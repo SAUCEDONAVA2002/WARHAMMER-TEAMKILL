@@ -23,9 +23,12 @@ export interface ParsedWeaponRules {
   saturate: boolean;
   hot: boolean;
   devastating: number;
+  /** Pulgadas a las que Devastadora también alcanza a otros agentes; 0 si solo hiere al blanco. */
+  devastatingRange: number;
   shock: boolean;
   shield: boolean;
   rending: boolean;
+  punishing: boolean;
   accurate: number;
   balanced: boolean;
   ceaseless: boolean;
@@ -35,77 +38,44 @@ export interface ParsedWeaponRules {
   brutal: boolean;
   silent: boolean;
   heavy: boolean;
+  seek: "full" | "light" | null;
+  limited: number;
+  psychic: boolean;
   blast: number;
   torrent: number;
+  /** Tope de blancos de la Ráfaga gemela; null si no lo tiene. */
+  torrentTargets: number | null;
   range: number | null;
 }
 
-export interface ShootingCombatParams {
-  seed: string;
-  atk: number;
-  hit: number;
+export type RetentionRule = "severe" | "rending" | "punishing";
+
+interface PoolDamage {
   dmgNormal: number;
   dmgCrit: number;
-  save: number;
-  rules: string[];
-  attackerWounded?: boolean;
-  inCover?: boolean;
-  obscured?: boolean;
-  defenderHasStormShield?: boolean;
-  defenderRules?: string[];
-  attackRollsOverride?: number[];
-  defenseRollsOverride?: number[];
-  hotRollOverride?: number;
 }
 
-export interface ShootingCombatResolution {
-  hitThreshold: number;
-  critThreshold: number;
-  saveThreshold: number;
-  piercingApplied: number;
-  dmgNormal: number;
-  dmgCrit: number;
-  inCover: boolean;
-  obscured: boolean;
-  parsedRules: ParsedWeaponRules;
+export interface ShotResolution {
   attackDice: DiceDieResult[];
-  defenseDice: DiceDieResult[];
-  hotRoll: CombatRollState["hotRoll"];
   devastatingDamage: number;
   strikeDamage: number;
   resolvedDamage: number;
-  hasCriticalBanner: "attack" | "defense" | null;
+  hasCriticalBanner: CombatRollState["hasCriticalBanner"];
 }
 
-export interface MeleeCombatantInput {
-  atk: number;
-  hit: number;
-  dmgNormal: number;
-  dmgCrit: number;
+export interface FightSide extends PoolDamage {
+  dice: DiceDieResult[];
   rules: string[];
-  wounded?: boolean;
-  woundsRemaining?: number;
+  woundsRemaining: number;
 }
 
-export interface MeleeCombatParams {
-  seed: string;
-  attacker: MeleeCombatantInput;
-  defender: MeleeCombatantInput;
-  attackRollsOverride?: number[];
-  defenseRollsOverride?: number[];
-}
-
-export interface MeleeCombatResolution {
-  attackerHitThreshold: number;
-  attackerCritThreshold: number;
-  defenderHitThreshold: number;
-  defenderCritThreshold: number;
+export interface FightResolution {
   attackDice: DiceDieResult[];
   defenseDice: DiceDieResult[];
   meleePairs: NonNullable<CombatRollState["meleePairs"]>;
   resolvedDamage: number;
   attackerDamageTaken: number;
-  hasCriticalBanner: "attack" | "defense" | null;
+  hasCriticalBanner: CombatRollState["hasCriticalBanner"];
 }
 
 export function getRemainingWounds(maxWounds: number, damage: number): number {
@@ -205,9 +175,11 @@ export function parseWeaponRules(rules: string[]): ParsedWeaponRules {
     saturate: false,
     hot: false,
     devastating: 0,
+    devastatingRange: 0,
     shock: false,
     shield: false,
     rending: false,
+    punishing: false,
     accurate: 0,
     balanced: false,
     ceaseless: false,
@@ -217,8 +189,12 @@ export function parseWeaponRules(rules: string[]): ParsedWeaponRules {
     brutal: false,
     silent: false,
     heavy: false,
+    seek: null,
+    limited: 0,
+    psychic: false,
     blast: 0,
     torrent: 0,
+    torrentTargets: null,
     range: null,
   };
 
@@ -235,7 +211,7 @@ export function parseWeaponRules(rules: string[]): ParsedWeaponRules {
     }
 
     if (
-      /^(?:penetracion\s+(?:de\s+)?crit(?:ic[oa]s?)?|crit(?:ic[oa]s?)?\s+penetracion|piercing\s+crits?)\b/.test(
+      /^(?:penetracion\s+(?:de\s+)?crit(?:ic[oa]s?)?|crit(?:ic[oa]s?)?\s+(?:de\s+)?penetracion|piercing\s+crits?)\b/.test(
         token,
       )
     ) {
@@ -261,11 +237,10 @@ export function parseWeaponRules(rules: string[]): ParsedWeaponRules {
       continue;
     }
 
-    if (/^(?:devastador(?:a|es|as)?|devastating)\b/.test(token)) {
-      parsed.devastating = Math.max(
-        parsed.devastating,
-        extractTrailingInt(token, 1),
-      );
+    const devastating = token.match(/^(?:(\d+)\s*["”″]\s*)?(?:devastador(?:a|es|as)?|devastating)\b(.*)$/);
+    if (devastating) {
+      parsed.devastating = Math.max(parsed.devastating, extractTrailingInt(devastating[2], 1));
+      parsed.devastatingRange = Math.max(parsed.devastatingRange, extractTrailingInt(devastating[1] ?? "", 0));
       continue;
     }
 
@@ -284,8 +259,13 @@ export function parseWeaponRules(rules: string[]): ParsedWeaponRules {
       continue;
     }
 
-    if (/^(?:certer[oa]|precision|accurate)\b/.test(token)) {
-      parsed.accurate = Math.max(parsed.accurate, extractTrailingInt(token, 1));
+    if (/^(?:castigador(?:a)?|punishing)\b/.test(token)) {
+      parsed.punishing = true;
+      continue;
+    }
+
+    if (/^(?:certer[oa]|precis[oa]|precision|accurate)\b/.test(token)) {
+      parsed.accurate = parsed.accurate > 0 ? 2 : extractTrailingInt(token, 1);
       continue;
     }
 
@@ -329,13 +309,30 @@ export function parseWeaponRules(rules: string[]): ParsedWeaponRules {
       continue;
     }
 
+    if (/^(?:buscar|seek)\b/.test(token)) {
+      if (!/liger[oa]|light/.test(token)) parsed.seek = "full";
+      else parsed.seek ??= "light";
+      continue;
+    }
+
+    if (/^(?:limitad[oa]|limited)\b/.test(token)) {
+      parsed.limited = extractTrailingInt(token, 1);
+      continue;
+    }
+
+    if (/^(?:psiquic[oa]|psychic)\b/.test(token)) {
+      parsed.psychic = true;
+      continue;
+    }
+
     if (/^(?:area|explosion|blast)\b/.test(token)) {
       parsed.blast = Math.max(parsed.blast, extractTrailingInt(token, 2));
       continue;
     }
 
-    if (/^(?:torrente|torrent)\b/.test(token)) {
+    if (/^(?:torrente|rafaga|torrent)\b/.test(token)) {
       parsed.torrent = Math.max(parsed.torrent, extractTrailingInt(token, 1));
+      if (/gemel[oa]|twin/.test(token)) parsed.torrentTargets = 2;
       continue;
     }
 
@@ -385,121 +382,112 @@ export function seededRollD6(seed: string, count: number): number[] {
   return rolls;
 }
 
-function rollAndProcessAttackPool(options: {
+export function createSeed(): string {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Resultado suelto de un dado, antes de retenerlo. El 6 es crítico siempre; el 1 falla siempre. */
+export function readDie(value: number, hit: number, crit: number, obscured = false): Pick<DiceDieResult, "isSuccess" | "isCrit"> {
+  const isCrit = value === 6 || (value !== 1 && value >= crit);
+  return { isSuccess: isCrit || (value !== 1 && value >= hit), isCrit: isCrit && !obscured };
+}
+
+export function rollAttackPool(options: {
   idPrefix: string;
   seed: string;
   atk: number;
-  hitThreshold: number;
-  critThreshold: number;
-  parsed: ParsedWeaponRules;
+  hit: number;
+  crit: number;
+  accurate: number;
   obscured?: boolean;
-  overrideRolls?: number[];
 }): DiceDieResult[] {
-  const {
-    idPrefix,
-    seed,
-    atk,
-    hitThreshold,
-    critThreshold,
-    parsed,
-    obscured = false,
-    overrideRolls,
-  } = options;
+  const { idPrefix, seed, hit, crit, obscured } = options;
+  const atk = Math.max(1, options.atk);
+  const accurate = Math.min(atk, options.accurate);
+  const kept: DiceDieResult[] = Array.from({ length: accurate }, (_, i) => ({
+    id: `${idPrefix}-${i}`,
+    value: hit,
+    isSuccess: true,
+    isCrit: false,
+    cancelledBy: null,
+    autoRetained: true,
+  }));
+  const rolled: DiceDieResult[] = seededRollD6(seed, atk - accurate).map((value, i) => ({
+    id: `${idPrefix}-${accurate + i}`,
+    value,
+    ...readDie(value, hit, crit, obscured),
+    cancelledBy: null,
+  }));
+  return [...kept, ...rolled];
+}
 
-  const accurateCount = Math.min(Math.max(0, atk), Math.max(0, parsed.accurate));
-  const rollCount = Math.max(0, atk - accurateCount);
-
-  const values = overrideRolls
-    ? overrideRolls.slice(0, rollCount)
-    : seededRollD6(seed, rollCount);
-
-  while (values.length < rollCount) {
-    values.push(seededRollD6(`${seed}:pad:${values.length}`, 1)[0]);
+/**
+ * Cierra la tirada de ataque. Oscurecido manda sobre cualquier otra regla: los críticos cuentan como
+ * éxitos normales y se descarta uno. El crítico que da Severo no activa Desgarradora ni Castigadora.
+ */
+export function retainAttack(dice: DiceDieResult[], parsed: ParsedWeaponRules, obscured: boolean): DiceDieResult[] {
+  const kept = dice.map((die) => ({ ...die }));
+  const normal = () => kept.find((die) => die.isSuccess && !die.isCrit && !die.cancelledBy);
+  if (obscured) {
+    const discarded = normal();
+    if (discarded) discarded.cancelledBy = "obscured";
+    return kept;
   }
-
-  // Apply KT24 reroll rules only when not manually overridden
-  if (!overrideRolls && values.length > 0) {
-    const failedIndices = values
-      .map((v, idx) => (v < hitThreshold ? idx : -1))
-      .filter((idx) => idx >= 0);
-
-    if (parsed.relentless && failedIndices.length > 0) {
-      const rerolls = seededRollD6(`${seed}:relentless`, failedIndices.length);
-      failedIndices.forEach((dieIdx, rIdx) => {
-        values[dieIdx] = rerolls[rIdx];
-      });
-    } else if (parsed.ceaseless && failedIndices.length > 0) {
-      const counts = new Map<number, number[]>();
-      for (const idx of failedIndices) {
-        const val = values[idx];
-        const bucket = counts.get(val) ?? [];
-        bucket.push(idx);
-        counts.set(val, bucket);
-      }
-      let bestIndices: number[] = [];
-      let bestFace = 7;
-      for (const [face, idxs] of counts.entries()) {
-        if (
-          idxs.length > bestIndices.length ||
-          (idxs.length === bestIndices.length && face < bestFace)
-        ) {
-          bestIndices = idxs;
-          bestFace = face;
-        }
-      }
-      const rerolls = seededRollD6(`${seed}:ceaseless`, bestIndices.length);
-      bestIndices.forEach((dieIdx, rIdx) => {
-        values[dieIdx] = rerolls[rIdx];
-      });
-    } else if (parsed.balanced && failedIndices.length > 0) {
-      const reroll = seededRollD6(`${seed}:balanced`, 1)[0];
-      values[failedIndices[0]] = reroll;
-    }
+  const upgrade = (rule: RetentionRule) => {
+    const die = normal();
+    if (die) Object.assign(die, { isCrit: true, retainedBy: rule });
+  };
+  if (!kept.some((die) => die.isCrit)) {
+    if (parsed.severe) upgrade("severe");
+    return kept;
   }
-
-  const dice: DiceDieResult[] = [];
-
-  for (let i = 0; i < accurateCount; i += 1) {
-    dice.push({
-      id: `${idPrefix}-${dice.length}`,
-      value: hitThreshold,
-      isSuccess: true,
-      isCrit: false,
-      cancelledBy: null,
-      autoRetained: true,
-    });
+  if (parsed.punishing) {
+    const fail = kept.find((die) => !die.isSuccess);
+    if (fail) Object.assign(fail, { isSuccess: true, retainedBy: "punishing" });
   }
+  if (parsed.rending) upgrade("rending");
+  return kept;
+}
 
-  for (const val of values) {
-    const isCrit = !obscured && val >= critThreshold;
-    const isSuccess = val >= hitThreshold || isCrit;
-    dice.push({
-      id: `${idPrefix}-${dice.length}`,
-      value: val,
-      isSuccess,
-      isCrit,
-      cancelledBy: null,
-    });
-  }
+const retainedCrits = (dice: DiceDieResult[]): number =>
+  dice.filter((die) => die.isCrit && die.cancelledBy !== "obscured").length;
 
-  // Obscured degrades critical successes to normal successes; Severe / Rending
-  // cannot produce retained crits when obscured.
-  if (!obscured) {
-    const hasCrit = dice.some((d) => d.isCrit);
-    if (parsed.severe && !hasCrit) {
-      const firstNormal = dice.find((d) => d.isSuccess && !d.isCrit);
-      if (firstNormal) {
-        firstNormal.isCrit = true;
-      }
-    } else if (parsed.rending && hasCrit) {
-      const firstNormal = dice.find((d) => d.isSuccess && !d.isCrit);
-      if (firstNormal) {
-        firstNormal.isCrit = true;
-      }
-    }
-  }
+/** Dados de defensa que quedan tras Penetración, contando el que la cobertura guarda. */
+export function defenseCount(parsed: ParsedWeaponRules, hasCrit: boolean, stormShield: boolean): number {
+  const piercing = Math.max(parsed.piercing, hasCrit ? parsed.piercingCrits : 0);
+  return Math.max(0, 3 - Math.max(0, piercing - (stormShield ? 1 : 0)));
+}
 
-  return dice;
+export function rollDefensePool(options: {
+  seed: string;
+  attackDice: DiceDieResult[];
+  parsed: ParsedWeaponRules;
+  save: number;
+  inCover: boolean;
+  stormShield: boolean;
+}): DiceDieResult[] {
+  const { seed, attackDice, parsed, save, inCover, stormShield } = options;
+  const count = defenseCount(parsed, retainedCrits(attackDice) > 0, stormShield);
+  const cover: DiceDieResult[] =
+    inCover && !parsed.saturate && count > 0
+      ? [{ id: "def-0", value: save, isSuccess: true, isCrit: false, cancelledBy: null, autoRetained: true }]
+      : [];
+  const rolled: DiceDieResult[] = seededRollD6(seed, count - cover.length).map((value, i) => ({
+    id: `def-${cover.length + i}`,
+    value,
+    ...readDie(value, save, 6),
+    cancelledBy: null,
+  }));
+  return [...cover, ...rolled];
+}
+
+/** Dado aparte: si sale menos que el Impacto del arma, quien la usa sufre el doble de lo que salió. */
+export function rollHot(seed: string, hit: number): NonNullable<CombatRollState["hotRoll"]> {
+  const [dieValue] = seededRollD6(seed, 1);
+  const triggered = dieValue < hit;
+  return { triggered, dieValue, selfDamage: triggered ? dieValue * 2 : 0, threshold: hit };
 }
 
 interface CancellationPlan {
@@ -614,203 +602,70 @@ function solveOptimalDefenseCancellation(
   return best;
 }
 
-export function resolveShootingCombat(
-  params: ShootingCombatParams,
-): ShootingCombatResolution {
-  const parsed = parseWeaponRules(params.rules);
-  const hitThreshold = getEffectiveHit(params.hit, Boolean(params.attackerWounded));
-  const critThreshold = parsed.lethal;
-  const saveThreshold = Math.min(6, Math.max(2, params.save));
-  const inCover = Boolean(params.inCover);
-  const obscured = Boolean(params.obscured);
+export function resolveShot(options: {
+  attackDice: DiceDieResult[];
+  defenseDice: DiceDieResult[];
+  parsed: ParsedWeaponRules;
+  dmgNormal: number;
+  dmgCrit: number;
+}): ShotResolution {
+  const { defenseDice, parsed, dmgNormal, dmgCrit } = options;
+  const attackDice = options.attackDice.map((die) => ({ ...die }));
+  const active = attackDice.filter((die) => die.isSuccess && !die.cancelledBy);
+  const plan = solveOptimalDefenseCancellation(active, defenseDice, dmgNormal, dmgCrit);
 
-  const attackDice = rollAndProcessAttackPool({
-    idPrefix: "atk",
-    seed: `${params.seed}:atk`,
-    atk: params.atk,
-    hitThreshold,
-    critThreshold,
-    parsed,
-    obscured,
-    overrideRolls: params.attackRollsOverride,
-  });
-
-  const retainedCrits = attackDice.filter((d) => d.isCrit).length;
-  const devastatingDamage = retainedCrits * parsed.devastating;
-
-  const basePiercing = Math.max(
-    parsed.piercing,
-    retainedCrits > 0 ? parsed.piercingCrits : 0,
-  );
-  const defenderParsed = params.defenderRules
-    ? parseWeaponRules(params.defenderRules)
-    : null;
-  const hasStormShield =
-    Boolean(params.defenderHasStormShield) || Boolean(defenderParsed?.shield);
-  const stormShieldReduction = hasStormShield ? 1 : 0;
-  const piercingApplied = Math.max(0, basePiercing - stormShieldReduction);
-
-  const defensePoolSize = Math.max(0, 3 - piercingApplied);
-  const autoCoverCount = inCover && !parsed.saturate && defensePoolSize > 0 ? 1 : 0;
-  const defenseRollCount = Math.max(0, defensePoolSize - autoCoverCount);
-
-  const defenseRolls = params.defenseRollsOverride
-    ? params.defenseRollsOverride.slice(0, defenseRollCount)
-    : seededRollD6(`${params.seed}:def`, defenseRollCount);
-
-  while (defenseRolls.length < defenseRollCount) {
-    defenseRolls.push(
-      seededRollD6(`${params.seed}:def:pad:${defenseRolls.length}`, 1)[0],
-    );
+  let defenseCritUsed = false;
+  for (const { attackIndex, defenseIndices } of plan.assignments) {
+    const blockers = defenseIndices.map((index) => defenseDice[index]);
+    active[attackIndex].cancelledBy = blockers.map((die) => die.id).join(",");
+    if (blockers.some((die) => die.isCrit)) defenseCritUsed = true;
   }
 
-  const defenseDice: DiceDieResult[] = [];
-  if (autoCoverCount === 1) {
-    defenseDice.push({
-      id: "def-0",
-      value: saveThreshold,
-      isSuccess: true,
-      isCrit: false,
-      cancelledBy: null,
-      autoRetained: true,
-    });
-  }
-
-  for (const val of defenseRolls) {
-    const isCrit = val === 6;
-    const isSuccess = val >= saveThreshold || isCrit;
-    defenseDice.push({
-      id: `def-${defenseDice.length}`,
-      value: val,
-      isSuccess,
-      isCrit,
-      cancelledBy: null,
-    });
-  }
-
-  const plan = solveOptimalDefenseCancellation(
-    attackDice,
-    defenseDice,
-    params.dmgNormal,
-    params.dmgCrit,
-  );
-
-  for (const pair of plan.assignments) {
-    const defIds = pair.defenseIndices.map((idx) => defenseDice[idx].id);
-    attackDice[pair.attackIndex].cancelledBy = defIds.join(",");
-  }
-
-  let strikeDamage = 0;
-  for (const die of attackDice) {
-    if (!die.isSuccess || die.cancelledBy) continue;
-    strikeDamage += die.isCrit ? params.dmgCrit : params.dmgNormal;
-  }
-
-  const resolvedDamage = devastatingDamage + strikeDamage;
-
-  let hotRoll: CombatRollState["hotRoll"] = null;
-  if (parsed.hot) {
-    const hotDie =
-      params.hotRollOverride ?? seededRollD6(`${params.seed}:hot`, 1)[0];
-    const triggered = hotDie < hitThreshold;
-    hotRoll = {
-      triggered,
-      dieValue: hotDie,
-      selfDamage: triggered ? 2 * hotDie : 0,
-      threshold: hitThreshold,
-    };
-  }
-
-  const hasUncancelledAttackCrit = attackDice.some(
-    (d) => d.isCrit && !d.cancelledBy,
-  );
-  const hasDefenseCritCancel = attackDice.some((d) => {
-    if (!d.cancelledBy) return false;
-    return d.cancelledBy.split(",").some((defId) => {
-      const defDie = defenseDice.find((dd) => dd.id === defId);
-      return Boolean(defDie?.isCrit);
-    });
-  });
-
-  let hasCriticalBanner: "attack" | "defense" | null = null;
-  if (hasDefenseCritCancel && !hasUncancelledAttackCrit) {
-    hasCriticalBanner = "defense";
-  } else if (hasUncancelledAttackCrit) {
-    hasCriticalBanner = "attack";
-  } else if (hasDefenseCritCancel) {
-    hasCriticalBanner = "defense";
-  }
+  const strikes = active.filter((die) => !die.cancelledBy);
+  const strikeDamage = strikes.reduce((sum, die) => sum + (die.isCrit ? dmgCrit : dmgNormal), 0);
+  const devastatingDamage = retainedCrits(attackDice) * parsed.devastating;
 
   return {
-    hitThreshold,
-    critThreshold,
-    saveThreshold,
-    piercingApplied,
-    dmgNormal: params.dmgNormal,
-    dmgCrit: params.dmgCrit,
-    inCover,
-    obscured,
-    parsedRules: parsed,
     attackDice,
-    defenseDice,
-    hotRoll,
     devastatingDamage,
     strikeDamage,
-    resolvedDamage,
-    hasCriticalBanner,
+    resolvedDamage: devastatingDamage + strikeDamage,
+    hasCriticalBanner: strikes.some((die) => die.isCrit) ? "attack" : defenseCritUsed ? "defense" : null,
   };
 }
 
-export function resolveMeleeCombat(
-  params: MeleeCombatParams,
-): MeleeCombatResolution {
-  const atkParsed = parseWeaponRules(params.attacker.rules);
-  const defParsed = parseWeaponRules(params.defender.rules);
-
-  const attackerHitThreshold = getEffectiveHit(
-    params.attacker.hit,
-    Boolean(params.attacker.wounded),
-  );
-  const attackerCritThreshold = atkParsed.lethal;
-  const defenderHitThreshold = getEffectiveHit(
-    params.defender.hit,
-    Boolean(params.defender.wounded),
-  );
-  const defenderCritThreshold = defParsed.lethal;
-
-  const attackDice = rollAndProcessAttackPool({
-    idPrefix: "matk",
-    seed: `${params.seed}:melee-atk`,
-    atk: params.attacker.atk,
-    hitThreshold: attackerHitThreshold,
-    critThreshold: attackerCritThreshold,
-    parsed: atkParsed,
-    overrideRolls: params.attackRollsOverride,
-  });
-
-  const defenseDice = rollAndProcessAttackPool({
-    idPrefix: "mdef",
-    seed: `${params.seed}:melee-def`,
-    atk: params.defender.atk,
-    hitThreshold: defenderHitThreshold,
-    critThreshold: defenderCritThreshold,
-    parsed: defParsed,
-    overrideRolls: params.defenseRollsOverride,
-  });
+/** Reparte golpes y bloqueos con los dados ya retenidos por los dos lados. */
+export function resolveFight(attacker: FightSide, defender: FightSide): FightResolution {
+  const atkParsed = parseWeaponRules(attacker.rules);
+  const defParsed = parseWeaponRules(defender.rules);
+  const attackDice = attacker.dice.map((die) => ({ ...die }));
+  const defenseDice = defender.dice.map((die) => ({ ...die }));
 
   const atkPool = attackDice.filter((d) => d.isSuccess);
   const defPool = defenseDice.filter((d) => d.isSuccess);
   const consumedIds = new Set<string>();
   const meleePairs: NonNullable<CombatRollState["meleePairs"]> = [];
 
-  let defenderHp = params.defender.woundsRemaining ?? Number.MAX_SAFE_INTEGER;
-  let attackerHp = params.attacker.woundsRemaining ?? Number.MAX_SAFE_INTEGER;
+  let defenderHp = defender.woundsRemaining;
+  let attackerHp = attacker.woundsRemaining;
   let resolvedDamage = 0;
   let attackerDamageTaken = 0;
   let atkShockUsed = false;
   let defShockUsed = false;
   let defenderCritBlocked = false;
   let attackerCritStruck = false;
+
+  // Devastadora hiere al retener cada crítico, antes del primer golpe, y el dado sigue contando.
+  for (const die of atkPool.filter((d) => d.isCrit && atkParsed.devastating > 0)) {
+    meleePairs.push({ actor: "attacker", action: "devastate", dieId: die.id, damageDealt: atkParsed.devastating });
+    resolvedDamage += atkParsed.devastating;
+    defenderHp -= atkParsed.devastating;
+  }
+  for (const die of defPool.filter((d) => d.isCrit && defParsed.devastating > 0)) {
+    meleePairs.push({ actor: "defender", action: "devastate", dieId: die.id, damageDealt: defParsed.devastating });
+    attackerDamageTaken += defParsed.devastating;
+    attackerHp -= defParsed.devastating;
+  }
 
   const getUnresolved = (pool: DiceDieResult[]): DiceDieResult[] =>
     pool.filter((d) => !consumedIds.has(d.id));
@@ -840,17 +695,17 @@ export function resolveMeleeCombat(
     const myParsed = isAttackerTurn ? atkParsed : defParsed;
     const oppParsed = isAttackerTurn ? defParsed : atkParsed;
     const myDmgNorm = isAttackerTurn
-      ? params.attacker.dmgNormal
-      : params.defender.dmgNormal;
+      ? attacker.dmgNormal
+      : defender.dmgNormal;
     const myDmgCrit = isAttackerTurn
-      ? params.attacker.dmgCrit
-      : params.defender.dmgCrit;
+      ? attacker.dmgCrit
+      : defender.dmgCrit;
     const oppDmgNorm = isAttackerTurn
-      ? params.defender.dmgNormal
-      : params.attacker.dmgNormal;
+      ? defender.dmgNormal
+      : attacker.dmgNormal;
     const oppDmgCrit = isAttackerTurn
-      ? params.defender.dmgCrit
-      : params.attacker.dmgCrit;
+      ? defender.dmgCrit
+      : attacker.dmgCrit;
     const myHp = isAttackerTurn ? attackerHp : defenderHp;
     const oppHp = isAttackerTurn ? defenderHp : attackerHp;
 
@@ -1006,10 +861,6 @@ export function resolveMeleeCombat(
   }
 
   return {
-    attackerHitThreshold,
-    attackerCritThreshold,
-    defenderHitThreshold,
-    defenderCritThreshold,
     attackDice,
     defenseDice,
     meleePairs,

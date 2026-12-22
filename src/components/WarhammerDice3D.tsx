@@ -1182,7 +1182,9 @@ export function WarhammerDice3D({
         }
         return true;
       };
-      let dist = bare ? 3 : mode === "initiative" ? 7.4 : 7.8;
+      // Uno o dos dados sueltos llenarían el encuadre y se cortarían al caer.
+      const closest = mode === "combat" ? 5 : 3;
+      let dist = bare ? closest : mode === "initiative" ? 7.4 : 7.8;
       while (dist < 40 && !fits(dist)) dist += 0.3;
       fits(dist);
     };

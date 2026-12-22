@@ -22,6 +22,7 @@ import {
   TAB_ORDER,
   type BoardTab,
 } from "./board/boardUtils";
+import { CombatStage } from "./board/combat/CombatStage";
 import { useCombatFlow } from "./board/combat/useCombatFlow";
 import { CombatTab } from "./board/CombatTab";
 import { ConfirmSheet, type ConfirmKind } from "./board/ConfirmSheet";
@@ -92,7 +93,7 @@ export function TacticalBoard({
   const [localError, setLocalError] = useState<string | null>(null);
   const [seenCombatId, setSeenCombatId] = useState<string | null>(null);
 
-  const flow = useCombatFlow(board, setLocalError);
+  const flow = useCombatFlow(board, setLocalError, setNotice);
   const moment = useBoardMoments(board, soundOn);
   const falls = useFallNotices(board);
   const scrollRef = useRef<HTMLElement>(null);
@@ -101,7 +102,7 @@ export function TacticalBoard({
   const finished = room.status === "finished";
   const showResult = finished && !resultHidden;
   const rival = rivals.find((p) => p.id === rivalId) ?? rivals[0] ?? null;
-  const combatHint = flow.live && tab !== "combat" ? flow.live : null;
+  const combatHint = flow.live && !flow.stageOpen ? flow.live : null;
 
   useEffect(() => setCallEndTurn(false), [room.activePlayerId, room.round]);
   useEffect(() => {
@@ -265,7 +266,7 @@ export function TacticalBoard({
               </Toast>
             ) : null}
             {combatHint && combatHint.id !== seenCombatId ? (
-              <Toast tone="combat" action={{ label: "Ver dados", run: () => goTo("combat") }}>
+              <Toast tone="combat" action={{ label: "Ver dados", run: flow.openStage }}>
                 {combatHint.defenderPlayerId === currentPlayerId ? "Te atacan con " : "Ataque en curso con "}
                 {combatHint.weaponName}
               </Toast>
@@ -339,7 +340,6 @@ export function TacticalBoard({
                 board={board}
                 flow={flow}
                 factionsById={factionsById}
-                onMarkPlayed={(op) => setOrderFor(op.id)}
                 onPreviewClash={previewClash}
               />
             ) : null}
@@ -444,6 +444,9 @@ export function TacticalBoard({
         <OrderSheet op={orderOp} onClose={() => setOrderFor(null)} onPick={pickOrder} />
       </div>
 
+      {flow.stageOpen && !showResult ? (
+        <CombatStage board={board} flow={flow} onMarkPlayed={(op) => setOrderFor(op.id)} />
+      ) : null}
       <MomentLayer moment={moment} />
       {showResult ? (
         <EndScreen

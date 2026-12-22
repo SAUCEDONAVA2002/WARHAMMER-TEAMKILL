@@ -55,9 +55,11 @@ interface PlanViewInput {
   surface: RefObject<SVGSVGElement | null>;
   board: { width: number; height: number };
   onTap: (p: Point, scale: number) => void;
+  /** A pantalla completa no hay página que mover: la rueda amplía sin Ctrl. */
+  isFull: boolean;
 }
 
-export function usePlanView({ container, surface, board, onTap }: PlanViewInput) {
+export function usePlanView({ container, surface, board, onTap, isFull }: PlanViewInput) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [view, setView] = useState<View>(HOME);
   const [chosenTurn, setChosenTurn] = useState<number | null>(null);
@@ -250,12 +252,27 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
     const element = surface.current;
     if (!element) return;
     const holdPage = (event: TouchEvent) => {
-      if (event.cancelable && (event.touches.length > 1 || isZoomed)) event.preventDefault();
+      if (event.cancelable && (event.touches.length > 1 || isZoomed || isFull)) event.preventDefault();
     };
     const pinchWheel = (event: WheelEvent) => {
-      if (!event.ctrlKey) return;
+      if (!event.ctrlKey && !isFull) return;
       event.preventDefault();
-      setView((latest) => clampView({ ...latest, zoom: latest.zoom * Math.exp(-event.deltaY / 200) }));
+      cancelAnimationFrame(glide.current);
+      const box = element.getBoundingClientRect();
+      const offset = rotateQuarter(
+        {
+          x: event.clientX - box.left - RULER_PX - plotWidth / 2,
+          y: event.clientY - box.top - RULER_PX - plotHeight / 2,
+        },
+        -turn,
+      );
+      const speed = event.ctrlKey ? 200 : 600;
+      // El punto bajo el cursor se queda donde está.
+      setView((latest) => {
+        const zoom = Math.min(MAX_ZOOM, Math.max(1, latest.zoom * Math.exp(-event.deltaY / speed)));
+        const shift = 1 / (fit * latest.zoom) - 1 / (fit * zoom);
+        return clampView({ x: latest.x + offset.x * shift, y: latest.y + offset.y * shift, zoom });
+      });
     };
     element.addEventListener("touchmove", holdPage, { passive: false });
     element.addEventListener("wheel", pinchWheel, { passive: false });
@@ -263,7 +280,7 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
       element.removeEventListener("touchmove", holdPage);
       element.removeEventListener("wheel", pinchWheel);
     };
-  }, [clampView, isZoomed, surface]);
+  }, [clampView, fit, isFull, isZoomed, plotHeight, plotWidth, surface, turn]);
 
   return {
     projection,

@@ -1,8 +1,6 @@
 import { lazy, Suspense } from "react";
-import type { FactionData, OperativeState } from "../../types/game";
+import type { FactionData } from "../../types/game";
 import { HudButton } from "../hud";
-import { CombatLive } from "./combat/CombatLive";
-import { CombatResult } from "./combat/CombatResult";
 import { CombatSetup } from "./combat/CombatSetup";
 import type { CombatFlow } from "./combat/useCombatFlow";
 import { DieIcon } from "./icons";
@@ -14,23 +12,22 @@ interface CombatTabProps {
   board: BoardState;
   flow: CombatFlow;
   factionsById: Record<string, FactionData>;
-  onMarkPlayed: (op: OperativeState) => void;
   onPreviewClash: () => void;
 }
 
-export function CombatTab({ board, flow, factionsById, onMarkPlayed, onPreviewClash }: CombatTabProps) {
+export function CombatTab({ board, flow, factionsById, onPreviewClash }: CombatTabProps) {
   const { live, outcome } = flow;
-  if (live) {
+  if (live || outcome) {
     return (
-      <CombatLive
-        key={live.id}
-        board={board}
-        combat={live}
-        revealed={flow.revealedId === live.id}
-        onReveal={() => flow.reveal(live.id)}
-        onDismiss={flow.dismiss}
-        onApply={() => void board.resolveCombat(live)}
-      />
+      <div className="flex min-h-full flex-col items-center justify-center gap-4 py-16 text-center">
+        <DieIcon className="h-20 w-20 text-[var(--accent)]" />
+        <p className="max-w-xs text-[17px] leading-snug">
+          {live ? `Hay una tirada en curso con ${live.weaponName}.` : "El combate ya se resolvió."}
+        </p>
+        <HudButton tone="primary" size="lg" onClick={flow.openStage}>
+          {live ? "Volver a la tirada" : "Ver el resultado"}
+        </HudButton>
+      </div>
     );
   }
   if (flow.freeRoll) {
@@ -40,9 +37,6 @@ export function CombatTab({ board, flow, factionsById, onMarkPlayed, onPreviewCl
       </Suspense>
     );
   }
-  if (outcome) {
-    return <CombatResult board={board} outcome={outcome} onAgain={flow.restart} onMarkPlayed={onMarkPlayed} />;
-  }
   if (!board.canEdit) {
     return (
       <div className="flex min-h-full flex-col items-center justify-center gap-4 py-16 text-center">
@@ -50,7 +44,7 @@ export function CombatTab({ board, flow, factionsById, onMarkPlayed, onPreviewCl
         <p className="max-w-xs text-[17px] leading-snug text-[var(--dim)]">
           {board.room.status === "finished"
             ? "La partida terminó. Aquí ya no se lanzan ataques."
-            : "Cuando alguien ataque, verás aquí los dados a la vez que ellos."}
+            : "Cuando alguien ataque, podrás ver sus dados desde aquí."}
         </p>
         <HudButton onClick={() => flow.setFreeRoll(true)}>Tirada libre</HudButton>
       </div>

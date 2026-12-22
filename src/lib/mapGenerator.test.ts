@@ -18,6 +18,7 @@ import {
   type MapPlayers,
   type Point,
 } from "./mapGenerator";
+import { VOLKUS_TRIOS } from "./volkusTrios";
 
 const PLAYERS: MapPlayers[] = [2, 3, 4];
 const DENSITIES: MapDensity[] = ["low", "medium", "high"];
@@ -171,9 +172,9 @@ const isInside = (polygon: Point[], p: Point): boolean =>
 const signedArea = (outline: Point[]): number =>
   edges(outline).reduce((sum, [a, b]) => sum + a.x * b.y - b.x * a.y, 0);
 
-/** Piezas de cada caja: con 2 jugadores se usa una y con 3 o 4, dos. */
+/** Piezas de cada caja: con 2 o 3 jugadores se usa una y con 4, dos. */
 const VOLKUS_BOX = "ABCDEFGHIJK";
-const VOLKUS_SEEDS: Record<MapPlayers, number> = { 2: 6, 3: 4, 4: 4 };
+const VOLKUS_SEEDS: Record<MapPlayers, number> = { 2: 6, 3: 12, 4: 4 };
 /** El más parejo de los seis mapas oficiales difiere 17 % con esta misma medición. */
 const VOLKUS_TOLERANCE = 0.17;
 
@@ -184,10 +185,11 @@ describe("Killzone: Volkus", () => {
         const map = generateMap({ seed: `T${i}`, players, density: "medium", scenario: "volkus" });
         const label = `volkus/${players}/T${i}`;
         const letters = map.pieces.map((piece) => piece.kind.slice(-1)).sort();
-        if (players === 2) assert.deepEqual(letters, [...VOLKUS_BOX], label);
-        if (players === 4) assert.deepEqual(letters, [...VOLKUS_BOX].flatMap((letter) => [letter, letter]), label);
-        for (const letter of letters) assert.ok(letters.filter((other) => other === letter).length <= 2, label);
-        assert.equal(new Set(map.pieces.map((piece) => piece.id)).size, map.pieces.length, label);
+        const boxes = [...VOLKUS_BOX].flatMap((letter) => (players === 4 ? [letter, letter] : [letter]));
+        assert.deepEqual(letters, boxes, label);
+        const ids = map.pieces.map((piece) => piece.id);
+        if (players === 4) assert.equal(new Set(ids).size, ids.length, label);
+        else assert.deepEqual(ids, [...VOLKUS_BOX], label);
 
         for (const piece of map.pieces) {
           for (const p of piece.outline) assert.ok(contains(map.playArea, p), `${label}: ${piece.id} sale de la mesa`);
@@ -241,6 +243,22 @@ describe("Killzone: Volkus", () => {
       }
     });
   }
+
+  test("3 jugadores: cada distribución guardada trae una caja completa", () => {
+    for (const { pieces } of VOLKUS_TRIOS) {
+      assert.deepEqual(pieces.map(([kind]) => kind.slice(-1)).sort(), [...VOLKUS_BOX]);
+    }
+  });
+
+  test("3 jugadores: las semillas dan mapas variados", SLOW, () => {
+    const layouts = new Set(
+      Array.from({ length: 24 }, (_, i) => {
+        const map = generateMap({ seed: `V${i}`, players: 3, density: "medium", scenario: "volkus" });
+        return JSON.stringify(map.pieces.map(({ center }) => [Math.round(center.x), Math.round(center.y)]));
+      }),
+    );
+    assert.ok(layouts.size >= 20, `solo ${layouts.size} mapas distintos de 24`);
+  });
 
   test("con 4 jugadores, los lados de enfrente miden lo mismo", SLOW, () => {
     const map = generateMap({ seed: "2V2", players: 4, density: "medium", scenario: "volkus" });

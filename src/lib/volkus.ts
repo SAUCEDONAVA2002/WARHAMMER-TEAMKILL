@@ -154,25 +154,17 @@ export interface VolkusSlot {
 
 /**
  * Con 2 se usa la caja completa. Con 4, dos cajas: el lado de enfrente repite el reparto girado 180°.
- * Con 3 hacen falta dos cajas y sobran piezas: de cada pareja se repite una. Los Stronghold se quedan
- * fuera porque tres no caben en el hexágono con pasos de 2".
+ * Con 3 las parejas no alcanzan para todos: el reparto sale de `VOLKUS_TRIOS`.
  */
-export function volkusSlots(players: 2 | 3 | 4, rng: () => number): VolkusSlot[] {
-  const pairs = players === 3 ? PAIRS.slice(1) : PAIRS;
-  const slots = pairs.flatMap(([first, second]): VolkusSlot[] => {
-    if (players !== 3) {
-      const frame = rng() < 0.5 ? 0 : 1;
-      return [
-        { kind: first, frame },
-        { kind: second, frame: 1 - frame },
-      ];
-    }
-    const odd = Math.floor(rng() * 3);
-    return [0, 1, 2].map((frame) => ({ kind: frame === odd ? first : second, frame }));
+export function volkusSlots(rng: () => number): VolkusSlot[] {
+  const slots = PAIRS.flatMap(([first, second]): VolkusSlot[] => {
+    const frame = rng() < 0.5 ? 0 : 1;
+    return [
+      { kind: first, frame },
+      { kind: second, frame: 1 - frame },
+    ];
   });
-  if (players !== 3) {
-    const beforeSmallRuins = slots.findIndex(({ kind }) => kind === "smallRuinE" || kind === "smallRuinF");
-    slots.splice(beforeSmallRuins, 0, { kind: "lightRubbleI", frame: rng() < 0.5 ? 0 : 1 });
-  }
+  const beforeSmallRuins = slots.findIndex(({ kind }) => kind === "smallRuinE" || kind === "smallRuinF");
+  slots.splice(beforeSmallRuins, 0, { kind: "lightRubbleI", frame: rng() < 0.5 ? 0 : 1 });
   return slots;
 }

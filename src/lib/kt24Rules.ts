@@ -163,9 +163,10 @@ export function canCounteract(
   myOperatives: OperativeState[],
   rivalOperatives: OperativeState[],
   operative: OperativeState,
+  anyOrder = false,
 ): boolean {
   if (isIncapacitated(operative.maxWounds, operative.damage)) return false;
-  if (operative.orderState !== "engage") return false;
+  if (operative.orderState !== "engage" && !anyOrder) return false;
   if (operative.reacted) return false;
   if (!operative.activated) return false;
 

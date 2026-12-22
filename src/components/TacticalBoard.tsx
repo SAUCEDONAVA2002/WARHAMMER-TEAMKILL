@@ -39,6 +39,7 @@ import { useFallNotices } from "./board/useFallNotices";
 import { useTurnTimer } from "./board/useTurnTimer";
 import { HudButton, HudChip } from "./hud";
 import { canCounteract } from "../lib/kt24Rules";
+import { counteractsWithAnyOrder } from "../data/combatRules";
 import { isSoundOn, saveSoundOn } from "../lib/sound";
 import { QuickRulesPanel } from "./QuickRulesPanel";
 import type { ClashAgentsInfo } from "./VsHyperFrames";
@@ -150,7 +151,8 @@ export function TacticalBoard({
       standing.length > 0 &&
       standing.every((o) => o.activated) &&
       enemies.some((o) => isStanding(o) && !o.activated);
-    return resolveAgentAction(op, reactionMode, canCounteract(squad, enemies, op));
+    const anyOrder = counteractsWithAnyOrder(board.playersById[op.playerId]?.factionId ?? "", op.templateId);
+    return resolveAgentAction(op, reactionMode, canCounteract(squad, enemies, op, anyOrder));
   };
 
   const runAgentAction = (op: OperativeState) => {

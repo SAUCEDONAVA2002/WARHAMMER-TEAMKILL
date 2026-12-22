@@ -372,17 +372,11 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
               </p>
             ) : null}
             {flow.concealed === "pending" ? (
-              <div className="flex items-center justify-between gap-3 text-[15px] leading-snug text-[var(--conceal)]">
-                <p className="flex items-start gap-2">
-                  <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
-                  Todavía figura Oculto. Para disparar esta arma tiene que activarse con la orden {ORDER_LABEL.engage}.
-                </p>
-                {attacker.op.playerId === board.current?.id ? (
-                  <HudButton onClick={() => board.setOrder(attacker.op, "engage")} className="shrink-0">
-                    Cambiar orden
-                  </HudButton>
-                ) : null}
-              </div>
+              <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--conceal)]">
+                <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
+                Figura Oculto y esta arma no es Silenciosa: para disparar tiene que activarse {ORDER_LABEL.engage}.
+                {flow.engagesOnLaunch ? " Al tirar se cambia su orden." : " Pide a su dueño que cambie la orden."}
+              </p>
             ) : null}
             {flow.concealed === "conditional" ? (
               <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--conceal)]">

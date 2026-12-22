@@ -256,6 +256,7 @@ export function useBoardState({
     setError(null);
     setBusy(true);
     try {
+      await writeChain.current;
       onSnapshotChange(await backend.createCombatRoll(room.code, combat));
     } finally {
       setBusy(false);

@@ -46,6 +46,17 @@ test("con orden Oculto solo se dispara un arma Silenciosa", () => {
   assert.equal(concealedShot("kasrkin", { activated: false, orderState: "conceal" }, rifle), "pending");
 });
 
+test("los dos disparos del Artillero Intercesor Pesado piden la misma orden", () => {
+  const gunner = FACTION_MAP["angels-of-death"].operatives.find((operative) => operative.id === "aod-heavy-gunner");
+  const shots = gunner?.weapons.filter((weapon) => weapon.kind === "ranged") ?? [];
+  assert.ok(shots.some((weapon) => weapon.name.startsWith("Bólter pesado")));
+  for (const weapon of shots) {
+    assert.equal(concealedShot("angels-of-death", { activated: true, orderState: "conceal" }, weapon), "blocked");
+    assert.equal(concealedShot("angels-of-death", { activated: false, orderState: "conceal" }, weapon), "pending");
+    assert.equal(concealedShot("angels-of-death", { activated: false, orderState: "engage" }, weapon), "clear");
+  }
+});
+
 test("el perfil estático de los rifles Ratling puede ser Silencioso y no se bloquea", () => {
   const hidden = { activated: true, orderState: "conceal" } as const;
   const rifles = FACTION_MAP.ratlings.operatives.flatMap((operative) => operative.weapons).filter((weapon) => /^Rifle /.test(weapon.name));

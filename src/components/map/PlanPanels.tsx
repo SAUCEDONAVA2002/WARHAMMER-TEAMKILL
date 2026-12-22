@@ -29,7 +29,7 @@ export function TitleBlock({ map }: { map: GeneratedMap }) {
     { term: "Mapa", value: map.code },
     { term: "Mesa", value: map.players === 2 ? `${inches(22)} × ${inches(30)}` : `${inches(30)} × ${inches(44)}` },
     { term: "Escala", value: `1 cuadro = ${inches(1)}` },
-    { term: "Terreno", value: `${map.pieces.length} piezas` },
+    { term: map.scenario === "volkus" ? "Volkus" : "Terreno", value: `${map.pieces.length} piezas` },
   ];
   return (
     <div className="map-title-block">
@@ -72,7 +72,11 @@ function Swatch({ kind }: { kind: PieceKind }) {
   const x = (28 - w) / 2;
   const y = (20 - h) / 2;
   const body =
-    kind === "ruin" ? `M${x} ${y}h${w}v3h${3 - w}v${h - 3}h-3z` : `M${x} ${y}h${w}v${h}h${-w}z`;
+    spec.shape === "corner"
+      ? `M${x} ${y}h${w}v3h${3 - w}v${h - 3}h-3z`
+      : spec.shape === "room"
+        ? `M${x} ${y}h${w}v${h}h${-w}zM${x + 3} ${y + 3}v${h - 6}h${w - 6}v${6 - h}z`
+        : `M${x} ${y}h${w}v${h}h${-w}z`;
   return (
     <svg aria-hidden="true" viewBox="0 0 28 20" className="map-swatch">
       <defs>
@@ -81,9 +85,9 @@ function Swatch({ kind }: { kind: PieceKind }) {
         </pattern>
       </defs>
       <g className="plan-piece" data-weight={spec.weight} data-still>
-        {kind === "ruin" ? <path fill={`url(#${id})`} d={`M${x + 3} ${y + 3}h${w - 5}v${h - 5}h${5 - w}z`} /> : null}
+        {spec.shape !== "block" && spec.vantage ? <path fill={`url(#${id})`} d={`M${x + 3} ${y + 3}h${w - 5}v${h - 5}h${5 - w}z`} /> : null}
         <path className="plan-body" d={body} />
-        {kind === "container" ? <path className="plan-roof" fill={`url(#${id})`} d={body} /> : null}
+        {spec.shape === "block" && spec.vantage ? <path className="plan-roof" fill={`url(#${id})`} d={body} /> : null}
       </g>
     </svg>
   );
@@ -104,6 +108,7 @@ const METRICS: MetricRow[] = [
   { metric: "nearestObjective", label: "Camino a tu objetivo más cercano", format: oneDecimal },
   { metric: "centerObjective", label: "Camino al objetivo del centro", format: oneDecimal },
   { metric: "rivalGap", label: "Camino a la zona rival más cercana", format: oneDecimal },
+  { metric: "vantageWalk", label: "Camino a la plataforma elevada más cercana", format: oneDecimal },
   { metric: "coverPieces", label: `Piezas de terreno a ${inches(6)} de tu zona`, format: String },
   { metric: "coverInches", label: "Contorno para cubrirte en esas piezas", format: oneDecimal },
   { metric: "exposure", label: "Líneas de tiro rivales que entran a tu zona", format: percent },
@@ -117,7 +122,13 @@ const LONGEST_COLUMN_WORD = 10;
 const usesTags = (seats: Seat[]): boolean =>
   seats.length > 2 || seats.some(({ name }) => name.split(/\s+/).some((word) => word.length > LONGEST_COLUMN_WORD));
 
-export function BalancePanel({ balance, seats }: { balance: MapBalance; seats: Seat[] }) {
+interface BalancePanelProps {
+  balance: MapBalance;
+  seats: Seat[];
+  isVolkus: boolean;
+}
+
+export function BalancePanel({ balance, seats, isVolkus }: BalancePanelProps) {
   const isEven = balance.worstSpread <= PERFECT_SPREAD;
   return (
     <section aria-labelledby="map-balance" className="map-block">
@@ -125,8 +136,14 @@ export function BalancePanel({ balance, seats }: { balance: MapBalance; seats: S
       <p className={isEven ? "text-[var(--life)]" : "text-[var(--amber)]"}>
         {isEven
           ? `Los ${seats.length} jugadores tienen las mismas medidas.`
-          : `Hay hasta ${percent(balance.worstSpread)} de diferencia entre jugadores.`}
+          : `La mayor diferencia entre jugadores es de ${percent(balance.worstSpread)}.`}
       </p>
+      {isVolkus ? (
+        <p className="map-fine">
+          Las piezas de Volkus no son iguales entre sí, así que el mapa no es simétrico. Medidos igual, los seis mapas
+          oficiales difieren entre 17 % y 57 %.
+        </p>
+      ) : null}
       <table className="map-balance" style={{ "--columns": seats.length } as CSSProperties}>
         <thead>
           <tr>
@@ -161,6 +178,12 @@ export function BalancePanel({ balance, seats }: { balance: MapBalance; seats: S
   );
 }
 
+function volkusBoxes({ players }: GeneratedMap): string {
+  if (players === 2) return "Una caja de Killzone: Volkus. Nombres y letras son los de los mapas oficiales.";
+  if (players === 4) return "Dos cajas de Killzone: Volkus, una por tablero.";
+  return "Salen de dos cajas de Killzone: Volkus. Los Stronghold no se usan: tres no caben en el hexágono.";
+}
+
 interface PieceListProps {
   map: GeneratedMap;
   selectedId: string | null;
@@ -171,6 +194,7 @@ export function PieceList({ map, selectedId, onPick }: PieceListProps) {
   return (
     <section aria-labelledby="map-pieces" className="map-block">
       <h3 id="map-pieces">Piezas que necesitas</h3>
+      {map.scenario === "volkus" ? <p className="map-fine">{volkusBoxes(map)}</p> : null}
       <ul className="map-pieces">
         {countPieces(map).map(({ spec, count }) => (
           <li key={spec.kind}>

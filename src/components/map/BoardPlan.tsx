@@ -4,6 +4,8 @@ import {
   CONTROL_RADIUS,
   OBJECTIVE_RADIUS,
   PIECES,
+  boxCorners,
+  pieceAbove,
   type DeploymentZone,
   type GeneratedMap,
   type MapObjective,
@@ -185,6 +187,7 @@ export function BoardPlan({
                     lightFill={`url(#${uid}-light)`}
                     vantageFill={`url(#${uid}-vantage)`}
                     state={pieceState(piece)}
+                    isUnderFloor={pieceAbove(map, piece) !== null}
                   />
                 ))}
                 <g key={`${frameKey}-lines`}>
@@ -447,8 +450,12 @@ function pieceTag(piece: MapPiece, { project, scale, turn }: PlanProjection, tok
       ? tagAt({ x: center.x - normal.x * gap, y: center.y - normal.y * gap })
       : inner;
   }
-  const [a, , c] = piece.kind === "ruin" ? (piece.floor ?? []) : [];
-  return tagAt(a && c ? project({ x: (a.x + c.x) / 2, y: (a.y + c.y) / 2 }) : center);
+  const { shape } = PIECES[piece.kind];
+  if (shape === "block" || !piece.floor) return tagAt(center);
+  const xs = piece.floor.map((p) => p.x);
+  const ys = piece.floor.map((p) => p.y);
+  const middle = { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+  return tagAt(project(middle));
 }
 
 function PieceShape({
@@ -459,6 +466,7 @@ function PieceShape({
   lightFill,
   vantageFill,
   state,
+  isUnderFloor,
 }: {
   piece: MapPiece;
   projection: PlanProjection;
@@ -467,20 +475,28 @@ function PieceShape({
   lightFill: string;
   vantageFill: string;
   state: PieceState;
+  isUnderFloor: boolean;
 }) {
   const { project } = projection;
   const spec = PIECES[piece.kind];
   const outline = toPath(piece.outline, project);
-  const isTagOnBody = spec.weight === "heavy" && !isThin(piece) && piece.kind !== "ruin";
+  const isTagOnBody = spec.weight === "heavy" && !isThin(piece) && spec.shape === "block";
+  const body =
+    spec.shape === "block" || piece.doors.length === 0
+      ? outline
+      : piece.walls.map((wall) => toPath(boxCorners(wall), project)).join("");
 
   return (
-    <g className="plan-piece" data-weight={spec.weight} data-state={state} style={vars({ "--i": Math.min(order, 7) })}>
-      {piece.kind === "ruin" && piece.floor ? (
+    <g className="plan-piece" data-weight={spec.weight} data-state={state} data-under={isUnderFloor || undefined} style={vars({ "--i": Math.min(order, 7) })}>
+      {spec.shape !== "block" && piece.floor ? (
         <path className="plan-floor" fill={vantageFill} d={toPath(piece.floor, project)} />
       ) : null}
-      <path className="plan-body" d={outline} />
+      <path className="plan-body" d={body} />
+      {piece.doors.map((door) => (
+        <path key={`${door.cx}:${door.cy}`} className="plan-door" d={toPath(boxCorners(door), project)} />
+      ))}
       {spec.weight === "light" ? <path fill={lightFill} d={outline} /> : null}
-      {piece.kind === "container" ? <path className="plan-roof" fill={vantageFill} d={outline} /> : null}
+      {spec.shape === "block" && spec.vantage ? <path className="plan-roof" fill={vantageFill} d={outline} /> : null}
       <text
         className={isTagOnBody ? "plan-tag plan-tag-inside" : "plan-tag"}
         x={tag.x}

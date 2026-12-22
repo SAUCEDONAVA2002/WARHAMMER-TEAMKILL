@@ -92,6 +92,8 @@
 .plan-piece .plan-body { stroke: var(--text); stroke-width: 1.25; stroke-linejoin: round; }
 .plan-piece[data-weight="heavy"] .plan-body { fill: var(--dim); stroke: var(--dim); }
 .plan-piece[data-weight="light"] .plan-body { fill: var(--surface); }
+.plan-piece[data-under] .plan-body { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.plan-door { fill: var(--bg); stroke: var(--accent-text); stroke-width: 1.5; }
 .plan-floor { stroke: var(--dim); stroke-width: 1; }
 .plan-hatch-light { stroke: var(--text); stroke-opacity: 0.6; stroke-width: 1.5; }
 .plan-hatch-vantage { fill: none; stroke: var(--text); stroke-opacity: 0.32; }

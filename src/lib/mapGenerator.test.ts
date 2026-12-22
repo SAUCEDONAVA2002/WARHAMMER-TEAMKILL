@@ -9,7 +9,6 @@ import {
   countPieces,
   evaluateMap,
   generateMap,
-  generateMapSteps,
   isMapRecord,
   measurePiece,
   type BalanceMetric,
@@ -163,16 +162,103 @@ for (const players of PLAYERS) {
   });
 }
 
+/** Los pisos tienen entrantes, así que no basta con mirar de qué lado de cada arista cae el punto. */
+const isInside = (polygon: Point[], p: Point): boolean =>
+  edges(polygon).filter(([a, b]) => a.y > p.y !== b.y > p.y && p.x < a.x + ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y))
+    .length % 2 === 1;
+
+/** Todas las plantas se dibujan en el mismo sentido: girarlas lo conserva y reflejarlas lo invierte. */
+const signedArea = (outline: Point[]): number =>
+  edges(outline).reduce((sum, [a, b]) => sum + a.x * b.y - b.x * a.y, 0);
+
+/** Piezas de cada caja: con 2 jugadores se usa una y con 3 o 4, dos. */
+const VOLKUS_BOX = "ABCDEFGHIJK";
+const VOLKUS_SEEDS: Record<MapPlayers, number> = { 2: 6, 3: 4, 4: 4 };
+/** El más parejo de los seis mapas oficiales difiere 17 % con esta misma medición. */
+const VOLKUS_TOLERANCE = 0.17;
+
+describe("Killzone: Volkus", () => {
+  for (const players of PLAYERS) {
+    test(`${players} jugadores: usa piezas de la caja, deja pasos y queda parejo`, SLOW, () => {
+      for (let i = 0; i < VOLKUS_SEEDS[players]; i += 1) {
+        const map = generateMap({ seed: `T${i}`, players, density: "medium", scenario: "volkus" });
+        const label = `volkus/${players}/T${i}`;
+        const letters = map.pieces.map((piece) => piece.kind.slice(-1)).sort();
+        if (players === 2) assert.deepEqual(letters, [...VOLKUS_BOX], label);
+        if (players === 4) assert.deepEqual(letters, [...VOLKUS_BOX].flatMap((letter) => [letter, letter]), label);
+        for (const letter of letters) assert.ok(letters.filter((other) => other === letter).length <= 2, label);
+        assert.equal(new Set(map.pieces.map((piece) => piece.id)).size, map.pieces.length, label);
+
+        for (const piece of map.pieces) {
+          for (const p of piece.outline) assert.ok(contains(map.playArea, p), `${label}: ${piece.id} sale de la mesa`);
+          const [a, b, c] = piece.outline as [Point, Point, Point];
+          const isRightAngled = Math.abs((b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y)) < EPSILON;
+          assert.ok(isRightAngled, `${label}: ${piece.id} deformada`);
+          assert.ok(signedArea(piece.outline) > 0, `${label}: ${piece.id} sale en espejo y no se puede montar`);
+        }
+
+        for (const piece of map.pieces) {
+          const { along, across } = measurePiece(map, piece);
+          for (const value of [along.value, across.value]) {
+            assert.ok(Number.isInteger(value) && value >= 0, `${label}: ${piece.id} se mide a ${value}"`);
+          }
+          for (const { cx, cy } of piece.doors) {
+            const gap = Math.min(...edges(map.playArea).map(([a, b]) => pointToSegment({ x: cx, y: cy }, a, b)));
+            assert.ok(gap >= MIN_PASSAGE - EPSILON, `${label}: la puerta de ${piece.id} da al borde`);
+          }
+          if (PIECES[piece.kind].shape === "block") continue;
+          for (const other of map.pieces) {
+            if (other.id === piece.id || !other.floor) continue;
+            for (const wall of piece.walls) {
+              for (const t of [-1, -0.5, 0, 0.5, 1]) {
+                const reach = (Math.max(wall.hx, wall.hy) - 0.05) * t;
+                const isLong = wall.hx > wall.hy;
+                const p = {
+                  x: wall.cx + reach * (isLong ? wall.ux : -wall.uy),
+                  y: wall.cy + reach * (isLong ? wall.uy : wall.ux),
+                };
+                assert.ok(!isInside(other.floor, p), `${label}: ${piece.id} atraviesa el piso de ${other.id}`);
+              }
+            }
+          }
+        }
+
+        for (const objective of map.objectives) {
+          for (const piece of map.pieces) {
+            const gap = Math.min(...edges(piece.outline).map(([a, b]) => pointToSegment(objective, a, b)));
+            assert.ok(gap >= CONTROL_RADIUS, `${label}: ${piece.id} invade el objetivo ${objective.number}`);
+          }
+        }
+
+        const balance = evaluateMap(map);
+        assert.ok(balance.narrowestPassage >= MIN_PASSAGE - EPSILON, `${label}: paso de ${balance.narrowestPassage}"`);
+        assert.ok(balance.worstSpread <= VOLKUS_TOLERANCE, `${label}: difieren ${balance.worstSpread}`);
+        assert.ok(balance.clearLineShare < 0.12, `${label}: ${balance.clearLineShare} líneas limpias`);
+        for (const player of balance.players) {
+          assert.ok(Number.isFinite(player.objectiveTotal), `${label}: objetivo inalcanzable`);
+          assert.ok(player.coverPieces >= 2, `${label}: jugador ${player.player} sin cobertura`);
+        }
+      }
+    });
+  }
+
+  test("con 4 jugadores, los lados de enfrente miden lo mismo", SLOW, () => {
+    const map = generateMap({ seed: "2V2", players: 4, density: "medium", scenario: "volkus" });
+    const { players } = evaluateMap(map);
+    for (const [a, b] of [[0, 2], [1, 3]] as const) {
+      assert.ok(Math.abs(players[a]!.territory - players[b]!.territory) < EPSILON);
+      assert.ok(Math.abs(players[a]!.objectiveTotal - players[b]!.objectiveTotal) < EPSILON);
+    }
+  });
+});
+
 describe("determinismo", () => {
-  test("la misma semilla da exactamente el mismo mapa, también por tramos", () => {
+  test("la misma semilla da exactamente el mismo mapa", SLOW, () => {
     for (const players of PLAYERS) {
-      const input = { seed: "KT24Q", players, density: "medium" } as const;
-      const first = generateMap(input);
-      assert.deepEqual(generateMap(input), first);
-      const steps = generateMapSteps(input);
-      let step = steps.next();
-      while (!step.done) step = steps.next();
-      assert.deepEqual(step.value, first);
+      for (const scenario of ["generic", "volkus"] as const) {
+        const input = { seed: "KT24Q", players, density: "medium", scenario } as const;
+        assert.deepEqual(generateMap(input), generateMap(input));
+      }
     }
   });
 
@@ -223,6 +309,8 @@ test("la lista de piezas suma las del plano y la ruina es simétrica para poder 
 
 test("isMapRecord descarta registros incompletos o de otra forma", () => {
   assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1 }));
+  assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "volkus" }));
+  assert.ok(!isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "otro" }));
   for (const bad of [null, "x", {}, { seed: "", players: 2, density: "low", generatorVersion: 1 }, { seed: "A", players: 5, density: "low", generatorVersion: 1 }]) {
     assert.equal(isMapRecord(bad), false);
   }

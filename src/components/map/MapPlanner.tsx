@@ -11,6 +11,7 @@ import {
   type MapDensity,
   type MapPiece,
   type MapPlayers,
+  type MapScenario,
 } from "../../lib/mapGenerator";
 import { HudButton, IconButton } from "../hud";
 import { BoardPlan, type PlanFocus } from "./BoardPlan";
@@ -34,21 +35,28 @@ const DENSITY_OPTIONS: Array<{ value: MapDensity; label: string }> = [
   { value: "medium", label: "Medio" },
   { value: "high", label: "Mucho" },
 ];
+const SCENARIO_OPTIONS: Array<{ value: MapScenario; label: string }> = [
+  { value: "volkus", label: "Volkus" },
+  { value: "generic", label: "Otro terreno" },
+];
 const FOCUS_OPTIONS: Array<{ value: PlanFocus; label: string }> = [
   { value: "zones", label: "Zonas" },
   { value: "objectives", label: "Objetivos" },
   { value: "terrain", label: "Terreno" },
 ];
 
-const newRecord = (players: MapPlayers, density: MapDensity): RoomMapRecord => ({
+const scenarioOf = (record: RoomMapRecord): MapScenario => record.scenario ?? "generic";
+
+const newRecord = (players: MapPlayers, scenario: MapScenario, density: MapDensity): RoomMapRecord => ({
   seed: createMapSeed(),
   players,
+  scenario,
   density,
   generatorVersion: GENERATOR_VERSION,
 });
 
 const isSameMap = (a: RoomMapRecord | null, b: RoomMapRecord | null): boolean =>
-  a !== null && b !== null && a.seed === b.seed && a.players === b.players && a.density === b.density;
+  a !== null && b !== null && a.seed === b.seed && a.players === b.players && a.density === b.density && scenarioOf(a) === scenarioOf(b);
 
 function playersInRoom(snapshot: RoomSnapshot): MapPlayers {
   const count = snapshot.players.filter((player) => !player.isSpectator).length;
@@ -65,14 +73,14 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
   const roomPlayers = playersInRoom(snapshot);
 
   const [draft, setDraft] = useState<RoomMapRecord | null>(() =>
-    isEditable && !saved ? newRecord(roomPlayers, "medium") : null,
+    isEditable && !saved ? newRecord(roomPlayers, "volkus", "medium") : null,
   );
   const [isAssembling, setIsAssembling] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const record = (isEditable ? draft : null) ?? saved;
-  const { current, isDrawing } = useGeneratedMap(record);
+  const { current, isDrawing, hasFailed } = useGeneratedMap(record);
   const isOnTable = isSameMap(record, saved);
   const seats = useMemo(
     () => (current ? seatsFor(players, current.map.players) : []),
@@ -92,8 +100,9 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
     );
   }
 
-  const propose = (count: MapPlayers, density: MapDensity) => {
-    setDraft(newRecord(count, density));
+  const propose = (changes: Partial<Pick<RoomMapRecord, "players" | "scenario" | "density">> = {}) => {
+    const next = { ...record, ...changes };
+    setDraft(newRecord(next.players, scenarioOf(next), next.density));
     setIsAssembling(false);
     setError(null);
   };
@@ -118,6 +127,14 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
       setIsSaving(false);
     }
   };
+
+  if (!current && hasFailed) {
+    return (
+      <div className="map-empty" role="alert">
+        <p className="text-[var(--danger-text)]">Este navegador no pudo generar el mapa. Actualízalo o ábrelo en otro teléfono.</p>
+      </div>
+    );
+  }
 
   if (!current) {
     return (
@@ -169,14 +186,22 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
               legend="Jugadores"
               options={PLAYER_OPTIONS.map((value) => ({ value, label: String(value) }))}
               value={record.players}
-              onChange={(value) => propose(value, record.density)}
+              onChange={(players) => propose({ players })}
             />
             <Segments
-              legend="Terreno"
-              options={DENSITY_OPTIONS}
-              value={record.density}
-              onChange={(value) => propose(record.players, value)}
+              legend="Escenario"
+              options={SCENARIO_OPTIONS}
+              value={scenarioOf(record)}
+              onChange={(scenario) => propose({ scenario })}
             />
+            {scenarioOf(record) === "generic" ? (
+              <Segments
+                legend="Cantidad"
+                options={DENSITY_OPTIONS}
+                value={record.density}
+                onChange={(density) => propose({ density })}
+              />
+            ) : null}
           </div>
         ) : null
       }
@@ -185,7 +210,7 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
           {isWrongCount ? (
             <p className="map-notice">
               Este mapa es para {record.players} y en la sala hay {roomPlayers}.{" "}
-              <button type="button" onClick={() => propose(roomPlayers, record.density)}>
+              <button type="button" onClick={() => propose({ players: roomPlayers })}>
                 Generar para {roomPlayers}
               </button>
             </p>
@@ -202,7 +227,7 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
                 className="flex-1"
                 disabled={isSaving}
                 icon={<RefreshCw aria-hidden="true" className={`h-5 w-5 ${isDrawing ? "map-spin" : ""}`} />}
-                onClick={() => propose(record.players, record.density)}
+                onClick={() => propose()}
               >
                 Generar otro
               </HudButton>
@@ -355,7 +380,7 @@ function PlanExplorer({ measured, seats, isBusy, options, actions }: PlanExplore
             selectedId={selectedId}
             onPick={pick}
           />
-          <BalancePanel balance={balance} seats={seats} />
+          <BalancePanel balance={balance} seats={seats} isVolkus={map.scenario === "volkus"} />
         </div>
         <div className="map-actions">
           {selected ? (
@@ -544,7 +569,9 @@ function AssemblyGuide({ measured, seats, mySeat, startAt, onStep, onExit }: Ass
 function closingLines(balance: MeasuredMap["balance"]): string[] {
   const clear = Math.round(balance.clearLineShare * 100);
   return [
-    "Todos caminan lo mismo hasta los objetivos y tienen el mismo terreno para cubrirse.",
+    balance.worstSpread < 0.005
+      ? "Todos caminan lo mismo hasta los objetivos y tienen el mismo terreno para cubrirse."
+      : `Caminos, cobertura y terreno quedan parejos: la mayor diferencia es de ${Math.round(balance.worstSpread * 100)} %.`,
     clear === 0
       ? `${balance.clearLineShare === 0 ? "Ninguna" : "Casi ninguna"} línea de tiro cruza limpia de una zona a otra.`
       : `${clear} de cada 100 líneas de tiro cruzan limpias entre zonas: despliega detrás del terreno pesado.`,
@@ -555,6 +582,7 @@ function nearestCopy(map: GeneratedMap, letter: string, seat: number): MapPiece 
   const copies = map.pieces.filter((piece) => piece.letter === letter);
   const own = copies.find((piece) => piece.owner === seat);
   if (own) return own;
+  if (copies.every((piece) => piece.owner !== null)) return null;
   const anchor = map.zones[seat]?.anchor;
   if (!anchor) return null;
   const distance = (piece: MapPiece) => Math.hypot(piece.center.x - anchor.x, piece.center.y - anchor.y);

@@ -5,10 +5,13 @@ import {
   densityLabel,
   measurePiece,
   ownerFrame,
+  pieceAbove,
   type GeneratedMap,
   type MapObjective,
   type MapPiece,
   type MapPlayers,
+  type OwnerFrame,
+  type Point,
 } from "../../lib/mapGenerator";
 
 export interface Seat {
@@ -51,20 +54,24 @@ export function inches(value: number): string {
 
 export const roundToQuarter = (value: number): number => Math.round(value * 4) / 4;
 
+export const VOLKUS_NAME = "Killzone: Volkus";
+
 export function pieceSize(piece: Pick<MapPiece, "kind">): string {
   const spec = PIECES[piece.kind];
-  return `${inches(spec.width)} × ${inches(spec.depth)}, ${inches(spec.height)} de alto`;
+  const footprint = `${inches(spec.width)} × ${inches(spec.depth)}`;
+  return spec.height === null ? footprint : `${footprint}, ${inches(spec.height)} de alto`;
 }
 
 export function terrainLabel(kind: MapPiece["kind"]): string {
   const spec = PIECES[kind];
   const weight = spec.weight === "heavy" ? "Pesado" : "Ligero";
-  if (kind === "ruin") return `${weight}, con piso elevado`;
+  if (spec.shape !== "block" && spec.vantage) return `${weight}, con piso elevado`;
   return spec.vantage ? `${weight}, con techo elevado` : weight;
 }
 
-export function mapSummary(map: Pick<GeneratedMap, "code" | "players" | "density">): string {
-  return `Mapa ${map.code} para ${map.players} jugadores, ${densityLabel(map.density).toLowerCase()}`;
+export function mapSummary(map: Pick<GeneratedMap, "code" | "players" | "density" | "scenario">): string {
+  const terrain = map.scenario === "volkus" ? VOLKUS_NAME : densityLabel(map.density).toLowerCase();
+  return `Mapa ${map.code} para ${map.players} jugadores, ${terrain}`;
 }
 
 /** Las mismas frases sirven para quien monta su pieza ("tu") y para describir la de otro ("su"). */
@@ -79,7 +86,9 @@ function placementLines(map: GeneratedMap, piece: MapPiece, your: Possessive): s
     const side = across.toward === "left" ? "izquierda" : "derecha";
     return [
       `${inches(along.value)} desde el centro hacia ${your} esquina`,
-      across.toward === null
+      across.from === "overhang"
+        ? `Cruza ${your} línea y asoma ${inches(across.value)} a la ${side}`
+        : across.toward === null
         ? `Centrada en ${your} línea`
         : across.value === 0
           ? `Pegada a ${your} línea, por la ${side}`
@@ -97,7 +106,7 @@ function placementLines(map: GeneratedMap, piece: MapPiece, your: Possessive): s
     ];
   }
   return [
-    fromEdge(along.value, `${your} borde`),
+    along.from === "center" ? "Centrada en la línea media de la mesa" : fromEdge(along.value, `${your} borde`),
     fromEdge(across.value, `${your} lateral ${across.from === "left" ? "izquierdo" : "derecho"}`),
   ];
 }
@@ -106,24 +115,46 @@ function facingLines(map: GeneratedMap, piece: MapPiece, your: Possessive): stri
   const spec = PIECES[piece.kind];
   const frame = ownerFrame(map.players, piece.frame);
   const home = `${your} ${{ hex: "esquina", quarters: "borde corto", "short-edge": "borde", "long-edge": "borde" }[map.variant]}`;
-  if (piece.kind === "ruin") {
-    const corner = piece.outline[0];
-    if (!corner) return [];
-    const dx = corner.x - piece.center.x;
-    const dy = corner.y - piece.center.y;
-    const isHome = dx * frame.along.x + dy * frame.along.y > 0;
-    const isLeft = dx * frame.left.x + dy * frame.left.y > 0;
-    const [left, right] = map.variant === "quarters" ? [`${your} borde largo`, "la línea media"] : [`${your} izquierda`, `${your} derecha`];
-    return [`El ángulo de la L mira hacia ${isHome ? home : "el centro"} y ${isLeft ? left : right}`];
+  const [left, right] = map.variant === "quarters" ? [`${your} borde largo`, "la línea media"] : [`${your} izquierda`, `${your} derecha`];
+  const offset = (p: Point) => {
+    const dx = p.x - piece.center.x;
+    const dy = p.y - piece.center.y;
+    return {
+      along: dx * frame.along.x + dy * frame.along.y,
+      across: dx * frame.left.x + dy * frame.left.y,
+    };
+  };
+  const corner = piece.outline[0];
+  if (spec.shape === "corner" && corner) {
+    const { along, across } = offset(corner);
+    const angle = `El ángulo de la L mira hacia ${along > 0 ? home : "el centro"} y ${across > 0 ? left : right}`;
+    return spec.width === spec.depth ? [angle] : [angle, lengthwiseLine(piece, frame, home)];
+  }
+  const door = piece.doors[0];
+  if (spec.shape === "room" && door) {
+    const { along, across } = offset({ x: door.cx, y: door.cy });
+    const runsAlong = Math.abs(door.ux * frame.along.x + door.uy * frame.along.y) > 0.5;
+    const isFacingAlong = runsAlong ? door.hy > door.hx : door.hx > door.hy;
+    const side = isFacingAlong ? (along > 0 ? home : "el centro") : across > 0 ? left : right;
+    return [`La puerta da hacia ${side}`];
   }
   if (spec.width === spec.depth) return [];
+  return [lengthwiseLine(piece, frame, home)];
+}
+
+function lengthwiseLine(piece: MapPiece, frame: OwnerFrame, home: string): string {
   const bounds = boundsInFrame(piece.outline, frame);
   const isLengthwise = bounds.far - bounds.near > bounds.left - bounds.right;
-  return [isLengthwise ? `De punta hacia ${home}` : `Atravesada, de frente a ${home}`];
+  return isLengthwise ? `Su lado largo apunta hacia ${home}` : `Atravesada, de frente a ${home}`;
 }
 
 export function piecePlacement(map: GeneratedMap, piece: MapPiece, your: Possessive): string[] {
-  return [...placementLines(map, piece, your), ...facingLines(map, piece, your)];
+  const above = pieceAbove(map, piece);
+  return [
+    ...placementLines(map, piece, your),
+    ...facingLines(map, piece, your),
+    ...(above ? [`Entra bajo el piso elevado de ${PIECES[above.kind].name}`] : []),
+  ];
 }
 
 export function objectivePlacement(map: GeneratedMap, objective: MapObjective): string {

@@ -257,6 +257,8 @@ export interface RoomMapRecord {
   seed: string;
   players: 2 | 3 | 4;
   density: "low" | "medium" | "high";
+  /** Sin valor en los mapas guardados antes de Killzone: Volkus. */
+  scenario?: "volkus" | "generic";
   generatorVersion: number;
 }
 

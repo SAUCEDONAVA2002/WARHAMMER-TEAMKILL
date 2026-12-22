@@ -54,7 +54,7 @@ export function pieceDimensions(map: GeneratedMap, piece: MapPiece, withSize: bo
       ]),
     );
     if (across.value > 0) {
-      const face = across.toward === "left" ? box.right : box.left;
+      const face = (across.toward === "left") === (across.from === "overhang") ? box.left : box.right;
       list.push(
         dimension(`${piece.id}-across`, at(frame, middle, 0), at(frame, middle, face), inches(across.value), "position", [
           [at(frame, box.near, 0), at(frame, middle + 0.6, 0)],

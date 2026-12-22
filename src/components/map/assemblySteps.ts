@@ -1,4 +1,4 @@
-import { CORNER_ZONE_RADIUS, HEX_RADIUS, PIECES, type GeneratedMap, type Point } from "../../lib/mapGenerator";
+import { CORNER_ZONE_RADIUS, HEX_RADIUS, PIECES, type GeneratedMap, type MapPiece, type Point } from "../../lib/mapGenerator";
 import {
   boardDimensions,
   centerDimensions,
@@ -128,7 +128,13 @@ function objectivesStep(map: GeneratedMap): AssemblyStep {
   };
 }
 
-function pieceSteps(map: GeneratedMap): AssemblyStep[] {
+function whoPlaces(map: GeneratedMap, copies: MapPiece[], seats: Seat[]): string {
+  if (map.scenario !== "volkus") return copies[0]?.owner === null ? "Dos, compartidas" : "Una por jugador";
+  const names = copies.map(({ frame }) => seats[frame]?.name ?? `Jugador ${frame + 1}`);
+  return copies.length === 1 ? `Desde el lado de ${names[0]}` : `Una para cada quien: ${list(names)}`;
+}
+
+function pieceSteps(map: GeneratedMap, seats: Seat[]): AssemblyStep[] {
   const letters = [...new Set(map.pieces.map((piece) => piece.letter))];
   return letters.flatMap((letter) => {
     const copies = map.pieces.filter((piece) => piece.letter === letter);
@@ -137,9 +143,9 @@ function pieceSteps(map: GeneratedMap): AssemblyStep[] {
     return [
       {
         id: `piece-${letter}`,
-        title: `${letter}. ${PIECES[first.kind].name}`,
-        subtitle: first.owner === null ? "Dos, compartidas" : "Una por jugador",
-        lines: piecePlacement(map, first, "tu"),
+        title: map.scenario === "volkus" ? PIECES[first.kind].name : `${letter}. ${PIECES[first.kind].name}`,
+        subtitle: whoPlaces(map, copies, seats),
+        lines: piecePlacement(map, first, copies.length === 1 ? "su" : "tu"),
         note: `${pieceSize(first)}. ${terrainLabel(first.kind)}.`,
         dimensions: copies.flatMap((piece) => pieceDimensions(map, piece, false)),
         letter,
@@ -156,7 +162,7 @@ export function assemblySteps(map: GeneratedMap, seats: Seat[]): AssemblyStep[] 
     ...(map.variant === "hex" ? [cornersStep(map, seats)] : []),
     zonesStep(map),
     objectivesStep(map),
-    ...pieceSteps(map),
+    ...pieceSteps(map, seats),
   ];
 }
 

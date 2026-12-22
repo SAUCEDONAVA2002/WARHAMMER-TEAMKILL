@@ -113,10 +113,9 @@ const METRICS: MetricRow[] = [
 
 const LONGEST_COLUMN_WORD = 10;
 
-const columnName = (seat: Seat): string =>
-  seat.name.split(/\s+/).some((word) => word.length > LONGEST_COLUMN_WORD) || seat.name.length > 18
-    ? seat.tag
-    : seat.name;
+/** Con tres o cuatro columnas los nombres dejan sin sitio a las medidas; la clave ya está en la leyenda. */
+const usesTags = (seats: Seat[]): boolean =>
+  seats.length > 2 || seats.some(({ name }) => name.split(/\s+/).some((word) => word.length > LONGEST_COLUMN_WORD));
 
 export function BalancePanel({ balance, seats }: { balance: MapBalance; seats: Seat[] }) {
   const isEven = balance.worstSpread <= PERFECT_SPREAD;
@@ -136,7 +135,7 @@ export function BalancePanel({ balance, seats }: { balance: MapBalance; seats: S
             </th>
             {seats.map((seat) => (
               <th key={seat.index} scope="col" style={{ "--pc": seat.color } as CSSProperties}>
-                {columnName(seat)}
+                {usesTags(seats) ? <abbr title={seat.name}>{seat.tag}</abbr> : seat.name}
               </th>
             ))}
           </tr>

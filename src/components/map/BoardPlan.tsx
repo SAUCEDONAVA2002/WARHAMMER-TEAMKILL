@@ -242,7 +242,7 @@ function BoardBase({
   projection: PlanProjection;
   outFill: string;
 }) {
-  const { project } = projection;
+  const { project, bounds } = projection;
   const halfW = map.width / 2;
   const halfH = map.height / 2;
   const table: Point[] = [
@@ -272,14 +272,34 @@ function BoardBase({
   const tablePath = toPath(table, project);
   const playPath = toPath(map.playArea, project);
   const center = project({ x: 0, y: 0 });
+  /* Solo la parte visible: ampliada, la mesa entera con trama agota la memoria de dibujo del teléfono. */
+  const corners = table.map(project);
+  const visible = {
+    left: Math.max(bounds.left, Math.min(...corners.map((p) => p.x))),
+    right: Math.min(bounds.right, Math.max(...corners.map((p) => p.x))),
+    top: Math.max(bounds.top, Math.min(...corners.map((p) => p.y))),
+    bottom: Math.min(bounds.bottom, Math.max(...corners.map((p) => p.y))),
+  };
   const outLabel = isHex ? [-1, 1].map((side) => project({ x: side * (halfW - 5), y: -halfH + 2.2 })) : [];
 
   return (
     <g>
       <path className="plan-table" d={tablePath} />
+      {isHex ? (
+        <>
+          <rect
+            className="plan-out"
+            fill={outFill}
+            x={visible.left}
+            y={visible.top}
+            width={Math.max(0, visible.right - visible.left)}
+            height={Math.max(0, visible.bottom - visible.top)}
+          />
+          <path className="plan-table" d={playPath} />
+        </>
+      ) : null}
       <path className="plan-grid" d={fine} />
       <path className="plan-grid plan-grid-strong" d={strong} />
-      {isHex ? <path className="plan-out" fillRule="evenodd" fill={outFill} d={`${tablePath}${playPath}`} /> : null}
       {isHex
         ? map.zones.map((zone) => {
             const end = project(zone.anchor);

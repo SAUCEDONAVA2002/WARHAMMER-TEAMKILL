@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, RefreshCw, X } from "lucide-react";
 import type { RoomMapRecord, RoomSnapshot } from "../../types/game";
-import { backend } from "../../lib/backend";
+import { BackendError, backend } from "../../lib/backend";
 import {
   GENERATOR_VERSION,
   HEX_RADIUS,
@@ -112,8 +112,8 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
       onSnapshotChange(next);
       setDraft(null);
     } catch (cause) {
-      const reason = cause instanceof Error ? cause.message : "";
-      setError(`No se guardó el mapa. Revisa la conexión y vuelve a tocar «Usar este mapa». ${reason}`.trim());
+      const reason = cause instanceof BackendError ? cause.message : "Revisa la conexión.";
+      setError(`No se guardó el mapa. ${reason} Vuelve a tocar «Usar este mapa».`);
     } finally {
       setIsSaving(false);
     }
@@ -133,6 +133,7 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
     const mySeat = seatOf(snapshot, currentPlayerId, current.map.players);
     return (
       <AssemblyGuide
+        key={progressKey}
         measured={current}
         seats={seats}
         mySeat={mySeat}
@@ -309,7 +310,9 @@ function PlanExplorer({ measured, seats, isBusy, options, actions }: PlanExplore
 
   const pick = (piece: MapPiece | null) => {
     setSelectedId(piece?.id ?? null);
-    if (piece) setFocus("terrain");
+    if (!piece) return;
+    setFocus("terrain");
+    plan.current?.scrollIntoView({ block: "start" });
   };
 
   return (
@@ -350,10 +353,7 @@ function PlanExplorer({ measured, seats, isBusy, options, actions }: PlanExplore
           <PieceList
             map={map}
             selectedId={selectedId}
-            onPick={(piece) => {
-              pick(piece);
-              plan.current?.scrollIntoView({ block: "nearest" });
-            }}
+            onPick={pick}
           />
           <BalancePanel balance={balance} seats={seats} />
         </div>
@@ -546,7 +546,7 @@ function closingLines(balance: MeasuredMap["balance"]): string[] {
   return [
     "Todos caminan lo mismo hasta los objetivos y tienen el mismo terreno para cubrirse.",
     clear === 0
-      ? "Ninguna línea de tiro cruza limpia de una zona a otra."
+      ? `${balance.clearLineShare === 0 ? "Ninguna" : "Casi ninguna"} línea de tiro cruza limpia de una zona a otra.`
       : `${clear} de cada 100 líneas de tiro cruzan limpias entre zonas: despliega detrás del terreno pesado.`,
   ];
 }

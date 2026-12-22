@@ -27,6 +27,8 @@ export interface PlacedDimension {
 }
 
 const GLYPH_WIDTH = 0.56;
+/** Cuánto se aleja la cifra de su línea, en alturas de cifra, cuando el sitio normal está ocupado. */
+const LABEL_REACH = [1, 1.6, 2.3];
 const TONE_PRIORITY: Record<Dimension["tone"], number> = { position: 0, guide: 1, size: 2 };
 
 export const platesOverlap = (p: Plate, q: Plate): boolean =>
@@ -56,6 +58,14 @@ function visiblePart(a: Point, b: Point, bounds: PlotBounds): readonly [number, 
 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+/** La línea de extensión sale de la pieza: la cifra va por ese mismo lado para no taparla. */
+function outwardSide(dimension: Dimension, project: (p: Point) => Point, dx: number, dy: number): number | null {
+  const extension = dimension.extensions[0];
+  if (dimension.tone !== "size" || !extension) return null;
+  const [from, to] = extension.map(project);
+  return from && to ? Math.sign((to.x - from.x) * -dy + (to.y - from.y) * dx) || null : null;
+}
 
 function place(
   dimension: Dimension,
@@ -89,14 +99,14 @@ function place(
     for (const t of [0.5, 0.35, 0.65, 0, 1]) put(start + margin + (end - start - margin * 2) * t, 0);
   }
   const middle = (start + end) / 2;
-  const side = dx > 0.01 || (Math.abs(dx) <= 0.01 && dy < 0) ? -1 : 1;
+  const side = outwardSide(dimension, project, dx, dy) ?? (dx > 0.01 || (Math.abs(dx) <= 0.01 && dy < 0) ? -1 : 1);
   for (const across of [side * acrossHalf, -side * acrossHalf]) put(middle, across);
   put(length + alongHalf + 4, 0);
   put(-alongHalf - 4, 0);
-  for (const across of [side * acrossHalf, -side * acrossHalf]) {
-    put(end, across);
-    put(start, across);
-    put(middle, across * 2);
+  for (const reach of LABEL_REACH) {
+    for (const across of [side * acrossHalf * reach, -side * acrossHalf * reach]) {
+      for (const along of [middle, end, start, length + alongHalf, -alongHalf]) put(along, across);
+    }
   }
 
   const plates = spots.map((spot): Plate => ({

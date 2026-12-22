@@ -1,4 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+  type RefObject,
+} from "react";
 import type { Point } from "../../lib/mapGenerator";
 
 export const RULER_PX = 24;
@@ -54,6 +64,7 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
   const pointers = useRef(new Map<number, Point>());
   const gesture = useRef<{ view: View; anchor: Point; spread: number; moved: boolean } | null>(null);
   const glide = useRef(0);
+  const wasDragged = useRef(false);
 
   useLayoutEffect(() => {
     const element = container.current;
@@ -171,7 +182,7 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
     [fit, glideTo, plotHeight, plotWidth, turn],
   );
 
-  const localPoint = (event: PointerEvent): Point => {
+  const localPoint = (event: MouseEvent): Point => {
     const box = event.currentTarget.getBoundingClientRect();
     return { x: event.clientX - box.left, y: event.clientY - box.top };
   };
@@ -190,6 +201,7 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
 
   const onPointerDown = (event: PointerEvent<SVGSVGElement>) => {
     cancelAnimationFrame(glide.current);
+    wasDragged.current = false;
     pointers.current.set(event.pointerId, localPoint(event));
     event.currentTarget.setPointerCapture(event.pointerId);
     beginGesture(pointers.current.size > 1);
@@ -222,11 +234,15 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
   };
 
   const onPointerUp = (event: PointerEvent<SVGSVGElement>) => {
-    const wasTap = gesture.current?.moved === false && event.type === "pointerup";
+    if (gesture.current?.moved) wasDragged.current = true;
     pointers.current.delete(event.pointerId);
-    if (wasTap) onTap(projection.unproject(localPoint(event)), projection.scale);
     if (pointers.current.size > 0) beginGesture(true);
     else gesture.current = null;
+  };
+
+  /* En click y no en pointerup: si la hoja se mueve antes, el click del dedo cae en otro botón. */
+  const onClick = (event: MouseEvent<SVGSVGElement>) => {
+    if (!wasDragged.current) onTap(projection.unproject(localPoint(event)), projection.scale);
   };
 
   const isZoomed = current.zoom > 1.01;
@@ -259,6 +275,6 @@ export function usePlanView({ container, surface, board, onTap }: PlanViewInput)
       setChosenTurn((turn + 1) % 4);
       setView(HOME);
     },
-    handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp },
+    handlers: { onClick, onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp },
   };
 }

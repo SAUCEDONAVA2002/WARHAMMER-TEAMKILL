@@ -22,6 +22,7 @@ import {
   TAB_ORDER,
   type BoardTab,
 } from "./board/boardUtils";
+import { CombatStage } from "./board/combat/CombatStage";
 import { useCombatFlow } from "./board/combat/useCombatFlow";
 import { CombatTab } from "./board/CombatTab";
 import { ConfirmSheet, type ConfirmKind } from "./board/ConfirmSheet";
@@ -35,9 +36,12 @@ import { ScoreSheet } from "./board/ScoreSheet";
 import { SquadTab } from "./board/SquadTab";
 import { useBoardMoments } from "./board/useBoardMoments";
 import { useBoardState } from "./board/useBoardState";
+import { useFallNotices } from "./board/useFallNotices";
 import { useTurnTimer } from "./board/useTurnTimer";
 import { HudButton, HudChip } from "./hud";
 import { canCounteract } from "../lib/kt24Rules";
+import { counteractsWithAnyOrder } from "../data/combatRules";
+import { isSoundOn, saveSoundOn } from "../lib/sound";
 import { QuickRulesPanel } from "./QuickRulesPanel";
 import type { ClashAgentsInfo } from "./VsHyperFrames";
 
@@ -55,17 +59,8 @@ export interface TacticalBoardProps {
   onLeaveRoom: () => void;
 }
 
-const SOUND_KEY = "kt_turn_sound";
 const NOTICE_MS = 2600;
 const COMBAT_HINT_MS = 6000;
-
-function readSound(): boolean {
-  try {
-    return window.localStorage.getItem(SOUND_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
 
 export function TacticalBoard({
   snapshot,
@@ -92,21 +87,22 @@ export function TacticalBoard({
   const [ploysOpen, setPloysOpen] = useState(false);
   const [confirm, setConfirm] = useState<ConfirmKind | null>(null);
   const [resultHidden, setResultHidden] = useState(false);
-  const [soundOn, setSoundOn] = useState(readSound);
+  const [soundOn, setSoundOn] = useState(isSoundOn);
   const [callEndTurn, setCallEndTurn] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [localError, setLocalError] = useState<string | null>(null);
   const [seenCombatId, setSeenCombatId] = useState<string | null>(null);
 
-  const flow = useCombatFlow(board, setLocalError);
+  const flow = useCombatFlow(board, setLocalError, setNotice);
   const moment = useBoardMoments(board, soundOn);
+  const falls = useFallNotices(board);
   const scrollRef = useRef<HTMLElement>(null);
   const scrollByTab = useRef<Partial<Record<BoardTab, number>>>({});
 
   const finished = room.status === "finished";
   const showResult = finished && !resultHidden;
   const rival = rivals.find((p) => p.id === rivalId) ?? rivals[0] ?? null;
-  const combatHint = flow.live && tab !== "combat" ? flow.live : null;
+  const combatHint = flow.live && !flow.stageOpen ? flow.live : null;
 
   useEffect(() => setCallEndTurn(false), [room.activePlayerId, room.round]);
   useEffect(() => {
@@ -156,7 +152,8 @@ export function TacticalBoard({
       standing.length > 0 &&
       standing.every((o) => o.activated) &&
       enemies.some((o) => isStanding(o) && !o.activated);
-    return resolveAgentAction(op, reactionMode, canCounteract(squad, enemies, op));
+    const anyOrder = counteractsWithAnyOrder(board.playersById[op.playerId]?.factionId ?? "", op.templateId);
+    return resolveAgentAction(op, reactionMode, canCounteract(squad, enemies, op, anyOrder));
   };
 
   const runAgentAction = (op: OperativeState) => {
@@ -212,11 +209,7 @@ export function TacticalBoard({
   const toggleSound = () => {
     const next = !soundOn;
     setSoundOn(next);
-    try {
-      window.localStorage.setItem(SOUND_KEY, next ? "on" : "off");
-    } catch {
-      setNotice("El teléfono no dejó guardar esta preferencia.");
-    }
+    if (!saveSoundOn(next)) setNotice("El teléfono no dejó guardar esta preferencia.");
   };
 
   const agent = agentId ? board.operatives.find((op) => op.id === agentId) : undefined;
@@ -273,11 +266,31 @@ export function TacticalBoard({
               </Toast>
             ) : null}
             {combatHint && combatHint.id !== seenCombatId ? (
-              <Toast tone="combat" action={{ label: "Ver dados", run: () => goTo("combat") }}>
+              <Toast tone="combat" action={{ label: "Ver dados", run: flow.openStage }}>
                 {combatHint.defenderPlayerId === currentPlayerId ? "Te atacan con " : "Ataque en curso con "}
                 {combatHint.weaponName}
               </Toast>
             ) : null}
+            {falls.notices.map((fall) => (
+              <Toast
+                key={fall.id}
+                tone="info"
+                action={
+                  fall.commandPoints > 0
+                    ? {
+                        label: `+${fall.commandPoints} PM`,
+                        run: () => {
+                          board.adjustCp(fall.commandPoints);
+                          falls.dismiss(fall.id);
+                        },
+                      }
+                    : undefined
+                }
+                onClose={() => falls.dismiss(fall.id)}
+              >
+                {fall.text}
+              </Toast>
+            ))}
             {notice ? <Toast tone="info">{notice}</Toast> : null}
           </div>
         </header>
@@ -327,7 +340,6 @@ export function TacticalBoard({
                 board={board}
                 flow={flow}
                 factionsById={factionsById}
-                onMarkPlayed={(op) => setOrderFor(op.id)}
                 onPreviewClash={previewClash}
               />
             ) : null}
@@ -432,6 +444,9 @@ export function TacticalBoard({
         <OrderSheet op={orderOp} onClose={() => setOrderFor(null)} onPick={pickOrder} />
       </div>
 
+      {flow.stageOpen && !showResult ? (
+        <CombatStage board={board} flow={flow} onMarkPlayed={(op) => setOrderFor(op.id)} />
+      ) : null}
       <MomentLayer moment={moment} />
       {showResult ? (
         <EndScreen

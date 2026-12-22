@@ -1,4 +1,17 @@
-import { Check } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, Minus, Plus } from "lucide-react";
+import {
+  absentOperatives,
+  leaderToReplace,
+  operativeMax,
+  selectionWeight,
+  squadCapacity,
+  squadCount,
+  squadSelections,
+  whyNotAdd,
+  type AddBlock,
+  type Squad,
+} from "../../data/rosterLimits";
 import type { OperativeSeedInput } from "../../lib/backend";
 import type { FactionData } from "../../types/game";
 import { Pop } from "../hud";
@@ -6,101 +19,195 @@ import { StatIcon } from "../OperativeCard";
 import { FitText, Portrait, StepTitle } from "./pieces";
 
 interface AgentsStepProps {
-  faction?: FactionData;
-  roster: OperativeSeedInput[];
-  excluded: ReadonlySet<number>;
-  onToggle: (index: number) => void;
-  onIncludeAll: () => void;
+  faction: FactionData;
+  squad: Squad;
+  getRoster: (factionId: string, squad?: Squad) => OperativeSeedInput[];
+  onChange: (squad: Squad) => void;
+  /** Null si la escuadra es la de arranque. */
+  onReset: (() => void) | null;
 }
 
-export function AgentsStep({ faction, roster, excluded, onToggle, onIncludeAll }: AgentsStepProps) {
-  const included = roster.length - excluded.size;
-  const templates = new Map(faction?.operatives.map((op) => [op.id, op]));
+const halves = (value: number): string =>
+  Number.isInteger(value) ? String(value) : `${value < 1 ? "" : Math.floor(value)}½`;
+
+const WEIGHT_NOTE: Record<number, string> = { 0: "No ocupa lugar", 0.5: "Ocupa ½ lugar", 2: "Ocupa 2 lugares", 3: "Ocupa 3 lugares" };
+
+function blockMessage(block: AddBlock, name: string, faction: FactionData): string {
+  switch (block) {
+    case "full":
+      return `No queda lugar para ${name}. El comando lleva ${squadCapacity(faction)}: quita a alguien primero.`;
+    case "max":
+      return `Ya llevas el máximo de ${name}.`;
+    case "shared":
+      return `${name} comparte tope con otros agentes que ya llevas. Quita uno de ellos primero.`;
+    case "leader":
+      return "El comando lleva un solo líder.";
+  }
+}
+
+export function AgentsStep({ faction, squad, getRoster, onChange, onReset }: AgentsStepProps) {
+  const [notice, setNotice] = useState<string | null>(null);
+  const catalog = useMemo(
+    () => getRoster(faction.id, Object.fromEntries(faction.operatives.map((op) => [op.id, 1]))),
+    [faction, getRoster],
+  );
+  const templates = new Map(faction.operatives.map((op) => [op.id, op]));
+  const picked = catalog.flatMap((op) => Array.from({ length: squad[op.templateId] ?? 0 }, () => op));
+  const used = squadSelections(faction, squad);
+  const capacity = squadCapacity(faction);
+  const absent = absentOperatives(faction);
+
+  const setCount = (id: string, count: number) => {
+    const { [id]: _previous, ...rest } = squad;
+    onChange(count > 0 ? { ...rest, [id]: count } : rest);
+  };
+
+  const add = (id: string, name: string) => {
+    const block = whyNotAdd(faction, squad, id);
+    if (block === "leader") {
+      const { [leaderToReplace(faction, squad) ?? ""]: _leader, ...rest } = squad;
+      setNotice(null);
+      onChange({ ...rest, [id]: 1 });
+      return;
+    }
+    setNotice(block ? blockMessage(block, name, faction) : null);
+    if (!block) setCount(id, (squad[id] ?? 0) + 1);
+  };
+
+  const remove = (id: string) => {
+    if (squadCount(squad) === 1) {
+      setNotice("El comando necesita al menos un agente.");
+      return;
+    }
+    setNotice(null);
+    setCount(id, (squad[id] ?? 0) - 1);
+  };
 
   return (
     <div className="flex flex-col gap-3">
       <StepTitle
         title="Tus agentes"
-        hint={included === 1 ? "Queda uno: el comando necesita al menos un agente." : "Toca una miniatura para dejarla fuera o volver a llevarla."}
+        hint={`${faction.name} lleva ${faction.teamSize}. Toca una miniatura para dejarla fuera o llevarla.`}
       />
+      {absent > 0 ? (
+        <p className="text-[15px] text-[var(--dim)]">
+          A la app le {absent === 1 ? "falta 1 ficha obligatoria" : `faltan ${absent} fichas obligatorias`} de este equipo: aquí eliges {capacity}.
+        </p>
+      ) : null}
 
       <div className="en-filterbar">
         <div className="flex items-center gap-3">
           <p className="font-sheet shrink-0 text-3xl font-extrabold leading-none tabular-nums" aria-live="polite">
-            <Pop value={included} />
-            <span className="text-xl text-[var(--dim)]">/{roster.length}</span>
-            <span className="sr-only"> agentes en el comando</span>
+            <Pop value={halves(used)} />
+            <span className="text-xl text-[var(--dim)]">/{capacity}</span>
+            <span className="sr-only"> lugares ocupados en el comando</span>
           </p>
           <div aria-hidden="true" className="flex min-w-0 flex-1 gap-[3px]">
-            {roster.map((op, index) => {
-              const isIn = !excluded.has(index);
-              return (
-                <span key={index} className="relative h-10 min-w-0 max-w-10 flex-1 overflow-hidden bg-[var(--surface-2)]">
-                  <Portrait
-                    src={op.portraitUrl}
-                    faction={faction}
-                    className={`h-full w-full transition-[opacity,transform] duration-200 ${isIn ? "" : "scale-50 opacity-0"}`}
-                  />
-                </span>
-              );
-            })}
+            {picked.map((op, index) => (
+              <span key={index} className="relative h-10 min-w-0 max-w-10 flex-1 overflow-hidden bg-[var(--surface-2)]">
+                <Portrait src={op.portraitUrl} faction={faction} className="h-full w-full" />
+              </span>
+            ))}
           </div>
-          {excluded.size > 0 ? (
+          {onReset ? (
             <button
               type="button"
-              onClick={onIncludeAll}
-              className="hud-press fx-fade shrink-0 px-1 text-sm font-bold text-[var(--accent-text)] underline underline-offset-4"
+              onClick={() => {
+                setNotice(null);
+                onReset();
+              }}
+              className="hud-press fx-fade min-h-11 shrink-0 px-1 text-sm font-bold text-[var(--accent-text)] underline underline-offset-4"
             >
-              Llevar todos
+              Restablecer
             </button>
           ) : null}
         </div>
+        <p role="status" className={notice ? "fx-fade mt-1.5 text-[15px] font-semibold text-[var(--accent-text)]" : "sr-only"}>
+          {notice}
+        </p>
       </div>
 
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {roster.map((op, index) => {
-          const isIn = !excluded.has(index);
-          const isLast = isIn && included === 1;
-          const template = templates.get(op.templateId);
+        {catalog.map((op, index) => {
+          const id = op.templateId;
+          const count = squad[id] ?? 0;
+          const isIn = count > 0;
+          const isMany = operativeMax(faction, id) > 1;
+          const template = templates.get(id);
+          const note = WEIGHT_NOTE[selectionWeight(faction, id)];
           return (
-            <li key={index} className="en-enter" style={{ ["--i" as string]: index + 1 }}>
-              <button
-                type="button"
-                aria-pressed={isIn}
-                aria-disabled={isLast}
-                onClick={() => {
-                  if (!isLast) onToggle(index);
-                }}
-                className="en-card hud-press hud-cut-sm h-full"
-              >
-                <Portrait
-                  eager
-                  src={op.portraitUrl}
-                  faction={faction}
-                  className={`en-art h-[clamp(120px,36vw,170px)] w-full ${isIn ? "" : "opacity-40 grayscale"}`}
-                />
-                <span className="flex w-full flex-1 flex-col justify-between gap-2 px-2.5 py-2">
-                  <span className="flex items-center gap-2">
-                    <FitText max="1.125rem" className={isIn ? "" : "text-[var(--dim)]"}>{op.customName}</FitText>
-                    <span
-                      key={isIn ? "in" : "out"}
-                      className={`fx-pop inline-flex! h-6 min-w-6 shrink-0 items-center justify-center text-[13px] font-bold leading-none ${
-                        isIn ? "bg-[var(--accent)] text-[var(--on-accent)]" : "px-1.5 text-[var(--text)] shadow-[inset_0_0_0_1.5px_var(--border)]"
-                      }`}
-                    >
-                      {isIn ? <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3.5} /> : "Fuera"}
+            <li key={id} className="en-enter flex" style={{ ["--i" as string]: index + 1 }}>
+              <div className="en-card hud-cut-sm" data-in={isIn}>
+                <button
+                  type="button"
+                  aria-pressed={isIn}
+                  aria-label={isMany ? `${op.customName}: ${isIn ? "dejar fuera" : "llevar"}` : undefined}
+                  onClick={() => {
+                    if (!isIn) add(id, op.customName);
+                    else if (count === squadCount(squad)) setNotice("El comando necesita al menos un agente.");
+                    else {
+                      setNotice(null);
+                      setCount(id, 0);
+                    }
+                  }}
+                  className="hud-press flex w-full flex-1 flex-col text-left"
+                >
+                  <Portrait
+                    eager
+                    src={op.portraitUrl}
+                    faction={faction}
+                    className={`en-art h-[clamp(120px,36vw,170px)] w-full ${isIn ? "" : "opacity-40 grayscale"}`}
+                  />
+                  <span className="flex w-full flex-1 flex-col justify-between gap-2 px-2.5 py-2">
+                    <span className="flex items-center gap-2">
+                      <FitText max="1.125rem" className={isIn ? "" : "text-[var(--dim)]"}>{op.customName}</FitText>
+                      {isMany ? null : (
+                        <span
+                          key={isIn ? "in" : "out"}
+                          className={`fx-pop inline-flex! h-6 min-w-6 shrink-0 items-center justify-center text-[13px] font-bold leading-none ${
+                            isIn ? "bg-[var(--accent)] text-[var(--on-accent)]" : "px-1.5 text-[var(--text)] shadow-[inset_0_0_0_1.5px_var(--border)]"
+                          }`}
+                        >
+                          {isIn ? <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3.5} /> : "Fuera"}
+                        </span>
+                      )}
                     </span>
+                    {note ? <span className="text-sm font-semibold text-[var(--accent-text)]">{note}</span> : null}
+                    {template ? (
+                      <span className="flex justify-between gap-1 text-sm max-[359px]:grid max-[359px]:grid-cols-2 font-bold tabular-nums text-[var(--dim)]">
+                        <span className="flex items-center gap-1"><StatIcon kind="lpa" /><span className="sr-only">LPA </span>{template.apl}</span>
+                        <span className="flex items-center gap-1"><StatIcon kind="mov" /><span className="sr-only">Movimiento </span>{template.mov}&quot;</span>
+                        <span className="flex items-center gap-1"><StatIcon kind="salv" /><span className="sr-only">Salvación </span>{template.save}+</span>
+                        <span className="flex items-center gap-1"><StatIcon kind="heridas" /><span className="sr-only">Heridas </span>{template.wounds}</span>
+                      </span>
+                    ) : null}
                   </span>
-                  {template ? (
-                    <span className="flex justify-between gap-1 text-sm max-[359px]:grid max-[359px]:grid-cols-2 font-bold tabular-nums text-[var(--dim)]">
-                      <span className="flex items-center gap-1"><StatIcon kind="lpa" /><span className="sr-only">LPA </span>{template.apl}</span>
-                      <span className="flex items-center gap-1"><StatIcon kind="mov" /><span className="sr-only">Movimiento </span>{template.mov}&quot;</span>
-                      <span className="flex items-center gap-1"><StatIcon kind="salv" /><span className="sr-only">Salvación </span>{template.save}+</span>
-                      <span className="flex items-center gap-1"><StatIcon kind="heridas" /><span className="sr-only">Heridas </span>{template.wounds}</span>
+                </button>
+                {isMany ? (
+                  <div className="flex w-full items-stretch border-t border-[var(--border-subtle)]">
+                    <button
+                      type="button"
+                      aria-label={`Quitar un ${op.customName}`}
+                      disabled={!isIn}
+                      onClick={() => remove(id)}
+                      className="hud-press flex h-11 flex-1 items-center justify-center disabled:opacity-35"
+                    >
+                      <Minus aria-hidden="true" className="h-5 w-5" />
+                    </button>
+                    <span className="font-sheet flex min-w-10 items-center justify-center text-xl font-extrabold tabular-nums" aria-live="polite">
+                      <Pop value={count} />
                     </span>
-                  ) : null}
-                </span>
-              </button>
+                    <button
+                      type="button"
+                      aria-label={`Llevar otro ${op.customName}`}
+                      onClick={() => add(id, op.customName)}
+                      className="hud-press flex h-11 flex-1 items-center justify-center text-[var(--accent-text)]"
+                    >
+                      <Plus aria-hidden="true" className="h-5 w-5" />
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </li>
           );
         })}

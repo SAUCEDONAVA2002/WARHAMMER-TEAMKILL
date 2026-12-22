@@ -1,6 +1,6 @@
 # Generador de mapas
 
-Código: `src/lib/mapGenerator.ts` (reglas y equilibrio), `src/lib/volkus.ts` (piezas de Volkus), `src/components/map/` (plano y montaje). Consultado el 21 y 22 de diciembre de 2026.
+Código: `src/lib/mapGenerator.ts` (reglas y equilibrio), `src/lib/volkus.ts` (piezas de Volkus), `src/lib/volkusTrios.ts` (distribuciones para 3), `src/components/map/` (plano y montaje). Consultado el 21 y 22 de diciembre de 2026.
 
 Hay dos escenarios. **Volkus** es el de siempre: usa las piezas reales de Killzone: Volkus. **Otro terreno** usa piezas genéricas y simétricas, con cantidad a elegir. Los mapas guardados antes de que existiera Volkus se abren como "Otro terreno".
 
@@ -48,7 +48,7 @@ Cuántas piezas se usan:
 
 - **2 jugadores:** una caja completa.
 - **4 jugadores:** dos cajas. Los lados de enfrente repiten el reparto girado 180°.
-- **3 jugadores:** piezas de dos cajas, sin los Stronghold. Tres no caben en el hexágono con pasos de 2".
+- **3 jugadores:** una caja completa, con los dos Stronghold, dentro del hexágono.
 
 Reglas de colocación propias de Volkus:
 
@@ -59,7 +59,9 @@ Reglas de colocación propias de Volkus:
 
 ### Cómo se equilibra sin simetría
 
-Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. El generador da una pieza de cada pareja a cada lado, las coloca sueltas y las va moviendo mientras mide a cada jugador por separado. Se queda con el mapa cuando la mayor diferencia es de 14 % o menos y las líneas de tiro limpias entre zonas son 9 % o menos. Si no lo logra en 14 rondas, entrega el mejor que encontró.
+Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. El generador da una pieza de cada pareja a cada lado, las coloca sueltas y las va moviendo mientras mide a cada jugador por separado. Se queda con el mapa cuando la mayor diferencia es de 14 % o menos y las líneas de tiro limpias entre zonas son 9 % o menos. Si no lo logra en 14 rondas, entrega el mejor que encontró. Así se hacen los mapas de 2 y de 4.
+
+Con 3 jugadores hay once piezas para tres lados y apenas caben: buscando desde cero, solo 25 de 173 intentos de 5 a 25 s quedaron en 14 % o menos. Por eso la búsqueda se hizo antes, fuera de la app, y se guardaron 31 distribuciones que cumplen, contando las de ensayos previos. Cada semilla elige una, la gira 0°, 120° o 240° y mueve piezas y objetivos hasta 60 veces. Un cambio solo se acepta si, medido el mapa de nuevo, sigue en 14 % o menos, con 9 % o menos de líneas limpias y las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
 
 Medidos con la misma vara:
 
@@ -67,7 +69,7 @@ Medidos con la misma vara:
 |---|---|
 | Los 6 oficiales de Volkus en Approved Ops 2025 | de 17 % a 57 % |
 | 100 generados para 2 | mediana 9 %, máximo 17 % |
-| 40 generados para 3 | mediana 11 %, máximo 15 % |
+| 100 generados para 3 | mediana 13 %, máximo 14 % |
 | 40 generados para 4 | mediana 9 %, máximo 12 % |
 
 La comparación solo dice que el generador es más parejo en estas medidas. Los mapas oficiales también buscan variedad y misiones distintas.
@@ -85,7 +87,7 @@ La solución es no usar toda la mesa:
 
 Para montarlo sin transportador, cada jugador pone una cinta del centro a su esquina. Esa es su línea. Todas sus medidas son "tantas pulgadas desde el centro" y "tantas a la izquierda o derecha de tu línea", y los números son los mismos para los tres.
 
-En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se refleja en los dos ejes. En Volkus, el hexágono y los objetivos se reparten igual, pero cada pieza se coloca por separado.
+En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se refleja en los dos ejes. En Volkus, el hexágono y los objetivos se reparten igual, pero cada pieza se coloca por separado y se mide desde la línea de un solo jugador.
 
 ## Cómo se genera "Otro terreno"
 
@@ -94,7 +96,7 @@ En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se re
 3. La mejor se retoca de 320 a 480 veces para cortar líneas de tiro entre zonas, repartir la cobertura y dejar los objetivos disputables.
 4. Si quedan demasiadas líneas de tiro limpias, se vuelve a empezar, hasta 12 rondas.
 
-Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congelar la pantalla. En una PC, Volkus tarda entre 0.8 y 1.5 s de mediana y hasta 7 s en el peor caso. En un teléfono real no se ha medido.
+Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congelar la pantalla. En una PC, Volkus para 2 o 4 tarda entre 0.8 y 1.5 s de mediana y hasta 7 s en el peor caso; para 3, 0.2 s de mediana y 0.6 s en el peor de 100. En un teléfono real no se ha medido.
 
 ## Cómo se comprueba el equilibrio
 
@@ -106,7 +108,7 @@ Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congela
 - Camino a la plataforma elevada más cercana.
 - Terreno al que llega antes que nadie.
 
-`bun test src/lib/mapGenerator.test.ts` lo repite en 600 mapas (80 semillas con 2 y con 3 jugadores, 40 con 4, por cada cantidad de terreno) y falla si dos jugadores difieren más de 0.5 %. Otras pruebas mueven un objetivo o quitan una pieza y exigen que la medición lo note. En Volkus se revisan 14 mapas: piezas de la caja, giro correcto, pisos, puertas, pasos, medidas en pulgadas enteras y una diferencia máxima de 17 %.
+`bun test src/lib/mapGenerator.test.ts` lo repite en 600 mapas (80 semillas con 2 y con 3 jugadores, 40 con 4, por cada cantidad de terreno) y falla si dos jugadores difieren más de 0.5 %. Otras pruebas mueven un objetivo o quitan una pieza y exigen que la medición lo note. En Volkus se revisan 22 mapas: piezas de la caja, giro correcto, pisos, puertas, pasos, medidas en pulgadas enteras y una diferencia máxima de 17 %.
 
 ## Límites
 

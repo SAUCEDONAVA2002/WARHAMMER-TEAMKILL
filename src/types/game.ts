@@ -118,8 +118,42 @@ export interface DiceDieResult {
   isSuccess: boolean;
   isCrit: boolean;
   cancelledBy?: string | null;
-  isHotFail?: boolean;
   autoRetained?: boolean; // e.g., cover save
+  /** Regla que cambió el dado al retenerlo. */
+  retainedBy?: "severe" | "rending" | "punishing";
+  /** Lo que salió antes de repetirlo. Un dado solo se repite una vez. */
+  rerolledFrom?: number;
+  rerollRule?: RerollRule;
+  /** Su dueño ya decidió: no se puede repetir más. */
+  locked?: boolean;
+  /** Solo en el primer dado de cada lado: cambia con cada decisión para no pisar la de otro teléfono. */
+  rev?: number;
+  /** Solo en el primer dado de ataque: lo que la tirada necesita y no tiene columna propia. */
+  setup?: CombatSetup;
+}
+
+export type RerollRule = "balanced" | "ceaseless" | "relentless" | "command" | "team";
+
+export interface ReplyWeapon {
+  name: string;
+  dmgNormal: number;
+  dmgCrit: number;
+  rules: string[];
+}
+
+/** Un disparo de Ráfaga o de Área sigue con otros blancos después del principal. */
+export interface CombatSpread {
+  primaryId: string;
+  /** Agentes que ya recibieron este disparo, incluido el de esta tirada. */
+  doneIds: string[];
+}
+
+export interface CombatSetup {
+  stormShield?: boolean;
+  reply?: ReplyWeapon;
+  spread?: CombatSpread;
+  /** Se tira con dados de verdad: la app dice qué tirar y el daño se escribe a mano. */
+  physical?: { attacks: number; replyAttacks: number };
 }
 
 export interface CombatRollState {
@@ -151,7 +185,7 @@ export interface CombatRollState {
   } | null;
   meleePairs?: Array<{
     actor: "attacker" | "defender";
-    action: "strike" | "block";
+    action: "strike" | "block" | "devastate";
     dieId: string;
     targetDieId?: string;
     damageDealt: number;
@@ -250,6 +284,8 @@ export interface RoomSnapshot {
   lastUndo: UndoEntry | null;
   rulesVersion: RulesVersionRecord;
   map?: RoomMapRecord | null;
+  /** Los dados se tiran en la mesa y la app solo dice qué tirar. */
+  physicalDice?: boolean;
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

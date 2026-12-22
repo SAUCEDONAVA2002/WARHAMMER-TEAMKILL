@@ -208,7 +208,7 @@ export function Scorebug({
     : allActivated
       ? "Todos jugaron"
       : isMyTurn
-        ? "Te toca"
+        ? "Es tu turno"
         : active
           ? `Turno de ${active.displayName}`
           : "Turno sin asignar";
@@ -235,9 +235,9 @@ export function Scorebug({
       <FitText
         text={turnTitle}
         max={19}
-        className={`font-sheet font-bold uppercase ${isMyTurn && !allActivated && !finished ? "text-[var(--life)]" : ""}`}
+        className="font-sheet font-bold uppercase"
       />
-      <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs font-semibold leading-none text-[var(--dim)] tabular-nums">
+      <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs font-semibold leading-none text-[var(--text)] tabular-nums">
         {timer.enabled ? (
           <>
             {timer.running ? (
@@ -320,8 +320,16 @@ export function Scorebug({
 
       <div
         className={`relative flex h-[46px] items-stretch border-t border-[var(--border-subtle)] [@media(max-height:500px)]:h-12 [@media(max-height:500px)]:border-l [@media(max-height:500px)]:border-t-0 ${
-          isMyTurn && !finished ? "bg-[var(--life-deep)]" : ""
+          active && !finished ? "border-l-8" : ""
         }`}
+        style={
+          active && !finished
+            ? {
+                borderLeftColor: active.colorHex,
+                backgroundColor: `color-mix(in srgb, ${active.colorHex} ${isMyTurn ? 45 : 18}%, var(--surface))`,
+              }
+            : undefined
+        }
       >
         {isMyTurn && !finished ? (
           <span

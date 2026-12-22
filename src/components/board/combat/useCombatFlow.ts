@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { getRemainingWounds } from "../../../lib/kt24Rules";
-import type { CombatMode, OperativeState, WeaponProfile } from "../../../types/game";
+import { useLayoutEffect, useRef, useState } from "react";
+import { combatSetup, isDiscarded, replyDamage } from "../../../lib/combatStages";
+import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
+import type { CombatMode, CombatRollState, CombatSpread, OperativeState, WeaponProfile } from "../../../types/game";
 import { actionErrorText, isStanding } from "../boardUtils";
 import type { BoardState } from "../useBoardState";
-import { replyDamage } from "./meleeResolution";
 import { buildFight, buildShooting, FALLBACK_MELEE_WEAPON, type Fighter } from "./buildCombat";
 
 export type CombatStep = "attacker" | "weapon" | "target" | "dice";
@@ -14,6 +14,8 @@ export interface WeaponChoice {
   mode: CombatMode;
 }
 
+const NOTHING_LANDED: ReadonlySet<string> = new Set();
+
 export interface CombatOutcome {
   combatId: string;
   weaponName: string;
@@ -23,6 +25,31 @@ export interface CombatOutcome {
   attackerBefore: number;
   /** Lo que la réplica hizo a quien atacó. La sala no lo aplica sola. */
   replyDamage: number;
+  /** Ráfaga o Área: el disparo puede seguir con otros blancos. */
+  spread: SpreadShot | null;
+}
+
+export interface SpreadShot extends CombatSpread {
+  kind: "torrent" | "blast";
+  range: number;
+  /** Total de blancos que admite; null si no hay tope. */
+  limit: number | null;
+  inCover: boolean;
+  obscured: boolean;
+}
+
+function spreadOf(combat: CombatRollState): SpreadShot | null {
+  const { spread } = combatSetup(combat);
+  if (!spread) return null;
+  const { blast, torrent, torrentTargets } = parseWeaponRules(combat.weaponRules);
+  return {
+    ...spread,
+    kind: blast > 0 ? "blast" : "torrent",
+    range: blast || torrent,
+    limit: blast > 0 ? null : torrentTargets,
+    inCover: combat.inCover,
+    obscured: combat.obscured,
+  };
 }
 
 /** Quien no lleva arma cuerpo a cuerpo pelea con el perfil de la que tiene. */
@@ -35,7 +62,7 @@ export function weaponChoices(weapons: WeaponProfile[]): WeaponChoice[] {
   ];
 }
 
-export function useCombatFlow(board: BoardState, onError: (message: string) => void) {
+export function useCombatFlow(board: BoardState, onError: (message: string) => void, onNotice: (message: string) => void) {
   const [attackerId, setAttackerId] = useState<string | null>(null);
   const [choice, setChoice] = useState<{ weaponId: string; mode: CombatMode } | null>(null);
   const [targetId, setTargetId] = useState<string | null>(null);
@@ -45,7 +72,9 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   const [step, setStep] = useState<CombatStep>("attacker");
   const [direction, setDirection] = useState<"fx-next" | "fx-prev">("fx-next");
   const [dismissedId, setDismissedId] = useState<string | null>(null);
-  const [revealedId, setRevealedId] = useState<string | null>(null);
+  const [landed, setLanded] = useState<{ combatId: string; keys: ReadonlySet<string> } | null>(null);
+  /** Quien combate ve la tirada en cuanto existe; el resto de la sala la abre si quiere. */
+  const [stage, setStage] = useState<{ combatId: string; open: boolean } | null>(null);
   const [outcome, setOutcome] = useState<CombatOutcome | null>(null);
   const [freeRoll, setFreeRoll] = useState(false);
   const [launching, setLaunching] = useState(false);
@@ -116,13 +145,40 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
 
   const launch = async () => {
     if (!attacker || !target || !selected) return;
-    const base = { attacker, defender: target, weapon: selected.weapon, roomCode: board.room.code };
+    const base = { attacker, defender: target, weapon: selected.weapon, physical: board.physicalDice };
+    const { blast, torrent } = parseWeaponRules(selected.weapon.rules);
+    const spread = blast > 0 || torrent > 0 ? { primaryId: target.op.id, doneIds: [target.op.id] } : undefined;
     setLaunching(true);
     try {
       await board.createCombat(
         selected.mode === "shoot"
-          ? buildShooting({ ...base, inCover, obscured })
+          ? buildShooting({ ...base, inCover, obscured, spread })
           : buildFight({ ...base, defenderWeapon }),
+      );
+    } catch (err: unknown) {
+      onError(actionErrorText(err, "No se lanzaron los dados. Revisa la conexión y repítelo."));
+    } finally {
+      setLaunching(false);
+    }
+  };
+
+  /** El mismo disparo contra otro blanco: no gasta otra activación. */
+  const spreadTo = async (op: OperativeState, against: { inCover: boolean; obscured: boolean }) => {
+    const shooter = asFighter(standing(outcome?.attackerId ?? null));
+    const weapon = shooter?.template.weapons.find((w) => w.kind === "ranged" && w.name === outcome?.weaponName);
+    if (!shooter || !weapon || !outcome?.spread) return;
+    const { primaryId, doneIds } = outcome.spread;
+    setLaunching(true);
+    try {
+      await board.createCombat(
+        buildShooting({
+          attacker: shooter,
+          defender: { op, template: board.templateOf(op) },
+          weapon,
+          physical: board.physicalDice,
+          ...against,
+          spread: { primaryId, doneIds: [...doneIds, op.id] },
+        }),
       );
     } catch (err: unknown) {
       onError(actionErrorText(err, "No se lanzaron los dados. Revisa la conexión y repítelo."));
@@ -141,7 +197,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
 
   // El resultado se enseña a toda la sala, también en el teléfono que no aplicó el daño.
   const tracked = useRef<CombatOutcome | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (live) {
       if (tracked.current?.combatId !== live.id) {
         tracked.current = {
@@ -152,18 +208,23 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
           attackerBefore: woundsOf(live.attackerOperativeId),
           defenderBefore: woundsOf(live.defenderOperativeId),
           replyDamage: 0,
+          spread: spreadOf(live),
         };
         setOutcome(null);
         setFreeRoll(false);
       }
-      tracked.current.replyDamage = replyDamage(live);
       return;
     }
     if (tracked.current && combat?.id === tracked.current.combatId && combat.status === "resolved") {
-      setOutcome(tracked.current);
+      if (isDiscarded(combat)) onNotice(`Tirada con ${combat.weaponName} descartada, sin daño`);
+      else setOutcome({ ...tracked.current, replyDamage: replyDamage(combat) });
     }
     tracked.current = null;
   });
+
+  const shownId = live?.id ?? outcome?.combatId ?? null;
+  const fighting = combat !== null && [combat.attackerPlayerId, combat.defenderPlayerId].includes(board.current?.id ?? "");
+  const stageOpen = shownId !== null && (stage?.combatId === shownId ? stage.open : fighting);
 
   const restart = () => {
     setOutcome(null);
@@ -197,10 +258,23 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     openWith,
     launch,
     launching,
+    spreadTo,
+    endSpread: () => setOutcome((prev) => (prev ? { ...prev, spread: null } : prev)),
     live,
-    dismiss: () => live && setDismissedId(live.id),
-    revealedId,
-    reveal: (id: string) => setRevealedId(id),
+    landed: live && landed?.combatId === live.id ? landed.keys : NOTHING_LANDED,
+    land: (keys: string[]) => {
+      if (!live) return;
+      setLanded((prev) => ({
+        combatId: live.id,
+        keys: new Set([...(prev?.combatId === live.id ? prev.keys : []), ...keys]),
+      }));
+    },
+    stageOpen,
+    openStage: () => shownId && setStage({ combatId: shownId, open: true }),
+    closeStage: () => {
+      if (outcome) setOutcome(null);
+      else if (shownId) setStage({ combatId: shownId, open: false });
+    },
     outcome,
     restart,
     freeRoll,

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ScrollText, Search, Undo2, X } from "lucide-react";
 import { canCounteract } from "../../lib/kt24Rules";
+import { counteractsWithAnyOrder } from "../../data/combatRules";
 import type { FactionData, OperativeState, PlayerRecord } from "../../types/game";
 import { HudButton, HudChip, IconButton } from "../hud";
 import { AgentCard } from "./AgentCard";
@@ -178,7 +179,16 @@ export function SquadTab({
               key={op.id}
               op={op}
               template={board.templateOf(op)}
-              action={resolveAgentAction(op, reactionMode, canCounteract(ops, enemies, op))}
+              action={resolveAgentAction(
+                op,
+                reactionMode,
+                canCounteract(
+                  ops,
+                  enemies,
+                  op,
+                  counteractsWithAnyOrder(board.playersById[op.playerId]?.factionId ?? "", op.templateId),
+                ),
+              )}
               index={index}
               isActive={board.room.activeOperativeId === op.id}
               editable={editable}

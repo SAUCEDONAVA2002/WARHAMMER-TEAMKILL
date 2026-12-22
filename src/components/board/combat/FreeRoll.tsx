@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, Dices, Minus, Plus } from "lucide-react";
-import { seededRollD6 } from "../../../lib/kt24Rules";
+import { createSeed, seededRollD6 } from "../../../lib/kt24Rules";
 import type { DiceDieResult } from "../../../types/game";
 import { HudButton, HudChip, IconButton } from "../../hud";
 import {
@@ -11,7 +11,6 @@ import {
   type DiceTheme,
 } from "../../WarhammerDice3D";
 import type { BoardState } from "../useBoardState";
-import { createCombatSeed } from "./buildCombat";
 import { NO_INITIATIVE } from "./CombatLive";
 import { DiceRow } from "./DiceRow";
 
@@ -139,7 +138,7 @@ export function FreeRoll({ board, onClose }: { board: BoardState; onClose: () =>
     return () => window.clearTimeout(timer);
   }, [roll]);
 
-  const throwDice = () => setRoll((prev) => buildRoll((prev?.id ?? 0) + 1, createCombatSeed("libre"), count, hit, versus));
+  const throwDice = () => setRoll((prev) => buildRoll((prev?.id ?? 0) + 1, createSeed(), count, hit, versus));
   const changeHit = (next: number) => {
     setHit(next);
     setRoll((prev) => (prev ? buildRoll(prev.id, prev.seed, prev.attack.length, next, prev.defense.length > 0) : prev));

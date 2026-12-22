@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
-import { Minus, Plus, RotateCw } from "lucide-react";
+import { Maximize2, Minimize2, Minus, Plus, RotateCw, Scan } from "lucide-react";
 import {
   CONTROL_RADIUS,
   OBJECTIVE_RADIUS,
@@ -16,7 +16,11 @@ import { IconButton } from "../hud";
 import type { Dimension } from "./dimensions";
 import { DimensionLabel, DimensionLine, placeDimensions, platesOverlap, type Plate } from "./PlanDimension";
 import { mapSummary, type Seat } from "./planText";
+import { useFullScreen } from "./useFullScreen";
 import { RULER_PX, rotateQuarter, usePlanView, type PlanProjection } from "./usePlanView";
+
+/** Píxeles por pulgada desde los que caben las cifras grandes en todas las medidas. */
+const ROOMY_SCALE = 22;
 
 export type PlanFocus = "zones" | "objectives" | "terrain";
 export type PieceState = "active" | "normal" | "muted" | "ghost";
@@ -99,11 +103,15 @@ export function BoardPlan({
     [map.pieces, onPickPiece],
   );
 
+  const root = useRef<HTMLDivElement>(null);
+  const { isFull, enter, exit } = useFullScreen(root);
+
   const { projection, isZoomed, canZoomIn, frame, zoomBy, turnBoard, handlers } = usePlanView({
     container,
     surface,
     board: extent ?? map,
     onTap: pick,
+    isFull,
   });
   const { project, bounds, scale, size } = projection;
 
@@ -128,11 +136,12 @@ export function BoardPlan({
     ...tokens,
     ...map.pieces.flatMap((piece) => (pieceState(piece) === "ghost" ? [] : (tags.get(piece.id) ?? []))),
   ];
-  const placed = isReady ? placeDimensions(dimensions, project, bounds, isLarge, occupied) : [];
+  const hasLargeText = isLarge || (isFull && scale >= ROOMY_SCALE);
+  const placed = isReady ? placeDimensions(dimensions, project, bounds, hasLargeText, occupied) : [];
   const plates = placed.map(({ plate }) => plate);
 
   return (
-    <div className="plan" style={vars({ "--board-ratio": map.height / map.width })}>
+    <div ref={root} className="plan" data-full={isFull || undefined} style={vars({ "--board-ratio": map.height / map.width })}>
       <div ref={container} className="plan-stage" data-busy={isBusy || undefined}>
         <svg
           ref={surface}
@@ -217,6 +226,11 @@ export function BoardPlan({
           ) : null}
         </svg>
         {isBusy ? <span aria-hidden="true" className="plan-scan" /> : null}
+        {isFull ? null : (
+          <IconButton label="Ver el plano a pantalla completa" onClick={enter} className="plan-full-toggle plan-full-enter">
+            <Maximize2 aria-hidden="true" className="h-5 w-5" />
+          </IconButton>
+        )}
       </div>
       <div className="plan-toolbar">
         <div className="plan-toolbar-main">{children}</div>
@@ -229,6 +243,16 @@ export function BoardPlan({
         <IconButton label="Acercar" onClick={() => zoomBy(1.7)} disabled={!canZoomIn}>
           <Plus aria-hidden="true" className="h-5 w-5" />
         </IconButton>
+        {isFull ? (
+          <IconButton label="Ver la mesa entera" onClick={() => frame(null)} disabled={!isZoomed}>
+            <Scan aria-hidden="true" className="h-5 w-5" />
+          </IconButton>
+        ) : null}
+        {isFull ? (
+          <IconButton label="Salir de pantalla completa" onClick={exit} className="plan-full-toggle">
+            <Minimize2 aria-hidden="true" className="h-5 w-5" />
+          </IconButton>
+        ) : null}
       </div>
     </div>
   );

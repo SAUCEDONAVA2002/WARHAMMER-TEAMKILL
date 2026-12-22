@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import {
   BookOpen,
+  Dices,
   ChevronRight,
   Flag,
   History,
@@ -223,6 +224,14 @@ export function MoreTab({
               </div>
             ) : null}
             <Switch icon={<Volume2 aria-hidden="true" className="h-6 w-6" />} label="Sonido al tocarte" on={soundOn} onChange={onToggleSound} />
+            {canEdit ? (
+              <Switch
+                icon={<Dices aria-hidden="true" className="h-6 w-6" />}
+                label="Dados físicos"
+                on={board.physicalDice}
+                onChange={() => void board.setPhysicalDice(!board.physicalDice)}
+              />
+            ) : null}
             {canEdit && room.round < LAST_ROUND ? (
               <Row icon={<Flag aria-hidden="true" className="h-6 w-6" />} label={`Cerrar la ronda ${room.round}`} onClick={() => onConfirm("endRound")} />
             ) : null}

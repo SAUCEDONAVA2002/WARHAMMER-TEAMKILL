@@ -47,15 +47,6 @@ const SVG_ICONS = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C7 6 5 11 7 17L12 21L17 17C19 11 17 6 12 3Z"/><path d="M9 10L12 14L15 10"/></svg>',
 } as const;
 
-export const KASRKIN_ROSTER_LIMITS = {
-  teamSize: 10,
-  leaderId: "sargento-kasrkin",
-  repeatableIds: ["soldado-kasrkin"] as string[],
-  maxByTemplateId: {
-    "artillero-kasrkin": 4,
-  } as Record<string, number>,
-};
-
 const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
   {
     id: "sargento-vigia",
@@ -71,7 +62,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "astartes-leader-plasma",
     weapons: [
       {
-        id: "dw-sgt-plasma-normal",
+        id: "sargento-vigia-w1",
         name: "Pistola de plasma (normal)",
         kind: "ranged",
         atk: 4,
@@ -81,17 +72,17 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 8"', "Penetración 1"],
       },
       {
-        id: "dw-sgt-plasma-overcharge",
+        id: "sargento-vigia-w2",
         name: "Pistola de plasma (sobrecarga)",
         kind: "ranged",
         atk: 4,
         hit: 3,
         dmgNormal: 4,
         dmgCrit: 5,
-        rules: ['Alcance 8"', "Letal 5+", "Penetración 1", "Sobrecalentamiento"],
+        rules: ['Alcance 8"', "Sobrecalentamiento", "Letal 5+", "Penetración 1"],
       },
       {
-        id: "dw-sgt-power-weapon",
+        id: "sargento-vigia-w3",
         name: "Arma de energía",
         kind: "melee",
         atk: 5,
@@ -128,7 +119,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "astartes-shield-mace",
     weapons: [
       {
-        id: "dw-egida-bolter-pistol",
+        id: "egida-w1",
         name: "Pistola bólter",
         kind: "ranged",
         atk: 4,
@@ -138,7 +129,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 8"'],
       },
       {
-        id: "dw-egida-mace-shield",
+        id: "egida-w2",
         name: "Maza de energía y escudo de tormenta",
         kind: "melee",
         atk: 5,
@@ -176,27 +167,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "astartes-gravis-frag",
     weapons: [
       {
-        id: "dw-bomb-frag-shell",
-        name: "Cañón frag (proyectil)",
-        kind: "ranged",
-        atk: 4,
-        hit: 3,
-        dmgNormal: 5,
-        dmgCrit: 7,
-        rules: ["Penetración 1", "Desgarradora"],
-      },
-      {
-        id: "dw-bomb-frag-hail",
-        name: "Cañón frag (metralla)",
-        kind: "ranged",
-        atk: 5,
-        hit: 3,
-        dmgNormal: 4,
-        dmgCrit: 5,
-        rules: ['Ráfaga 2"'],
-      },
-      {
-        id: "dw-bomb-bolter-pistol",
+        id: "bombardero-w1",
         name: "Pistola bólter",
         kind: "ranged",
         atk: 4,
@@ -206,7 +177,27 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 8"'],
       },
       {
-        id: "dw-bomb-fists",
+        id: "bombardero-w2",
+        name: "Cañón frag (proyectil)",
+        kind: "ranged",
+        atk: 4,
+        hit: 3,
+        dmgNormal: 5,
+        dmgCrit: 7,
+        rules: ["Penetración 1", "Desgarradora"],
+      },
+      {
+        id: "bombardero-w3",
+        name: "Cañón frag (metralla)",
+        kind: "ranged",
+        atk: 5,
+        hit: 3,
+        dmgNormal: 4,
+        dmgCrit: 5,
+        rules: ['Ráfaga 2"'],
+      },
+      {
+        id: "bombardero-w4",
         name: "Puños",
         kind: "melee",
         atk: 4,
@@ -233,7 +224,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "astartes-recon-carbine",
     weapons: [
       {
-        id: "dw-disruptor-carbine",
+        id: "disruptor-w1",
         name: "Carabina bólter de tirador",
         kind: "ranged",
         atk: 4,
@@ -243,7 +234,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
         rules: ["Letal 5+"],
       },
       {
-        id: "dw-disruptor-fists",
+        id: "disruptor-w2",
         name: "Puños",
         kind: "melee",
         atk: 4,
@@ -281,27 +272,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "astartes-heavy-plasma",
     weapons: [
       {
-        id: "dw-tirador-plasma-normal",
-        name: "Incinerador de plasma pesado (normal)",
-        kind: "ranged",
-        atk: 5,
-        hit: 3,
-        dmgNormal: 4,
-        dmgCrit: 6,
-        rules: ["Penetración 1"],
-      },
-      {
-        id: "dw-tirador-plasma-overcharge",
-        name: "Incinerador de plasma pesado (sobrecarga)",
-        kind: "ranged",
-        atk: 5,
-        hit: 3,
-        dmgNormal: 5,
-        dmgCrit: 6,
-        rules: ["Letal 5+", "Penetración 1", "Sobrecalentamiento"],
-      },
-      {
-        id: "dw-tirador-bolter-pistol",
+        id: "tirador-w1",
         name: "Pistola bólter",
         kind: "ranged",
         atk: 4,
@@ -311,7 +282,27 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 8"'],
       },
       {
-        id: "dw-tirador-fists",
+        id: "tirador-w2",
+        name: "Incinerador de plasma pesado (normal)",
+        kind: "ranged",
+        atk: 5,
+        hit: 3,
+        dmgNormal: 4,
+        dmgCrit: 6,
+        rules: ["Penetración 1"],
+      },
+      {
+        id: "tirador-w3",
+        name: "Incinerador de plasma pesado (sobrecarga)",
+        kind: "ranged",
+        atk: 5,
+        hit: 3,
+        dmgNormal: 5,
+        dmgCrit: 6,
+        rules: ["Sobrecalentamiento", "Letal 5+", "Penetración 1"],
+      },
+      {
+        id: "tirador-w4",
         name: "Puños",
         kind: "melee",
         atk: 4,
@@ -399,7 +390,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-sergeant",
     weapons: [
       {
-        id: "ks-sgt-bolter-pistol",
+        id: "sargento-kasrkin-w1",
         name: "Pistola bólter",
         kind: "ranged",
         atk: 4,
@@ -409,37 +400,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 8"'],
       },
       {
-        id: "ks-sgt-plasma-normal",
-        name: "Pistola de plasma (normal)",
-        kind: "ranged",
-        atk: 4,
-        hit: 3,
-        dmgNormal: 3,
-        dmgCrit: 5,
-        rules: ['Alcance 8"', "Penetración 1"],
-      },
-      {
-        id: "ks-sgt-plasma-overcharge",
-        name: "Pistola de plasma (sobrecarga)",
-        kind: "ranged",
-        atk: 4,
-        hit: 3,
-        dmgNormal: 4,
-        dmgCrit: 5,
-        rules: ['Alcance 8"', "Letal 5+", "Penetración 1", "Sobrecalentamiento"],
-      },
-      {
-        id: "ks-sgt-hotshot-pistol",
-        name: "Pistola láser potenciada",
-        kind: "ranged",
-        atk: 4,
-        hit: 3,
-        dmgNormal: 3,
-        dmgCrit: 4,
-        rules: ['Alcance 8"'],
-      },
-      {
-        id: "ks-sgt-hotshot-lasgun",
+        id: "sargento-kasrkin-w2",
         name: "Rifle láser potenciado",
         kind: "ranged",
         atk: 4,
@@ -449,7 +410,37 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-sgt-chainsword",
+        id: "sargento-kasrkin-w3",
+        name: "Pistola láser potenciada",
+        kind: "ranged",
+        atk: 4,
+        hit: 3,
+        dmgNormal: 3,
+        dmgCrit: 4,
+        rules: ['Alcance 8"'],
+      },
+      {
+        id: "sargento-kasrkin-w4",
+        name: "Pistola de plasma (normal)",
+        kind: "ranged",
+        atk: 4,
+        hit: 3,
+        dmgNormal: 3,
+        dmgCrit: 5,
+        rules: ['Alcance 8"', "Penetración 1"],
+      },
+      {
+        id: "sargento-kasrkin-w5",
+        name: "Pistola de plasma (sobrecarga)",
+        kind: "ranged",
+        atk: 4,
+        hit: 3,
+        dmgNormal: 4,
+        dmgCrit: 5,
+        rules: ['Alcance 8"', "Sobrecalentamiento", "Letal 5+", "Penetración 1"],
+      },
+      {
+        id: "sargento-kasrkin-w6",
         name: "Espada sierra",
         kind: "melee",
         atk: 4,
@@ -459,17 +450,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-sgt-power-weapon",
-        name: "Arma de energía",
-        kind: "melee",
-        atk: 4,
-        hit: 3,
-        dmgNormal: 4,
-        dmgCrit: 6,
-        rules: ["Letal 5+"],
-      },
-      {
-        id: "ks-sgt-gunbutt",
+        id: "sargento-kasrkin-w7",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -477,6 +458,16 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         dmgNormal: 2,
         dmgCrit: 3,
         rules: [],
+      },
+      {
+        id: "sargento-kasrkin-w8",
+        name: "Arma de energía",
+        kind: "melee",
+        atk: 4,
+        hit: 3,
+        dmgNormal: 4,
+        dmgCrit: 6,
+        rules: ["Letal 5+"],
       },
     ],
     rules: [
@@ -508,7 +499,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-trooper",
     weapons: [
       {
-        id: "ks-trooper-hotshot",
+        id: "soldado-kasrkin-w1",
         name: "Rifle láser potenciado",
         kind: "ranged",
         atk: 4,
@@ -518,7 +509,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-trooper-gunbutt",
+        id: "soldado-kasrkin-w2",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -551,7 +542,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-medic",
     weapons: [
       {
-        id: "ks-medic-hotshot",
+        id: "medico-combate-kasrkin-w1",
         name: "Rifle láser potenciado",
         kind: "ranged",
         atk: 4,
@@ -561,7 +552,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-medic-gunbutt",
+        id: "medico-combate-kasrkin-w2",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -600,7 +591,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-demotemplate",
     weapons: [
       {
-        id: "ks-demo-hotshot-pistol",
+        id: "demoliciones-kasrkin-w1",
         name: "Pistola láser potenciada",
         kind: "ranged",
         atk: 4,
@@ -610,7 +601,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 8"'],
       },
       {
-        id: "ks-demo-gunbutt",
+        id: "demoliciones-kasrkin-w2",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -653,18 +644,18 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-gunner",
     weapons: [
       {
-        id: "ks-gunner-flamer",
+        id: "artillero-kasrkin-w1",
         name: "Lanzallamas",
         kind: "ranged",
         atk: 4,
         hit: 2,
         dmgNormal: 3,
         dmgCrit: 3,
-        rules: ['Alcance 8"', 'Ráfaga 2"', "Saturación"],
+        rules: ['Alcance 8"', "Saturación", 'Ráfaga 2"'],
       },
       {
-        id: "ks-gunner-grenade-frag",
-        name: "Lanzagranadas (frag)",
+        id: "artillero-kasrkin-w2",
+        name: "Lanzagranadas (fragmentación)",
         kind: "ranged",
         atk: 4,
         hit: 3,
@@ -673,7 +664,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ['Área 2"'],
       },
       {
-        id: "ks-gunner-grenade-krak",
+        id: "artillero-kasrkin-w3",
         name: "Lanzagranadas (perforante)",
         kind: "ranged",
         atk: 4,
@@ -683,7 +674,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ["Penetración 1"],
       },
       {
-        id: "ks-gunner-volley-focused",
+        id: "artillero-kasrkin-w4",
         name: "Fusil repetidor potenciado (concentrado)",
         kind: "ranged",
         atk: 5,
@@ -693,7 +684,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ["Críticos de penetración 1"],
       },
       {
-        id: "ks-gunner-volley-sweeping",
+        id: "artillero-kasrkin-w5",
         name: "Fusil repetidor potenciado (barrido)",
         kind: "ranged",
         atk: 4,
@@ -703,7 +694,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ["Críticos de penetración 1", 'Ráfaga 1"'],
       },
       {
-        id: "ks-gunner-meltagun",
+        id: "artillero-kasrkin-w6",
         name: "Rifle de fusión",
         kind: "ranged",
         atk: 4,
@@ -713,7 +704,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ['Alcance 6"', "Devastadora 4", "Penetración 2"],
       },
       {
-        id: "ks-gunner-plasma-normal",
+        id: "artillero-kasrkin-w7",
         name: "Rifle de plasma (normal)",
         kind: "ranged",
         atk: 4,
@@ -723,17 +714,17 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ["Penetración 1"],
       },
       {
-        id: "ks-gunner-plasma-overcharge",
-        name: "Rifle de plasma (sobrecargado)",
+        id: "artillero-kasrkin-w8",
+        name: "Rifle de plasma (sobrecarga)",
         kind: "ranged",
         atk: 4,
         hit: 3,
         dmgNormal: 5,
         dmgCrit: 6,
-        rules: ["Letal 5+", "Penetración 1", "Sobrecalentamiento"],
+        rules: ["Sobrecalentamiento", "Letal 5+", "Penetración 1"],
       },
       {
-        id: "ks-gunner-gunbutt",
+        id: "artillero-kasrkin-w9",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -766,7 +757,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-recon",
     weapons: [
       {
-        id: "ks-recon-hotshot",
+        id: "explorador-kasrkin-w1",
         name: "Rifle láser potenciado",
         kind: "ranged",
         atk: 4,
@@ -776,7 +767,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-recon-gunbutt",
+        id: "explorador-kasrkin-w2",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -815,7 +806,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-sharpshooter",
     weapons: [
       {
-        id: "ks-sniper-concealed",
+        id: "francotirador-kasrkin-w1",
         name: "Rifle de francotirador potenciado (oculto)",
         kind: "ranged",
         atk: 4,
@@ -825,8 +816,8 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ["Devastadora 3", "Pesada", "Silenciosa", "Posición oculta*"],
       },
       {
-        id: "ks-sniper-mobile",
-        name: "Rifle de francotirador potenciado (móvil)",
+        id: "francotirador-kasrkin-w2",
+        name: "Rifle de francotirador potenciado (en movimiento)",
         kind: "ranged",
         atk: 4,
         hit: 3,
@@ -835,8 +826,8 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-sniper-stationary",
-        name: "Rifle de francotirador potenciado (inmóvil)",
+        id: "francotirador-kasrkin-w3",
+        name: "Rifle de francotirador potenciado (estático)",
         kind: "ranged",
         atk: 4,
         hit: 2,
@@ -845,7 +836,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: ["Devastadora 3", "Pesada"],
       },
       {
-        id: "ks-sniper-gunbutt",
+        id: "francotirador-kasrkin-w4",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -883,7 +874,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
     model3dHint: "kasrkin-vox",
     weapons: [
       {
-        id: "ks-vox-hotshot",
+        id: "vocosoldado-kasrkin-w1",
         name: "Rifle láser potenciado",
         kind: "ranged",
         atk: 4,
@@ -893,7 +884,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
       {
-        id: "ks-vox-gunbutt",
+        id: "vocosoldado-kasrkin-w2",
         name: "Culata",
         kind: "melee",
         atk: 3,
@@ -1206,7 +1197,7 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     accentColor: "#4a7796",
     iconSvg: SVG_ICONS.aquila,
     summary: "Especialistas en combates en espacios cerrados con escudos de abordaje y sopletes de fusión.",
-    teamSize: 12,
+    teamSize: 11,
   },
   {
     id: "inquisitorial-agents",
@@ -1356,7 +1347,7 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     accentColor: "#3f759c",
     iconSvg: SVG_ICONS.aquila,
     summary: "Paracaidistas de élite del Militarum Tempestus con inserción aérea y servo-torreta.",
-    teamSize: 10,
+    teamSize: 11,
   },
   {
     id: "vespid-stingwings",
@@ -1483,7 +1474,13 @@ const CORE_FACTIONS: FactionData[] = [
       },
     ],
     ploys: KASRKIN_PLOYS,
-    operatives: KASRKIN_OPERATIVES,
+    // Regla de facción: todas sus armas a distancia tienen Severo.
+    operatives: KASRKIN_OPERATIVES.map((operative) => ({
+      ...operative,
+      weapons: operative.weapons.map((weapon) =>
+        weapon.kind === "ranged" ? { ...weapon, rules: [...weapon.rules, "Severo"] } : weapon,
+      ),
+    })),
   },
 ];
 

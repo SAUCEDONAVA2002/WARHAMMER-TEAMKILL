@@ -1,102 +1,19 @@
-import { lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Crown, Dices, LogOut } from "lucide-react";
 import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
 import { BottomSheet, HudButton, IconButton } from "../hud";
-import type { InitiativeDiceEntry } from "../WarhammerDice3D";
 import { leadPortrait } from "./entryData";
-import { getActivePlayers, type InitiativeRoll, type InitiativeState } from "./initiativeState";
+import { InitiativeDie } from "./InitiativeDie";
+import { getActivePlayers, type InitiativeState } from "./initiativeState";
 import { createInitiativeShow, type InitiativeShow } from "./initiativeShow";
 import { LeaveSheet } from "./LeaveSheet";
-import { LoadBoundary } from "./LoadBoundary";
 import { ActionBar, buzz, ErrorNote, FitText, Letters, Portrait, TeamDie, WaitingDots } from "./pieces";
 import { bandStyle, Seams } from "./stage";
 import { prefersStillness } from "./stageFx";
 
-const WarhammerDice3D = lazy(() =>
-  import("../WarhammerDice3D").then((m) => ({ default: m.WarhammerDice3D })),
-);
-
 const TOTAL_ROUNDS = 4;
 /** Si el anfitrión no está, los demás también pueden destrabar la ronda pasado este tiempo. */
 const UNBLOCK_AFTER_MS = 20_000;
-/** Con la pestaña en segundo plano o sin WebGL el dado puede no avisar que cayó. */
-const LAND_LIMIT_MS = 5_000;
-/** Espera a que termine la entrada de la pantalla antes de preparar el dado. */
-const WARM_UP_AFTER_MS = 900;
-
-function ThrownDie({
-  player,
-  roll,
-  onLanded,
-}: {
-  player: PlayerRecord;
-  roll: InitiativeRoll;
-  onLanded: (key: string, playerId: string) => void;
-}) {
-  const { id, displayName, colorHex } = player;
-  const { value, key } = roll;
-  const entries = useMemo<InitiativeDiceEntry[]>(
-    () => [{ id, displayName, colorHex, roll: value }],
-    [id, displayName, colorHex, value],
-  );
-  const reported = useRef(false);
-  const land = useCallback(() => {
-    if (reported.current) return;
-    reported.current = true;
-    onLanded(key, id);
-  }, [id, key, onLanded]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(land, LAND_LIMIT_MS);
-    return () => window.clearTimeout(timer);
-  }, [land]);
-  return (
-    <LoadBoundary
-      label="Cargando el dado"
-      loading={
-        <span className="flex h-full items-center justify-center">
-          <TeamDie colorHex={colorHex} size={92} motion="shake" />
-        </span>
-      }
-      failure={
-        <span className="font-sheet flex h-full items-center justify-center text-8xl font-black">{value}</span>
-      }
-    >
-      <WarhammerDice3D
-        bare
-        mode="initiative"
-        initiativePlayers={entries}
-        seed={key}
-        rollKey={key}
-        onRollComplete={land}
-      />
-    </LoadBoundary>
-  );
-}
-
-/** Tirada invisible que deja compilados los materiales: sin ella, la primera tirada real se congela. */
-function DieWarmUp({ player }: { player: PlayerRecord }) {
-  const { id, displayName, colorHex } = player;
-  const [ready, setReady] = useState(false);
-  const entries = useMemo<InitiativeDiceEntry[]>(
-    () => [{ id, displayName, colorHex, roll: 1 }],
-    [id, displayName, colorHex],
-  );
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), WARM_UP_AFTER_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!ready) return null;
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-16 w-16 opacity-0">
-      <LoadBoundary label="Preparando el dado" loading={<></>} failure={null}>
-        <WarhammerDice3D bare mode="initiative" initiativePlayers={entries} seed="warm-up" />
-      </LoadBoundary>
-    </div>
-  );
-}
 
 interface InitiativeScreenProps {
   snapshot: RoomSnapshot;
@@ -170,7 +87,6 @@ export function InitiativeScreen({
     };
   }, [bandCount]);
 
-  const warmUpFor = winner ? undefined : (me ?? contenders[0]);
   const winnerId = winner?.id;
   useEffect(() => {
     if (winnerId) show.current?.crown(winnerId);
@@ -269,20 +185,18 @@ export function InitiativeScreen({
               <div className="en-band-tint" />
               <div className={nameLeft ? "en-col-b" : "en-col-a"} data-die data-count={lineup.length}>
                 {isWinner ? <span className="en-init-win" /> : null}
-                {roll && !shaking ? (
-                  <ThrownDie key={roll.key} player={player} roll={roll} onLanded={handleLanded} />
-                ) : (
-                  <span
-                    className="flex h-full items-center justify-center"
-                    onClick={mine && iMustRoll && busy === null ? onRoll : undefined}
-                  >
-                    <TeamDie
-                      colorHex={player.colorHex}
-                      size={lineup.length === 2 ? 132 : 92}
-                      motion={shaking ? "shake" : "idle"}
-                    />
-                  </span>
-                )}
+                <div
+                  className="relative h-full w-full"
+                  onClick={mine && iMustRoll && busy === null ? onRoll : undefined}
+                >
+                  <InitiativeDie
+                    colorHex={player.colorHex}
+                    roll={shaking ? null : (roll ?? null)}
+                    shaking={shaking}
+                    side={nameLeft ? 1 : -1}
+                    onLanded={(key) => handleLanded(key, player.id)}
+                  />
+                </div>
               </div>
               <div
                 data-init-info
@@ -310,7 +224,6 @@ export function InitiativeScreen({
         <li aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Seams count={lineup.length} />
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-          {warmUpFor ? <DieWarmUp key={warmUpFor.id} player={warmUpFor} /> : null}
         </li>
         {leaving && starter ? (
           <li

@@ -12,11 +12,14 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource/barlow-condensed/latin-900.css";
 import "./styles/theme.css";
 import App from "./App";
+import { unlockAudioOnTouch } from "./lib/sound";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
   throw new Error("No se encontro el elemento #root en index.html.");
 }
+
+unlockAudioOnTouch();
 
 createRoot(rootElement).render(
   <StrictMode>

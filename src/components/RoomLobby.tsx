@@ -1,3 +1,4 @@
+import type { Squad } from "../data/rosterLimits";
 import type { OperativeSeedInput } from "../lib/backend";
 import type { FactionData, RoomSnapshot } from "../types/game";
 import { EntryFlow } from "./entry/EntryFlow";
@@ -7,7 +8,7 @@ import { WaitingRoom } from "./entry/WaitingRoom";
 export interface RoomLobbyProps {
   factions: FactionData[];
   factionsById: Readonly<Record<string, FactionData>>;
-  getRoster: (factionId: string) => OperativeSeedInput[];
+  getRoster: (factionId: string, squad?: Squad) => OperativeSeedInput[];
   snapshot: RoomSnapshot | null;
   currentPlayerId: string | null;
   initialRoomCode: string;

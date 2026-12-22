@@ -1,3 +1,4 @@
+import type { Squad } from "../../data/rosterLimits";
 import type { FactionData, RoomMode, TeamFormat } from "../../types/game";
 
 export interface PlayerProfileInput {
@@ -11,16 +12,17 @@ export interface MatchSettings {
   mode: RoomMode;
   teamFormat: TeamFormat;
   vpMode: "simple" | "detailed";
+  physicalDice: boolean;
 }
 
 export interface CreateRoomInput extends PlayerProfileInput, MatchSettings {
-  excludedOperatives: number[];
+  squad: Squad;
 }
 
 export interface JoinRoomInput extends PlayerProfileInput {
   code: string;
   isSpectator: boolean;
-  excludedOperatives: number[];
+  squad: Squad;
 }
 
 export interface EntryError {
@@ -66,6 +68,8 @@ export const VP_LABEL: Record<MatchSettings["vpMode"], string> = {
   detailed: "PV por operación",
   simple: "PV simples",
 };
+
+export const DICE_LABEL = { app: "Dados en la app", physical: "Dados físicos" } as const;
 
 export function colorLabel(hex: string): string {
   return TEAM_COLORS.find((c) => c.hex === hex)?.label ?? "Propio";

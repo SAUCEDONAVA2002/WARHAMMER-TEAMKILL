@@ -1,5 +1,6 @@
 import type { RoomMapRecord } from "../types/game";
 import { VOLKUS_PIECES, isVolkusKind, volkusPlan, volkusSlots, type VolkusKind } from "./volkus";
+import { VOLKUS_TRIOS, type VolkusTrio } from "./volkusTrios";
 
 export type MapPlayers = RoomMapRecord["players"];
 export type MapDensity = RoomMapRecord["density"];
@@ -1100,7 +1101,7 @@ function genericPieces(layout: Layout): MapPiece[] {
   });
 }
 
-/** La letra es la de la clave oficial. Con 3 jugadores las repetidas no comparten medidas: cada una es un paso. */
+/** La letra es la de la clave oficial. Solo con 4 jugadores hay dos cajas y el id lleva el jugador. */
 function volkusPieces(board: Board, layout: Layout): MapPiece[] {
   return layout.orbits
     .flatMap((orbit) =>
@@ -1108,10 +1109,9 @@ function volkusPieces(board: Board, layout: Layout): MapPiece[] {
         const footprint = orbit.footprints[copy]!;
         const frame = (orbit.slot.frame ?? 0) + copy * 2;
         const official = orbit.slot.kind.slice(-1);
-        const id = board.players === 2 ? official : `${official}${frame + 1}`;
         return {
-          id,
-          letter: board.players === 3 ? id : official,
+          id: board.players === 4 ? `${official}${frame + 1}` : official,
+          letter: official,
           kind: orbit.slot.kind,
           owner: frame,
           frame,
@@ -1219,7 +1219,7 @@ const isBetterMap = (a: ScoredMap, b: ScoredMap): boolean =>
 function searchVolkus(input: GenerateMapInput, board: Board, rng: Rng): GeneratedMap {
   let best: ScoredMap | null = null;
   for (let round = 1; ; ) {
-    const slots = volkusSlots(board.players, rng).map((slot): Slot => ({ ...slot, site: "own" }));
+    const slots = volkusSlots(rng).map((slot): Slot => ({ ...slot, site: "own" }));
     const bySight = (layout: Layout) => {
       const sight = measureSight(assemble(input, board, layout, 0));
       return -layoutFlaws(board, layout, sight) - 90 * sight.worstSpread;
@@ -1264,10 +1264,69 @@ function searchVolkus(input: GenerateMapInput, board: Board, rng: Rng): Generate
   }
 }
 
+const TRIO_ATTEMPTS = 700;
+const TRIO_MOVES = 60;
+/** Cuánto puede empeorar lo que no es equilibrio al mover piezas de una distribución comprobada. */
+const TRIO_FLAW_MARGIN = 3;
+
+/** `shift` cambia qué jugador recibe cada lado: girar 120° no altera las medidas. */
+function trioLayout(board: Board, { objective: [x, y], pieces }: VolkusTrio, shift: number): Layout {
+  const objective = { x, y };
+  const objectives = layoutObjectives(board, objective);
+  const orbits: Orbit[] = [];
+  for (const [kind, frame, quarter, cx, cy] of pieces) {
+    const { width, depth } = PIECES[kind];
+    const turn = TURNS[quarter]!;
+    const [hx, hy] = turn[0] !== 0 ? [width / 2, depth / 2] : [depth / 2, width / 2];
+    const slot: Slot = { kind, site: "own", frame: (frame + shift) % 3 };
+    const orbit = placeAt(board, slot, { cx, cy, hx, hy, ux: 1, uy: 0 }, turn, orbits, objectives);
+    if (!orbit) throw new Error(`${PIECES[kind].name} no cabe en la distribución guardada`);
+    orbits.push(orbit);
+  }
+  return { objective, orbits };
+}
+
+const hasWholeInches = (map: GeneratedMap): boolean =>
+  map.pieces.every((piece) => {
+    const { along, across } = measurePiece(map, piece);
+    return [along.value, across.value].every((value) => Number.isInteger(value) && value >= 0);
+  });
+
+/**
+ * Las once piezas de una caja apenas caben en el hexágono y buscar desde cero rara vez da un mapa parejo.
+ * Se parte de una distribución ya comprobada y se mueven piezas mientras las medidas sigan parejas.
+ */
+function varyVolkusTrio(input: GenerateMapInput, board: Board, rng: Rng): GeneratedMap {
+  const trio = VOLKUS_TRIOS[randomInt(rng, 0, VOLKUS_TRIOS.length - 1)]!;
+  const measure = (layout: Layout) => {
+    const map = assemble(input, board, layout, 0);
+    const sight = measureSight(map);
+    return { layout, map, sight, flaws: layoutFlaws(board, layout, sight) };
+  };
+  let current = measure(trioLayout(board, trio, randomInt(rng, 0, 2)));
+  const maxFlaws = current.flaws + TRIO_FLAW_MARGIN;
+  for (let i = 0, moves = 0; i < TRIO_ATTEMPTS && moves < TRIO_MOVES; i += 1) {
+    const slots = trio.pieces.map(([kind]): Slot => ({ kind, site: "own", frame: randomInt(rng, 0, 2) }));
+    const layout = mutateLayout(board, current.layout, slots, rng);
+    if (!layout) continue;
+    const next = measure(layout);
+    const { sight, map, flaws } = next;
+    const isSound = flaws <= maxFlaws && sight.clearLineShare <= VOLKUS_CLEAR_LINES && hasWholeInches(map);
+    if (!isSound || sight.worstSpread > VOLKUS_FAIR) continue;
+    const isFair = evaluateMap(map, sight).worstSpread <= VOLKUS_FAIR;
+    if (!isFair) continue;
+    current = next;
+    moves += 1;
+  }
+  const { map, sight, flaws } = current;
+  return { ...map, score: 100 - flaws - unevenness(evaluateMap(map, sight)) };
+}
+
 export function generateMap(input: GenerateMapInput): GeneratedMap {
   if (input.scenario === "volkus") {
     const rng = createRng(`${GENERATOR_VERSION}:volkus:${input.players}:${input.seed}`);
-    return searchVolkus(input, boardFor(input.players, rng() < 0.5), rng);
+    const board = boardFor(input.players, rng() < 0.5);
+    return input.players === 3 ? varyVolkusTrio(input, board, rng) : searchVolkus(input, board, rng);
   }
   const rng = createRng(`${GENERATOR_VERSION}:${input.players}:${input.density}:${input.seed}`);
   const board = boardFor(input.players, rng() < 0.5);

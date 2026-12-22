@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   backend,
+  type CreateCombatRollInput,
   type UpdateOperativeInput,
   type UpdatePlayerScoreInput,
   type UpdateRoomInput,
@@ -11,11 +12,14 @@ import type {
   OperativeState,
   OperativeTemplate,
   PlayerRecord,
+  RerollRule,
   RoomSnapshot,
   VpBreakdown,
 } from "../../types/game";
-import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, resolveTemplate, teamOf } from "./boardUtils";
-import { resolveMeleeFromDice } from "./combat/meleeResolution";
+import type { CombatSide, TypedDamage } from "../../lib/combatStages";
+import { diceModeEntry } from "../../lib/diceMode";
+import { killTallies, withKillOp } from "../../lib/killOp";
+import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 
 const MAX_CP = 20;
 
@@ -23,17 +27,21 @@ type OperativeChange = Pick<
   UpdateOperativeInput,
   "damage" | "activated" | "reacted" | "orderState" | "aplModifier"
 >;
-type ScoreChange = Pick<UpdatePlayerScoreInput, "victoryPoints" | "commandPoints"> & {
+type ScoreChange = Pick<UpdatePlayerScoreInput, "victoryPoints" | "commandPoints" | "automatic"> & {
   vpBreakdown?: VpBreakdown;
 };
-export type NewCombat = Omit<CombatRollState, "id" | "roomId" | "createdAt">;
 
 export const VP_CATEGORIES = [
   { key: "critOp", label: "Crítica", max: 6 },
   { key: "tacOp", label: "Táctica", max: 6 },
-  { key: "killOp", label: "Bajas", max: 6 },
+  { key: "killOp", label: "Bajas", max: 6, automatic: true },
   { key: "primaryOp", label: "Primaria", max: 3 },
-] as const satisfies ReadonlyArray<{ key: keyof VpBreakdown; label: string; max: number }>;
+] as const satisfies ReadonlyArray<{
+  key: keyof VpBreakdown;
+  label: string;
+  max: number;
+  automatic?: boolean;
+}>;
 
 function sumVp({ critOp, tacOp, killOp, primaryOp }: VpBreakdown): number {
   return critOp + tacOp + killOp + primaryOp;
@@ -84,7 +92,17 @@ export function useBoardState({
   const optimisticOps = useOptimistic(snapshot.operatives);
   const optimisticPlayers = useOptimistic(snapshot.players);
   const operatives = optimisticOps.merged;
-  const players = optimisticPlayers.merged;
+  const stored = optimisticPlayers.merged;
+
+  const kills = useMemo(
+    () =>
+      killTallies(stored, operatives, {
+        sideOf: (p) => (room.teamFormat === "2v2" ? teamOf(p) : p.id),
+        finished: room.status === "finished",
+      }),
+    [stored, operatives, room.teamFormat, room.status],
+  );
+  const players = useMemo(() => stored.map((p) => withKillOp(p, kills[p.id])), [stored, kills]);
 
   const derived = useMemo(() => {
     const playersById: Record<string, PlayerRecord> = Object.fromEntries(players.map((p) => [p.id, p]));
@@ -114,9 +132,12 @@ export function useBoardState({
   const canEdit = !isSpectator && room.status !== "finished";
   const isMyTurn = !isSpectator && room.activePlayerId === currentPlayerId;
 
-  const turnIndex = activePlayers.findIndex((p) => p.id === room.activePlayerId);
+  const order = turnOrder(activePlayers, room.teamFormat);
+  const turnIndex = order.findIndex((p) => p.id === room.activePlayerId);
   const nextPlayer =
-    activePlayers.length < 2 ? null : (activePlayers[(turnIndex + 1) % activePlayers.length] ?? null);
+    order.length < 2
+      ? null
+      : (nextToPlay(order, room.activePlayerId, operatives) ?? order[(turnIndex + 1) % order.length] ?? null);
 
   const templateOf = (op: OperativeState): OperativeTemplate => {
     const owner = playersById[op.playerId];
@@ -171,10 +192,8 @@ export function useBoardState({
   };
 
   const writeScore = (change: ScoreChange) => {
-    if (!canEdit || !current) return;
-    const shown = change.vpBreakdown
-      ? { ...change, victoryPoints: sumVp(change.vpBreakdown) }
-      : change;
+    if (isSpectator || !current || (!canEdit && !change.automatic)) return;
+    const { automatic: _automatic, ...shown } = change;
     optimisticPlayers.start(current.id, shown);
     enqueue(
       () => backend.updatePlayerScore(room.code, current.id, change),
@@ -188,8 +207,9 @@ export function useBoardState({
   };
 
   const setVp = (value: number) => {
-    const next = clamp(value, 0, MAX_VP_TOTAL);
-    if (current && next !== current.victoryPoints) writeScore({ victoryPoints: next });
+    if (!current) return;
+    const next = clamp(value, current.vpBreakdown.killOp, MAX_VP_TOTAL);
+    if (next !== current.victoryPoints) writeScore({ victoryPoints: next, vpBreakdown: current.vpBreakdown });
   };
 
   const adjustVpCategory = (key: keyof VpBreakdown, delta: number) => {
@@ -199,7 +219,12 @@ export function useBoardState({
     const value = current.vpBreakdown[key];
     const rest = sumVp(current.vpBreakdown) - value;
     const next = clamp(value + delta, 0, Math.min(category.max, Math.max(0, MAX_VP_TOTAL - rest)));
-    if (next !== value) writeScore({ vpBreakdown: { ...current.vpBreakdown, [key]: next } });
+    if (next !== value) {
+      writeScore({
+        victoryPoints: rest + next,
+        vpBreakdown: { ...current.vpBreakdown, [key]: next },
+      });
+    }
   };
 
   const adjustCp = (delta: number) => {
@@ -207,6 +232,17 @@ export function useBoardState({
     const next = clamp(current.commandPoints + delta, 0, MAX_CP);
     if (next !== current.commandPoints) writeScore({ commandPoints: next });
   };
+
+  // El total sale del estado de los agentes; se guarda para el historial y los demás teléfonos.
+  const savedKillOp = snapshot.players.find((p) => p.id === currentPlayerId)?.vpBreakdown.killOp;
+  const killOp = current?.vpBreakdown.killOp;
+  const inBattle = room.status === "playing" || room.status === "finished";
+  useEffect(() => {
+    if (!inBattle || !current || killOp === savedKillOp) return;
+    writeScore({ victoryPoints: current.victoryPoints, vpBreakdown: current.vpBreakdown, automatic: true });
+    // Solo reacciona al cambio de bajas; el resto se lee en ese instante.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [killOp, savedKillOp, inBattle]);
 
   const log = (summary: string, operativeId?: string, apCost?: number) =>
     run(() =>
@@ -216,82 +252,45 @@ export function useBoardState({
   const updateRoom = (change: Omit<UpdateRoomInput, "actorPlayerId">) =>
     run(() => backend.updateRoom(room.code, { actorPlayerId: currentPlayerId, ...change }));
 
-  const createCombat = async (combat: NewCombat): Promise<void> => {
+  const createCombat = async (combat: CreateCombatRollInput): Promise<void> => {
     setError(null);
     setBusy(true);
     try {
-      const created = await backend.createCombatRoll(room.code, {
-        mode: combat.mode,
-        attackerPlayerId: combat.attackerPlayerId,
-        defenderPlayerId: combat.defenderPlayerId,
-        attackerOperativeId: combat.attackerOperativeId,
-        defenderOperativeId: combat.defenderOperativeId,
-        weaponName: combat.weaponName,
-        weaponRules: combat.weaponRules,
-        attacks: Math.max(1, combat.attackDice.length),
-        hitThreshold: combat.hitThreshold,
-        critThreshold: combat.critThreshold,
-        saveThreshold: combat.saveThreshold,
-        dmgNormal: combat.dmgNormal,
-        dmgCrit: combat.dmgCrit,
-        piercing: combat.piercing,
-        inCover: combat.inCover,
-        obscured: combat.obscured,
-      });
-      onSnapshotChange(
-        created.activeCombat
-          ? await backend.rollCombatDefense(room.code, created.activeCombat.id, {
-              playerId: combat.defenderPlayerId,
-              defenderAttacks: Math.max(1, combat.defenseDice.length),
-              defenderHitThreshold: combat.saveThreshold,
-            })
-          : created,
-      );
+      onSnapshotChange(await backend.createCombatRoll(room.code, combat));
     } finally {
       setBusy(false);
     }
   };
 
-  const combat = useMemo<CombatRollState | null>(() => {
-    if (!activeCombat || activeCombat.mode !== "fight" || activeCombat.status === "resolved") {
-      return activeCombat;
-    }
-    const attacker = operatives.find((o) => o.id === activeCombat.attackerOperativeId);
-    const defender = operatives.find((o) => o.id === activeCombat.defenderOperativeId);
-    const templateFor = (op: OperativeState | undefined) => {
-      const owner = op ? playersById[op.playerId] : undefined;
-      return op ? resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined) : undefined;
-    };
-    const melee = resolveMeleeFromDice(
-      activeCombat,
-      { op: attacker, template: templateFor(attacker) },
-      { op: defender, template: templateFor(defender) },
-    );
-    return {
-      ...activeCombat,
-      meleePairs: melee.meleePairs,
-      resolvedDamage: melee.resolvedDamage,
-      hasCriticalBanner: melee.hasCriticalBanner,
-    };
-  }, [activeCombat, operatives, playersById, factionsById]);
+  // Un segundo toque antes de que la pantalla cambie no debe gastar otro PM.
+  const inCombatStep = useRef(false);
+  const combatStep = async (action: () => Promise<RoomSnapshot>): Promise<boolean> => {
+    if (inCombatStep.current) return false;
+    inCombatStep.current = true;
+    const done = await run(action);
+    inCombatStep.current = false;
+    return done;
+  };
 
-  const resolveCombat = (resolved: CombatRollState) =>
-    run(() =>
-      backend.resolveCombatRoll(room.code, resolved.id, {
-        playerId: currentPlayerId,
-        resolvedDamage: resolved.resolvedDamage,
-        ...(resolved.mode === "fight"
-          ? { meleePairs: resolved.meleePairs, hasCriticalBanner: resolved.hasCriticalBanner }
-          : {}),
-      }),
-    );
+  const rerollCombat = (combat: CombatRollState, rule: RerollRule, dieIds: string[]) =>
+    combatStep(() => backend.rerollCombatDice(room.code, combat.id, { playerId: currentPlayerId, rule, dieIds }));
+
+  const keepCombat = (combat: CombatRollState, side: CombatSide) =>
+    combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));
+
+  const discardCombat = (combat: CombatRollState) =>
+    combatStep(() => backend.discardCombatRoll(room.code, combat.id, currentPlayerId));
+
+  const resolveCombat = (combat: CombatRollState, typed?: TypedDamage) =>
+    combatStep(() => backend.resolveCombatRoll(room.code, combat.id, { playerId: currentPlayerId, typed }));
 
   return {
     ...derived,
     room,
     players,
     operatives,
-    combat,
+    kills,
+    combat: activeCombat,
     canEdit,
     isMyTurn,
     nextPlayer,
@@ -304,8 +303,11 @@ export function useBoardState({
     enemiesOf,
     opsOf: (playerId: string) => opsByPlayer[playerId] ?? [],
     setDamage,
-    markPlayed: (op: OperativeState, order: OperativeState["orderState"]) =>
-      writeOperative(op, { activated: true, orderState: order }),
+    markPlayed: (op: OperativeState, orderState: OperativeState["orderState"]) => {
+      writeOperative(op, { activated: true, orderState });
+      const next = nextToPlay(order, room.activePlayerId, operatives);
+      if (isMyTurn && canEdit && next) void updateRoom({ activePlayerId: next.id });
+    },
     unmarkPlayed: (op: OperativeState) => writeOperative(op, { activated: false }),
     toggleReaction: (op: OperativeState) => writeOperative(op, { reacted: !op.reacted }),
     setOrder: (op: OperativeState, order: OperativeState["orderState"]) => {
@@ -343,11 +345,17 @@ export function useBoardState({
     setPhase: (phase: typeof room.phase) => {
       if (canEdit && phase !== room.phase) void updateRoom({ phase });
     },
+    physicalDice: snapshot.physicalDice === true,
+    setPhysicalDice: (physical: boolean) =>
+      run(() => backend.logAction(room.code, diceModeEntry(currentPlayerId, physical))),
     advanceRound: () => run(() => backend.advanceRound(room.code, currentPlayerId)),
     finishMatch: () => updateRoom({ status: "finished" }),
     rematch: (skipVs: boolean) => run(() => backend.rematchRoom(room.code, currentPlayerId, { skipVs })),
     undo: () => run(() => backend.undoLastChange(room.code, currentPlayerId)),
     createCombat,
+    rerollCombat,
+    keepCombat,
+    discardCombat,
     resolveCombat,
   };
 }

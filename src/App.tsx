@@ -25,6 +25,7 @@ import { RoomLobby } from "./components/RoomLobby";
 import type { ClashAgentsInfo } from "./components/VsHyperFrames";
 import { FACTIONS, FACTION_MAP } from "./data/factions";
 import { backend, BackendError, type ConnectionState, type RulesStatusPayload } from "./lib/backend";
+import { diceModeEntry } from "./lib/diceMode";
 import type { BroadcastFxEvent, MatchHistoryRecord, RoomSnapshot, RulesVersionRecord } from "./types/game";
 import "./styles/entry.css";
 
@@ -61,9 +62,7 @@ function toEntryError(err: unknown, fallback: string): EntryError {
 }
 
 function pickOperatives(input: CreateRoomInput | JoinRoomInput) {
-  return buildOperativeSeedsForFaction(input.factionId).filter(
-    (_, index) => !input.excludedOperatives.includes(index),
-  );
+  return buildOperativeSeedsForFaction(input.factionId, input.squad);
 }
 
 /** Antes de unirse la sala no es legible en Supabase: nombre y color repetidos se corrigen después. */
@@ -233,9 +232,10 @@ export function App() {
 
   const createRoom = (input: CreateRoomInput) =>
     run(async () => {
-      const { excludedOperatives: _excluded, ...room } = input;
+      const { squad: _squad, physicalDice, ...room } = input;
       const res = await backend.createRoom({ ...room, turnTimerSeconds: 0, operatives: pickOperatives(input) });
       enterRoom(res.snapshot, res.playerId);
+      if (physicalDice) setSnapshot(await backend.logAction(res.snapshot.room.code, diceModeEntry(res.playerId, true)));
     }, "No se pudo crear la sala.");
 
   const joinRoom = (input: JoinRoomInput) =>

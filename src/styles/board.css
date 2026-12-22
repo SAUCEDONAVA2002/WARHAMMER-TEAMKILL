@@ -171,8 +171,12 @@
 }
 .fx-sweep { animation: sweep-band 1.3s var(--ease-out) both; }
 @keyframes edge-flash { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
-.turn-edge { box-shadow: inset 0 0 0 6px var(--life), inset 0 0 90px var(--life); }
-.fx-edge { animation: edge-flash 1s var(--ease-out) both; }
+@keyframes turn-flash { 0%, 34%, 67%, 100% { opacity: 0; } 12%, 46%, 79% { opacity: 1; } }
+.turn-flash {
+  background: color-mix(in srgb, var(--turn) 58%, transparent);
+  box-shadow: inset 0 0 0 8px var(--turn), inset 0 0 90px var(--turn);
+  animation: turn-flash 1.5s linear both;
+}
 @keyframes scene-label {
   0% { opacity: 0; transform: scale(2.2) rotate(-5deg); }
   20% { opacity: 1; transform: scale(1) rotate(-5deg); }
@@ -197,6 +201,7 @@
   }
   .board :is(.nav-ring, .fx-call, .fx-slash, .fx-ready, .fx-tumble) { animation: none; }
   .board :is(.fx-slash, .nav-ring) { opacity: 0; }
+  .turn-flash { animation-name: edge-flash; }
   .board :is(.fx-sweep, .fx-label, .fx-rays, .fx-wound, .fx-stamp) { animation-name: edge-flash; }
   .nav-marker, .nav-tab svg, .bar-fill, .agent-art { transition-duration: 1ms; }
   .agent-art[data-state="down"], .agent-open:active .agent-art, .nav-tab:active svg { transform: none; }

@@ -1,23 +1,33 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { X } from "lucide-react";
 import { FitText } from "./FitText";
 import type { Moment } from "./useBoardMoments";
+
+function TurnFlash({ color }: { color: string | null }) {
+  return color ? (
+    <span className="turn-flash absolute inset-0" style={{ "--turn": color } as CSSProperties} />
+  ) : null;
+}
 
 export function MomentLayer({ moment }: { moment: Moment | null }) {
   if (!moment) return null;
   if (moment.kind === "turn") {
     return (
       <div key={moment.key} aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden">
-        <span className="turn-edge fx-edge absolute inset-0" />
-        <span className="fx-label font-sheet text-[clamp(64px,22vw,170px)] font-black uppercase italic leading-none text-[var(--life)] [text-shadow:0_4px_0_var(--bg),0_0_40px_var(--bg)]">
-          {moment.title}
-        </span>
+        <TurnFlash color={moment.color} />
+        <div className="fx-label w-full px-6 text-center font-sheet font-black uppercase italic leading-none text-[var(--text)] [text-shadow:0_4px_0_var(--bg),0_0_40px_var(--bg)]">
+          <span className={moment.detail ? "block text-[clamp(28px,8vw,60px)]" : "block text-[clamp(60px,20vw,150px)]"}>
+            {moment.title}
+          </span>
+          {moment.detail ? <FitText text={moment.detail} max={96} lines={1} className="font-sheet text-center font-black" /> : null}
+        </div>
       </div>
     );
   }
   return (
     <div key={moment.key} aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 flex items-center overflow-hidden">
-      <div className="fx-sweep w-full border-y-4 border-[var(--accent)] bg-[var(--bg)] py-5 text-center">
+      <TurnFlash color={moment.color} />
+      <div className="fx-sweep relative w-full border-y-4 border-[var(--accent)] bg-[var(--bg)] py-5 text-center">
         <span className="hud-stripes absolute inset-x-0 top-0 h-1.5 opacity-60" />
         <p className="font-sheet px-4 text-[clamp(60px,20vw,150px)] font-black uppercase italic leading-[0.9] text-[var(--text)]">
           {moment.title}

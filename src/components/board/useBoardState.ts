@@ -15,7 +15,7 @@ import type {
   VpBreakdown,
 } from "../../types/game";
 import { killTallies, withKillOp } from "../../lib/killOp";
-import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, resolveTemplate, teamOf } from "./boardUtils";
+import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 import { resolveMeleeFromDice } from "./combat/meleeResolution";
 
 const MAX_CP = 20;
@@ -130,9 +130,12 @@ export function useBoardState({
   const canEdit = !isSpectator && room.status !== "finished";
   const isMyTurn = !isSpectator && room.activePlayerId === currentPlayerId;
 
-  const turnIndex = activePlayers.findIndex((p) => p.id === room.activePlayerId);
+  const order = turnOrder(activePlayers, room.teamFormat);
+  const turnIndex = order.findIndex((p) => p.id === room.activePlayerId);
   const nextPlayer =
-    activePlayers.length < 2 ? null : (activePlayers[(turnIndex + 1) % activePlayers.length] ?? null);
+    order.length < 2
+      ? null
+      : (nextToPlay(order, room.activePlayerId, operatives) ?? order[(turnIndex + 1) % order.length] ?? null);
 
   const templateOf = (op: OperativeState): OperativeTemplate => {
     const owner = playersById[op.playerId];
@@ -336,8 +339,11 @@ export function useBoardState({
     enemiesOf,
     opsOf: (playerId: string) => opsByPlayer[playerId] ?? [],
     setDamage,
-    markPlayed: (op: OperativeState, order: OperativeState["orderState"]) =>
-      writeOperative(op, { activated: true, orderState: order }),
+    markPlayed: (op: OperativeState, orderState: OperativeState["orderState"]) => {
+      writeOperative(op, { activated: true, orderState });
+      const next = nextToPlay(order, room.activePlayerId, operatives);
+      if (isMyTurn && canEdit && next) void updateRoom({ activePlayerId: next.id });
+    },
     unmarkPlayed: (op: OperativeState) => writeOperative(op, { activated: false }),
     toggleReaction: (op: OperativeState) => writeOperative(op, { reacted: !op.reacted }),
     setOrder: (op: OperativeState, order: OperativeState["orderState"]) => {

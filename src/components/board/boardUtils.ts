@@ -4,6 +4,7 @@ import type {
   OperativeState,
   OperativeTemplate,
   PlayerRecord,
+  TeamFormat,
 } from "../../types/game";
 
 export const MAX_VP_TOTAL = 21;
@@ -99,6 +100,28 @@ export function squadHealth(ops: OperativeState[]): SquadHealth {
 
 export function teamOf(player: PlayerRecord): "A" | "B" {
   return player.teamGroup ?? (player.teamSlot <= 2 ? "A" : "B");
+}
+
+/** En 2 contra 2 los turnos alternan entre equipos. */
+export function turnOrder(players: PlayerRecord[], format: TeamFormat): PlayerRecord[] {
+  if (format !== "2v2") return players;
+  const teams = (["A", "B"] as const).map((team) => players.filter((p) => teamOf(p) === team));
+  return players
+    .flatMap((_, i) => teams.map((members) => members[i]))
+    .filter((p): p is PlayerRecord => p !== undefined);
+}
+
+/** El siguiente con agentes por jugar; null si solo le quedan a quien tiene el turno. */
+export function nextToPlay(
+  order: PlayerRecord[],
+  activePlayerId: string | null,
+  operatives: OperativeState[],
+): PlayerRecord | null {
+  const from = order.findIndex((p) => p.id === activePlayerId);
+  const following = [...order.slice(from + 1), ...order.slice(0, Math.max(0, from))];
+  return (
+    following.find((p) => operatives.some((op) => op.playerId === p.id && isStanding(op) && !op.activated)) ?? null
+  );
 }
 
 export type AgentAction =

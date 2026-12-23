@@ -45,6 +45,16 @@ export function TitleBlock({ map }: { map: GeneratedMap }) {
         <li>
           <Swatch kind="wall" /> Pesado: tapa la línea de tiro
         </li>
+        {map.scenario === "volkus" ? (
+          <>
+            <li>
+              <WallSwatch isLow /> Muro bajo o roto: se ve por encima
+            </li>
+            <li>
+              <WallSwatch /> Ventana con barrotes: ves a través si estás a {inches(1)}
+            </li>
+          </>
+        ) : null}
         <li>
           <Swatch kind="barricade" /> Ligero: da cobertura
         </li>
@@ -60,6 +70,17 @@ export function TitleBlock({ map }: { map: GeneratedMap }) {
         </li>
       </ul>
     </div>
+  );
+}
+
+function WallSwatch({ isLow = false }: { isLow?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 28 20" className="map-swatch">
+      <g className="plan-piece" data-weight="heavy">
+        <path className="plan-body" data-low={isLow || undefined} d="M1 7h26v6h-26z" />
+        {isLow ? null : <path className="plan-bars" d="M5 10h18" />}
+      </g>
+    </svg>
   );
 }
 
@@ -99,6 +120,7 @@ interface MetricRow {
   metric: BalanceMetric;
   label: string;
   format: (value: number) => string;
+  isVolkusOnly?: true;
 }
 
 const oneDecimal = (value: number) => `${value.toFixed(1)}"`;
@@ -113,6 +135,8 @@ const METRICS: MetricRow[] = [
   { metric: "coverInches", label: "Contorno para cubrirte en esas piezas", format: oneDecimal },
   { metric: "exposure", label: "Líneas de tiro rivales que entran a tu zona", format: percent },
   { metric: "objectiveView", label: "Líneas de tiro de tu zona a los objetivos", format: percent },
+  { metric: "watchedZone", label: "Líneas desde los pisos elevados a tu zona", format: percent, isVolkusOnly: true },
+  { metric: "strongholdWalk", label: "Camino al interior de los Stronghold, por la puerta", format: oneDecimal, isVolkusOnly: true },
   { metric: "territory", label: "Terreno al que llegas antes que nadie", format: (v) => `${Math.round(v)} in²` },
 ];
 
@@ -124,11 +148,13 @@ const usesTags = (seats: Seat[]): boolean =>
 
 interface BalancePanelProps {
   balance: MapBalance;
+  /** De 0 a 1, según `GeneratedMap`. */
+  openLineShare: number;
   seats: Seat[];
   isVolkus: boolean;
 }
 
-export function BalancePanel({ balance, seats, isVolkus }: BalancePanelProps) {
+export function BalancePanel({ balance, openLineShare, seats, isVolkus }: BalancePanelProps) {
   const isEven = balance.worstSpread <= PERFECT_SPREAD;
   return (
     <section aria-labelledby="map-balance" className="map-block">
@@ -138,10 +164,15 @@ export function BalancePanel({ balance, seats, isVolkus }: BalancePanelProps) {
           ? `Los ${seats.length} jugadores tienen las mismas medidas.`
           : `La mayor diferencia entre jugadores es de ${percent(balance.worstSpread)}.`}
       </p>
+      <p>
+        {openLineShare === 0
+          ? "Al empezar, nadie tiene línea de tiro de una zona a otra."
+          : `Al empezar quedan abiertas ${openLineShare < 0.01 ? "menos de 1 %" : percent(openLineShare)} de las líneas de tiro entre zonas.`}
+      </p>
       {isVolkus ? (
         <p className="map-fine">
-          Las piezas de Volkus no son iguales entre sí, así que el mapa no es simétrico. Medidos igual, los seis mapas
-          oficiales difieren entre 17 % y 57 %.
+          Las piezas de Volkus no son iguales entre sí, así que el mapa no es simétrico. La altura de muros y pisos es
+          de medidas de la comunidad.
         </p>
       ) : null}
       <table className="map-balance" style={{ "--columns": seats.length } as CSSProperties}>
@@ -158,7 +189,7 @@ export function BalancePanel({ balance, seats, isVolkus }: BalancePanelProps) {
           </tr>
         </thead>
         <tbody>
-          {METRICS.map(({ metric, label, format }) => (
+          {METRICS.filter((row) => isVolkus || !row.isVolkusOnly).map(({ metric, label, format }) => (
             <tr key={metric}>
               <th scope="row">{label}</th>
               {balance.players.map((player) => (

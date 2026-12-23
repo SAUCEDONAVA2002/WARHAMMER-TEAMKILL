@@ -346,7 +346,7 @@ function PlanExplorer({ measured, seats, isBusy, options, actions }: PlanExplore
             selectedId={selectedId}
             onPick={pick}
           />
-          <BalancePanel balance={balance} seats={seats} isVolkus={map.scenario === "volkus"} />
+          <BalancePanel balance={balance} openLineShare={map.openLineShare} seats={seats} isVolkus={map.scenario === "volkus"} />
         </div>
         <div className="map-actions">
           {selected ? (

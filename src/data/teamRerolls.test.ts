@@ -8,6 +8,14 @@ test("todos los equipos tienen escrito su tope", () => {
   assert.deepEqual(free.map((faction) => faction.id).sort(), ["blooded", "death-korps", "goremongers"]);
 });
 
+test("los Vigías de la Muerte solo repiten sin tope contra Xenos", () => {
+  assert.equal(teamReroll("deathwatch", "attack", "kommandos"), "any");
+  assert.deepEqual(teamReroll("deathwatch", "attack", "plague-marines"), { single: 1, sameResult: 1 });
+  assert.deepEqual(teamReroll("deathwatch", "attack", "kasrkin"), { single: 1, sameResult: 1 });
+  assert.deepEqual(teamReroll("deathwatch", "defense", "plague-marines"), { single: 1, sameResult: 0 });
+  assert.equal(teamReroll("kasrkin", "attack", "plague-marines"), "any");
+});
+
 test("los grupos de un mismo resultado y los dados sueltos se suman", () => {
   const limit = { single: 1, sameResult: 1 };
   assert.equal(teamRerollFits(limit, [2, 2, 2, 5]), true);

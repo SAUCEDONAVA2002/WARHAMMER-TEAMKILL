@@ -767,23 +767,25 @@ type CombatPlayers = Pick<
 type Queryable = Pick<PGlite, "query">;
 
 async function loadCombatContext(db: Queryable, roomId: string, combat: CombatPlayers): Promise<CombatContext> {
-  const side = async (playerId: string, operativeId: string) => {
-    const res = await db.query<PlayerDbRow & { max_wounds: number; damage: number }>(
-      `SELECT p.*, o.max_wounds, o.damage
+  const side = async (playerId: string, operativeId: string, rivalId: string) => {
+    const res = await db.query<PlayerDbRow & { max_wounds: number; damage: number; rival_faction: string | null }>(
+      `SELECT p.*, o.max_wounds, o.damage,
+              (SELECT r.faction_id FROM public.players r WHERE r.id = $4 AND r.room_id = $3) AS rival_faction
        FROM public.players p JOIN public.operatives o ON o.player_id = p.id
        WHERE p.id = $1 AND o.id = $2 AND p.room_id = $3`,
-      [playerId, operativeId, roomId],
+      [playerId, operativeId, roomId, rivalId],
     );
     const row = res.rows[0];
     if (!row) throw new HttpError(404, "INVALID_COMBAT", "Falta un agente de esta tirada.");
     return sideContext(
       { commandPoints: row.command_points, factionId: row.faction_id },
       { maxWounds: row.max_wounds, damage: row.damage },
+      row.rival_faction ?? undefined,
     );
   };
   return {
-    attacker: await side(combat.attackerPlayerId, combat.attackerOperativeId),
-    defender: await side(combat.defenderPlayerId, combat.defenderOperativeId),
+    attacker: await side(combat.attackerPlayerId, combat.attackerOperativeId, combat.defenderPlayerId),
+    defender: await side(combat.defenderPlayerId, combat.defenderOperativeId, combat.attackerPlayerId),
   };
 }
 

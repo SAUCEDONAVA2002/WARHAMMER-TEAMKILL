@@ -38,8 +38,9 @@ export function useReroll(board: BoardState, combat: CombatRollState, side: Comb
   const player = board.current;
   const operativeId = side === "defender" ? combat.defenderOperativeId : combat.attackerOperativeId;
   const operative = board.operatives.find((op) => op.id === operativeId);
+  const rival = board.playersById[side === "defender" ? combat.attackerPlayerId : combat.defenderPlayerId];
   const offers =
-    side && player && operative ? rerollOffers(combat, side, sideContext(player, operative)) : [];
+    side && player && operative ? rerollOffers(combat, side, sideContext(player, operative, rival?.factionId)) : [];
   const offer = offers.find((o) => o.rule === rule) ?? offers[0] ?? null;
   const dice = side === "defender" ? combat.defenseDice : combat.attackDice;
   const selected = new Set(dice.filter((die) => picked.has(die.id) && canRerollDie(die)).map((die) => die.id));

@@ -54,10 +54,11 @@ export type CombatContext = Record<CombatSide, SideContext>;
 export function sideContext(
   player: Pick<PlayerRecord, "commandPoints" | "factionId">,
   operative: Pick<OperativeState, "maxWounds" | "damage">,
+  rivalFactionId?: string,
 ): SideContext {
   return {
     commandPoints: player.commandPoints,
-    teamAttackReroll: teamReroll(player.factionId, "attack"),
+    teamAttackReroll: teamReroll(player.factionId, "attack", rivalFactionId),
     teamDefenseReroll: teamReroll(player.factionId, "defense"),
     woundsRemaining: getRemainingWounds(operative.maxWounds, operative.damage),
   };

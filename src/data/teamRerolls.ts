@@ -1,3 +1,5 @@
+import { FACTION_MAP } from "./factions";
+
 /**
  * Lo que las reglas propias de un equipo dejan repetir como mucho en una misma tirada, sumando las que
  * pueden coincidir: dados sueltos y grupos de dados con un mismo resultado. "any" es sin tope.
@@ -67,7 +69,10 @@ const TEAM_REROLLS: Readonly<Record<string, Record<"attack" | "defense", TeamRer
   "xv26-stealth-battlesuits": { attack: ONE, defense: null },
 };
 
-export function teamReroll(factionId: string, dice: "attack" | "defense"): TeamReroll | null {
+/** No toleréis al xenos (Vigías) solo da Implacable contra Xenos: contra el resto quedan Incesante y Equilibrado. */
+export function teamReroll(factionId: string, dice: "attack" | "defense", rivalFactionId?: string): TeamReroll | null {
+  const rival = rivalFactionId ? FACTION_MAP[rivalFactionId]?.allegiance : undefined;
+  if (factionId === "deathwatch" && dice === "attack" && rival && rival !== "Xenos") return SAME_AND_ONE;
   const team = TEAM_REROLLS[factionId];
   return team ? team[dice] : "any";
 }

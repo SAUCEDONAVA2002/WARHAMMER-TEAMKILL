@@ -125,6 +125,8 @@
 .plan-piece[data-weight="heavy"] .plan-body { fill: var(--dim); stroke: var(--dim); }
 .plan-piece[data-weight="light"] .plan-body { fill: var(--surface); }
 .plan-piece[data-under] .plan-body { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.plan-piece[data-weight="heavy"] .plan-body[data-low] { fill: color-mix(in srgb, var(--dim) 28%, var(--bg)); }
+.plan-bars { fill: none; stroke: var(--bg); stroke-width: 2; stroke-dasharray: 2 3; }
 .plan-door { fill: var(--bg); stroke: var(--accent-text); stroke-width: 1.5; }
 .plan-floor { stroke: var(--dim); stroke-width: 1; }
 .plan-hatch-light { stroke: var(--text); stroke-opacity: 0.6; stroke-width: 1.5; }

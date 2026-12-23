@@ -16154,7 +16154,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 19,
+        "wounds": 21,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-01.jpg",
         "weapons": [
@@ -16205,7 +16205,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 18,
+        "wounds": 20,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-02.jpg",
         "weapons": [
@@ -16255,7 +16255,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 18,
+        "wounds": 20,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-03.jpg",
         "weapons": [
@@ -16331,7 +16331,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 4,
-        "wounds": 18,
+        "wounds": 20,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-04.jpg",
         "weapons": [
@@ -16382,7 +16382,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 18,
+        "wounds": 20,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-05.jpg",
         "weapons": [
@@ -17450,7 +17450,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 9,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-01.jpg",
         "weapons": [
           {
@@ -17498,7 +17498,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-02.jpg",
         "weapons": [
           {
@@ -17573,7 +17573,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-03.jpg",
         "weapons": [
           {
@@ -17649,7 +17649,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-04.jpg",
         "weapons": [
           {
@@ -17722,7 +17722,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-05.jpg",
         "weapons": [
           {
@@ -17782,7 +17782,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-06.jpg",
         "weapons": [
           {
@@ -17842,7 +17842,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-07.jpg",
         "weapons": [
           {
@@ -17915,7 +17915,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/spectre-squad/op-08.jpg",
         "weapons": [
           {
@@ -17970,7 +17970,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
   },
   "tempestus-aquilons": {
     "slug": "tempestus-aquilons",
-    "teamSize": 11,
+    "teamSize": 10,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
@@ -18332,7 +18332,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
   },
   "vespid-stingwings": {
     "slug": "vespid-stingwings",
-    "teamSize": 11,
+    "teamSize": 10,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
@@ -19352,7 +19352,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "role": "Artillero pesado",
         "apl": 3,
         "mov": 5,
-        "save": 2,
+        "save": 3,
         "wounds": 14,
         "baseMm": 32,
         "portraitUrl": "/operatives/warpcoven/op-02.jpg",
@@ -19427,7 +19427,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "role": "Portaestandarte arcano",
         "apl": 3,
         "mov": 5,
-        "save": 2,
+        "save": 3,
         "wounds": 14,
         "baseMm": 32,
         "portraitUrl": "/operatives/warpcoven/op-03.jpg",
@@ -19474,7 +19474,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "role": "Infantería blindada",
         "apl": 3,
         "mov": 5,
-        "save": 2,
+        "save": 3,
         "wounds": 14,
         "baseMm": 32,
         "portraitUrl": "/operatives/warpcoven/op-04.jpg",

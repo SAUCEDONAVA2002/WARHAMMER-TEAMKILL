@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import type { DiceDieResult } from "../../../types/game";
 
-type DieState = "crit" | "success" | "blocked" | "fail";
+type DieState = "crit" | "success" | "blocked" | "used" | "fail";
 
-function dieState(die: DiceDieResult): DieState {
+function dieState(die: DiceDieResult, used?: ReadonlyMap<string, string>): DieState {
   if (die.cancelledBy) return "blocked";
+  if (used?.has(die.id)) return "used";
   if (die.isCrit) return "crit";
   return die.isSuccess ? "success" : "fail";
 }
@@ -13,12 +14,14 @@ const TILE: Record<DieState, string> = {
   crit: "bg-[var(--amber)] text-[var(--on-accent)]",
   success: "bg-[var(--life-deep)] text-[var(--life)] shadow-[inset_0_0_0_2px_var(--life)]",
   blocked: "bg-[var(--danger-deep)] text-[var(--danger-text)]",
+  used: "bg-[var(--surface-2)] text-[var(--dim)] shadow-[inset_0_0_0_1px_var(--border)]",
   fail: "bg-[var(--surface-2)] text-[var(--dim)]",
 };
 const WORD: Record<DieState, string> = {
   crit: "crítico",
   success: "éxito",
   blocked: "bloq.",
+  used: "usado",
   fail: "fallo",
 };
 
@@ -29,6 +32,8 @@ function dieWord(die: DiceDieResult, state: DieState, keptWord: string): string 
 }
 
 export interface DicePick {
+  /** Qué hace tocar un dado, para quien usa lector de pantalla. */
+  verb: string;
   selected: ReadonlySet<string>;
   canPick: (die: DiceDieResult) => boolean;
   onToggle: (die: DiceDieResult) => void;
@@ -41,6 +46,7 @@ export function DiceRow({
   offset = 0,
   keptWord = "cobert.",
   pick,
+  used,
 }: {
   title: string;
   dice: DiceDieResult[];
@@ -49,12 +55,14 @@ export function DiceRow({
   offset?: number;
   /** Cómo se llama un éxito guardado sin tirar. */
   keptWord?: string;
-  /** Si está, los dados se tocan para elegir cuáles repetir. */
+  /** Si está, los dados se tocan para elegir. */
   pick?: DicePick;
+  /** Dados ya gastados en cuerpo a cuerpo y qué hicieron. */
+  used?: ReadonlyMap<string, string>;
 }) {
   const isShown = typeof revealed === "function" ? revealed : () => revealed;
   const allShown = dice.every(isShown);
-  const kept = dice.filter((d) => dieState(d) === "success" || dieState(d) === "crit").length;
+  const kept = dice.filter((d) => ["success", "crit"].includes(dieState(d, used))).length;
   return (
     <div className="flex min-h-[58px] items-center gap-2">
       <p className="font-sheet w-[74px] shrink-0 text-base font-bold uppercase leading-tight">
@@ -66,9 +74,9 @@ export function DiceRow({
       <ul className="flex flex-wrap gap-1">
         {dice.map((die, index) => {
           const shown = isShown(die);
-          const state = dieState(die);
+          const state = dieState(die, used);
           const again = die.rerolledFrom !== undefined;
-          const word = dieWord(die, state, keptWord);
+          const word = used?.get(die.id) ?? dieWord(die, state, keptWord);
           const face = (
             <>
               <span className="flex items-baseline gap-1">
@@ -101,7 +109,7 @@ export function DiceRow({
                 <button
                   type="button"
                   aria-pressed={on}
-                  aria-label={`Repetir el ${die.value}, ${word}`}
+                  aria-label={`${pick.verb} el ${die.value}, ${word}`}
                   onClick={() => pick.onToggle(die)}
                   className={`${tile} hud-press min-h-[52px] ${on ? "outline-3 outline-offset-2 outline-[var(--accent)]" : ""}`}
                 >

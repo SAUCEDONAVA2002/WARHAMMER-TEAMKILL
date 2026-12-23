@@ -49,6 +49,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "bb-magus": [act("Sobrecarga Telepática"), act("Asalto Mental")],
     "bb-primus": [act("Conspirar", 1, ONCE_PER_ROUND)],
     "bb-patriarch": [act("A las Sombras"), act("Control Mental", 2)],
+    "brood-brothers-vox-operator": [act("Interferir", 1, ONCE_PER_ROUND)],
   },
   "canoptek-circle": {
     "canoptek-geomancer": [act("Perturbación geomántica"), act("Control canóptico"), act("Brecha molecular")],
@@ -181,6 +182,9 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     fighter: [act("Mayal")],
     "malignant-plaguecaster": [act("Miasma venenoso"), act("Vitalidad putrescente", 1, ONCE_PER_ROUND)],
   },
+  ratlings: {
+    "ratlings-raider": [act("Tirachinas", 1, { notWith: ["reposition", "charge", "fall-back", "shoot"] })],
+  },
   raveners: { venomspitter: [act("Hinchar Saco Dorsal")] },
   sanctifiers: {
     cherub: [act("Incentivar")],
@@ -194,6 +198,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   "spectre-squad": {
     "veteran-sergeant": [act("Asignar misión", 0)],
     "field-medicae": [act("Botiquín", 0)],
+    "spectre-squad-loader": [act("Cargar arma", 1, { notWith: ["charge", "dash", "shoot"] })],
   },
   "tempestus-aquilons": { tempestor: [act("Mando")] },
   "vespid-stingwings": {

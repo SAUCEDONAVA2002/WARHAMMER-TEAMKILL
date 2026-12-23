@@ -206,6 +206,8 @@ export function Scorebug({
   const strategy = room.phase === "strategy";
   const turnTitle = finished
     ? "Partida terminada"
+    : board.deploying
+      ? "Despliegue"
     : board.initiativePending
       ? "Falta la iniciativa"
     : strategy

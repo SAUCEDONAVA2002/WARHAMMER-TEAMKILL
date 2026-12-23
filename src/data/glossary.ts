@@ -551,6 +551,62 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Al disparar con esta arma, si el agente no se ha movido durante la activación, o si es una contraacción, tiene la regla Incesante. Puede moverse después de disparar.",
   },
+  "Barrido de fase*": {
+    key: "Barrido de fase*",
+    name: "Barrido de fase*",
+    patternHint: "Barrido de fase*",
+    shortSummary: "Tras combatir, puede combatir gratis contra otro enemigo.",
+    officialRule:
+      "Después de combatir con este perfil, si el agente sigue en pie, puede hacer de inmediato otra acción de Combatir gratis con el mismo perfil. Solo puede combatir así una vez por activación o contraacción contra cada enemigo en su zona de control.",
+  },
+  "Fragmento de neutrones*": {
+    key: "Fragmento de neutrones*",
+    name: "Fragmento de neutrones*",
+    patternHint: "Fragmento de neutrones*",
+    shortSummary: "Si el blanco sobrevive, recibe una ficha que lo daña al activarse.",
+    officialRule:
+      "Si resolviste algún dado de ataque y el blanco no queda incapacitado, gana una de tus fichas de Fragmento de neutrones. Al activarse sufre D3 de daño por cada una que tenga, con tiradas separadas.",
+  },
+  "Bombardeo de neutrones*": {
+    key: "Bombardeo de neutrones*",
+    name: "Bombardeo de neutrones*",
+    patternHint: "Bombardeo de neutrones*",
+    shortSummary: 'Deja un marcador que daña a quien pase a 2".',
+    officialRule:
+      'Coloca uno de tus marcadores de Lluvia de neutrones en la zona de control del blanco principal. Una vez por activación, un enemigo que entre a 2" o menos de uno sufre D3 de daño. No se acumula.',
+  },
+  "Estrujar*": {
+    key: "Estrujar*",
+    name: "Estrujar*",
+    patternHint: "Estrujar*",
+    shortSummary: "Tras el combate, una tirada enfrentada puede sumar hasta 6 de daño.",
+    officialRule:
+      "Al terminar de resolver los dados, si ninguno de los dos queda incapacitado, haz una tirada enfrentada, con dados extra según los críticos, para infligir daño adicional, con máximo de 6. Consulta el detalle en la hoja de datos.",
+  },
+  "Rociada*": {
+    key: "Rociada*",
+    name: "Rociada*",
+    patternHint: "Rociada*",
+    shortSummary: "Dispara a cualquier número de blancos válidos.",
+    officialRule:
+      "Elige cualquier número de blancos válidos distintos que no estén en la zona de control de agentes amigos. Tira una secuencia por separado para cada uno.",
+  },
+  "Quemar*": {
+    key: "Quemar*",
+    name: "Quemar*",
+    patternHint: "Quemar*",
+    shortSummary: 'Coloca un marcador a 6" y dispara a todos los que estén en su zona.',
+    officialRule:
+      'No elijas un blanco válido: coloca un marcador a 6" o menos y dispara a cada agente visible en su zona. No cuentan como a cubierto, pero pueden estar oscurecidos.',
+  },
+  "¡Kabum!*": {
+    key: "¡Kabum!*",
+    name: "¡Kabum!*",
+    patternHint: "¡Kabum!*",
+    shortSummary: "Solo se usa cuando este agente queda incapacitado.",
+    officialRule:
+      "Cuando este agente quede incapacitado, tira 1 o 2 D6: con algún 4+ dispara gratis esta arma antes de retirarlo.",
+  },
 };
 
 const RULE_PREFIX_ORDER = [
@@ -590,6 +646,13 @@ const RULE_PREFIX_ORDER = [
   "Ritual*",
   "Arrastrar*",
   "Bípode*",
+  "Barrido de fase*",
+  "Fragmento de neutrones*",
+  "Bombardeo de neutrones*",
+  "Estrujar*",
+  "Rociada*",
+  "Quemar*",
+  "¡Kabum!*",
   "Críticos de penetración",
   "Penetración crítica",
   "Posición oculta*",

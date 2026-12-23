@@ -18,12 +18,13 @@ import type {
   FactionPloy,
 } from "../../types/game";
 import type { SheetAction } from "../../data/operativeActions";
-import type { CombatSide, TypedDamage } from "../../lib/combatStages";
+import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
 import { diceModeEntry } from "../../lib/diceMode";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import { actionEntry, actionUndoEntry, lastUse, sheetActions, type ActionUse } from "../../lib/operativeActions";
 import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
 import { passEntry, passesInRow, ployEntry, usedPloys } from "../../lib/strategyPhase";
+import { deriveDeployment } from "../entry/deploymentState";
 import { deriveInitiative } from "../entry/initiativeState";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 
@@ -289,6 +290,11 @@ export function useBoardState({
   const keepCombat = (combat: CombatRollState, side: CombatSide) =>
     combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));
 
+  const chooseMelee = (combat: CombatRollState, order: MeleeOrder) =>
+    combatStep(() =>
+      backend.chooseMeleeDie(room.code, combat.id, { playerId: currentPlayerId, rev: combatRev(combat), order }),
+    );
+
   const rollInApp = (combat: CombatRollState) =>
     combatStep(() => backend.rollCombatInApp(room.code, combat.id, currentPlayerId));
 
@@ -298,7 +304,8 @@ export function useBoardState({
   const resolveCombat = (combat: CombatRollState, typed?: TypedDamage) =>
     combatStep(() => backend.resolveCombatRoll(room.code, combat.id, { playerId: currentPlayerId, typed }));
 
-  const initiativePending = deriveInitiative(snapshot).stage !== "done";
+  const deploying = deriveDeployment(snapshot) !== null;
+  const initiativePending = deploying || deriveInitiative(snapshot).stage !== "done";
 
   const usePloy = async (ploy: FactionPloy) => {
     if (!current || current.commandPoints < ploy.cpCost) return;
@@ -349,6 +356,7 @@ export function useBoardState({
   return {
     ...derived,
     initiativePending,
+    deploying,
     usedPloys: current ? usedPloys(snapshot.logs, current.id, room.round) : new Set<string>(),
     usePloy,
     passStrategy,
@@ -438,6 +446,7 @@ export function useBoardState({
     createCombat,
     rerollCombat,
     keepCombat,
+    chooseMelee,
     rollInApp,
     discardCombat,
     resolveCombat,

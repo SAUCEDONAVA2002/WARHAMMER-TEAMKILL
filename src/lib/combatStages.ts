@@ -11,10 +11,21 @@ import type {
 } from "../types/game";
 import { teamReroll, teamRerollFits, teamRerollText, type TeamReroll } from "../data/teamRerolls";
 import {
+  applyChoice,
+  autoPlay,
+  fightResolution,
+  nextActor,
+  openFight,
+  suggestChoice,
+  turnOf,
+  type CombatSide,
+  type Fight,
+  type MeleeChoice,
+} from "./fight";
+import {
   getRemainingWounds,
   parseWeaponRules,
   readDie,
-  resolveFight,
   resolveShot,
   retainAttack,
   rollAttackPool,
@@ -25,10 +36,10 @@ import {
 
 /**
  * Una tirada pasa por ataque, repeticiones, defensa, repeticiones y daño; en cuerpo a cuerpo los dos
- * lados tiran a la vez. Aquí se decide el paso siguiente con lo que hay guardado en la sala, y lo usan
+ * lados tiran a la vez y luego gastan sus dados por turnos. Aquí se decide el paso siguiente con lo que hay guardado en la sala, y lo usan
  * igual Supabase y el servidor local.
  */
-export type CombatSide = "attacker" | "defender";
+export type { CombatSide } from "./fight";
 
 export interface SideContext {
   commandPoints: number;
@@ -129,7 +140,7 @@ function teamOffer(team: TeamReroll, dice: DiceDieResult[]): RerollOffer {
 export class CombatStageError extends Error {
   constructor(
     message: string,
-    public readonly code: "INVALID_REROLL" | "NO_CP" | "STAGE_CLOSED",
+    public readonly code: "INVALID_REROLL" | "INVALID_CHOICE" | "NO_CP" | "STAGE_CLOSED",
   ) {
     super(message);
     this.name = "CombatStageError";
@@ -156,12 +167,25 @@ const lock = (dice: DiceDieResult[]): DiceDieResult[] => dice.map((die) => ({ ..
 export const canRerollDie = (die: DiceDieResult): boolean =>
   !die.autoRetained && !die.locked && die.rerolledFrom === undefined;
 
+type Decision = Pick<CombatRollState, "mode" | "status" | "attackDice" | "defenseDice" | "meleePairs">;
+
+/** En cuerpo a cuerpo, cuando los dos lados cierran sus repeticiones, los dados se gastan por turnos. */
+export function combatPhase(combat: Decision): "reroll" | "melee" | "done" {
+  if (combat.status !== "rolling") return "done";
+  return combat.mode === "fight" && isLocked(combat.attackDice) && isLocked(combat.defenseDice) ? "melee" : "reroll";
+}
+
 /** Quién tiene que decidir ahora. Vacío: la tirada ya terminó. */
-export function decidingSides(combat: Pick<CombatRollState, "mode" | "status" | "attackDice" | "defenseDice">): CombatSide[] {
-  if (combat.status !== "rolling") return [];
+export function decidingSides(combat: Decision): CombatSide[] {
+  const phase = combatPhase(combat);
+  if (phase === "done") return [];
+  if (phase === "melee") return [turnOf(combat.attackDice, combat.defenseDice, combat.meleePairs ?? []) ?? "attacker"];
   if (combat.mode === "shoot") return combat.defenseDice.length === 0 ? ["attacker"] : ["defender"];
   return (["attacker", "defender"] as const).filter((side) => !isLocked(combat[DICE_OF[side]]));
 }
+
+/** Cambia con cada decisión del ataque y con cada dado gastado en cuerpo a cuerpo. */
+export const combatRev = (combat: Pick<CombatRollState, "attackDice">): number => combat.attackDice[0]?.rev ?? 0;
 
 /** Reglas con las que un lado puede repetir ahora mismo. El PM va aparte: se ofrece aunque falte. */
 export function rerollOffers(combat: StagedCombat, side: CombatSide, context: SideContext): RerollOffer[] {
@@ -235,46 +259,43 @@ function finishShot(combat: StagedCombat): StagedCombat {
   };
 }
 
-function finishFight(combat: StagedCombat, context: CombatContext): StagedCombat {
-  const reply = combatSetup(combat).reply;
-  const replyRules = reply?.rules ?? [];
-  const fight = resolveFight(
-    {
-      dice: retainAttack(combat.attackDice, parseWeaponRules(combat.weaponRules), false),
-      rules: combat.weaponRules,
-      dmgNormal: combat.dmgNormal,
-      dmgCrit: combat.dmgCrit,
-      woundsRemaining: context.attacker.woundsRemaining,
-    },
-    {
-      dice: retainAttack(combat.defenseDice, parseWeaponRules(replyRules), false),
-      rules: replyRules,
-      dmgNormal: reply?.dmgNormal ?? 0,
-      dmgCrit: reply?.dmgCrit ?? 0,
-      woundsRemaining: context.defender.woundsRemaining,
-    },
-  );
-  return {
-    ...combat,
-    attackDice: fight.attackDice,
-    defenseDice: fight.defenseDice,
-    meleePairs: fight.meleePairs,
-    resolvedDamage: fight.resolvedDamage,
-    hasCriticalBanner: fight.hasCriticalBanner,
-    status: "defense_ready",
+const withHot = (done: StagedCombat): StagedCombat =>
+  rollsHot(done) ? { ...done, hotRoll: rollHot(`${done.seed}:hot`, done.hitThreshold) } : done;
+
+/** El cuerpo a cuerpo con lo elegido hasta ahora. Si aún no se abrió, retiene los dados aquí. */
+export function meleeFight(
+  combat: Pick<StagedCombat, "attackDice" | "defenseDice" | "meleePairs" | "weaponRules" | "dmgNormal" | "dmgCrit">,
+  wounds: Record<CombatSide, Pick<SideContext, "woundsRemaining">>,
+): Fight {
+  const { reply } = combatSetup(combat);
+  const attacker = {
+    dice: combat.attackDice,
+    rules: combat.weaponRules,
+    dmgNormal: combat.dmgNormal,
+    dmgCrit: combat.dmgCrit,
+    woundsRemaining: wounds.attacker.woundsRemaining,
   };
+  const defender = {
+    dice: combat.defenseDice,
+    rules: reply?.rules ?? [],
+    dmgNormal: reply?.dmgNormal ?? 0,
+    dmgCrit: reply?.dmgCrit ?? 0,
+    woundsRemaining: wounds.defender.woundsRemaining,
+  };
+  return combat.meleePairs ? { attacker, defender, steps: combat.meleePairs } : openFight(attacker, defender);
 }
 
-function finish(combat: StagedCombat, context: CombatContext): StagedCombat {
-  const done = combat.mode === "shoot" ? finishShot(combat) : finishFight(combat, context);
-  return rollsHot(combat)
-    ? { ...done, hotRoll: rollHot(`${combat.seed}:hot`, combat.hitThreshold) }
-    : done;
+/** Guarda lo elegido y, si ya no queda nada por decidir, el daño. */
+function withFight(combat: StagedCombat, fight: Fight): StagedCombat {
+  const { attackerDamageTaken: _taken, resolvedDamage, hasCriticalBanner, ...state } = fightResolution(fight);
+  return nextActor(fight)
+    ? { ...combat, ...state }
+    : withHot({ ...combat, ...state, resolvedDamage, hasCriticalBanner, status: "defense_ready" });
 }
 
 /**
  * Avanza hasta la siguiente decisión de alguien, o hasta el daño. En cuerpo a cuerpo solo toca los
- * dados de quien decide: el otro lado puede estar decidiendo a la vez, y el daño lo cierra `settleFight`.
+ * dados de quien decide: el otro lado puede estar decidiendo a la vez, y los golpes los abre `settleFight`.
  */
 function advance(combat: StagedCombat, side: CombatSide, context: CombatContext): StagedCombat {
   if (combat.mode === "fight") {
@@ -287,7 +308,7 @@ function advance(combat: StagedCombat, side: CombatSide, context: CombatContext)
     next = rollDefense(next);
   }
   if (!isLocked(next.defenseDice) && hasDecision(next, "defender", context.defender)) return next;
-  return finish(next, context);
+  return withHot(finishShot(next));
 }
 
 const threshold = (value: number): number => Math.min(6, Math.max(2, Math.round(value)));
@@ -384,7 +405,7 @@ export function settlePhysical(combat: StagedCombat, typed: TypedDamage, context
 
 /** De qué lado está un jugador. En un Área puede ser los dos: manda el que tenga algo que decidir. */
 export function sideOf(
-  combat: Pick<CombatRollState, "mode" | "status" | "attackDice" | "defenseDice" | "attackerPlayerId" | "defenderPlayerId">,
+  combat: Decision & Pick<CombatRollState, "attackerPlayerId" | "defenderPlayerId">,
   playerId: string | undefined,
 ): CombatSide | null {
   if (playerId === combat.attackerPlayerId) {
@@ -456,7 +477,7 @@ export function startCombat(input: CombatStart, seed: string, context: CombatCon
 }
 
 function assertDeciding(combat: StagedCombat, side: CombatSide): void {
-  if (!decidingSides(combat).includes(side)) {
+  if (combatPhase(combat) !== "reroll" || !decidingSides(combat).includes(side)) {
     throw new CombatStageError("Esa parte de la tirada ya se cerró.", "STAGE_CLOSED");
   }
 }
@@ -516,11 +537,40 @@ export function keepDice(combat: StagedCombat, side: CombatSide, context: Combat
   return advance({ ...combat, [key]: touch(lock(combat[key])) }, side, context);
 }
 
-/** Calcula el daño de un cuerpo a cuerpo cuando los dos lados ya cerraron; si falta alguno, nada. */
+/** Abre el cuerpo a cuerpo cuando los dos lados ya cerraron sus repeticiones; si falta alguno o ya se abrió, nada. */
 export function settleFight(combat: StagedCombat, context: CombatContext): StagedCombat | null {
-  return combat.mode === "fight" && combat.status === "rolling" && decidingSides(combat).length === 0
-    ? finish(combat, context)
-    : null;
+  return combatPhase(combat) === "melee" && !combat.meleePairs ? withFight(combat, meleeFight(combat, context)) : null;
+}
+
+/** `auto` gasta un dado; `autoRest`, todos los que le queden a quien lo pide, cada uno en su turno. */
+export type MeleeOrder = MeleeChoice | { action: "auto" } | { action: "autoRest" };
+
+/** Gasta el dado de quien tiene el turno. Por el rival solo se puede pedir que la app decida un dado. */
+export function chooseMelee(
+  combat: StagedCombat,
+  caller: CombatSide,
+  order: MeleeOrder,
+  context: CombatContext,
+): StagedCombat {
+  if (combatPhase(combat) !== "melee") {
+    throw new CombatStageError("Ahora no se eligen golpes en esta tirada.", "STAGE_CLOSED");
+  }
+  const fight = meleeFight(combat, context);
+  const actor = nextActor(fight);
+  if (!actor) return withFight(combat, fight);
+  if (actor !== caller && order.action !== "auto") {
+    throw new CombatStageError("Ahora le toca al otro combatiente.", "STAGE_CLOSED");
+  }
+
+  const setup = combatSetup(combat);
+  const auto = order.action === "autoRest" ? [...(setup.autoMelee ?? []), caller] : (setup.autoMelee ?? []);
+  const choice = order.action === "auto" || order.action === "autoRest" ? suggestChoice(fight) : order;
+  const chosen = choice && applyChoice(fight, choice);
+  if (!chosen) throw new CombatStageError("Ese dado no se puede usar así.", "INVALID_CHOICE");
+
+  const next = withFight(combat, autoPlay(chosen, auto));
+  const [first, ...rest] = touch(next.attackDice);
+  return { ...next, attackDice: [auto.length > 0 ? { ...first, setup: { ...setup, autoMelee: auto } } : first, ...rest] };
 }
 
 export const REROLL_NAME: Record<RerollRule, string> = {

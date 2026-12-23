@@ -33,7 +33,12 @@ export interface OperativeTemplate {
   mov: number;
   save: number; // e.g. 3 for 3+
   wounds: number;
+  /** Diámetro de la peana; en las ovaladas, el lado largo. */
   baseMm: number;
+  /** Peanas ovaladas: largo y ancho en mm. */
+  baseOval?: [long: number, wide: number];
+  /** Otra peana según el arma que lleve la figura. */
+  baseNote?: string;
   portraitUrl: string;
   model3dHint?: string;
   weapons: WeaponProfile[];
@@ -156,6 +161,8 @@ export interface CombatSetup {
   spread?: CombatSpread;
   /** Se tira con dados de verdad: la app dice qué tirar y el daño se escribe a mano. */
   physical?: { attacks: number; replyAttacks: number };
+  /** Lados que dejaron que la app decida el resto de sus dados cuerpo a cuerpo. */
+  autoMelee?: ("attacker" | "defender")[];
 }
 
 export interface CombatRollState {
@@ -294,6 +301,8 @@ export interface RoomSnapshot {
   skillsAtArms?: Record<string, import("../lib/skillAtArms").SkillAtArmsId>;
   /** Acciones hechas esta ronda y las que tienen límite por partida. */
   actionUses?: import("../lib/operativeActions").ActionUse[];
+  /** Zonas elegidas y grupos colocados en la ronda 1. */
+  deployment?: import("../lib/deployment").DeploymentRecord | null;
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

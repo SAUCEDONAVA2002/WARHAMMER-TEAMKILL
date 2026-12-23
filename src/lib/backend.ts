@@ -27,7 +27,9 @@ import type {
   VpBreakdown,
 } from "../types/game";
 import {
+  chooseMelee,
   COMMAND_REROLL_COST,
+  combatRev,
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
@@ -45,9 +47,11 @@ import {
   type CombatPatch,
   type CombatSide,
   type CombatStart,
+  type MeleeOrder,
   type TypedDamage,
 } from "./combatStages";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
+import { deploymentFromLogs } from "./deployment";
 import { actionUses } from "./operativeActions";
 import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
@@ -166,6 +170,13 @@ export interface KeepCombatDiceInput {
   playerId: string;
   /** De quién se cierra la decisión: la propia, o la del rival si dejó de responder. */
   side: CombatSide;
+}
+
+export interface ChooseMeleeDieInput {
+  playerId: string;
+  /** El `rev` que veía el teléfono: si la tirada ya avanzó, la elección no se guarda. */
+  rev: number;
+  order: MeleeOrder;
 }
 
 export interface ResolveCombatRollInput {
@@ -1000,6 +1011,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     modeRes,
     skillsRes,
     usesRes,
+    deploymentRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1082,6 +1094,15 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       )
       .order("created_at", { ascending: false })
       .limit(400),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomRow.id)
+      .or(
+        "payload->skipVs.not.is.null,payload->dropZones.not.is.null,payload->deployGroup.not.is.null,payload->deployDone.not.is.null",
+      )
+      .order("created_at", { ascending: false })
+      .limit(60),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1107,6 +1128,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (diceRes.error) throw mapSupabaseError(diceRes.error);
   if (skillsRes.error) throw mapSupabaseError(skillsRes.error);
   if (usesRes.error) throw mapSupabaseError(usesRes.error);
+  if (deploymentRes.error) throw mapSupabaseError(deploymentRes.error);
 
   const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
@@ -1142,6 +1164,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     objectives: deriveObjectives((modeRes.data ?? []).map(mapActionLogRow)),
     skillsAtArms: skillsInRound(skillsRes.data.map(mapActionLogRow), roomRow.round),
     actionUses: actionUses(usesRes.data.map(mapActionLogRow)),
+    deployment: deploymentFromLogs(deploymentRes.data.map(mapActionLogRow)),
   };
 }
 
@@ -1859,7 +1882,8 @@ function activeCombatOf(snapshot: RoomSnapshot, combatRollId: string, playerId: 
 
 /**
  * Guarda el paso siguiente solo si nadie movió antes esos dados: `rev` cambia con cada decisión.
- * En cuerpo a cuerpo cada lado escribe sus dados, y quien cierra el último calcula el daño.
+ * En cuerpo a cuerpo cada lado escribe sus dados, y quien cierra el último abre los golpes, salvo que el
+ * rival ya haya elegido el primero.
  */
 async function saveCombatStep(
   before: RoomSnapshot,
@@ -1888,7 +1912,8 @@ async function saveCombatStep(
       .from("combat_rolls")
       .update(combatPatchRow(settled))
       .eq("id", combat.id)
-      .eq("status", "rolling");
+      .eq("status", "rolling")
+      .is("melee_pairs", null);
     if (settleErr) throw mapSupabaseError(settleErr);
   }
   return true;
@@ -2006,6 +2031,40 @@ export async function keepCombatDice(
     throw stageError(err);
   }
   await saveCombatStep(before, combat, input.side, next);
+  return fetchSnapshot(code);
+}
+
+/** Gasta un dado en cuerpo a cuerpo: golpear, bloquear o lo que decida la app. */
+export async function chooseMeleeDie(
+  roomCode: string,
+  combatRollId: string,
+  input: ChooseMeleeDieInput,
+): Promise<RoomSnapshot> {
+  const code = normalizeCode(roomCode);
+  if (!isSupabaseConfigured()) {
+    const res = await localFetch<{ snapshot: RoomSnapshot }>(
+      `/api/rooms/${encodeURIComponent(code)}/combat/${encodeURIComponent(combatRollId)}/melee`,
+      { method: "POST", body: JSON.stringify(input) },
+    );
+    return res.snapshot;
+  }
+
+  const before = await fetchSnapshot(code);
+  const combat = activeCombatOf(before, combatRollId, input.playerId);
+  if (combatRev(combat) !== input.rev) return before;
+  let next: CombatPatch;
+  try {
+    next = chooseMelee(combat, sideOf(combat, input.playerId) ?? "defender", input.order, combatContext(before, combat));
+  } catch (err: unknown) {
+    throw stageError(err);
+  }
+  const { error } = await getSupabaseClient()
+    .from("combat_rolls")
+    .update(combatPatchRow(next))
+    .eq("id", combat.id)
+    .eq("status", "rolling")
+    .filter("attack_dice->0->>rev", "eq", String(input.rev));
+  if (error) throw mapSupabaseError(error);
   return fetchSnapshot(code);
 }
 
@@ -2899,6 +2958,7 @@ export const backend = {
   createCombatRoll,
   rerollCombatDice,
   keepCombatDice,
+  chooseMeleeDie,
   rollCombatInApp,
   discardCombatRoll,
   resolveCombatRoll,

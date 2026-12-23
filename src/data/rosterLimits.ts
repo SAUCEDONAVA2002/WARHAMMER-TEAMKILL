@@ -12,8 +12,12 @@ interface RosterRule {
   max?: Record<string, number>;
   /** Cuántas selecciones ocupa cada uno, si no es una. */
   weight?: Record<string, number>;
-  /** Topes que comparten varias fichas. */
-  shared?: Array<{ ids: string[]; max: number }>;
+  /** Topes que comparten varias fichas. Cuentan miniaturas o, con `bySelections`, los lugares que ocupan. */
+  shared?: Array<{ ids: string[]; max: number; bySelections?: true }>;
+  /** Fichas obligatorias y cuántas lleva de cada una: su lugar no lo puede ocupar nadie más. */
+  fixed?: Record<string, number>;
+  /** Aparecen durante la partida: no se eligen al armar el comando. */
+  inPlayOnly?: string[];
   /** Fichas obligatorias que la app todavía no tiene: ocupan su lugar en el total. */
   absent?: number;
   /** Escuadra inicial cuando no basta con una de cada ficha. */
@@ -21,8 +25,16 @@ interface RosterRule {
 }
 
 const RULES: Record<string, RosterRule> = {
-  "angels-of-death": { leaders: ["aod-captain", "aod-assault-sgt"], repeatable: ["aod-intercessor-warrior", "aod-assault-warrior"] },
-  battleclade: { leaders: ["bc-technoarcheologist"], repeatable: ["bc-combat-servitor"], max: { "bc-gun-servitor": 2 } },
+  "angels-of-death": {
+    leaders: ["aod-captain", "aod-assault-sgt", "angels-of-death-intercessor-sergeant"],
+    repeatable: ["aod-intercessor-warrior", "aod-assault-warrior"],
+  },
+  battleclade: {
+    leaders: ["bc-technoarcheologist"],
+    repeatable: ["bc-combat-servitor"],
+    max: { "bc-gun-servitor": 2 },
+    fixed: { "bc-underseer": 1 },
+  },
   "blades-of-khaine": {
     leaders: ["bok-dire-avenger-exarch", "bok-banshee-exarch", "bok-scorpion-exarch"],
     repeatable: ["bok-dire-avenger-warrior", "bok-banshee-warrior", "bok-scorpion-warrior"],
@@ -35,19 +47,46 @@ const RULES: Record<string, RosterRule> = {
   },
   "brood-brothers": {
     leaders: ["bb-commander"],
-    max: { "bb-gunner": 3 },
-    weight: { "bb-magus": 2, "bb-primus": 2, "bb-patriarch": 3 },
+    repeatable: ["brood-brothers-trooper"],
+    max: { "bb-gunner": 3, "brood-brothers-psychic-familiar": 2 },
+    weight: { "bb-magus": 2, "bb-primus": 2, "bb-patriarch": 3, "brood-brothers-psychic-familiar": 0.5 },
     shared: [
       { ids: ["bb-magus", "bb-primus", "bb-patriarch"], max: 1 },
       { ids: ["bb-gunner", "bb-sniper"], max: 3 },
+      { ids: ["bb-magus", "bb-primus", "bb-patriarch", "brood-brothers-psychic-familiar"], max: 3, bySelections: true },
+      {
+        ids: [
+          "bb-gunner",
+          "bb-sapper",
+          "bb-sniper",
+          "bb-knife-fighter",
+          "brood-brothers-agitator",
+          "brood-brothers-iconward",
+          "brood-brothers-medic",
+          "brood-brothers-veteran",
+          "brood-brothers-vox-operator",
+        ],
+        max: 9,
+      },
     ],
   },
   "canoptek-circle": { leaders: ["canoptek-geomancer"], max: { "canoptek-tomb-crawler": 2, "canoptek-warrior": 3 } },
-  "celestian-insidiants": { leaders: ["celestian-superior"] },
-  "chaos-cult": { leaders: ["chaos-cult-demagogue"], max: { "chaos-cult-blessed-blade": 2, "chaos-cult-devotee": 9 } },
+  "celestian-insidiants": {
+    leaders: ["celestian-superior"],
+    repeatable: ["celestian-insidiants-warrior"],
+    max: { "celestian-insidiants-cremator": 2 },
+  },
+  "chaos-cult": {
+    leaders: ["chaos-cult-demagogue"],
+    max: { "chaos-cult-blessed-blade": 2, "chaos-cult-devotee": 9 },
+    inPlayOnly: ["chaos-cult-mutant", "chaos-cult-torment"],
+  },
   "corsair-voidscarred": { leaders: ["corsair-felarch"] },
   "death-korps": { leaders: ["death-korps-watchmaster"], repeatable: ["death-korps-trooper"], max: { "death-korps-gunner": 4 } },
-  deathwatch: { leaders: ["sargento-vigia"] },
+  deathwatch: {
+    leaders: ["sargento-vigia"],
+    shared: [{ ids: ["bombardero", "deathwatch-breacher", "deathwatch-horde-slayer"], max: 1 }],
+  },
   "elucidian-starstriders": { leaders: ["elucia-vhane"], max: { voidsman: 4 } },
   "exaction-squad": { leaders: ["proctor-exactant"], repeatable: ["vigilant"], max: { gunner: 2, subductor: 4 } },
   "exodite-dragon-masters": { leaders: ["clanblade"], max: { drakolithe: 2 } },
@@ -81,7 +120,11 @@ const RULES: Record<string, RosterRule> = {
     ],
   },
   "imperial-navy-breachers": { leaders: ["breachers-sergeant-at-arms"], repeatable: ["breachers-armsman"], max: { "breachers-gunner": 2 } },
-  "inquisitorial-agents": { leaders: ["inquisitorial-interrogator"], max: { "inquisitorial-gun-servitor": 2 } },
+  "inquisitorial-agents": {
+    leaders: ["inquisitorial-interrogator"],
+    max: { "inquisitorial-gun-servitor": 2 },
+    fixed: { "inquisitorial-tome-skull": 1 },
+  },
   kasrkin: {
     leaders: ["sargento-kasrkin"],
     repeatable: ["soldado-kasrkin"],
@@ -90,20 +133,41 @@ const RULES: Record<string, RosterRule> = {
     start: { "artillero-kasrkin": 3 },
   },
   kommandos: { leaders: ["kommandos-boss-nob"], weight: { "kommandos-grot": 0.5 } },
+  "legion-of-the-damned": { leaders: ["legion-of-the-damned-sergeant"], repeatable: ["legion-of-the-damned-spectral-legionnaire"] },
   legionaries: { leaders: ["legionaries-aspiring-champion", "legionaries-chosen"], repeatable: ["legionaries-warrior"] },
   mandrakes: { leaders: ["mandrakes-nightfiend"], repeatable: ["mandrakes-warrior"] },
+  murderwing: { leaders: ["murderwing-chaos-lord"], repeatable: ["murderwing-raptor"] },
   "nemesis-claw": { leaders: ["nemesis-claw-visionary"], repeatable: ["nemesis-claw-warrior"] },
+  "nobz-mob": {
+    leaders: ["nobz-mob-killa-boss"],
+    repeatable: ["nobz-mob-boss-nob"],
+    fixed: { "nobz-mob-bomb-grot": 1, "nobz-mob-knife-grot": 1, "nobz-mob-gun-grot": 1 },
+  },
   novitiates: { leaders: ["novitiates-superior"], repeatable: ["novitiates-militant"], max: { "novitiates-purgatus": 2 } },
   pathfinders: { leaders: ["pathfinders-shasui"], max: { "pathfinders-weapons-expert": 2 } },
   "phobos-strike-team": { leaders: ["infiltrator-sergeant", "incursor-sergeant", "reiver-sergeant"] },
   "plague-marines": { leaders: ["champion"] },
-  ratlings: { leaders: ["fixer"], max: { bullgryn: 3, ogryn: 3 }, shared: [{ ids: ["bullgryn", "ogryn"], max: 3 }] },
+  ratlings: {
+    leaders: ["fixer"],
+    repeatable: ["ratlings-sniper"],
+    max: { bullgryn: 3, ogryn: 3 },
+    shared: [{ ids: ["bullgryn", "ogryn"], max: 3 }],
+  },
   raveners: { leaders: ["ravener-prime"], repeatable: ["ravener-warrior"] },
-  sanctifiers: { leaders: ["confessor"], max: { missionary: 2 } },
+  sanctifiers: { leaders: ["confessor"], max: { missionary: 2, "sanctifiers-preacher": 4 }, fixed: { cherub: 1 } },
   "scout-squad": { leaders: ["sergeant"], repeatable: ["warrior"], max: { "heavy-gunner": 2 } },
-  "spectre-squad": { leaders: ["veteran-sergeant"], repeatable: ["trooper"], absent: 1 },
-  "tempestus-aquilons": { leaders: ["tempestor"], absent: 1 },
-  "vespid-stingwings": { leaders: ["strain-leader"], repeatable: ["warrior"] },
+  "spectre-squad": {
+    leaders: ["veteran-sergeant"],
+    repeatable: ["trooper"],
+    fixed: { "spectre-squad-vox-relay-beacon": 1 },
+  },
+  "tempestus-aquilons": {
+    leaders: ["tempestor"],
+    repeatable: ["tempestus-aquilons-trooper"],
+    shared: [{ ids: ["gunner-melta", "gunner-plasma"], max: 1 }],
+    fixed: { "tempestus-aquilons-servo-sentry": 1 },
+  },
+  "vespid-stingwings": { leaders: ["strain-leader"], repeatable: ["warrior"], fixed: { "oversight-drone": 1 } },
   "void-dancer-troupe": { leaders: ["lead-player"], repeatable: ["player-kiss", "player-caress"] },
   warpcoven: {
     leaders: [],
@@ -111,12 +175,15 @@ const RULES: Record<string, RosterRule> = {
     max: { "warpcoven-hechicero": 3 },
     weight: { "warpcoven-tzaangor-campeon": 0.5, "warpcoven-tzaangor-guerrero": 0.5, "warpcoven-tzaangor-portaicono": 0.5 },
   },
-  "wolf-scouts": { leaders: ["wolf-scouts-lider-manada"], repeatable: ["wolf-scouts-cazador"] },
+  "wolf-scouts": {
+    leaders: ["wolf-scouts-lider-manada"],
+    repeatable: ["wolf-scouts-cazador"],
+    fixed: { "wolf-scouts-lobo-fenrisiano": 1 },
+  },
   "wrecka-krew": {
     leaders: ["wrecka-krew-nob-jefe"],
     repeatable: ["wrecka-krew-luchador", "wrecka-krew-artillero-kazatanques"],
-    max: { "wrecka-krew-garrapato-bomba": 2 },
-    start: { "wrecka-krew-garrapato-bomba": 2 },
+    fixed: { "wrecka-krew-garrapato-bomba": 2 },
   },
   wyrmblade: {
     leaders: [],
@@ -127,7 +194,11 @@ const RULES: Record<string, RosterRule> = {
     ],
     absent: 1,
   },
-  "xv26-stealth-battlesuits": { leaders: ["xv26-shasvre"], repeatable: ["xv26-infiltrator"], absent: 2 },
+  "xv26-stealth-battlesuits": {
+    leaders: ["xv26-shasvre"],
+    repeatable: ["xv26-infiltrator"],
+    fixed: { "xv26-stealth-battlesuits-gun-drone": 1, "xv26-stealth-battlesuits-marker-drone": 1 },
+  },
 };
 
 /** Cuántos lleva de cada ficha. */
@@ -150,28 +221,42 @@ export function squadSelections(faction: FactionData, squad: Squad): number {
 export const selectionWeight = (faction: FactionData, id: string): number => ruleOf(faction).weight?.[id] ?? 1;
 
 export function operativeMax(faction: FactionData, id: string): number {
-  const { repeatable, max } = ruleOf(faction);
-  return repeatable?.includes(id) ? Infinity : (max?.[id] ?? 1);
+  const { repeatable, max, fixed, inPlayOnly } = ruleOf(faction);
+  if (inPlayOnly?.includes(id)) return 0;
+  return repeatable?.includes(id) ? Infinity : (max?.[id] ?? fixed?.[id] ?? 1);
 }
 
-export type AddBlock = "full" | "max" | "leader" | "shared";
+/** Lugares que esperan a las fichas obligatorias que faltan en la escuadra. */
+function reservedSelections(faction: FactionData, squad: Squad): number {
+  return Object.entries(ruleOf(faction).fixed ?? {}).reduce(
+    (sum, [id, count]) => sum + Math.max(0, count - (squad[id] ?? 0)) * selectionWeight(faction, id),
+    0,
+  );
+}
+
+export type AddBlock = "full" | "max" | "leader" | "shared" | "reserved" | "inPlayOnly";
 
 /** Por qué no cabe uno más; null si cabe. */
 export function whyNotAdd(faction: FactionData, squad: Squad, id: string): AddBlock | null {
-  const { leaders, shared = [] } = ruleOf(faction);
-  const total = (ids: string[]) => ids.reduce((sum, key) => sum + (squad[key] ?? 0), 0);
-  if ((squad[id] ?? 0) >= operativeMax(faction, id)) return "max";
-  if (leaders.includes(id) && total(leaders) >= 1) return "leader";
-  if (shared.some(({ ids, max }) => ids.includes(id) && total(ids) >= max)) return "shared";
-  return squadSelections(faction, squad) + selectionWeight(faction, id) > squadCapacity(faction) ? "full" : null;
+  const { leaders, shared = [], inPlayOnly } = ruleOf(faction);
+  const next = { ...squad, [id]: (squad[id] ?? 0) + 1 };
+  const total = (ids: string[], bySelections = false) =>
+    ids.reduce((sum, key) => sum + (next[key] ?? 0) * (bySelections ? selectionWeight(faction, key) : 1), 0);
+  if (inPlayOnly?.includes(id)) return "inPlayOnly";
+  if (next[id] > operativeMax(faction, id)) return "max";
+  if (leaders.includes(id) && total(leaders) > 1) return "leader";
+  if (shared.some(({ ids, max, bySelections }) => ids.includes(id) && total(ids, bySelections) > max)) return "shared";
+  const used = squadSelections(faction, next);
+  if (used > squadCapacity(faction)) return "full";
+  return used + reservedSelections(faction, next) > squadCapacity(faction) ? "reserved" : null;
 }
 
 export const leaderToReplace = (faction: FactionData, squad: Squad): string | undefined =>
   ruleOf(faction).leaders.find((id) => squad[id]);
 
-/** Escuadra legal de arranque: un líder, una de cada ficha y soldados repetidos hasta completar. */
+/** Escuadra legal de arranque: las obligatorias, un líder, una de cada ficha y soldados repetidos hasta completar. */
 export function defaultSquad(faction: FactionData): Squad {
-  const { start = {} } = ruleOf(faction);
+  const { start = {}, fixed = {} } = ruleOf(faction);
   const ids = faction.operatives.map((op) => op.id);
   const squad: Record<string, number> = {};
   const add = (id: string): boolean => {
@@ -179,8 +264,11 @@ export function defaultSquad(faction: FactionData): Squad {
     squad[id] = (squad[id] ?? 0) + 1;
     return true;
   };
+  for (const [id, count] of Object.entries(fixed)) {
+    for (let i = 0; i < count; i += 1) add(id);
+  }
   for (const id of ids) {
-    if (selectionWeight(faction, id) === 0) continue;
+    if (selectionWeight(faction, id) === 0 || fixed[id]) continue;
     for (let i = 0; i < (start[id] ?? 1); i += 1) add(id);
   }
   for (const canRepeat of [(id: string) => operativeMax(faction, id) !== Infinity, () => true]) {

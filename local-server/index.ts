@@ -22,13 +22,16 @@ import type {
   VpBreakdown,
 } from "../src/types/game";
 import type {
+  ChooseMeleeDieInput,
   CreateCombatRollInput,
   KeepCombatDiceInput,
   RerollCombatDiceInput,
   ResolveCombatRollInput,
 } from "../src/lib/backend";
 import {
+  chooseMelee,
   COMMAND_REROLL_COST,
+  combatRev,
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
@@ -47,6 +50,7 @@ import {
   type CombatSide,
 } from "../src/lib/combatStages";
 import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
+import { deploymentFromLogs } from "../src/lib/deployment";
 import { actionUses } from "../src/lib/operativeActions";
 import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
@@ -605,7 +609,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -654,6 +658,14 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 400`,
         [roomRow.id, roomRow.round],
       ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1
+           AND (payload->'skipVs' IS NOT NULL OR payload->'dropZones' IS NOT NULL
+             OR payload->'deployGroup' IS NOT NULL OR payload->'deployDone' IS NOT NULL)
+         ORDER BY created_at DESC LIMIT 60`,
+        [roomRow.id],
+      ),
     ]);
   const map = mapRes.rows[0]?.map;
 
@@ -669,6 +681,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     physicalDice: diceRes.rows[0]?.physical === true,
     skillsAtArms: skillsInRound(skillsRes.rows.map(mapLog), roomRow.round),
     actionUses: actionUses(usesRes.rows.map(mapLog)),
+    deployment: deploymentFromLogs(deploymentRes.rows.map(mapLog)),
   };
 }
 
@@ -1888,6 +1901,24 @@ async function handleApiRequest(
       );
     });
 
+    const snapshot = await loadRoomSnapshot(db, code);
+    broadcastToRoom(code, { type: "snapshot", snapshot });
+    return jsonRes({ snapshot });
+  }
+
+  const combatMeleeMatch = subPath.match(/^combat\/([^/]+)\/melee$/);
+  if (method === "POST" && combatMeleeMatch?.[1]) {
+    const combatId = combatMeleeMatch[1];
+    const body = await readJsonBody<Partial<ChooseMeleeDieInput>>(req);
+    const actor = await assertActivePlayer(db, room.id, body.playerId);
+    const { order } = body;
+    if (!order) throw new HttpError(400, "INVALID_CHOICE", "Falta qué hacer con el dado.");
+    await db.transaction(async (tx) => {
+      const combat = await lockCombat(tx, room.id, combatId, actor.id);
+      if (combatRev(combat) !== body.rev) return;
+      const own: CombatSide = sideOf(combat, actor.id) ?? "defender";
+      await saveCombat(tx, combat.id, chooseMelee(combat, own, order, await loadCombatContext(tx, room.id, combat)));
+    });
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
     return jsonRes({ snapshot });

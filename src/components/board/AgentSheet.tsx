@@ -9,6 +9,7 @@ import {
 } from "react";
 import { Box, Check, ChevronLeft, ChevronRight, Crosshair, Minus, Pencil, Plus, RotateCcw, X } from "lucide-react";
 import { getEffectiveStats } from "../../lib/kt24Rules";
+import { hasMiniature } from "../../lib/miniatureKey";
 import type { FactionData, OperativeState, PlayerRecord, WeaponProfile } from "../../types/game";
 import { BottomSheet, HudButton, IconButton, SegmentedBar } from "../hud";
 import { AgentArt, WoundFxLayer } from "./AgentArt";
@@ -63,15 +64,17 @@ function StatRail({ op, board, onOpen3D }: { op: OperativeState; board: BoardSta
           </div>
         ))}
       </dl>
-      <button
-        type="button"
-        aria-label={`Ver a ${op.customName} en 3D`}
-        onClick={onOpen3D}
-        className="hud-cut-sm hud-press font-sheet flex min-h-11 flex-[0.6] items-center justify-center gap-1.5 bg-[var(--surface-2)] text-xl font-bold"
-      >
-        <Box aria-hidden="true" className="h-5 w-5 text-[var(--accent-text)]" />
-        3D
-      </button>
+      {hasMiniature(template) ? (
+        <button
+          type="button"
+          aria-label={`Ver a ${op.customName} en 3D`}
+          onClick={onOpen3D}
+          className="hud-cut-sm hud-press font-sheet flex min-h-11 flex-[0.6] items-center justify-center gap-1.5 bg-[var(--surface-2)] text-xl font-bold"
+        >
+          <Box aria-hidden="true" className="h-5 w-5 text-[var(--accent-text)]" />
+          3D
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -475,7 +478,7 @@ export function AgentSheet({
         </footer>
       </div>
 
-      <BottomSheet open={viewerOpen} onClose={() => setViewerOpen(false)} title="Figura en 3D">
+      <BottomSheet open={viewerOpen && hasMiniature(template)} onClose={() => setViewerOpen(false)} title="Figura en 3D">
         <Suspense fallback={<p role="status" className="flex h-72 items-center justify-center text-[var(--dim)]">Cargando la miniatura</p>}>
           <MiniatureViewer3D
             operative={template}

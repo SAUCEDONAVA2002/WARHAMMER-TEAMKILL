@@ -10,7 +10,10 @@ const IGNORED_FOR_KILL_OP: ReadonlySet<string> = new Set([
   "gellerpox-cursemite",
   "gellerpox-sludge-grub",
   "inquisitorial-tome-skull",
+  "spectre-squad-vox-relay-beacon",
   "wrecka-krew-garrapato-bomba",
+  "xv26-stealth-battlesuits-gun-drone",
+  "xv26-stealth-battlesuits-marker-drone",
 ]);
 
 export interface KillTally {

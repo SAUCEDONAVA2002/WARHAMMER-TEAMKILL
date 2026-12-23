@@ -42,6 +42,10 @@ function blockMessage(block: AddBlock, name: string, faction: FactionData): stri
       return `${name} comparte tope con otros agentes que ya llevas. Quita uno de ellos primero.`;
     case "leader":
       return "El comando lleva un solo líder.";
+    case "reserved":
+      return "El lugar que queda es para una ficha obligatoria que dejaste fuera. Vuelve a llevarla.";
+    case "inPlayOnly":
+      return `${name} aparece durante la partida: no se elige al armar el comando.`;
   }
 }
 

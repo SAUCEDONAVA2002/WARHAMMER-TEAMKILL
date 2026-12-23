@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import { lookupWeaponRule } from "../../data/glossary";
+import { baseLabel } from "../../lib/baseSize";
 import { getEffectiveStats } from "../../lib/kt24Rules";
 import type {
   FactionData,
@@ -263,7 +264,7 @@ export function AgentSheetData({
         ) : null}
         <Fold title="Palabras clave y peana">
           <p className="text-[15px] leading-relaxed text-[var(--dim)]">
-            {template.keywords.join(", ")}. Peana de {template.baseMm} mm.
+            {template.keywords.join(", ")}. Peana de {baseLabel(template)}.
           </p>
           <button
             type="button"

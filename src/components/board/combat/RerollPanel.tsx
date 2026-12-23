@@ -57,7 +57,7 @@ export function useReroll(board: BoardState, combat: CombatRollState, side: Comb
   };
 
   const pick: DicePick | undefined = offer
-    ? { selected, canPick: (die) => offerFits(offer, dice, [die]), onToggle: toggle }
+    ? { verb: "Repetir", selected, canPick: (die) => offerFits(offer, dice, [die]), onToggle: toggle }
     : undefined;
 
   return {

@@ -1,4 +1,5 @@
 import type { OperativeTemplate } from "../types/game";
+import { miniatureKey } from "./miniatureKey";
 
 /** Orden de las ranuras de color que llevan pintadas los vértices de los GLB. */
 export const PAINT_SLOTS = [
@@ -967,22 +968,6 @@ function gearFromRole(operative: OperativeTemplate): Partial<Look> {
   if (/ps[ií]quic|hechicer/i.test(role)) return { right: "baston:baculo_psi", left: "abierta:llama" };
   if (/l[ií]der|sargento|comandante/i.test(role)) return { back: ["banderola"] };
   return {};
-}
-
-/** El comando y el número de foto salen de la ruta del retrato, que es única por operativo. */
-export function portraitKey(portraitUrl: string): { command: string; photo: string } | null {
-  const match = /^\/(?:operatives\/([^/]+)|(deathwatch))\/([^/.]+)\.\w+$/.exec(portraitUrl);
-  return match ? { command: match[1] ?? match[2], photo: match[3] } : null;
-}
-
-/** Operativos sin foto: el comando no se puede deducir de la ruta del retrato. */
-const WITHOUT_PORTRAIT: Record<string, { command: string; photo: string }> = {
-  bombardier: { command: "plague-marines", photo: "bombardier" },
-  warrior: { command: "plague-marines", photo: "warrior" },
-};
-
-export function miniatureKey(operative: OperativeTemplate): { command: string; photo: string } | null {
-  return portraitKey(operative.portraitUrl) ?? WITHOUT_PORTRAIT[operative.id] ?? null;
 }
 
 function resolveLook(operative: OperativeTemplate): Look {

@@ -259,7 +259,7 @@ export function TacticalBoard({
           />
           {(snapshot.gameMode ?? "deathmatch") !== "deathmatch" ? (
             <div className="flex items-center gap-1.5 overflow-x-auto px-2 pb-1.5">
-              <HudChip onClick={() => setObjectivesOpen(true)}>Objetivos</HudChip>
+              <HudChip selected={false} onClick={() => setObjectivesOpen(true)}>Objetivos</HudChip>
               {(snapshot.objectives ?? []).map((o) => {
                 const owner = snapshot.players.find((p) => p.id === o.playerId);
                 return <span key={o.objective} className="shrink-0 border border-[var(--border)] px-2 py-1 text-sm font-bold" style={owner ? { borderColor: owner.colorHex, color: owner.colorHex } : undefined}>{o.objective}</span>;

@@ -16,5 +16,6 @@
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "local-server"]
+  "include": ["src", "local-server"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
 }

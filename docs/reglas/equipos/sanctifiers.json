@@ -1,0 +1,856 @@
+{
+  "slug": "sanctifiers",
+  "nombre_oficial": "Sanctifiers",
+  "nombre_es": "Santificadores",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Sanctifiers Team Rules",
+      "version": "Errata February '26",
+      "url": "https://assets.warhammer-community.com/eng_25-02_kt_teamrules_sanctifiers-3vpsecfbfe-vclbyfaed7.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Sanctifiers Team Rules",
+      "version": "Errata October '25",
+      "url": "https://assets.warhammer-community.com/eng_29-10_kt_teamrules_sanctifiers-kqblpr59bo-aoqltet5bi.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 — Sanctifiers",
+      "version": "versión February '26",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/sanctifiers",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "asignación de armas y habilidades a cada ficha (el PDF sale desordenado) y peanas"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Confessor"
+    ],
+    "reglas": [
+      "1 Confessor (líder), 1 Cherub y 9 operativos entre Conflagrator, Death Cult Assassin, Drill Abbot, Miraculist, Missionary (dos entradas), Persecutor, Preacher, Reliquant y Salvationist.",
+      "Missionary 1: Ministorum flamer + brazier of holy fire, o Ministorum flamer + gun butt + holy relic.",
+      "Missionary 2: meltagun + chainsword + holy relic, o plasma gun + chainsword + brazier of holy fire.",
+      "Solo una opción con brazier of holy fire por batalla.",
+      "Todos únicos salvo Preacher (hasta 4).",
+      "Arquetipos: Seguridad y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Preacher",
+        "max": 4
+      },
+      {
+        "operativo": "Missionary",
+        "max": 2,
+        "nota": "una de cada entrada"
+      },
+      {
+        "operativo": "opción con brazier of holy fire",
+        "max": 1
+      },
+      {
+        "operativo": "resto",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Blaze",
+      "nombre_es": "Llamarada",
+      "resumen": "Cuando un arma con Blaze inflige daño con críticos, el objetivo recibe un token de Llamarada. Al activarse sufre 1D3 y su controlador elige: tirar 3+ para quitar el token o restar 1 APL esa activación."
+    },
+    {
+      "nombre": "Ministorum Sermon",
+      "nombre_es": "Sermón del Ministorum",
+      "resumen": "Gambito: un Sanctifier pasa a ser ORATOR (obligatorio el Confessor si vive). Los Sanctifiers a 3\" de un Orator (6\" si es el Confessor) se benefician del Sermón: el daño normal y crítico de 4 o más les inflige 1 menos."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "The Emperor Protects",
+      "nombre_es": "El Emperador Protege",
+      "pc": 1,
+      "resumen": "Al disparar a un Sanctifier que se beneficia del Sermón, puede repetir los dados de defensa con un resultado elegido."
+    },
+    {
+      "nombre": "Fervent Brawl",
+      "nombre_es": "Reyerta Ferviente",
+      "pc": 1,
+      "resumen": "Los que se benefician del Sermón tienen Ceaseless cuerpo a cuerpo; si se activan dentro del alcance de un Orator, mantienen el beneficio toda la activación."
+    },
+    {
+      "nombre": "Zealous Persecution",
+      "nombre_es": "Persecución Celosa",
+      "pc": 1,
+      "resumen": "Los que se benefician del Sermón y combaten tras cargar ganan Lethal 5+ cuerpo a cuerpo."
+    },
+    {
+      "nombre": "Rally the Flock",
+      "nombre_es": "Reunir al Rebaño",
+      "pc": 1,
+      "resumen": "Los que se benefician del Sermón (no Orators) hacen Dash o Fall Back gratis de hasta 3\" acabando más cerca y visibles de un Orator. No en el primer punto de inflexión."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Rosarius",
+      "nombre_es": "Rosarius",
+      "pc": 1,
+      "resumen": "Cuando un ataque inflige daño normal a un Sanctifier, ignora ese daño."
+    },
+    {
+      "nombre": "Ardent Eradication",
+      "nombre_es": "Erradicación Ardiente",
+      "pc": 1,
+      "resumen": "Tras tirar ataque contra un enemigo dentro del alcance de un Orator, repite los dados que quieras."
+    },
+    {
+      "nombre": "Redeemed Through Fire",
+      "nombre_es": "Redimido por el Fuego",
+      "pc": 1,
+      "resumen": "Cuando cae un Sanctifier con arma Blaze, los enemigos a 2\" reciben token de Llamarada."
+    },
+    {
+      "nombre": "Unwavering Devotion",
+      "nombre_es": "Devoción Inquebrantable",
+      "pc": 1,
+      "resumen": "Cuando atacan a un Orator o Miraculist, otro Sanctifier a 3\" (no Confessor, Miraculist ni Orator) pasa a ser el objetivo; solo tiene cobertura/oscurecimiento si el original lo tenía."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Sanctification Orbs",
+      "nombre_es": "Orbes de Santificación",
+      "resumen": "Una vez por punto de inflexión, un Sanctifier (no Cherub, Death Cult Assassin ni Miraculist) lanza un orbe (1 PA, a 6\" y visible): objetivo y enemigos a 1\" hacen prueba (3+) y ganan token Empapado; las armas Blaze ganan Seek contra ellos y el token se retira tras el ataque."
+    },
+    {
+      "nombre": "Imperial Cult Symbols",
+      "nombre_es": "Símbolos del Culto Imperial",
+      "resumen": "Una vez por punto de inflexión, al disparar a un Sanctifier con Sermón, convierte un crítico retenido del atacante en éxito normal."
+    },
+    {
+      "nombre": "Purity Seals",
+      "nombre_es": "Sellos de Pureza",
+      "resumen": "Una vez por punto de inflexión, al disparar o combatir, descarta uno de dos o más fallos para retener un éxito normal."
+    },
+    {
+      "nombre": "Ecclesiarchy Texts",
+      "nombre_es": "Textos de la Eclesiarquía",
+      "resumen": "En el paso de Preparación tira 3D6: si sale menos que las heridas que le quedan a un Orator, ganas 1 PC."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Confessor",
+      "nombre_es": "Confesor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "LEADER",
+        "CONFESSOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Mace of Censure",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Commanding Declamation",
+          "nombre_es": "Declamación Imperiosa",
+          "pa": null,
+          "resumen": "Una vez por batalla, cuando un enemigo visible a 6\" va a hacer una acción, tira 1D6: si supera su APL la acción no se hace (no recupera PA; un contraataque termina)."
+        },
+        {
+          "nombre": "Lead the Procession",
+          "nombre_es": "Encabezar la Procesión",
+          "pa": null,
+          "resumen": "Desde el segundo punto de inflexión, siendo Orator y al Cargar, Fall Back o Reposition, puede mover antes a otros Sanctifiers con Sermón hasta 3\", acabando con beneficio del Sermón (errata feb-26)."
+        }
+      ]
+    },
+    {
+      "nombre": "Cherub",
+      "nombre_es": "Querubín",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "CHERUB"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Incentiviser",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 3,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cherub",
+          "nombre_es": "Querubín",
+          "pa": null,
+          "resumen": "Cuenta 1 APL menos para controlar marcadores; en Ocultación y cobertura no puede ser objetivo salvo a 2\"; solo usa armas de su ficha y la acción Incentivise."
+        },
+        {
+          "nombre": "Fly",
+          "nombre_es": "Volar",
+          "pa": null,
+          "resumen": "Al Cargar, Fall Back o Reposition puede retirarse y colocarse dentro de su Mov en horizontal."
+        },
+        {
+          "nombre": "Incentivise",
+          "nombre_es": "Incentivar",
+          "pa": 1,
+          "resumen": "APOYO: un Sanctifier a 2\" (no Confessor, Death Cult Assassin, Miraculist ni Orator) gana +1 APL hasta el final de su próxima activación. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Conflagrator",
+      "nombre_es": "Conflagrador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "CONFLAGRATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Twin hand flamers (focused)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 2\"",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Twin hand flamers (twin torrent)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 0\"",
+            "Twin Torrent 1",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Gun butts",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Twin Torrent",
+          "nombre_es": "Torrente Gemelo",
+          "pa": null,
+          "resumen": "Regla de arma: elige hasta dos objetivos válidos distintos fuera del alcance de control de operativos propios y dispara a cada uno por separado."
+        },
+        {
+          "nombre": "Sanctification Rack",
+          "nombre_es": "Soporte de Santificación",
+          "pa": null,
+          "resumen": "Puede lanzar orbes de santificación sin gastar el uso por punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Cult Assassin",
+      "nombre_es": "Asesina del Culto de la Muerte",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "DEATH CULT ASSASSIN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Throwing knives",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 6\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Ritual blades",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Bladed Stance",
+          "nombre_es": "Postura de Hojas",
+          "pa": null,
+          "resumen": "Al combatir o responder, puede resolver antes un éxito, que debe usarse para bloquear."
+        },
+        {
+          "nombre": "Trained Assassin",
+          "nombre_es": "Asesina Entrenada",
+          "pa": 1,
+          "resumen": "Cambia su orden. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Drill Abbot",
+      "nombre_es": "Abad Instructor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "DRILL ABBOT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Great hammer",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Schola Progenium Disciplinarian",
+          "nombre_es": "Disciplinario de la Schola Progenium",
+          "pa": null,
+          "resumen": "Los Sanctifiers a 6\" ignoran los cambios de atributos por estar heridos."
+        },
+        {
+          "nombre": "Null Skull",
+          "nombre_es": "Cráneo Nulo",
+          "pa": null,
+          "resumen": "Los enemigos a 4\" no pueden tener mejoras de APL (se les quitan); uno que entre a 4\" con su último PA puede superar su límite."
+        }
+      ]
+    },
+    {
+      "nombre": "Miraculist",
+      "nombre_es": "Milagrista",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "MIRACULIST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Holy light",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Devastating 3",
+            "Limited 1",
+            "Piercing 1",
+            "Saturate",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Wreathe in fire",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 1\"",
+            "Limited 1",
+            "Wreathed 1",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Burning hands",
+          "kind": "melee",
+          "atk": 1,
+          "hit": 2,
+          "dmg_normal": 7,
+          "dmg_crit": 8,
+          "rules": [
+            "Brutal",
+            "Limited 1",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 2,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Wreathed",
+          "nombre_es": "Envuelta en Llamas",
+          "pa": null,
+          "resumen": "Regla de arma: puede disparar estando en alcance de control enemigo; ella misma es el objetivo principal (no se ve afectada) y solo se atacan objetivos secundarios."
+        },
+        {
+          "nombre": "Miracle",
+          "nombre_es": "Milagro",
+          "pa": null,
+          "resumen": "La primera vez que va a quedar incapacitada en la batalla, queda con 1 herida y no puede caer en esa acción; se descartan los dados restantes y puede hacer Dash o Fall Back (máx. 3\") gratis."
+        }
+      ]
+    },
+    {
+      "nombre": "Missionary",
+      "nombre_es": "Misionero",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "MISSIONARY"
+      ],
+      "opciones_armas": [
+        "Entrada 1: Ministorum flamer + brazier of holy fire, o Ministorum flamer + gun butt + holy relic",
+        "Entrada 2: meltagun + chainsword + holy relic, o plasma gun + chainsword + brazier of holy fire"
+      ],
+      "armas": [
+        {
+          "nombre": "Brazier of holy fire (ranged)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 4\"",
+            "Saturate",
+            "Torrent 1\"",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Ministorum flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\"",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Brazier of holy fire (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Shock",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Holy Relic",
+          "nombre_es": "Reliquia Sagrada",
+          "pa": null,
+          "resumen": "Si lleva reliquia, siempre se beneficia del Sermón."
+        },
+        {
+          "nombre": "Spread the Word of the God-Emperor",
+          "nombre_es": "Difundir la Palabra del Dios-Emperador",
+          "pa": null,
+          "resumen": "Sus armas ganan Severe mientras esté a más de 6\" de otros operativos propios."
+        }
+      ]
+    },
+    {
+      "nombre": "Persecutor",
+      "nombre_es": "Perseguidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "PERSECUTOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hand flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 1\"",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Eviscerator",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Merciless Castigation",
+          "nombre_es": "Castigo Despiadado",
+          "pa": null,
+          "resumen": "Tras su primer Combatir de la activación, si ninguno cae, hace otro Combatir gratis contra el mismo enemigo."
+        },
+        {
+          "nombre": "Fanatical Retribution",
+          "nombre_es": "Retribución Fanática",
+          "pa": null,
+          "resumen": "Si cae durante un Combatir, golpea con un éxito sin resolver antes de ser retirado."
+        }
+      ]
+    },
+    {
+      "nombre": "Preacher",
+      "nombre_es": "Predicador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "PREACHER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hand flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 1\"",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Defend the Faith",
+          "nombre_es": "Defender la Fe",
+          "pa": null,
+          "resumen": "Mientras controla un objetivo, se beneficia del Sermón."
+        }
+      ]
+    },
+    {
+      "nombre": "Reliquant",
+      "nombre_es": "Relicario",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "RELIQUANT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hand flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 1\"",
+            "Blaze*"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cult Icon",
+          "nombre_es": "Icono del Culto",
+          "pa": null,
+          "resumen": "En marcadores a 4\", el APL total de los Sanctifiers que lo disputan cuenta +1 si al menos uno lo disputa."
+        },
+        {
+          "nombre": "Imperial Cult Devotion",
+          "nombre_es": "Devoción al Culto Imperial",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando cae un Sanctifier preparado visible a 6\", puede hacer una acción gratis (no Combatir) antes de retirarse."
+        }
+      ]
+    },
+    {
+      "nombre": "Salvationist",
+      "nombre_es": "Salvacionista",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SANCTIFIER",
+        "IMPERIUM",
+        "ADEPTUS MINISTORUM",
+        "MEDIC",
+        "SALVATIONIST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Soulstave",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Conversion Field",
+          "nombre_es": "Campo de Conversión",
+          "pa": null,
+          "resumen": "Si un operativo a más de 6\" dispara a un Sanctifier a 6\" de este, el Sanctifier mejora su Salv en 1."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 1,
+          "resumen": "Un Sanctifier en su alcance de control recupera hasta 2D3 heridas. No en alcance de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides no visible en el texto extraído; se asume 1 PC.",
+    "El PDF oficial sale con las fichas mezcladas; la asignación de armas y habilidades a cada operativo se tomó de Wahapedia (apoyo) y cuadra con los nombres de la errata (Conflagrator–Twin Torrent, Drill Abbot–Null Skull, Preacher–Defend the Faith, Salvationist–Conversion Field, Reliquant–Cult Icon).",
+    "Reliquant: una lectura del PDF le da chainsword en vez de gun butt; Wahapedia dice gun butt. Marcado como inferido.",
+    "Persecutor: hand flamer con HIT 3+ (los demás 2+); confirmado por Wahapedia y por una lectura del PDF.",
+    "Peanas: Confessor 32 mm, resto 25 mm según Wahapedia (apoyo)."
+  ],
+  "diferencias_con_app": [
+    "Faltan Conflagrator, Preacher y Reliquant (la app tiene 8 tipos de 11).",
+    "Reglas de facción inventadas ('Fervor Purificador' con repeticiones e inmunidad al miedo, 'Llamas consagradas'); faltan Blaze (token con 1D3 por activación) y Ministorum Sermon (-1 al daño de 4+ cerca del Orator).",
+    "Ardides inventados (Sermón de purificación, Fuego bendito, Milagro ardiente, Mártir de la Fe); faltan los 8 oficiales.",
+    "Confessor solo con 'Sermón del Ministorum'; faltan Commanding Declamation y Lead the Procession. Cherub sin Incentivise como acción.",
+    "Missionary en una sola entrada con todas las armas; oficialmente son dos entradas con cargas fijas y límite de un brazier por batalla. Falta el límite de 4 Preachers.",
+    "La regla de arma Blaze aparece como 'Llamas*' (sin efecto definido en la app)."
+  ]
+}

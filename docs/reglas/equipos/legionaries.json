@@ -1,0 +1,990 @@
+{
+  "slug": "legionaries",
+  "nombre_oficial": "Legionaries",
+  "nombre_es": "Legionarios",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Legionaries Team Rules",
+      "version": "Errata October '26 (archivo eng_28-10_kill_team_team_rules_legionaries)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_legionaries-6yndlnh6ss-sj6tq9mwfg.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Kill Team: October Update (artículo)",
+      "version": "28 oct 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 – Legionaries",
+      "version": "October '26",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/legionary",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 6,
+    "lider": [
+      "Aspiring Champion",
+      "Chosen"
+    ],
+    "reglas": [
+      "1 líder LEGIONARY (Aspiring Champion o Chosen) y 5 operativos LEGIONARY de la lista.",
+      "Salvo el Warrior, cada operativo solo una vez.",
+      "A cada operativo se le asigna una Marca del Caos (KHORNE, NURGLE, SLAANESH, TZEENTCH o UNDIVIDED); el Balefire Acolyte no puede ser KHORNE.",
+      "Icon Bearer y Warrior: boltgun + fists o bolt pistol + chainsword."
+    ],
+    "limites": [
+      {
+        "operativo": "Aspiring Champion",
+        "max": 1
+      },
+      {
+        "operativo": "Chosen",
+        "max": 1
+      },
+      {
+        "operativo": "Anointed",
+        "max": 1
+      },
+      {
+        "operativo": "Balefire Acolyte",
+        "max": 1
+      },
+      {
+        "operativo": "Butcher",
+        "max": 1
+      },
+      {
+        "operativo": "Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Heavy Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Icon Bearer",
+        "max": 1
+      },
+      {
+        "operativo": "Shrivetalon",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Marks of Chaos",
+      "nombre_es": "Marcas del Caos",
+      "resumen": "Cada operativo lleva una marca: KHORNE (Wrathful Onslaught: armas cuerpo a cuerpo con Severe), NURGLE (Disgusting Vigour: si recibe 3+ de daño normal, con 5+ en D6 lo reduce en 1), SLAANESH (Unnatural Agility: +1\" de movimiento), TZEENTCH (Empyreal Guidance: armas a distancia con Severe) o UNDIVIDED (Vicious Reavers: sus armas tienen Ceaseless contra enemigos a 6\")."
+    },
+    {
+      "nombre": "Astartes",
+      "nombre_es": "Astartes",
+      "resumen": "Puede hacer dos Disparar o dos Combatir por activación; si son dos disparos, al menos uno debe ser con bolt pistol, boltgun o tainted bolt pistol. Los LEGIONARY pueden contraactuar sin importar su orden."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Implacable",
+      "nombre_es": "Implacable",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas Piercing 1 que disparan a LEGIONARY amigos pasan a Piercing Crits 1; los NURGLE amigos ignoran los cambios de atributos por estar heridos (incluidas sus armas)."
+    },
+    {
+      "nombre": "Quicksilver Speed",
+      "nombre_es": "Velocidad de azogue",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Los enemigos que combaten o responden contra un LEGIONARY que se movió este punto de inflexión tienen -1 al Impacto; contra un SLAANESH a más de 6\" que se movió, también -1 al disparar (no se acumula con estar herido)."
+    },
+    {
+      "nombre": "Fickle Fates",
+      "nombre_es": "Destinos volubles",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas a distancia LEGIONARY ganan Balanced (o Relentless si ya lo tenían) al disparar a un enemigo preparado; un TZEENTCH preparado que defiende y retiene críticos puede contar un fallo como éxito normal."
+    },
+    {
+      "nombre": "Blood for the Blood God",
+      "nombre_es": "Sangre para el Dios de la Sangre",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Los LEGIONARY no KHORNE hacen +1 de daño en su primer golpe al combatir (máx. 7); las armas cuerpo a cuerpo KHORNE tienen +1 a ambos daños (máx. 7)."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Unending Bloodshed",
+      "nombre_es": "Matanza sin fin",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un KHORNE amigo cae al combatir o responder, antes de retirarlo golpea una vez con un éxito sin resolver."
+    },
+    {
+      "nombre": "Malignant Aura",
+      "nombre_es": "Aura maligna",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un NURGLE amigo dispara, sus armas a distancia ganan Piercing 1 contra enemigos a 3\"."
+    },
+    {
+      "nombre": "Sickening Captivation",
+      "nombre_es": "Cautivación nauseabunda",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Durante la activación de un SLAANESH amigo, un enemigo visible a 4\" sufre -1 APL hasta el final de su próxima activación."
+    },
+    {
+      "nombre": "Mutability and Change",
+      "nombre_es": "Mutabilidad y cambio",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al activar un TZEENTCH amigo gana +1 APL esa activación pero no puede repetir acciones; si es WARRIOR no puede cambiar de marca este punto de inflexión."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Warded Armour",
+      "nombre_es": "Armadura protegida",
+      "resumen": "Gambito estratégico: un LEGIONARY amigo tiene Salvación 2+ hasta el paso de preparación de la siguiente fase de estrategia."
+    },
+    {
+      "nombre": "Malefic Blades",
+      "nombre_es": "Hojas maléficas",
+      "resumen": "Los LEGIONARY amigos ganan un arma cuerpo a cuerpo: A 5, Imp 3+, Daño 3/4, sin reglas."
+    },
+    {
+      "nombre": "Tainted Rounds",
+      "nombre_es": "Munición corrupta",
+      "resumen": "Una vez por punto de inflexión, al disparar con bolt pistol o boltgun, esa arma gana Rending."
+    },
+    {
+      "nombre": "Chaos Talismans",
+      "nombre_es": "Talismanes del Caos",
+      "resumen": "Gambito estratégico: eliges una marca; una vez por activación, si un LEGIONARY con esa marca saca dos o más fallos al atacar, puede sufrir D3 de daño para descartar un fallo y convertir otro en éxito normal."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Aspiring Champion",
+      "nombre_es": "Campeón Aspirante",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "LEADER",
+        "ASPIRING CHAMPION"
+      ],
+      "opciones_armas": [
+        "una de: plasma pistol, tainted bolt pistol",
+        "y una de: power fist, power maul, power weapon, tainted chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Tainted bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power fist",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Power maul",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Tainted chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "In the Eyes of the Gods",
+          "nombre_es": "A ojos de los dioses",
+          "pa": null,
+          "resumen": "Una vez por activación, si incapacita a un enemigo gana +1 APL hasta el final de esa activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Chosen",
+      "nombre_es": "Elegido",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "LEADER",
+        "CHOSEN"
+      ],
+      "opciones_armas": [
+        "una de: plasma pistol, tainted bolt pistol",
+        "y daemon blade"
+      ],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Tainted bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Daemon blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 7,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Daemonic Aura",
+          "nombre_es": "Aura demoníaca",
+          "pa": null,
+          "resumen": "Cuando un enemigo en su control intenta Fall Back, tira D6: con 3+ no puede hacer esa acción en esa activación o contraacción y recupera el PA."
+        },
+        {
+          "nombre": "Soul Gorge",
+          "nombre_es": "Atracón de almas",
+          "pa": null,
+          "resumen": "Tras combatir o responder, si sigue en pie y en esa secuencia infligió daño crítico o incapacitó a un enemigo, recupera hasta D3+1 heridas."
+        }
+      ]
+    },
+    {
+      "nombre": "Anointed",
+      "nombre_es": "Ungido",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "ANOINTED"
+      ],
+      "opciones_armas": [
+        "bolt pistol y daemonic claw"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Daemonic claw",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Unleash Daemon",
+          "nombre_es": "Liberar al demonio",
+          "pa": null,
+          "resumen": "Una vez por batalla al activarse, hasta el final de la batalla: no puede recoger marcadores ni hacer acciones de misión salvo Breach y Operate Hatch (errata oct 2026; si lleva marcador lo suelta gratis), el daño normal o crítico de 4+ que recibe baja en 1 (no se suma a Disgusting Vigour) y su daemonic claw gana Ceaseless y Lethal 5+."
+        }
+      ]
+    },
+    {
+      "nombre": "Balefire Acolyte",
+      "nombre_es": "Acólito del Fuego Funesto",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "PSYKER",
+        "BALEFIRE ACOLYTE"
+      ],
+      "opciones_armas": [
+        "bolt pistol, fireblast, life siphon y fell dagger"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Fireblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Psychic",
+            "Blast 2\"",
+            "1\" Devastating 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Life siphon",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Psychic",
+            "Saturate",
+            "Siphon Life*"
+          ]
+        },
+        {
+          "nombre": "Fell dagger",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Psychic",
+            "Rending",
+            "Siphon Life*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Siphon Life*",
+          "nombre_es": "Sifón vital (regla de arma)",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, al usar esta arma eliges (opcional) un LEGIONARY amigo visible a 6\": cada dado que inflija daño le cura 1 herida (D3 si es crítico)."
+        }
+      ]
+    },
+    {
+      "nombre": "Butcher",
+      "nombre_es": "Carnicero",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "BUTCHER"
+      ],
+      "opciones_armas": [
+        "bolt pistol y double-handed chainaxe"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Double-handed chainaxe",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Devastating Onslaught",
+          "nombre_es": "Embestida devastadora",
+          "pa": null,
+          "resumen": "Los enemigos no pueden apoyar cuando él combate o responde. Al final de cada activación o contraacción enemiga puede hacer una carga gratuita de máximo 2\" contra un enemigo a 2\" (puede cambiar a orden de Combate)."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunner",
+      "nombre_es": "Artillero",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "bolt pistol",
+        "una de: flamer, meltagun, plasma gun",
+        "y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Heavy Gunner",
+      "nombre_es": "Artillero Pesado",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [
+        "bolt pistol",
+        "una de: heavy bolter, missile launcher, reaper chaincannon",
+        "y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Heavy bolter (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Heavy bolter (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Missile launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Heavy (Reposition only)"
+          ]
+        },
+        {
+          "nombre": "Missile launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Reaper chaincannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Heavy (Reposition only)",
+            "Punishing"
+          ]
+        },
+        {
+          "nombre": "Reaper chaincannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Heavy (Reposition only)",
+            "Punishing",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Icon Bearer",
+      "nombre_es": "Portaicono",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "ICON BEARER"
+      ],
+      "opciones_armas": [
+        "una de: boltgun y fists; bolt pistol y chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaicono",
+          "pa": null,
+          "resumen": "Cuenta con 1 APL más para controlar marcadores (acumulable)."
+        },
+        {
+          "nombre": "Favoured of the Dark Gods",
+          "nombre_es": "Favorito de los Dioses Oscuros",
+          "pa": null,
+          "resumen": "En el paso de preparación de cada fase de estrategia, si controla un marcador de objetivo no corrompido, queda corrompido el resto de la batalla y ganas 1 PM; un marcador ya corrompido no puede volver a corromperse."
+        }
+      ]
+    },
+    {
+      "nombre": "Shrivetalon",
+      "nombre_es": "Desollador",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "SHRIVETALON"
+      ],
+      "opciones_armas": [
+        "bolt pistol y flensing blades"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Flensing blades",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Vicious Reflexes",
+          "nombre_es": "Reflejos crueles",
+          "pa": null,
+          "resumen": "Al responder resuelve él el primer dado de ataque."
+        },
+        {
+          "nombre": "Horrifying Dismemberment",
+          "nombre_es": "Desmembramiento horripilante",
+          "pa": null,
+          "resumen": "Al incapacitar a un enemigo combatiendo o respondiendo, otro enemigo visible a 3\" de cualquiera de los dos sufre -1 APL hasta el final de su próxima activación."
+        },
+        {
+          "nombre": "Grisly Mark",
+          "nombre_es": "Marca macabra",
+          "pa": 2,
+          "resumen": "Una vez por batalla, coloca un marcador macabro en su control: los enemigos a 3\" pagan 1 PA más por recoger marcador y acciones de misión, y restan 1 al APL total con el que disputan un marcador si alguno está a 3\". No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Warrior",
+      "nombre_es": "Guerrero",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGIONARY",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "<MARK OF CHAOS>",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "una de: boltgun y fists; bolt pistol y chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Infernal Pact",
+          "nombre_es": "Pacto infernal",
+          "pa": null,
+          "resumen": "Una vez por batalla, al activar un WARRIOR amigo puedes cambiar su Marca del Caos."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Versión usada: PDF oficial de oct 2026 (Errata October '26: Unleash Daemon del Anointed permite Breach además de Operate Hatch). La actualización de dic 2026 no menciona Legionaries; Wahapedia también marca October '26 como la última.",
+    "Una lectura del PDF situó Unleash Daemon en la ficha del Aspiring Champion por el desorden de columnas; la errata y Wahapedia lo ponen en el Anointed. Se usa Anointed.",
+    "Soul Gorge: la errata dice que también se activa al infligir daño crítico; Wahapedia solo menciona incapacitar. Se incluyen ambas condiciones.",
+    "Costes en PM de los ardides no legibles (iconos): 1 PM estándar, marcado como inferido.",
+    "Peana 32 mm según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "Faltan el Icon Bearer (Favoured of the Dark Gods: corrompe marcadores y da 1 PM) y el Heavy Gunner (heavy bolter, missile launcher, reaper chaincannon) en la app.",
+    "Reglas de facción: la app describe la marca solo en texto y su 'Veteranos de la Larga Guerra' no es una regla; faltan los efectos exactos de cada marca (Severe cuerpo a cuerpo/distancia, Disgusting Vigour, +1\" mov., Ceaseless a 6\") y la restricción de que en el doble disparo una arma debe ser bolter.",
+    "Ardides inventados: Furia eterna, Miasma y hechicería, Muerte al Falso Emperador y Dádiva oscura no existen; los oficiales son Implacable, Quicksilver Speed, Fickle Fates, Blood for the Blood God y Unending Bloodshed, Malignant Aura, Sickening Captivation, Mutability and Change. Falta el equipo de facción.",
+    "Habilidades de la app inventadas: el Campeón no genera PM (gana +1 APL al incapacitar), el Elegido no cura con críticos de su hoja sino con Soul Gorge (D3+1) y tiene Daemonic Aura; el Butcher no hace retroceder, tiene Devastating Onslaught; el Warrior tiene Infernal Pact.",
+    "Puños del Gunner en la app 4/3+/3/4 coincide; pero la app no tiene 'plasma gun (supercharge)' con daño 5/6 bien nombrada y usa 'Rifle de plasma'/'Rifle de fusión'; nombres oficiales: plasma gun y meltagun. El Balefire Acolyte de la app usa 'Pistola bólter' y armas correctas pero 'Drenar vida' debe ser Siphon Life*."
+  ]
+}

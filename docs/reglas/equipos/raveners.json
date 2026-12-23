@@ -1,0 +1,536 @@
+{
+  "slug": "raveners",
+  "nombre_oficial": "Raveners",
+  "nombre_es": "Raveners (Devoradores)",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Raveners Online Rules",
+      "version": "Errata November '25",
+      "url": "https://assets.warhammer-community.com/eng_19-11_kt_raveners_online_rules-xyuqgkablo-hdan5hlmrj.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "PDF oficial más reciente localizado"
+    },
+    {
+      "documento": "Kill Team Balance Update – Frenzy, storms, and burrowing beasties",
+      "version": "26-08-2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/1b6ozyec/kill-team-balance-update-frenzy-storms-and-burrowing-beasties/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "baja de heridas y cambio de Dominate"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 — Raveners",
+      "version": "página indica October 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/raveners",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "heridas 19/18 tras ago-26 y peanas 40 mm"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 5,
+    "lider": [
+      "Prime"
+    ],
+    "reglas": [
+      "1 Ravener Prime (líder) y 4 operativos entre Felltalon, Tremorscythe, Venomspitter, Warrior y Wrecker.",
+      "Todos únicos salvo Warrior.",
+      "Arquetipos: Infiltración y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Felltalon / Tremorscythe / Venomspitter / Wrecker",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Tunnel",
+      "nombre_es": "Túnel",
+      "resumen": "Al final del despliegue colocas el marcador de túnel 0 en tu zona de despliegue; como gambito en los puntos de inflexión 1-4 añades el siguiente (hasta el 4) a 5\" del anterior. El área entre marcadores consecutivos es tu TÚNEL. En killzones de interiores se mide a través de muros."
+    },
+    {
+      "nombre": "Burrow",
+      "nombre_es": "Excavar",
+      "resumen": "Los dos primeros operativos se despliegan normal; el resto puede empezar bajo tierra. Bajo tierra pueden activarse y contraatacar pero solo hacer la acción Burrow; si siguen bajo tierra al final, quedan incapacitados. Acción BURROW (1 PA): si está bajo tierra, sale en tu TÚNEL (puede quedar en alcance de control enemigo) con -2\" de Mov esa activación; si está en el túnel, se mete bajo tierra. No llevando marcador."
+    },
+    {
+      "nombre": "Predatory Instincts",
+      "nombre_es": "Instinto Depredador",
+      "resumen": "Pueden hacer dos Combatir por activación; contraatacan con cualquier orden y pueden cambiar de orden en vez de actuar; si el contraataque no incluye acción de misión, Burrow gratis."
+    },
+    {
+      "nombre": "Dominate (cambio ago-26)",
+      "nombre_es": "Dominar (cambio ago-26)",
+      "resumen": "Desde agosto 2026 deben salir del túnel para cumplir la tac op Dominate; redacción exacta no localizada en PDF.",
+      "inferido": true
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Death from Below",
+      "nombre_es": "Muerte desde Abajo",
+      "pc": 1,
+      "resumen": "Al combatir, armas cuerpo a cuerpo con Balanced si excavó esta activación y con Ceaseless si está en tu túnel."
+    },
+    {
+      "nombre": "Tunnel Lurkers",
+      "nombre_es": "Acechadores del Túnel",
+      "pc": 1,
+      "resumen": "Los Raveners en tu túnel cuentan con cobertura salvo a 2\" del operativo activo."
+    },
+    {
+      "nombre": "Whipcord Emergence",
+      "nombre_es": "Emergencia Fulgurante",
+      "pc": 1,
+      "resumen": "Al recibir disparos, repite un dado de defensa si excavó este punto de inflexión, o los que quieras si está en tu túnel."
+    },
+    {
+      "nombre": "Writhe Out of Sight",
+      "nombre_es": "Desaparecer Retorciéndose",
+      "pc": 1,
+      "resumen": "Un Ravener en la killzone hace Burrow gratis; si está a 2\" del túnel puede antes hacer Fall Back o Reposition gratis."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Slithering Evasion",
+      "nombre_es": "Evasión Reptante",
+      "pc": 1,
+      "resumen": "En su activación o contraataque, Fall Back le cuesta 1 PA menos y puede Cargar estando en alcance de control enemigo."
+    },
+    {
+      "nombre": "Death Frenzy",
+      "nombre_es": "Frenesí de Muerte",
+      "pc": 1,
+      "resumen": "Al caer un Ravener, cada enemigo en su alcance de control sufre 1D3 (2D3 si es un Venomspitter con Distend Dorsal Sac activo)."
+    },
+    {
+      "nombre": "Subterranean Horror",
+      "nombre_es": "Horror Subterráneo",
+      "pc": 1,
+      "resumen": "Cuando un enemigo combate contra un Ravener en tu túnel, tú resuelves el primer dado."
+    },
+    {
+      "nombre": "Burrowing Strike",
+      "nombre_es": "Golpe Excavador",
+      "pc": 1,
+      "resumen": "Al hacer Burrow, cada enemigo en su alcance de control sufre 1D3+1. No en fase de estrategia ni junto a Toxic Lunge."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Chromatospore Camouflage",
+      "nombre_es": "Camuflaje Cromatosporo",
+      "resumen": "Al recibir disparos puede retener una salvación por cobertura adicional (no acumulable con mejoras de Vantage)."
+    },
+    {
+      "nombre": "Heightened Senses",
+      "nombre_es": "Sentidos Agudizados",
+      "resumen": "Una vez por batalla, tras la tirada de iniciativa, repítela si tienes un Ravener bajo tierra y un enemigo a 5\" de tu túnel."
+    },
+    {
+      "nombre": "Acid Blood",
+      "nombre_es": "Sangre Ácida",
+      "resumen": "Al combatir o responder y recibir daño, tira 1D6: con 5+ el enemigo sufre 1 de daño."
+    },
+    {
+      "nombre": "Metamorphic Flesh",
+      "nombre_es": "Carne Metamórfica",
+      "resumen": "Al activarse, un Ravener recupera hasta 1D3 heridas."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Prime",
+      "nombre_es": "Prime Ravener",
+      "apl": 3,
+      "mov": 7,
+      "save": 5,
+      "wounds": 19,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RAVENER",
+        "GREAT DEVOURER",
+        "TYRANID",
+        "LEADER",
+        "PRIME"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Tail blade",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Rending",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Scything talons & rending claws",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Neuropredatory Crest",
+          "nombre_es": "Cresta Neurodepredadora",
+          "pa": null,
+          "resumen": "Enemigos a 3\" cuentan 1 APL menos para controlar marcadores, pagan 1 PA más por Pick Up Marker y acciones de misión, y su jugador no puede repetir sus dados."
+        },
+        {
+          "nombre": "Synaptic Link",
+          "nombre_es": "Enlace Sináptico",
+          "pa": null,
+          "resumen": "Gambito estratégico: tira 1D6 contra el número del punto de inflexión; el doble o más: +1 PC; igual: nada; menos: sufre daño igual al resultado."
+        }
+      ],
+      "nota_heridas": "Heridas tras la actualización de agosto 2026 (dato de Wahapedia; el artículo oficial solo dice 'un par de heridas menos'). PDF nov-25: Prime 21, resto 20."
+    },
+    {
+      "nombre": "Felltalon",
+      "nombre_es": "Garramaldita",
+      "apl": 3,
+      "mov": 7,
+      "save": 5,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RAVENER",
+        "GREAT DEVOURER",
+        "TYRANID",
+        "FELLTALON"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Pincer tail",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Toxic glands",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\"",
+            "Silent",
+            "Poison*"
+          ]
+        },
+        {
+          "nombre": "Toxic scythes",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+",
+            "Shock",
+            "Poison*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Poison*",
+          "nombre_es": "Veneno",
+          "pa": null,
+          "resumen": "Regla de arma: si un crítico causa daño, el objetivo recibe un token de Veneno (si no tiene); al activarse sufre 1D3."
+        },
+        {
+          "nombre": "Toxic Lunge",
+          "nombre_es": "Embestida Tóxica",
+          "pa": 1,
+          "resumen": "Elige un enemigo a 2\" (o en tu túnel si está bajo tierra): sufre 1D3+2 y gana token de Veneno. Usable bajo tierra."
+        }
+      ],
+      "nota_heridas": "Heridas tras la actualización de agosto 2026 (dato de Wahapedia; el artículo oficial solo dice 'un par de heridas menos'). PDF nov-25: Prime 21, resto 20."
+    },
+    {
+      "nombre": "Venomspitter",
+      "nombre_es": "Escupeveneno",
+      "apl": 3,
+      "mov": 7,
+      "save": 5,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RAVENER",
+        "GREAT DEVOURER",
+        "TYRANID",
+        "VENOMSPITTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Pincer tail",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Venom bolt (blast)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 2\"",
+            "Poison*"
+          ]
+        },
+        {
+          "nombre": "Venom bolt (focused)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Poison*"
+          ]
+        },
+        {
+          "nombre": "Scything talons",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Distend Dorsal Sac",
+          "nombre_es": "Hinchar Saco Dorsal",
+          "pa": 1,
+          "resumen": "Hasta que dispare el venom bolt, repita la acción o haga Burrow, sus perfiles de venom bolt ganan +1 Atk y Lethal 5+ y pierden Range 8\"."
+        }
+      ],
+      "nota_heridas": "Heridas tras la actualización de agosto 2026 (dato de Wahapedia; el artículo oficial solo dice 'un par de heridas menos'). PDF nov-25: Prime 21, resto 20."
+    },
+    {
+      "nombre": "Tremorscythe",
+      "nombre_es": "Guadaña Sísmica",
+      "apl": 3,
+      "mov": 7,
+      "save": 5,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RAVENER",
+        "GREAT DEVOURER",
+        "TYRANID",
+        "TREMORSCYTHE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Pincer tail",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Scything talons & rending claws",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Subterranean Ambush",
+          "nombre_es": "Emboscada Subterránea",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando un enemigo acaba un movimiento de más de 2\" a 2\" de tu túnel, si está bajo tierra y preparado (o sin contraatacar) interrumpe: se activa o contraataca y debe disparar o combatir primero a ese enemigo."
+        },
+        {
+          "nombre": "Hypersensory Hunter",
+          "nombre_es": "Cazador Hipersensorial",
+          "pa": null,
+          "resumen": "Puede Cargar con orden de Ocultación si excavó en la misma activación o contraataque."
+        }
+      ],
+      "nota_heridas": "Heridas tras la actualización de agosto 2026 (dato de Wahapedia; el artículo oficial solo dice 'un par de heridas menos'). PDF nov-25: Prime 21, resto 20."
+    },
+    {
+      "nombre": "Wrecker",
+      "nombre_es": "Destrozador",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RAVENER",
+        "GREAT DEVOURER",
+        "TYRANID",
+        "WRECKER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bone mace",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Piercing 1",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Scything talons & crushing claws",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Crush*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Crush*",
+          "nombre_es": "Aplastar",
+          "pa": null,
+          "resumen": "Regla de arma: al golpear, tirada enfrentada (+1 si el objetivo tiene 9 heridas o menos); si ganas, daño extra igual a la diferencia (máx. 3)."
+        },
+        {
+          "nombre": "Reinforced Carapace",
+          "nombre_es": "Caparazón Reforzado",
+          "pa": null,
+          "resumen": "El daño normal y crítico de 4 o más le inflige 1 menos."
+        }
+      ],
+      "nota_heridas": "Heridas tras la actualización de agosto 2026 (dato de Wahapedia; el artículo oficial solo dice 'un par de heridas menos'). PDF nov-25: Prime 21, resto 20."
+    },
+    {
+      "nombre": "Warrior",
+      "nombre_es": "Guerrero Ravener",
+      "apl": 3,
+      "mov": 7,
+      "save": 5,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RAVENER",
+        "GREAT DEVOURER",
+        "TYRANID",
+        "WARRIOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Pincer tail",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Scything talons",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Instinctive Behaviour",
+          "nombre_es": "Conducta Instintiva",
+          "pa": null,
+          "resumen": "Contra un operativo herido o que hizo Fall Back este punto de inflexión, sus armas ganan Lethal 5+."
+        }
+      ],
+      "nota_heridas": "Heridas tras la actualización de agosto 2026 (dato de Wahapedia; el artículo oficial solo dice 'un par de heridas menos'). PDF nov-25: Prime 21, resto 20."
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides no visible en el texto extraído; se asume 1 PC.",
+    "Heridas: no se localizó el PDF oficial de agosto/octubre 2026. El artículo oficial confirma una bajada de 'un par de heridas'; los valores 19 (Prime) y 18 (resto) vienen de Wahapedia (apoyo). PDF nov-25: 21/20.",
+    "El cambio de Dominate (salir del túnel) viene del artículo de agosto 2026; redacción exacta no localizada.",
+    "Pincer tail, tail blade y bone mace se tratan como armas a distancia (tienen Range 3\")."
+  ],
+  "diferencias_con_app": [
+    "Heridas en la app 21 (Prime) y 20 (resto); tras agosto 2026 serían 19 y 18.",
+    "Falta el Felltalon (con Toxic glands, Toxic scythes, Poison y Toxic Lunge).",
+    "Reglas de facción inventadas ('Red de Túneles' con reaparición libre y 'Sinapsis depredadora'); faltan Tunnel con marcadores numerados, Burrow y Predatory Instincts (dos Combatir por activación).",
+    "Ardides inventados (Excavación veloz, Frenesí subterráneo, Emboscada sísmica, Repliegue bajo tierra); faltan los 8 oficiales.",
+    "Habilidades inventadas (Depredador sináptico, Glándulas ácidas, Excavador veloz); faltan Neuropredatory Crest, Synaptic Link, Distend Dorsal Sac, Hypersensory Hunter e Instinctive Behaviour.",
+    "Perfiles de armas coinciden con el oficial."
+  ]
+}

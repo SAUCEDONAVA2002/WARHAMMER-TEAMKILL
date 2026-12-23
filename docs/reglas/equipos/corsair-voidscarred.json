@@ -1,0 +1,919 @@
+{
+  "slug": "corsair-voidscarred",
+  "nombre_oficial": "Corsair Voidscarred",
+  "nombre_es": "Corsarios Marcados por el Vacío",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Corsair Voidscarred Team Rules",
+      "version": "PDF 28-01 con Errata January '26",
+      "url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_corsair_voidscarred-3war9i1i61-vjohvdpcb9.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Corsair Voidscarred",
+      "version": "web",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/corsair-voidscarred",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 9,
+    "lider": [
+      "Corsair Voidscarred Felarch"
+    ],
+    "reglas": [
+      "1 Felarch (shuriken rifle + shuriken pistol + power weapon, o neuro disruptor + power weapon) y 8 operativos de la lista.",
+      "Cada operativo solo una vez salvo Warrior.",
+      "No se pueden incluir a la vez blaster (Gunner) y wraithcannon (Heavy Gunner).",
+      "Arquetipos: Infiltración y Reconocimiento."
+    ],
+    "limites": [
+      {
+        "operativo": "Blaster + Wraithcannon (combinados)",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Rifles",
+      "nombre_es": "Rifles",
+      "resumen": "Al disparar shuriken rifle o ranger long rifle tienen Accurate 1 si en esa activación no Cargaron, Retrocedieron ni se Reposicionaron."
+    },
+    {
+      "nombre": "Aeldari Raiders",
+      "nombre_es": "Incursores aeldari",
+      "resumen": "Cada Corsario puede hacer una acción de Correr (Dash) gratis durante su activación."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Piratical Profiteers",
+      "nombre_es": "Especuladores piratas",
+      "pc": 1,
+      "resumen": "Sus armas ganan Balanced al atacar a enemigos que están sobre un objetivo o marcador de misión.",
+      "inferido": true
+    },
+    {
+      "nombre": "Mobile Engagement",
+      "nombre_es": "Combate móvil",
+      "pc": 1,
+      "resumen": "Al ser disparado un Corsario que ya se movió este punto, repite un dado de defensa.",
+      "inferido": true
+    },
+    {
+      "nombre": "Plunderers",
+      "nombre_es": "Saqueadores",
+      "pc": 1,
+      "resumen": "Hasta D3 Corsarios hacen un Dash gratis; no en el primer punto de inflexión.",
+      "inferido": true
+    },
+    {
+      "nombre": "Outcasts",
+      "nombre_es": "Proscritos",
+      "pc": 1,
+      "resumen": "Corsarios a más de 5\" de otros aliados tienen armas con Punishing.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Light Fingers",
+      "nombre_es": "Dedos ligeros",
+      "pc": 1,
+      "resumen": "Durante la activación, los enemigos en zona de control no impiden Recoger marcador ni acciones de misión.",
+      "inferido": true
+    },
+    {
+      "nombre": "Capricious Flight",
+      "nombre_es": "Huida caprichosa",
+      "pc": 1,
+      "resumen": "Retroceder cuesta 1 PA menos, antes o después de otra acción.",
+      "inferido": true
+    },
+    {
+      "nombre": "Opportunistic Fighters",
+      "nombre_es": "Luchadores oportunistas",
+      "pc": 1,
+      "resumen": "Cuando un enemigo Retrocede, recibe 2D3 de daño por cada Corsario en su zona de control.",
+      "inferido": true
+    },
+    {
+      "nombre": "Contemptuous Adventurer",
+      "nombre_es": "Aventurero desdeñoso",
+      "pc": 1,
+      "resumen": "El primer Corsario activado, si está a más de 5\" de aliados, tiene Relentless en su primer Disparo o Combate.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Mistfield",
+      "nombre_es": "Campo de niebla",
+      "resumen": "Una vez por punto, reduce en 1 la Piercing de un disparo contra un Corsario a más de 3\" del tirador."
+    },
+    {
+      "nombre": "Runes of Guidance",
+      "nombre_es": "Runas de guía",
+      "resumen": "Una vez por punto, +3\" a la distancia de una acción psíquica única del Way Seeker o Soul Weaver (no Warp Fold)."
+    },
+    {
+      "nombre": "Diuturnal Mantles",
+      "nombre_es": "Mantos diurnos",
+      "resumen": "Repite un dado de defensa contra armas Blast o Torrent; los Corsarios no objetivo ignoran Devastating X\"."
+    },
+    {
+      "nombre": "Star Charts",
+      "nombre_es": "Cartas estelares",
+      "resumen": "Gambito una vez por batalla: tira D3; si supera el número del punto de inflexión ganas 1 PM."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Corsair Voidscarred Felarch",
+      "nombre_es": "Felarca",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "LEADER",
+        "FELARCH"
+      ],
+      "opciones_armas": [
+        "shuriken rifle + shuriken pistol + power weapon",
+        "o neuro disruptor + power weapon"
+      ],
+      "armas": [
+        {
+          "nombre": "Neuro disruptor",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Shuriken rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Veteran Raider",
+          "nombre_es": "Incursor veterano",
+          "pa": null,
+          "resumen": "Con Aeldari Raiders puede hacer gratis una acción de 1 PA en lugar del Dash."
+        },
+        {
+          "nombre": "One Step Ahead",
+          "nombre_es": "Un paso por delante",
+          "pa": null,
+          "resumen": "Una vez por batalla, tras una acción enemiga, si está listo tira D6; si supera el APL del enemigo, interrumpe para Disparar o Combatir gratis."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Fate Dealer",
+      "nombre_es": "Repartidor de destino",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "FATE DEALER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Ranger long rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Ranger long rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Camo Cloak",
+          "nombre_es": "Capa de camuflaje",
+          "pa": null,
+          "resumen": "Al ser disparado ignora Saturate y retiene una salvación por cobertura adicional (o una como crítica); no acumulable con Vantage."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Gunner",
+      "nombre_es": "Artillero",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "blaster + shuriken pistol + fists",
+        "o shredder + shuriken pistol + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Shredder",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Corsair Voidscarred Heavy Gunner",
+      "nombre_es": "Artillero pesado",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [
+        "shuriken cannon + shuriken pistol + fists",
+        "o wraithcannon + shuriken pistol + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Shuriken cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Rending",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Wraithcannon",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 4",
+            "Heavy (Dash only)",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Corsair Voidscarred Kurnathi",
+      "nombre_es": "Kurnathi",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "KURNATHI"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Dual power weapons",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Blademaster",
+          "nombre_es": "Maestro de la espada",
+          "pa": null,
+          "resumen": "Tras Cargar puede hacer Dash con lo que le sobre del movimiento de carga (máx. 3\")."
+        },
+        {
+          "nombre": "Bladed Stance",
+          "nombre_es": "Guardia de filo",
+          "pa": null,
+          "resumen": "Al combatir o responder puede resolver primero un éxito, que debe usarse para bloquear."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Kurnite Hunter",
+      "nombre_es": "Cazador kurnita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "KURNITE HUNTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Faolchú",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Rending",
+            "Saturate",
+            "Seek Light",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Faolchú's Bond",
+          "nombre_es": "Vínculo con el Faolchú",
+          "pa": null,
+          "resumen": "En la primera respuesta de cada punto (si no usó el Faolchú) resuelve primero el primer dado."
+        },
+        {
+          "nombre": "Erudite Hunter",
+          "nombre_es": "Cazador erudito",
+          "pa": null,
+          "resumen": "Gambito: cuando un enemigo a 9\" se mueve, interrumpe para Reposicionarse (sin acercarse) o Cargar gratis."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Shade Runner",
+      "nombre_es": "Corredor de sombras",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "SHADE RUNNER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Throwing blades",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Hekatarii blades",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Blink Pack",
+          "nombre_es": "Mochila de salto",
+          "pa": null,
+          "resumen": "Al Cargar, Retroceder o Reposicionarse puede saltar por la disformidad y colocarse a 7\" (atraviesa muros en zonas de combate cerrado)."
+        },
+        {
+          "nombre": "Slicing Attack",
+          "nombre_es": "Ataque cortante",
+          "pa": null,
+          "resumen": "Tras un salto al Reposicionarse, puede infligir D3+2 de daño a un enemigo visible que cruce su trayectoria de hasta 7\"."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Soul Weaver",
+      "nombre_es": "Tejedor de almas",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "PSYKER",
+        "MEDIC",
+        "SOUL WEAVER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Soul Channel",
+          "nombre_es": "Canal de almas",
+          "pa": 1,
+          "resumen": "Psíquica: un Corsario a 6\" gana +1 APL hasta el final de su siguiente activación."
+        },
+        {
+          "nombre": "Soul Heal",
+          "nombre_es": "Curación de almas",
+          "pa": 1,
+          "resumen": "Psíquica: un Corsario a 6\" recupera hasta 2D3 heridas."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Starstorm Duellist",
+      "nombre_es": "Duelista tormenta estelar",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "STARSTORM DUELLIST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Fusion pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Devastating 3",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Quick on the Trigger",
+          "nombre_es": "Gatillo rápido",
+          "pa": null,
+          "resumen": "Puede disparar estando en zona de control, solo a enemigos en ella."
+        },
+        {
+          "nombre": "Pistol Barrage",
+          "nombre_es": "Ráfaga de pistolas",
+          "pa": 1,
+          "resumen": "Dos Disparos gratis, uno con cada pistola; no con orden de Ocultarse."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Warrior",
+      "nombre_es": "Guerrero",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "shuriken pistol + power weapon",
+        "o shuriken rifle + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Shuriken rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Prowling Raiders",
+          "nombre_es": "Incursores al acecho",
+          "pa": null,
+          "resumen": "Capricious Flight y Light Fingers cuestan 0 PM si el elegido es un Warrior."
+        }
+      ]
+    },
+    {
+      "nombre": "Corsair Voidscarred Way Seeker",
+      "nombre_es": "Buscador de la senda",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CORSAIR VOIDSCARRED",
+        "AELDARI",
+        "ANHRATHE",
+        "PSYKER",
+        "WAY SEEKER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Freezing grasp",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Psychic",
+            "Severe",
+            "Silent",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Lightning strike",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Psychic",
+            "2\" Devastating 2"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Witch staff",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Psychic",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Warp Fold",
+          "nombre_es": "Pliegue disforme",
+          "pa": 1,
+          "resumen": "Psíquica: intercambia la posición de dos Corsarios a 5\"."
+        },
+        {
+          "nombre": "Warding Shield",
+          "nombre_es": "Escudo protector",
+          "pa": 1,
+          "resumen": "Psíquica: un Corsario a 6\" ignora el primer daño normal hasta su siguiente activación."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "La ficha del Shade Runner aparece duplicada en el texto extraído; los números coinciden en ambas.",
+    "Peanas 28 mm según la ficha (todos los Corsarios)."
+  ],
+  "diferencias_con_app": [
+    "Faltan 3 operativos: Heavy Gunner (shuriken cannon / wraithcannon), Starstorm Duellist y Warrior (el único repetible). La app tiene 8 tipos para un equipo de 9.",
+    "Reglas de facción: 'Saqueadores Ágiles' se parece a Aeldari Raiders (Dash gratis) pero 'Arrogancia Aeldari' es inventada; falta 'Rifles' (Accurate 1).",
+    "Los 4 ardides de la app son inventados; faltan los 8 oficiales y el equipo de facción.",
+    "'Tejedor del Destino' es el Fate Dealer (en la app lleva 'Pesada' sin matiz y 'Puños'), y su habilidad Camo Cloak está sustituida por una inventada.",
+    "El Gunner de la app lleva blaster y shredder a la vez (oficial: uno u otro). Las habilidades de todos los operativos de la app son inventadas; Kurnathi, Shade Runner, Soul Weaver y Way Seeker tienen acciones oficiales distintas."
+  ]
+}

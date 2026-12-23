@@ -1,0 +1,688 @@
+{
+  "slug": "wolf-scouts",
+  "nombre_oficial": "Wolf Scouts",
+  "nombre_es": "Exploradores Lobo",
+  "competitivo": "classified",
+  "temporada": "Tomb World",
+  "fuentes": [
+    {
+      "documento": "Wolf Scouts Team Rules",
+      "version": "PDF 02-12-2026 (último cambio fechado: Errata August '26)",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_wolf_scouts-peqm4j54jo-qebzpvsikv.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "artículo 02-12-2026 (sin cambios para este equipo)",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "PDF 09-12-2026 (lista Classified Rotation)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia – Wolf Scouts",
+      "version": "página con PDF Dec 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/wolf-scouts",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 6,
+    "lider": [
+      "Wolf Scout Pack Leader"
+    ],
+    "reglas": [
+      "1 Fenrisian Wolf obligatorio.",
+      "5 Wolf Scout entre Pack Leader, Fangbearer, Frosteye, Gunner, Trapmaster, Rune Priest Skjald y Hunter.",
+      "Solo el Hunter puede repetirse; los demás, uno de cada.",
+      "Arquetipos: Seek & Destroy y Recon."
+    ],
+    "limites": [
+      {
+        "operativo": "Fenrisian Wolf",
+        "max": 1
+      },
+      {
+        "operativo": "Wolf Scout Pack Leader",
+        "max": 1
+      },
+      {
+        "operativo": "Wolf Scout Fangbearer",
+        "max": 1
+      },
+      {
+        "operativo": "Wolf Scout Frosteye",
+        "max": 1
+      },
+      {
+        "operativo": "Wolf Scout Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Wolf Scout Trapmaster",
+        "max": 1
+      },
+      {
+        "operativo": "Wolf Scout Rune Priest Skjald",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Elemental Storm",
+      "nombre_es": "Tormenta elemental",
+      "resumen": "Gambito estratégico: colocas o mueves tu marcador de Tormenta en el killzone. Un operativo totalmente a 6\" en horizontal de él está totalmente dentro de tu TORMENTA (no se mide a través de muros en espacios cerrados)."
+    },
+    {
+      "nombre": "Hunting Astartes",
+      "nombre_es": "Astartes cazadores",
+      "resumen": "Cada Wolf Scout puede hacer dos Shoot o dos Fight por activación; si los dos disparos son con armas de plasma, el segundo cuesta 1 PA más, y no puede elegir dos armas a distancia PSÍQUICAS. Puede contraactivar con cualquier orden; dentro de tu TORMENTA puede cambiar de orden antes, o en lugar de hacer una acción (cuenta como contraactivar)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Cloaked by the Storm",
+      "nombre_es": "Velado por la tormenta",
+      "pc": 1,
+      "resumen": "Si disparan a un Wolf Scout totalmente dentro de tu TORMENTA, repite un dado de defensa.",
+      "inferido": true
+    },
+    {
+      "nombre": "Storm's Bite",
+      "nombre_es": "Mordisco de la tormenta",
+      "pc": 1,
+      "resumen": "Cuando un Wolf Scout combate a un enemigo totalmente en tu TORMENTA, ese enemigo resta 1 a Atq de sus armas cuerpo a cuerpo (mínimo 3).",
+      "inferido": true
+    },
+    {
+      "nombre": "Tempestuous Wrath",
+      "nombre_es": "Ira tempestuosa",
+      "pc": 1,
+      "resumen": "Sus armas cuerpo a cuerpo ganan Balanced al combatir o replicar si está en tu TORMENTA o lo estaba al empezar la activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Savage Fighters",
+      "nombre_es": "Luchadores salvajes",
+      "pc": 1,
+      "resumen": "Tras replicar, si sigue en pie y en control de ese enemigo, le inflige D3+1 daños.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Acute Senses",
+      "nombre_es": "Sentidos agudos",
+      "pc": 1,
+      "resumen": "Durante un Shoot, sus armas a distancia ganan Range 6\" y Seek Light, y los enemigos no pueden estar oscurecidos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Touched by Lokyar",
+      "nombre_es": "Tocado por Lokyar",
+      "pc": 1,
+      "resumen": "Tras tirar ataques de un Wolf Scout (no el lobo) que combate a más de 5\" de otros amigos, repite cualquier dado.",
+      "inferido": true
+    },
+    {
+      "nombre": "Counterattack",
+      "nombre_es": "Contraataque",
+      "pc": 1,
+      "resumen": "Al final de una activación enemiga, o tras un Fight enemigo, un Wolf Scout hace Fight gratis contra un objetivo restringido (no puede elegir otro enemigo).",
+      "inferido": true
+    },
+    {
+      "nombre": "Transhuman Physiology",
+      "nombre_es": "Fisiología transhumana",
+      "pc": 1,
+      "resumen": "Si disparan a un Wolf Scout (no el lobo), retén un éxito de defensa normal como crítico.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Frost Weapons",
+      "nombre_es": "Armas de escarcha",
+      "resumen": "Mientras esté totalmente en tu TORMENTA, su hoja de combate tiene Lethal 5+."
+    },
+    {
+      "nombre": "Wolfteeth Necklaces",
+      "nombre_es": "Collares de colmillos",
+      "resumen": "Una vez por punto de inflexión, si un Wolf Scout (no el lobo) dispara, combate o replica y saca dos o más fallos, descarta uno y retén otro como éxito normal."
+    },
+    {
+      "nombre": "Runic Charms",
+      "nombre_es": "Amuletos rúnicos",
+      "resumen": "Una vez por punto de inflexión, si disparan a un Wolf Scout (no el lobo) totalmente en tu TORMENTA, empeora en 1 el Piercing del atacante (Piercing 1 se ignora)."
+    },
+    {
+      "nombre": "Talismanic Trophies",
+      "nombre_es": "Trofeos talismánicos",
+      "resumen": "Cuando un Wolf Scout (no el lobo) totalmente en tu TORMENTA combate o replica, reduce en 1 el daño de un éxito normal que sufra."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Wolf Scout Pack Leader",
+      "nombre_es": "Líder de Manada",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "LEADER",
+        "PACK LEADER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Lupine Guile",
+          "nombre_es": "Astucia lupina",
+          "pa": null,
+          "resumen": "Una vez por batalla, tras tirar iniciativa y si está en el killzone, repite tu dado."
+        },
+        {
+          "nombre": "Grizzled Veteran",
+          "nombre_es": "Veterano curtido",
+          "pa": null,
+          "resumen": "La primera vez que iba a caer, se queda con 1 herida y no cae en el resto de la acción; se descartan los dados de ataque restantes y no se pueden usar Counterattack ni Savage Fighters al final de esa acción."
+        }
+      ]
+    },
+    {
+      "nombre": "Wolf Scout Fangbearer",
+      "nombre_es": "Portacolmillos",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "FANGBEARER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Absolvor bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Combat blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Spiritual Chirurgy",
+          "nombre_es": "Cirugía espiritual",
+          "pa": null,
+          "resumen": "Los Wolf Scout amigos (no el lobo) ignoran los cambios de atributos por herido, también en armas; se mantiene aunque caiga el Portacolmillos."
+        },
+        {
+          "nombre": "Healing Balms",
+          "nombre_es": "Bálsamos curativos",
+          "pa": 1,
+          "resumen": "Un Wolf Scout amigo en su control recupera hasta D3+3 heridas. No en control de enemigos; una vez por punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Wolf Scout Frosteye",
+      "nombre_es": "Ojo Gélido",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "FROSTEYE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Instigator bolt carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Combat blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Storm-veiled Execution",
+          "nombre_es": "Ejecución velada",
+          "pa": null,
+          "resumen": "Totalmente en tu TORMENTA puede hacer Guard en cualquier killzone y también con orden de Ocultación."
+        },
+        {
+          "nombre": "Hunter's Senses",
+          "nombre_es": "Sentidos de cazador",
+          "pa": 1,
+          "resumen": "Hasta su siguiente activación, su carabina gana Severe, o Saturate y los enemigos no pueden estar oscurecidos para ella. No en control de enemigos."
+        }
+      ]
+    },
+    {
+      "nombre": "Wolf Scout Gunner",
+      "nombre_es": "Artillero Lobo",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "GUNNER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Combat blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tempest's Fury",
+          "nombre_es": "Furia de la tempestad",
+          "pa": null,
+          "resumen": "Totalmente en tu TORMENTA, los perfiles del rifle de plasma tienen Punishing y el de sobrecarga pierde Hot."
+        }
+      ]
+    },
+    {
+      "nombre": "Wolf Scout Hunter",
+      "nombre_es": "Cazador",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "HUNTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Combat blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Fierce Temperament",
+          "nombre_es": "Temperamento feroz",
+          "pa": null,
+          "resumen": "Totalmente en tu TORMENTA, sus armas tienen Severe."
+        }
+      ]
+    },
+    {
+      "nombre": "Wolf Scout Rune Priest Skjald",
+      "nombre_es": "Sacerdote Rúnico Skjald",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "PSYKER",
+        "RUNE PRIEST SKJALD"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Jaws of the World Wolf",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "PSYCHIC",
+            "Blast 2\"",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Thunderclap",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "PSYCHIC",
+            "Range 6\"",
+            "Saturate",
+            "Seek Light",
+            "Stun",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Runic stave",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "PSYCHIC",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cast the Runes",
+          "nombre_es": "Echar las runas",
+          "pa": null,
+          "resumen": "Antes de la batalla tira 3D6: cada 1-4 da una repetición de mando por 0 PC en el punto de inflexión de ese número; cada 5-6 da 1 PC."
+        },
+        {
+          "nombre": "Call the Storm",
+          "nombre_es": "Invocar la tormenta",
+          "pa": 1,
+          "resumen": "PSÍQUICA. O mueves tu marcador de Tormenta, o eliges un Wolf Scout amigo que queda oscurecido mientras esté totalmente en tu TORMENTA y a más de 3\" del operativo activo, hasta la siguiente activación de este. No en control de enemigos."
+        }
+      ]
+    },
+    {
+      "nombre": "Wolf Scout Trapmaster",
+      "nombre_es": "Maestro de Trampas",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPACE WOLVES",
+        "TRAPMASTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Combat blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Haywire Mine",
+          "nombre_es": "Mina disruptora",
+          "pa": null,
+          "resumen": "Lleva tu marcador de mina y puede recogerlo; no se coloca en el control de otro operativo; si cae llevándola y no puede colocarse, se retira."
+        },
+        {
+          "nombre": "Proximity Mine",
+          "nombre_es": "Mina de proximidad",
+          "pa": null,
+          "resumen": "La primera vez que la mina queda en el control de otro operativo, se retira: -1 APL hasta el final de su siguiente activación y 2D3+3 daños (D3+6 si la mina está a 6\" en horizontal de tu marcador de Tormenta). Si sobrevive, termina su acción. El Maestro de Trampas es inmune."
+        }
+      ]
+    },
+    {
+      "nombre": "Fenrisian Wolf",
+      "nombre_es": "Lobo Fenrisiano",
+      "apl": 2,
+      "mov": 8,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": null,
+      "palabras_clave": [
+        "WOLF SCOUT",
+        "IMPERIUM",
+        "FENRISIAN WOLF"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Fangs",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Instinctive Predator",
+          "nombre_es": "Depredador instintivo",
+          "pa": null,
+          "resumen": "Solo puede hacer Charge, Dash, Fall Back, Fight, Guard y Reposition, con las armas de su ficha; puede cargar con orden de Ocultación."
+        },
+        {
+          "nombre": "Pounce",
+          "nombre_es": "Abalanzarse",
+          "pa": null,
+          "resumen": "GAMBITO ESTRATÉGICO una vez por batalla: si tiene APL 2+, hace gratis Charge, Fall Back o Reposition; hasta el final de su siguiente activación tiene -1 APL y no puede hacer esas tres acciones."
+        }
+      ],
+      "base_texto": "60x35 mm (ovalada)"
+    }
+  ],
+  "dudas": [
+    "Costes en PC de los 8 ardides: no legibles como texto en el PDF (icono); 1 PC por la norma general de KT 2024 (inferido).",
+    "Elemental Storm: Wahapedia (apoyo) añade que los Wolf Scout pueden hacer Charge en Ocultación si acaban totalmente en tu TORMENTA, pero el registro de erratas del PDF indica que esa condición se quitó. No se incluye; verificar.",
+    "Peana del lobo: ovalada 60x35 mm (base_mm null); el resto 32 mm según el PDF.",
+    "Palabras clave IMPERIUM/ADEPTUS ASTARTES/SPACE WOLVES: no leídas explícitamente en la extracción (inferidas por facción).",
+    "El PDF de 02-12-2026 no trae cambios de diciembre; su último cambio fechado es Errata August '26.",
+    "Estado competitivo 'classified' según lectura de la lista Classified Rotation del Tournament Companion 2026 (maqueta desordenada)."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas ('Sentidos de Fenris', 'Cacería Salvaje'); faltan Elemental Storm (marcador y radio de 6\") y Hunting Astartes completa (combatRules.ts solo recoge el doble disparo/combate).",
+    "Ardides: 4 inventados ('Tormenta de Fenris', 'Rastreo implacable', 'Mordisco del lobo', 'Contraataque feroz'); los oficiales son 8 (Cloaked by the Storm, Storm's Bite, Tempestuous Wrath, Savage Fighters, Acute Senses, Touched by Lokyar, Counterattack, Transhuman Physiology). Falta todo el equipo de facción.",
+    "Habilidades con nombres o efectos distintos: 'Líder veterano', 'Vigilancia silenciosa', 'Tormenta canalizada', 'Cacería implacable' no existen; faltan Lupine Guile, Healing Balms, Hunter's Senses, Storm-veiled Execution, Tempest's Fury, Fierce Temperament, Cast the Runes, Call the Storm, Proximity Mine (2D3+3) y Pounce.",
+    "Lobo Fenrisiano: peana 60 mm en la app vs 60x35 ovalada oficial.",
+    "Atributos y perfiles de armas de los 8 tipos coinciden con el PDF de dic. 2026 (incluidas las erratas de agosto: pistola Absolvor 8\" y Atq 4 de colmillos y Jaws)."
+  ]
+}

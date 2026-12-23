@@ -1,0 +1,887 @@
+{
+  "slug": "novitiates",
+  "nombre_oficial": "Novitiates",
+  "nombre_es": "Novicias",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Novitiates Team Rules",
+      "version": "Rules Commentary October '26 (archivo eng_28-10_kill_team_team_rules_novitiates)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_novitiates-fbgjxsr6jr-n9u67y9fqg.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 – Novitiates",
+      "version": "October 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/novitiates",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Novitiate Superior"
+    ],
+    "reglas": [
+      "1 Novitiate Superior y 9 operativos NOVITIATE de la lista.",
+      "Solo Militant y Purgatus pueden repetirse; máximo dos Purgatus.",
+      "Superiora: plasma pistol + power weapon, relic boltgun + gun butt o relic bolt pistol + power weapon.",
+      "Militant: autopistol + novitiate blade o autogun + gun butt."
+    ],
+    "limites": [
+      {
+        "operativo": "Novitiate Purgatus",
+        "max": 2
+      },
+      {
+        "operativo": "Novitiate Superior",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Condemnor",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Dialogus",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Duellist",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Exactor",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Hospitaller",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Penitent",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Preceptor",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Pronatus",
+        "max": 1
+      },
+      {
+        "operativo": "Novitiate Reliquarius",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Acts of Faith",
+      "nombre_es": "Actos de fe",
+      "resumen": "En el paso de preparación de cada fase de estrategia ganas puntos de Fe igual a la mitad (redondeando arriba) de tus NOVITIATE en pie. Cuando una NOVITIATE dispara, combate, responde o recibe disparos, puedes gastar Fe en el paso de tirar dados para un solo Acto por secuencia: Guidance (1 Fe, repetir un dado), Blessing (2 Fe, un éxito normal pasa a crítico) o Intervention (3 Fe, un fallo pasa a éxito normal)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Ardent Vengeance",
+      "nombre_es": "Venganza ardiente",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas NOVITIATE ganan Punishing contra enemigos gastados (expended)."
+    },
+    {
+      "nombre": "Defenders of the Faith",
+      "nombre_es": "Defensoras de la fe",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando atacan a una NOVITIATE que disputa un marcador de objetivo o de misión tuyo, puedes reducir a la mitad el daño de un éxito normal (redondeo arriba, mínimo 2)."
+    },
+    {
+      "nombre": "Blessed Rejuvenation",
+      "nombre_es": "Rejuvenecimiento bendito",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando gastas Fe en una operativa, al final de la acción recupera hasta D3 heridas (no si cayó ni si el acto no costó Fe)."
+    },
+    {
+      "nombre": "Righteous Advance",
+      "nombre_es": "Avance justo",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Hasta un tercio de tus NOVITIATE (redondeo abajo, mínimo 1) hacen un Dash gratuito acercándose a su enemigo, objetivo más cercano o zona de despliegue rival. No en el primer punto de inflexión."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Glorious Martyrdom",
+      "nombre_es": "Martirio glorioso",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando cae una NOVITIATE amiga, antes de retirarla ganas 1 Fe y cada enemigo visible a 2\" sufre D3 de daño."
+    },
+    {
+      "nombre": "Blazing Inferno",
+      "nombre_es": "Infierno ardiente",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un ministorum flamer inflige daño con algún crítico, el objetivo recibe tu ficha de llamas: sufre D3 al activarse salvo que su dueño acepte -1 APL esa activación para quitarla."
+    },
+    {
+      "nombre": "Blinding Aura",
+      "nombre_es": "Aura cegadora",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un disparo enemigo elige a una NOVITIATE a más de 2\", no puede elegirla hasta el final de esa activación; si no hay otro objetivo, la acción termina igualmente gastada."
+    },
+    {
+      "nombre": "Guided by Faith",
+      "nombre_es": "Guiada por la fe",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al elegir arma a distancia, gana Seek Light contra objetivos a 6\" hasta el final de la acción."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Icon of Faith",
+      "nombre_es": "Icono de fe",
+      "resumen": "Una vez por punto de inflexión puedes usar dos Actos de Fe distintos en la misma secuencia."
+    },
+    {
+      "nombre": "Sanctified Rounds",
+      "nombre_es": "Munición santificada",
+      "resumen": "Al disparar autogun, autopistol, relic bolt pistol o relic boltgun y gastar Fe, el arma gana Piercing Crits 1 esa secuencia."
+    },
+    {
+      "nombre": "Auto-chastisers",
+      "nombre_es": "Autocastigadores",
+      "resumen": "Una vez por punto de inflexión, al atacar, la operativa sufre de 1 a 3 de daño (sin poder caer) y usa gratis un Acto de Fe que cueste como máximo ese daño."
+    },
+    {
+      "nombre": "Holy Embrocations",
+      "nombre_es": "Ungüentos sagrados",
+      "resumen": "Las NOVITIATE amigas ignoran la reducción de movimiento por estar heridas."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Novitiate Superior",
+      "nombre_es": "Novicia Superiora",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "LEADER",
+        "SUPERIOR"
+      ],
+      "opciones_armas": [
+        "una de: plasma pistol y power weapon; relic boltgun y gun butt; relic bolt pistol y power weapon"
+      ],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Relic bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Relic boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Inspirational Example",
+          "nombre_es": "Ejemplo inspirador",
+          "pa": null,
+          "resumen": "Al incapacitar a un enemigo ganas 1 punto de Fe (2 si tenía 12+ heridas); no si se usa con Glorious Martyrdom."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Condemnor",
+      "nombre_es": "Novicia Condenadora",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "CONDEMNOR"
+      ],
+      "opciones_armas": [
+        "condemnor stakethrower y null rod"
+      ],
+      "armas": [
+        {
+          "nombre": "Condemnor stakethrower",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Anti-PSYKER*",
+            "Devastating 2",
+            "Piercing Crits 1",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Null rod",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Anti-PSYKER*",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Anti-PSYKER*",
+          "nombre_es": "Anti-PSÍQUICO (regla de arma)",
+          "pa": null,
+          "resumen": "Contra operativos PSYKER suma 1 a ambos daños y gana Lethal 5+."
+        },
+        {
+          "nombre": "Null Rod",
+          "nombre_es": "Vara de nulidad",
+          "pa": null,
+          "resumen": "Las armas PSYCHIC a distancia no la dañan y no puede ser elegida por acciones PSYCHIC. A 6\" de ella nadie puede usar acciones, reglas ni armas a distancia PSYCHIC, y las armas PSYCHIC cuerpo a cuerpo pierden sus reglas y su daño se limita a 3/4. Un operativo a 6\" tampoco puede ser elegido por reglas PSYCHIC desde fuera (comentario oct 2026)."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Dialogus",
+      "nombre_es": "Novicia Dialogus",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "DIALOGUS"
+      ],
+      "opciones_armas": [
+        "autopistol y dialogus stave"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Dialogus stave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stirring Rhetoric",
+          "nombre_es": "Retórica enardecedora",
+          "pa": 1,
+          "resumen": "Acción de apoyo: otra NOVITIATE amiga visible a 6\" (o a 6\" del marcador Auto-broadcaster) gana +1 APL hasta el final de su próxima activación (máx. 3). No dentro de control enemigo."
+        },
+        {
+          "nombre": "Auto-broadcaster",
+          "nombre_es": "Altavoz automático",
+          "pa": 0,
+          "resumen": "Coloca tu marcador a 8\" en horizontal (o muévelo hasta 8\"); los enemigos a 3\" del marcador no pueden repetir dados de ataque. Se retira si la Dialogus sale de la zona. No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Duellist",
+      "nombre_es": "Novicia Duelista",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "DUELLIST"
+      ],
+      "opciones_armas": [
+        "autopistol y duelling blades"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Duelling blades",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Riposte*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Riposte*",
+          "nombre_es": "Réplica (regla de arma)",
+          "pa": null,
+          "resumen": "Al bloquear con un éxito crítico, además inflige al enemigo daño igual al daño crítico del arma (cuenta como daño de dado de ataque)."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Exactor",
+      "nombre_es": "Novicia Exactora",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "EXACTOR"
+      ],
+      "opciones_armas": [
+        "neural whips"
+      ],
+      "armas": [
+        {
+          "nombre": "Neural whips",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Lethal 5+",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Neural whips",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Whip into Frenzy",
+          "nombre_es": "Azotar al frenesí",
+          "pa": 1,
+          "resumen": "Otra NOVITIATE amiga (no la Superiora) visible a 3\" que no tenga ya este efecto gana hasta el final de su próxima activación +1 APL, +1\" de movimiento y puede hacer dos acciones de Combatir (una puede ser gratuita según la errata). No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Hospitaller",
+      "nombre_es": "Novicia Hospitalaria",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "MEDIC",
+        "HOSPITALLER"
+      ],
+      "opciones_armas": [
+        "autopistol y surgical saw"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Surgical saw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "La primera vez por punto de inflexión que otra NOVITIATE amiga visible a 3\" fuera a caer (sin ninguna en control enemigo), queda con 1 herida, no puede caer en el resto de esa acción y puede hacer un Dash gratuito hasta el control de la Hospitalaria; ambas -1 APL hasta el final de su próxima activación (si era su activación, termina). No si la Hospitalaria es objetivo de ese disparo."
+        },
+        {
+          "nombre": "Chirurgeon's Tools",
+          "nombre_es": "Herramientas de cirujano",
+          "pa": 1,
+          "resumen": "Una NOVITIATE amiga en su control recupera hasta 2D3 heridas (no la salvada con Medic! este punto de inflexión). No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Militant",
+      "nombre_es": "Novicia Militante",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "MILITANT"
+      ],
+      "opciones_armas": [
+        "una de: autopistol y novitiate blade; autogun y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Autogun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Novitiate blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Militant Faith",
+          "nombre_es": "Fe militante",
+          "pa": null,
+          "resumen": "Si al disparar, combatir o responder usa un Acto de Fe e incapacita a un enemigo en esa secuencia, recuperas los puntos de Fe gastados (con Icon of Faith solo uno de los dos actos)."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Penitent",
+      "nombre_es": "Novicia Penitente",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "PENITENT"
+      ],
+      "opciones_armas": [
+        "autopistol y penitent eviscerator"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Penitent eviscerator",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Zealous Rage*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Zealous Rage*",
+          "nombre_es": "Furia celosa (regla de arma)",
+          "pa": null,
+          "resumen": "Al combatir con el eviscerador tiene también Ceaseless."
+        },
+        {
+          "nombre": "Absolution Through Destruction",
+          "nombre_es": "Absolución por la destrucción",
+          "pa": null,
+          "resumen": "Tras una acción de Combatir, si sigue en pie, puede hacer al momento otra de Combatir gratuita (máx. dos seguidas así; con Whip into Frenzy aplica a cada una, hasta cuatro combates)."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Preceptor",
+      "nombre_es": "Novicia Preceptora",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "PRECEPTOR"
+      ],
+      "opciones_armas": [
+        "mace of the righteous"
+      ],
+      "armas": [
+        {
+          "nombre": "Mace of the Righteous",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Severe"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Unflinching Example",
+          "nombre_es": "Ejemplo inquebrantable",
+          "pa": null,
+          "resumen": "Al incapacitar a un enemigo preparado en su control ganas 1 punto de Fe (2 si tenía 12+ heridas)."
+        },
+        {
+          "nombre": "Glorious Hymnal",
+          "nombre_es": "Himnario glorioso",
+          "pa": null,
+          "resumen": "Apoyo: las NOVITIATE amigas a 3\" tienen Severe en sus armas."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Pronatus",
+      "nombre_es": "Novicia Pronatus",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "PRONATUS"
+      ],
+      "opciones_armas": [
+        "autopistol y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Relic Seeker",
+          "nombre_es": "Buscadora de reliquias",
+          "pa": null,
+          "resumen": "Una vez por activación, recoger o colocar marcador o una acción de misión le cuesta 1 PA menos."
+        },
+        {
+          "nombre": "Divine Acquisition",
+          "nombre_es": "Adquisición divina",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, al hacer una acción de misión que exija controlar un marcador, ganas tantos puntos de Fe como el número del punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Purgatus",
+      "nombre_es": "Novicia Purgatus",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "PURGATUS"
+      ],
+      "opciones_armas": [
+        "ministorum flamer y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Ministorum flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Purge with Flame",
+          "nombre_es": "Purgar con fuego",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión puede usar el ardid Blazing Inferno por 0 PM si es la operativa elegida."
+        }
+      ]
+    },
+    {
+      "nombre": "Novitiate Reliquarius",
+      "nombre_es": "Novicia Reliquarius",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "NOVITIATE",
+        "IMPERIUM",
+        "ADEPTA SORORITAS",
+        "RELIQUARIUS"
+      ],
+      "opciones_armas": [
+        "autopistol y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaicono",
+          "pa": null,
+          "resumen": "Cuenta con 1 APL más para controlar marcadores."
+        },
+        {
+          "nombre": "Raise Icon",
+          "nombre_es": "Alzar el icono",
+          "pa": 1,
+          "resumen": "Ganas 1 punto de Fe y, si controla un marcador de objetivo, tantos más como el número del punto de inflexión. Una vez por punto de inflexión; no dentro de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Versión usada: PDF oficial de oct 2026 (solo añade un comentario sobre Null Rod). La actualización de oct 2026 mencionó 'aclaraciones menores' para Novitiates sin detallarlas; dic 2026 no menciona al equipo. Hubo versiones en abril y agosto 2026 (enlazadas en Wahapedia) no cotejadas una a una.",
+    "Whip into Frenzy: la errata indica que una de las dos acciones de Combatir puede ser gratuita; Wahapedia no lo menciona. Revisar redacción exacta en el PDF.",
+    "Costes en PM de los ardides no legibles (iconos): 1 PM estándar, inferido.",
+    "Peanas (28 mm, Superiora 32 mm) según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "Faltan 4 operativas oficiales en la app: Exactor (Whip into Frenzy), Preceptor (Glorious Hymnal), Pronatus (Relic Seeker/Divine Acquisition) y Reliquarius (Raise Icon).",
+    "Reglas de facción: la app no da los costes exactos de los Actos de Fe (1/2/3 puntos para Guidance/Blessing/Intervention) ni la generación (mitad de operativas en pie); 'Devoción incandescente' no existe.",
+    "Ardides inventados o con otro efecto: Milagro del Emperador, Golpe de redención e Intercesión sagrada no existen; 'Defensoras de la Fe' existe pero reduce a la mitad el daño de un éxito normal, no mejora la salvación. Faltan Ardent Vengeance, Blessed Rejuvenation, Righteous Advance, Glorious Martyrdom, Blazing Inferno, Blinding Aura, Guided by Faith y todo el equipo de facción.",
+    "Habilidades de operativa inventadas: Dialogus da +1 APL (Stirring Rhetoric) y tiene Auto-broadcaster, no genera Fe; Penitente tiene Absolution Through Destruction (combate extra), no ignora heridas; Purgatus tiene Purge with Flame (Blazing Inferno a 0 PM)."
+  ]
+}

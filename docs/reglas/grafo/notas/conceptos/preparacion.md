@@ -1,0 +1,19 @@
+---
+id: "c/preparacion"
+tipo: concepto
+fuente: "WAHA-CORE"
+tags: [kill-team, concepto]
+---
+
+# Preparación (Ready)
+
++1 PM a cada uno; +2 al que no tiene iniciativa desde el punto 2; se preparan los operativos.
+
+## Enlaces
+- **da:** [[conceptos/pm|PM (puntos de mando)]]
+
+## Enlazado desde
+- **menciona:** [[ardides/blades-of-khaine-forewarned|Forewarned (blades-of-khaine)]], [[ardides/blades-of-khaine-ruthless-poise|Ruthless Poise (blades-of-khaine)]], [[habilidades/brood-brothers-iconward-broodmind-devotion|Broodmind Devotion (brood-brothers)]], [[habilidades/brood-brothers-trooper-group-activation|Group Activation (brood-brothers)]], [[habilidades/brood-brothers-psychic-familiar-group-activation|Group Activation (brood-brothers)]], [[habilidades/brood-brothers-patriarch-alpha-predator|Alpha Predator (brood-brothers)]], [[habilidades/chaos-cult-blessed-blade-attuned-in-purpose|Attuned In Purpose (chaos-cult)]], [[habilidades/chaos-cult-mindwitch-malefic-vortex|Malefic Vortex (chaos-cult)]], [[habilidades/chaos-cult-chaos-devotee-group-activation|Group Activation (chaos-cult)]], [[ardides/exaction-squad-execution-order|Execution Order (exaction-squad)]], [[habilidades/exaction-squad-leashmaster-handler|Handler (exaction-squad)]], [[ardides/farstalker-kinband-savage-ambush|Savage Ambush (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-pistolier-quick-draw|Quick Draw (farstalker-kinband)]], [[ardides/fellgor-ravagers-bloodsense|Bloodsense (fellgor-ravagers)]], [[reglas-faccion/hernkyn-yaegirs-resourceful|Resourceful (hernkyn-yaegirs)]], [[ardides/hernkyn-yaegirs-bonds-that-bind|Bonds That Bind (hernkyn-yaegirs)]], [[reglas-faccion/hierotek-circle-reanimation-protocols|Reanimation Protocols (hierotek-circle)]], [[reglas-faccion/imperial-navy-breachers-breach-and-clear|Breach and Clear (imperial-navy-breachers)]], [[habilidades/imperial-navy-breachers-navis-armsman-group-activation|Group Activation (imperial-navy-breachers)]], [[ardides/inquisitorial-agents-relentless-in-pursuit|Relentless in Pursuit (inquisitorial-agents)]], [[reglas-faccion/kasrkin-skill-at-arms|Skill at Arms (kasrkin)]], [[ardides/kasrkin-cover-retreat|Cover Retreat (kasrkin)]], [[ardides/legionaries-fickle-fates|Fickle Fates (legionaries)]], [[habilidades/mandrakes-mandrake-dirgemaw-haunting-focus|Haunting Focus (mandrakes)]], [[ardides/murderwing-malicious-narcissism|Malicious Narcissism (murderwing)]], [[habilidades/novitiates-novitiate-preceptor-unflinching-example|Unflinching Example (novitiates)]], [[ardides/pathfinders-point-blank-fusillade|Point-Blank Fusillade (pathfinders)]], [[habilidades/pathfinders-shas-la-pathfinder-group-activation|Group Activation (pathfinders)]], [[habilidades/phobos-strike-team-infiltrator-sergeant-tactical-advantage|Tactical Advantage (phobos-strike-team)]], [[habilidades/phobos-strike-team-incursor-sergeant-tactical-advantage|Tactical Advantage (phobos-strike-team)]], [[habilidades/phobos-strike-team-reiver-sergeant-tactical-advantage|Tactical Advantage (phobos-strike-team)]], [[habilidades/raveners-tremorscythe-subterranean-ambush|Subterranean Ambush (raveners)]], [[habilidades/sanctifiers-reliquant-imperial-cult-devotion|Imperial Cult Devotion (sanctifiers)]], [[reglas-faccion/spectre-squad-elite-fieldcraft|Elite Fieldcraft (spectre-squad)]], [[ardides/tempestus-aquilons-maintain-momentum|Maintain Momentum (tempestus-aquilons)]], [[habilidades/void-dancer-troupe-shadowseer-fog-of-dreams|Fog of Dreams (void-dancer-troupe)]], [[ardides/warpcoven-mutant-herd|Mutant Herd (warpcoven)]], [[habilidades/wyrmblade-neophyte-icon-bearer-overthrow-the-oppressors|Overthrow the Oppressors (wyrmblade)]], [[habilidades/wyrmblade-neophyte-warrior-group-activation|Group Activation (wyrmblade)]]
+- **paso 2:** [[conceptos/fase-de-estrategia|Fase de estrategia]]
+
+Fuente: `WAHA-CORE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

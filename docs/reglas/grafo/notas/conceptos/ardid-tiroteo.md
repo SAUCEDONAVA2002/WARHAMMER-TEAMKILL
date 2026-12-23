@@ -1,0 +1,17 @@
+---
+id: "c/ardid-tiroteo"
+tipo: concepto
+fuente: "LITE"
+tags: [kill-team, concepto]
+---
+
+# Ardid de tiroteo
+
+Se usa en el momento que dice durante la fase de tiroteo.
+
+## Enlazado desde
+- **es:** [[ardides/angels-of-death-adjust-doctrine|Adjust Doctrine (angels-of-death)]], [[ardides/angels-of-death-wrath-of-vengeance|Wrath of Vengeance (angels-of-death)]], [[ardides/angels-of-death-transhuman-physiology|Transhuman Physiology (angels-of-death)]], [[ardides/angels-of-death-shock-assault|Shock Assault (angels-of-death)]], [[ardides/battleclade-remote-access|Remote Access (battleclade)]], [[ardides/battleclade-auto-ferric-supplication|Auto-Ferric Supplication (battleclade)]], [[ardides/battleclade-system-exorcism|System Exorcism (battleclade)]], [[ardides/battleclade-servile-surrogacy|Servile Surrogacy (battleclade)]], [[ardides/blades-of-khaine-bladewind|Bladewind (blades-of-khaine)]], [[ardides/blades-of-khaine-starfall|Starfall (blades-of-khaine)]], [[ardides/blades-of-khaine-fading-light|Fading Light (blades-of-khaine)]], [[ardides/blades-of-khaine-contempt|Contempt (blades-of-khaine)]], [[ardides/blooded-moment-of-repute|Moment of Repute (blooded)]], [[ardides/blooded-reward-earned|Reward Earned (blooded)]], [[ardides/blooded-callous-disregard|Callous Disregard (blooded)]], [[ardides/blooded-dark-favour|Dark Favour (blooded)]], [[ardides/brood-brothers-ruthless-coordination|Ruthless Coordination (brood-brothers)]], [[ardides/brood-brothers-unquestioning-loyalty|Unquestioning Loyalty (brood-brothers)]], [[ardides/brood-brothers-idolisation|Idolisation (brood-brothers)]], [[ardides/brood-brothers-insidious|Insidious (brood-brothers)]], [[ardides/canoptek-circle-shield-flare|Shield Flare (canoptek-circle)]], [[ardides/canoptek-circle-nodal-response|Nodal Response (canoptek-circle)]], [[ardides/canoptek-circle-animate-obelisk-nodes|Animate Obelisk Nodes (canoptek-circle)]], [[ardides/canoptek-circle-sacrificial-thrall|Sacrificial Thrall (canoptek-circle)]], [[ardides/celestian-insidiants-glory-to-the-martyrs|Glory to the Martyrs (celestian-insidiants)]], [[ardides/celestian-insidiants-unshakeable-pursuit|Unshakeable Pursuit (celestian-insidiants)]], [[ardides/celestian-insidiants-faith-fury|Faith & Fury (celestian-insidiants)]], [[ardides/celestian-insidiants-fervent-hate|Fervent Hate (celestian-insidiants)]], [[ardides/chaos-cult-faithful-follower|Faithful Follower (chaos-cult)]], [[ardides/chaos-cult-abhorrent-mutation|Abhorrent Mutation (chaos-cult)]], [[ardides/chaos-cult-frenzied-demise|Frenzied Demise (chaos-cult)]], [[ardides/chaos-cult-unleash-the-daemon|Unleash the Daemon (chaos-cult)]], [[ardides/corsair-voidscarred-light-fingers|Light Fingers (corsair-voidscarred)]], [[ardides/corsair-voidscarred-capricious-flight|Capricious Flight (corsair-voidscarred)]], [[ardides/corsair-voidscarred-opportunistic-fighters|Opportunistic Fighters (corsair-voidscarred)]], [[ardides/corsair-voidscarred-contemptuous-adventurer|Contemptuous Adventurer (corsair-voidscarred)]], [[ardides/death-korps-inspirational-leadership|Inspirational Leadership (death-korps)]], [[ardides/death-korps-combined-arms|Combined Arms (death-korps)]], [[ardides/death-korps-in-life-shame|In Life, Shame (death-korps)]], [[ardides/death-korps-in-death-atonement|In Death, Atonement (death-korps)]] … y 161 más
+- **usa:** [[conceptos/fase-de-tiroteo|Fase de tiroteo]]
+- **tipo:** [[conceptos/ardides|Ardides (ploys)]]
+
+Fuente: `LITE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

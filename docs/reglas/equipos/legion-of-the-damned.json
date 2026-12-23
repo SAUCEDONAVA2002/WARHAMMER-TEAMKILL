@@ -1,0 +1,540 @@
+{
+  "slug": "legion-of-the-damned",
+  "nombre_oficial": "Legion of the Damned",
+  "nombre_es": "Legión de los Condenados",
+  "competitivo": "classified",
+  "temporada": "Armageddon",
+  "fuentes": [
+    {
+      "documento": "Legion of the Damned rules in Kill Team (artículo de presentación)",
+      "version": "1 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/jta18cun/legion-of-the-damned-rules-in-kill-team/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Confirma 8 operativos, solo 2 empiezan en la zona, marcadores de Manifestación (2 por punto de inflexión, puntos 1-3), máximo 2 materializaciones por punto de inflexión, Pyromortis 1-4 y Vexilla Mortis a 6\". No enlaza PDF."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3: Legion of the Damned",
+      "version": "December 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/legion-of-the-damned",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Atributos, perfiles, ardides y equipo salen de aquí. No se encontró el PDF oficial de reglas del equipo."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Legionnaire Sergeant"
+    ],
+    "reglas": [
+      "1 Legionnaire Sergeant con bolt pistol y blazing blade, o con plasma pistol y chainsword.",
+      "7 operativos más entre: Legionnaire Gunner (bolt pistol, spectral weapons y meltagun o plasma gun), Legionnaire Ancient, Legionnaire Incinerator y Spectral Legionnaire.",
+      "Solo el Spectral Legionnaire se puede repetir; el resto una vez.",
+      "Arquetipos: Seek & Destroy y Security."
+    ],
+    "limites": [
+      {
+        "operativo": "Legionnaire Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Legionnaire Ancient",
+        "max": 1
+      },
+      {
+        "operativo": "Legionnaire Incinerator",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Arrive in Time of Need",
+      "nombre_es": "Llegar en la hora de necesidad",
+      "resumen": "Solo el Sargento y otro operativo se despliegan; el resto empieza en reserva. En los puntos de inflexión 1 a 3, como gambito estratégico colocas dos marcadores de Manifestación dentro de tu alcance de manifestación (2\" por número de punto de inflexión desde tu zona de despliegue). Los de reserva se activan después de tus demás operativos elegibles, aparecen disputando un marcador o en tu zona de despliegue y hacen un Reposition; si quedan fuera de la zona de despliegue o en control enemigo, toman orden Engage. Se retira un marcador al usarlo y como máximo se materializan dos por punto de inflexión; los que sigan en reserva al final se consideran perdidos."
+    },
+    {
+      "nombre": "Let Your Hate Burn (Pyromortis)",
+      "nombre_es": "Que arda vuestro odio (Pyromortis)",
+      "resumen": "El nivel de Pyromortis de cada operativo es igual al número de punto de inflexión (máximo 4) y solo puede subir 1 por encima de ese número. Efectos acumulativos: nivel 2, APL 3 y contraataque con cualquier orden; nivel 3, dos Disparar (al menos uno con arma bólter) o dos Combatir por activación; nivel 4, +1 a ambos daños de sus armas y, tras su activación o contraataque, si incapacitó enemigos tira 1D3 por cada uno: con un 1 inflige 1D3 de daño psíquico a enemigos a 2\" y queda incapacitado."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Damnation Bolts",
+      "nombre_es": "Bólteres de la condenación",
+      "pc": 1,
+      "resumen": "Las armas bólter ganan Lethal 5+ si el Pyromortis del operativo es igual o mayor que el APL del objetivo.",
+      "inferido": true
+    },
+    {
+      "nombre": "Burning Malice",
+      "nombre_es": "Malicia ardiente",
+      "pc": 1,
+      "resumen": "Ganas puntos de Malicia iguales al punto de inflexión (máximo 4); gasta uno para repetir un dado al disparar o combatir si tus éxitos son menos que el Pyromortis del operativo. Se pierden al final del punto de inflexión.",
+      "inferido": true
+    },
+    {
+      "nombre": "Undying Revenants",
+      "nombre_es": "Aparecidos inmortales",
+      "pc": 1,
+      "resumen": "Un operativo recupera tantas heridas como su nivel de Pyromortis.",
+      "inferido": true
+    },
+    {
+      "nombre": "Supernatural Might",
+      "nombre_es": "Fuerza sobrenatural",
+      "pc": 1,
+      "resumen": "Las armas CaC ganan +1 Atq al combatir (máximo 5).",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Strike Fear",
+      "nombre_es": "Infundir terror",
+      "pc": 1,
+      "resumen": "Tras incapacitar a un enemigo, otro enemigo a 3\" de él resta 1 a su APL hasta el final de su siguiente activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Eternal Martyrs",
+      "nombre_es": "Mártires eternos",
+      "pc": 1,
+      "resumen": "Al final de una activación con orden Engage, el operativo sufre 1D3 de daño psíquico y lo inflige a los enemigos a 2\".",
+      "inferido": true
+    },
+    {
+      "nombre": "Spectral Forms",
+      "nombre_es": "Formas espectrales",
+      "pc": 1,
+      "resumen": "Al moverse resta 2\" a su Mov pero ignora el terreno, terminando en una posición válida.",
+      "inferido": true
+    },
+    {
+      "nombre": "The Emperor's Wrath",
+      "nombre_es": "La ira del Emperador",
+      "pc": 1,
+      "resumen": "Al atacar o replicar contra un enemigo en tu territorio, gana Ceaseless (Relentless si se materializó en esta activación).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Gheist Shells",
+      "nombre_es": "Proyectiles fantasma",
+      "resumen": "Una vez por punto de inflexión, un arma bólter gana Saturate y 1\" Devastating 1 en un Disparar."
+    },
+    {
+      "nombre": "Imperial Tarot Scryer",
+      "nombre_es": "Tarot imperial",
+      "resumen": "En cada fase de estrategia tira tres D6; dos iguales dan 1 PM (deja de funcionar tras tres coincidencias o 2 PM ganados así)."
+    },
+    {
+      "nombre": "Ghostly Flames",
+      "nombre_es": "Llamas fantasmales",
+      "resumen": "Una vez por punto de inflexión, cuando un enemigo termina un Charge cerca de tus operativos, le infliges 1D3 de daño."
+    },
+    {
+      "nombre": "Seals of Execration",
+      "nombre_es": "Sellos de execración",
+      "resumen": "Una vez por punto de inflexión, al atacar o replicar con dos o más fallos, descarta uno para convertir otro en éxito normal."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Legionnaire Sergeant",
+      "nombre_es": "Sargento Legionario",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGION OF THE DAMNED",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "LEADER",
+        "SERGEANT"
+      ],
+      "opciones_armas": [
+        "bolt pistol y blazing blade",
+        "o plasma pistol y chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Blazing blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grasp of Reality",
+          "nombre_es": "Asidero en la realidad",
+          "pa": null,
+          "resumen": "Su Pyromortis sube 1. Al contraatacar puede cambiar de orden antes de actuar.",
+          "inferido": true
+        },
+        {
+          "nombre": "Iron Halo",
+          "nombre_es": "Halo de hierro",
+          "pa": null,
+          "resumen": "Una vez por batalla ignora un daño normal.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Legionnaire Gunner",
+      "nombre_es": "Artillero Legionario",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGION OF THE DAMNED",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "bolt pistol, spectral weapons y una de: meltagun, plasma gun"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Spectral weapons",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [],
+      "inferido": true
+    },
+    {
+      "nombre": "Legionnaire Ancient",
+      "nombre_es": "Ancestral Legionario",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGION OF THE DAMNED",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "ANCIENT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [],
+          "inferido": true
+        },
+        {
+          "nombre": "Spectral weapons",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Vexilla Mortis",
+          "nombre_es": "Vexilla Mortis",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando un Legionario amigo a 6\" se activa o se materializa, su Pyromortis sube 1 hasta el final del punto de inflexión.",
+          "inferido": true
+        },
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaicono",
+          "pa": null,
+          "resumen": "Para el control de marcadores su APL cuenta como 1 más (no cambia su atributo).",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Legionnaire Incinerator",
+      "nombre_es": "Incinerador Legionario",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGION OF THE DAMNED",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "INCINERATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Heavy flamer (standard)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Heavy (Reposition only)",
+            "Saturate",
+            "Torrent 2\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Heavy flamer (deluge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 4\"",
+            "Heavy (Reposition only)",
+            "Saturate",
+            "Seek Light",
+            "Torrent 0\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Spectral weapons",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Burning Vanguard",
+          "nombre_es": "Vanguardia ardiente",
+          "pa": null,
+          "resumen": "Al materializarse ignora Heavy en sus armas durante esa activación.",
+          "inferido": true
+        },
+        {
+          "nombre": "Torrent 0\"",
+          "nombre_es": "Torrente 0\"",
+          "pa": null,
+          "resumen": "Nota de arma: no permite objetivos secundarios, pero cuenta como Torrent para otras reglas.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Spectral Legionnaire",
+      "nombre_es": "Legionario Espectral",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "LEGION OF THE DAMNED",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "SPECTRAL"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [],
+          "inferido": true
+        },
+        {
+          "nombre": "Spectral weapons",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Flaming Vengeance",
+          "nombre_es": "Venganza llameante",
+          "pa": null,
+          "resumen": "Al materializarse elige: tratar el Reposition como un Dash, o subir 1 su Pyromortis hasta el final de la activación.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    }
+  ],
+  "dudas": [
+    "EQUIPO NO CONFIRMADO: no se encontró el PDF oficial de reglas de Legion of the Damned (presentado el 1 de diciembre de 2026). Atributos, perfiles, ardides y equipo vienen de Wahapedia (inferido=true); el artículo oficial solo confirma la estructura de reservas y Pyromortis.",
+    "Costes de los ardides: Wahapedia no los muestra; se anotan 1 PM con inferido=true.",
+    "APL base 2 según Wahapedia, que sube a 3 con Pyromortis 2 (cuadra con el artículo oficial).",
+    "Estado competitivo no confirmado."
+  ],
+  "diferencias_con_app": [
+    "El equipo Legion of the Damned no está en la app (no hay bloque en factionRealRosters.ts ni en factions.ts). Su mecánica de reservas y Pyromortis necesitaría soporte nuevo."
+  ]
+}

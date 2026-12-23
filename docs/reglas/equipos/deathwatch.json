@@ -1,0 +1,862 @@
+{
+  "slug": "deathwatch",
+  "nombre_oficial": "Deathwatch",
+  "nombre_es": "Guardia de la Muerte (Deathwatch)",
+  "competitivo": "classified",
+  "temporada": "Tomb World",
+  "fuentes": [
+    {
+      "documento": "Deathwatch Team Rules",
+      "version": "Errata January '26",
+      "url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_deathwatch-wngg7m6abd-uc8ksrsq97.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "2 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Frag cannon (shell) gana Rending; Suffer Not the Alien pasa a dar Ceaseless/Relentless. Aplicado en esta ficha."
+    },
+    {
+      "documento": "Kill Team: October Update",
+      "version": "28 Oct 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Menciona un ajuste menor a Deathwatch sin detallarlo (habilidades que cuentan activaciones enemigas solo cuentan las completadas)."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3: Deathwatch",
+      "version": "November '26 (según la página)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/deathwatch",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para fijar qué armas y habilidades van en cada ficha (el PDF sale desordenado), peanas, y para cotejar los cambios de diciembre de 2026."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 5,
+    "lider": [
+      "Watch Sergeant"
+    ],
+    "reglas": [
+      "5 operativos elegidos entre: Watch Sergeant, Aegis, Blademaster, Bombard, Breacher, Demolisher, Disruptor, Gunner, Headtaker, Horde-Slayer, Marksman.",
+      "Cada operativo solo puede incluirse una vez.",
+      "Como máximo un operativo GRAVIS (Bombard, Breacher o Horde-Slayer).",
+      "Cada operativo tiene equipo de armas fijo en su ficha (no hay opciones de armas)."
+    ],
+    "limites": [
+      {
+        "operativo": "GRAVIS (Bombard, Breacher, Horde-Slayer combinados)",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Veteran Astartes",
+      "nombre_es": "Astartes veteranos",
+      "resumen": "Cada operativo puede hacer dos Disparar o dos Combatir por activación; el segundo disparo cuesta 1 PA más si usa lanzagranadas auxiliar, cañón frag, incinerador de plasma pesado, bólter pesado Infernus, pistola de plasma o rifle bólter Stalker, y la bomba de fusión siempre cuesta 1 PA más. Puede contraatacar con cualquier orden y, al hacerlo, gana una acción extra gratis de 1 PA distinta de la otra (no Combatir y Disparar en el mismo contraataque)."
+    },
+    {
+      "nombre": "Special Issue Ammunition",
+      "nombre_es": "Munición de emisión especial",
+      "resumen": "Una vez por punto de inflexión, al elegir arma en un Disparar, las armas a distancia del operativo ganan una regla a elegir hasta el final de la acción: Blast 1\" (no si el perfil tiene Torrent), Devastating 1, Lethal 5+, Piercing Crits 1, Saturate (o Rending, ver dudas) o Severe. No vale con granadas explosivas ni bomba de fusión."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Mission Tactics",
+      "nombre_es": "Tácticas de misión",
+      "pc": 1,
+      "resumen": "Elige orden Conceal o Engage: tus armas ganan Balanced contra enemigos con esa orden.",
+      "inferido": true
+    },
+    {
+      "nombre": "The Shield That Slays",
+      "nombre_es": "El escudo que mata",
+      "pc": 1,
+      "resumen": "Tus operativos totalmente en territorio rival reciben 1 daño menos de cada daño normal o crítico de 4 o más.",
+      "inferido": true
+    },
+    {
+      "nombre": "The Long Vigil",
+      "nombre_es": "La larga vigilia",
+      "pc": 1,
+      "resumen": "Cuando disparan a un operativo tuyo totalmente en tu territorio, puedes repetir un dado de defensa.",
+      "inferido": true
+    },
+    {
+      "nombre": "And They Shall Know No Fear",
+      "nombre_es": "Y no conocerán el miedo",
+      "pc": 1,
+      "resumen": "Tus operativos ignoran los cambios de atributos por estar heridos, incluidas sus armas.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Advanced Auspex Scan",
+      "nombre_es": "Escáner auspex avanzado",
+      "pc": 1,
+      "resumen": "Al disparar, las armas a distancia del operativo ganan Saturate y los enemigos no pueden estar ocultos (obscured) hasta el final de la activación o contraataque.",
+      "inferido": true
+    },
+    {
+      "nombre": "Transhuman Physiology",
+      "nombre_es": "Fisiología transhumana",
+      "pc": 1,
+      "resumen": "Cuando disparan a uno de tus operativos, conserva un éxito normal de defensa como crítico.",
+      "inferido": true
+    },
+    {
+      "nombre": "Suffer Not the Alien",
+      "nombre_es": "No toleréis al xenos",
+      "pc": 1,
+      "resumen": "Tras tirar ataque al disparar, combatir o replicar contra un operativo sin IMPERIUM, tus armas ganan Ceaseless; si además no tiene CHAOS, ganan Relentless (cambio de diciembre de 2026; antes repetía cualquier dado contra no-Caos no-Imperio).",
+      "inferido": true
+    },
+    {
+      "nombre": "Auspicator Tracking",
+      "nombre_es": "Rastreo auspicator",
+      "pc": 1,
+      "resumen": "Cuando uno de tus operativos contraataca, antes de sus acciones puede cambiar de orden.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Sanctus-V Bioscryer Cuffs",
+      "nombre_es": "Grilletes biosensores Sanctus-V",
+      "resumen": "Una vez por activación, fuera de control enemigo, elige: recuperar hasta 1D3 heridas, quitar cambios de APL o quitar una ficha de Neutron Fragment, Poison o Terrorchem."
+    },
+    {
+      "nombre": "Ammunition Reserve",
+      "nombre_es": "Reserva de munición",
+      "resumen": "Una vez por batalla, Special Issue Ammunition se puede usar en hasta dos Disparar del mismo punto de inflexión, con reglas distintas."
+    },
+    {
+      "nombre": "Digital Weapons",
+      "nombre_es": "Armas digitales",
+      "resumen": "Una vez por punto de inflexión, al inicio de la tirada de ataque de un Combatir tuyo, inflige 1 daño al enemigo."
+    },
+    {
+      "nombre": "Scrutavore Servo-Thrall",
+      "nombre_es": "Servoesclavo scrutavore",
+      "resumen": "Una vez por punto de inflexión, una acción de misión cuesta 1 PA menos; si hay un enemigo en control se hace una tirada enfrentada después y, si la pierdes, no se puede usar más en la batalla."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Watch Sergeant",
+      "nombre_es": "Sargento de Vigilancia",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "LEADER",
+        "WATCH SERGEANT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Adaptable Armoury",
+          "nombre_es": "Armería adaptable",
+          "pa": null,
+          "resumen": "Puedes elegir una opción de equipo adicional."
+        },
+        {
+          "nombre": "Strategic Command",
+          "nombre_es": "Mando estratégico",
+          "pa": null,
+          "resumen": "Una vez por batalla, si está en la zona de aniquilación, puedes usar un ardid de estrategia y uno de tiroteo de Deathwatch por 0 PM cada uno."
+        }
+      ]
+    },
+    {
+      "nombre": "Aegis",
+      "nombre_es": "Égida",
+      "apl": 3,
+      "mov": 6,
+      "save": 2,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "AEGIS"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Power maul & storm shield",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Shock",
+            "Shield*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Shield*",
+          "nombre_es": "Escudo",
+          "pa": null,
+          "resumen": "Regla de arma: al combatir o replicar con ella, cada bloqueo tuyo puede anular dos éxitos sin resolver en vez de uno."
+        },
+        {
+          "nombre": "Storm Shield",
+          "nombre_es": "Escudo de tormenta",
+          "pa": null,
+          "resumen": "Cuando le disparan, el valor de Piercing del atacante empeora en 1 (Piercing 1 se ignora)."
+        }
+      ]
+    },
+    {
+      "nombre": "Blademaster",
+      "nombre_es": "Maestro de la espada",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "BLADEMASTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Special issue bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Xenophase blade (duel)",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Xenophase blade (phase sweep)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Lethal 5+",
+            "Phase Sweep*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Phase Sweep*",
+          "nombre_es": "Barrido de fase",
+          "pa": null,
+          "resumen": "Regla de arma: tras un Combatir con este perfil, si sigue en pie, hace otro Combatir gratis con el mismo perfil; solo puede combatir así una vez contra cada enemigo en su control por activación o contraataque."
+        },
+        {
+          "nombre": "Adaptive Swordsmanship",
+          "nombre_es": "Esgrima adaptativa",
+          "pa": null,
+          "resumen": "Ignora cambios al Impacto de la hoja xenofase; al combatir o replicar puede resolver un éxito fuera de turno, que debe usarse para bloquear."
+        }
+      ]
+    },
+    {
+      "nombre": "Bombard",
+      "nombre_es": "Bombardero",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "GRAVIS",
+        "BOMBARD"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Frag cannon (shell)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Piercing 1",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Frag cannon (shrapnel)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Breacher",
+      "nombre_es": "Asaltante de brecha",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "GRAVIS",
+        "BREACHER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Auxiliary grenade launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Auxiliary grenade launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Hellstorm bolt rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Melta bomb",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Devastating 3",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Demolisher",
+      "nombre_es": "Demoledor",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "DEMOLISHER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Heavy thunder hammer",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 7,
+          "rules": [
+            "Shock",
+            "Stun"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Brutal Assault",
+          "nombre_es": "Asalto brutal",
+          "pa": null,
+          "resumen": "Al combatir el martillo tiene Brutal; si hizo Charge, además tiene Ceaseless hasta el final de la activación o contraataque."
+        },
+        {
+          "nombre": "Aggressive Force",
+          "nombre_es": "Fuerza agresiva",
+          "pa": null,
+          "resumen": "Al combatir o replicar, cada daño normal o crítico de 3 o más le hace 1 menos (no se suma a The Shield That Slays)."
+        }
+      ]
+    },
+    {
+      "nombre": "Disruptor",
+      "nombre_es": "Disruptor",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "DISRUPTOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Marksman bolt carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Advanced Omni-Scrambler",
+          "nombre_es": "Omniinterferidor avanzado",
+          "pa": null,
+          "resumen": "Gambito estratégico: elige un enemigo visible o a 6\" y tira 1D6; en el tiroteo de ese punto de inflexión no puede activarse ni actuar hasta que el rival haya activado tantos operativos como el resultado o sea su último por activar."
+        },
+        {
+          "nombre": "Auspex Triangulation",
+          "nombre_es": "Triangulación auspex",
+          "pa": null,
+          "resumen": "Advanced Auspex Scan cuesta 0 PM si este operativo no está en control enemigo y ve al objetivo del Disparar (también en disparos posteriores de esa activación que cumplan lo mismo)."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunner",
+      "nombre_es": "Artillero",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "GUNNER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Heavy plasma incinerator (standard)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Heavy plasma incinerator (supercharge)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Headtaker",
+      "nombre_es": "Cazacabezas",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 13,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "HEADTAKER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Special issue bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Combat knives",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grav-chute and Grapnel Launcher",
+          "nombre_es": "Gravicaídas y lanzagarfios",
+          "pa": null,
+          "resumen": "Al trepar, la distancia vertical cuenta como 2\" sea cual sea; al saltar hacia abajo ignora la distancia vertical."
+        },
+        {
+          "nombre": "Clandestine Headtaker",
+          "nombre_es": "Cazacabezas clandestino",
+          "pa": null,
+          "resumen": "Puede cargar con orden Conceal. Si combate contra un enemigo para el que no era visible al inicio de la activación, en su primer golpe resuelve además otro éxito como golpe inmediato."
+        }
+      ]
+    },
+    {
+      "nombre": "Horde-Slayer",
+      "nombre_es": "Matahordas",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 18,
+      "base_mm": 40,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "GRAVIS",
+        "HORDE-SLAYER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Infernus heavy bolter (flame)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Infernus heavy bolter (focused bolt)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Infernus heavy bolter (sweeping bolt)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing Crits 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Marksman",
+      "nombre_es": "Tirador",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "DEATHWATCH",
+        "IMPERIUM",
+        "ADEPTUS ASTARTES",
+        "MARKSMAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Stalker bolt rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Stalker bolt rifle (heavy)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Lethal 5+",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Vigilant Marksman",
+          "nombre_es": "Tirador vigilante",
+          "pa": null,
+          "resumen": "Puede hacer Guard en cualquier zona de aniquilación. Con reglas de espacios cerrados, una vez por punto de inflexión, tras un Disparar gratis en guardia puede volver a ponerse en Guard gratis, pero entonces no puede contraatacar ese punto de inflexión."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Special Issue Ammunition: la página de reglas del PDF de enero de 2026 imprime 'Piercing Crits 1' y 'Saturate' como opciones 4 y 5, pero el registro de cambios dice que pasan a ser 'Piercing Crits 1' y 'Rending'. Wahapedia (versión November '26) muestra Saturate. Se deja Saturate como texto impreso; confirmar con el PDF más reciente o la app oficial.",
+    "No se encontró en el buscador un PDF de reglas de Deathwatch posterior a enero de 2026 (la página de descargas carga los PDF dinámicamente). Los cambios de diciembre de 2026 se tomaron del artículo oficial y cuadran con Wahapedia.",
+    "El ajuste de octubre de 2026 a Deathwatch no está detallado; probablemente afecta a Advanced Omni-Scrambler (cuenta activaciones enemigas: solo las completadas).",
+    "Costes de los ardides: el texto extraído no los imprime; se anotan 1 PM con inferido=true.",
+    "Selección: ni el PDF ni Wahapedia dicen explícitamente que el Watch Sergeant sea obligatorio; es el único con LEADER. Confirmar.",
+    "El PDF sale muy desordenado; el reparto de armas y habilidades por ficha se fijó con Wahapedia (las cifras coinciden con el PDF).",
+    "Estado competitivo (Classified/Declassified) no confirmado."
+  ],
+  "diferencias_con_app": [
+    "Faltan 6 de los 11 operativos: Blademaster, Breacher, Demolisher, Headtaker, Horde-Slayer y Marksman. La app trae 5 (Sargento, Égida, Bombardero, Disruptor y 'Tirador').",
+    "El 'Veterano Tirador' de la app (incinerador de plasma pesado) es en realidad el Gunner oficial; el Marksman oficial (rifle bólter Stalker) no existe en la app. Riesgo de confusión de nombres.",
+    "Ardides inventados: 'Doctrina de vigilancia', 'Munición especial' (como ardid), 'Deber inquebrantable', 'Solo en la muerte termina el deber' y 'Hermandad de la Larga Vigilia' no existen. Faltan Mission Tactics, The Shield That Slays, The Long Vigil, And They Shall Know No Fear, Transhuman Physiology, Suffer Not the Alien y Auspicator Tracking. Solo 'Lecturas de Auspex avanzadas' corresponde (Advanced Auspex Scan), y su texto en la app habla de 'perder cobertura' en vez de dar Saturate.",
+    "Reglas de facción: falta Special Issue Ammunition como regla de facción (una vez por punto de inflexión, 6 opciones) y Veteran Astartes (doble acción, +1 PA en el segundo disparo con ciertas armas, contraataque con acción extra). La app usa en su lugar resúmenes de habilidades de operativos.",
+    "Falta el equipo de facción (Sanctus-V Bioscryer Cuffs, Ammunition Reserve, Digital Weapons, Scrutavore Servo-Thrall).",
+    "Perfiles de los 5 operativos presentes coinciden con la fuente (el Bombardero ya tiene Rending en el proyectil, como en diciembre de 2026). La app pone peana 32 mm al Sargento y 40 mm al Bombardero, igual que Wahapedia.",
+    "teamRerolls.ts: deathwatch ataque='any' (cuadraba con el antiguo Suffer Not the Alien, que repetía cualquier dado); con el cambio de diciembre de 2026 da Ceaseless o Relentless, así que 'any' solo vale contra operativos sin CHAOS ni IMPERIUM y contra Caos debería ser Ceaseless (un mismo resultado). Defensa=1 cuadra con The Long Vigil."
+  ]
+}

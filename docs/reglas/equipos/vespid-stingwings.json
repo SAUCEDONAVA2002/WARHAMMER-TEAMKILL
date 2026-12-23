@@ -1,0 +1,553 @@
+{
+  "slug": "vespid-stingwings",
+  "nombre_oficial": "Vespid Stingwings",
+  "nombre_es": "Alas Aguijón Vespid",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Vespid Stingwings Online Rules",
+      "version": "Errata June '26",
+      "url": "https://assets.warhammer-community.com/eng_17-06_kill_team_team_rules_vespid_stingwings_online_rules-ivlsu9qyii-6ecf1h69ml.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Vespid Stingwings Online Rules",
+      "version": "Rules Commentary November '25",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kt_vespid_stingwings_online_rules-i3ca6b0kmu-bwtpd4ssui.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior; usada para fichas completas"
+    },
+    {
+      "documento": "Kill Team: October Update",
+      "version": "28-10-2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Breach permitido en Tomb World y aclaraciones menores"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 — Vespid Stingwings",
+      "version": "página indica October 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/vespid-stingwings",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Communion Helm ampliado y exención de Breach; peanas"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Strain Leader"
+    ],
+    "reglas": [
+      "1 Strain Leader (líder), 1 Oversight Drone y 9 operativos entre Longsting, Shadestrain, Skyblast, Swarmguard y Warrior.",
+      "Todos únicos salvo Warrior.",
+      "Arquetipos: Reconocimiento y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Longsting / Shadestrain / Skyblast / Swarmguard",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Neutron Charge",
+      "nombre_es": "Carga de Neutrones",
+      "resumen": "Las armas con 'neutron' en el nombre ganan Piercing 1 hasta fin del punto de inflexión cuando el operativo se mueve o usa FLY."
+    },
+    {
+      "nombre": "Communion",
+      "nombre_es": "Comunión",
+      "resumen": "En el paso de Preparación pierdes los puntos sobrantes y ganas 1D3 (+1 si tu Oversight Drone está en la killzone). Se gasta 1 punto para: disparar a un objetivo que no sea el enemigo más cercano a 8\" (para Blast/Torrent solo el primero); acabar una Carga fuera del alcance de control del enemigo más cercano (no el Drone, errata jun-26); hacer Pick Up Marker o acciones de misión (no Operate Hatch ni Breach); y repetir un dado de ataque al disparar (solo 1 punto). El Drone no está sujeto a Comunión."
+    },
+    {
+      "nombre": "Fly",
+      "nombre_es": "Volar",
+      "resumen": "En acciones de movimiento se retira y se coloca dentro de su Mov en horizontal (3\" si es Dash), respetando muros y escotillas en interiores; no puede acabar en alcance de control enemigo salvo al Cargar."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Hardened Exoskeleton",
+      "nombre_es": "Exoesqueleto Endurecido",
+      "pc": 1,
+      "resumen": "Al combatir o responder, el daño normal de 4 o más les inflige 1 menos (no al Drone)."
+    },
+    {
+      "nombre": "Aerial Agility",
+      "nombre_es": "Agilidad Aérea",
+      "pc": 1,
+      "resumen": "Si disparan a un propio que contraataca o que se movió/colocó, tira 1D6 por cada dado de daño normal: con 5+ ignóralo (una vez por secuencia)."
+    },
+    {
+      "nombre": "Airborne Predators",
+      "nombre_es": "Depredadores Aéreos",
+      "pc": 1,
+      "resumen": "Cuando un propio se mueve o usa FLY, sus armas ganan Balanced hasta el final de la activación."
+    },
+    {
+      "nombre": "Sting",
+      "nombre_es": "Aguijón",
+      "pc": 1,
+      "resumen": "Las garras (claws) ganan +1 a impactar, Lethal 5+ y Shock."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Ocelli",
+      "nombre_es": "Ocelos",
+      "pc": 1,
+      "resumen": "Al disparar tras usar FLY, cuenta como en Vantage con 3\" más de altura (no cuenta para la distancia de Comunión)."
+    },
+    {
+      "nombre": "Darting Flight",
+      "nombre_es": "Vuelo Raudo",
+      "pc": 1,
+      "resumen": "En una Reposición mueve o colócate 1D3\" extra (FLY); no puede disparar ni combatir el resto del punto de inflexión."
+    },
+    {
+      "nombre": "Neutron Overload",
+      "nombre_es": "Sobrecarga de Neutrones",
+      "pc": 1,
+      "resumen": "Con un crítico de arma neutron tras moverse o usar FLY, 1D3 de daño extra si el objetivo está a 4\"."
+    },
+    {
+      "nombre": "Vicious Venom",
+      "nombre_es": "Veneno Feroz",
+      "pc": 1,
+      "resumen": "Con un crítico al combatir (no el Drone), 1D3 de daño extra."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Neurostimulant",
+      "nombre_es": "Neuroestimulante",
+      "resumen": "Tira dos D3 para la Comunión y quédate con uno."
+    },
+    {
+      "nombre": "Convergence Stimulant",
+      "nombre_es": "Estimulante de Convergencia",
+      "resumen": "Una vez por punto de inflexión, haz Pick Up Marker o una acción de misión sin gastar punto de Comunión."
+    },
+    {
+      "nombre": "Accelerant Stimulant",
+      "nombre_es": "Estimulante Acelerante",
+      "resumen": "Carga o Dash con +1\"; con FLY se coloca 1\" más lejos (no el Drone)."
+    },
+    {
+      "nombre": "Aggression Stimulant",
+      "nombre_es": "Estimulante de Agresión",
+      "resumen": "Las armas cuerpo a cuerpo ganan Ceaseless al combatir (no el Drone)."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Strain Leader",
+      "nombre_es": "Líder de Cepa",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 28,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "STRAIN",
+        "LEADER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Neutron blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Communion Helm",
+          "nombre_es": "Yelmo de Comunión",
+          "pa": null,
+          "resumen": "Una vez por activación, gasta 1 punto de Comunión gratis. Según Wahapedia (posterior a jun-26), alternativamente puede gastar 1 punto para que un propio a 3\" haga gratis una acción de misión de 1 PA (que aún paga su propio punto).",
+          "inferido": true
+        },
+        {
+          "nombre": "Commune",
+          "nombre_es": "Comulgar",
+          "pa": null,
+          "resumen": "Al seleccionar el equipo eliges un ardid de estrategia Vespid; cuesta 0 PC mientras este operativo esté en la killzone y fuera de alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Oversight Drone",
+      "nombre_es": "Dron de Supervisión",
+      "apl": 2,
+      "mov": 8,
+      "save": 2,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "OVERSIGHT",
+        "DRONE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Evasive Drone",
+          "nombre_es": "Dron Evasivo",
+          "pa": null,
+          "resumen": "Solo puede hacer Aerial Guidance, Cargar, Dash, Fall Back, Combatir y Reposición; cuenta 1 APL menos para controlar marcadores; en Ocultación y cobertura no puede ser objetivo salvo a 2\"; los enemigos ignoran Piercing al dispararle."
+        },
+        {
+          "nombre": "Aerial Guidance",
+          "nombre_es": "Guía Aérea",
+          "pa": 1,
+          "resumen": "APOYO: hasta su próxima activación, los Vespid a 6\" que disparen a un enemigo visible para el Drone ganan Lethal 5+ y Saturate. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Longsting",
+      "nombre_es": "Aguijón Largo",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "LONGSTING"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Neutron rail rifle (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Devastating 2",
+            "Neutron Fragment*"
+          ]
+        },
+        {
+          "nombre": "Neutron rail rifle (aimed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Devastating 2",
+            "Heavy (Dash only)",
+            "Lethal 5+",
+            "Neutron Fragment*"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Neutron Fragment*",
+          "nombre_es": "Fragmento de Neutrones",
+          "pa": null,
+          "resumen": "Regla de arma: si el objetivo sobrevive y resolviste algún dado, gana un token; al activarse sufre 1D3 por cada token (tiradas separadas)."
+        }
+      ]
+    },
+    {
+      "nombre": "Shadestrain",
+      "nombre_es": "Cepa Sombría",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "SHADESTRAIN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Neutron sting",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Devastating 2"
+          ]
+        },
+        {
+          "nombre": "Neutron grenade",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Blast 2\"",
+            "Devastating 2",
+            "Limited 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Ghost Rig",
+          "nombre_es": "Equipo Fantasma",
+          "pa": null,
+          "resumen": "En Ocultación, solo puede ser objetivo de tiradores a 6\" (no aplica como objetivo secundario)."
+        },
+        {
+          "nombre": "Camouflaged",
+          "nombre_es": "Camuflado",
+          "pa": null,
+          "resumen": "Los enemigos ignoran Piercing al dispararle y sus salvaciones por cobertura cuentan como críticas (no como objetivo secundario)."
+        }
+      ]
+    },
+    {
+      "nombre": "Skyblast",
+      "nombre_es": "Estallido Celeste",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "SKYBLAST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Neutron grenade launcher",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Blast 2\"",
+            "Devastating 2",
+            "Neutron Bombardment*"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Neutron Bombardment*",
+          "nombre_es": "Bombardeo de Neutrones",
+          "pa": null,
+          "resumen": "Regla de arma: coloca un marcador de Lluvia de Neutrones en el alcance de control del objetivo principal; una vez por activación enemiga, quien entre a 2\" de uno sufre 1D3 (no acumulable)."
+        }
+      ]
+    },
+    {
+      "nombre": "Swarmguard",
+      "nombre_es": "Guardia del Enjambre",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "SWARMGUARD"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Flamer (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Flamer (skytorch)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Saturate",
+            "Torrent 0\"",
+            "Skytorch*"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Skytorch*",
+          "nombre_es": "Antorcha Celeste",
+          "pa": null,
+          "resumen": "Regla de arma: solo en Skytorch Assault; sin objetivo principal, dispara a cada operativo de la zona de antorcha (salvo los totalmente bajo terreno Vantage), sin cobertura ni oscurecimiento, del más lejano al más cercano."
+        },
+        {
+          "nombre": "Skytorch Assault",
+          "nombre_es": "Asalto de Antorcha Celeste",
+          "pa": 2,
+          "resumen": "Reposición gratis con FLY y +2\", luego Disparo gratis solo con el perfil skytorch. No en Ocultación ni en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Warrior",
+      "nombre_es": "Guerrero",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "VESPID STINGWING",
+        "T'AU EMPIRE",
+        "WARRIOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Neutron blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Warrior Instincts",
+          "nombre_es": "Instinto Guerrero",
+          "pa": null,
+          "resumen": "Si no gasta puntos de Comunión en la secuencia de disparo, su neutron blaster gana Accurate 1."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides no visible en el texto extraído; se asume 1 PC.",
+    "Communion Helm: el PDF de jun-26 solo da el gasto gratis; la segunda opción viene de Wahapedia (versión posterior, oct-26) sin PDF oficial localizado.",
+    "La exención de Breach en Comunión viene del artículo oficial de octubre 2026 (Tomb World) y de Wahapedia; redacción exacta no localizada en PDF.",
+    "La actualización de octubre 2026 menciona 'aclaraciones menores' no detalladas.",
+    "Peanas: 28 mm (Drone 25 mm) impresas sin etiqueta y confirmadas con Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "teamSize 10 en la app; oficialmente 11 (Strain Leader + Drone + 9).",
+    "Faltan Longsting y Skyblast (con sus reglas Neutron Fragment y Neutron Bombardment).",
+    "Reglas de facción inventadas ('Vuelo Insectoide', 'Comunión del Bien Supremo' que mejora la puntería); faltan Neutron Charge, Communion (restricciones de objetivo/carga/misión con puntos) y Fly real.",
+    "Ardides inventados (Enjambre en picado, Exoesqueleto quitinoso, Sobrecarga de neutrones con otro efecto, Vuelo evasivo); faltan los 8 oficiales.",
+    "Habilidades inventadas (Descenso incendiario, Camuflaje aéreo, Enlace de supervisión T'au, Alas membranosas); faltan Commune, Evasive Drone, Aerial Guidance, Skytorch Assault, Ghost Rig, Camouflaged y Warrior Instincts.",
+    "Perfiles de armas de los operativos presentes coinciden con el oficial."
+  ]
+}

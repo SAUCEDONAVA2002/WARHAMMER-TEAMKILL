@@ -1,11 +1,12 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Search, X } from "lucide-react";
+import { Check, Search, Star, X } from "lucide-react";
+import { favoritesFirst, loadFavorites, toggleFavorite } from "../../lib/favoriteFactions";
 import type { FactionData } from "../../types/game";
 import { HudChip, IconButton } from "../hud";
 import { leadPortrait, normalizeSearch } from "./entryData";
 import { FactionEmblem, FitText, Portrait, StepTitle } from "./pieces";
 
-type Allegiance = FactionData["allegiance"] | "all";
+type Allegiance = FactionData["allegiance"] | "all" | "favorites";
 
 const STAGGERED_CARDS = 8;
 
@@ -13,18 +14,31 @@ const FactionCard = memo(function FactionCard({
   faction,
   selected,
   index,
+  favorite,
+  onToggleFavorite,
   onSelect,
 }: {
   faction: FactionData;
   selected: boolean;
   index: number;
+  favorite: boolean;
+  onToggleFavorite: (id: string) => void;
   onSelect: (id: string) => void;
 }) {
   return (
     <li
-      className={index < STAGGERED_CARDS ? "en-enter" : "en-lazy"}
+      className={`relative ${index < STAGGERED_CARDS ? "en-enter" : "en-lazy"}`}
       style={{ ["--i" as string]: index + 1 }}
     >
+      <button
+        type="button"
+        aria-label={favorite ? `Quitar ${faction.name} de favoritas` : `Marcar ${faction.name} como favorita`}
+        aria-pressed={favorite}
+        onClick={() => onToggleFavorite(faction.id)}
+        className="hud-press absolute right-1 top-1 z-10 flex h-11 w-11 items-center justify-center text-[var(--amber)]"
+      >
+        <Star aria-hidden="true" className="h-6 w-6" fill={favorite ? "currentColor" : "none"} />
+      </button>
       <button
         type="button"
         data-faction={faction.id}
@@ -64,6 +78,7 @@ export function FactionStep({ factions, factionId, onSelect }: FactionStepProps)
   const [allegiance, setAllegiance] = useState<Allegiance>("all");
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
+  const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const gridRef = useRef<HTMLUListElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -74,9 +89,9 @@ export function FactionStep({ factions, factionId, onSelect }: FactionStepProps)
   }, [factions]);
 
   const needle = normalizeSearch(query.trim());
-  const matches = factions.filter(
+  const matches = favoritesFirst(factions, favorites).filter(
     (f) =>
-      (allegiance === "all" || f.allegiance === allegiance) &&
+      (allegiance === "all" || (allegiance === "favorites" ? favorites.includes(f.id) : f.allegiance === allegiance)) &&
       normalizeSearch(`${f.name} ${f.englishName} ${f.allegiance}`).includes(needle),
   );
 
@@ -128,6 +143,9 @@ export function FactionStep({ factions, factionId, onSelect }: FactionStepProps)
               <HudChip selected={allegiance === "all"} onClick={() => setAllegiance("all")}>
                 Todas <span className="tabular-nums">{factions.length}</span>
               </HudChip>
+              <HudChip selected={allegiance === "favorites"} onClick={() => setAllegiance("favorites")}>
+                ★ Favoritas <span className="tabular-nums">{favorites.length}</span>
+              </HudChip>
               {allegiances.map(([name, count]) => (
                 <HudChip key={name} selected={allegiance === name} onClick={() => setAllegiance(name)}>
                   {name} <span className="tabular-nums">{count}</span>
@@ -159,7 +177,7 @@ export function FactionStep({ factions, factionId, onSelect }: FactionStepProps)
       ) : (
         <ul ref={gridRef} className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {matches.map((f, index) => (
-            <FactionCard key={f.id} faction={f} index={index} selected={f.id === factionId} onSelect={onSelect} />
+            <FactionCard key={f.id} faction={f} index={index} selected={f.id === factionId} favorite={favorites.includes(f.id)} onToggleFavorite={(id) => setFavorites(toggleFavorite(id, favorites))} onSelect={onSelect} />
           ))}
         </ul>
       )}

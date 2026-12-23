@@ -26,6 +26,7 @@ import type { ClashAgentsInfo } from "./components/VsHyperFrames";
 import { FACTIONS, FACTION_MAP } from "./data/factions";
 import { backend, BackendError, type ConnectionState, type RulesStatusPayload } from "./lib/backend";
 import { diceModeEntry } from "./lib/diceMode";
+import { gameModeEntry } from "./lib/gameModes";
 import type { BroadcastFxEvent, MatchHistoryRecord, RoomSnapshot, RulesVersionRecord } from "./types/game";
 import "./styles/entry.css";
 
@@ -232,9 +233,10 @@ export function App() {
 
   const createRoom = (input: CreateRoomInput) =>
     run(async () => {
-      const { squad: _squad, physicalDice, ...room } = input;
+      const { squad: _squad, physicalDice, gameMode, ...room } = input;
       const res = await backend.createRoom({ ...room, turnTimerSeconds: 0, operatives: pickOperatives(input) });
       enterRoom(res.snapshot, res.playerId);
+      setSnapshot(await backend.logAction(res.snapshot.room.code, gameModeEntry(res.playerId, gameMode)));
       if (physicalDice) setSnapshot(await backend.logAction(res.snapshot.room.code, diceModeEntry(res.playerId, true)));
     }, "No se pudo crear la sala.");
 

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Star } from "lucide-react";
 import type { FactionData } from "../../types/game";
 import { FactionEmblem, Figure } from "./Figure";
 import { getLeadMiniature } from "./miniatures";
@@ -7,10 +8,12 @@ import { Highlight } from "./text";
 interface FactionGridProps {
   factions: FactionData[];
   tokens: string[];
+  favorites?: string[];
+  onToggleFavorite?: (factionId: string) => void;
   onSelect: (factionId: string, from: DOMRect) => void;
 }
 
-export function FactionGrid({ factions, tokens, onSelect }: FactionGridProps) {
+export function FactionGrid({ factions, tokens, favorites = [], onToggleFavorite, onSelect }: FactionGridProps) {
   return (
     <ul className="lib-grid grid grid-cols-2 gap-2.5 @min-[36rem]:grid-cols-3 @min-[52rem]:grid-cols-4 @min-[66rem]:grid-cols-5">
       {factions.map((faction, index) => (
@@ -33,6 +36,14 @@ export function FactionGrid({ factions, tokens, onSelect }: FactionGridProps) {
                 <p className="font-sheet text-xs font-bold uppercase text-[var(--amber)]">Ficha táctica</p>
               )}
             </div>
+            {onToggleFavorite ? (
+              <button type="button" aria-pressed={favorites.includes(faction.id)}
+                aria-label={favorites.includes(faction.id) ? `Quitar ${faction.name} de favoritas` : `Marcar ${faction.name} como favorita`}
+                onClick={() => onToggleFavorite(faction.id)}
+                className="hud-press absolute right-1 top-1 z-10 flex h-11 w-11 items-center justify-center text-[var(--amber)]">
+                <Star aria-hidden="true" className="h-6 w-6" fill={favorites.includes(faction.id) ? "currentColor" : "none"} />
+              </button>
+            ) : null}
             <button
               type="button"
               className="lib-hit"

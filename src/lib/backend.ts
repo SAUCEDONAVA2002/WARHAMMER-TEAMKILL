@@ -49,6 +49,7 @@ import {
 } from "./combatStages";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
 import { isMapRecord } from "./mapGenerator";
+import { captureVpAlreadyScored, deriveGameMode, deriveObjectives, isCaptureScored, scoreCapture } from "./gameModes";
 
 export type ConnectionState = "connected" | "reconnecting" | "disconnected";
 
@@ -986,6 +987,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     pendingRes,
     mapRes,
     diceRes,
+    modeRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1044,6 +1046,14 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .not("payload->physicalDice", "is", null)
       .order("created_at", { ascending: false })
       .limit(1),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomRow.id)
+      .eq("kind", "system")
+      .or("payload->gameMode.not.is.null,payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null")
+      .order("created_at", { ascending: false })
+      .limit(120),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1098,6 +1108,8 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     rulesVersion,
     map: isMapRecord(map) ? map : null,
     physicalDice: diceRes.data[0]?.payload.physicalDice === true,
+    gameMode: deriveGameMode((modeRes.data ?? []).map(mapActionLogRow)),
+    objectives: deriveObjectives((modeRes.data ?? []).map(mapActionLogRow)),
   };
 }
 
@@ -2145,6 +2157,30 @@ export async function advanceRound(
 
   const before = await fetchSnapshot(code);
   const sb = getSupabaseClient();
+  if (
+    before.gameMode && before.gameMode !== "deathmatch" && before.room.round >= 2 &&
+    !isCaptureScored(before.logs, before.room.round)
+  ) {
+    const { data: modeLogs } = await sb.from("action_logs").select("*")
+      .eq("room_id", before.room.id).eq("kind", "system")
+      .or("payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null")
+      .order("created_at", { ascending: false }).limit(120);
+    const logs = (modeLogs ?? []).map(mapActionLogRow);
+    if (!isCaptureScored(logs, before.room.round)) {
+      const active = before.players.filter((p) => !p.isSpectator);
+      const awards = scoreCapture(deriveObjectives(logs), active.map((p) => p.id), captureVpAlreadyScored(logs));
+      for (const [playerId, vp] of Object.entries(awards)) {
+        const player = active.find((p) => p.id === playerId);
+        if (player) await sb.from("players").update({ victory_points: clamp(player.victoryPoints + vp, 0, 99) }).eq("id", playerId);
+      }
+      await sb.from("action_logs").insert({
+        room_id: before.room.id, player_id: actorPlayerId, operative_id: null,
+        round: before.room.round, kind: "system",
+        summary: `Captura ronda ${before.room.round}: ${Object.entries(awards).map(([id, vp]) => `${active.find((p) => p.id === id)?.displayName ?? ""} +${vp} PV`).join(", ") || "sin PV"}.`,
+        payload: { captureScoredRound: before.room.round, captureAwards: awards },
+      });
+    }
+  }
   const { data, error } = await sb.rpc("advance_turning_point", {
     p_room_id: before.room.id,
     p_actor_player_id: actorPlayerId,
@@ -2757,6 +2793,39 @@ export function subscribeRoom(
   };
 }
 
+export interface AccountState { email: string | null; isAnonymous: boolean; userId: string | null; }
+
+export async function getAccountState(): Promise<AccountState> {
+  if (!isSupabaseConfigured()) return { email: null, isAnonymous: true, userId: null };
+  const { data } = await getSupabaseClient().auth.getSession();
+  const user = data.session?.user;
+  return { email: user?.email ?? null, isAnonymous: !user?.email, userId: user?.id ?? null };
+}
+
+export async function signUpWithEmail(email: string, password: string): Promise<AccountState> {
+  const sb = getSupabaseClient();
+  const { data: sessionRes } = await sb.auth.getSession();
+  // Si ya juega como anónimo, se vincula la cuenta para no perder sus salas.
+  if (sessionRes.session?.user && !sessionRes.session.user.email) {
+    const { error } = await sb.auth.updateUser({ email, password });
+    if (error) throw new BackendError(error.message, "AUTH_ERROR", 401);
+  } else {
+    const { error } = await sb.auth.signUp({ email, password });
+    if (error) throw new BackendError(error.message, "AUTH_ERROR", 401);
+  }
+  return getAccountState();
+}
+
+export async function signInWithEmail(email: string, password: string): Promise<AccountState> {
+  const { error } = await getSupabaseClient().auth.signInWithPassword({ email, password });
+  if (error) throw new BackendError(error.message, "AUTH_ERROR", 401);
+  return getAccountState();
+}
+
+export async function signOutAccount(): Promise<void> {
+  await getSupabaseClient().auth.signOut();
+}
+
 export const backend = {
   isSupabaseConfigured,
   getCurrentUserId,
@@ -2785,4 +2854,8 @@ export const backend = {
   reviewRulesChange,
   revertRulesVersion,
   subscribeRoom,
+  getAccountState,
+  signUpWithEmail,
+  signInWithEmail,
+  signOutAccount,
 } as const;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { RoomMapRecord } from "../../types/game";
-import type { GeneratedMap, MapBalance } from "../../lib/mapGenerator";
+import { evaluateMap, generateMap, type GeneratedMap, type MapBalance } from "../../lib/mapGenerator";
 
 export interface MeasuredMap {
   map: GeneratedMap;
@@ -41,15 +41,23 @@ export function useGeneratedMap(record: RoomMapRecord | null): MapSearch {
       setReady({ key, value: known });
       return;
     }
-    const worker = new Worker(new URL("./mapWorker.ts", import.meta.url), { type: "module" });
-    worker.onmessage = ({ data }: MessageEvent<MeasuredMap>) => {
-      remember(key, data);
-      setReady({ key, value: data });
-      worker.terminate();
+    let done = false;
+    const finish = (value: MeasuredMap) => { if (!done) { done = true; remember(key, value); setReady({ key, value }); } };
+    const fallback = () => {
+      // Quien no es host no tiene el mapa en caché: si el worker no responde
+      // en su teléfono, se genera aquí mismo en vez de dejar la hoja en blanco.
+      try { const map = generateMap(record); finish({ map, balance: evaluateMap(map) }); }
+      catch { if (!done) setFailedKey(key); }
     };
-    worker.onerror = () => setFailedKey(key);
-    worker.postMessage(record);
-    return () => worker.terminate();
+    let worker: Worker | null = null;
+    try {
+      worker = new Worker(new URL("./mapWorker.ts", import.meta.url), { type: "module" });
+      worker.onmessage = ({ data }: MessageEvent<MeasuredMap>) => { finish(data); worker?.terminate(); };
+      worker.onerror = fallback;
+      worker.postMessage(record);
+    } catch { fallback(); }
+    const timer = window.setTimeout(() => { if (!done) { worker?.terminate(); fallback(); } }, 8000);
+    return () => { window.clearTimeout(timer); worker?.terminate(); };
     // La clave resume el registro; el objeto cambia de identidad con cada snapshot.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);

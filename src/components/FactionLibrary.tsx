@@ -9,6 +9,7 @@ import { FactionGrid } from "./library/FactionGrid";
 import { scrollParent } from "./library/motion";
 import { SearchHeader } from "./library/SearchHeader";
 import { matchesAll, queryTokens } from "./library/text";
+import { favoritesFirst, loadFavorites, toggleFavorite } from "../lib/favoriteFactions";
 import "../styles/library.css";
 
 export interface FactionLibraryProps {
@@ -19,9 +20,9 @@ export interface FactionLibraryProps {
   onSelectFaction?: (factionId: string) => void;
 }
 
-type AllegianceFilter = "Todas" | "Imperium" | "Caos" | "Xenos";
+type AllegianceFilter = "Todas" | "Favoritas" | "Imperium" | "Caos" | "Xenos";
 
-const ALLEGIANCES: AllegianceFilter[] = ["Todas", "Imperium", "Caos", "Xenos"];
+const ALLEGIANCES: AllegianceFilter[] = ["Todas", "Favoritas", "Imperium", "Caos", "Xenos"];
 
 export function FactionLibrary({
   factions = FACTIONS,
@@ -34,6 +35,7 @@ export function FactionLibrary({
   const [searchOpen, setSearchOpen] = useState(false);
   const [allegiance, setAllegiance] = useState<AllegianceFilter>("Todas");
   const [onlyFull, setOnlyFull] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>(loadFavorites);
 
   const [selectedFactionId, setSelectedFactionId] = useState<string | null>(initialFactionId);
   const [detailTab, setDetailTab] = useState<DetailTab>("operatives");
@@ -95,13 +97,13 @@ export function FactionLibrary({
       ),
     [factions, tokens, onlyFull],
   );
-  const filtered = allegiance === "Todas" ? searched : searched.filter((f) => f.allegiance === allegiance);
+  const filtered = favoritesFirst(allegiance === "Todas" ? searched : allegiance === "Favoritas" ? searched.filter((f) => favorites.includes(f.id)) : searched.filter((f) => f.allegiance === allegiance), favorites);
   const chips = useMemo(
     () =>
       ALLEGIANCES.map((id) => ({
         id,
         label: id,
-        count: id === "Todas" ? searched.length : searched.filter((f) => f.allegiance === id).length,
+        count: id === "Todas" ? searched.length : id === "Favoritas" ? searched.filter((f) => favorites.includes(f.id)).length : searched.filter((f) => f.allegiance === id).length,
       })),
     [searched],
   );
@@ -184,7 +186,7 @@ export function FactionLibrary({
             </div>
           ) : (
             <div key={allegiance} className={returned ? "lib-from-left" : ""}>
-              <FactionGrid factions={filtered} tokens={tokens} onSelect={openFaction} />
+              <FactionGrid factions={filtered} tokens={tokens} favorites={favorites} onToggleFavorite={(id) => setFavorites(toggleFavorite(id, favorites))} onSelect={openFaction} />
             </div>
           )}
         </div>

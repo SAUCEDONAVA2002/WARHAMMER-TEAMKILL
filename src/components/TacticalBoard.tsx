@@ -29,6 +29,7 @@ import { CombatTab } from "./board/CombatTab";
 import { ConfirmSheet, type ConfirmKind } from "./board/ConfirmSheet";
 import { EndScreen } from "./board/EndScreen";
 import { MoreTab } from "./board/MoreTab";
+import { ObjectivesSheet } from "./board/ObjectivesSheet";
 import { OrderSheet } from "./board/OrderSheet";
 import { PloySheet } from "./board/PloySheet";
 import { RoomInvite } from "./board/RoomInvite";
@@ -87,6 +88,7 @@ export function TacticalBoard({
   const [orderFor, setOrderFor] = useState<string | null>(null);
   const [scoreOpen, setScoreOpen] = useState(false);
   const [ploysOpen, setPloysOpen] = useState(false);
+  const [objectivesOpen, setObjectivesOpen] = useState(false);
   const [confirm, setConfirm] = useState<ConfirmKind | null>(null);
   const [resultHidden, setResultHidden] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundOn);
@@ -255,6 +257,15 @@ export function TacticalBoard({
             onOpenPloys={() => setPloysOpen(true)}
             onEndRound={requestEndRound}
           />
+          {(snapshot.gameMode ?? "deathmatch") !== "deathmatch" ? (
+            <div className="flex items-center gap-1.5 overflow-x-auto px-2 pb-1.5">
+              <HudChip onClick={() => setObjectivesOpen(true)}>Objetivos</HudChip>
+              {(snapshot.objectives ?? []).map((o) => {
+                const owner = snapshot.players.find((p) => p.id === o.playerId);
+                return <span key={o.objective} className="shrink-0 border border-[var(--border)] px-2 py-1 text-sm font-bold" style={owner ? { borderColor: owner.colorHex, color: owner.colorHex } : undefined}>{o.objective}</span>;
+              })}
+            </div>
+          ) : null}
           <div className="pointer-events-none absolute inset-x-0 top-full mx-auto flex max-w-2xl flex-col gap-1.5 p-2">
             {connectionState !== "connected" ? (
               <Toast tone="info">
@@ -428,6 +439,7 @@ export function TacticalBoard({
             }
           }}
         />
+        <ObjectivesSheet open={objectivesOpen} onClose={() => setObjectivesOpen(false)} snapshot={snapshot} currentPlayerId={currentPlayerId} onSnapshotChange={onSnapshotChange} />
         <PloySheet open={ploysOpen} ploys={viewFaction?.ploys ?? []} board={board} onClose={() => setPloysOpen(false)} />
         <ConfirmSheet
           kind={confirm}

@@ -2,7 +2,10 @@ import { lazy, useState } from "react";
 import { Check, ChevronRight, Eye, History, LogOut, Map as MapIcon, Play, Share2, BookOpen } from "lucide-react";
 import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
 import { BottomSheet, HudButton, IconButton } from "../hud";
-import { FORMAT_LABEL, MODE_LABEL, VP_LABEL, type EntryError } from "./entryData";
+import { FORMAT_LABEL, GAME_MODE_LABEL, MODE_LABEL, VP_LABEL, type EntryError } from "./entryData";
+import { GAME_MODES, gameModeEntry, gameModeLabel } from "../../lib/gameModes";
+import { backend } from "../../lib/backend";
+import { HudChip } from "../hud";
 import { getActivePlayers } from "./initiativeState";
 import { InvitePanel, useInvite } from "./InvitePanel";
 import { LeaveSheet } from "./LeaveSheet";
@@ -135,6 +138,26 @@ export function WaitingRoom({
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 px-4 pb-4 pt-3 md:grid md:grid-cols-[minmax(280px,340px)_1fr] md:content-start md:items-start md:gap-6 landscape:max-md:grid landscape:max-md:grid-cols-[minmax(260px,1fr)_1.4fr] landscape:max-md:items-start">
         <div className="flex flex-col gap-3">
           <InvitePanel code={room.code} invite={invite} />
+          <section aria-label="Modo de partida" className="en-card hud-cut-sm flex-col! gap-2 px-3.5 py-3">
+            <p className="font-sheet text-lg font-bold uppercase leading-tight">Modo: {gameModeLabel(snapshot.gameMode ?? "deathmatch")}</p>
+            <p className="text-sm leading-snug text-[var(--dim)]">{GAME_MODES.find((m) => m.id === (snapshot.gameMode ?? "deathmatch"))?.rules}</p>
+            {(snapshot.gameMode ?? "deathmatch") !== "deathmatch" ? (
+              <p className="flex flex-wrap gap-1.5">{(snapshot.objectives ?? []).map((o) => {
+                const owner = players.find((p) => p.id === o.playerId);
+                return <span key={o.objective} className="border border-[var(--border)] px-2 py-1 text-sm font-bold" style={owner ? { borderColor: owner.colorHex, color: owner.colorHex } : undefined}>{o.objective}{owner ? ` · ${owner.displayName}` : ""}</span>;
+              })}</p>
+            ) : null}
+            {me?.isHost ? (
+              <div className="flex flex-wrap gap-1.5">
+                {GAME_MODES.map((m) => (
+                  <HudChip key={m.id} selected={(snapshot.gameMode ?? "deathmatch") === m.id}
+                    onClick={() => void backend.logAction(room.code, gameModeEntry(currentPlayerId, m.id)).then(onSnapshotChange)}>
+                    {GAME_MODE_LABEL[m.id]}
+                  </HudChip>
+                ))}
+              </div>
+            ) : null}
+          </section>
           <button
             type="button"
             onClick={() => setSheet("map")}

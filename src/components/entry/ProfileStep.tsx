@@ -14,6 +14,7 @@ import {
   TEAM_COLORS,
   VP_LABEL,
   DICE_LABEL,
+  GAME_MODE_LABEL,
   type MatchSettings,
 } from "./entryData";
 import { FitText, Portrait, StepTitle, TeamDie } from "./pieces";
@@ -105,6 +106,16 @@ function MatchSettingsSheet({
           options={[
             { id: "detailed", title: "Por operación", desc: "Crítica, táctica, bajas y principal" },
             { id: "simple", title: "Simples", desc: "Un contador que sube y baja" },
+          ]}
+        />
+        <ChoiceGroup
+          legend="Modo de partida"
+          value={settings.gameMode}
+          onChange={(gameMode) => onChange({ ...settings, gameMode })}
+          options={[
+            { id: "deathmatch", title: GAME_MODE_LABEL.deathmatch, desc: "Sin objetivos, PV por bajas" },
+            { id: "dominio", title: GAME_MODE_LABEL.dominio, desc: "Objetivos 1-6, PV al final de la ronda" },
+            { id: "toma-objetivo", title: GAME_MODE_LABEL["toma-objetivo"], desc: "Tomar objetivo (1 PA), queda asegurado" },
           ]}
         />
         <ChoiceGroup
@@ -388,7 +399,7 @@ export function ProfileStep({
               index={5}
               icon={<SlidersHorizontal aria-hidden="true" className="h-6 w-6" />}
               title={FORMAT_LABEL[settings.teamFormat]}
-              value={`${MODE_LABEL[settings.mode]}, ${VP_LABEL[settings.vpMode]}${settings.physicalDice ? ", dados físicos" : ""}`}
+              value={`${GAME_MODE_LABEL[settings.gameMode]}, ${MODE_LABEL[settings.mode]}, ${VP_LABEL[settings.vpMode]}${settings.physicalDice ? ", dados físicos" : ""}`}
               onClick={() => setSheet("settings")}
             />
           ) : null}

@@ -1,5 +1,6 @@
 import type { Squad } from "../../data/rosterLimits";
 import type { FactionData, RoomMode, TeamFormat } from "../../types/game";
+import type { GameModeId } from "../../lib/gameModes";
 
 export interface PlayerProfileInput {
   displayName: string;
@@ -13,6 +14,7 @@ export interface MatchSettings {
   teamFormat: TeamFormat;
   vpMode: "simple" | "detailed";
   physicalDice: boolean;
+  gameMode: GameModeId;
 }
 
 export interface CreateRoomInput extends PlayerProfileInput, MatchSettings {
@@ -67,6 +69,12 @@ export const MODE_LABEL: Record<RoomMode, string> = {
 export const VP_LABEL: Record<MatchSettings["vpMode"], string> = {
   detailed: "PV por operación",
   simple: "PV simples",
+};
+
+export const GAME_MODE_LABEL: Record<GameModeId, string> = {
+  deathmatch: "Deathmatch",
+  dominio: "Dominio",
+  "toma-objetivo": "Toma de objetivo",
 };
 
 export const DICE_LABEL = { app: "Dados en la app", physical: "Dados físicos" } as const;

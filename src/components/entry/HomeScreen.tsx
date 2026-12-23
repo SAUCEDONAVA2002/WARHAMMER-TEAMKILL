@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { BookOpen, Dices, History, Plus, QrCode, type LucideIcon } from "lucide-react";
+import { BookOpen, Dices, History, Plus, QrCode, UserRound, type LucideIcon } from "lucide-react";
+import { AccountSheet } from "./AccountSheet";
 import type { FactionData } from "../../types/game";
 import { HudButton } from "../hud";
 import { leadPortrait } from "./entryData";
@@ -33,11 +34,13 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const own = factions.find((f) => f.id === lastFactionId) ?? factions[0];
   const [rival] = useState(() => pickRival(factions, own?.id ?? ""));
+  const [accountOpen, setAccountOpen] = useState(false);
 
   const shortcuts: Array<{ label: string; icon: LucideIcon; run?: () => void }> = [
     { label: "Biblioteca", icon: BookOpen, run: onOpenLibrary },
     { label: "Historial", icon: History, run: onOpenHistory },
     { label: "Probar dados", icon: Dices, run: onPreviewDice },
+    { label: "Perfil", icon: UserRound, run: () => setAccountOpen(true) },
   ];
 
   return (
@@ -95,7 +98,7 @@ export function HomeScreen({
             Unirme con código
           </HudButton>
         </div>
-        <nav aria-label="Consulta" className="mx-auto grid w-full max-w-3xl grid-cols-3 gap-1">
+        <nav aria-label="Consulta" className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-1">
           {shortcuts.map(({ label, icon: Icon, run }) =>
             run ? (
               <button
@@ -117,6 +120,7 @@ export function HomeScreen({
           </p>
         ) : null}
       </div>
+          <AccountSheet open={accountOpen} onClose={() => setAccountOpen(false)} factions={factions} />
     </main>
   );
 }

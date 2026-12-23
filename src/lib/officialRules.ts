@@ -65,3 +65,18 @@ export class OnceUse {
 }
 /** Muerte manual +1PV: house rule de Emil, no oficial general (Kill Op va por grados). */
 export const MANUAL_KILL_VP_HOUSE_RULE = 1;
+/** Actualización oficial diciembre 2026 (Core/Approved Ops/Universal Equipment):
+ * - Dominate: 2 tokens si el incapacitado tiene Heridas 13+ (antes 12).
+ * - Volkus Stronghold: vent roto y huecos del piso superior = terreno Bloqueante;
+ *   no se dispara a través al otro piso. Base no sobre piezas del borde Vantage.
+ * - Granada aturdidora: prueba falla con 3+, o 2+ si es objetivo válido del lanzador.
+ * - Incapacitado con acción gratis antes de retirarse: máx 1 (excl. Place Marker),
+ *   su jugador decide el orden de sus reglas.
+ * - Cambio de stats durante acción: aplica al terminar; reglas de arma, inmediato.
+ * - Precedencia: 5. jugador del agente activo, 6. jugador con iniciativa.
+ * - Marcador cargado: misma distancia que el agente que lo lleva.
+ * - Bloqueante interpuesto solo si la línea lo cruza antes de la base objetivo. */
+export const DOMINATE_TWO_TOKEN_WOUNDS = 13;
+export const stunTestFailsOn = (validTarget: boolean) => validTarget ? 2 : 3;
+export const VOLKUS_STRONGHOLD_GAPS_BLOCKING = true;
+export const MAX_FREE_ACTIONS_WHEN_INCAPACITATED = 1;

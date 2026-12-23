@@ -1,5 +1,5 @@
 # Cotejo oficial y plan (2026-12-22)
-Fuentes: Lite Rules, Core Rules Update Log y Universal Equipment (Warhammer Community).
+Fuentes: Lite Rules, Core Rules Update Log dic-2026, Approved Ops y Universal Equipment (Warhammer Community, 2026-12-02).
 ## Correcciones a la nota de Emil
 - Defensa D6=6 NO bloquea 2: bloquea 1 normal o 1 crítico. Inverso: 2 normales bloquean 1 crítico (solo disparo).
 - Ardid de tiroteo NO va siempre antes de dados: cada uno en su momento (muchos tras tirar).
@@ -20,3 +20,11 @@ Tiempo real Supabase, salas, heridas, VP/PM, dados, ardides como datos, LPA, cob
 3. Gating acciones (Oculto no dispara/carga salvo Silenciosa; ocultar acciones que el agente no tenga; destrabar/En guardia con estado; animación reacción).
 4. Mapa con orientación, cobertura/paredes/puertas y terreno; peanas faltantes por facción; armas/minis seleccionables por operador.
 5. Muerte manual +1PV house rule idempotente al incapacitar.
+
+## Errata diciembre 2026 aplicada
+- Dominate: 2 tokens con Heridas 13+ (antes 12).
+- Volkus: huecos/vent del Stronghold = Bloqueante, sin disparar entre pisos.
+- Granada aturdidora: falla 3+, 2+ si objetivo válido.
+- Incapacitado: máx 1 acción gratis antes de retirarse; su jugador ordena sus reglas.
+- Stats cambiadas en acción aplican al terminar; reglas de arma inmediato.
+- Precedencia 5 activo / 6 iniciativa. Marcador cargado = distancia del portador.

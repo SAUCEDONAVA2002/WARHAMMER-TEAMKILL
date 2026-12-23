@@ -400,7 +400,48 @@ function PlanExplorer({ measured, seats, isBusy, options, actions }: PlanExplore
           )}
         </div>
       </div>
+      <TerrainPiecesGallery />
     </div>
+  );
+}
+
+const TERRAIN_PIECES: Array<{ letter: string; name: string }> = [
+  { letter: "A", name: "Fortaleza" },
+  { letter: "B", name: "Fortaleza" },
+  { letter: "C", name: "Ruina grande" },
+  { letter: "D", name: "Ruina grande" },
+  { letter: "E", name: "Ruina pequeña" },
+  { letter: "F", name: "Ruina pequeña" },
+  { letter: "G", name: "Escombro pesado" },
+  { letter: "H", name: "Escombro pesado" },
+  { letter: "I", name: "Escombro ligero" },
+  { letter: "J", name: "Escombro ligero" },
+  { letter: "K", name: "Escombro ligero" },
+  { letter: "L", name: "Plataforma" },
+  { letter: "M", name: "Plataforma pequeña" },
+  { letter: "N", name: "Cajas" },
+];
+
+function TerrainPiecesGallery() {
+  return (
+    <section aria-label="Piezas de terreno" className="mt-4">
+      <h3 className="font-sheet mb-2 text-lg font-bold uppercase leading-tight">Piezas</h3>
+      <ul className="grid grid-cols-3 gap-2 min-[390px]:grid-cols-4 md:grid-cols-7">
+        {TERRAIN_PIECES.map((piece) => (
+          <li key={piece.letter} className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+            <img
+              src={`/terrain-pieces/${piece.letter.toLowerCase()}.jpg`}
+              alt={`Pieza ${piece.letter}: ${piece.name}`}
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <p className="px-1.5 py-1 text-[13px] font-bold leading-tight">
+              {piece.letter} · {piece.name}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

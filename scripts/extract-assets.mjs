@@ -10,6 +10,8 @@ const DEATHWATCH_OUT = path.join(ROOT, "public", "deathwatch");
 const RECORTADOS_SRC = path.join(ROOT, "personajes-recortados");
 const OPERATIVES_OUT = path.join(ROOT, "public", "operatives");
 const MANIFEST_OUT = path.join(ROOT, "src", "data", "factionImagesManifest.ts");
+const TERRAIN_SRC = path.join(ROOT, "terrain-pieces");
+const TERRAIN_OUT = path.join(ROOT, "public", "terrain-pieces");
 
 function ensureDir(dirPath) {
   if (!existsSync(dirPath)) {
@@ -111,6 +113,17 @@ function main() {
       "/deathwatch/tirador.jpg",
     ];
     manifest["deathwatch"] = [...dwPortraits, ...(manifest["deathwatch"] ?? [])];
+  }
+
+  ensureDir(TERRAIN_OUT);
+  if (existsSync(TERRAIN_SRC)) {
+    for (const file of readdirSync(TERRAIN_SRC).filter((name) => name.endsWith(".jpg.b64")).sort()) {
+      if (decodeBase64File(path.join(TERRAIN_SRC, file), path.join(TERRAIN_OUT, file.slice(0, -4)))) {
+        decodedCount += 1;
+      } else {
+        skippedCount += 1;
+      }
+    }
   }
 
   ensureDir(path.dirname(MANIFEST_OUT));

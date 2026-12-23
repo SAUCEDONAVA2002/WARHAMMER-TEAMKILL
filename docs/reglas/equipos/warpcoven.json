@@ -1,0 +1,906 @@
+{
+  "slug": "warpcoven",
+  "nombre_oficial": "Warpcoven",
+  "nombre_es": "Aquelarre Disforme",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Warpcoven Team Rules",
+      "version": "Errata November '26 (archivo eng_02-12_kill_team_team_rules_warpcoven, publicado 2 dic 2026)",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_warpcoven-i14kodeunw-u2jzvy7oef.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Warpcoven Team Rules (versiones previas para cotejar erratas)",
+      "version": "Errata April '26, January '26 y October '25",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_warpcoven-dlvflmyfdc-tqfq81iy7v.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team Rules Update – December 2026 (artículo)",
+      "version": "2 dic 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 – Warpcoven",
+      "version": "tabla de versiones: November '26 (actualizado dic 2026)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/warpcoven",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 5,
+    "lider": [],
+    "reglas": [
+      "Se eligen 5 selecciones de la lista; al menos un SORCERER es obligatorio. Desde la errata de oct 2025 no hay requisito de LEADER ni límite de dos GUNNER.",
+      "Salvo los WARRIOR (Rubric Marine Warrior y Tzaangor Warrior), cada operativo solo puede incluirse una vez.",
+      "Cada Tzaangor (Champion, Horn Bearer, Icon Bearer, Warrior) cuenta como media selección: dos Tzaangor ocupan una selección.",
+      "Máximo una warpflame pistol y máximo un soulreaper cannon en todo el equipo.",
+      "Cada Sorcerer lleva force stave, sus armas PSYCHIC de ficha y una de: inferno bolt pistol, prosperine khopesh o warpflame pistol."
+    ],
+    "limites": [
+      {
+        "operativo": "Sorcerer of Destiny",
+        "max": 1
+      },
+      {
+        "operativo": "Sorcerer of Tempyrion",
+        "max": 1
+      },
+      {
+        "operativo": "Sorcerer of Warpfire",
+        "max": 1
+      },
+      {
+        "operativo": "Rubric Marine Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Rubric Marine Icon Bearer",
+        "max": 1
+      },
+      {
+        "operativo": "Tzaangor Champion",
+        "max": 1
+      },
+      {
+        "operativo": "Tzaangor Horn Bearer",
+        "max": 1
+      },
+      {
+        "operativo": "Tzaangor Icon Bearer",
+        "max": 1
+      },
+      {
+        "operativo": "Warpflame pistol (arma)",
+        "max": 1
+      },
+      {
+        "operativo": "Soulreaper cannon (arma)",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Boons of Tzeentch",
+      "nombre_es": "Dones de Tzeentch",
+      "resumen": "Al empezar la batalla cada SORCERER elige un don distinto (ninguno se repite): Incorporeal Sight (sus armas a distancia ganan Saturate y el objetivo no puede estar oculto/obscured), Time-Walk (+1\" de movimiento), Echoes from the Warp (al contraactuar puede cambiar antes su orden y además hacer una acción gratuita de 1 PA distinta de la otra; errata nov 2026), Warp Swell (+1 al daño normal de sus armas cuerpo a cuerpo), Mutant Appendage (los enemigos a distancia de control no le impiden recoger marcador ni acciones de misión; una vez por activación las hace por 1 PA menos), Immaterial Flight (una vez por punto de inflexión puede VOLAR al cargar o reposicionarse), Twist of Fate (armas PSYCHIC a distancia ganan Piercing Crits 1), Astral Bombardment (una arma PSYCHIC a distancia gana Devastating 1; el doombolt gana 2\" Devastating 2; firestorm/mindburn eligen al disparar entre Seek Light o Devastating 1) y Master of the Immaterium (+3\" a las distancias de sus acciones PSYCHIC; en Temporal Flux solo al primer efecto)."
+    },
+    {
+      "nombre": "Astartes",
+      "nombre_es": "Astartes",
+      "resumen": "Los HERETIC ASTARTES pueden hacer dos acciones de Disparar o dos de Combatir por activación; si ambas son disparos con soulreaper cannon o warpflamer, la segunda cuesta 1 PA más. No se puede usar la misma arma PSYCHIC a distancia dos veces en una activación. Los HERETIC ASTARTES del Warpcoven pueden contraactuar sin importar su orden. Errata nov 2026 (publicada en dic 2026): un SORCERER que contraactúa hace una acción adicional gratuita de 1 PA (dos acciones distintas, sin mezclar Combatir y Disparar)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Aetherial Warding",
+      "nombre_es": "Protección etérea",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas con Piercing 1 que disparan contra operativos WARPCOVEN amigos pasan a tener Piercing Crits 1 en su lugar."
+    },
+    {
+      "nombre": "Savage Herd",
+      "nombre_es": "Manada salvaje",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas cuerpo a cuerpo de los Tzaangor amigos ganan Accurate 1; además ganan Severe si combaten con apoyo de otro operativo WARPCOVEN o visibles y a 6\" o menos de un SORCERER amigo."
+    },
+    {
+      "nombre": "Fate Itself Is My Weapon",
+      "nombre_es": "El destino es mi arma",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tiras 2D6 y los reservas durante el punto de inflexión; una vez por secuencia puedes sustituir un dado de ataque o defensa propio por uno reservado antes de repeticiones. El dado sustituto no se cambia ni repite y se descarta al terminar la secuencia."
+    },
+    {
+      "nombre": "Brotherhood of Sorcerers",
+      "nombre_es": "Hermandad de hechiceros",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas PSYCHIC de los SORCERER amigos ganan Balanced; si hay otro SORCERER amigo a 9\" o menos, ganan Ceaseless en su lugar (texto de la errata de enero 2026)."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "All Is Dust",
+      "nombre_es": "Todo es polvo",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un dado de ataque fuera a infligir daño normal a un RUBRIC MARINE amigo, inflige solo 1 de daño."
+    },
+    {
+      "nombre": "Mutant Herd",
+      "nombre_es": "Rebaño mutante",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al activar un Tzaangor amigo, otro Tzaangor amigo preparado, visible y a 2\" o menos se activa a la vez; alternáis sus acciones en el orden que quieras."
+    },
+    {
+      "nombre": "Capricious Plan",
+      "nombre_es": "Plan caprichoso",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al final de la activación de un SORCERER amigo, hace un Dash gratuito (aunque tenga restricción) y/o cambias su orden."
+    },
+    {
+      "nombre": "Psychic Cabal",
+      "nombre_es": "Cábala psíquica",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al activar un SORCERER amigo, toma prestada una acción única PSYCHIC o un arma PSYCHIC a distancia de otro SORCERER visible a 9\" o menos hasta el final de su activación; el prestador no puede usar esa arma en este punto de inflexión y no se prestan armas ya usadas."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Ensorcelled Rounds",
+      "nombre_es": "Munición hechizada",
+      "resumen": "Inferno boltguns, inferno bolt pistols y autopistols amigos ganan Devastating 1."
+    },
+    {
+      "nombre": "Sorcerous Scrolls",
+      "nombre_es": "Pergaminos hechiceros",
+      "resumen": "Una vez por batalla, al activar o contraactuar un SORCERER, cambia su don de Tzeentch por otro que no tenga ya otro amigo. (Errata nov 2026: se quitó la cláusula especial de Echoes from the Warp elegido así al contraactuar.)"
+    },
+    {
+      "nombre": "Daemonmaw Weapons",
+      "nombre_es": "Armas fauces demoníacas",
+      "resumen": "Las armas cuerpo a cuerpo de los RUBRIC MARINE amigos ganan +1 de Ataques y Accurate 1 al responder (retaliate)."
+    },
+    {
+      "nombre": "Arcane Robes",
+      "nombre_es": "Túnicas arcanas",
+      "resumen": "Una vez por punto de inflexión por cada SORCERER, un dado que le infligiría daño crítico le inflige daño normal."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Sorcerer of Destiny",
+      "nombre_es": "Hechicero del Destino",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "PSYKER",
+        "SORCERER",
+        "DESTINY"
+      ],
+      "opciones_armas": [
+        "doombolt y force stave",
+        "y una de: inferno bolt pistol, prosperine khopesh, warpflame pistol"
+      ],
+      "armas": [
+        {
+          "nombre": "Doombolt",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 2,
+          "rules": [
+            "Psychic",
+            "Devastating 2",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Inferno bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Warpflame pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Piercing 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Force stave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Psychic",
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Prosperine khopesh",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Protected by Fate",
+          "nombre_es": "Protegido por el destino",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: un operativo WARPCOVEN amigo visible puede repetir dados de defensa cuando le disparan, hasta la próxima activación de este Sorcerer, que quede incapacitado o repita la acción. No dentro de control enemigo."
+        },
+        {
+          "nombre": "Ravage Destiny",
+          "nombre_es": "Arrasar el destino",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: un enemigo visible a 9\" debe repetir los 6 en sus dados de ataque (disparar, combatir, responder) y cuenta con 1 APL menos para controlar marcadores, con la misma duración. No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Sorcerer of Tempyrion",
+      "nombre_es": "Hechicero de Tempyrion",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "PSYKER",
+        "SORCERER",
+        "TEMPYRION"
+      ],
+      "opciones_armas": [
+        "fluxblast y force stave",
+        "y una de: inferno bolt pistol, prosperine khopesh, warpflame pistol"
+      ],
+      "armas": [
+        {
+          "nombre": "Fluxblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Psychic",
+            "Blast 2\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Inferno bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Warpflame pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Piercing 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Force stave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Psychic",
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Prosperine khopesh",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Reconstitution Ritual",
+          "nombre_es": "Ritual de reconstitución",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: un operativo WARPCOVEN amigo visible a 6\" recupera hasta 2D3 heridas. Solo una vez por punto de inflexión entre todos los amigos y no dentro de control enemigo."
+        },
+        {
+          "nombre": "Temporal Flux",
+          "nombre_es": "Flujo temporal",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: coloca tu marcador de flujo temporal junto a un amigo visible a 6\"; al final de la siguiente activación de ese amigo, si sigue a 6\" del marcador, se retira y se vuelve a colocar junto al marcador. No dentro de control enemigo ni con el marcador ya en la zona."
+        }
+      ]
+    },
+    {
+      "nombre": "Sorcerer of Warpfire",
+      "nombre_es": "Hechicero del Fuego Disforme",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "PSYKER",
+        "SORCERER",
+        "WARPFIRE"
+      ],
+      "opciones_armas": [
+        "firestorm, mindburn y force stave",
+        "y una de: inferno bolt pistol, prosperine khopesh, warpflame pistol"
+      ],
+      "armas": [
+        {
+          "nombre": "Firestorm",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Psychic",
+            "Saturate",
+            "Seek Light",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Mindburn",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 1,
+          "dmg_crit": 1,
+          "rules": [
+            "Psychic",
+            "Lethal 5+",
+            "Saturate",
+            "Seek Light",
+            "Mindburn*"
+          ]
+        },
+        {
+          "nombre": "Inferno bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Warpflame pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Piercing 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Force stave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Psychic",
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Prosperine khopesh",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Mindburn*",
+          "nombre_es": "Quemamentes (regla de arma)",
+          "pa": null,
+          "resumen": "Si un crítico de esta arma inflige daño, el objetivo recibe una ficha de Mindburn: mientras la tenga, empeora en 1 el Impacto de sus armas."
+        },
+        {
+          "nombre": "Alight",
+          "nombre_es": "Prender",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: un enemigo visible recibe tu ficha Alight hasta la próxima activación de este Sorcerer; los WARPCOVEN amigos que le disparen, combatan o respondan ganan Ceaseless. No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Rubric Marine Gunner",
+      "nombre_es": "Marine Rúbrica Artillero",
+      "apl": 3,
+      "mov": 5,
+      "save": 2,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "RUBRIC MARINE",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "una de: warpflamer, soulreaper cannon",
+        "y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Soulreaper cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Soulreaper cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Warpflamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Piercing 1",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sorcerous Automata",
+          "nombre_es": "Autómata hechicero",
+          "pa": null,
+          "resumen": "Al activarse, resta 1 a su APL durante esa activación salvo que haya un SORCERER amigo a 9\" o menos."
+        }
+      ]
+    },
+    {
+      "nombre": "Rubric Marine Icon Bearer",
+      "nombre_es": "Marine Rúbrica Portaicono",
+      "apl": 3,
+      "mov": 5,
+      "save": 2,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "RUBRIC MARINE",
+        "ICON BEARER"
+      ],
+      "opciones_armas": [
+        "inferno boltgun y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Inferno boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sorcerous Automata",
+          "nombre_es": "Autómata hechicero",
+          "pa": null,
+          "resumen": "Como el Gunner: -1 APL en la activación si no hay SORCERER amigo a 9\"."
+        },
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaicono",
+          "pa": null,
+          "resumen": "Para controlar marcadores cuenta con 1 APL más (acumulable; no cambia su atributo)."
+        }
+      ]
+    },
+    {
+      "nombre": "Rubric Marine Warrior",
+      "nombre_es": "Marine Rúbrica Guerrero",
+      "apl": 3,
+      "mov": 5,
+      "save": 2,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "RUBRIC MARINE",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "inferno boltgun y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Inferno boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sorcerous Automata",
+          "nombre_es": "Autómata hechicero",
+          "pa": null,
+          "resumen": "Como el Gunner: -1 APL en la activación si no hay SORCERER amigo a 9\"."
+        },
+        {
+          "nombre": "Slow and Purposeful",
+          "nombre_es": "Lento y decidido",
+          "pa": null,
+          "resumen": "Si no ha hecho Charge ni Reposition en esta activación (o está contraactuando), sus armas a distancia ganan Ceaseless."
+        }
+      ]
+    },
+    {
+      "nombre": "Tzaangor Champion",
+      "nombre_es": "Campeón Tzaangor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "TZAANGOR",
+        "CHAMPION"
+      ],
+      "opciones_armas": [
+        "una de: greataxe, greatblade"
+      ],
+      "armas": [
+        {
+          "nombre": "Greataxe",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Greatblade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Savage Brutality",
+          "nombre_es": "Brutalidad salvaje",
+          "pa": null,
+          "resumen": "La primera vez que combate en cada activación, si sigue en pie, puede hacer al momento una acción de Combatir gratuita (incluso contra otro enemigo), ignorando restricciones de acción."
+        }
+      ]
+    },
+    {
+      "nombre": "Tzaangor Horn Bearer",
+      "nombre_es": "Tzaangor Portacuerno",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "TZAANGOR",
+        "HORN BEARER"
+      ],
+      "opciones_armas": [
+        "dagger"
+      ],
+      "armas": [
+        {
+          "nombre": "Dagger",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Brayhorn",
+          "nombre_es": "Cuerno bramador",
+          "pa": 0,
+          "resumen": "Hasta el paso de preparación de la siguiente fase de estrategia, los TZAANGOR amigos ganan +1\" de movimiento. No dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Tzaangor Icon Bearer",
+      "nombre_es": "Tzaangor Portaicono",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "TZAANGOR",
+        "ICON BEARER"
+      ],
+      "opciones_armas": [
+        "dagger"
+      ],
+      "armas": [
+        {
+          "nombre": "Dagger",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Herd Banner",
+          "nombre_es": "Estandarte de la manada",
+          "pa": null,
+          "resumen": "Si un dado inflige 3 o más de daño normal a un TZAANGOR amigo visible y a 3\" de este operativo, resta 1 a ese daño."
+        },
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaicono",
+          "pa": null,
+          "resumen": "Para controlar marcadores cuenta con 1 APL más."
+        }
+      ]
+    },
+    {
+      "nombre": "Tzaangor Warrior",
+      "nombre_es": "Guerrero Tzaangor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WARPCOVEN",
+        "CHAOS",
+        "TZAANGOR",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "una de: tzaangor blades; tzaangor blade & shield; autopistol y chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Tzaangor blade & shield",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Shield*"
+          ]
+        },
+        {
+          "nombre": "Tzaangor blades",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Balanced"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Shield*",
+          "nombre_es": "Escudo (regla de arma)",
+          "pa": null,
+          "resumen": "Con esta arma el operativo tiene Salvación 4+ y, al combatir o responder con ella, cada bloqueo puede anular dos éxitos sin resolver en vez de uno."
+        },
+        {
+          "nombre": "Relic Hunters",
+          "nombre_es": "Cazadores de reliquias",
+          "pa": null,
+          "resumen": "Una vez por batalla, un TZAANGOR WARRIOR amigo en territorio rival puede recoger/colocar marcador o hacer una acción de misión por 1 PA menos."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Versión usada: PDF oficial publicado el 2 dic 2026 (Errata November '26). Se cotejaron también las erratas de abril 2026 (Rubric Marines a Salv 2+), enero 2026 (khopesh 5 ataques sin Balanced; Brotherhood con opción Ceaseless) y octubre 2025.",
+    "Los costes en PM de los ardides no salen en el texto extraído del PDF (son iconos); se pone 1 PM por ser el coste estándar de la edición, marcado como inferido.",
+    "Doombolt 4/2 (daño normal 4, crítico 2) es lo que dice la errata oficial aunque parezca invertido; Devastating 2 compensa los críticos.",
+    "Peana 32 mm tomada de Wahapedia (el PDF no la imprime).",
+    "El texto del PDF sale desordenado por columnas; la asignación de armas y habilidades por operativo se confirmó con una segunda lectura y con Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "La app junta los tres Sorcerers en un solo 'Hechicero' con todas las armas psíquicas; oficialmente son tres operativos distintos (Destiny, Tempyrion, Warpfire), cada uno con sus armas y acciones únicas (Protected by Fate, Ravage Destiny, Reconstitution Ritual, Temporal Flux, Alight).",
+    "Falta el Tzaangor Horn Bearer (acción Brayhorn) en la app.",
+    "Reglas de facción inventadas: la app tiene 'Hechicería de Tzeentch' y 'Todo es Polvo' (+1 a la salvación); oficialmente son Boons of Tzeentch (9 dones) y Astartes (doble Disparar/Combatir, contraactuar sin importar orden, y desde dic 2026 contraactuar de 2 acciones del Sorcerer). All Is Dust es un ardid de tiroteo, no una regla.",
+    "Los 4 ardides de la app (Bendición del Arquitecto, Salva infernal, Reflejo temporal, Furia Tzaangor) no existen; los oficiales son Aetherial Warding, Savage Herd, Fate Itself Is My Weapon, Brotherhood of Sorcerers (estrategia) y All Is Dust, Mutant Herd, Capricious Plan, Psychic Cabal (tiroteo). La app solo tiene 4 ardides y ninguno de equipo de facción.",
+    "Rubric Marines en la app con Salvación 3+; oficial desde abril 2026: 2+ (el texto de habilidad de la app menciona 2+ pero el atributo dice 3).",
+    "La app da al Hechicero salvación invulnerable 5+ inexistente en la ficha oficial; y las habilidades de los Rubric/Tzaangor son inventadas (p. ej. el Icon Bearer no amplía acciones psíquicas; el Tzaangor Warrior tiene Relic Hunters, el Icon Bearer Tzaangor tiene Herd Banner, el Champion Savage Brutality).",
+    "Nombres de reglas de arma en español en la app ('Ráfaga' para Torrent, 'Buscar ligera', 'Área'): conviene usar las cadenas canónicas en inglés."
+  ]
+}

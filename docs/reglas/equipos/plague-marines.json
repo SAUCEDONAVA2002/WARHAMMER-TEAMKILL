@@ -1,0 +1,577 @@
+{
+  "slug": "plague-marines",
+  "nombre_oficial": "Plague Marines",
+  "nombre_es": "Marines de Plaga",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Plague Marines Team Rules",
+      "version": "Errata April '26",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_plague_marines-liggy6zl51-fa8nryqey9.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Añade la bolt pistol a Heavy Gunner y Fighter."
+    },
+    {
+      "documento": "Plague Marines Team Rules (versión anterior)",
+      "version": "Errata January '26",
+      "url": "https://assets.warhammer-community.com/eng_28-01_kt_teamrules_plague_marines-yldp8quqtd-6rufhbcor4.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Cambió Poison Vents y Virulent Poison (dos opciones)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "2 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Sin cambios para Plague Marines."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3: Plague Marines",
+      "version": "página consultada dic 2026 (dice actualizada oct 2026)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/plague-marines",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Confirma perfiles, peanas de 32 mm y que el Heavy Gunner solo lleva plague spewer."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 6,
+    "lider": [
+      "Plague Marine Champion"
+    ],
+    "reglas": [
+      "1 Plague Marine Champion y 5 operativos más entre: Bombardier, Fighter, Heavy Gunner, Icon Bearer, Malignant Plaguecaster, Warrior.",
+      "Cada operativo solo una vez (no hay repetibles). Armas fijas por ficha.",
+      "Arquetipos para misiones: Security y Seek & Destroy."
+    ],
+    "limites": [
+      {
+        "operativo": "cada operativo",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Astartes",
+      "nombre_es": "Astartes",
+      "resumen": "Cada operativo puede hacer dos Disparar o dos Combatir por activación; si dispara dos veces, al menos una con bolt pistol, boltgun o arma PSYCHIC. Puede contraatacar con cualquier orden."
+    },
+    {
+      "nombre": "Poison",
+      "nombre_es": "Veneno",
+      "resumen": "Cuando un arma con Poison inflige daño, el objetivo (salvo Marines de Plaga amigos) gana una de tus fichas de Veneno si no la tenía. Un operativo con tu ficha sufre 1 de daño al activarse."
+    },
+    {
+      "nombre": "Disgustingly Resilient",
+      "nombre_es": "Asquerosamente resistente",
+      "resumen": "Cada vez que un dado de ataque inflige 3 o más de daño a un Marine de Plaga amigo, tira 1D6: con 4+ ese daño se reduce en 1."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Cloud of Flies",
+      "nombre_es": "Nube de moscas",
+      "pc": 1,
+      "resumen": "Coloca tu marcador: los Marines de Plaga cerca de él están ocultos (obscured) frente a disparos desde lejos. Se retira en el siguiente paso de preparación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Nurglings",
+      "nombre_es": "Nurglings",
+      "pc": 1,
+      "resumen": "Un enemigo cercano a tus Marines de Plaga, o con tu ficha de Veneno algo más lejos, resta 1 a su APL hasta el final de su siguiente activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Contagion",
+      "nombre_es": "Contagio",
+      "pc": 1,
+      "resumen": "Un enemigo con tu ficha de Veneno o cerca de tus Marines de Plaga (o del Icon Bearer) resta 2\" a su Mov y empeora en 1 su Impacto (0 PM con Icon of Contagion).",
+      "inferido": true
+    },
+    {
+      "nombre": "Lumbering Death",
+      "nombre_es": "Muerte pesada",
+      "pc": 1,
+      "resumen": "Tus operativos que no se movieron más de 3\" en la activación ganan Ceaseless al disparar o combatir, y también al replicar.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Sickening Resilience",
+      "nombre_es": "Resistencia enfermiza",
+      "pc": 1,
+      "resumen": "Cuando un dado inflige daño a un Marine de Plaga, Disgustingly Resilient reduce 1 sin tirar (mínimo 2 de daño) hasta el final de esa activación o contraataque.",
+      "inferido": true
+    },
+    {
+      "nombre": "Curse of Rot",
+      "nombre_es": "Maldición de la putrefacción",
+      "pc": 1,
+      "resumen": "Cuando un enemigo cercano tira ataque o defensa, cada 3 que saque le inflige 1 de daño y ese dado no cuenta como éxito.",
+      "inferido": true
+    },
+    {
+      "nombre": "Virulent Poison",
+      "nombre_es": "Veneno virulento",
+      "pc": 1,
+      "resumen": "Elige: un enemigo a 3\" o visible a 7\" gana tu ficha de Veneno; o tira 2D6 y con 7+ un enemigo a 7\" la gana (errata de enero de 2026).",
+      "inferido": true
+    },
+    {
+      "nombre": "Poisonous Demise",
+      "nombre_es": "Muerte venenosa",
+      "pc": 1,
+      "resumen": "Cuando un Marine de Plaga queda incapacitado, antes de retirarlo, los enemigos a 3\" o menos ganan tu ficha de Veneno o, si ya la tenían, sufren 1 de daño.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Plague Rounds",
+      "nombre_es": "Proyectiles de plaga",
+      "resumen": "Tus boltguns y bolt pistols ganan Poison y Severe."
+    },
+    {
+      "nombre": "Poison Vents",
+      "nombre_es": "Respiraderos venenosos",
+      "resumen": "Cuando un enemigo se activa a 3\" o menos de un Marine de Plaga: si no tiene tu ficha, tira 1D3 y con 3 la gana; si ya la tiene, sufre 1D3 de daño."
+    },
+    {
+      "nombre": "Plague Bells",
+      "nombre_es": "Campanas de plaga",
+      "resumen": "Tus Marines de Plaga ignoran los cambios de atributos por estar heridos, incluidas sus armas."
+    },
+    {
+      "nombre": "Blight Grenades",
+      "nombre_es": "Granadas de plaga",
+      "resumen": "Tus operativos ganan una granada de plaga (Range 6\", Blast 2\", Saturate, Severe, Poison); dos usos por batalla en total."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Plague Marine Champion",
+      "nombre_es": "Campeón Marine de Plaga",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "LEADER",
+        "CHAMPION"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plague sword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Severe",
+            "Poison*",
+            "Toxic*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grandfather's Blessing",
+          "nombre_es": "Bendición del Abuelo",
+          "pa": null,
+          "resumen": "Cuando un enemigo con tu ficha de Veneno pierde heridas a 7\" o menos de él, recupera otras tantas (máximo 3 por punto de inflexión; no si está incapacitado)."
+        },
+        {
+          "nombre": "Poison* / Toxic*",
+          "nombre_es": "Veneno / Tóxica",
+          "pa": null,
+          "resumen": "Reglas de arma: Poison da tu ficha de Veneno al objetivo dañado (si no la tenía, nunca a Marines de Plaga amigos); Toxic suma 1 a ambos daños contra un enemigo con tu ficha de Veneno."
+        }
+      ]
+    },
+    {
+      "nombre": "Plague Marine Bombardier",
+      "nombre_es": "Bombardero Marine de Plaga",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "BOMBARDIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Puede usar granadas de plaga y krak sin gastar sus usos limitados; con ellas mejora en 1 el Impacto y la de plaga gana Toxic."
+        }
+      ]
+    },
+    {
+      "nombre": "Plague Marine Fighter",
+      "nombre_es": "Luchador Marine de Plaga",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "FIGHTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Flail of Corruption",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Severe",
+            "Shock",
+            "Poison*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Flail",
+          "nombre_es": "Mayal",
+          "pa": 1,
+          "resumen": "Inflige 1D3+2 de daño a cada otro operativo visible a 2\" o menos (tirada por separado); el enemigo que saque 3 en el D3 gana además tu ficha de Veneno. Cuenta como Combatir. No con orden Conceal."
+        }
+      ]
+    },
+    {
+      "nombre": "Plague Marine Heavy Gunner",
+      "nombre_es": "Artillero pesado Marine de Plaga",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Plague spewer",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 7\"",
+            "Saturate",
+            "Severe",
+            "Torrent 2\"",
+            "Poison*"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Plague Marine Icon Bearer",
+      "nombre_es": "Portaicono Marine de Plaga",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "ICON BEARER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Plague knife",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Severe",
+            "Poison*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaicono",
+          "pa": null,
+          "resumen": "Para el control de marcadores su APL cuenta como 1 más (no cambia su atributo)."
+        },
+        {
+          "nombre": "Icon of Contagion",
+          "nombre_es": "Icono del contagio",
+          "pa": null,
+          "resumen": "Mientras esté en territorio rival, Contagion te cuesta 0 PM."
+        }
+      ]
+    },
+    {
+      "nombre": "Malignant Plaguecaster",
+      "nombre_es": "Lanzaplagas maligno",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "PSYKER",
+        "MALIGNANT PLAGUECASTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Entropy",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 7,
+          "rules": [
+            "Psychic",
+            "Range 7\"",
+            "Saturate",
+            "Severe",
+            "Poison*"
+          ]
+        },
+        {
+          "nombre": "Plague wind",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Psychic",
+            "Saturate",
+            "Severe",
+            "Torrent 1\"",
+            "Poison*"
+          ]
+        },
+        {
+          "nombre": "Corrupted staff",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Psychic",
+            "Severe",
+            "Shock",
+            "Stun",
+            "Poison*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Poisonous Miasma",
+          "nombre_es": "Miasma venenoso",
+          "pa": 1,
+          "resumen": "PSYCHIC. Un enemigo visible a 7\" (u objetivo válido): si no tiene tu ficha de Veneno la gana; si ya la tiene sufre 3 de daño. No en control enemigo."
+        },
+        {
+          "nombre": "Putrescent Vitality",
+          "nombre_es": "Vitalidad putrescente",
+          "pa": 1,
+          "resumen": "PSYCHIC. Un amigo visible a 3\": tira 2D6; si suman 7 recupera 7 heridas, si no recupera tantas como el dado mayor. Una vez por punto de inflexión y no en control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Plague Marine Warrior",
+      "nombre_es": "Guerrero Marine de Plaga",
+      "apl": 3,
+      "mov": 5,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PLAGUE MARINE",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "WARRIOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Toxic*"
+          ]
+        },
+        {
+          "nombre": "Plague knife",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Severe",
+            "Poison*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Repulsive Fortitude",
+          "nombre_es": "Fortaleza repulsiva",
+          "pa": null,
+          "resumen": "Cuando le disparan, sus resultados de defensa de 5+ son críticos."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes de los ardides: el texto extraído no los imprime; se anotan 1 PM con inferido=true.",
+    "Distancias exactas de Cloud of Flies, Nurglings y Curse of Rot no salieron limpias en la extracción; el resumen las deja genéricas. La app trae 1\"/3\"/7\", que parecen correctas pero no se confirmaron en el PDF.",
+    "Perfil de ataque (Atq/Imp/Daño) de la granada de plaga no salió en la extracción; la app usa 4 / 4+ / 2-4.",
+    "Wahapedia dice que la página de Plague Marines se actualizó en agosto y octubre de 2026, pero los artículos oficiales de esas fechas no listan cambios para este equipo. Revisar si hay un PDF posterior a abril de 2026.",
+    "Estado competitivo no confirmado."
+  ],
+  "diferencias_con_app": [
+    "La app tiene los 7 operativos y sus perfiles coinciden con la fuente (incluida la bolt pistol de abril de 2026 en Heavy Gunner y Fighter).",
+    "Virulent Poison de la app solo tiene la primera opción; falta la segunda (2D6, con 7+ un enemigo a 7\" gana la ficha) añadida en enero de 2026.",
+    "Habilidades inventadas: el Heavy Gunner trae 'Lluvia corrosiva', que no existe (su ficha no tiene habilidades). La acción Flail del Fighter aparece con el nombre inventado 'Furia purulenta'.",
+    "Equipo de facción metido como una 'regla de facción' de texto en vez de 4 opciones elegibles; la granada de plaga se modela como arma fija del Bombardero (oficialmente es equipo de dos usos que puede usar cualquiera; el Bombardier solo la usa sin gastar usos y con Impacto mejorado).",
+    "La app da al Bombardero una granada krak con Severe; la krak universal no tiene Severe y el Grenadier oficial solo mejora el Impacto (la de plaga gana Toxic, no la krak).",
+    "teamRerolls.ts: plague-marines ataque='un mismo resultado' (Ceaseless de Lumbering Death), defensa=null: cuadra con la fuente."
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "slug": "mandrakes",
+  "nombre_oficial": "Mandrakes",
+  "nombre_es": "Mandrágoras",
+  "competitivo": "classified",
+  "temporada": "Bheta-Decima",
+  "fuentes": [
+    {
+      "documento": "Mandrakes Team Rules (eng_28-01)",
+      "version": "Errata January '26 (último registro del update log)",
+      "url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_mandrakes-w2j9qwhaxz-oveknnlmoe.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion (lista Classified Rotation)",
+      "version": "PDF 09-12-2026",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "El equipo aparece en la lista Classified Rotation (maqueta desordenada al extraer texto)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (Warhammer Community)",
+      "version": "02 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "No menciona cambios para Mandrakes."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. – Mandrakes",
+      "version": "copia consultada 2026-12-23",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/mandrakes/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para asignar armas y habilidades por operativo y resumir ardides/equipo; atributos confirmados en el PDF."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 9,
+    "lider": [
+      "Mandrake Nightfiend"
+    ],
+    "reglas": [
+      "1 Mandrake Nightfiend más 8 operativos entre Abyssal, Chooser of the Flesh, Dirgemaw, Shadeweaver y Warrior.",
+      "Cada operativo una vez salvo Warrior.",
+      "Arquetipos: Infiltración y Reconocimiento (según la app; no confirmado en esta lectura)."
+    ],
+    "limites": [
+      {
+        "operativo": "Cada operativo salvo Mandrake Warrior",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Within Shadow",
+      "nombre_es": "En las Sombras",
+      "resumen": "Un operativo está en sombra si está a 1\" o menos de terreno Pesado que no sea más bajo que él, si su peana está bajo terreno Vantage, o si tiene un marcador de Portal de Sombras en su alcance de control."
+    },
+    {
+      "nombre": "Soulstrike",
+      "nombre_es": "Golpe al Alma",
+      "resumen": "Regla de arma: los dados de defensa se comparan con el APL del objetivo; resultados iguales o menores son éxitos, mayores fallan, un 1 es siempre crítico y un 6 siempre falla. Prevalece sobre reglas que cambian cómo se retienen resultados; una bajada de APL por Stun en la misma secuencia no cuenta."
+    },
+    {
+      "nombre": "Shadow Passage",
+      "nombre_es": "Pasaje de Sombras",
+      "resumen": "Una vez por PI, una Mandrágora en sombra que hace Reposicionar se retira y se vuelve a colocar en otro lugar en sombra, con restricciones de distancia y de lo que puede hacer después."
+    },
+    {
+      "nombre": "Umbral Entities",
+      "nombre_es": "Entidades Umbrías",
+      "resumen": "Quien dispara a una Mandrágora ignora Piercing; una Mandrágora en sombra mejora 1 su Salv."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Creeping Horror",
+      "nombre_es": "Horror Reptante",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tras una activación enemiga, una Mandrágora con orden Ocultarse hace un Dash gratis que empieza y termina en sombra. No en el PI1."
+    },
+    {
+      "nombre": "Gloaming Shroud",
+      "nombre_es": "Manto Crepuscular",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando disparan a una Mandrágora en sombra, conserva un dado de defensa como éxito normal."
+    },
+    {
+      "nombre": "Blade in the Dark",
+      "nombre_es": "Filo en la Oscuridad",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las Mandrágoras con orden Ocultarse pueden Cargar si empiezan o terminan en sombra."
+    },
+    {
+      "nombre": "Inescapable Nightmare",
+      "nombre_es": "Pesadilla Ineludible",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Una Mandrágora en sombra repite un dado de ataque al disparar, combatir o replicar."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Slither Out of Sight",
+      "nombre_es": "Escurrirse de la Vista",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al final de su activación, una Mandrágora en sombra con orden Enfrentarse pasa a Ocultarse."
+    },
+    {
+      "nombre": "Soul Feast",
+      "nombre_es": "Festín de Almas",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tras atacar a un enemigo a 6\" o menos, recupera heridas igual al APL del enemigo por cada dado de ataque que le hizo daño."
+    },
+    {
+      "nombre": "Nowhere to Hide",
+      "nombre_es": "Ningún Lugar donde Esconderse",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Durante una acción de movimiento puede atravesar terreno (con límites en la Carga). Redacción ajustada en errata ene. 2026."
+    },
+    {
+      "nombre": "Shadow's Bite",
+      "nombre_es": "Mordisco de la Sombra",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un enemigo carga y combate contra una Mandrágora en sombra, la Mandrágora resuelve el primer dado de ataque."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Chain Snare",
+      "nombre_es": "Lazo de Cadenas",
+      "resumen": "Una vez por PI, tirada de 1D6 (4+) para impedir que un enemigo haga Fall Back (redacción ajustada en ene. 2026)."
+    },
+    {
+      "nombre": "Shadow Glyph",
+      "nombre_es": "Glifo de Sombra",
+      "resumen": "Una vez por PI, una Mandrágora en sombra, en cobertura y con orden Ocultarse no puede ser objetivo salvo desde 2\" o menos."
+    },
+    {
+      "nombre": "Soul Gem",
+      "nombre_es": "Gema de Almas",
+      "resumen": "Una vez por PI, un baleblast gana Blast 1\" en una acción de Disparar."
+    },
+    {
+      "nombre": "Bone Darts",
+      "nombre_es": "Dardos de Hueso",
+      "resumen": "Una vez por PI, arma a distancia: Atq 4, Imp 3+, Daño 2/4, Range 6\", Rending, Silent."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Mandrake Nightfiend",
+      "nombre_es": "Demonio Nocturno Mandrágora",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "MANDRAKE",
+        "AELDARI",
+        "LEADER",
+        "NIGHTFIEND"
+      ],
+      "opciones_armas": [
+        "baleblast y huskblade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Baleblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Huskblade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Harrowing Whispers",
+          "nombre_es": "Susurros Desgarradores",
+          "pa": null,
+          "resumen": "Cuando un enemigo a 6\" o menos va a activarse, tira 1D6: si supera su APL, no puede activarse en esa activación (redacción ajustada en ene. 2026)."
+        },
+        {
+          "nombre": "Oubliex",
+          "nombre_es": "Oubliex",
+          "pa": null,
+          "resumen": "Se activa al prepararse o al incapacitar a un enemigo con el huskblade. Activo: ante un dado de ataque que le haría daño, con 5+ en 1D6 ignora ese daño y se desactiva."
+        }
+      ]
+    },
+    {
+      "nombre": "Mandrake Abyssal",
+      "nombre_es": "Abisal Mandrágora",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "MANDRAKE",
+        "AELDARI",
+        "ABYSSAL"
+      ],
+      "opciones_armas": [
+        "balesurge y glimmersteel blade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Balesurge (blast)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\"",
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Balesurge (burn)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Glimmersteel blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Balefire",
+          "nombre_es": "Fuego Funesto",
+          "pa": null,
+          "resumen": "Las Mandrágoras que disparan a un enemigo con tu ficha de Fuego Funesto ganan +1 a ambos daños y Saturate; los ataques contra una Mandrágora con tu ficha hacen -1 de daño (mín. 1)."
+        },
+        {
+          "nombre": "Wreathe in Balefire",
+          "nombre_es": "Envolver en Fuego Funesto",
+          "pa": 1,
+          "resumen": "Un operativo visible recibe tu ficha de Fuego Funesto hasta la siguiente activación del Abisal, su caída o repetir la acción. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Mandrake Chooser of the Flesh",
+      "nombre_es": "Elector de la Carne Mandrágora",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "MANDRAKE",
+        "AELDARI",
+        "CHOOSER OF THE FLESH"
+      ],
+      "opciones_armas": [
+        "baleblast y baleblade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Baleblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Baleblade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Soul Harvest",
+          "nombre_es": "Cosecha de Almas",
+          "pa": null,
+          "resumen": "Ganas 1 punto por enemigo que incapacite con Part Collector o el baleblade (2 si ese enemigo tenía APL 3+). Al activarse una Mandrágora gasta 1 para darle +1 APL el resto de la batalla o recuperar hasta 2D3 heridas."
+        },
+        {
+          "nombre": "Part Collector",
+          "nombre_es": "Coleccionista de Piezas",
+          "pa": null,
+          "resumen": "Si un enemigo hace Fall Back desde su alcance de control, antes de que mueva le inflige 2D3 de daño."
+        }
+      ]
+    },
+    {
+      "nombre": "Mandrake Dirgemaw",
+      "nombre_es": "Fauces Lúgubres Mandrágora",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "MANDRAKE",
+        "AELDARI",
+        "DIRGEMAW"
+      ],
+      "opciones_armas": [
+        "baleblast, horrifying scream y glimmersteel blade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Baleblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Horrifying scream",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Range 6\"",
+            "Devastating 2",
+            "Seek Light",
+            "Stun",
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Glimmersteel blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Haunting Focus",
+          "nombre_es": "Foco Obsesivo",
+          "pa": null,
+          "resumen": "Gambito estratégico: marca un enemigo hasta la siguiente fase de Estrategia; cuando el rival vaya a activarlo, este Dirgemaw (si está preparado) se activa antes y debe dispararle o combatirle."
+        },
+        {
+          "nombre": "Pareidolic Projection",
+          "nombre_es": "Proyección Pareidólica",
+          "pa": 1,
+          "resumen": "Un enemigo objetivo válido o en sombra empeora 1 el Imp de sus armas y tiene -2\" de Mov hasta la siguiente activación del Dirgemaw (desde ene. 2026 ya no impide subir APL)."
+        }
+      ]
+    },
+    {
+      "nombre": "Mandrake Shadeweaver",
+      "nombre_es": "Tejesombras Mandrágora",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "MANDRAKE",
+        "AELDARI",
+        "SHADEWEAVER"
+      ],
+      "opciones_armas": [
+        "baleblast y glimmersteel blade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Baleblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Glimmersteel blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Shadow Portal",
+          "nombre_es": "Portal de Sombras",
+          "pa": null,
+          "resumen": "Al Reposicionar con Shadow Passage deja marcadores de Portal de Sombras en el origen y el destino; otras Mandrágoras pueden usar Shadow Passage entre ellos."
+        },
+        {
+          "nombre": "Weave Darkness",
+          "nombre_es": "Tejer Oscuridad",
+          "pa": 1,
+          "resumen": "Coloca una zona de humo como una granada de humo que no se retira al siguiente PI. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Mandrake Warrior",
+      "nombre_es": "Guerrero Mandrágora",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "MANDRAKE",
+        "AELDARI",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "baleblast y glimmersteel blade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Baleblast",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Soulstrike"
+          ]
+        },
+        {
+          "nombre": "Glimmersteel blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Shadow Warrior",
+          "nombre_es": "Guerrero Sombrío",
+          "pa": null,
+          "resumen": "En sombra, el daño crítico de su glimmersteel blade sube 1."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes de ardides no visibles en el PDF ni en Wahapedia; se pone 1 PM (estándar).",
+    "Palabras clave de facción (MANDRAKE, AELDARI) tomadas de Wahapedia sin verificar en el PDF.",
+    "Detalles exactos de Shadow Passage (distancias y restricciones tras reaparecer) no capturados; revisar ficha.",
+    "Soulstrike no lo lee hoy parseWeaponRules como regla canónica; hay que implementarlo aparte."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas: 'Dentro de las Sombras' (no ser blanco a larga distancia) y 'Fuego espectral'; faltan Within Shadow, Soulstrike (defensa contra APL), Shadow Passage y Umbral Entities (+1 Salv en sombra, ignora Piercing).",
+    "Ardides inventados (Paso entre penumbras, Oscuridad envolvente, Alarido del vacío, Cosecha de sombras); faltan los 8 oficiales.",
+    "Habilidades de datacard inventadas: faltan Harrowing Whispers y Oubliex (Nightfiend), Balefire/Wreathe in Balefire (Abyssal), Soul Harvest y Part Collector (Chooser), Haunting Focus y Pareidolic Projection (Dirgemaw), Shadow Portal y Weave Darkness (Shadeweaver), Shadow Warrior (Warrior).",
+    "La app escribe 'Golpe al alma*' como texto sin mecánica; es la regla central del equipo.",
+    "No hay equipo de facción en la app. Atributos y perfiles numéricos de armas coinciden."
+  ]
+}

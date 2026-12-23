@@ -1,0 +1,22 @@
+---
+id: "e/hand-of-the-archon/refined-poison"
+tipo: equipo_faccion
+equipo: hand-of-the-archon
+fuente: "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_hand_of_the_archon-1pzipa9jpj-tgfmqz67em.pdf"
+tags: [kill-team, equipo_faccion, hand-of-the-archon]
+---
+
+# Refined Poison
+
+Hasta dos veces por punto de inflexión, shardcarbine, splinter cannon, splinter pistol, splinter rifle o stinger pistol suman 1 a su daño normal en esa acción.
+
+Equipo: [[equipos/hand-of-the-archon|Hand of the Archon]]
+
+## Enlaces
+- **es:** [[conceptos/equipo-faccion|Equipo de facción]]
+- **menciona:** [[conceptos/punto-de-inflexion|Punto de inflexión]]
+
+## Enlazado desde
+- **equipo de facción:** [[equipos/hand-of-the-archon|Hand of the Archon]]
+
+Fuente: https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_hand_of_the_archon-1pzipa9jpj-tgfmqz67em.pdf. Resumen con redacción propia.

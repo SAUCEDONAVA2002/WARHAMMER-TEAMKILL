@@ -1,0 +1,18 @@
+---
+id: "c/lider"
+tipo: concepto
+fuente: "LITE"
+tags: [kill-team, concepto]
+---
+
+# Líder
+
+Operativo con la palabra clave LEADER; casi todos los equipos llevan uno.
+
+## Enlaces
+- **es:** [[conceptos/palabras-clave|Palabras clave]]
+
+## Enlazado desde
+- **es:** [[operativos/angels-of-death-assault-intercessor-sergeant|Assault Intercessor Sergeant (angels-of-death)]], [[operativos/angels-of-death-intercessor-sergeant|Intercessor Sergeant (angels-of-death)]], [[operativos/angels-of-death-space-marine-captain|Space Marine Captain (angels-of-death)]], [[operativos/battleclade-technoarcheologist|Technoarcheologist (battleclade)]], [[operativos/blades-of-khaine-dire-avenger-exarch|Dire Avenger Exarch (blades-of-khaine)]], [[operativos/blades-of-khaine-howling-banshee-exarch|Howling Banshee Exarch (blades-of-khaine)]], [[operativos/blades-of-khaine-striking-scorpion-exarch|Striking Scorpion Exarch (blades-of-khaine)]], [[operativos/blooded-traitor-chieftain|Traitor Chieftain (blooded)]], [[operativos/brood-brothers-commander|Commander (brood-brothers)]], [[operativos/brood-brothers-magus|Magus (brood-brothers)]], [[operativos/brood-brothers-primus|Primus (brood-brothers)]], [[operativos/brood-brothers-patriarch|Patriarch (brood-brothers)]], [[operativos/canoptek-circle-canoptek-circle-geomancer|Canoptek Circle Geomancer (canoptek-circle)]], [[operativos/celestian-insidiants-insidiant-superior|Insidiant Superior (celestian-insidiants)]], [[operativos/chaos-cult-cult-demagogue|Cult Demagogue (chaos-cult)]], [[operativos/corsair-voidscarred-corsair-voidscarred-felarch|Corsair Voidscarred Felarch (corsair-voidscarred)]], [[operativos/death-korps-death-korps-watchmaster|Death Korps Watchmaster (death-korps)]], [[operativos/deathwatch-watch-sergeant|Watch Sergeant (deathwatch)]], [[operativos/elucidian-starstriders-elucia-vhane|Elucia Vhane (elucidian-starstriders)]], [[operativos/exaction-squad-proctor-exactant|Proctor-Exactant (exaction-squad)]], [[operativos/farstalker-kinband-kroot-kill-broker|Kroot Kill-Broker (farstalker-kinband)]], [[operativos/fellgor-ravagers-ironhorn|Ironhorn (fellgor-ravagers)]], [[operativos/gellerpox-infected-vulgrar-thrice-cursed|Vulgrar Thrice-Cursed (gellerpox-infected)]], [[operativos/goremongers-blood-herald|Blood Herald (goremongers)]], [[operativos/hand-of-the-archon-kabalite-archsybarite|Kabalite Archsybarite (hand-of-the-archon)]], [[operativos/hearthkyn-salvagers-theyn|Theyn (hearthkyn-salvagers)]], [[operativos/hernkyn-yaegirs-yaegir-theyn|Yaegir Theyn (hernkyn-yaegirs)]], [[operativos/hierotek-circle-chronomancer|Chronomancer (hierotek-circle)]], [[operativos/hierotek-circle-psychomancer|Psychomancer (hierotek-circle)]], [[operativos/hierotek-circle-technomancer|Technomancer (hierotek-circle)]], [[operativos/hunter-clade-sicarian-ruststalker-princeps|Sicarian Ruststalker Princeps (hunter-clade)]], [[operativos/hunter-clade-sicarian-infiltrator-princeps|Sicarian Infiltrator Princeps (hunter-clade)]], [[operativos/hunter-clade-skitarii-ranger-alpha|Skitarii Ranger Alpha (hunter-clade)]], [[operativos/hunter-clade-skitarii-vanguard-alpha|Skitarii Vanguard Alpha (hunter-clade)]], [[operativos/imperial-navy-breachers-navis-sergeant-at-arms|Navis Sergeant-at-Arms (imperial-navy-breachers)]], [[operativos/inquisitorial-agents-interrogator|Interrogator (inquisitorial-agents)]], [[operativos/kasrkin-kasrkin-sergeant|Kasrkin Sergeant (kasrkin)]], [[operativos/kommandos-kommando-boss-nob|Kommando Boss Nob (kommandos)]], [[operativos/legion-of-the-damned-legionnaire-sergeant|Legionnaire Sergeant (legion-of-the-damned)]], [[operativos/legionaries-aspiring-champion|Aspiring Champion (legionaries)]] … y 23 más
+
+Fuente: `LITE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

@@ -1,0 +1,541 @@
+{
+  "slug": "void-dancer-troupe",
+  "nombre_oficial": "Void-Dancer Troupe",
+  "nombre_es": "Compañía de Danzantes del Vacío",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Void-Dancer Troupe Team Rules",
+      "version": "Errata October '26 (archivo eng_28-10_kill_team_team_rules_void-dancer_troupe)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_void-dancer_troupe-ssx3dictyj-wqetugnbsb.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 – Void-Dancer Troupe",
+      "version": "October '26",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/void-dancer-troupe",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Lead Player"
+    ],
+    "reglas": [
+      "1 Lead Player y 7 operativos VOID-DANCER TROUPE (Death Jester, Player, Shadowseer).",
+      "Salvo el Player, cada operativo solo una vez.",
+      "Máximo una fusion pistol y un neuro disruptor en todo el equipo.",
+      "Shadowseer: hallucinogen grenade, neuro disruptor o shuriken pistol, y miststave."
+    ],
+    "limites": [
+      {
+        "operativo": "Death Jester",
+        "max": 1
+      },
+      {
+        "operativo": "Shadowseer",
+        "max": 1
+      },
+      {
+        "operativo": "Fusion pistol (arma)",
+        "max": 1
+      },
+      {
+        "operativo": "Neuro disruptor (arma)",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Saedath",
+      "nombre_es": "Saedath",
+      "resumen": "Gambito estratégico del primer punto de inflexión: eliges una alegoría (Epic: la representación es incapacitar a un enemigo combatiendo y el Accolade da Balanced a sus armas cuerpo a cuerpo al combatir; Melodrama: la representación es incapacitar disparando y el Accolade da Balanced a sus armas a distancia) y un operativo con el PIVOTAL ROLE, que tiene el Accolade. En cada punto de inflexión siguiente otro amigo gana el Accolade, y una vez por punto de inflexión, cuando el PIVOTAL ROLE completa la representación, otro amigo más lo gana."
+    },
+    {
+      "nombre": "Harlequin's Panoply",
+      "nombre_es": "Panoplia arlequín",
+      "resumen": "Si al disparar contra ellos no se retiene ningún crítico, el Piercing del arma empeora en 1 (Piercing 1 se ignora). Al trepar cuentan la distancia vertical como 2\". Pueden moverse dentro del control enemigo cumpliendo el resto de requisitos."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Darting Salvo",
+      "nombre_es": "Salva fugaz",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al hacer Reposition puede disparar durante el movimiento desde un punto donde pueda colocarse y seguir moviendo después."
+    },
+    {
+      "nombre": "Rising Crescendo",
+      "nombre_es": "Crescendo",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Pueden hacer Dash en la misma activación en que cargaron (pero no cargar después de un Dash)."
+    },
+    {
+      "nombre": "Prismatic Blur",
+      "nombre_es": "Desenfoque prismático",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si disparan a uno que se ha movido este punto de inflexión, repite un dado de defensa."
+    },
+    {
+      "nombre": "Cegorach's Jest",
+      "nombre_es": "Broma de Cegorach",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al combatir o responder, cuando el rival golpea con un éxito normal tiras D6: si sacas menos que el Impacto de su arma, ese golpe en vez de dañar bloquea uno de tus dados (ignora Brutal). Una vez por secuencia."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Murderous Entrance",
+      "nombre_es": "Entrada asesina",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al combatir en una activación en la que cargó, tras tu golpe resuelves al momento otro éxito normal (o un crítico si no quedan) antes que el rival."
+    },
+    {
+      "nombre": "The Curtain Falls",
+      "nombre_es": "Cae el telón",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al combatir, tras golpear con un crítico sin incapacitar, terminas la secuencia (descartas el resto) y haces un Dash o Fall Back gratuito de hasta 3\" aunque normalmente no pudieras; si no puede, el PM no se devuelve."
+    },
+    {
+      "nombre": "Elusive Target",
+      "nombre_es": "Objetivo esquivo",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Hasta el inicio de su siguiente activación, mientras tenga orden de Ocultación y esté a cubierto no puede ser elegido como objetivo válido (por encima de Seek o Vantage), salvo a 2\"."
+    },
+    {
+      "nombre": "Domino Field",
+      "nombre_es": "Campo dominó",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al defenderse de un disparo, asigna uno de tus éxitos de defensa para bloquear todos los dados de ataque con el mismo resultado."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Wraithbone Talisman",
+      "nombre_es": "Talismán de hueso espectral",
+      "resumen": "Una vez por punto de inflexión, con dos o más fallos al atacar, descarta uno y convierte otro en éxito normal."
+    },
+    {
+      "nombre": "Shrieker Toxin Rounds",
+      "nombre_es": "Munición tóxica aulladora",
+      "resumen": "Una vez por punto de inflexión, la shuriken pistol o el shrieker cannon (focused) ganan Devastating 1 en ese disparo."
+    },
+    {
+      "nombre": "Death Mask",
+      "nombre_es": "Máscara de la muerte",
+      "resumen": "Llevas una cuenta de tragedia: cada vez que cae un amigo con Accolade suma 1; al llegar a 3 ganas 1 PM y se detiene."
+    },
+    {
+      "nombre": "Understudy's Mask",
+      "nombre_es": "Máscara del suplente",
+      "resumen": "Una vez por batalla, si el PIVOTAL ROLE ha caído, el operativo que activas pasa a tenerlo."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Lead Player",
+      "nombre_es": "Intérprete Principal",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 25,
+      "palabras_clave": [
+        "VOID-DANCER TROUPE",
+        "AELDARI",
+        "HARLEQUIN",
+        "LEADER",
+        "LEAD PLAYER"
+      ],
+      "opciones_armas": [
+        "una de: fusion pistol, neuro disruptor, shuriken pistol",
+        "y una de: blade, caress, embrace, kiss, power weapon"
+      ],
+      "armas": [
+        {
+          "nombre": "Fusion pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Devastating 3",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Neuro disruptor",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": []
+        },
+        {
+          "nombre": "Caress",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Embrace",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Kiss",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 7,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Lead the Performance",
+          "nombre_es": "Dirigir la función",
+          "pa": null,
+          "resumen": "Una vez por batalla, como gambito estratégico y si está en la zona, cambias la alegoría elegida (y con ella el Accolade de los amigos que lo tengan)."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Jester",
+      "nombre_es": "Bufón de la Muerte",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 25,
+      "palabras_clave": [
+        "VOID-DANCER TROUPE",
+        "AELDARI",
+        "HARLEQUIN",
+        "DEATH JESTER"
+      ],
+      "opciones_armas": [
+        "shrieker cannon y shrieker blade"
+      ],
+      "armas": [
+        {
+          "nombre": "Shrieker cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending",
+            "Heavy (Reposition only)",
+            "Humbling Cruelty*"
+          ]
+        },
+        {
+          "nombre": "Shrieker cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending",
+            "Heavy (Dash only)",
+            "Torrent 2\"",
+            "Humbling Cruelty*"
+          ]
+        },
+        {
+          "nombre": "Shrieker blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Humbling Cruelty*",
+          "nombre_es": "Crueldad humillante (regla de arma)",
+          "pa": null,
+          "resumen": "Si el objetivo sobrevive pero recibe daño, gana una ficha (máx. una): -2\" de movimiento y -1 al Impacto de sus armas (no se suma a estar herido) hasta el final de su próxima activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Player",
+      "nombre_es": "Intérprete",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "VOID-DANCER TROUPE",
+        "AELDARI",
+        "HARLEQUIN",
+        "PLAYER"
+      ],
+      "opciones_armas": [
+        "una de: fusion pistol, neuro disruptor, shuriken pistol",
+        "y una de: blade, caress, embrace, kiss"
+      ],
+      "armas": [
+        {
+          "nombre": "Fusion pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Devastating 3",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Neuro disruptor",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": []
+        },
+        {
+          "nombre": "Caress",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Embrace",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Kiss",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 7,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Luck of the Laughing God",
+          "nombre_es": "Suerte del Dios que Ríe",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión (para todo el equipo), puedes usar un ardid de tiroteo por 0 PM con este operativo como elegido (incluida Repetición de mando); el mismo ardid no puede elegirse así más de una vez por batalla."
+        }
+      ]
+    },
+    {
+      "nombre": "Shadowseer",
+      "nombre_es": "Vidente de las Sombras",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 25,
+      "palabras_clave": [
+        "VOID-DANCER TROUPE",
+        "AELDARI",
+        "HARLEQUIN",
+        "PSYKER",
+        "SHADOWSEER"
+      ],
+      "opciones_armas": [
+        "hallucinogen grenade",
+        "una de: neuro disruptor, shuriken pistol",
+        "y miststave"
+      ],
+      "armas": [
+        {
+          "nombre": "Hallucinogen grenade",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 1,
+          "dmg_crit": 1,
+          "rules": [
+            "Range 6\"",
+            "Blast 2\"",
+            "Lethal 5+",
+            "Seek Light",
+            "Silent",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Neuro disruptor",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Miststave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Fog of Dreams",
+          "nombre_es": "Niebla de sueños",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: un enemigo preparado y visible; tiras D6. Hasta el fin del punto de inflexión no puede activarse ni actuar hasta que el rival complete tantas activaciones como el resultado o sea el último por activar. No dentro de control enemigo ni más de una vez por punto de inflexión (errata oct 2026)."
+        },
+        {
+          "nombre": "Mirror of Minds",
+          "nombre_es": "Espejo de mentes",
+          "pa": 1,
+          "resumen": "Acción PSYCHIC: un enemigo que sea objetivo válido a 8\"; ambos jugadores tiran 5D6 y se emparejan resultados iguales: cada pareja inflige D3 de daño (máx. 8). No dentro de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Versión usada: PDF oficial de oct 2026 (errata de Fog of Dreams). Wahapedia lista además un PDF 'online rules' de junio 2026 no cotejado; dic 2026 no menciona al equipo.",
+    "Costes en PM de los ardides no legibles (iconos): 1 PM estándar, inferido.",
+    "Peana 25 mm según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "La app parte al Player en 4 operativos fijos (con Beso, con Caricia, con Disruptor...) y le da armas distintas; oficialmente el Player es un solo tipo repetible que elige pistola (fusion/neuro/shuriken) y arma cuerpo a cuerpo (blade/caress/embrace/kiss), con límite de 1 fusion pistol y 1 neuro disruptor por equipo. La regla Luck of the Laughing God del Player no aparece.",
+    "Reglas inventadas: 'Cinturones Flip-Belt' con invulnerable 4+ y 'campo holográfico 4+' no existen en esta edición; las oficiales son Saedath (Epic/Melodrama con PIVOTAL ROLE y Accolade = Balanced) y Harlequin's Panoply (empeora Piercing si no hay críticos, trepar 2\", moverse por control enemigo).",
+    "Ardides inventados: Crescendo de Cegorach, Ilusión prismática, Acto culminante y Cortina de sombras no existen; los oficiales son Darting Salvo, Rising Crescendo, Prismatic Blur, Cegorach's Jest y Murderous Entrance, The Curtain Falls, Elusive Target, Domino Field. Falta el equipo de facción.",
+    "El Shadowseer de la app tiene 'Velo de lágrimas' inventado; oficialmente tiene las acciones Fog of Dreams y Mirror of Minds. El Death Jester tiene Humbling Cruelty (sí está como regla de arma) pero su texto de habilidad es inventado."
+  ]
+}

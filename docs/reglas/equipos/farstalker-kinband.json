@@ -1,0 +1,783 @@
+{
+  "slug": "farstalker-kinband",
+  "nombre_oficial": "Farstalker Kinband",
+  "nombre_es": "Partida Kroot Acechadores Lejanos",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Farstalker Kinband Team Rules",
+      "version": "Archivo eng_22-07 (julio '26); incluye Rules Commentary June '26 y Previous Erratas",
+      "url": "https://assets.warhammer-community.com/eng_22-07_kill_team_team_rules_farstalker_kinband-d5j2c72vs0-mulu2ghc6b.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Farstalker Kinband",
+      "version": "lista July 2026 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/farstalker-kinband",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 12,
+    "lider": [
+      "Kroot Kill-Broker"
+    ],
+    "reglas": [
+      "1 Kill-Broker (líder) con Kroot rifle + ritual blade, o pulse weapon + ritual blade.",
+      "11 operativos más: Bow-Hunter, Cold-Blood, Cut-Skin, Heavy Gunner (Dvorgite skinner o Londaxi tribalest, + blade), Hound, Long-Sight, Pistolier, Stalker, Tracker y Warrior (Kroot rifle o Kroot scattergun, + blade).",
+      "Cada tipo solo una vez, salvo Warrior (sin límite) y Hound (máx. 2).",
+      "Arquetipos: Infiltración y Reconocimiento."
+    ],
+    "limites": [
+      {
+        "operativo": "Hound",
+        "max": 2
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Farstalker",
+      "nombre_es": "Acechador lejano",
+      "resumen": "En el paso de preparación de cada fase de estrategia puedes cambiar la orden de hasta tres operativos tuyos que no estén en rango de control enemigo. Al contraactuar puedes, en su lugar, cambiar la orden de uno de ellos; cuenta como tu contraacción, no como la de ese operativo."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Prey",
+      "nombre_es": "Presa",
+      "pc": 1,
+      "resumen": "Las armas a distancia de un operativo que dispara sin haber hecho Charge, Fall Back ni Reposition en esa activación ganan Balanced y Severe (Ceaseless y Severe si ya tenían Balanced).",
+      "inferido": true
+    },
+    {
+      "nombre": "Bound",
+      "nombre_es": "Brinco",
+      "pc": 1,
+      "resumen": "Una vez por activación de cada operativo tuyo, ignora los primeros 2\" de distancia vertical en una escalada.",
+      "inferido": true
+    },
+    {
+      "nombre": "Cut-Throats",
+      "nombre_es": "Degolladores",
+      "pc": 1,
+      "resumen": "Suma 1 a los Ataques de las armas cuerpo a cuerpo de tus operativos, hasta un máximo de 5.",
+      "inferido": true
+    },
+    {
+      "nombre": "Rogue",
+      "nombre_es": "Granuja",
+      "pc": 1,
+      "resumen": "Tus operativos ignoran Saturate y obtienen una salvación por cobertura adicional (o una como crítico); no se acumula con Vantage.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Poach",
+      "nombre_es": "Furtivo",
+      "pc": 1,
+      "resumen": "Durante una activación tuya, los marcadores solo necesitan estar disputados (no controlados) para Pick Up Marker o acciones de misión.",
+      "inferido": true
+    },
+    {
+      "nombre": "Vengeance for the Kinband",
+      "nombre_es": "Venganza por la partida",
+      "pc": 1,
+      "resumen": "Cuando un enemigo incapacita a uno de tus operativos, los demás ganan Relentless contra ese enemigo hasta el final de la batalla; no se puede volver a usar hasta que ese enemigo quede incapacitado.",
+      "inferido": true
+    },
+    {
+      "nombre": "Savage Ambush",
+      "nombre_es": "Emboscada salvaje",
+      "pc": 1,
+      "resumen": "En un Fight contra un operativo tuyo preparado con terreno Light o Heavy en su rango de control, tú resuelves primero los dados de ataque como defensor.",
+      "inferido": true
+    },
+    {
+      "nombre": "Slip Away",
+      "nombre_es": "Escabullirse",
+      "pc": 1,
+      "resumen": "Durante una activación tuya, el Fall Back de ese operativo cuesta 1 PA menos (se usa antes o después de su acción).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Meat",
+      "nombre_es": "Carne",
+      "resumen": "Una vez por punto de inflexión, al activar un operativo tuyo que no sea Hound ni esté en rango de control enemigo, recupera D3+1 heridas."
+    },
+    {
+      "nombre": "Trophy",
+      "nombre_es": "Trofeo",
+      "resumen": "Una vez por batalla, un operativo tuyo que no sea Hound ni esté en rango de control enemigo gana +1 APL hasta el final de su activación."
+    },
+    {
+      "nombre": "Piercing Shot",
+      "nombre_es": "Disparo perforante",
+      "resumen": "Una vez por punto de inflexión, Kroot rifle, Kroot scattergun o dual Kroot pistols (focused) ganan Piercing 1 en esa acción de disparo; no combinable con Toxin Shot."
+    },
+    {
+      "nombre": "Toxin Shot",
+      "nombre_es": "Disparo tóxico",
+      "resumen": "Una vez por punto de inflexión, esas mismas armas ganan Lethal 5+ y Stun en esa acción de disparo; no combinable con Piercing Shot."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Kroot Kill-Broker",
+      "nombre_es": "Corredor de muertes kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "LEADER",
+        "KILL-BROKER"
+      ],
+      "opciones_armas": [
+        "Kroot rifle + ritual blade",
+        "o pulse weapon + ritual blade"
+      ],
+      "armas": [
+        {
+          "nombre": "Kroot rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Pulse weapon",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Ritual blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Call The Kill",
+          "nombre_es": "Señalar la presa",
+          "pa": null,
+          "resumen": "Gambito estratégico (si está en la zona de muerte): elige un enemigo como marca; tus operativos ganan Balanced al disparar, combatir o replicar contra él. Si cae, eliges otra marca (en acciones de varios objetivos, al final de la acción)."
+        },
+        {
+          "nombre": "Victory Shriek",
+          "nombre_es": "Chillido de victoria",
+          "pa": null,
+          "resumen": "Cuando tu marca queda incapacitada, un operativo tuyo a 6\" gana Balanced hasta el final de la batalla (cada operativo una vez por batalla)."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Bow-Hunter",
+      "nombre_es": "Cazador con arco kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "BOW-HUNTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Accelerator bow (fused arrow)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Accelerator bow (glide arrow)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Accelerator bow (voltaic arrow)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\""
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Energise",
+          "nombre_es": "Energizar",
+          "pa": 1,
+          "resumen": "Hasta el final del punto de inflexión o hasta que dispare el arco, todos sus perfiles de arco ganan Lethal 5+. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Cold-Blood",
+      "nombre_es": "Sangrefría kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "COLD-BLOOD"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Kroot rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Hardy",
+          "nombre_es": "Resistente",
+          "pa": null,
+          "resumen": "Un dado de ataque que le haría daño crítico puede hacerle daño normal en su lugar."
+        },
+        {
+          "nombre": "Cold-blooded",
+          "nombre_es": "Sangre fría",
+          "pa": null,
+          "resumen": "Contra un enemigo herido sus armas ganan Lethal 5+; si además está lesionado (injured), también Rending."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Cut-Skin",
+      "nombre_es": "Cortapieles kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "CUT-SKIN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Cut-skin's blades",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Vicious Duellist",
+          "nombre_es": "Duelista feroz",
+          "pa": null,
+          "resumen": "Al combatir o replicar, cada dado de ataque del rival que se descarta como fallo le hace 1 de daño a ese enemigo."
+        },
+        {
+          "nombre": "Savage Assault",
+          "nombre_es": "Asalto salvaje",
+          "pa": null,
+          "resumen": "La primera vez por activación que combate, si nadie quedó incapacitado, puede hacer otro Fight gratis contra el mismo enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Heavy Gunner",
+      "nombre_es": "Artillero pesado kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [
+        "Dvorgite skinner + blade",
+        "o Londaxi tribalest + blade"
+      ],
+      "armas": [
+        {
+          "nombre": "Dvorgite skinner",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Heavy (Reposition only)",
+            "Piercing 2",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Londaxi tribalest",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing 1",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Kroot Hound",
+      "nombre_es": "Sabueso kroot",
+      "apl": 2,
+      "mov": 8,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "HOUND"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Ripping fangs",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Beast",
+          "nombre_es": "Bestia",
+          "pa": null,
+          "resumen": "Solo puede hacer Charge, Dash, Fall Back, Fight, Gather, Guard, Reposition, Pick Up Marker y Place Marker; solo usa armas de su ficha."
+        },
+        {
+          "nombre": "Bad-tempered",
+          "nombre_es": "Malhumorado",
+          "pa": null,
+          "resumen": "Los enemigos que combaten pueden verse obligados a elegirlo. Cuando un enemigo termina una carga en rango de control de un operativo tuyo a 3\" de este (y este no está en rango de control enemigo), puede cargar gratis hasta ese enemigo (puede cambiar su orden a Engage)."
+        },
+        {
+          "nombre": "Gather",
+          "nombre_es": "Recolectar",
+          "pa": 1,
+          "resumen": "Dash o Reposition gratis; durante el movimiento puede hacer gratis Pick Up Marker o Place Marker y seguir moviendo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Long-Sight",
+      "nombre_es": "Vista larga kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "LONG-SIGHT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Kroot hunting rifle (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy",
+            "Devastating 3",
+            "Silent",
+            "Concealed Position"
+          ]
+        },
+        {
+          "nombre": "Kroot hunting rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Kroot hunting rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy",
+            "Devastating 3"
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position",
+          "nombre_es": "Posición oculta",
+          "pa": null,
+          "resumen": "El perfil oculto solo puede usarse la primera vez que dispara en la batalla."
+        },
+        {
+          "nombre": "Long-Sight",
+          "nombre_es": "Vista larga",
+          "pa": 1,
+          "resumen": "Hasta el inicio de su siguiente activación, perfiles oculto y estático ganan Lethal 5+ y los objetivos no pueden estar oscurecidos. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Pistolier",
+      "nombre_es": "Pistolero kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "PISTOLIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Dual Kroot pistols (focused)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Dual Kroot pistols (salvo)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Salvo"
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Salvo",
+          "nombre_es": "Salva (regla de arma)",
+          "pa": null,
+          "resumen": "Elige hasta dos objetivos válidos distintos que no estén en rango de control de operativos tuyos y dispara a cada uno por separado."
+        },
+        {
+          "nombre": "Quick Draw",
+          "nombre_es": "Desenfundar rápido",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, si un enemigo le dispara (o es objetivo secundario de Blast) y está preparado, interrumpe y dispara gratis con el perfil focused a ese enemigo (puede pasar a Engage)."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Stalker",
+      "nombre_es": "Acechador kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "STALKER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Kroot scattergun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Stalker's blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Balanced",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stalker",
+          "nombre_es": "Acechador",
+          "pa": null,
+          "resumen": "Puede hacer Charge con orden Conceal."
+        },
+        {
+          "nombre": "Stealth Attack",
+          "nombre_es": "Ataque sigiloso",
+          "pa": 2,
+          "resumen": "Charge gratis sin superar su Movimiento (sin los 2\" extra) y luego Fight gratis; en el primer golpe resuelve además otro éxito como golpe. No con orden Engage, en rango de control enemigo ni lejos (más de 1\") de terreno Light o Heavy."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Tracker",
+      "nombre_es": "Rastreador kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "TRACKER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Kroot rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Marked for the Hunt",
+          "nombre_es": "Marcado para la caza",
+          "pa": 1,
+          "resumen": "Mueve el marcador Pech'ra a un punto visible o a terreno Vantage visible; tus operativos ganan Seek Light al disparar a enemigos en su rango de control. Se retira al inicio de su siguiente activación. No en rango de control enemigo."
+        },
+        {
+          "nombre": "From the Eye Above",
+          "nombre_es": "Desde el ojo de arriba",
+          "pa": 1,
+          "resumen": "Acción de apoyo: otro operativo tuyo visible a 6\" gana +1 APL hasta el final de su siguiente activación. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kroot Warrior",
+      "nombre_es": "Guerrero kroot",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "FARSTALKER KINBAND",
+        "T'AU EMPIRE",
+        "KROOT",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "Kroot rifle + blade",
+        "o Kroot scattergun + blade"
+      ],
+      "armas": [
+        {
+          "nombre": "Kroot rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Kroot scattergun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Ready for Anything",
+          "nombre_es": "Listo para todo",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, en la activación de un Warrior, usa Meat, Piercing Shot o Toxin Shot para él sin gastar el uso de ese equipo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024) marcado como inferido.",
+    "No se encontró un PDF de reglas de equipo posterior a julio '26 (el archivo eng_29-10 es de octubre '25). Si el update de diciembre '26 tocó este equipo no lo refleja; el artículo de diciembre '26 no lo menciona.",
+    "Peanas: el PDF no las da; 32 mm Kill-Broker y 28 mm resto según Wahapedia (apoyo).",
+    "Meat, Trophy, Piercing Shot y Toxin Shot figuran como equipo de facción en el PDF; no se capturó el equipo universal."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 tipos; faltan Cold-Blood, Stalker y Tracker (la fuente tiene 11 tipos). teamSize 12 coincide.",
+    "Reglas de facción inventadas ('Bribones y Mercenarios', 'Contrato de Caza'); la oficial es Farstalker (cambio de órdenes) y la marca la da el Kill-Broker (Call The Kill).",
+    "Ardides inventados ('Paso furtivo', 'Frenesí carroñero', 'Trampa de caza', 'Cazador en las sombras'); los oficiales son Prey, Bound, Cut-Throats, Rogue / Poach, Vengeance for the Kinband, Savage Ambush, Slip Away.",
+    "Warrior en la app: Kroot scattergun sin cambios, pero rifle 4/4+/3/4 coincide; Kill-Broker sin regla Victory Shriek; habilidades de operativo inventadas ('Flechas Aceleradoras', 'Frenesí Sangriento', 'Rastreador Ágil', etc.).",
+    "Falta equipo de facción (Meat, Trophy, Piercing Shot, Toxin Shot) y las acciones únicas (Energise, Gather, Long-Sight, Stealth Attack...).",
+    "Reglas de arma en español ('Ráfaga 2\"', 'Pesada (solo Reposición)') en lugar de cadenas canónicas; números de Heavy Gunner, Pistolier, Long-Sight y Bow-Hunter coinciden."
+  ]
+}

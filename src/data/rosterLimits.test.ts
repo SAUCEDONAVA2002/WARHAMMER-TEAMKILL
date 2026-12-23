@@ -52,6 +52,16 @@ describe("composición de los comandos", () => {
     assert.equal(whyNotAdd(faction, squad, "aod-assault-warrior"), "full");
   });
 
+  test("Marines de Plaga: seis con Granadero e Icono, Guerrero fuera", () => {
+    const faction = team("plague-marines");
+    const squad = defaultSquad(faction);
+    assert.equal(squadCount(squad), 6);
+    assert.equal(squad["bombardier"], 1);
+    assert.equal(squad["icon-bearer"], 1);
+    assert.equal(squad["warrior"] ?? 0, 0);
+    assert.equal(whyNotAdd(faction, squad, "warrior"), "full");
+  });
+
   test("los Tzaangor ocupan medio lugar", () => {
     const faction = team("warpcoven");
     const squad = { "warpcoven-hechicero": 1, "warpcoven-tzaangor-guerrero": 8 };

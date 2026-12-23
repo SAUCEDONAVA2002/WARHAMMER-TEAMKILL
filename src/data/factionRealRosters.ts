@@ -22,7 +22,7 @@ function validateManifestPortraits(
   if (list.length === 0) return operatives;
   return operatives.map((op, idx) => ({
     ...op,
-    portraitUrl: list.includes(op.portraitUrl)
+    portraitUrl: !op.portraitUrl || list.includes(op.portraitUrl)
       ? op.portraitUrl
       : list[idx % list.length],
   }));
@@ -15383,43 +15383,31 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad, Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Asquerosamente Resistente",
-        "description": "Tiran 1D6 por cada punto de daño sufrido; con 5+ ignoran ese daño por completo."
+        "name": "Astartes",
+        "description": "En cada activación puede hacer dos acciones de Disparar o dos de Combatir; si dispara dos veces, al menos una debe ser con pistola bólter, bólter o arma psíquica, y no puede repetir la misma arma psíquica a distancia. Puede contraactuar con cualquier orden."
       },
       {
-        "name": "Aura de Contagio",
-        "description": "Aplican marcadores de Veneno en combate y disparos corruptos que reducen la resistencia rival."
+        "name": "Veneno",
+        "description": "Si un arma con Veneno* inflige daño, el objetivo (salvo Marines de Plaga aliados) gana una de tus fichas de Veneno si no tenía una. Al activarse un agente con tu ficha de Veneno, sufre 1 de daño. Tóxica*: contra un enemigo que ya tenía tu ficha al empezar la acción, suma 1 a ambos daños del arma."
+      },
+      {
+        "name": "Asquerosamente Resistente",
+        "description": "Por cada dado de ataque que le inflija 3 o más de daño, tira 1D6: con 4+ resta 1 a ese daño."
+      },
+      {
+        "name": "Equipo de facción",
+        "description": "Campanas de plaga: ignora los cambios de estadísticas por estar Herido. Granadas de plaga (máx. 2 usos): 4 ataques, Impacto 4+, daño 2/4, Alcance 6″, Área 2″, Saturación, Severo, Veneno*. Proyectiles de plaga: bólteres y pistolas bólter ganan Veneno* y Severo. Ventilas venenosas: al activarse un enemigo a 3″ o menos, con 3 en 1D3 gana tu ficha de Veneno; si ya la tenía, sufre 1D3 de daño en vez de 1."
       }
     ],
     "ploys": [
-      {
-        "id": "plague-marines-strat-1",
-        "name": "Nube de moscas",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Considera Oscurecido a cualquier Marine de Plaga a más de 6\" del tirador enemigo."
-      },
-      {
-        "id": "plague-marines-strat-2",
-        "name": "Contagio virulento",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los enemigos con marcadores de Veneno sufren 1D3 heridas mortales al inicio de su activación."
-      },
-      {
-        "id": "plague-marines-fire-3",
-        "name": "Resiliencia putrefacta",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Mejora la tirada de Asquerosamente Resistente a 4+ durante una secuencia de combate."
-      },
-      {
-        "id": "plague-marines-fire-4",
-        "name": "Marcha inexorable",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Un Marine de Plaga ignora el modificador de Movimiento por Herido y dispara tras mover."
-      }
+      { "id": "plague-marines-strat-1", "name": "Contagio", "kind": "strategy", "cpCost": 1, "description": "Un enemigo con tu ficha de Veneno visible a 3″ o menos de tus Marines de Plaga, o visible a 3″ o menos del Portador del Icono, resta 2″ a su Movimiento y empeora 1 el Impacto de sus armas (no se suma a estar Herido)." },
+      { "id": "plague-marines-strat-2", "name": "Muerte pesada", "kind": "strategy", "cpCost": 1, "description": "Al disparar o combatir en una activación en la que no se movió más de 3″, o al replicar, sus armas ganan Incesante." },
+      { "id": "plague-marines-strat-3", "name": "Nube de moscas", "kind": "strategy", "cpCost": 1, "description": "Coloca tu marcador de Nube de Moscas: un Marine de Plaga totalmente a 1″ o menos de él queda oscurecido para quien le dispare desde más de 3″. Retira el marcador al inicio de la siguiente fase de Estrategia." },
+      { "id": "plague-marines-strat-4", "name": "Nurglings", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo a 3″ o menos de un Marine de Plaga, o con tu ficha de Veneno a 7″ o menos de uno: resta 1 a su LPA hasta el final de su siguiente activación." },
+      { "id": "plague-marines-fire-5", "name": "Veneno virulento", "kind": "firefight", "cpCost": 1, "description": "En la activación o contraacción de un Marine de Plaga, un enemigo a 3″ o menos, o visible a 7″ o menos, gana tu ficha de Veneno si no la tenía." },
+      { "id": "plague-marines-fire-6", "name": "Muerte venenosa", "kind": "firefight", "cpCost": 1, "description": "Al quedar incapacitado un Marine de Plaga, antes de retirarlo: cada enemigo visible a 3″ o menos gana tu ficha de Veneno; a los que ya la tenían (o la ganan así) les inflige 1 de daño en su lugar." },
+      { "id": "plague-marines-fire-7", "name": "Resiliencia enfermiza", "kind": "firefight", "cpCost": 1, "description": "Cuando un dado inflija daño a un Marine de Plaga: hasta el final de la activación o contraacción, Asquerosamente Resistente resta 1 sin tirar (mínimo 2 de daño)." },
+      { "id": "plague-marines-fire-8", "name": "Maldición de putrefacción", "kind": "firefight", "cpCost": 1, "description": "Al disparar o combatir contra un enemigo a 3″ o menos (7″ si tiene tu ficha de Veneno), tras sus tiradas: por cada 3 que saque sufre 1 de daño, ese dado no es éxito y no puede repetirse." }
     ],
     "operatives": [
       {
@@ -15479,8 +15467,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           {
-            "name": "Asquerosamente resistente",
-            "description": "Al recibir daño, tira 1D6 por cada herida perdida y con 5+ la ignora; además aplica marcadores de veneno."
+            "name": "Bendición del Abuelo",
+            "description": "Bendición del Abuelo: si un enemigo con tu ficha de Veneno pierde heridas a 7″ o menos de él, recupera hasta esa cantidad (máx. 3 por punto de inflexión)."
           }
         ],
         "keywords": [
@@ -15488,6 +15476,28 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Líder Pútrido"
         ]
+      },
+      {
+        "id": "bombardier",
+        "name": "Granadero Marine de Plaga",
+        "codename": "",
+        "role": "Granadero",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "bombardier-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "bombardier-w2", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "bombardier-w3", "name": "Granada de plaga", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Alcance 6″", "Área 2″", "Saturación", "Severo", "Veneno*", "Tóxica*"] },
+          { "id": "bombardier-w4", "name": "Granada krak", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 6″", "Penetración 1", "Severo"] }
+        ],
+        "rules": [
+          { "name": "Granadero", "description": "Puede usar granadas de plaga y krak sin gastar los usos limitados del equipo; mejora en 1 su Impacto con ellas (ya aplicado: 3+) y sus granadas de plaga ganan Tóxica*." }
+        ],
+        "keywords": ["Marines de Plaga", "Caos", "Granadero"]
       },
       {
         "id": "icon-bearer",
@@ -15530,7 +15540,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Icono del Contagio",
-            "description": "Suma 1 a su LPA al controlar marcadores de objetivo y potencia el alcance del aura de contagio de Nurgle."
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más. Icono de Contagio: si está en territorio enemigo, el ardid Contagio cuesta 0 PM."
           }
         ],
         "keywords": [
@@ -15582,7 +15592,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Furia purulenta",
-            "description": "Sus golpes críticos con el mayal eliminan éxitos enemigos y propagan marcadores de veneno en combate."
+            "description": "Mayal (1 PA, cuenta como Combatir, no con orden Oculto): inflige 1D3+2 de daño a cada otro agente visible a 2″ o menos, tirando por separado; si el 1D3 contra un enemigo es 3, gana tu ficha de Veneno si no la tenía."
           }
         ],
         "keywords": [
@@ -15645,7 +15655,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Lluvia corrosiva",
-            "description": "Satura posiciones atrincheradas ignorando cobertura e infectando multiples objetivos a corto alcance."
+            "description": "Su escupidor satura e infecta a varios objetivos cercanos con Ráfaga 2″ y Veneno*."
           }
         ],
         "keywords": [
@@ -15718,7 +15728,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Miasma venenoso",
-            "description": "Acción psíquica que inflige marcadores de veneno a enemigos visibles o regenera heridas de un aliado cercano."
+            "description": "Miasma venenoso (1 PA, psíquica): un enemigo visible a 7″ o menos, o objetivo válido, gana tu ficha de Veneno; si ya la tenía, sufre 3 de daño. Vitalidad putrescente (1 PA, psíquica, 1 vez por punto de inflexión): un aliado visible a 3″ o menos recupera heridas: tira 2D6, si suman 7 recupera 7; si no, el dado mayor. Ninguna en contacto con un enemigo."
           }
         ],
         "keywords": [
@@ -15726,6 +15736,26 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Psíquico de Nurgle"
         ]
+      },
+      {
+        "id": "warrior",
+        "name": "Guerrero Marine de Plaga",
+        "codename": "",
+        "role": "Guerrero",
+        "apl": 3,
+        "mov": 5,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "warrior-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Tóxica*"] },
+          { "id": "warrior-w2", "name": "Cuchillo de plaga", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Severo", "Veneno*"] }
+        ],
+        "rules": [
+          { "name": "Fortaleza repulsiva", "description": "Al dispararle, sus resultados de dados de defensa de 5+ son éxitos críticos." }
+        ],
+        "keywords": ["Marines de Plaga", "Caos", "Guerrero"]
       }
     ]
   },

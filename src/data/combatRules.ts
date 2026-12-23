@@ -155,6 +155,11 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "plague-marines", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter, bólter o arma psíquica.` },
   { factionId: "plague-marines", role: "defend", text: minusOn(4) },
+  { factionId: "plague-marines", role: "any", text: "Si inflige daño con Veneno*, el objetivo gana tu ficha de Veneno; al activarse con ella sufre 1 de daño. Tóxica* suma 1 a ambos daños si ya la tenía al empezar la acción." },
+  { factionId: "plague-marines", onlyFor: ["bombardier"], role: "attack", kind: "shoot", text: "Granadero: granadas de plaga y krak sin gastar usos limitados, Impacto mejorado en 1 (3+) y granada de plaga con Tóxica*." },
+  { factionId: "plague-marines", onlyFor: ["warrior"], role: "defend", kind: "shoot", text: "Fortaleza repulsiva: sus dados de defensa de 5+ son éxitos críticos." },
+  { factionId: "plague-marines", onlyFor: ["champion"], role: "any", text: 'Bendición del Abuelo: si un envenenado pierde heridas a 7" o menos, el Campeón recupera hasta esa cantidad (máx. 3 por punto de inflexión).' },
+  { factionId: "plague-marines", onlyFor: ["icon-bearer"], role: "any", text: "Su LPA cuenta +1 para controlar marcadores; en territorio enemigo, Contagio cuesta 0 PM." },
 
   { factionId: "raveners", role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "raveners", onlyFor: ["wrecker"], role: "defend", text: "Todo daño de 4 o más le hace 1 menos." },

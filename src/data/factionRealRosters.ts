@@ -36,42 +36,22 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "factionRules": [
       {
         "name": "Astartes",
-        "description": "Cada agente puede realizar dos acciones de Disparar (al menos una con arma bólter) o dos acciones de Combatir por activación."
+        "description": "En cada activación puede hacer dos acciones de Disparar o dos de Combatir. Si dispara dos veces, al menos una debe ser con arma bólter (arma a distancia con «bólter» en el nombre); si las dos son con rifle bólter de francotirador o con bólter pesado, la segunda cuesta 1 PA más. Puede contraactuar con cualquier orden."
       },
       {
         "name": "Tácticas de Capítulo",
-        "description": "Elige dos tácticas de Capítulo antes de la partida para todo el comando (puntería, asalto, resistencia o movilidad)."
+        "description": "Al elegir el comando seleccionas una táctica primaria y una secundaria para todos tus Ángeles de la Muerte durante la batalla. Repetir la misma no se acumula. En campaña o torneo se mantienen las mismas en todas las batallas. Agresivos: sus armas cuerpo a cuerpo tienen Desgarradora. Duelistas: al combatir o replicar, cada éxito normal puede bloquear un crítico sin resolver, salvo que el arma enemiga tenga Brutal. Resueltos: puedes ignorar los cambios a su LPA y no les afecta Choque. Sigilosos: al dispararles, si retienen alguna salvación por cobertura, retienen una más o convierten una en crítica (no se suma a la mejora por terreno elevado). Móviles: Retirarse cuesta 1 PA menos y pueden Cargar estando en contacto con un enemigo y salir de ese contacto. Resistentes: al dispararles, sus dados de defensa de 5+ son críticos; al replicar, el primer dado que les haga 3 o más de daño normal hace 1 menos. Tiradores: si en la activación no cargaron, se retiraron ni se reposicionaron, sus armas bólter tienen Preciso 1 y Severo al disparar. Especialistas en asedio: sus armas a distancia tienen Saturación y, al combatir o replicar, los enemigos no pueden apoyar."
       }
     ],
     "ploys": [
-      {
-        "id": "angels-of-death-strat-1",
-        "name": "Y no conocerán el miedo",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus agentes Ángeles de la Muerte ignoran los penalizadores a Impacto y Movimiento por estar Heridos hasta el final del turno."
-      },
-      {
-        "id": "angels-of-death-strat-2",
-        "name": "Doctrina de asalto",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las armas cuerpo a cuerpo de tus agentes ganan Equilibrado al cargar hasta el final del punto de inflexión."
-      },
-      {
-        "id": "angels-of-death-fire-3",
-        "name": "Furia transhumana",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "En combate cercano, convierte uno de tus éxitos normales retenidos en éxito crítico."
-      },
-      {
-        "id": "angels-of-death-fire-4",
-        "name": "Adaptabilidad táctica",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Cambia una táctica de Capítulo activa para un agente durante su activación actual."
-      }
+      { "id": "angels-of-death-strat-1", "name": "Doctrina de combate", "kind": "strategy", "cpCost": 1, "description": "Elige una doctrina; las armas de tus Ángeles de la Muerte tienen Equilibrado mientras la cumplan. Devastadora: al disparar a un agente a más de 6″. Táctica: al disparar a un agente a 6″ o menos. Asalto: al combatir o replicar." },
+      { "id": "angels-of-death-strat-2", "name": "Indomitus", "kind": "strategy", "cpCost": 1, "description": "Cuando disparen a uno de tus Ángeles de la Muerte, si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal." },
+      { "id": "angels-of-death-strat-3", "name": "Y no conocerán el miedo", "kind": "strategy", "cpCost": 1, "description": "Puedes ignorar los cambios a las estadísticas de tus Ángeles de la Muerte por estar Heridos, incluidas las de sus armas." },
+      { "id": "angels-of-death-strat-4", "name": "Tácticas adaptativas", "kind": "strategy", "cpCost": 1, "description": "Cambia tu Táctica de Capítulo secundaria. Al final del punto de inflexión vuelve la original." },
+      { "id": "angels-of-death-fire-5", "name": "Ajustar doctrina", "kind": "firefight", "cpCost": 1, "description": "En la activación de un Ángel de la Muerte, antes o después de una acción: si ya usaste Doctrina de combate en este punto de inflexión, cambia la doctrina elegida." },
+      { "id": "angels-of-death-fire-6", "name": "Ira de la venganza", "kind": "firefight", "cpCost": 1, "description": "Cuando un Ángel de la Muerte contraactúa, puede hacer gratis una acción adicional de 1 PA, distinta de la otra." },
+      { "id": "angels-of-death-fire-7", "name": "Fisiología transhumana", "kind": "firefight", "cpCost": 1, "description": "Cuando disparen a un Ángel de la Muerte, al tirar los dados de defensa puedes retener uno de tus éxitos normales como crítico." },
+      { "id": "angels-of-death-fire-8", "name": "Asalto de choque", "kind": "firefight", "cpCost": 1, "description": "Al combatir con un Ángel de la Muerte que cargó en la misma activación, antes de resolver los dados: hasta el final de la acción su arma cuerpo a cuerpo tiene Choque y su primer golpe hace 1 de daño más (máximo 7)." }
     ],
     "operatives": [
       {
@@ -129,8 +109,12 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           {
+            "name": "Líder heroico",
+            "description": "Una vez por punto de inflexión puedes hacer una de estas cosas: usar por 0 PM un ardid de tiroteo sobre este agente (no Repetición de mando); usar Doctrina de combate al activar a un Ángel de la Muerte pagando su coste, si no la usaste ya en este punto de inflexión; o usar Ajustar doctrina por 0 PM. Las dos últimas exigen que esté en la zona de aniquilación y sin enemigos en contacto."
+          },
+          {
             "name": "Halo de Hierro",
-            "description": "Una vez por punto de inflexión, puede reducir a la mitad el daño de un dado de ataque enemigo resuelto contra él."
+            "description": "Una vez por batalla, cuando un dado de ataque le inflija daño normal, puedes ignorar ese daño."
           }
         ],
         "keywords": [
@@ -256,8 +240,12 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           {
-            "name": "Táctica de Doctrina",
-            "description": "Al combatir cuerpo a cuerpo durante su activación, puede repetir un dado de ataque fallido."
+            "name": "Guerra doctrinal",
+            "description": "Si está en la zona de aniquilación, las opciones Asalto y Táctica de Doctrina de combate te cuestan 0 PM, una vez por batalla cada una."
+          },
+          {
+            "name": "Veterano del Capítulo",
+            "description": "Si despliegas a este agente, al final de la selección de agentes elige una Táctica de Capítulo adicional para él durante la batalla. No hace falta repetirla en campaña o torneo."
           }
         ],
         "keywords": [
@@ -305,7 +293,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Granadero",
-            "description": "Porta granadas de fragmentación y perforantes adicionales sin consumir el limite de equipo del comando."
+            "description": "Puede usar granadas de fragmentación y krak (equipo universal) sin gastar los usos limitados del equipo. Con ellas mejora en 1 el Impacto."
           }
         ],
         "keywords": [
@@ -396,7 +384,11 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Capa de Camuflaje",
-            "description": "Cuando está en cobertura, conserva un dado de defensa adicional como éxito crítico frente a disparos enemigos."
+            "description": "Al dispararle se ignora Saturación. Tiene la Táctica de Capítulo Sigilosos; si además la elegiste para el comando, puedes usar sus dos opciones: retener dos salvaciones por cobertura, una normal y una crítica."
+          },
+          {
+            "name": "Ópticas",
+            "description": "1 PA. Hasta el inicio de su siguiente activación, los enemigos no pueden estar oscurecidos cuando dispara. No puede hacerla en contacto con un enemigo."
           }
         ],
         "keywords": [
@@ -465,12 +457,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Blindaje Gravis",
-            "description": "Su armadura Gravis ignora penalizadores leves por heridas y resiste fuego concentrado en objetivos clave."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Ángeles de la Muerte",
           "Imperium",
@@ -572,12 +559,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Astartes",
-            "description": "Puede efectuar dos acciones de disparo en su activación usando armas bólter reglamentarias."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Ángeles de la Muerte",
           "Imperium",
@@ -655,12 +637,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Disciplina Bólter",
-            "description": "Puede ejecutar dos acciones de disparo o dos de combate en la misma activación sin coste adicional."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Ángeles de la Muerte",
           "Imperium",
@@ -703,12 +680,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Furia de Asalto",
-            "description": "Gana un impacto crítico adicional cuando combate por el control de un marcador de objetivo."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Ángeles de la Muerte",
           "Imperium",
@@ -738,7 +710,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "angels-of-death-intercessor-sergeant-w9", "name": "Martillo trueno", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 5, "dmgCrit": 6, "rules": ["Choque", "Aturdidor"] }
         ],
         "rules": [
-          { "name": "Guerra doctrinal", "description": "Si está en la zona de aniquilación, las opciones Devastadora y Táctica de Doctrina de Combate te cuestan 0 PM, una vez por batalla cada una." }
+          { "name": "Guerra doctrinal", "description": "Si está en la zona de aniquilación, las opciones Devastadora y Táctica de Doctrina de combate te cuestan 0 PM, una vez por batalla cada una." },
+          { "name": "Veterano del Capítulo", "description": "Si despliegas a este agente, al final de la selección de agentes elige una Táctica de Capítulo adicional para él durante la batalla. No hace falta repetirla en campaña o torneo." }
         ],
         "keywords": ["Ángeles de la Muerte", "Imperium", "Líder de fuego táctico"]
       }
@@ -16342,7 +16315,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "plague-marines-strat-2", "name": "Muerte pesada", "kind": "strategy", "cpCost": 1, "description": "Al disparar o combatir en una activación en la que no se movió más de 3″, o al replicar, sus armas ganan Incesante." },
       { "id": "plague-marines-strat-3", "name": "Nube de moscas", "kind": "strategy", "cpCost": 1, "description": "Coloca tu marcador de Nube de Moscas: un Marine de Plaga totalmente a 1″ o menos de él queda oscurecido para quien le dispare desde más de 3″. Retira el marcador al inicio de la siguiente fase de Estrategia." },
       { "id": "plague-marines-strat-4", "name": "Nurglings", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo a 3″ o menos de un Marine de Plaga, o con tu ficha de Veneno a 7″ o menos de uno: resta 1 a su LPA hasta el final de su siguiente activación." },
-      { "id": "plague-marines-fire-5", "name": "Veneno virulento", "kind": "firefight", "cpCost": 1, "description": "En la activación o contraacción de un Marine de Plaga, un enemigo a 3″ o menos, o visible a 7″ o menos, gana tu ficha de Veneno si no la tenía." },
+      { "id": "plague-marines-fire-5", "name": "Veneno virulento", "kind": "firefight", "cpCost": 1, "description": "En la activación o contraacción de un Marine de Plaga, elige una opción. Un enemigo a 3″ o menos, o visible a 7″ o menos, gana tu ficha de Veneno si no la tenía. O tira 2D6: con 7 o más, un enemigo a 7″ o menos la gana si no la tenía." },
       { "id": "plague-marines-fire-6", "name": "Muerte venenosa", "kind": "firefight", "cpCost": 1, "description": "Al quedar incapacitado un Marine de Plaga, antes de retirarlo: cada enemigo visible a 3″ o menos gana tu ficha de Veneno; a los que ya la tenían (o la ganan así) les inflige 1 de daño en su lugar." },
       { "id": "plague-marines-fire-7", "name": "Resiliencia enfermiza", "kind": "firefight", "cpCost": 1, "description": "Cuando un dado inflija daño a un Marine de Plaga: hasta el final de la activación o contraacción, Asquerosamente Resistente resta 1 sin tirar (mínimo 2 de daño)." },
       { "id": "plague-marines-fire-8", "name": "Maldición de putrefacción", "kind": "firefight", "cpCost": 1, "description": "Al disparar o combatir contra un enemigo a 3″ o menos (7″ si tiene tu ficha de Veneno), tras sus tiradas: por cada 3 que saque sufre 1 de daño, ese dado no es éxito y no puede repetirse." }
@@ -16430,7 +16403,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "bombardier-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "bombardier-w2", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "bombardier-w3", "name": "Granada de plaga", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Alcance 6″", "Área 2″", "Saturación", "Severo", "Veneno*", "Tóxica*"] },
-          { "id": "bombardier-w4", "name": "Granada krak", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 6″", "Penetración 1", "Severo"] }
+          { "id": "bombardier-w4", "name": "Granada krak", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 6″", "Penetración 1", "Saturación"] }
         ],
         "rules": [
           { "name": "Granadero", "description": "Puede usar granadas de plaga y krak sin gastar los usos limitados del equipo; mejora en 1 su Impacto con ellas (ya aplicado: 3+) y sus granadas de plaga ganan Tóxica*." }
@@ -16499,8 +16472,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           {
-            "name": "Furia purulenta",
-            "description": "Mayal (1 PA, cuenta como Combatir, no con orden Oculto): inflige 1D3+2 de daño a cada otro agente visible a 2″ o menos, tirando por separado; si el 1D3 contra un enemigo es 3, gana tu ficha de Veneno si no la tenía."
+            "name": "Mayal",
+            "description": "1 PA, cuenta como Combatir y no puede hacerla con orden Oculto. Inflige 1D3+2 de daño a cada otro agente visible a 2″ o menos, tirando por separado; si el 1D3 contra un enemigo es 3, gana tu ficha de Veneno si no la tenía."
           }
         ],
         "keywords": [
@@ -16560,12 +16533,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Lluvia corrosiva",
-            "description": "Su escupidor satura e infecta a varios objetivos cercanos con Ráfaga 2″ y Veneno*."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Marines de Plaga",
           "Caos",
@@ -16636,7 +16604,11 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Miasma venenoso",
-            "description": "Miasma venenoso (1 PA, psíquica): un enemigo visible a 7″ o menos, o objetivo válido, gana tu ficha de Veneno; si ya la tenía, sufre 3 de daño. Vitalidad putrescente (1 PA, psíquica, 1 vez por punto de inflexión): un aliado visible a 3″ o menos recupera heridas: tira 2D6, si suman 7 recupera 7; si no, el dado mayor. Ninguna en contacto con un enemigo."
+            "description": "1 PA, psíquica. Un enemigo visible a 7″ o menos, o que sea objetivo válido, gana tu ficha de Veneno; si ya la tenía, sufre 3 de daño. No puede hacerla en contacto con un enemigo."
+          },
+          {
+            "name": "Vitalidad putrescente",
+            "description": "1 PA, psíquica, una vez por punto de inflexión. Elige un aliado visible a 3″ o menos y tira 2D6: si suman 7 recupera 7 heridas; si no, tantas como el dado mayor. No puede hacerla en contacto con un enemigo."
           }
         ],
         "keywords": [
@@ -16685,8 +16657,12 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           {
+            "name": "Portaicono",
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más. No es un cambio a su estadística, así que se suma a los demás."
+          },
+          {
             "name": "Icono del Contagio",
-            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más. Icono de Contagio: si está en territorio enemigo, el ardid Contagio cuesta 0 PM."
+            "description": "Mientras esté en territorio enemigo, el ardid Contagio te cuesta 0 PM."
           }
         ],
         "keywords": [

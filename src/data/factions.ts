@@ -254,16 +254,16 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
       {
         name: "Triangulación Auspex",
         description:
-          "El ardid de tiroteo Lecturas de Auspex avanzadas cuesta 0 PM si este agente no está en zona de control enemiga y el blanco de Disparar (blanco principal si procede) es visible para este agente.",
+          "El ardid de tiroteo Escáner auspex avanzado cuesta 0 PM si este agente no está en zona de control enemiga y el blanco de Disparar (blanco principal si procede) es visible para este agente. No tiene que ser él quien dispare. En los demás disparos de esa activación el ardid solo vale si se cumple lo mismo.",
       },
     ],
     keywords: ["Vigías de la Muerte", "Imperium", "Adeptus Astartes", "Disruptor"],
   },
   {
     id: "tirador",
-    name: "Veterano Tirador",
+    name: "Veterano Artillero",
     codename: "Ezra Malach",
-    role: "Veterano Tirador",
+    role: "Veterano Artillero",
     apl: 3,
     mov: 6,
     save: 3,
@@ -314,7 +314,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
       },
     ],
     rules: [],
-    keywords: ["Vigías de la Muerte", "Imperium", "Adeptus Astartes", "Tirador"],
+    keywords: ["Vigías de la Muerte", "Imperium", "Adeptus Astartes", "Artillero"],
   },
   {
     id: "deathwatch-blademaster",
@@ -375,7 +375,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     ],
     rules: [
       { name: "Asalto brutal", description: "Al combatir, su martillo gana Brutal. Si además cargó, gana Incesante hasta el final de la activación o contraacción." },
-      { name: "Fuerza agresiva", description: "Al combatir o replicar, cada daño normal o crítico de 3 o más le hace 1 menos." },
+      { name: "Fuerza agresiva", description: "Al combatir o replicar, cada daño normal o crítico de 3 o más le hace 1 menos. No se suma a El escudo que mata." },
     ],
     keywords: ["Vigías de la Muerte", "Imperium", "Portador del martillo"],
   },
@@ -423,7 +423,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
   },
   {
     id: "deathwatch-marksman",
-    name: "Veterano Tirador Stalker",
+    name: "Veterano Tirador",
     codename: "",
     role: "Tirador de largo alcance",
     apl: 3,
@@ -446,52 +446,68 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
 
 const DEATHWATCH_PLOYS: FactionPloy[] = [
   {
-    id: "dw-strat-doctrina",
-    name: "Doctrina de vigilancia",
+    id: "dw-strat-tacticas-mision",
+    name: "Tácticas de misión",
     kind: "strategy",
     cpCost: 1,
     description:
-      "Elige una doctrina táctica hasta el final del punto de inflexión para potenciar la puntería o el combate cuerpo a cuerpo de tus Vigías.",
+      "Elige Oculto o En guardia. Al disparar o combatir contra un enemigo con esa orden, las armas de tus Vigías de la Muerte tienen Equilibrado.",
   },
   {
-    id: "dw-strat-municion",
-    name: "Munición especial",
+    id: "dw-strat-escudo-que-mata",
+    name: "El escudo que mata",
     kind: "strategy",
     cpCost: 1,
     description:
-      "Las armas bólter de tus Vigías de la Muerte ganan Letal 5+ o Penetración 1 hasta el final del punto de inflexión.",
+      "Cada daño normal o crítico de 4 o más hace 1 menos a tus Vigías de la Muerte que estén por completo en territorio enemigo.",
   },
   {
-    id: "dw-strat-deber",
-    name: "Deber inquebrantable",
+    id: "dw-strat-larga-vigilia",
+    name: "La Larga Vigilia",
     kind: "strategy",
     cpCost: 1,
     description:
-      "Tus agentes Vigías de la Muerte pueden realizar una acción de vigilancia o ignorar penalizadores por heridas al contraactuar.",
+      "Cuando disparen a uno de tus Vigías de la Muerte que esté por completo en tu territorio, puedes repetir uno de tus dados de defensa.",
+  },
+  {
+    id: "dw-strat-sin-miedo",
+    name: "Y no conocerán el miedo",
+    kind: "strategy",
+    cpCost: 1,
+    description:
+      "Puedes ignorar los cambios a las estadísticas de tus Vigías de la Muerte por estar Heridos, incluidas las de sus armas.",
   },
   {
     id: "dw-fire-auspex",
-    name: "Lecturas de Auspex avanzadas",
+    name: "Escáner auspex avanzado",
     kind: "firefight",
     cpCost: 1,
     description:
-      "Al disparar con un Vigía de la Muerte, el objetivo pierde beneficios de cobertura y no puede considerarse Oscurecido.",
+      "Cuando un Vigía de la Muerte dispara: hasta el final de la activación o contraacción, sus armas a distancia tienen Saturación y los enemigos no pueden estar oscurecidos.",
   },
   {
-    id: "dw-fire-solo-muerte",
-    name: "Solo en la muerte termina el deber",
+    id: "dw-fire-transhumana",
+    name: "Fisiología transhumana",
     kind: "firefight",
     cpCost: 1,
     description:
-      "Cuando un Vigía de la Muerte amigo queda incapacitado, realiza inmediatamente una acción gratuita de Disparar o Combatir antes de retirarlo.",
+      "Cuando disparen a un Vigía de la Muerte, al tirar los dados de defensa puedes retener uno de tus éxitos normales como crítico.",
   },
   {
-    id: "dw-fire-hermandad",
-    name: "Hermandad de la Larga Vigilia",
+    id: "dw-fire-xenos",
+    name: "No toleréis al xenos",
     kind: "firefight",
     cpCost: 1,
     description:
-      "Al defender o combatir en un marcador de objetivo, repite un dado de ataque o defensa adicional.",
+      "Después de tirar tus dados de ataque contra un agente sin la palabra clave Imperium, el arma de tu Vigía de la Muerte tiene Incesante. Si el agente tampoco tiene Caos, tiene Implacable.",
+  },
+  {
+    id: "dw-fire-rastreo",
+    name: "Rastreo auspicator",
+    kind: "firefight",
+    cpCost: 1,
+    description:
+      "Cuando un Vigía de la Muerte contraactúa, antes de su primera acción puedes cambiar su orden.",
   },
 ];
 
@@ -1586,14 +1602,14 @@ const CORE_FACTIONS: FactionData[] = [
     heroImages: FACTION_IMAGES_MANIFEST.deathwatch ?? [],
     factionRules: [
       {
-        name: "Mando estratégico y Triangulación",
+        name: "Astartes veteranos",
         description:
-          "El Sargento puede rebajar a 0 PM un ardid de estrategia y uno de tiroteo una vez por batalla; el Disruptor habilita Lecturas de Auspex gratuitas si tiene línea de visión.",
+          "En cada activación puede hacer dos acciones de Disparar o dos de Combatir. El segundo disparo cuesta 1 PA más si en los dos usa lanzagranadas auxiliar, cañón frag, incinerador de plasma pesado, bólter pesado Infernus, pistola de plasma o rifle bólter Stalker, o si en alguno usa la bomba de fusión. Puede contraactuar con cualquier orden y, al hacerlo, tiene gratis una acción adicional de 1 PA, distinta de la otra; no puede Combatir y Disparar en la misma contraacción.",
       },
       {
-        name: "Escudo de tormenta (Égida)",
+        name: "Munición de edición especial",
         description:
-          "Reduce en 1 el valor de Penetración de los ataques a distancia recibidos por el Veterano Égida.",
+          'Una vez por punto de inflexión, al elegir arma para Disparar, las armas a distancia de ese agente tienen una de estas reglas hasta el final de la acción: Área 1" (no si el perfil tiene Ráfaga), Devastadora 1, Letal 5+, Críticos de penetración 1, Saturación o Severo. No vale con granadas explosivas ni con la bomba de fusión.',
       },
     ],
     ploys: DEATHWATCH_PLOYS,

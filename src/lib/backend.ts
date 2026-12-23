@@ -1851,17 +1851,18 @@ function combatContext(
     "attackerPlayerId" | "defenderPlayerId" | "attackerOperativeId" | "defenderOperativeId"
   >,
 ): CombatContext {
-  const side = (playerId: string, operativeId: string) => {
+  const side = (playerId: string, operativeId: string, rivalId: string) => {
     const player = snapshot.players.find((p) => p.id === playerId);
+    const rival = snapshot.players.find((p) => p.id === rivalId);
     const operative = snapshot.operatives.find((op) => op.id === operativeId);
     if (!player || !operative) {
       throw new BackendError("Falta un agente de esta tirada.", "INVALID_COMBAT", 404);
     }
-    return sideContext(player, operative);
+    return sideContext(player, operative, rival?.factionId);
   };
   return {
-    attacker: side(combat.attackerPlayerId, combat.attackerOperativeId),
-    defender: side(combat.defenderPlayerId, combat.defenderOperativeId),
+    attacker: side(combat.attackerPlayerId, combat.attackerOperativeId, combat.defenderPlayerId),
+    defender: side(combat.defenderPlayerId, combat.defenderOperativeId, combat.attackerPlayerId),
   };
 }
 

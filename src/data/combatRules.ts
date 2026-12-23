@@ -39,10 +39,11 @@ const medic = (wounds: string): string =>
 const NOBS = ["killa-boss", "boss-nob", "dakka-boss", "hacka-boss", "klaw-boss", "klobber-boss", "skorcha-boss"].map((nob) => `nobz-mob-${nob}`);
 
 export const COMBAT_RULES: readonly CombatRule[] = [
-  { factionId: "angels-of-death", role: "attack", text: `${TWO_ACTIONS} Aplica también tus dos tácticas de capítulo.` },
-  { factionId: "angels-of-death", role: "defend", text: "Aplica tus dos tácticas de capítulo (Sigiloso, Resistente, Duelista)." },
+  { factionId: "angels-of-death", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con arma bólter; si los dos son con rifle bólter de francotirador o bólter pesado, el segundo cuesta 1 PA más.` },
+  { factionId: "angels-of-death", role: "any", text: "Aplica tus Tácticas de Capítulo, primaria y secundaria." },
   { factionId: "angels-of-death", onlyFor: ["aod-captain"], role: "defend", text: IGNORE_ONCE },
-  { factionId: "angels-of-death", onlyFor: ["aod-eliminator"], role: "defend", kind: "shoot", text: NO_SATURATE },
+  { factionId: "angels-of-death", onlyFor: ["aod-eliminator"], role: "defend", kind: "shoot", text: `${NO_SATURATE} ${EXTRA_COVER}` },
+  { factionId: "angels-of-death", onlyFor: ["aod-grenadier"], role: "attack", kind: "shoot", text: "Granadero: granadas de fragmentación y krak sin gastar usos limitados, con el Impacto mejorado en 1." },
 
   { factionId: "blades-of-khaine", role: "attack", text: "Puedes usar una Técnica de Aspecto por activación, cada una una vez por ronda." },
   { factionId: "blades-of-khaine", onlyFor: ["bok-dire-avenger-exarch", "bok-banshee-exarch", "bok-scorpion-exarch"], role: "attack", text: TWO_ACTIONS },
@@ -80,11 +81,12 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "death-korps", onlyFor: ["death-korps-bruiser"], role: "any", kind: "fight", text: IGNORE_FIGHT },
   { factionId: "death-korps", needs: "death-korps-medic", othersOnly: true, role: "defend", text: medic("1 herida") },
 
-  { factionId: "deathwatch", role: "attack", text: `${TWO_ACTIONS} Con armas pesadas en los dos disparos, el segundo cuesta 1 PA más.` },
-  { factionId: "deathwatch", role: "attack", kind: "shoot", text: "Munición especial: una vez por ronda puedes añadir una regla al arma." },
+  { factionId: "deathwatch", role: "attack", text: `${TWO_ACTIONS} El segundo disparo cuesta 1 PA más si en los dos usa lanzagranadas auxiliar, cañón frag, incinerador de plasma, bólter Infernus, pistola de plasma o rifle Stalker, o si en alguno usa la bomba de fusión.` },
+  { factionId: "deathwatch", role: "attack", text: "Al contraactuar puede hacer gratis otra acción de 1 PA distinta, pero no Combatir y Disparar en la misma contraacción." },
+  { factionId: "deathwatch", role: "attack", kind: "shoot", text: 'Munición de edición especial: una vez por ronda, el arma gana Área 1" (no con Ráfaga), Devastadora 1, Letal 5+, Críticos de penetración 1, Saturación o Severo. No con granadas ni bomba de fusión.' },
   { factionId: "deathwatch", onlyFor: ["deathwatch-blademaster"], role: "any", kind: "fight", text: BLOCK_FIRST },
   { factionId: "deathwatch", onlyFor: ["deathwatch-demolisher"], role: "attack", kind: "fight", text: "Su martillo gana Brutal. Si cargó, también Incesante." },
-  { factionId: "deathwatch", onlyFor: ["deathwatch-demolisher"], role: "any", kind: "fight", text: LESS_FROM_THREE },
+  { factionId: "deathwatch", onlyFor: ["deathwatch-demolisher"], role: "any", kind: "fight", text: `${LESS_FROM_THREE} No se suma a El escudo que mata.` },
 
   { factionId: "elucidian-starstriders", onlyFor: ["elucia-vhane", "death-cult-executioner"], role: "defend", kind: "shoot", text: NO_PIERCING },
   { factionId: "elucidian-starstriders", onlyFor: ["elucia-vhane"], role: "attack", text: "Contra un enemigo ya herido, sus armas ganan Equilibrado (o Incesante si ya lo tenían)." },

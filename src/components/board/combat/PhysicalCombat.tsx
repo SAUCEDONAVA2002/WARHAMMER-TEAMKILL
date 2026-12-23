@@ -189,7 +189,8 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
   const received = hot ? hotDamage(hotDie, combat.hitThreshold) : taken;
   const teamRerolls = (playerId: string, dice: "attack" | "defense") => {
     const player = board.playersById[playerId];
-    return player ? teamReroll(player.factionId, dice) : null;
+    const rival = board.playersById[playerId === combat.attackerPlayerId ? combat.defenderPlayerId : combat.attackerPlayerId];
+    return player ? teamReroll(player.factionId, dice, rival?.factionId) : null;
   };
 
   const apply = () => board.resolveCombat(combat, { dealt, taken: hot ? hotDamage(hotDie, combat.hitThreshold) : taken });

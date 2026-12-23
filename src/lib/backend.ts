@@ -890,6 +890,70 @@ function isBroadcastFxEvent(value: unknown): value is BroadcastFxEvent {
   );
 }
 
+
+// Reparación de escuadras Marines de Plaga sembradas antes de que existieran
+// Granadero y Guerrero (el workflow de migraciones no puede aplicarlas sin
+// secretos de Supabase en GitHub). Solo toca al jugador propio, no reinicia
+// la partida y no cambia daño, orden ni estado de los demás agentes.
+async function repairPlagueMarinesSquad(
+  sb: ReturnType<typeof getSupabaseClient>,
+  room: RoomRow,
+  players: PlayerRow[],
+  operatives: OperativeRow[],
+  userId: string,
+): Promise<boolean> {
+  if (room.status === "finished") return false;
+  const me = players.find(
+    (p) => p.user_id === userId && !p.is_spectator && p.faction_id === "plague-marines",
+  );
+  if (!me) return false;
+  const mine = operatives.filter((o) => o.player_id === me.id);
+  if (mine.length === 0) return false;
+  const templates = new Set(mine.map((o) => o.template_id));
+  const maxSort = mine.reduce((m, o) => Math.max(m, o.sort_order), -1);
+  let changed = false;
+  let nextSort = maxSort + 1;
+
+  const insert = async (templateId: string, name: string, role: string) => {
+    const { error } = await sb.from("operatives").insert({
+      room_id: room.id,
+      player_id: me.id,
+      template_id: templateId,
+      custom_name: name,
+      role,
+      max_wounds: 14,
+      base_apl: 3,
+      portrait_url: "",
+      sort_order: nextSort++,
+    });
+    if (error) throw error;
+    templates.add(templateId);
+    changed = true;
+  };
+
+  // Escuadra vieja de 5: falta el Granadero para llegar a 6.
+  if (!templates.has("bombardier") && mine.length < 6) {
+    await insert("bombardier", "Granadero Marine de Plaga", "Granadero");
+  }
+
+  // Sala SCM6U3: Guerrero dentro, Portador del Icono fuera.
+  if (room.code === "SCM6U3") {
+    if (!templates.has("warrior")) {
+      await insert("warrior", "Guerrero Marine de Plaga", "Guerrero");
+    }
+    const icon = mine.find((o) => o.template_id === "icon-bearer");
+    if (icon && templates.has("warrior")) {
+      if (room.active_operative_id === icon.id) {
+        await sb.from("rooms").update({ active_operative_id: null }).eq("id", room.id);
+      }
+      const { error } = await sb.from("operatives").delete().eq("id", icon.id);
+      if (error) throw error;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   const code = normalizeCode(roomCode);
   if (!isSupabaseConfigured()) {
@@ -899,7 +963,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     return data.snapshot;
   }
 
-  await getCurrentUserId();
+  const userId = await getCurrentUserId();
   const sb = getSupabaseClient();
   const { data: roomRow, error: roomErr } = await sb
     .from("rooms")
@@ -984,6 +1048,19 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
   if (operativesRes.error) throw mapSupabaseError(operativesRes.error);
+
+  try {
+    const repaired = await repairPlagueMarinesSquad(
+      sb,
+      roomRow,
+      playersRes.data,
+      operativesRes.data,
+      userId,
+    );
+    if (repaired) return fetchSnapshot(code);
+  } catch (err) {
+    console.warn("No se pudo reparar la escuadra Marines de Plaga", err);
+  }
   if (logsRes.error) throw mapSupabaseError(logsRes.error);
   if (combatRes.error) throw mapSupabaseError(combatRes.error);
   if (undoRes.error) throw mapSupabaseError(undoRes.error);

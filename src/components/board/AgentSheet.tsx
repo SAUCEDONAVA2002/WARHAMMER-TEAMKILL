@@ -80,6 +80,10 @@ function StatRail({ op, board, onOpen3D }: { op: OperativeState; board: BoardSta
 }
 
 const DIAL_IDLE_MS = 900;
+/** Un roce no cambia heridas: hay que mantener presionada la barra y luego arrastrar. */
+const DIAL_HOLD_MS = 400;
+const DIAL_HOLD_SLOP_PX = 8;
+const DIAL_STEP_PX = 20;
 
 function WoundDial({
   op,
@@ -93,18 +97,61 @@ function WoundDial({
   const [draft, setDraft] = useState<number | null>(null);
   const remaining = draft ?? Math.max(0, op.maxWounds - op.damage);
   const low = remaining * 2 <= op.maxWounds;
+  const drag = useRef<{ x: number; y: number; lastX: number; base: number; timer: number } | null>(null);
+  const [armed, setArmed] = useState(false);
   const commit = () => {
     if (draft !== null) onSetDamage(op.maxWounds - draft);
     setDraft(null);
   };
+  const endDrag = () => {
+    window.clearTimeout(drag.current?.timer);
+    drag.current = null;
+    setArmed(false);
+  };
+  const onHoldStart = (event: PointerEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+    const surface = event.currentTarget;
+    const { pointerId, clientX, clientY } = event;
+    endDrag();
+    const timer = window.setTimeout(() => {
+      const start = drag.current;
+      if (!start) return;
+      start.x = start.lastX;
+      surface.setPointerCapture(pointerId);
+      navigator.vibrate?.(15);
+      setArmed(true);
+    }, DIAL_HOLD_MS);
+    drag.current = { x: clientX, y: clientY, lastX: clientX, base: remaining, timer };
+  };
+  const onDragMove = (event: PointerEvent) => {
+    const start = drag.current;
+    if (!start) return;
+    start.lastX = event.clientX;
+    if (!armed) {
+      if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > DIAL_HOLD_SLOP_PX) endDrag();
+      return;
+    }
+    const steps = Math.trunc((event.clientX - start.x) / DIAL_STEP_PX);
+    setDraft(Math.min(op.maxWounds, Math.max(0, start.base + steps)));
+  };
+  const onDragEnd = () => {
+    const wasArmed = armed;
+    endDrag();
+    if (wasArmed) commit();
+  };
+  const onDragCancel = () => {
+    endDrag();
+    setDraft(null);
+  };
+  useEffect(() => () => window.clearTimeout(drag.current?.timer), []);
   const latestCommit = useRef(commit);
   latestCommit.current = commit;
   // Un lector de pantalla mueve la barra sin puntero ni teclado: se guarda al quedarse quieta.
   useEffect(() => {
-    if (draft === null) return;
+    if (draft === null || armed) return;
     const timer = window.setTimeout(() => latestCommit.current(), DIAL_IDLE_MS);
     return () => window.clearTimeout(timer);
-  }, [draft]);
+  }, [draft, armed]);
   return (
     <div className="flex items-center gap-3">
       <span className="font-sheet shrink-0 text-lg font-bold uppercase leading-none text-[var(--dim)]">Heridas</span>
@@ -118,11 +165,23 @@ function WoundDial({
             value={remaining}
             aria-label="Fijar heridas restantes"
             onChange={(e) => setDraft(Number(e.target.value))}
-            onPointerUp={commit}
-            onPointerCancel={commit}
             onKeyUp={commit}
             onBlur={commit}
-            className="wound-dial absolute inset-0 h-11 w-full cursor-pointer"
+            className="wound-dial pointer-events-none absolute inset-0 h-11 w-full"
+          />
+        ) : null}
+        {editable ? (
+          <div
+            aria-hidden="true"
+            title="Mantén presionada y arrastra para cambiar las heridas"
+            onContextMenu={(event) => event.preventDefault()}
+            onPointerDown={onHoldStart}
+            onPointerMove={onDragMove}
+            onPointerUp={onDragEnd}
+            onPointerCancel={onDragCancel}
+            className={`absolute inset-0 cursor-ew-resize select-none [-webkit-touch-callout:none] ${
+              armed ? "touch-none ring-2 ring-current" : "touch-pan-y"
+            }`}
           />
         ) : null}
       </div>
@@ -387,7 +446,7 @@ export function AgentSheet({
                 </p>
               </div>
             )}
-            <WoundDial op={op} editable={editable} onSetDamage={(damage) => board.setDamage(op, damage)} />
+            <WoundDial key={op.id} op={op} editable={editable} onSetDamage={(damage) => board.setDamage(op, damage)} />
             {hurt ? (
               <p role="status" className="hud-cut-sm bg-[var(--danger-deep)] px-4 py-2 text-[15px] font-semibold leading-snug text-[var(--danger-text)]">
                 Herido: mueve 2&quot; menos y el Impacto de sus armas empeora en 1.

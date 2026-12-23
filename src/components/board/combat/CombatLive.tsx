@@ -1,6 +1,16 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Flame, RotateCcw, Zap } from "lucide-react";
-import { combatSetup, decidingSides, replyDamage, sideOf, type CombatSide } from "../../../lib/combatStages";
+import {
+  combatPhase,
+  combatRev,
+  combatSetup,
+  decidingSides,
+  meleeFight,
+  replyDamage,
+  sideOf,
+  type CombatSide,
+} from "../../../lib/combatStages";
+import { damageBy, type MeleeStep } from "../../../lib/fight";
 import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
 import type { CombatRollState, DiceDieResult, OperativeState } from "../../../types/game";
 import { HudButton, IconButton } from "../../hud";
@@ -9,6 +19,7 @@ import { FitText } from "../FitText";
 import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
 import { DiceRow } from "./DiceRow";
+import { MeleePanel, useMelee } from "./MeleePanel";
 import { RerollPanel, useReroll } from "./RerollPanel";
 import { TeamRules } from "./TeamRules";
 import { useDiceTray } from "./useDiceTray";
@@ -84,7 +95,20 @@ function reminders(dice: DiceDieResult[], rules: string[], target: string): stri
 
 const STRIKE_WORD = { strike: "golpea", block: "bloquea", devastate: "hiere con Devastadora" } as const;
 
-function Waiting({ name, onSkip, busy }: { name: string; onSkip: (() => void) | null; busy: boolean }) {
+const USED_WORD = { strike: "golpeó", block: "bloqueó" } as const;
+
+const usedDice = (steps: MeleeStep[]): ReadonlyMap<string, string> =>
+  new Map(steps.flatMap((step) => (step.action === "devastate" ? [] : [[step.dieId, USED_WORD[step.action]] as const])));
+
+interface WaitingProps {
+  name: string;
+  melee: boolean;
+  onSkip: (() => void) | null;
+  busy: boolean;
+  discard: ReactNode;
+}
+
+function Waiting({ name, melee, onSkip, busy, discard }: WaitingProps) {
   const [late, setLate] = useState(false);
   useEffect(() => {
     const timer = window.setTimeout(() => setLate(true), PATIENCE_MS);
@@ -93,13 +117,16 @@ function Waiting({ name, onSkip, busy }: { name: string; onSkip: (() => void) | 
   return (
     <div className="flex flex-col gap-2 py-1 text-center">
       <p role="status" className="text-[17px] leading-snug">
-        <span className="font-bold">{name}</span> decide si repite dados.
+        <span className="font-bold">{name}</span> {melee ? "elige si golpea o bloquea." : "decide si repite dados."}
       </p>
-      {onSkip && late ? (
-        <HudButton size="lg" disabled={busy} onClick={onSkip} className="fx-rise w-full">
-          Seguir sin esperar
-        </HudButton>
-      ) : null}
+      <div className="flex gap-2">
+        {discard}
+        {onSkip && late ? (
+          <HudButton size="lg" disabled={busy} onClick={onSkip} className="fx-rise flex-1">
+            {melee ? "Que la app decida su dado" : "Seguir sin esperar"}
+          </HudButton>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -153,26 +180,53 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
   const mySide: CombatSide | null = sideOf(combat, me);
   const deciding = tray.rolling ? [] : decidingSides(combat);
   const myTurn = mySide !== null && deciding.includes(mySide);
-  const reroll = useReroll(board, combat, myTurn ? mySide : null);
+  const choosing = !tray.rolling && combatPhase(combat) === "melee";
+  const fight =
+    choosing && attacker && defender
+      ? meleeFight(combat, {
+          attacker: { woundsRemaining: getRemainingWounds(attacker.maxWounds, attacker.damage) },
+          defender: { woundsRemaining: getRemainingWounds(defender.maxWounds, defender.damage) },
+        })
+      : null;
+  const reroll = useReroll(board, combat, myTurn && !choosing ? mySide : null);
+  const melee = useMelee(fight, myTurn ? mySide : null);
 
   if (!attacker || !defender) return null;
 
   const Dice = diceModule?.WarhammerDice3D;
 
-  const strikes = combat.meleePairs ?? [];
+  const strikes = fight?.steps ?? combat.meleePairs ?? [];
+  const lastStrike = fight ? strikes.at(-1) : undefined;
+  const used = fight || revealed ? usedDice(strikes) : undefined;
+  const attackDice = fight?.attacker.dice ?? combat.attackDice;
+  const defenseDice = fight?.defender.dice ?? combat.defenseDice;
   const selfDamage = combat.hotRoll?.triggered ? combat.hotRoll.selfDamage : 0;
   const anyDamage = combat.resolvedDamage + selfDamage > 0;
   const attackerName = splitAgentName(attacker.customName).name;
   const defenderName = splitAgentName(defender.customName).name;
   const notes = [
-    ...reminders(combat.attackDice, combat.weaponRules, defenderName),
-    ...reminders(combat.defenseDice, combatSetup(combat).reply?.rules ?? [], attackerName),
+    ...reminders(attackDice, combat.weaponRules, defenderName),
+    ...reminders(defenseDice, combatSetup(combat).reply?.rules ?? [], attackerName),
   ];
   const waitingFor = deciding[0];
   // Hasta que cae todo no se enseña qué dado para a cuál.
   const shownDice = (dice: DiceDieResult[]) =>
-    revealed ? dice : dice.map((die) => (die.cancelledBy === "obscured" ? die : { ...die, cancelledBy: null }));
-  const rowPick = (side: CombatSide) => (myTurn && mySide === side ? reroll.pick : undefined);
+    revealed || fight ? dice : dice.map((die) => (die.cancelledBy === "obscured" ? die : { ...die, cancelledBy: null }));
+  const rowPick = (side: CombatSide) => (myTurn && mySide === side ? (melee?.pick ?? reroll.pick) : undefined);
+  const strikeText = (step: MeleeStep) =>
+    `${step.actor === "attacker" ? attackerName : defenderName} ${STRIKE_WORD[step.action]}`;
+  const strikeDamageText = (step: MeleeStep) => (step.action === "block" ? "" : `${step.damageDealt} de daño`);
+  const discard =
+    me === combat.attackerPlayerId ? (
+      <IconButton
+        label="Descartar la tirada para los dos"
+        disabled={board.busy}
+        onClick={() => void board.discardCombat(combat)}
+        className={choosing ? "" : "h-14! w-14!"}
+      >
+        <RotateCcw aria-hidden="true" className="h-6 w-6" />
+      </IconButton>
+    ) : null;
 
   return (
     <div className="combat-live relative flex min-h-full flex-col gap-2">
@@ -180,13 +234,17 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
         {attackerName} ataca a {defenderName} con {combat.weaponName}
       </h2>
       <div className="live-corners grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] items-start gap-2">
-        <Corner op={attacker} board={board} damage={revealed ? selfDamage : null} owed={revealed ? replyDamage(combat) : 0} side="left" />
-        <div className={`flex flex-col items-center justify-center gap-1 text-center ${FRAME_HEIGHT}`}>
+        <Corner op={attacker} board={board} damage={revealed ? selfDamage : fight ? damageBy(fight, "defender") : null} owed={revealed ? replyDamage(combat) : 0} side="left" compact={choosing} />
+        <div className={`flex flex-col items-center justify-center gap-1 text-center ${choosing ? "self-center" : FRAME_HEIGHT}`}>
           <FitText text={combat.weaponName} max={revealed ? 14 : 19} lines={revealed ? 2 : 3} className="font-sheet font-bold uppercase" />
           {revealed ? (
             <p className={`fx-slam font-sheet font-bold uppercase leading-none ${combat.resolvedDamage > 0 ? "text-[var(--danger-text)]" : "text-[var(--dim)]"}`}>
               <span className="block text-[clamp(52px,10dvh,84px)] leading-[0.82] tabular-nums">{combat.resolvedDamage}</span>{" "}
               <span className="mt-1 block text-lg">de daño</span>
+            </p>
+          ) : lastStrike ? (
+            <p role="status" className="text-[15px] font-semibold leading-tight text-[var(--accent-text)]">
+              {[strikeText(lastStrike), strikeDamageText(lastStrike)].filter(Boolean).join(": ")}
             </p>
           ) : (
             <span className="text-[13px] font-semibold leading-tight text-[var(--accent-text)]">
@@ -200,10 +258,10 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
             </span>
           )}
         </div>
-        <Corner op={defender} board={board} damage={revealed ? combat.resolvedDamage : null} side="right" />
+        <Corner op={defender} board={board} damage={revealed ? combat.resolvedDamage : fight ? damageBy(fight, "attacker") : null} side="right" compact={choosing} />
       </div>
 
-      <div className="live-dice hud-reticle relative h-[clamp(112px,24dvh,300px)] shrink-0 overflow-hidden border-y border-[var(--border-subtle)]">
+      <div className={`live-dice hud-reticle relative shrink-0 ${choosing ? "h-[92px]" : "h-[clamp(112px,24dvh,300px)]"} overflow-hidden border-y border-[var(--border-subtle)]`}>
         {Dice && tray.shown ? (
           <Dice
             bare
@@ -229,17 +287,18 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
       </div>
 
       <div aria-live="polite" className="live-rows flex flex-col gap-1.5">
-        <DiceRow title="Ataque" dice={shownDice(combat.attackDice)} revealed={tray.hasLanded} keptWord="certero" pick={rowPick("attacker")} />
+        <DiceRow title="Ataque" dice={shownDice(attackDice)} revealed={tray.hasLanded} keptWord="certero" pick={rowPick("attacker")} used={used} />
         {combat.mode === "fight" || combat.defenseDice.length > 0 || combat.status !== "rolling" ? (
           <DiceRow
             title={combat.mode === "shoot" ? "Defensa" : "Réplica"}
-            dice={shownDice(combat.defenseDice)}
+            dice={shownDice(defenseDice)}
             revealed={tray.hasLanded}
             keptWord={combat.mode === "shoot" ? "cobert." : "certero"}
             pick={rowPick("defender")}
+            used={used}
           />
         ) : null}
-        {revealed ? (
+        {revealed || fight ? (
           <>
             {combat.hotRoll ? (
               <p
@@ -269,9 +328,9 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
                   {strikes.map((s, i) => (
                     <li key={`${s.dieId}-${i}`} className="flex justify-between gap-3 py-1">
                       <span>
-                        {i + 1}. {s.actor === "attacker" ? attackerName : defenderName} {STRIKE_WORD[s.action]}
+                        {i + 1}. {strikeText(s)}
                       </span>
-                      <span className="shrink-0 font-bold tabular-nums">{s.action === "block" ? "" : `${s.damageDealt} de daño`}</span>
+                      <span className="shrink-0 font-bold tabular-nums">{strikeDamageText(s)}</span>
                     </li>
                   ))}
                 </ol>
@@ -281,15 +340,23 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
         ) : null}
       </div>
 
-      <div className="combat-cta mt-auto">
-        {myTurn && mySide ? (
+      <div className={`combat-cta mt-auto ${choosing ? "border-t border-[var(--border)] bg-[var(--bg)]!" : ""}`}>
+        {melee ? (
+          <MeleePanel melee={melee} busy={board.busy} onOrder={(order) => board.chooseMelee(combat, order)} discard={discard} />
+        ) : myTurn && mySide ? (
           <RerollPanel board={board} reroll={reroll} onKeep={() => void board.keepCombat(combat, mySide)} />
         ) : waitingFor ? (
           <Waiting
-            key={waitingFor}
+            key={choosing ? combatRev(combat) : waitingFor}
             name={(waitingFor === "attacker" ? attackerPlayer : defenderPlayer)?.displayName ?? "El rival"}
+            melee={choosing}
             busy={board.busy}
-            onSkip={mySide ? () => void board.keepCombat(combat, waitingFor) : null}
+            onSkip={
+              mySide
+                ? () => void (choosing ? board.chooseMelee(combat, { action: "auto" }) : board.keepCombat(combat, waitingFor))
+                : null
+            }
+            discard={choosing ? discard : null}
           />
         ) : !revealed ? (
           combat.status !== "rolling" ? (
@@ -297,16 +364,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
           ) : null
         ) : mySide ? (
           <div className="fx-rise flex gap-2">
-            {me === combat.attackerPlayerId ? (
-              <IconButton
-                label="Descartar la tirada para los dos"
-                disabled={board.busy}
-                onClick={() => void board.discardCombat(combat)}
-                className="h-14! w-14!"
-              >
-                <RotateCcw aria-hidden="true" className="h-6 w-6" />
-              </IconButton>
-            ) : null}
+            {discard}
             <HudButton tone="primary" size="lg" disabled={board.busy} onClick={() => void board.resolveCombat(combat)} className="flex-1">
               {board.busy ? "Aplicando" : anyDamage ? "Aplicar el daño" : "Seguir sin daño"}
             </HudButton>

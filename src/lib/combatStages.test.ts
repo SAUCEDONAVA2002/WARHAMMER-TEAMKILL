@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import type { DiceDieResult } from "../types/game";
 import {
+  chooseMelee,
+  combatPhase,
+  combatRev,
   decidingSides,
   keepDice,
   replyDamage,
@@ -17,11 +20,11 @@ import {
   type SideContext,
   type StagedCombat,
 } from "./combatStages";
+import { resolveFight } from "./fight";
 import {
   createSeed,
   parseWeaponRules,
   readDie,
-  resolveFight,
   resolveShot,
   retainAttack,
   rollDefensePool,
@@ -67,6 +70,13 @@ const shot = (rules: string[], attack: DiceDieResult[], defense: DiceDieResult[]
 
 const defenseCount = (rules: string[], attack: number[], stormShield = false) =>
   rollDefensePool({ seed: "s", attackDice: dice(attack), parsed: parseWeaponRules(rules), save: 4, inCover: false, stormShield }).length;
+
+const autoMelee = (combat: StagedCombat | null, context: CombatContext): StagedCombat => {
+  assert.ok(combat);
+  let next = combat;
+  while (next.status === "rolling") next = chooseMelee(next, decidingSides(next)[0], { action: "auto" }, context);
+  return next;
+};
 
 /** Busca una semilla cuya tirada cumpla la condición. */
 function find(input: CombatStart, context: CombatContext, ok: (combat: StagedCombat) => boolean): StagedCombat {
@@ -285,16 +295,106 @@ describe("repetir dados", () => {
     assert.equal(settleFight(attackerFirst, PM), null);
     const a = settleFight(keepDice(attackerFirst, "defender", PM), PM);
     const b = settleFight(keepDice(keepDice(combat, "defender", PM), "attacker", PM), PM);
-    assert.equal(a?.status, "defense_ready");
     assert.deepEqual(a, b);
+    assert.equal(autoMelee(a, PM).status, "defense_ready");
   });
 
   test("la réplica usa las reglas del arma con que se responde", () => {
     const reply = { name: "Garra", attacks: 4, dmgNormal: 2, dmgCrit: 3, rules: ["Letal 5+", "Devastadora 2", "Equilibrado"] };
     const combat = find({ ...FIGHT, reply }, NOBODY, (c) => decidingSides(c).includes("defender") && c.defenseDice.some((d) => d.value === 5));
     assert.equal(combat.defenseDice.find((d) => d.value === 5)?.isCrit, true);
-    const done = settleFight(keepDice(combat, "defender", NOBODY), NOBODY);
-    assert.ok(done && replyDamage(done) >= 2);
+    const done = autoMelee(settleFight(keepDice(combat, "defender", NOBODY), NOBODY), NOBODY);
+    assert.ok(replyDamage(done) >= 2);
+  });
+});
+
+describe("golpear o bloquear dado por dado", () => {
+  const successes = (list: DiceDieResult[]) => list.filter((die) => die.isSuccess).length;
+  const melee = (change: Partial<CombatStart> = {}, context = NOBODY) =>
+    find({ ...FIGHT, ...change }, context, (c) => c.status === "rolling" && successes(c.attackDice) >= 2 && successes(c.defenseDice) >= 2);
+  const firstOf = (list: DiceDieResult[]) => list.find((die) => die.isSuccess)?.id ?? "";
+
+  test("sin repeticiones que decidir, empieza eligiendo quien ataca", () => {
+    const combat = melee();
+    assert.equal(combatPhase(combat), "melee");
+    assert.deepEqual(combat.meleePairs, []);
+    assert.deepEqual(decidingSides(combat), ["attacker"]);
+  });
+
+  test("mientras se eligen golpes no se repiten ni se cierran dados", () => {
+    const combat = melee();
+    assert.throws(() => keepDice(combat, "attacker", PM), /ya se cerró/);
+    assert.throws(() => rerollDice(combat, "attacker", "command", ["atk-0"], PM), /ya se cerró/);
+    const rerolling = find(FIGHT, PM, (c) => decidingSides(c).length === 2);
+    assert.throws(() => chooseMelee(rerolling, "attacker", { action: "auto" }, PM), /no se eligen golpes/);
+  });
+
+  test("cada elección pasa el turno y sube rev", () => {
+    const combat = melee();
+    const next = chooseMelee(combat, "attacker", { action: "strike", dieId: firstOf(combat.attackDice) }, NOBODY);
+    assert.deepEqual(decidingSides(next), ["defender"]);
+    assert.equal(combatRev(next), combatRev(combat) + 1);
+    partial(next, { status: "rolling", resolvedDamage: 0 });
+    assert.equal(next.attackDice[0].setup?.reply?.name, "Puños");
+  });
+
+  test("nadie juega los dados del otro; solo puede pedir que la app decida uno", () => {
+    const combat = melee();
+    const dieId = firstOf(combat.attackDice);
+    assert.throws(() => chooseMelee(combat, "defender", { action: "strike", dieId }, NOBODY), /otro combatiente/);
+    assert.throws(() => chooseMelee(combat, "defender", { action: "autoRest" }, NOBODY), /otro combatiente/);
+    const skipped = chooseMelee(combat, "defender", { action: "auto" }, NOBODY);
+    assert.equal(new Set(skipped.meleePairs?.map((step) => step.dieId)).size, 1);
+    assert.equal(skipped.attackDice[0].setup?.autoMelee, undefined);
+  });
+
+  test("una elección ilegal se rechaza", () => {
+    const combat = melee();
+    assert.throws(() => chooseMelee(combat, "attacker", { action: "block", dieId: firstOf(combat.attackDice), targetDieIds: [] }, NOBODY), /no se puede usar/);
+  });
+
+  test("con el resto en manos de la app, solo decide el otro lado", () => {
+    let combat = chooseMelee(melee(), "attacker", { action: "autoRest" }, NOBODY);
+    while (combat.status === "rolling") {
+      assert.deepEqual(decidingSides(combat), ["defender"]);
+      const [own] = combat.defenseDice.filter(
+        (die) => die.isSuccess && !die.cancelledBy && !combat.meleePairs?.some((step) => step.dieId === die.id),
+      );
+      combat = chooseMelee(combat, "defender", { action: "strike", dieId: own.id }, NOBODY);
+    }
+    assert.equal(combat.status, "defense_ready");
+  });
+
+  test("si los dos dejan el resto a la app, sale lo mismo que el combate entero", () => {
+    const start = melee({ weaponRules: ["Desgarradora", "Devastadora 1"] });
+    const byDie = autoMelee(start, NOBODY);
+    const both = chooseMelee(start, "attacker", { action: "autoRest" }, NOBODY);
+    const rest = both.status === "rolling" ? chooseMelee(both, "defender", { action: "autoRest" }, NOBODY) : both;
+    partial(rest, { status: "defense_ready", resolvedDamage: byDie.resolvedDamage, meleePairs: byDie.meleePairs });
+  });
+
+  test("elegir antes de que se guarde la apertura da lo mismo que después", () => {
+    const opened = melee({ weaponRules: ["Desgarradora"] });
+    const unopened = find({ ...FIGHT, weaponRules: ["Desgarradora"] }, PM, (c) => decidingSides(c).length === 2 && successes(c.attackDice) > 1 && successes(c.defenseDice) > 1);
+    const closed = keepDice(keepDice(unopened, "attacker", PM), "defender", PM);
+    assert.equal(closed.meleePairs, undefined);
+    assert.deepEqual(decidingSides(closed), ["attacker"]);
+    const settled = settleFight(closed, PM);
+    assert.ok(settled);
+    assert.deepEqual(chooseMelee(closed, "attacker", { action: "auto" }, PM), chooseMelee(settled, "attacker", { action: "auto" }, PM));
+    assert.equal(settleFight(settled, PM), null);
+    assert.equal(settleFight(opened, NOBODY), null);
+  });
+
+  test("sin éxitos en ningún lado no hay nada que elegir", () => {
+    const combat = find(FIGHT, NOBODY, (c) => successes(c.attackDice) + successes(c.defenseDice) === 0);
+    partial(combat, { status: "defense_ready", resolvedDamage: 0, meleePairs: [] });
+  });
+
+  test("Sobrecalentamiento se tira al terminar los golpes, no antes", () => {
+    const combat = melee({ weaponRules: ["Sobrecalentamiento"] });
+    assert.equal(combat.hotRoll, null);
+    assert.ok(autoMelee(combat, NOBODY).hotRoll);
   });
 });
 

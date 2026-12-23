@@ -106,4 +106,30 @@ export const FALL_RULES: readonly FallRule[] = [
     fallen: "enemy",
     text: "Si lo abatió un Devoto en su alcance de control, puede Mutar (una vez por ronda).",
   },
+  {
+    factionId: "inquisitorial-agents",
+    fallen: "enemy",
+    needs: "inquisitorial-agents-enlightener",
+    text: "Si cayó dentro de la zona de control del Iluminador, ganas 1 PM.",
+    commandPoints: 1,
+  },
+  {
+    factionId: "murderwing",
+    fallen: "enemy",
+    needs: "murderwing-chaos-lord",
+    text: "Si lo abatió el Señor del Caos y tenía tu ficha de Desafío, ganas 1 PM.",
+    commandPoints: 1,
+  },
+  {
+    factionId: "nobz-mob",
+    fallen: "own",
+    onlyFor: ["nobz-mob-bomb-grot"],
+    text: "Si no usó la bolsa de bombas, tira 1 o 2 D6: con algún 4+ la dispara gratis antes de retirarlo.",
+  },
+  {
+    factionId: "nobz-mob",
+    fallen: "own",
+    onlyFor: ["nobz-mob-skorcha-boss"],
+    text: "Tira 1 o 2 D6: con algún 4+ dispara gratis el Depósito de combustible antes de retirarlo.",
+  },
 ];

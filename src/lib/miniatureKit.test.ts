@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { FACTIONS } from "../data/factions";
-import { getMiniatureKit, modelUrl, PAINT_SLOTS, portraitKey } from "./miniatureKit";
+import { hasMiniature, miniatureKey } from "./miniatureKey";
+import { getMiniatureKit, modelUrl, PAINT_SLOTS } from "./miniatureKit";
 
 interface GltfNode {
   name: string;
@@ -43,13 +44,15 @@ function readModel(file: string): ModelInfo {
 
 const roster = FACTIONS.flatMap((faction) =>
   faction.operatives.map((operative) => ({ faction, operative, label: `${faction.id}/${operative.name}` })),
-);
+).filter(({ operative }) => hasMiniature(operative));
 
 describe("kit de miniaturas", () => {
-  test("los 47 comandos están cubiertos por la ruta de su retrato", () => {
-    assert.equal(FACTIONS.length, 47);
+  test("quien tiene foto tiene miniatura de su comando", () => {
+    assert.equal(FACTIONS.length, 50);
+    assert.equal(roster.length, 323);
+    assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => !op.portraitUrl || hasMiniature(op))));
     for (const { faction, operative, label } of roster) {
-      assert.equal(portraitKey(operative.portraitUrl)?.command, faction.id, label);
+      assert.equal(miniatureKey(operative)?.command, faction.id, label);
     }
   });
 
@@ -109,6 +112,12 @@ describe("kit de miniaturas", () => {
     uses(/francotirador(?!a)/i, /francotirador|rifle_largo|kroot|riel|galvanico/);
     uses(/m[eé]dic[oa]|sanitario/i, /mochila_medica/);
     uses(/(?<!de )ps[ií]quic[oa](?! y)/i, /baculo|llama|ravener/);
+  });
+
+  test("los agentes añadidos sin foto no tienen miniatura", () => {
+    const wings = FACTIONS.find(({ id }) => id === "murderwing");
+    assert.ok(wings && wings.operatives.length > 0);
+    assert.ok(!wings.operatives.some(hasMiniature));
   });
 
   test("un operativo sin foto conocida recibe un kit según sus armas", () => {

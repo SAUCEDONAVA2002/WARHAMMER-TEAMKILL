@@ -1,15 +1,20 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Crown, Dices, LogOut } from "lucide-react";
+import { lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Crown, Dices, MapPin } from "lucide-react";
 import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
-import { BottomSheet, HudButton, IconButton } from "../hud";
+import { BottomSheet, HudButton } from "../hud";
 import { leadPortrait } from "./entryData";
+import { GateHeader } from "./GateHeader";
 import { InitiativeDie } from "./InitiativeDie";
 import { getActivePlayers, rollProgress, skipOffer, type InitiativeState } from "./initiativeState";
 import { createInitiativeShow, type InitiativeShow } from "./initiativeShow";
 import { LeaveSheet } from "./LeaveSheet";
+import { LoadBoundary, LoadFailure } from "./LoadBoundary";
 import { ActionBar, buzz, ErrorNote, FitText, Letters, Portrait, TeamDie, WaitingDots } from "./pieces";
 import { bandStyle, Seams } from "./stage";
 import { prefersStillness } from "./stageFx";
+
+const loadZoneChoice = () => import("./ZoneChoice");
+const ZoneChoice = lazy(() => loadZoneChoice().then((m) => ({ default: m.ZoneChoice })));
 
 const TOTAL_ROUNDS = 4;
 /** Pasado este tiempo sin que nadie tire ni elija, cualquiera puede destrabar la ronda. */
@@ -26,6 +31,7 @@ interface InitiativeScreenProps {
   leaving: boolean;
   onRoll: () => void;
   onChoose: (starterId: string, how: "winner" | "skip") => void;
+  onChooseZone: (winner: PlayerRecord, zones: Record<string, number>, how: "winner" | "skip") => void;
   onLeaveRoom: () => void;
   onWatchBoard: () => void;
 }
@@ -41,16 +47,20 @@ export function InitiativeScreen({
   leaving,
   onRoll,
   onChoose,
+  onChooseZone,
   onLeaveRoom,
   onWatchBoard,
 }: InitiativeScreenProps) {
   const [landed, setLanded] = useState<ReadonlySet<string>>(new Set());
-  const [sheet, setSheet] = useState<"leave" | "skip" | null>(null);
+  const [sheet, setSheet] = useState<"leave" | "skip" | "zone" | null>(null);
+  const [pickedWinnerId, setPickedWinnerId] = useState<string | null>(null);
   const [stuckAt, setStuckAt] = useState<string | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const show = useRef<InitiativeShow | null>(null);
   const { room } = snapshot;
+  /** En la ronda 1 quien gana elige zona y se queda con la iniciativa. */
+  const picksZone = room.round === 1;
 
   const contenders = getActivePlayers(snapshot.players);
   const me = contenders.find((p) => p.id === currentPlayerId);
@@ -106,6 +116,11 @@ export function InitiativeScreen({
     return () => window.clearTimeout(timer);
   }, [progress]);
 
+  useEffect(() => {
+    if (picksZone) void loadZoneChoice().catch(() => undefined);
+  }, [picksZone]);
+
+  const zoneOwner = winner ?? contenders.find((p) => p.id === pickedWinnerId);
   const iWon = winner?.id === currentPlayerId;
   useEffect(() => {
     if (iWon) buzz([30, 60, 70]);
@@ -147,25 +162,16 @@ export function InitiativeScreen({
       aria-label={`Iniciativa de la ronda ${room.round}`}
       className={`fixed inset-0 z-40 flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)] outline-none ${leaving ? "en-leave" : ""}`}
     >
-      <header className="en-topbar shrink-0">
-        <div className="mx-auto flex max-w-5xl items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-extrabold uppercase leading-none">Iniciativa</h1>
-            <p className="mt-0.5 text-[13px] leading-tight text-[var(--dim)]">
-              Ronda {room.round} de {Math.max(TOTAL_ROUNDS, room.round)}. El dado más alto elige quién empieza.
-            </p>
-          </div>
-          <IconButton label="Salir" onClick={() => setSheet("leave")}>
-            <LogOut aria-hidden="true" className="h-5 w-5" />
-          </IconButton>
-        </div>
-      </header>
-
-      {offline ? (
-        <p role="status" className="fx-fade flex items-center justify-center gap-2 bg-[var(--amber)] px-4 py-1.5 text-sm font-bold text-[var(--on-accent)]">
-          Sin conexión, reintentando <WaitingDots />
-        </p>
-      ) : null}
+      <GateHeader
+        title={picksZone ? "Despliegue e iniciativa" : "Iniciativa"}
+        hint={
+          picksZone
+            ? "El dado más alto elige zona y empieza la ronda 1."
+            : `Ronda ${room.round} de ${Math.max(TOTAL_ROUNDS, room.round)}. El dado más alto elige quién empieza.`
+        }
+        offline={offline}
+        onLeave={() => setSheet("leave")}
+      />
 
       <ul className="en-stage touch-none">
         {lineup.map((player, index) => {
@@ -233,7 +239,7 @@ export function InitiativeScreen({
             className="absolute -inset-x-10 top-1/2 z-20 flex min-h-[38%] -translate-y-1/2 items-center justify-center bg-[var(--accent)] py-8 text-[var(--on-accent)] [clip-path:polygon(0_14%,100%_0,100%_86%,0_100%)]"
           >
             <span className="font-sheet px-12 text-center text-5xl font-black uppercase leading-[0.95]">
-              <Letters>{starter.id === currentPlayerId ? "Empiezas tú" : `Empieza ${starter.displayName}`}</Letters>
+              <Letters>{leavingText(starter, starter.id === currentPlayerId, picksZone)}</Letters>
             </span>
           </li>
         ) : null}
@@ -248,7 +254,18 @@ export function InitiativeScreen({
             </span>
           </p>
         ) : null}
-        {iWon ? (
+        {iWon && picksZone ? (
+          <HudButton
+            tone="primary"
+            size="lg"
+            className="en-cta w-full"
+            disabled={busy !== null || leaving}
+            icon={<MapPin aria-hidden="true" className="h-6 w-6" />}
+            onClick={() => setSheet("zone")}
+          >
+            {busy === "choosing" ? "Guardando" : "Ganaste. Elige tu zona"}
+          </HudButton>
+        ) : iWon ? (
           <StarterChoice
             title={`Ganaste. ¿Quién empieza la ronda ${room.round}?`}
             players={lineup}
@@ -273,7 +290,7 @@ export function InitiativeScreen({
             role="status"
             className="flex min-h-[56px] items-center justify-center gap-2 text-center text-[15px] font-semibold leading-snug"
           >
-            <span>{waitingMessage({ winner, showingTie, pending, round: room.round })}</span>
+            <span>{waitingMessage({ winner, showingTie, pending, round: room.round, picksZone })}</span>
             <WaitingDots />
           </p>
         )}
@@ -285,7 +302,7 @@ export function InitiativeScreen({
           <button
             type="button"
             disabled={busy !== null}
-            onClick={() => setSheet("skip")}
+            onClick={() => setSheet(picksZone && winner ? "zone" : "skip")}
             className="hud-press mx-auto block min-h-[44px] px-3 text-[15px] font-semibold text-[var(--dim)] underline underline-offset-4"
           >
             {skip === "skip" ? "Elegir sin tirar" : "Seguir sin esperar"}
@@ -296,7 +313,7 @@ export function InitiativeScreen({
       <BottomSheet
         open={sheet === "skip" && skip !== null}
         onClose={() => setSheet(null)}
-        title={`¿Quién empieza la ronda ${room.round}?`}
+        title={picksZone ? "¿Quién ganó la tirada?" : `¿Quién empieza la ronda ${room.round}?`}
       >
         <p className="mb-3 text-[15px] leading-snug text-[var(--dim)]">
           Útil si ya tiraron con dados de verdad o si alguien perdió la conexión.
@@ -305,15 +322,53 @@ export function InitiativeScreen({
           players={lineup}
           currentPlayerId={currentPlayerId}
           busy={busy === "choosing"}
+          verb={picksZone ? "Ganó" : "Empieza"}
+          myLabel={picksZone ? "Gané yo" : "Empiezo yo"}
           onChoose={(id) => {
+            if (picksZone) {
+              setPickedWinnerId(id);
+              setSheet("zone");
+              return;
+            }
             setSheet(null);
             onChoose(id, "skip");
           }}
         />
       </BottomSheet>
+      <BottomSheet
+        open={sheet === "zone" && zoneOwner !== undefined && !leaving}
+        onClose={() => setSheet(null)}
+        title={zoneOwner?.id === currentPlayerId ? "Elige tu zona" : `Zona de ${zoneOwner?.displayName ?? ""}`}
+        className="map-sheet"
+      >
+        {zoneOwner ? (
+          <LoadBoundary
+            label="Abriendo el mapa"
+            loading={<p role="status" className="text-[var(--dim)]">Abriendo el mapa</p>}
+            failure={<LoadFailure title="El mapa no se pudo abrir" />}
+          >
+            <ZoneChoice
+              key={zoneOwner.id}
+              snapshot={snapshot}
+              winner={zoneOwner}
+              isMine={zoneOwner.id === currentPlayerId}
+              busy={busy !== null}
+              onConfirm={(zones) => {
+                setSheet(null);
+                onChooseZone(zoneOwner, zones, iWon ? "winner" : "skip");
+              }}
+            />
+          </LoadBoundary>
+        ) : null}
+      </BottomSheet>
       <LeaveSheet open={sheet === "leave"} code={room.code} onClose={() => setSheet(null)} onLeave={onLeaveRoom} />
     </section>
   );
+}
+
+function leavingText(starter: PlayerRecord, isMine: boolean, picksZone: boolean): string {
+  if (picksZone) return isMine ? "Despliegas primero" : `${starter.displayName} despliega primero`;
+  return isMine ? "Empiezas tú" : `Empieza ${starter.displayName}`;
 }
 
 function waitingMessage({
@@ -321,12 +376,15 @@ function waitingMessage({
   showingTie,
   pending,
   round,
+  picksZone,
 }: {
   winner?: PlayerRecord;
   showingTie: boolean;
   pending: PlayerRecord[];
   round: number;
+  picksZone: boolean;
 }): string {
+  if (winner && picksZone) return `${winner.displayName} elige su zona de despliegue`;
   if (winner) return `${winner.displayName} elige quién empieza la ronda ${round}`;
   if (showingTie) return "Todos repiten la tirada";
   if (pending.length === 0) return "Los dados están rodando";
@@ -339,12 +397,16 @@ function StarterChoice({
   players,
   currentPlayerId,
   busy,
+  verb = "Empieza",
+  myLabel = "Empiezo yo",
   onChoose,
 }: {
   title?: string;
   players: PlayerRecord[];
   currentPlayerId: string;
   busy: boolean;
+  verb?: string;
+  myLabel?: string;
   onChoose: (playerId: string) => void;
 }) {
   const others = players.filter((p) => p.id !== currentPlayerId);
@@ -358,7 +420,7 @@ function StarterChoice({
       ) : null}
       {me ? (
         <HudButton tone="primary" size="lg" className="en-cta w-full" disabled={busy} onClick={() => onChoose(me.id)}>
-          Empiezo yo
+          {myLabel}
         </HudButton>
       ) : null}
       <div className={`grid gap-2 ${others.length > 1 ? "grid-cols-2" : ""}`}>
@@ -370,7 +432,7 @@ function StarterChoice({
             onClick={() => onChoose(player.id)}
           >
             <TeamDie colorHex={player.colorHex} size={24} />
-            <span className="min-w-0 [overflow-wrap:anywhere]">Empieza {player.displayName}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">{verb} {player.displayName}</span>
           </HudButton>
         ))}
       </div>

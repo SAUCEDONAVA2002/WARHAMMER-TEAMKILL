@@ -1,5 +1,6 @@
 import type { CreateCombatRollInput } from "../../../lib/backend";
 import { getEffectiveStats } from "../../../lib/kt24Rules";
+import { withVantage, type VantageDrop } from "../../../lib/vantage";
 import type { CombatSpread, OperativeState, OperativeTemplate, WeaponProfile } from "../../../types/game";
 
 export interface Fighter {
@@ -51,11 +52,13 @@ function base({ attacker, defender, weapon, physical }: Attack) {
 export function buildShooting({
   inCover,
   obscured,
+  vantage = 0,
   spread,
   ...attack
-}: Attack & { inCover: boolean; obscured: boolean; spread?: CombatSpread }): CreateCombatRollInput {
+}: Attack & { inCover: boolean; obscured: boolean; vantage?: VantageDrop; spread?: CombatSpread }): CreateCombatRollInput {
   return {
     ...base(attack),
+    weaponRules: withVantage(attack.weapon.rules, vantage, attack.defender.op.orderState),
     mode: "shoot",
     saveThreshold: attack.defender.template.save,
     inCover,

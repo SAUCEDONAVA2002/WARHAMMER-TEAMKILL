@@ -10,7 +10,7 @@ export interface VolkusTrio {
 
 /**
  * Halladas con una búsqueda larga fuera de la app y medidas con `evaluateMap`: la mayor diferencia entre
- * jugadores es de 14 % o menos en todas.
+ * jugadores era de 14 % o menos antes de contar el 1" extra de las puertas. El generador salta las que ya no llegan.
  */
 export const VOLKUS_TRIOS: readonly VolkusTrio[] = [
   {

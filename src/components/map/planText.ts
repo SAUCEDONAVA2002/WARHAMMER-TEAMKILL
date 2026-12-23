@@ -1,3 +1,4 @@
+import { playersByZone } from "../../lib/deployment";
 import type { PlayerRecord } from "../../types/game";
 import {
   PIECES,
@@ -23,15 +24,13 @@ export interface Seat {
 
 const SPARE_COLORS = ["var(--accent)", "var(--conceal)", "var(--life)", "var(--amber)"];
 
-/** En 2 contra 2 los compañeros quedan juntos: los puestos 1 y 2 comparten borde corto. */
-export function seatsFor(players: PlayerRecord[], count: MapPlayers): Seat[] {
-  const active = players
-    .filter((player) => !player.isSpectator)
-    .sort(
-      (a, b) => (a.teamGroup ?? "").localeCompare(b.teamGroup ?? "") || a.teamSlot - b.teamSlot,
-    );
-  return Array.from({ length: count }, (_, index) => {
-    const player = active[index];
+/** Cada puesto es una zona del mapa: la que eligió cada jugador o, sin elección, la de su orden. */
+export function seatsFor(
+  players: PlayerRecord[],
+  count: MapPlayers,
+  zones?: Readonly<Record<string, number>> | null,
+): Seat[] {
+  return playersByZone(players, count, zones).map((player, index) => {
     return {
       index,
       tag: `J${index + 1}`,

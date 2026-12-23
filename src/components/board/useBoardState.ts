@@ -15,10 +15,17 @@ import type {
   RerollRule,
   RoomSnapshot,
   VpBreakdown,
+  FactionPloy,
 } from "../../types/game";
-import type { CombatSide, TypedDamage } from "../../lib/combatStages";
+import type { SheetAction } from "../../data/operativeActions";
+import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
 import { diceModeEntry } from "../../lib/diceMode";
 import { killTallies, withKillOp } from "../../lib/killOp";
+import { actionEntry, actionUndoEntry, lastUse, sheetActions, type ActionUse } from "../../lib/operativeActions";
+import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
+import { passEntry, passesInRow, ployEntry, usedPloys } from "../../lib/strategyPhase";
+import { deriveDeployment } from "../entry/deploymentState";
+import { deriveInitiative } from "../entry/initiativeState";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 
 const MAX_CP = 20;
@@ -139,9 +146,13 @@ export function useBoardState({
       ? null
       : (nextToPlay(order, room.activePlayerId, operatives) ?? order[(turnIndex + 1) % order.length] ?? null);
 
+  const skillOf = (playerId: string): SkillAtArmsId | null =>
+    hasSkillAtArms(playersById[playerId]?.factionId) ? (snapshot.skillsAtArms?.[playerId] ?? null) : null;
+
   const templateOf = (op: OperativeState): OperativeTemplate => {
     const owner = playersById[op.playerId];
-    return resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined);
+    const template = resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined);
+    return withSkillAtArms(template, skillOf(op.playerId));
   };
 
   const enemiesOf = (playerId: string): OperativeState[] => {
@@ -279,6 +290,11 @@ export function useBoardState({
   const keepCombat = (combat: CombatRollState, side: CombatSide) =>
     combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));
 
+  const chooseMelee = (combat: CombatRollState, order: MeleeOrder) =>
+    combatStep(() =>
+      backend.chooseMeleeDie(room.code, combat.id, { playerId: currentPlayerId, rev: combatRev(combat), order }),
+    );
+
   const rollInApp = (combat: CombatRollState) =>
     combatStep(() => backend.rollCombatInApp(room.code, combat.id, currentPlayerId));
 
@@ -288,8 +304,65 @@ export function useBoardState({
   const resolveCombat = (combat: CombatRollState, typed?: TypedDamage) =>
     combatStep(() => backend.resolveCombatRoll(room.code, combat.id, { playerId: currentPlayerId, typed }));
 
+  const deploying = deriveDeployment(snapshot) !== null;
+  const initiativePending = deploying || deriveInitiative(snapshot).stage !== "done";
+
+  const usePloy = async (ploy: FactionPloy) => {
+    if (!current || current.commandPoints < ploy.cpCost) return;
+    adjustCp(-ploy.cpCost);
+    const done = await run(() =>
+      backend.logAction(room.code, ployEntry(current.id, room.round, current.displayName, ploy)),
+    );
+    if (done && ploy.kind === "strategy" && room.phase === "strategy" && isMyTurn && nextPlayer) {
+      await updateRoom({ activePlayerId: nextPlayer.id });
+    }
+  };
+
+  const canChooseSkill =
+    canEdit &&
+    isMyTurn &&
+    !initiativePending &&
+    room.phase === "strategy" &&
+    hasSkillAtArms(current?.factionId) &&
+    skillOf(currentPlayerId) === null;
+
+  const chooseSkill = async (skill: SkillAtArmsId) => {
+    if (!current || !canChooseSkill || busy) return;
+    const done = await run(() =>
+      backend.logAction(room.code, skillEntry(current.id, room.round, current.displayName, skill)),
+    );
+    if (done && nextPlayer) await updateRoom({ activePlayerId: nextPlayer.id });
+  };
+
+  const passStrategy = async () => {
+    if (!current || !canEdit) return;
+    const entry = passEntry(current.id, room.round, current.displayName);
+    let passes = 0;
+    const done = await run(async () => {
+      const next = await backend.logAction(room.code, entry);
+      passes = passesInRow(next.logs, room.round);
+      return next;
+    });
+    if (!done) return;
+    if (passes < order.length) {
+      const next = order[(turnIndex + 1) % order.length];
+      if (next) await updateRoom({ activePlayerId: next.id });
+      return;
+    }
+    const starterId = deriveInitiative(snapshot).starterId ?? room.initiativePlayerId ?? current.id;
+    await updateRoom({ phase: "firefight", activePlayerId: starterId });
+  };
+
   return {
     ...derived,
+    initiativePending,
+    deploying,
+    usedPloys: current ? usedPloys(snapshot.logs, current.id, room.round) : new Set<string>(),
+    usePloy,
+    passStrategy,
+    skillOf,
+    canChooseSkill,
+    chooseSkill,
     room,
     players,
     operatives,
@@ -321,8 +394,19 @@ export function useBoardState({
       const next = clamp(op.aplModifier + delta, -1, 1);
       if (next !== op.aplModifier) writeOperative(op, { aplModifier: next });
     },
-    spendAction: (op: OperativeState, name: string, apCost: number) =>
-      log(`${op.customName}: ${name} (${apCost} PA).`, op.id, apCost),
+    actionsOf: (op: OperativeState) =>
+      sheetActions({
+        op,
+        template: templateOf(op),
+        factionId: playersById[op.playerId]?.factionId,
+        uses: snapshot.actionUses ?? [],
+        round: room.round,
+      }),
+    lastActionOf: (op: OperativeState) => lastUse(snapshot.actionUses ?? [], op.id, room.round),
+    spendAction: (op: OperativeState, action: SheetAction) =>
+      run(() => backend.logAction(room.code, actionEntry(op, action))),
+    correctAction: (op: OperativeState, use: ActionUse) =>
+      run(() => backend.logAction(room.code, actionUndoEntry(op, use))),
     rename: (op: OperativeState, name: string) => {
       const next = name.trim().slice(0, 60);
       if (!next || next === op.customName) return;
@@ -362,6 +446,7 @@ export function useBoardState({
     createCombat,
     rerollCombat,
     keepCombat,
+    chooseMelee,
     rollInApp,
     discardCombat,
     resolveCombat,

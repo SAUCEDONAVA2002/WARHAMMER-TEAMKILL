@@ -9,6 +9,7 @@ import {
   getMiniatureKit,
   modelUrl,
 } from "../lib/miniatureKit";
+import { baseLabel, baseSides } from "../lib/baseSize";
 import type { OperativeTemplate } from "../types/game";
 import { HudButton } from "./hud";
 import { MiniPortrait } from "./hud/MiniPortrait";
@@ -99,6 +100,10 @@ const FIGURE_FLOOR_Y = 0.165;
 const HOLO_SCALE = 0.72;
 /** La foto queda por detrás de la figura para no taparla. */
 const HOLO_Z = -0.7;
+/** Radio de una peana de 1 mm: la de 32 mm mide 0,7. */
+const BASE_RADIUS_PER_MM = 0.7 / 32;
+/** Mitad del ángulo vertical de la cámara. */
+const HALF_FOV_RAD = (17 * Math.PI) / 180;
 const ENTER_MS = 480;
 const FRAME_MS = 1000 / 30;
 /** Cuánto se apagan los colores para que parezcan pintura acrílica y no plástico. */
@@ -465,8 +470,9 @@ async function mountStage(options: StageOptions): Promise<Stage> {
   fillLight.position.set(-2.2, 1.6, 2.8);
   scene.add(fillLight);
 
+  const [halfLong, halfWide] = baseSides(operative).map((mm) => mm * BASE_RADIUS_PER_MM);
   const ground = new three.Mesh(
-    new three.CircleGeometry(1.75, 48),
+    new three.CircleGeometry(Math.max(1.75, halfLong + 0.4), 48),
     new three.MeshStandardMaterial({ color: 0x0b0908, roughness: 0.96, metalness: 0.05 }),
   );
   ground.rotation.x = -Math.PI / 2;
@@ -477,18 +483,21 @@ async function mountStage(options: StageOptions): Promise<Stage> {
   turntable.rotation.y = clampYawRad(options.yaw);
   scene.add(turntable);
 
-  const baseScale = Math.max(0.84, Math.min(1.42, (operative.baseMm || 32) / 32));
-  const baseRadius = 0.7 * baseScale;
+  // El lado largo de una peana ovalada sigue hacia donde mira el cuerpo de la figura.
+  const base = new three.Group();
+  base.rotation.y = three.MathUtils.degToRad(kit.pieces[0]?.yawDeg ?? 0);
+  base.scale.set(halfWide, 1, halfLong);
+  turntable.add(base);
   const baseRim = new three.Mesh(
-    new three.CylinderGeometry(baseRadius * 0.91, baseRadius, 0.14, 48),
+    new three.CylinderGeometry(0.91, 1, 0.14, 48),
     new three.MeshStandardMaterial({ color: 0x100d0c, roughness: 0.52, metalness: 0.18 }),
   );
   baseRim.position.y = 0.07;
   baseRim.castShadow = true;
   baseRim.receiveShadow = true;
-  turntable.add(baseRim);
+  base.add(baseRim);
   const baseTop = new three.Mesh(
-    new three.CylinderGeometry(baseRadius * 0.9, baseRadius * 0.9, 0.03, 48),
+    new three.CylinderGeometry(0.9, 0.9, 0.03, 48),
     new three.MeshStandardMaterial({
       map: createWarzoneBaseTexture(three),
       roughness: 0.92,
@@ -497,11 +506,11 @@ async function mountStage(options: StageOptions): Promise<Stage> {
   );
   baseTop.position.y = 0.15;
   baseTop.receiveShadow = true;
-  turntable.add(baseTop);
+  base.add(baseTop);
 
   if (options.wounded || incapacitated) {
     const statusRing = new three.Mesh(
-      new three.RingGeometry(baseRadius * 1.02, baseRadius * 1.1, 48),
+      new three.RingGeometry(1.02, 1.1, 48),
       new three.MeshBasicMaterial({
         color: incapacitated ? 0xb92c32 : 0xffb340,
         transparent: true,
@@ -511,7 +520,7 @@ async function mountStage(options: StageOptions): Promise<Stage> {
     );
     statusRing.rotation.x = -Math.PI / 2;
     statusRing.position.y = 0.015;
-    turntable.add(statusRing);
+    base.add(statusRing);
   }
 
   figure.group.position.y = FIGURE_FLOOR_Y;
@@ -520,7 +529,7 @@ async function mountStage(options: StageOptions): Promise<Stage> {
 
   const bounds = new three.Box3().setFromObject(figure.group);
   const reach = Math.max(
-    baseRadius,
+    halfLong,
     Math.hypot(
       Math.max(-bounds.min.x, bounds.max.x),
       Math.max(-bounds.min.z, bounds.max.z) * 0.6,
@@ -562,9 +571,16 @@ async function mountStage(options: StageOptions): Promise<Stage> {
   const frameCamera = () => {
     const width = Math.max(220, container.clientWidth);
     const height = Math.max(200, container.clientHeight);
-    const tan = Math.tan((17 * Math.PI) / 180);
+    const tan = Math.tan(HALF_FOV_RAD);
     const halfHeight = Math.max(0.86, bounds.max.y / 2 + 0.12);
-    const distance = Math.max(halfHeight / tan, (reach + 0.1) / (tan * (width / height))) + 0.45;
+    const tanX = tan * (width / height);
+    let distance = Math.max(halfHeight / tan, (reach + 0.1) / tanX) + 0.45;
+    distance = Math.max(distance, (halfLong + 0.1) / Math.sin(Math.atan(tanX)));
+    const cutsBaseFront = () =>
+      Math.atan((halfHeight + distance * 0.17) / (distance - halfLong)) -
+        Math.atan((distance * 0.17 + 0.06) / distance) >
+      HALF_FOV_RAD;
+    while (cutsBaseFront()) distance += 0.05;
     camera.aspect = width / height;
     camera.position.set(0, halfHeight + distance * 0.17, distance);
     camera.lookAt(0, halfHeight - 0.06, 0);
@@ -829,7 +845,7 @@ export function MiniatureViewer3D({
           {operative.name}
         </p>
         <p className="text-sm leading-snug text-[var(--dim)]">
-          {factionName} · Peana {operative.baseMm} mm · {operative.role}
+          {factionName} · Peana {baseLabel(operative)} · {operative.role}
         </p>
       </div>
 

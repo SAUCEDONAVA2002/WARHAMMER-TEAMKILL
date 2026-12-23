@@ -9,6 +9,8 @@
   container-name: planner;
 }
 .map-planner[data-mode="assembly"] { --plan-room: calc(92dvh - 440px); }
+.map-planner[data-mode="zones"] { --plan-room: calc(92dvh - 400px); }
+.map-planner[data-mode="zones"] .plan-toolbar-main { display: none; }
 .map-grid { display: grid; gap: 10px; }
 .map-top, .map-plan { min-width: 0; }
 .map-side { display: grid; gap: 28px; min-width: 0; align-content: start; padding-top: 14px; }

@@ -1,4 +1,5 @@
 import type { OperativeTemplate } from "../types/game";
+import { miniatureKey } from "./miniatureKey";
 
 /** Orden de las ranuras de color que llevan pintadas los vértices de los GLB. */
 export const PAINT_SLOTS = [
@@ -743,6 +744,8 @@ const COMMANDS: Record<string, Command> = {
       "op-03": { head: ["calva"], right: "dos:maza" },
       "op-04": { right: "rifle:lanzallamas", colors: { glow: "#ffa53a" } },
       "op-05": { right: "baston:baculo_psi", left: "abierta:llama", colors: { glow: "#5fd8d0" } },
+      bombardier: { right: "alto:granada", left: "guardia:rifle" },
+      warrior: { right: "rifle:bolter" },
     },
   },
   novitiates: {
@@ -967,14 +970,8 @@ function gearFromRole(operative: OperativeTemplate): Partial<Look> {
   return {};
 }
 
-/** El comando y el número de foto salen de la ruta del retrato, que es única por operativo. */
-export function portraitKey(portraitUrl: string): { command: string; photo: string } | null {
-  const match = /^\/(?:operatives\/([^/]+)|(deathwatch))\/([^/.]+)\.\w+$/.exec(portraitUrl);
-  return match ? { command: match[1] ?? match[2], photo: match[3] } : null;
-}
-
 function resolveLook(operative: OperativeTemplate): Look {
-  const key = portraitKey(operative.portraitUrl);
+  const key = miniatureKey(operative);
   const command = key ? COMMANDS[key.command] : undefined;
   if (!key || !command) {
     return { ...DEFAULT_LOOK, ...handsFromWeapons(operative), ...gearFromRole(operative) };

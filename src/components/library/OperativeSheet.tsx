@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Droplet } from "lucide-react";
 import { lookupWeaponRule } from "../../data/glossary";
+import { baseLabel } from "../../lib/baseSize";
 import type { FactionData } from "../../types/game";
 import { HudButton, IconButton, SegmentedBar, StatBlock } from "../hud";
 import { Disclosure } from "./Disclosure";
@@ -117,7 +118,7 @@ export function OperativeSheet({ faction, index, origin, onIndex, onClose }: Ope
             <div className={`min-w-0 space-y-3 ${direction === 0 ? "lib-up" : ""}`}>
               <div>
                 <p className="text-xs font-bold uppercase text-[var(--accent-text)]">
-                  KT-{String(index + 1).padStart(2, "0")} · {operative.role} · Peana {operative.baseMm} mm
+                  KT-{String(index + 1).padStart(2, "0")} · {operative.role} · Peana {baseLabel(operative)}
                 </p>
                 <h2 className="mt-0.5 text-3xl font-extrabold uppercase leading-none">{operative.name}</h2>
                 {operative.codename ? (

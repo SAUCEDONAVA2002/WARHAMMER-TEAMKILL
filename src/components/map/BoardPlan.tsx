@@ -515,6 +515,17 @@ function PieceShape({
       {spec.shape !== "block" && piece.floor ? (
         <path className="plan-floor" fill={vantageFill} d={toPath(piece.floor, project)} />
       ) : null}
+      {piece.fireSteps.map(({ letter, box }) => {
+        const at = project({ x: box.cx, y: box.cy });
+        return (
+          <g key={letter}>
+            <path className="plan-floor" fill={vantageFill} d={toPath(boxCorners(box), project)} />
+            <text className="plan-tag" x={at.x} y={at.y} textAnchor="middle" dominantBaseline="central">
+              {letter}
+            </text>
+          </g>
+        );
+      })}
       <path className="plan-body" d={body} />
       {piece.doors.map((door) => (
         <path key={`${door.cx}:${door.cy}`} className="plan-door" d={toPath(boxCorners(door), project)} />

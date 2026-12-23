@@ -1,4 +1,5 @@
 import { parseWeaponRules } from "../lib/kt24Rules";
+import type { SkillAtArmsId } from "../lib/skillAtArms";
 import type { OperativeState, WeaponProfile } from "../types/game";
 
 export type CombatRole = "attack" | "defend" | "any";
@@ -15,6 +16,8 @@ export interface CombatRule {
   role: CombatRole;
   /** Sin tipo, vale para disparar y para combatir. */
   kind?: CombatKind;
+  /** Habilidad con armas que debe estar elegida esta ronda. */
+  skill?: SkillAtArmsId;
   text: string;
 }
 
@@ -26,10 +29,14 @@ const EXTRA_COVER =
 const IGNORE_ONCE = "Una vez por batalla puede ignorar el daño Normal de un dado.";
 const IGNORE_FIGHT = "Una vez por ronda, en combate, puede ignorar el daño de un éxito normal.";
 const CRIT_AS_NORMAL = "Puede hacer que un crítico recibido haga daño Normal.";
+const LESS_FROM_THREE = "En combate, cada daño Normal o Crítico de 3 o más le hace 1 menos.";
+const BLOCK_FIRST = "Puede resolver uno de sus éxitos antes del orden normal si lo usa para bloquear.";
 const minusOn = (roll: number): string =>
   `Por cada dado que le haga 3 o más de daño tira 1D6: con ${roll}+ resta 1.`;
 const medic = (wounds: string): string =>
   `Si va a caer a 3" o menos del Médico y visible para él, puede quedarse con ${wounds}. Una vez por ronda, sin enemigos en contacto con ninguno de los dos.`;
+
+const NOBS = ["killa-boss", "boss-nob", "dakka-boss", "hacka-boss", "klaw-boss", "klobber-boss", "skorcha-boss"].map((nob) => `nobz-mob-${nob}`);
 
 export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "angels-of-death", role: "attack", text: `${TWO_ACTIONS} Aplica también tus dos tácticas de capítulo.` },
@@ -50,6 +57,10 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "brood-brothers", role: "any", text: "Fuego cruzado: puedes retirar fichas del enemigo para repetir un dado de ataque por cada una." },
   { factionId: "brood-brothers", onlyFor: ["bb-patriarch"], role: "defend", kind: "shoot", text: NO_PIERCING },
   { factionId: "brood-brothers", onlyFor: ["bb-primus"], role: "attack", text: TWO_ACTIONS },
+  { factionId: "brood-brothers", onlyFor: ["brood-brothers-agitator"], role: "any", kind: "fight", text: IGNORE_FIGHT },
+  { factionId: "brood-brothers", onlyFor: ["brood-brothers-veteran"], role: "defend", text: "El daño Normal de 3 o más le hace 1 menos." },
+  { factionId: "brood-brothers", needs: "brood-brothers-agitator", role: "any", text: 'Si el enemigo está a 6" o menos del Agitador, puede repetir un dado de ataque.' },
+  { factionId: "brood-brothers", needs: "brood-brothers-medic", othersOnly: true, role: "defend", text: medic("1 herida (no vale para el Patriarca)") },
 
   { factionId: "canoptek-circle", role: "any", text: "Dentro de la matriz de tus obeliscos, sus armas ganan Preciso 1." },
   { factionId: "canoptek-circle", needs: "canoptek-reanimator", othersOnly: true, role: "defend", text: 'Si va a caer a 6" o menos del Reanimador (o ambos en la matriz), puede quedarse con 1 herida. Una vez por ronda, sin enemigos en contacto con ninguno de los dos.' },
@@ -58,6 +69,8 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "celestian-insidiants", role: "defend", text: "Las armas psíquicas de cuerpo a cuerpo pierden sus reglas y hacen como mucho 3/4." },
   { factionId: "celestian-insidiants", role: "any", text: "Si está Inspirando, sus armas ganan Severo." },
+  { factionId: "celestian-insidiants", onlyFor: ["celestian-insidiants-warrior"], role: "any", text: "Si está Inspirando, suma 1 al daño Crítico de sus armas." },
+  { factionId: "celestian-insidiants", onlyFor: ["celestian-insidiants-mortisanctus"], role: "any", kind: "fight", text: BLOCK_FIRST },
 
   { factionId: "corsair-voidscarred", role: "attack", kind: "shoot", text: "Con rifle shuriken o rifle largo, si no ha cargado, retrocedido ni reposicionado, gana Preciso 1." },
   { factionId: "corsair-voidscarred", onlyFor: ["corsair-fate-dealer"], role: "defend", kind: "shoot", text: NO_SATURATE },
@@ -69,6 +82,9 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "deathwatch", role: "attack", text: `${TWO_ACTIONS} Con armas pesadas en los dos disparos, el segundo cuesta 1 PA más.` },
   { factionId: "deathwatch", role: "attack", kind: "shoot", text: "Munición especial: una vez por ronda puedes añadir una regla al arma." },
+  { factionId: "deathwatch", onlyFor: ["deathwatch-blademaster"], role: "any", kind: "fight", text: BLOCK_FIRST },
+  { factionId: "deathwatch", onlyFor: ["deathwatch-demolisher"], role: "attack", kind: "fight", text: "Su martillo gana Brutal. Si cargó, también Incesante." },
+  { factionId: "deathwatch", onlyFor: ["deathwatch-demolisher"], role: "any", kind: "fight", text: LESS_FROM_THREE },
 
   { factionId: "elucidian-starstriders", onlyFor: ["elucia-vhane", "death-cult-executioner"], role: "defend", kind: "shoot", text: NO_PIERCING },
   { factionId: "elucidian-starstriders", onlyFor: ["elucia-vhane"], role: "attack", text: "Contra un enemigo ya herido, sus armas ganan Equilibrado (o Incesante si ya lo tenían)." },
@@ -122,12 +138,26 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "inquisitorial-agents", needs: "inquisitorial-hexorcist", role: "any", text: 'Un enemigo visible a 6" o menos de tu Hexorcista no puede repetir dados.' },
 
   { factionId: "kasrkin", role: "attack", kind: "shoot", text: "Si no se mueve, puede disparar 2 veces con pistola bólter o arma láser de alta potencia." },
-  { factionId: "kasrkin", role: "any", kind: "fight", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
-  { factionId: "kasrkin", role: "defend", kind: "shoot", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
+  { factionId: "kasrkin", skill: "for-cadia", role: "attack", kind: "fight", text: "Su primer golpe hace 1 de daño más." },
+  { factionId: "kasrkin", skill: "ice-in-your-veins", role: "any", kind: "fight", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
+  { factionId: "kasrkin", skill: "ice-in-your-veins", role: "defend", kind: "shoot", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
   { factionId: "kasrkin", onlyFor: ["francotirador-kasrkin"], role: "defend", kind: "shoot", text: NO_SATURATE },
   { factionId: "kasrkin", needs: "medico-combate-kasrkin", othersOnly: true, role: "defend", text: medic("1 herida") },
 
   { factionId: "kommandos", onlyFor: ["kommandos-boss-nob"], role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
+
+  { factionId: "legion-of-the-damned", role: "attack", text: "Con Pyromortis 3 o más puede hacer 2 disparos (al menos uno con arma bólter) o 2 combates en esta activación." },
+  { factionId: "legion-of-the-damned", role: "any", text: "Con Pyromortis 4, sus armas suman 1 a ambos daños." },
+  { factionId: "legion-of-the-damned", onlyFor: ["legion-of-the-damned-sergeant"], role: "defend", text: IGNORE_ONCE },
+
+  { factionId: "murderwing", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter.` },
+  { factionId: "murderwing", onlyFor: ["murderwing-chaos-champion"], role: "any", kind: "fight", text: "Contra quien tenga tu ficha de Desafío, sus armas ganan una a elegir: Equilibrado, Brutal, Castigador, Severo o Choque." },
+
+  { factionId: "nobz-mob", onlyFor: NOBS, role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
+  { factionId: "nobz-mob", onlyFor: NOBS, role: "attack", kind: "shoot", text: 'Con un Grot amigo visible a 3" o menos puede hacer 2 disparos en esta activación, al menos uno con un arma akribilladora.' },
+  { factionId: "nobz-mob", onlyFor: NOBS, role: "any", text: "Con orden En guardia puede gastar su ficha de Cabreo para ignorar 1D6 de daño o sumar 1D3 a un golpe en combate." },
+  { factionId: "nobz-mob", onlyFor: ["nobz-mob-hacka-boss"], role: "defend", text: "El rival solo puede retener críticos con 6, aunque tenga Letal, Desgarrador o Severo." },
+  { factionId: "nobz-mob", onlyFor: ["nobz-mob-klobber-boss"], role: "any", kind: "fight", text: LESS_FROM_THREE },
 
   { factionId: "legionaries", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter o bólter.` },
   { factionId: "legionaries", role: "attack", text: "Marca. Khorne: Severo en combate. Tzeentch: Severo a distancia. Indiviso: Incesante a 6\" o menos." },
@@ -173,8 +203,11 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "scout-squad", onlyFor: ["sniper"], role: "defend", kind: "shoot", text: NO_SATURATE },
 
   { factionId: "spectre-squad", role: "defend", kind: "shoot", text: EXTRA_COVER },
+  { factionId: "spectre-squad", needs: "spectre-squad-loader", othersOnly: true, role: "attack", kind: "shoot", text: "Con el Cargador cerca, puede repetir un dado de ataque." },
   { factionId: "spectre-squad", needs: "field-medicae", othersOnly: true, role: "defend", text: medic("1 herida") },
 
+  { factionId: "tempestus-aquilons", onlyFor: ["tempestus-aquilons-servo-sentry"], role: "attack", kind: "shoot", text: "Puede hacer 2 disparos en esta activación." },
+  { factionId: "tempestus-aquilons", onlyFor: ["tempestus-aquilons-marksman"], role: "attack", kind: "shoot", text: 'Desde terreno elevado, contra un enemigo En guardia al menos 2" más abajo, su láser largo gana Severo.' },
   { factionId: "tempestus-aquilons", onlyFor: ["precursor"], role: "attack", kind: "fight", text: "Tras resolver su primer dado puede resolver otro antes que el rival." },
 
   { factionId: "vespid-stingwings", role: "attack", kind: "shoot", text: "Puedes gastar 1 punto de Comunión para repetir un dado. Si se movió, sus armas de neutrones ganan Penetración 1." },
@@ -203,12 +236,15 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "wyrmblade", onlyFor: ["wyrmblade-locus"], role: "any", kind: "fight", text: "Puede resolver uno de sus éxitos antes del orden normal si lo usa para bloquear." },
 
   { factionId: "xv26-stealth-battlesuits", role: "attack", kind: "shoot", text: 'Según dónde esté el objetivo: Preciso 1 a 3" de tu territorio, 2 dentro de él, 3 a 3" de tu zona de despliegue.' },
+  { factionId: "xv26-stealth-battlesuits", needs: "xv26-stealth-battlesuits-marker-drone", othersOnly: true, role: "attack", kind: "shoot", text: "Si el Dron Marcador tiene marcado al objetivo, el arma gana Severo." },
 ];
 
 const COUNTERACT_ANY_ORDER: Readonly<Record<string, readonly string[] | "all">> = {
   "angels-of-death": "all",
   deathwatch: "all",
+  "legion-of-the-damned": "all",
   legionaries: "all",
+  murderwing: "all",
   "nemesis-claw": "all",
   "phobos-strike-team": "all",
   "plague-marines": "all",
@@ -253,6 +289,7 @@ export function combatRulesFor({
   role,
   kind,
   standing,
+  skill = null,
 }: {
   factionId: string;
   templateId: string;
@@ -260,12 +297,14 @@ export function combatRulesFor({
   kind: CombatKind;
   /** Agentes del mismo equipo que siguen en pie. */
   standing: readonly string[];
+  skill?: SkillAtArmsId | null;
 }): string[] {
   const texts = COMBAT_RULES.filter(
     (rule) =>
       rule.factionId === factionId &&
       (rule.role === "any" || rule.role === role) &&
       (!rule.kind || rule.kind === kind) &&
+      (!rule.skill || rule.skill === skill) &&
       (!rule.onlyFor || rule.onlyFor.includes(templateId)) &&
       (!rule.needs || standing.includes(rule.needs)) &&
       !(rule.othersOnly && rule.needs === templateId),

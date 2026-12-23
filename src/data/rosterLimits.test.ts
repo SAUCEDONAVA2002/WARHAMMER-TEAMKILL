@@ -39,6 +39,7 @@ describe("composición de los comandos", () => {
     const totals: Record<string, number> = {
       "angels-of-death": 6, "death-korps": 14, deathwatch: 5, "imperial-navy-breachers": 11, kasrkin: 10,
       kommandos: 10, "tempestus-aquilons": 11, "vespid-stingwings": 11, warpcoven: 5, wyrmblade: 14,
+      "legion-of-the-damned": 8, murderwing: 6, "nobz-mob": 8,
     };
     for (const [id, total] of Object.entries(totals)) assert.equal(team(id).teamSize, total, id);
   });
@@ -68,6 +69,42 @@ describe("composición de los comandos", () => {
     assert.equal(squadSelections(faction, squad), 5);
     assert.ok(isLegal("warpcoven", squad));
     assert.equal(whyNotAdd(faction, squad, "warpcoven-tzaangor-campeon"), "full");
+  });
+
+  test("los 28 equipos clasificados llenan su comando con la escuadra de arranque", () => {
+    const classified = [
+      "angels-of-death", "battleclade", "blades-of-khaine", "brood-brothers", "canoptek-circle", "celestian-insidiants",
+      "chaos-cult", "deathwatch", "exodite-dragon-masters", "goremongers", "hernkyn-yaegirs", "inquisitorial-agents",
+      "legion-of-the-damned", "mandrakes", "murderwing", "nemesis-claw", "nobz-mob", "plague-marines", "ratlings", "raveners",
+      "sanctifiers", "scout-squad", "spectre-squad", "tempestus-aquilons", "vespid-stingwings", "wolf-scouts", "wrecka-krew",
+      "xv26-stealth-battlesuits",
+    ];
+    assert.equal(classified.length, 28);
+    for (const id of classified) assert.equal(squadSelections(team(id), defaultSquad(team(id))), team(id).teamSize, id);
+  });
+
+  test("las fichas obligatorias guardan su lugar", () => {
+    const faction = team("tempestus-aquilons");
+    const { "tempestus-aquilons-servo-sentry": sentry, ...rest } = defaultSquad(faction);
+    assert.equal(sentry, 1);
+    assert.equal(whyNotAdd(faction, rest, "tempestus-aquilons-trooper"), "reserved");
+    assert.equal(whyNotAdd(faction, rest, "tempestus-aquilons-servo-sentry"), null);
+  });
+
+  test("Culto del Caos: Mutantes y Tormentos no se eligen", () => {
+    const faction = team("chaos-cult");
+    assert.equal(whyNotAdd(faction, {}, "chaos-cult-mutant"), "inPlayOnly");
+    assert.equal(defaultSquad(faction)["chaos-cult-torment"], undefined);
+  });
+
+  test("Hermanos de Progenie: Patriarca y familiares comparten tres selecciones", () => {
+    const faction = team("brood-brothers");
+    assert.equal(whyNotAdd(faction, { "bb-patriarch": 1 }, "brood-brothers-psychic-familiar"), "shared");
+    assert.ok(isLegal("brood-brothers", { "bb-magus": 1, "brood-brothers-psychic-familiar": 2 }));
+  });
+
+  test("Vigías de la Muerte: un solo Gravis", () => {
+    assert.equal(whyNotAdd(team("deathwatch"), { bombardero: 1 }, "deathwatch-breacher"), "shared");
   });
 
   test("Blooded: Ogryn y Ejecutor ocupan dos lugares", () => {

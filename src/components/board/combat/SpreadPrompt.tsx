@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Dices, Eye, ShieldHalf } from "lucide-react";
 import { getRemainingWounds } from "../../../lib/kt24Rules";
+import type { VantageDrop } from "../../../lib/vantage";
 import type { OperativeState } from "../../../types/game";
 import { HudButton } from "../../hud";
 import { isStanding, splitAgentName } from "../boardUtils";
@@ -8,6 +9,7 @@ import type { BoardState } from "../useBoardState";
 import { Toggle } from "./CombatSetup";
 import { FighterTile } from "./FighterTile";
 import type { CombatFlow, CombatOutcome, SpreadShot } from "./useCombatFlow";
+import { VantagePicker } from "./VantagePicker";
 
 interface SpreadPromptProps {
   board: BoardState;
@@ -22,6 +24,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [inCover, setInCover] = useState(false);
   const [obscured, setObscured] = useState(false);
+  const [vantage, setVantage] = useState<VantageDrop>(0);
 
   const isBlast = spread.kind === "blast";
   const nameOf = (id: string) => splitAgentName(board.operatives.find((op) => op.id === id)?.customName ?? "").name;
@@ -45,7 +48,10 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
   const burned = lossOf(outcome.attackerId, outcome.attackerBefore);
 
   const shoot = (op: OperativeState) =>
-    void flow.spreadTo(op, isBlast ? { inCover: spread.inCover, obscured: spread.obscured } : { inCover, obscured });
+    void flow.spreadTo(op, {
+      ...(isBlast ? { inCover: spread.inCover, obscured: spread.obscured } : { inCover, obscured }),
+      vantage,
+    });
 
   return (
     <div className="flex min-h-full flex-col gap-3">
@@ -91,6 +97,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
                     setPickedId(op.id);
                     setInCover(false);
                     setObscured(false);
+                    setVantage(0);
                   }}
                 />
               ))}
@@ -118,6 +125,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
             />
           </div>
         ) : null}
+        {picked ? <VantagePicker value={vantage} onChange={setVantage} /> : null}
         {picked ? (
           <HudButton
             tone="primary"

@@ -277,7 +277,9 @@
 .en-init-band[data-dim="true"]::after { opacity: 0.5; }
 @keyframes en-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
 .en-init-win { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgb(255 179 64 / 0.6), transparent 68%); animation: en-glow 1.4s ease-in-out infinite; }
-.en-leave { pointer-events: none; }
+.en-leave, .en-deploy-leave { pointer-events: none; }
+@keyframes en-deploy-leave { from { opacity: 1; } to { opacity: 0; } }
+.en-deploy-leave { animation: en-deploy-leave 240ms linear 700ms both; }
 
 /* Restaurar sesión */
 .en-scope { position: relative; display: grid; height: 148px; width: 148px; place-items: center; }

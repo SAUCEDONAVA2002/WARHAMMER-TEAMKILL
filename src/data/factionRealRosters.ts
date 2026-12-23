@@ -714,6 +714,33 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Infanteria de choque cuerpo a cuerpo"
         ]
+      },
+      {
+        "id": "angels-of-death-intercessor-sergeant",
+        "name": "Sargento Intercesor",
+        "codename": "",
+        "role": "Líder de fuego táctico",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "angels-of-death-intercessor-sergeant-w1", "name": "Rifle bólter automático", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Ráfaga 1\""] },
+          { "id": "angels-of-death-intercessor-sergeant-w2", "name": "Rifle bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Críticos de penetración 1"] },
+          { "id": "angels-of-death-intercessor-sergeant-w3", "name": "Rifle bólter Stalker (pesado)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Pesada (solo Carrera)", "Letal 5+", "Críticos de penetración 1"] },
+          { "id": "angels-of-death-intercessor-sergeant-w4", "name": "Rifle bólter Stalker (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "angels-of-death-intercessor-sergeant-w5", "name": "Espada sierra", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] },
+          { "id": "angels-of-death-intercessor-sergeant-w6", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "angels-of-death-intercessor-sergeant-w7", "name": "Puño de energía", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal"] },
+          { "id": "angels-of-death-intercessor-sergeant-w8", "name": "Arma de energía", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] },
+          { "id": "angels-of-death-intercessor-sergeant-w9", "name": "Martillo trueno", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 5, "dmgCrit": 6, "rules": ["Choque", "Aturdidor"] }
+        ],
+        "rules": [
+          { "name": "Guerra doctrinal", "description": "Si está en la zona de aniquilación, las opciones Devastadora y Táctica de Doctrina de Combate te cuestan 0 PM, una vez por batalla cada una." }
+        ],
+        "keywords": ["Ángeles de la Muerte", "Imperium", "Líder de fuego táctico"]
       }
     ]
   },
@@ -793,7 +820,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "name": "Garra servoarco",
             "kind": "melee",
             "atk": 4,
-            "hit": 3,
+            "hit": 4,
             "dmgNormal": 3,
             "dmgCrit": 4,
             "rules": [
@@ -910,7 +937,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 5,
         "save": 4,
         "wounds": 8,
-        "baseMm": 32,
+        "baseMm": 25,
         "portraitUrl": "/operatives/battleclade/op-04.jpg",
         "weapons": [
           {
@@ -1011,7 +1038,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 5,
         "save": 4,
         "wounds": 8,
-        "baseMm": 32,
+        "baseMm": 25,
         "portraitUrl": "/operatives/battleclade/op-06.jpg",
         "weapons": [
           {
@@ -2297,7 +2324,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 32,
+        "baseMm": 25,
         "portraitUrl": "/operatives/brood-brothers/op-01.jpg",
         "weapons": [
           {
@@ -2824,6 +2851,152 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Asesino de combate cercano"
         ]
+      },
+      {
+        "id": "brood-brothers-agitator",
+        "name": "Agitador",
+        "codename": "",
+        "role": "Orador del culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-agitator-w1", "name": "Porra de choque", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Choque"] }
+        ],
+        "rules": [
+          { "name": "Devoto", "description": "Una vez por punto de inflexión, al combatir o replicar, ignora el daño de un éxito normal enemigo." },
+          { "name": "Emisor psiren", "description": "Cuando un aliado dispara, combate o replica contra un enemigo a 6″ o menos de este agente, puede repetir un dado de ataque." }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Orador del culto"]
+      },
+      {
+        "id": "brood-brothers-iconward",
+        "name": "Portaicono",
+        "codename": "",
+        "role": "Portador del icono del culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-iconward-w1", "name": "Cuchillo grande", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 5, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Icono del culto", "description": "Al decidir quién controla un marcador a 4″ o menos de él, el LPA total de tus agentes cuenta 1 más si al menos uno lo disputa." },
+          { "name": "Devoción a la mente de progenie", "description": "Una vez por punto de inflexión, si un Hermano de Progenie preparado, visible y a 6″ o menos queda incapacitado, antes de retirarlo puede hacer una acción gratis de 1 PA (ni Combatir ni Explosivos) y cambiar su orden. No se combina con ¡Médico! sobre el mismo agente." }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Portador del icono del culto"]
+      },
+      {
+        "id": "brood-brothers-medic",
+        "name": "Médico",
+        "codename": "",
+        "role": "Sanitario del culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-medic-w1", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
+          { "id": "brood-brothers-medic-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
+          { "id": "brood-brothers-medic-w3", "name": "Aguja génica", "kind": "melee", "atk": 1, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Letal 5+", "Limitada 1"] }
+        ],
+        "rules": [
+          { "name": "¡Médico!", "description": "Una vez por punto de inflexión, si otro aliado (salvo el Patriarca) visible y a 3″ o menos iba a quedar incapacitado, y ninguno de los dos está en la zona de control de un enemigo, se queda con 1 herida, puede Correr gratis hasta la zona de control del Médico y resta 1 a su LPA hasta el final de su próxima activación. No vale si el Médico está incapacitado o es el blanco del disparo." },
+          { "name": "Botiquín", "description": "Un aliado en su zona de control (salvo el Patriarca, o quien ya usó ¡Médico! este punto de inflexión) recupera hasta 2D3 heridas. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Sanitario del culto"]
+      },
+      {
+        "id": "brood-brothers-trooper",
+        "name": "Soldado",
+        "codename": "",
+        "role": "Infantería de línea del culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-trooper-w1", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
+          { "id": "brood-brothers-trooper-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Activación en grupo", "description": "Cuando termina su activación, si puedes, activa enseguida otro Soldado preparado antes de que juegue el rival. Nunca más de dos seguidos." }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Infantería de línea del culto"]
+      },
+      {
+        "id": "brood-brothers-veteran",
+        "name": "Veterano",
+        "codename": "",
+        "role": "Guardaespaldas curtido",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-veteran-w1", "name": "Escopeta de combate (a quemarropa)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Alcance 6\""] },
+          { "id": "brood-brothers-veteran-w2", "name": "Escopeta de combate (largo alcance)", "kind": "ranged", "atk": 4, "hit": 5, "dmgNormal": 2, "dmgCrit": 2, "rules": [] },
+          { "id": "brood-brothers-veteran-w3", "name": "Bayoneta y garra", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Equilibrado"] }
+        ],
+        "rules": [
+          { "name": "Resistente", "description": "El daño normal de 3 o más le hace 1 menos." },
+          { "name": "Guardaespaldas", "description": "Puede usar Lealtad Incuestionable por 0 PM si es él quien recibe el ataque." }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Guardaespaldas curtido"]
+      },
+      {
+        "id": "brood-brothers-vox-operator",
+        "name": "Operador de vox",
+        "codename": "",
+        "role": "Especialista en comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-vox-operator-w1", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
+          { "id": "brood-brothers-vox-operator-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Señal", "description": "Un Hermano de Progenie visible y a 6″ o menos suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 },
+          { "name": "Interferir", "description": "1 PA. Elige un enemigo que sea blanco válido (o uno visible, pagando 2 PA) y tira 1D6: no puede activarse hasta que el rival complete tantas activaciones como el resultado o hasta que sea el último que le quede. Una vez por punto de inflexión, y nunca en la zona de control de un enemigo." }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Especialista en comunicaciones"]
+      },
+      {
+        "id": "brood-brothers-psychic-familiar",
+        "name": "Familiar Psíquico",
+        "codename": "",
+        "role": "Criatura vinculada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 3,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "brood-brothers-psychic-familiar-w1", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Pequeño", "description": "Solo usa las armas y acciones de su ficha. Con orden Oculto y a cubierto, solo es blanco válido desde 2″ o menos. Retroceder le cuesta 1 PA menos." },
+          { "name": "Activación en grupo", "description": "Cuando termina su activación, si puedes, activa enseguida el otro Familiar Psíquico preparado antes de que juegue el rival." },
+          { "name": "Escurridizo", "description": "Puede hacer acciones de misión en la zona de control de un enemigo, moverse a través de ella y salir de ella al Cargar." }
+        ],
+        "keywords": ["Hermanos de Progenie", "Xenos", "Criatura vinculada"]
       }
     ]
   },
@@ -2881,7 +3054,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 3,
         "wounds": 14,
-        "baseMm": 40,
+        "baseMm": 50,
         "portraitUrl": "/operatives/canoptek-circle/op-01.jpg",
         "weapons": [
           {
@@ -3021,7 +3194,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 7,
         "save": 4,
         "wounds": 7,
-        "baseMm": 32,
+        "baseMm": 28,
         "portraitUrl": "/operatives/canoptek-circle/op-03.jpg",
         "weapons": [
           {
@@ -3072,7 +3245,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 7,
         "save": 4,
         "wounds": 7,
-        "baseMm": 32,
+        "baseMm": 28,
         "portraitUrl": "/operatives/canoptek-circle/op-04.jpg",
         "weapons": [
           {
@@ -3508,6 +3681,68 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Oradora de condena y supresión táctica"
         ]
+      },
+      {
+        "id": "celestian-insidiants-cremator",
+        "name": "Crematora",
+        "codename": "",
+        "role": "Purificadora con lanzallamas",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "celestian-insidiants-cremator-w1", "name": "Lanzallamas de mano (normal)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 1\""] },
+          { "id": "celestian-insidiants-cremator-w2", "name": "Lanzallamas de mano (diluvio)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 4\"", "Saturación", "Buscar ligera", "Ráfaga 0\""] },
+          { "id": "celestian-insidiants-cremator-w3", "name": "Maza anuladora", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Choque", "Antipsíquico*"] }
+        ],
+        "rules": [
+          { "name": "Pira inspiradora", "description": "Una vez por punto de inflexión, si daña a un enemigo con el lanzallamas sin incapacitarlo, una Insidiante amiga a 6″ o menos pasa a estar Inspirando." }
+        ],
+        "keywords": ["Celestianas Insidiantes", "Imperium", "Purificadora con lanzallamas"]
+      },
+      {
+        "id": "celestian-insidiants-mortisanctus",
+        "name": "Mortisanctus",
+        "codename": "",
+        "role": "Duelista con mandoble",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "celestian-insidiants-mortisanctus-w1", "name": "Mandoble bendito", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+", "Brutal"] }
+        ],
+        "rules": [
+          { "name": "Ultimátum fanático", "description": "Gambito estratégico, una vez por batalla: desafía a un enemigo a 8″ o menos. Si acepta, su mandoble suma 1 a sus Ataques contra él, y 1 más tras la primera incapacitación (máximo 5). Si lo rechaza, las armas de ese enemigo restan 1 a sus Ataques al combatir o replicar contra Insidiantes." },
+          { "name": "Guardia de filo", "description": "Al combatir o replicar, puede resolver uno de sus éxitos antes del orden normal si lo usa para bloquear." }
+        ],
+        "keywords": ["Celestianas Insidiantes", "Imperium", "Duelista con mandoble"]
+      },
+      {
+        "id": "celestian-insidiants-warrior",
+        "name": "Guerrera",
+        "codename": "",
+        "role": "Cazabrujas de línea",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "celestian-insidiants-warrior-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "celestian-insidiants-warrior-w2", "name": "Lanzaestacas Condemnor", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 2, "rules": ["Devastadora 1", "Críticos de penetración 1", "Silenciosa", "Antipsíquico*"] },
+          { "id": "celestian-insidiants-warrior-w3", "name": "Maza anuladora", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Choque", "Antipsíquico*"] }
+        ],
+        "rules": [
+          { "name": "Golpes inspirados", "description": "Mientras esté Inspirando, suma 1 al daño crítico de las armas de su ficha." }
+        ],
+        "keywords": ["Celestianas Insidiantes", "Imperium", "Cazabrujas de línea"]
       }
     ]
   },
@@ -3628,7 +3863,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 28,
+        "baseMm": 32,
         "portraitUrl": "/operatives/chaos-cult/op-02.jpg",
         "weapons": [
           {
@@ -3773,7 +4008,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 5,
         "wounds": 8,
-        "baseMm": 28,
+        "baseMm": 32,
         "portraitUrl": "/operatives/chaos-cult/op-05.jpg",
         "weapons": [
           {
@@ -3813,6 +4048,47 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Psíquica canalizadora de maleficios disformes"
         ]
+      },
+      {
+        "id": "chaos-cult-mutant",
+        "name": "Mutante del Caos",
+        "codename": "",
+        "role": "Devoto transformado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "chaos-cult-mutant-w1", "name": "Apéndices blasfemos", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante", "Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Mutante maldito", "description": "No se elige al armar el comando: aparece cuando un Devoto muta, con un máximo de 5 en mesa. No hace acciones únicas; recoger marcadores y las acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)." },
+          { "name": "Regeneración antinatural", "description": "Por cada dado de ataque que le inflija 3 o más de daño, tira 1D6: con 5+ resta 1 a ese daño." }
+        ],
+        "keywords": ["Culto del Caos", "Caos", "Devoto transformado"]
+      },
+      {
+        "id": "chaos-cult-torment",
+        "name": "Tormento del Caos",
+        "codename": "",
+        "role": "Abominación mutante",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 13,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "chaos-cult-torment-w1", "name": "Mutaciones horrendas", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Tormento maldito", "description": "No se elige al armar el comando: aparece cuando un Mutante vuelve a mutar, con un máximo de 3 en mesa. Solo usa las armas de su ficha y no puede recoger marcadores ni hacer acciones únicas o de misión (salvo Brecha y Accionar escotilla)." },
+          { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno ligero para estar a cubierto, aunque conserva su salvación por cobertura." },
+          { "name": "Regeneración antinatural", "description": "Por cada dado de ataque que le inflija 3 o más de daño, tira 1D6: con 5+ resta 1 a ese daño." }
+        ],
+        "keywords": ["Culto del Caos", "Caos", "Abominación mutante"]
       }
     ]
   },
@@ -6080,12 +6356,13 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "id": "clanblade",
         "name": "Espada del Clan",
         "codename": "",
-        "role": "Campeón exodita y líder montado en dragón",
+        "role": "Campeón exodita montado en dragón",
         "apl": 4,
         "mov": 12,
         "save": 3,
         "wounds": 24,
-        "baseMm": 40,
+        "baseMm": 75,
+        "baseOval": [75, 42],
         "portraitUrl": "/operatives/exodite-dragon-masters/op-01.jpg",
         "weapons": [
           {
@@ -6134,7 +6411,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "keywords": [
           "Maestros Dragón Exoditas",
           "Xenos",
-          "Campeón exodita y líder montado en dragón"
+          "Campeón exodita montado en dragón"
         ]
       },
       {
@@ -6146,7 +6423,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 12,
         "save": 3,
         "wounds": 24,
-        "baseMm": 40,
+        "baseMm": 75,
+        "baseOval": [75, 42],
         "portraitUrl": "/operatives/exodite-dragon-masters/op-02.jpg",
         "weapons": [
           {
@@ -6224,7 +6502,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 12,
         "save": 3,
         "wounds": 24,
-        "baseMm": 40,
+        "baseMm": 75,
+        "baseOval": [75, 42],
         "portraitUrl": "/operatives/exodite-dragon-masters/op-03.jpg",
         "weapons": [
           {
@@ -10741,6 +11020,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 25,
+        "baseNote": "60 × 35 mm, ovalada, con arcabuz transuránico",
         "portraitUrl": "/operatives/hunter-clade/op-07.jpg",
         "weapons": [
           {
@@ -11284,7 +11564,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "mov": 6,
         "save": 4,
         "wounds": 9,
-        "baseMm": 25,
+        "baseMm": 28,
         "portraitUrl": "/operatives/imperial-navy-breachers/op-06.jpg",
         "weapons": [
           {
@@ -12005,6 +12285,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Plataforma Pesada"
         ]
+      },
+      {
+        "id": "inquisitorial-agents-autosavant",
+        "name": "Autosavant",
+        "codename": "",
+        "role": "Escriba del Ordo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "inquisitorial-agents-autosavant-w1", "name": "Apéndices mecánicos", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Escribano", "description": "Si está en la zona de aniquilación, cada vez que el rival usa un ardid después del primero (salvo Repetición de mando) ganas 1 PM. Máximo 2 PM por punto de inflexión." },
+          { "name": "Informe irrefutable", "description": "Si disputa un objetivo o tu marcador de misión, siempre lo controla." },
+          { "name": "Armado a la ligera", "description": "Solo puede usar las armas de su ficha y no hace acciones únicas." }
+        ],
+        "keywords": ["Agentes Inquisitoriales", "Imperium", "Escriba del Ordo"]
+      },
+      {
+        "id": "inquisitorial-agents-enlightener",
+        "name": "Iluminador",
+        "codename": "",
+        "role": "Extractor de confesiones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "inquisitorial-agents-enlightener-w1", "name": "Pistola automática", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Alcance 8\""] },
+          { "id": "inquisitorial-agents-enlightener-w2", "name": "Hojas gemelas", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado", "Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Sin escapatoria", "description": "Si un enemigo en su zona de control intenta Retroceder, tira 1D6 (−1 si ese enemigo tiene más Heridas que él, +1 si está herido): con 4+ no puede hacerlo y pierde los PA." },
+          { "name": "Extraer información", "description": "Ganas 1 PM cuando un enemigo cae dentro de su zona de control." }
+        ],
+        "keywords": ["Agentes Inquisitoriales", "Imperium", "Extractor de confesiones"]
+      },
+      {
+        "id": "inquisitorial-agents-mystic",
+        "name": "Místico",
+        "codename": "",
+        "role": "Vidente psíquico",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "inquisitorial-agents-mystic-w1", "name": "Pistola automática", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Alcance 8\"", "Buscar"] },
+          { "id": "inquisitorial-agents-mystic-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Portaicono", "description": "Su LPA cuenta 1 más para controlar marcadores." },
+          { "name": "Armado a la ligera", "description": "Solo puede usar las armas de su ficha." },
+          { "name": "Escrutar", "description": "Psíquica. Un Agente Inquisitorial a 6″ o menos gana Guía (al atacar, convierte un fallo en éxito normal o un normal en crítico) o Protección (lo mismo con un dado de defensa contra disparos) hasta la próxima activación del Místico, hasta que este caiga o hasta que repita la acción. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+        ],
+        "keywords": ["Agentes Inquisitoriales", "Imperium", "Vidente psíquico", "Psíquico"]
       }
     ]
   },
@@ -12431,6 +12775,137 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Antitanque Pesado"
         ]
+      }
+    ]
+  },
+  "legion-of-the-damned": {
+    "slug": "legion-of-the-damned",
+    "teamSize": 8,
+    "archetypesEs": "Seguridad, Buscar y Destruir",
+    "factionRules": [
+      { "name": "Llegar en la hora de necesidad", "description": "Solo el Sargento y otro agente se despliegan; el resto empieza en reserva. En los puntos de inflexión 1 a 3, como gambito estratégico, colocas dos marcadores de Manifestación a un máximo de 2″ por número de punto de inflexión desde tu zona de despliegue. Los agentes en reserva se activan después de los demás: aparecen disputando un marcador o en tu zona de despliegue y hacen un Reposicionar. Si terminan fuera de tu zona de despliegue o en la zona de control de un enemigo, toman la orden En guardia. El marcador se retira al usarlo y como máximo se materializan dos por punto de inflexión. Los que sigan en reserva al final cuentan como perdidos." },
+      { "name": "Que arda vuestro odio (Pyromortis)", "description": "El Pyromortis de cada agente es igual al número de punto de inflexión (máximo 4) y otras reglas solo pueden subirlo 1 por encima. Los efectos se acumulan. Nivel 2: LPA 3 y contraactúa con cualquier orden. Nivel 3: dos acciones de Disparar (al menos una con arma bólter) o dos de Combatir por activación. Nivel 4: suma 1 a ambos daños de sus armas; tras su activación o contraacción, tira 1D3 por cada enemigo que incapacitó y, con un 1, inflige 1D3 de daño psíquico a los enemigos a 2″ o menos y queda incapacitado." },
+      { "name": "Equipo de facción", "description": "Proyectiles fantasma: una vez por punto de inflexión, un arma bólter gana Saturación y 1″ Devastadora 1 en un Disparar. Tarot imperial: en cada fase de Estrategia tira 3D6; dos iguales dan 1 PM. Deja de funcionar tras tres coincidencias o 2 PM ganados así. Llamas fantasmales: una vez por punto de inflexión, cuando un enemigo termina de Cargar cerca de tus agentes, sufre 1D3 de daño. Sellos de execración: una vez por punto de inflexión, al atacar o replicar con dos o más fallos, descarta uno para convertir otro en éxito normal." },
+      { "name": "Datos sin confirmar", "description": "No se ha encontrado la hoja oficial de este equipo: sus atributos, armas, ardides, equipo y peanas vienen de Wahapedia. Compruébalos con tus tarjetas antes de jugar." }
+    ],
+    "ploys": [
+      { "id": "legion-of-the-damned-strat-1", "name": "Bólteres de la condenación", "kind": "strategy", "cpCost": 1, "description": "Las armas bólter ganan Letal 5+ si el Pyromortis del agente es igual o mayor que el LPA del blanco." },
+      { "id": "legion-of-the-damned-strat-2", "name": "Malicia ardiente", "kind": "strategy", "cpCost": 1, "description": "Ganas tantos puntos de Malicia como el número de punto de inflexión (máximo 4). Al disparar o combatir, si tienes menos éxitos que el Pyromortis del agente, gasta un punto para repetir un dado. Los que sobren se pierden al final del punto de inflexión." },
+      { "id": "legion-of-the-damned-strat-3", "name": "Aparecidos inmortales", "kind": "strategy", "cpCost": 1, "description": "Un agente recupera tantas heridas como su Pyromortis." },
+      { "id": "legion-of-the-damned-strat-4", "name": "Fuerza sobrenatural", "kind": "strategy", "cpCost": 1, "description": "Al combatir, sus armas cuerpo a cuerpo suman 1 a sus Ataques (máximo 5)." },
+      { "id": "legion-of-the-damned-fire-5", "name": "Infundir terror", "kind": "firefight", "cpCost": 1, "description": "Tras incapacitar a un enemigo, otro enemigo a 3″ o menos de él resta 1 a su LPA hasta el final de su próxima activación." },
+      { "id": "legion-of-the-damned-fire-6", "name": "Mártires eternos", "kind": "firefight", "cpCost": 1, "description": "Al final de una activación con orden En guardia, el agente sufre 1D3 de daño psíquico y se lo inflige a los enemigos a 2″ o menos." },
+      { "id": "legion-of-the-damned-fire-7", "name": "Formas espectrales", "kind": "firefight", "cpCost": 1, "description": "Al moverse resta 2″ a su Movimiento, pero ignora el terreno. Debe terminar en una posición válida." },
+      { "id": "legion-of-the-damned-fire-8", "name": "La ira del Emperador", "kind": "firefight", "cpCost": 1, "description": "Al atacar o replicar contra un enemigo en tu territorio, sus armas ganan Incesante, o Implacable si se materializó en esta activación." }
+    ],
+    "operatives": [
+      {
+        "id": "legion-of-the-damned-sergeant",
+        "name": "Sargento Legionario",
+        "codename": "",
+        "role": "Líder espectral",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 13,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "legion-of-the-damned-sergeant-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "legion-of-the-damned-sergeant-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
+          { "id": "legion-of-the-damned-sergeant-w3", "name": "Pistola de plasma (sobrecarga)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Sobrecalentamiento", "Letal 5+", "Penetración 1"] },
+          { "id": "legion-of-the-damned-sergeant-w4", "name": "Hoja llameante", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] },
+          { "id": "legion-of-the-damned-sergeant-w5", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Asidero en la realidad", "description": "Su Pyromortis sube 1. Al contraactuar puede cambiar de orden antes de actuar." },
+          { "name": "Halo de hierro", "description": "Una vez por batalla ignora el daño normal de un dado." }
+        ],
+        "keywords": ["Legión de los Condenados", "Imperium", "Líder espectral"]
+      },
+      {
+        "id": "legion-of-the-damned-gunner",
+        "name": "Artillero Legionario",
+        "codename": "",
+        "role": "Especialista en armas",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "legion-of-the-damned-gunner-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "legion-of-the-damned-gunner-w2", "name": "Rifle de fusión", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 6, "dmgCrit": 3, "rules": ["Alcance 6\"", "Devastadora 4", "Penetración 2"] },
+          { "id": "legion-of-the-damned-gunner-w3", "name": "Rifle de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Penetración 1"] },
+          { "id": "legion-of-the-damned-gunner-w4", "name": "Rifle de plasma (sobrecarga)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 6, "rules": ["Sobrecalentamiento", "Letal 5+", "Penetración 1"] },
+          { "id": "legion-of-the-damned-gunner-w5", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
+        ],
+        "rules": [],
+        "keywords": ["Legión de los Condenados", "Imperium", "Especialista en armas"]
+      },
+      {
+        "id": "legion-of-the-damned-ancient",
+        "name": "Ancestral Legionario",
+        "codename": "",
+        "role": "Portaestandarte espectral",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "legion-of-the-damned-ancient-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "legion-of-the-damned-ancient-w2", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
+        ],
+        "rules": [
+          { "name": "Vexilla Mortis", "description": "Una vez por punto de inflexión, cuando un Legionario amigo a 6″ o menos se activa o se materializa, su Pyromortis sube 1 hasta el final del punto de inflexión." },
+          { "name": "Portaicono", "description": "Su LPA cuenta 1 más para controlar marcadores." }
+        ],
+        "keywords": ["Legión de los Condenados", "Imperium", "Portaestandarte espectral"]
+      },
+      {
+        "id": "legion-of-the-damned-incinerator",
+        "name": "Incinerador Legionario",
+        "codename": "",
+        "role": "Portador de llamas",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "legion-of-the-damned-incinerator-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "legion-of-the-damned-incinerator-w2", "name": "Lanzallamas pesado (normal)", "kind": "ranged", "atk": 5, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 8\"", "Pesada (solo Reposición)", "Saturación", "Ráfaga 2\""] },
+          { "id": "legion-of-the-damned-incinerator-w3", "name": "Lanzallamas pesado (diluvio)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 4\"", "Pesada (solo Reposición)", "Saturación", "Buscar ligera", "Ráfaga 0\""] },
+          { "id": "legion-of-the-damned-incinerator-w4", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
+        ],
+        "rules": [
+          { "name": "Vanguardia ardiente", "description": "En la activación en que se materializa, sus armas ignoran Pesada." }
+        ],
+        "keywords": ["Legión de los Condenados", "Imperium", "Portador de llamas"]
+      },
+      {
+        "id": "legion-of-the-damned-spectral-legionnaire",
+        "name": "Legionario Espectral",
+        "codename": "",
+        "role": "Tropa espectral",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "legion-of-the-damned-spectral-legionnaire-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "legion-of-the-damned-spectral-legionnaire-w2", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
+        ],
+        "rules": [
+          { "name": "Venganza llameante", "description": "Al materializarse elige una: su Reposicionar cuenta como Correr, o su Pyromortis sube 1 hasta el final de la activación." }
+        ],
+        "keywords": ["Legión de los Condenados", "Imperium", "Tropa espectral"]
       }
     ]
   },
@@ -13441,6 +13916,225 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       }
     ]
   },
+  "murderwing": {
+    "slug": "murderwing",
+    "teamSize": 6,
+    "archetypesEs": "",
+    "factionRules": [
+      { "name": "Retrorreactor", "description": "Al Cargar, Retroceder o Reposicionar, al empezar cualquier tramo recto (sin estar bajo terreno elevado) puede usar el Impulso: se retira y se coloca por completo a la distancia horizontal que elijas, que se descuenta del movimiento de la acción. Si lo usa al Cargar, no suma los 2″ extra y no puede moverse más de 7″. Solo puede terminar en la zona de control de un enemigo si está Cargando, y no atraviesa escotillas en espacios cerrados." },
+      { "name": "Acciones de impulso", "description": "Solo una por activación o contraacción. Los enemigos bajo terreno elevado quedan fuera de la zona de impulso." },
+      { "name": "Astartes", "description": "En cada activación puede hacer dos acciones de Disparar o dos de Combatir; si dispara dos veces, al menos una debe ser con pistola bólter. Puede contraactuar con cualquier orden." },
+      { "name": "Equipo de facción", "description": "Armadura con garras: da la acción de impulso Carga con garras (0 PA), que inflige 1 de daño a un enemigo en su zona de control y termina la Carga. Combustible disforme: una vez por punto de inflexión, cuando un enemigo termina de Retroceder cerca de tus agentes, uno de ellos puede Reposicionar o Cargar gratis hasta 3″. Aletas cortantes: da la acción de impulso Corte desde arriba (1 PA), que inflige 1D3+1 de daño a un enemigo en su zona de impulso. Vocotransmisores: una vez por punto de inflexión, acción Grito de vox (1 PA): tira 1D6 por cada enemigo a 2″ o menos; con 3+ pierde LPA." }
+    ],
+    "ploys": [
+      { "id": "murderwing-strat-1", "name": "Sacrificar al débil", "kind": "strategy", "cpCost": 1, "description": "Tus armas ganan Castigador contra blancos que estén más abajo, tengan el LPA reducido o estuvieran heridos al empezar la activación." },
+      { "id": "murderwing-strat-2", "name": "Pesadilla en las alturas", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a uno de tus agentes que está en altura o que usó el Impulso en este punto de inflexión, puedes repetir un dado de defensa." },
+      { "id": "murderwing-strat-3", "name": "Depredadores desde arriba", "kind": "strategy", "cpCost": 1, "description": "Tus armas ganan Equilibrado mientras el agente está en altura y en la activación en que usa el Impulso." },
+      { "id": "murderwing-strat-4", "name": "Infundir miedo", "kind": "strategy", "cpCost": 1, "description": "Cuando uno de tus agentes combate (no al replicar), cada daño normal de 3 o más le hace 1 menos." },
+      { "id": "murderwing-fire-5", "name": "Descenso asesino", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo termina un movimiento cerca de uno de tus agentes y más abajo que él, ese agente puede Cargar gratis contra él." },
+      { "id": "murderwing-fire-6", "name": "Honor olvidado", "kind": "firefight", "cpCost": 1, "description": "Al retener un crítico cuando combate o replica, puede terminar la secuencia y Retroceder gratis hasta 3″. Si se lo impiden, no recuperas los PM." },
+      { "id": "murderwing-fire-7", "name": "Narcisismo malicioso", "kind": "firefight", "cpCost": 1, "description": "Si solo te queda un agente preparado y tienes menos preparados que el rival, puedes saltarte activaciones." },
+      { "id": "murderwing-fire-8", "name": "Alas de oscuridad", "kind": "firefight", "cpCost": 1, "description": "Al usar el Impulso para Retroceder o Reposicionar, suma hasta 3″, pero ese agente no puede disparar, combatir ni usar Tajo hasta el siguiente punto de inflexión. No vale en el primer punto de inflexión ni para alargar las 4″ de la Garra Disforme." }
+    ],
+    "operatives": [
+      {
+        "id": "murderwing-chaos-lord",
+        "name": "Señor del Caos",
+        "codename": "",
+        "role": "Líder alado",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-chaos-lord-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-chaos-lord-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
+          { "id": "murderwing-chaos-lord-w3", "name": "Pistola de plasma (sobrecarga)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Sobrecalentamiento", "Letal 5+", "Penetración 1"] },
+          { "id": "murderwing-chaos-lord-w4", "name": "Garra relámpago", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Letal 5+", "Desgarradora"] },
+          { "id": "murderwing-chaos-lord-w5", "name": "Puño de energía", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Choque"] },
+          { "id": "murderwing-chaos-lord-w6", "name": "Arma de energía", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] },
+          { "id": "murderwing-chaos-lord-w7", "name": "Garras relámpago reliquia", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Incesante", "Letal 5+", "Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Senda de la gloria", "description": "Cuando incapacita a un enemigo con tu ficha de Desafío, ganas 1 PM." },
+          { "name": "Senda de la condenación", "description": "Empieza con 1 punto de Condenación. Una vez por acción puede pedir una Bendición: tira 1D6 y compáralo con sus puntos. Si es mayor, se cumple y gana 1 punto; si es igual, no pasa nada; si es menor, sufre tanto daño como puntos tiene. Con 6 puntos se cumple sin tirar. Bendiciones: cuando un dado le haría 3 o más de daño, ignora tanto daño como puntos tiene; o al golpear en combate suma sus puntos al daño." }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Líder alado"]
+      },
+      {
+        "id": "murderwing-chaos-champion",
+        "name": "Campeón del Caos",
+        "codename": "",
+        "role": "Duelista de los Dioses",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-chaos-champion-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-chaos-champion-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
+          { "id": "murderwing-chaos-champion-w3", "name": "Pistola de plasma (sobrecarga)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Sobrecalentamiento", "Letal 5+", "Penetración 1"] },
+          { "id": "murderwing-chaos-champion-w4", "name": "Puño de energía", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Choque"] },
+          { "id": "murderwing-chaos-champion-w5", "name": "Arma de energía", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] }
+        ],
+        "rules": [
+          { "name": "Desafío", "description": "Gambito estratégico: pasa tu ficha de Desafío a otro enemigo. Al combatir o replicar contra quien la tenga, sus armas cuerpo a cuerpo ganan, a tu elección, Equilibrado, Brutal, Castigador, Severo o Choque en esa secuencia." }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Duelista de los Dioses"]
+      },
+      {
+        "id": "murderwing-curseclaw",
+        "name": "Garra Maldita",
+        "codename": "",
+        "role": "Mutante de presa",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-curseclaw-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-curseclaw-w2", "name": "Garras mutadas", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Ataque frenético", "description": "Si queda incapacitado en un combate, puede golpear con uno de tus éxitos sin resolver antes de retirarlo." },
+          { "name": "Arrebatar", "description": "Acción de impulso, al colocarse durante Retroceder o Reposicionar: elige un enemigo en su zona de impulso. Cada uno tira 1D6 y suma sus Heridas; si ganas, mueves a ese enemigo a tu zona de impulso o a tu zona de control, sin dejarlo más lejos de lo que estaba.", "apCost": 1 }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Mutante de presa"]
+      },
+      {
+        "id": "murderwing-depredator",
+        "name": "Depredador",
+        "codename": "",
+        "role": "Carnicero con hacha sierra",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-depredator-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-depredator-w2", "name": "Gran hacha sierra", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal"] }
+        ],
+        "rules": [
+          { "name": "Desmembramiento horrible", "description": "Cuando incapacita a un enemigo al combatir o replicar, otro enemigo visible y a 3″ o menos resta 1 a su LPA hasta el final de su próxima activación." },
+          { "name": "Tajo", "description": "Inflige 2D3 de daño a cada otro agente visible y a 2″ o menos, tirando por separado. Cuenta como Combatir. No puede hacerla con orden Oculto ni en la misma activación que Corte desde arriba, Carga con garras o dos acciones de Combatir.", "apCost": 1 }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Carnicero con hacha sierra"]
+      },
+      {
+        "id": "murderwing-huntmaster",
+        "name": "Maestro Cazador",
+        "codename": "",
+        "role": "Señor de la manada",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-huntmaster-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-huntmaster-w2", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Vocotransmisores modificados", "description": "A los enemigos a 3″ o menos, recoger marcadores y las acciones de misión les cuestan 1 PA más. Para controlar marcadores, el LPA total enemigo cuenta 1 menos si alguno está a 3″ o menos de él." },
+          { "name": "Golpe desde arriba", "description": "Acción de impulso, al colocarse durante Retroceder o Reposicionar: inflige 2D3+1 de daño a un enemigo en su zona de impulso.", "apCost": 1 }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Señor de la manada"]
+      },
+      {
+        "id": "murderwing-raptor",
+        "name": "Raptor",
+        "codename": "",
+        "role": "Asalto aéreo",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-raptor-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-raptor-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
+          { "id": "murderwing-raptor-w3", "name": "Pistola de plasma (sobrecarga)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Sobrecalentamiento", "Letal 5+", "Penetración 1"] },
+          { "id": "murderwing-raptor-w4", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Emoción del vuelo", "description": "Cuando usa el Impulso en su activación, puede quitarse los cambios a su LPA e ignorar los efectos de estar herido hasta el final de la activación." }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Asalto aéreo"]
+      },
+      {
+        "id": "murderwing-shrieker",
+        "name": "Chillón",
+        "codename": "",
+        "role": "Portador de vocotransmisores",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-shrieker-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-shrieker-w2", "name": "Arma de energía", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] }
+        ],
+        "rules": [
+          { "name": "Presa acorralada", "description": "Si un enemigo que solo está en su zona de control va a Retroceder, tira 2D6 (1D6 si ese enemigo tiene más Heridas que él): con algún 4+ no puede hacerlo, pero no gasta los PA." },
+          { "name": "Alarido", "description": "Elige un enemigo visible y a 6″ o menos, o en su zona de impulso si la haces como acción de impulso. Si hay enemigos en su zona de control, debe ser uno de ellos. Le inflige 1D3 de daño y resta 1 a su LPA hasta el final de su próxima activación. No puede hacerla con orden Oculto.", "apCost": 1 }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Portador de vocotransmisores"]
+      },
+      {
+        "id": "murderwing-skysear",
+        "name": "Abrasacielos",
+        "codename": "",
+        "role": "Especialista en armas",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-skysear-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "murderwing-skysear-w2", "name": "Lanzallamas", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 8\"", "Saturación", "Ráfaga 2\""] },
+          { "id": "murderwing-skysear-w3", "name": "Rifle de fusión", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 6, "dmgCrit": 3, "rules": ["Alcance 6\"", "Devastadora 4", "Penetración 2"] },
+          { "id": "murderwing-skysear-w4", "name": "Rifle de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Penetración 1"] },
+          { "id": "murderwing-skysear-w5", "name": "Rifle de plasma (sobrecarga)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 6, "rules": ["Sobrecalentamiento", "Letal 5+", "Penetración 1"] },
+          { "id": "murderwing-skysear-w6", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
+        ],
+        "rules": [],
+        "keywords": ["Ala Asesina", "Caos", "Especialista en armas"]
+      },
+      {
+        "id": "murderwing-warp-talon",
+        "name": "Garra Disforme",
+        "codename": "",
+        "role": "Cazador de la disformidad",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "murderwing-warp-talon-w1", "name": "Garras relámpago", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Letal 5+", "Desgarradora"] }
+        ],
+        "rules": [
+          { "name": "Rasgar el velo", "description": "Puede empezar en la disformidad. En el primer punto de inflexión, al activarse coloca tu marcador de Disformidad en tu territorio y queda activado. En el segundo aparece en tu zona de despliegue, o en tu territorio disputando el marcador, y en esa activación no puede gastar más de 2 PA ni moverse más de 4″. Hasta la siguiente fase de Estrategia está oscurecido para quien esté a más de 3″." }
+        ],
+        "keywords": ["Ala Asesina", "Caos", "Cazador de la disformidad"]
+      }
+    ]
+  },
   "nemesis-claw": {
     "slug": "nemesis-claw",
     "teamSize": 6,
@@ -14077,6 +14771,250 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Marine del Caos terrorista de primera linea"
         ]
+      }
+    ]
+  },
+  "nobz-mob": {
+    "slug": "nobz-mob",
+    "teamSize": 8,
+    "archetypesEs": "Seguridad, Buscar y Destruir",
+    "factionRules": [
+      { "name": "El más fuerte manda", "description": "Los Nobz (todos menos los Grots) pueden hacer dos acciones de Combatir por activación. Cuando un Nob recibe daño o se recogen sus dados, puede pasar de Oculto a En guardia y ganar una ficha de Cabreo. Con orden En guardia puede gastarla para ignorar 1D6 de daño, o para sumar 1D3 de daño a un golpe al combatir o replicar. No puede ganarla y gastarla en la misma acción." },
+      { "name": "Grot de munición", "description": "Un Grot con orden Oculto y a cubierto solo es blanco válido desde 2″ o menos. Un Nob a 3″ o menos de un Grot amigo visible puede disparar dos veces por activación si al menos una es con un arma akribilladora." },
+      { "name": "Equipo de facción", "description": "Estandartes de jefe: tus Nobz ignoran los cambios de LPA y el Impacto de sus armas no puede empeorar de 5+. Garrapato rastreador: una vez por batalla, cuando un enemigo se activa a 6″ o menos de un Nob, tira 1D6; si supera su LPA, se lo reduce durante esa activación. Especial del mek: una vez por punto de inflexión, un arma akribilladora (no el gran akribillador kustom) o piztola suma 1 a ambos daños; cada dado descartado como fallo inflige 1 de daño a quien dispara. Armadura pesada: tus Nobz restan 1″ a su Movimiento y mejoran 1 su Salvación." },
+      { "name": "Datos sin confirmar", "description": "No se ha encontrado la hoja oficial de este equipo: sus atributos, armas, ardides, equipo y casi todas las peanas vienen de Wahapedia. Compruébalos con tus tarjetas antes de jugar." }
+    ],
+    "ploys": [
+      { "id": "nobz-mob-strat-1", "name": "¡Dakka! ¡Dakka! ¡Dakka!", "kind": "strategy", "cpCost": 1, "description": "Tus armas a distancia ganan Castigador." },
+      { "id": "nobz-mob-strat-2", "name": "¡Waaagh!", "kind": "strategy", "cpCost": 1, "description": "Tus armas cuerpo a cuerpo ganan Equilibrado." },
+      { "id": "nobz-mob-strat-3", "name": "¡A por ellos!", "kind": "strategy", "cpCost": 1, "description": "Al inicio de la batalla, un Nob con orden En guardia puede Combatir gratis. El Jefe Hacka puede hacer Tajo en su lugar, y el Jefe Porrazo, Porrazo." },
+      { "id": "nobz-mob-strat-4", "name": "Los orkos nunca pierden", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a tus Nobz, los resultados sobrantes del ataque les dan ventajas en la defensa (repeticiones o éxitos extra). El efecto exacto está sin confirmar: sigue tu tarjeta." },
+      { "id": "nobz-mob-fire-5", "name": "Con ganas de bronca", "kind": "firefight", "cpCost": 1, "description": "Si una acción enemiga daña a un Nob sin incapacitarlo, un agente tuyo con orden En guardia a 2″ o menos de ese enemigo le inflige 1D3+1 de daño." },
+      { "id": "nobz-mob-fire-6", "name": "Grot con suerte", "kind": "firefight", "cpCost": 1, "description": "Tras tirar los dados de un Grot, cambia uno al resultado de otro y descarta todos los fallos." },
+      { "id": "nobz-mob-fire-7", "name": "Zurra", "kind": "firefight", "cpCost": 1, "description": "En un combate de un Nob, tras tirar los dados de ataque, ningún bando puede bloquear." },
+      { "id": "nobz-mob-fire-8", "name": "¡Allá vamos!", "kind": "firefight", "cpCost": 1, "description": "Si un Nob carga e incapacita a un enemigo, puede Cargar gratis otra vez con el movimiento que le quede, hasta dos Cargas en esa activación." }
+    ],
+    "operatives": [
+      {
+        "id": "nobz-mob-killa-boss",
+        "name": "Jefe Matón",
+        "codename": "",
+        "role": "Líder orko",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 16,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-killa-boss-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 5, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
+          { "id": "nobz-mob-killa-boss-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Equilibrado"] },
+          { "id": "nobz-mob-killa-boss-w3", "name": "Gran akribillador kustom (concentrado)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante"] },
+          { "id": "nobz-mob-killa-boss-w4", "name": "Gran akribillador kustom (barrido)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Ráfaga 1\""] },
+          { "id": "nobz-mob-killa-boss-w5", "name": "Akribillador kustom", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante"] },
+          { "id": "nobz-mob-killa-boss-w6", "name": "Pinchagitz", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] },
+          { "id": "nobz-mob-killa-boss-w7", "name": "Rebanadora kustom", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Letal 5+"] },
+          { "id": "nobz-mob-killa-boss-w8", "name": "Garra de kombate", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Choque"] }
+        ],
+        "rules": [
+          { "name": "¡Dejad de hacer el tonto!", "description": "Gambito estratégico, si está en la zona de aniquilación: un Nob amigo (no un Grot) visible y a 6″ o menos gana una ficha de Cabreo si no tenía." },
+          { "name": "Amenaza verde", "description": "Una vez por batalla: al combatir resuelve un golpe extra, o al disparar con un arma akribilladora tira un dado de ataque más por cada éxito de la primera tirada." }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Líder orko"]
+      },
+      {
+        "id": "nobz-mob-boss-nob",
+        "name": "Jefe Noble",
+        "codename": "",
+        "role": "Nob de choque",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-boss-nob-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 5, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
+          { "id": "nobz-mob-boss-nob-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Equilibrado"] },
+          { "id": "nobz-mob-boss-nob-w3", "name": "Akribillador kustom", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante"] },
+          { "id": "nobz-mob-boss-nob-w4", "name": "Rebanadora kustom", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] },
+          { "id": "nobz-mob-boss-nob-w5", "name": "Garra de kombate", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Choque"] }
+        ],
+        "rules": [
+          { "name": "Kustom", "description": "Al desplegar, elige para toda la batalla una regla que ganan las rebanadoras kustom de todos tus Jefes Nobles: Brutal, Letal 5+ o Desgarradora." }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Nob de choque"]
+      },
+      {
+        "id": "nobz-mob-dakka-boss",
+        "name": "Jefe Dakka",
+        "codename": "",
+        "role": "Nob tirador",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-dakka-boss-w1", "name": "Akribilladores kustom (concentrado)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Implacable"] },
+          { "id": "nobz-mob-dakka-boss-w2", "name": "Akribilladores kustom (salva)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Salva*"] },
+          { "id": "nobz-mob-dakka-boss-w3", "name": "Akribilladores kustom (rociada)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Pesada (solo Reposición)", "Rociada*"] },
+          { "id": "nobz-mob-dakka-boss-w4", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
+        ],
+        "rules": [],
+        "keywords": ["Mob de Nobz", "Xenos", "Nob tirador"]
+      },
+      {
+        "id": "nobz-mob-hacka-boss",
+        "name": "Jefe Hacka",
+        "codename": "",
+        "role": "Nob con rebanadora enorme",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-hacka-boss-w1", "name": "Piztola", "kind": "ranged", "atk": 4, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "nobz-mob-hacka-boss-w2", "name": "Rebanadora enorme", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 6, "dmgCrit": 7, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Blindado", "description": "Cuando le disparan, o al combatir o replicar, el rival solo puede retener como críticos los resultados de 6." },
+          { "name": "Tajo", "description": "Inflige 2D3 de daño a cada otro agente visible y a 2″ o menos, tirando por separado. Cuenta como Combatir. No puede hacerla con orden Oculto.", "apCost": 1 }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Nob con rebanadora enorme"]
+      },
+      {
+        "id": "nobz-mob-klaw-boss",
+        "name": "Jefe Garra",
+        "codename": "",
+        "role": "Nob con dos garras",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-klaw-boss-w1", "name": "Garras de kombate", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Incesante", "Choque", "Estrujar*"] }
+        ],
+        "rules": [
+          { "name": "Agarrar", "description": "Si un enemigo en su zona de control va a Retroceder, tira 1D6 (+1 si tiene 8 Heridas o menos, +1 si ya lo dañó con las garras): con 4+ no puede hacerlo." },
+          { "name": "Manos de garra", "description": "Solo puede hacer Brecha, Cargar, Correr, Retroceder, Combatir, Accionar escotilla y Reposicionar, con las armas de su ficha." }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Nob con dos garras"]
+      },
+      {
+        "id": "nobz-mob-klobber-boss",
+        "name": "Jefe Porrazo",
+        "codename": "",
+        "role": "Nob rompedor",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-klobber-boss-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 5, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
+          { "id": "nobz-mob-klobber-boss-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Equilibrado"] },
+          { "id": "nobz-mob-klobber-boss-w3", "name": "Akribillador kustom", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante"] },
+          { "id": "nobz-mob-klobber-boss-w4", "name": "Partejetas", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Choque"] }
+        ],
+        "rules": [
+          { "name": "Tipo duro", "description": "Al combatir o replicar, cada daño normal o crítico de 3 o más le hace 1 menos." },
+          { "name": "Porrazo", "description": "Inflige 1D3 de daño a un enemigo en su zona de control, que resta 1 a su LPA hasta el final de su próxima activación y queda aporreado: su zona de control no frena el movimiento de tus agentes. Cuenta como Combatir. No puede hacerla con orden Oculto.", "apCost": 1 }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Nob rompedor"]
+      },
+      {
+        "id": "nobz-mob-skorcha-boss",
+        "name": "Jefe Quemador",
+        "codename": "",
+        "role": "Nob con lanzallamas",
+        "apl": 3,
+        "mov": 6,
+        "save": 5,
+        "wounds": 15,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-skorcha-boss-w1", "name": "Gran kemador (quemar)", "kind": "ranged", "atk": 5, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Pesada (solo Carrera)", "Saturación", "Ráfaga 0\"", "Quemar*"] },
+          { "id": "nobz-mob-skorcha-boss-w2", "name": "Gran kemador (concentrado)", "kind": "ranged", "atk": 5, "hit": 2, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Alcance 8\"", "Pesada (solo Reposición)", "Saturación", "Ráfaga 0\""] },
+          { "id": "nobz-mob-skorcha-boss-w3", "name": "Gran kemador (ráfaga)", "kind": "ranged", "atk": 5, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 12\"", "Pesada (solo Reposición)", "Saturación", "Ráfaga 2\""] },
+          { "id": "nobz-mob-skorcha-boss-w4", "name": "Depósito de combustible", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Área 2\"", "Saturación", "¡Kabum!*"] },
+          { "id": "nobz-mob-skorcha-boss-w5", "name": "Piztola", "kind": "ranged", "atk": 4, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "nobz-mob-skorcha-boss-w6", "name": "Pinchagitz", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
+        ],
+        "rules": [],
+        "keywords": ["Mob de Nobz", "Xenos", "Nob con lanzallamas"]
+      },
+      {
+        "id": "nobz-mob-bomb-grot",
+        "name": "Grot Bomba",
+        "codename": "",
+        "role": "Grot artificiero",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-bomb-grot-w1", "name": "Bolsa de bombas", "kind": "ranged", "atk": 6, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 2\"", "Área 2\"", "Limitada 1", "Saturación"] },
+          { "id": "nobz-mob-bomb-grot-w2", "name": "Piztola", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
+          { "id": "nobz-mob-bomb-grot-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Palos explosivos", "description": "Usa granadas de fragmentación y perforantes sin gastar usos. Pierde esta regla tras disparar la bolsa de bombas." },
+          { "name": "¡Bum!", "description": "Si queda incapacitado sin haber usado la bolsa de bombas, tira 1 o 2 D6: con algún 4+ la dispara gratis antes de retirarlo." }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Grot artificiero"]
+      },
+      {
+        "id": "nobz-mob-knife-grot",
+        "name": "Grot Cuchillo",
+        "codename": "",
+        "role": "Grot apuñalador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-knife-grot-w1", "name": "Cuchillo (tajo)", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 4, "rules": [] },
+          { "id": "nobz-mob-knife-grot-w2", "name": "Cuchillo (puñalada)", "kind": "melee", "atk": 1, "hit": 2, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Letal 4+"] }
+        ],
+        "rules": [
+          { "name": "Escurridizo", "description": "Puede moverse a través de la zona de control enemiga, terminar en ella y salir de ella para Cargar. Puede Cargar con orden Oculto." },
+          { "name": "Luchador tramposo", "description": "Al combatir o replicar, tras un golpe puede terminar la secuencia y Correr o Retroceder gratis hasta 3″." }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Grot apuñalador"]
+      },
+      {
+        "id": "nobz-mob-gun-grot",
+        "name": "Grot Pistolero",
+        "codename": "",
+        "role": "Grot tirador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "nobz-mob-gun-grot-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
+          { "id": "nobz-mob-gun-grot-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "nobz-mob-gun-grot-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "¡Eh, eso es mío!", "description": "Si dispara con un arma de su ficha a 6″ o menos de un Nob amigo, después sufre 2D3 de daño." },
+          { "name": "¡Déjame probar esa!", "description": "Una vez por punto de inflexión, si un Nob amigo a 3″ o menos dispara sin hacer daño, repite la secuencia con el Kombi-kohete (akribillador) de un Jefe Noble. No cuenta como otra acción de Disparar." }
+        ],
+        "keywords": ["Mob de Nobz", "Xenos", "Grot tirador"]
       }
     ]
   },
@@ -16098,6 +17036,175 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Fuerza de Choque"
         ]
+      },
+      {
+        "id": "ratlings-big-shot",
+        "name": "Pez Gordo",
+        "codename": "",
+        "role": "Tirador antiblindaje",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-big-shot-w1", "name": "Rifle rompetanques (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 1", "Pesada (solo Carrera)", "Penetración 1"] },
+          { "id": "ratlings-big-shot-w2", "name": "Rifle rompetanques (estático)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 4, "dmgCrit": 2, "rules": ["Devastadora 4", "Pesada", "Penetración 1", "Severo"] },
+          { "id": "ratlings-big-shot-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Mina", "description": "Las minas de tu equipo universal hacen 2D3+3 de daño y tus Ratlings (no el Ogryn ni el Bullgryn) las ignoran." }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Tirador antiblindaje"]
+      },
+      {
+        "id": "ratlings-hardbit",
+        "name": "Duro de Roer",
+        "codename": "",
+        "role": "Luchador de emboscada",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-hardbit-w1", "name": "Rifle de batalla", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "ratlings-hardbit-w2", "name": "Cuchillo de combate", "kind": "melee", "atk": 3, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado"] }
+        ],
+        "rules": [
+          { "name": "Cazador", "description": "Puede Cargar con orden Oculto. Si lo hace, su cuchillo suma 1 a sus Ataques y gana Brutal en esa activación." },
+          { "name": "Al acecho", "description": "Cuando replica con terreno ligero o pesado en su zona de control, resuelve primero su primer dado." }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Luchador de emboscada"]
+      },
+      {
+        "id": "ratlings-raider",
+        "name": "Asaltante",
+        "codename": "",
+        "role": "Escalador con garfio",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-raider-w1", "name": "Rifle de francotirador silenciado (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Silenciosa"] },
+          { "id": "ratlings-raider-w2", "name": "Rifle de francotirador silenciado (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 2", "Pesada", "Silenciosa"] },
+          { "id": "ratlings-raider-w3", "name": "Daga", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Tirachinas", "description": "1 PA. Elige un punto de terreno visible a 6″ o menos y colócalo a 6″ o menos en horizontal de ese punto, a un máximo de 5″ de altura y fuera de la zona de control de enemigos. Cuenta como Reposicionar; no puede hacerla si cargó, retrocedió o disparó." },
+          { "name": "Garfio", "description": "Al trepar, la distancia vertical cuenta como 2″." }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Escalador con garfio"]
+      },
+      {
+        "id": "ratlings-sneak",
+        "name": "Sigiloso",
+        "codename": "",
+        "role": "Infiltrador silencioso",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-sneak-w1", "name": "Rifle de francotirador silenciado (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Silenciosa"] },
+          { "id": "ratlings-sneak-w2", "name": "Rifle de francotirador silenciado (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 2", "Pesada", "Silenciosa"] },
+          { "id": "ratlings-sneak-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Óptica", "description": "Hasta su próxima activación, los enemigos no pueden estar oscurecidos para él y el perfil estático de su rifle gana Letal 5+. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 },
+          { "name": "Evadir", "description": "Una vez por punto de inflexión, tras una acción enemiga, puede interrumpir para Correr gratis. Sustituye a Escabullirse." }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Infiltrador silencioso"]
+      },
+      {
+        "id": "ratlings-sniper",
+        "name": "Francotirador",
+        "codename": "",
+        "role": "Tirador ratling",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-sniper-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "ratlings-sniper-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
+          { "id": "ratlings-sniper-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [],
+        "keywords": ["Ratlings", "Imperium", "Tirador ratling"]
+      },
+      {
+        "id": "ratlings-spotter",
+        "name": "Observador",
+        "codename": "",
+        "role": "Señalador de blancos",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-spotter-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "ratlings-spotter-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
+          { "id": "ratlings-spotter-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Avistar", "description": "Elige un enemigo visible. Una vez por punto de inflexión, cuando un Ratling a 3″ o menos del Observador le dispare, el arma gana Buscar ligera y ese enemigo no puede estar oscurecido.", "apCost": 1 }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Señalador de blancos"]
+      },
+      {
+        "id": "ratlings-stashmaster",
+        "name": "Alijero",
+        "codename": "",
+        "role": "Guardián del botín",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-stashmaster-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "ratlings-stashmaster-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
+          { "id": "ratlings-stashmaster-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Ligero de manos", "description": "Una vez por activación, recoger o colocar un marcador, o una acción de misión, le cuesta 1 PA menos." },
+          { "name": "Bien surtido", "description": "Si eliges el Alijo de munición como equipo, colocas uno adicional." }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Guardián del botín"]
+      },
+      {
+        "id": "ratlings-vox-thief",
+        "name": "Ladrón de Vox",
+        "codename": "",
+        "role": "Escucha de comunicaciones",
+        "apl": 2,
+        "mov": 5,
+        "save": 5,
+        "wounds": 6,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "ratlings-vox-thief-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "ratlings-vox-thief-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
+          { "id": "ratlings-vox-thief-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Interceptar comunicaciones", "description": "Otro Ratling visible y a 6″ o menos suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+        ],
+        "keywords": ["Ratlings", "Imperium", "Escucha de comunicaciones"]
       }
     ]
   },
@@ -16154,7 +17261,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 21,
+        "wounds": 19,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-01.jpg",
         "weapons": [
@@ -16205,7 +17312,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 20,
+        "wounds": 18,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-02.jpg",
         "weapons": [
@@ -16255,7 +17362,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 20,
+        "wounds": 18,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-03.jpg",
         "weapons": [
@@ -16331,7 +17438,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 4,
-        "wounds": 20,
+        "wounds": 18,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-04.jpg",
         "weapons": [
@@ -16382,7 +17489,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "apl": 3,
         "mov": 7,
         "save": 5,
-        "wounds": 20,
+        "wounds": 18,
         "baseMm": 40,
         "portraitUrl": "/operatives/raveners/op-05.jpg",
         "weapons": [
@@ -16421,6 +17528,28 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Cazador Subterráneo"
         ]
+      },
+      {
+        "id": "raveners-felltalon",
+        "name": "Garramaldita",
+        "codename": "",
+        "role": "Depredador venenoso",
+        "apl": 3,
+        "mov": 7,
+        "save": 5,
+        "wounds": 18,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "raveners-felltalon-w1", "name": "Cola tenaza", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 3\"", "Silenciosa"] },
+          { "id": "raveners-felltalon-w2", "name": "Glándulas tóxicas", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 6\"", "Silenciosa", "Veneno*"] },
+          { "id": "raveners-felltalon-w3", "name": "Guadañas tóxicas", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Letal 5+", "Choque", "Veneno*"] }
+        ],
+        "rules": [
+          { "name": "Veneno", "description": "Si un crítico de un arma con Veneno* inflige daño, el blanco recibe una ficha de Veneno si no tenía. Al activarse con ella sufre 1D3 de daño." },
+          { "name": "Embestida tóxica", "description": "Un enemigo a 2″ o menos (o en tu túnel, si este agente está bajo tierra) sufre 1D3+2 de daño y gana una ficha de Veneno. Puede hacerla bajo tierra.", "apCost": 1 }
+        ],
+        "keywords": ["Mantifex", "Xenos", "Depredador venenoso"]
       }
     ]
   },
@@ -16925,6 +18054,68 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Médico Devoto"
         ]
+      },
+      {
+        "id": "sanctifiers-conflagrator",
+        "name": "Conflagrador",
+        "codename": "",
+        "role": "Portador de llamas gemelas",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "sanctifiers-conflagrator-w1", "name": "Lanzallamas de mano gemelos (concentrado)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 2\"", "Llamas*"] },
+          { "id": "sanctifiers-conflagrator-w2", "name": "Lanzallamas de mano gemelos (ráfaga gemela)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 0\"", "Ráfaga gemela* 1\"", "Llamas*"] },
+          { "id": "sanctifiers-conflagrator-w3", "name": "Culatas", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Soporte de santificación", "description": "Puede lanzar orbes de santificación sin gastar el uso por punto de inflexión." }
+        ],
+        "keywords": ["Santificadores", "Imperium", "Portador de llamas gemelas"]
+      },
+      {
+        "id": "sanctifiers-preacher",
+        "name": "Predicador",
+        "codename": "",
+        "role": "Fiel del Ministorum",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "sanctifiers-preacher-w1", "name": "Lanzallamas de mano", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 1\"", "Llamas*"] },
+          { "id": "sanctifiers-preacher-w2", "name": "Espada sierra", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Defender la fe", "description": "Mientras controla un objetivo, se beneficia del Sermón." }
+        ],
+        "keywords": ["Santificadores", "Imperium", "Fiel del Ministorum"]
+      },
+      {
+        "id": "sanctifiers-reliquant",
+        "name": "Relicario",
+        "codename": "",
+        "role": "Portador de reliquias",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "sanctifiers-reliquant-w1", "name": "Lanzallamas de mano", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 1\"", "Llamas*"] },
+          { "id": "sanctifiers-reliquant-w2", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Icono del culto", "description": "Al decidir quién controla un marcador a 4″ o menos de él, el LPA total de tus Santificadores cuenta 1 más si al menos uno lo disputa." },
+          { "name": "Devoción al culto imperial", "description": "Una vez por punto de inflexión, cuando cae un Santificador preparado, visible y a 6″ o menos, puede hacer una acción gratis (no Combatir) antes de retirarse." }
+        ],
+        "keywords": ["Santificadores", "Imperium", "Portador de reliquias"]
       }
     ]
   },
@@ -17965,12 +19156,96 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Infantería ligera de línea e infiltración"
         ]
+      },
+      {
+        "id": "spectre-squad-vox-relay-beacon",
+        "name": "Baliza Repetidora de Vox",
+        "codename": "",
+        "role": "Equipo de enlace desplegado",
+        "apl": 1,
+        "mov": 0,
+        "save": 5,
+        "wounds": 3,
+        "baseMm": 25,
+        "portraitUrl": "",
+        "weapons": [],
+        "rules": [
+          { "name": "Predespliegue", "description": "Puede desplegarse fuera de tu zona de despliegue, por completo en tu territorio y a más de 2″ de marcadores y equipo." },
+          { "name": "Prescindible", "description": "Solo puede hacer Señal: no contraactúa, no replica, no da apoyo ni disputa marcadores. No cuenta para las bajas; se puede atravesar y su zona de control se ignora." },
+          { "name": "Señal", "description": "Un Espectro visible y a 6″ o menos suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+        ],
+        "keywords": ["Escuadra Espectro", "Imperium", "Equipo de enlace desplegado"]
+      },
+      {
+        "id": "spectre-squad-guide",
+        "name": "Guía",
+        "codename": "",
+        "role": "Explorador del terreno",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "spectre-squad-guide-w1", "name": "Carabina láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] },
+          { "id": "spectre-squad-guide-w2", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Pesada (solo Reposición)", "Letal 5+"] },
+          { "id": "spectre-squad-guide-w3", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Zona preparada", "description": "Llevas una opción de equipo más, que debe ser un Alijo de munición o un elemento de terreno." },
+          { "name": "Terreno explorado", "description": "El terreno en tu territorio o a 3″ o menos del Guía queda explorado, aunque él caiga. Una vez por activación, un Espectro ignora las primeras 2″ verticales al trepar por él, o Accionar escotilla le cuesta 1 PA menos si el acceso está explorado." }
+        ],
+        "keywords": ["Escuadra Espectro", "Imperium", "Explorador del terreno"]
+      },
+      {
+        "id": "spectre-squad-loader",
+        "name": "Cargador",
+        "codename": "",
+        "role": "Asistente de armas",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "spectre-squad-loader-w1", "name": "Pistola láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Alcance 8\""] },
+          { "id": "spectre-squad-loader-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Asistencia de arma", "description": "Cuando un Espectro cercano dispara, puede repetir un dado de ataque." },
+          { "name": "Cargar arma", "description": "1 PA. Un Espectro en su zona de control y a más de 3″ de los enemigos puede Disparar gratis (no Guardia) y cambiar su orden. No puede hacerla en la zona de control de un enemigo, al contraactuar, ni en la misma activación que Cargar, Correr o Disparar." }
+        ],
+        "keywords": ["Escuadra Espectro", "Imperium", "Asistente de armas"]
+      },
+      {
+        "id": "spectre-squad-vox-operator",
+        "name": "Operador de vox",
+        "codename": "",
+        "role": "Especialista en comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "spectre-squad-vox-operator-w1", "name": "Carabina láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] },
+          { "id": "spectre-squad-vox-operator-w2", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Pesada (solo Reposición)", "Letal 5+"] },
+          { "id": "spectre-squad-vox-operator-w3", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Señal", "description": "Un Espectro visible (no la Baliza) suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 },
+          { "name": "Enlace de pericia", "description": "Si está en la zona de aniquilación y fuera de la zona de control de enemigos, ganas 2 puntos de pericia en vez de 1." }
+        ],
+        "keywords": ["Escuadra Espectro", "Imperium", "Especialista en comunicaciones"]
       }
     ]
   },
   "tempestus-aquilons": {
     "slug": "tempestus-aquilons",
-    "teamSize": 10,
+    "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
@@ -18327,12 +19602,100 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Asaltante de choque con daga Tempestus"
         ]
+      },
+      {
+        "id": "tempestus-aquilons-gunfighter",
+        "name": "Pistolero",
+        "codename": "",
+        "role": "Duelista de dos pistolas",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "tempestus-aquilons-gunfighter-w1", "name": "Pistolas láser potenciadas (concentrado)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\"", "Incesante", "Desgarradora"] },
+          { "id": "tempestus-aquilons-gunfighter-w2", "name": "Pistolas láser potenciadas (salva)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\"", "Salva*"] },
+          { "id": "tempestus-aquilons-gunfighter-w3", "name": "Pistolas láser potenciadas (a bocajarro)", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante"] }
+        ],
+        "rules": [
+          { "name": "Duelo de pistolas", "description": "Cuando un enemigo a 8″ o menos le dispara, cuenta los fallos que ese enemigo descarta. Tras la acción puede Disparar gratis solo contra él (puede pasar a En guardia), con el perfil concentrado y tantos dados como fallos más 1, con un máximo de 4." }
+        ],
+        "keywords": ["Tempestus Aquilons", "Imperium", "Duelista de dos pistolas"]
+      },
+      {
+        "id": "tempestus-aquilons-marksman",
+        "name": "Tirador",
+        "codename": "",
+        "role": "Tirador aerotransportado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "tempestus-aquilons-marksman-w1", "name": "Rifle láser largo potenciado (oculto)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada", "Silenciosa", "Posición oculta*"] },
+          { "id": "tempestus-aquilons-marksman-w2", "name": "Rifle láser largo potenciado (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "tempestus-aquilons-marksman-w3", "name": "Rifle láser largo potenciado (estático)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
+          { "id": "tempestus-aquilons-marksman-w4", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Atalaya del tirador", "description": "En terreno elevado, al disparar a un enemigo En guardia que esté al menos 2″ más abajo, los perfiles de su láser largo ganan Severo." }
+        ],
+        "keywords": ["Tempestus Aquilons", "Imperium", "Tirador aerotransportado"]
+      },
+      {
+        "id": "tempestus-aquilons-servo-sentry",
+        "name": "Servotorreta",
+        "codename": "",
+        "role": "Torreta autónoma",
+        "apl": 2,
+        "mov": 4,
+        "save": 3,
+        "wounds": 10,
+        "baseMm": 40,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "tempestus-aquilons-servo-sentry-w1", "name": "Lanzallamas", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 8\"", "Saturación", "Ráfaga 2\""] },
+          { "id": "tempestus-aquilons-servo-sentry-w2", "name": "Lanzagranadas (fragmentación)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Área 2\""] },
+          { "id": "tempestus-aquilons-servo-sentry-w3", "name": "Lanzagranadas (perforante)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Penetración 1"] },
+          { "id": "tempestus-aquilons-servo-sentry-w4", "name": "Fusil repetidor potenciado (concentrado)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Críticos de penetración 1"] },
+          { "id": "tempestus-aquilons-servo-sentry-w5", "name": "Fusil repetidor potenciado (barrido)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Críticos de penetración 1", "Ráfaga 1\""] }
+        ],
+        "rules": [
+          { "name": "Máquina", "description": "Solo puede Correr, Retroceder, Reposicionar y Disparar, con las armas de su ficha. No replica ni da apoyo en combate." },
+          { "name": "Torreta", "description": "Puede hacer dos acciones de Disparar por activación." }
+        ],
+        "keywords": ["Tempestus Aquilons", "Imperium", "Torreta autónoma"]
+      },
+      {
+        "id": "tempestus-aquilons-trooper",
+        "name": "Soldado",
+        "codename": "",
+        "role": "Infantería de salto",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "tempestus-aquilons-trooper-w1", "name": "Carabina láser potenciada", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
+          { "id": "tempestus-aquilons-trooper-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Inserción rápida", "description": "Gambito estratégico del primer punto de inflexión: cada Soldado que esté por completo en tu zona de despliegue puede Reposicionar gratis y acabar a 3″ o menos de ella." },
+          { "name": "Aterrizaje veloz", "description": "Al aterrizar puedes colocarlo a 4″ o menos en horizontal de un marcador de Descenso." }
+        ],
+        "keywords": ["Tempestus Aquilons", "Imperium", "Infantería de salto"]
       }
     ]
   },
   "vespid-stingwings": {
     "slug": "vespid-stingwings",
-    "teamSize": 10,
+    "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
@@ -18630,6 +19993,43 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Tropa de asalto alada con bláster de neutrones"
         ]
+      },
+      {
+        "id": "vespid-stingwings-longsting",
+        "name": "Aguijón Largo",
+        "codename": "",
+        "role": "Tirador de rifle de riel",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "vespid-stingwings-longsting-w1", "name": "Rifle de riel de neutrones (normal)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 2", "Fragmento de neutrones*"] },
+          { "id": "vespid-stingwings-longsting-w2", "name": "Rifle de riel de neutrones (apuntado)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 2", "Pesada (solo Carrera)", "Letal 5+", "Fragmento de neutrones*"] },
+          { "id": "vespid-stingwings-longsting-w3", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
+        ],
+        "rules": [],
+        "keywords": ["Alas Aguijón Véspid", "Xenos", "Tirador de rifle de riel"]
+      },
+      {
+        "id": "vespid-stingwings-skyblast",
+        "name": "Estallido Celeste",
+        "codename": "",
+        "role": "Bombardero alado",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "vespid-stingwings-skyblast-w1", "name": "Lanzagranadas de neutrones", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Área 2\"", "Devastadora 2", "Bombardeo de neutrones*"] },
+          { "id": "vespid-stingwings-skyblast-w2", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
+        ],
+        "rules": [],
+        "keywords": ["Alas Aguijón Véspid", "Xenos", "Bombardero alado"]
       }
     ]
   },
@@ -19793,6 +21193,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 9,
         "baseMm": 60,
+        "baseOval": [60, 35],
         "portraitUrl": "/operatives/wolf-scouts/op-02.jpg",
         "weapons": [
           {
@@ -21646,6 +23047,47 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Baliza de despliegue"
         ]
+      },
+      {
+        "id": "xv26-stealth-battlesuits-gun-drone",
+        "name": "Dron de Armas MV15",
+        "codename": "",
+        "role": "Dron de fuego de apoyo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "xv26-stealth-battlesuits-gun-drone-w1", "name": "Carabina de pulso gemela", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante"] },
+          { "id": "xv26-stealth-battlesuits-gun-drone-w2", "name": "Embestida", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Dron", "description": "Solo puede Cargar, Correr, Retroceder, Combatir, Reposicionar, Disparar y usar el Lanzagranadas de fotones, con las armas de su ficha. Su LPA cuenta 1 menos para controlar marcadores y no cuenta para las bajas." },
+          { "name": "Lanzagranadas de fotones", "description": "Elige un enemigo visible y tira 1D6: con 3+ resta 2″ a su Movimiento hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+        ],
+        "keywords": ["Armaduras de Sigilo XV26", "Xenos", "Dron de fuego de apoyo"]
+      },
+      {
+        "id": "xv26-stealth-battlesuits-marker-drone",
+        "name": "Dron Marcador MV75",
+        "codename": "",
+        "role": "Dron de designación",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "",
+        "weapons": [
+          { "id": "xv26-stealth-battlesuits-marker-drone-w1", "name": "Embestida", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
+        ],
+        "rules": [
+          { "name": "Dron", "description": "Solo puede Cargar, Correr, Retroceder, Combatir, Reposicionar y Disparar, con las armas de su ficha. Su LPA cuenta 1 menos para controlar marcadores y no cuenta para las bajas." },
+          { "name": "Marcador láser", "description": "Quedan marcados los enemigos que sean blanco válido para él, o visibles para él y a 2″ o menos de tu marcador de Emboscada. Tus Armaduras de Sigilo ganan Severo al dispararles." }
+        ],
+        "keywords": ["Armaduras de Sigilo XV26", "Xenos", "Dron de designación"]
       }
     ]
   }

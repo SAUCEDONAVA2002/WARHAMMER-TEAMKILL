@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import type { PGlite } from "@electric-sql/pglite";
 import type {
@@ -22,13 +22,16 @@ import type {
   VpBreakdown,
 } from "../src/types/game";
 import type {
+  ChooseMeleeDieInput,
   CreateCombatRollInput,
   KeepCombatDiceInput,
   RerollCombatDiceInput,
   ResolveCombatRollInput,
 } from "../src/lib/backend";
 import {
+  chooseMelee,
   COMMAND_REROLL_COST,
+  combatRev,
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
@@ -47,6 +50,9 @@ import {
   type CombatSide,
 } from "../src/lib/combatStages";
 import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
+import { deploymentFromLogs } from "../src/lib/deployment";
+import { actionUses } from "../src/lib/operativeActions";
+import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
 
 interface BunWsData {
@@ -249,10 +255,7 @@ interface RulesVersionDbRow {
 
 const PORT = Number(process.env.PORT ?? 8787);
 const DATA_DIR = path.resolve(process.cwd(), ".pglite-data");
-const MIGRATION_PATH = path.resolve(
-  process.cwd(),
-  "supabase/migrations/20261216000001_kill_team_multiplayer.sql",
-);
+const MIGRATIONS_DIR = path.resolve(process.cwd(), "supabase/migrations");
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -538,18 +541,13 @@ async function initDatabase(): Promise<PGlite> {
     $$;
   `);
 
-  const applied = await db.query<{ name: string }>(
-    `SELECT name FROM public._local_migrations WHERE name = $1`,
-    ["20261216000001_kill_team_multiplayer.sql"],
-  );
-
-  if (applied.rows.length === 0) {
-    const migrationSql = readFileSync(MIGRATION_PATH, "utf-8");
-    await db.exec(migrationSql);
-
+  for (const name of readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort()) {
+    const applied = await db.query(`SELECT 1 FROM public._local_migrations WHERE name = $1`, [name]);
+    if (applied.rows.length > 0) continue;
+    await db.exec(readFileSync(path.join(MIGRATIONS_DIR, name), "utf-8"));
     await db.query(
       `INSERT INTO public._local_migrations (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`,
-      ["20261216000001_kill_team_multiplayer.sql"],
+      [name],
     );
   }
 
@@ -611,7 +609,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -646,6 +644,28 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 1`,
         [roomRow.id],
       ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1 AND (payload->'skillAtArms' IS NOT NULL OR payload->'skipVs' IS NOT NULL)
+         ORDER BY created_at DESC LIMIT 20`,
+        [roomRow.id],
+      ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1
+           AND (payload->'skipVs' IS NOT NULL OR payload->'opActionUndo' IS NOT NULL
+             OR payload->'opActionBattle' IS NOT NULL OR (round = $2 AND payload->'opAction' IS NOT NULL))
+         ORDER BY created_at DESC LIMIT 400`,
+        [roomRow.id, roomRow.round],
+      ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1
+           AND (payload->'skipVs' IS NOT NULL OR payload->'dropZones' IS NOT NULL
+             OR payload->'deployGroup' IS NOT NULL OR payload->'deployDone' IS NOT NULL)
+         ORDER BY created_at DESC LIMIT 60`,
+        [roomRow.id],
+      ),
     ]);
   const map = mapRes.rows[0]?.map;
 
@@ -659,6 +679,9 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     rulesVersion,
     map: isMapRecord(map) ? map : null,
     physicalDice: diceRes.rows[0]?.physical === true,
+    skillsAtArms: skillsInRound(skillsRes.rows.map(mapLog), roomRow.round),
+    actionUses: actionUses(usesRes.rows.map(mapLog)),
+    deployment: deploymentFromLogs(deploymentRes.rows.map(mapLog)),
   };
 }
 
@@ -1727,10 +1750,10 @@ async function handleApiRequest(
       throw new HttpError(400, "EMPTY_SUMMARY", "Resumen de acción requerido.");
     }
 
-    if (body.operativeId && body.apCost && body.apCost > 0) {
+    if (body.operativeId && body.apCost) {
       await db.query(
         `UPDATE public.operatives
-         SET ap_spent = LEAST(6, ap_spent + $1)
+         SET ap_spent = GREATEST(0, LEAST(6, ap_spent + $1))
          WHERE id = $2 AND room_id = $3`,
         [body.apCost, body.operativeId, room.id],
       );
@@ -1878,6 +1901,24 @@ async function handleApiRequest(
       );
     });
 
+    const snapshot = await loadRoomSnapshot(db, code);
+    broadcastToRoom(code, { type: "snapshot", snapshot });
+    return jsonRes({ snapshot });
+  }
+
+  const combatMeleeMatch = subPath.match(/^combat\/([^/]+)\/melee$/);
+  if (method === "POST" && combatMeleeMatch?.[1]) {
+    const combatId = combatMeleeMatch[1];
+    const body = await readJsonBody<Partial<ChooseMeleeDieInput>>(req);
+    const actor = await assertActivePlayer(db, room.id, body.playerId);
+    const { order } = body;
+    if (!order) throw new HttpError(400, "INVALID_CHOICE", "Falta qué hacer con el dado.");
+    await db.transaction(async (tx) => {
+      const combat = await lockCombat(tx, room.id, combatId, actor.id);
+      if (combatRev(combat) !== body.rev) return;
+      const own: CombatSide = sideOf(combat, actor.id) ?? "defender";
+      await saveCombat(tx, combat.id, chooseMelee(combat, own, order, await loadCombatContext(tx, room.id, combat)));
+    });
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
     return jsonRes({ snapshot });
@@ -2032,6 +2073,15 @@ async function handleApiRequest(
         timestamp: Date.now(),
       },
     });
+    return jsonRes({ snapshot });
+  }
+
+  if (method === "POST" && subPath === "round-cp") {
+    const body = await readJsonBody<{ actorPlayerId?: string; starterId?: string }>(req);
+    const actor = await assertActivePlayer(db, room.id, body.actorPlayerId);
+    await execRpcAsUser(db, actor.user_id, `SELECT public.grant_round_cp($1, $2)`, [room.id, body.starterId]);
+    const snapshot = await loadRoomSnapshot(db, code);
+    broadcastToRoom(code, { type: "snapshot", snapshot });
     return jsonRes({ snapshot });
   }
 

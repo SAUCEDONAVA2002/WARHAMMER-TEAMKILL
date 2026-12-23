@@ -13,12 +13,14 @@ import {
   type MapPlayers,
   type MapScenario,
 } from "../../lib/mapGenerator";
+import { playersByZone } from "../../lib/deployment";
 import { HudButton, IconButton } from "../hud";
 import { BoardPlan, type PlanFocus } from "./BoardPlan";
 import { BalancePanel, PieceList, SeatLegend, TitleBlock } from "./PlanPanels";
 import { assemblySteps, framePoints } from "./assemblySteps";
 import { objectiveDimensions, pieceDimensions, zoneDimensions } from "./dimensions";
 import { mapSummary, piecePlacement, pieceSize, seatsFor, terrainLabel, type Seat } from "./planText";
+import { Segments } from "./Segments";
 import { useGeneratedMap, type MeasuredMap } from "./useGeneratedMap";
 import "../../styles/map.css";
 
@@ -83,8 +85,8 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
   const { current, isDrawing, hasFailed } = useGeneratedMap(record);
   const isOnTable = isSameMap(record, saved);
   const seats = useMemo(
-    () => (current ? seatsFor(players, current.map.players) : []),
-    [players, current],
+    () => (current ? seatsFor(players, current.map.players, snapshot.deployment?.zones) : []),
+    [players, current, snapshot.deployment],
   );
 
   if (!record) {
@@ -268,46 +270,10 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
 }
 
 function seatOf(snapshot: RoomSnapshot, playerId: string, count: MapPlayers): number | null {
-  const ordered = snapshot.players
-    .filter((player) => !player.isSpectator)
-    .sort((a, b) => (a.teamGroup ?? "").localeCompare(b.teamGroup ?? "") || a.teamSlot - b.teamSlot);
-  const index = ordered.findIndex((player) => player.id === playerId);
-  return index >= 0 && index < count ? index : null;
-}
-
-interface SegmentsProps<T extends string | number> {
-  legend: string;
-  options: Array<{ value: T; label: string }>;
-  value: T;
-  onChange: (value: T) => void;
-  hideLegend?: boolean;
-}
-
-function Segments<T extends string | number>({ legend, options, value, onChange, hideLegend }: SegmentsProps<T>) {
-  return (
-    <div role="group" aria-label={legend} className="map-segments">
-      {hideLegend ? null : (
-        <span aria-hidden="true" className="map-segments-legend">
-          {legend}
-        </span>
-      )}
-      <div>
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={option.value === value}
-            onClick={() => {
-              if (option.value !== value) onChange(option.value);
-            }}
-            className="font-sheet"
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </div>
+  const index = playersByZone(snapshot.players, count, snapshot.deployment?.zones).findIndex(
+    (player) => player?.id === playerId,
   );
+  return index >= 0 ? index : null;
 }
 
 interface PlanExplorerProps {
@@ -417,15 +383,18 @@ const TERRAIN_PIECES: Array<{ letter: string; name: string }> = [
   { letter: "I", name: "Escombro ligero" },
   { letter: "J", name: "Escombro ligero" },
   { letter: "K", name: "Escombro ligero" },
-  { letter: "L", name: "Plataforma" },
-  { letter: "M", name: "Plataforma pequeña" },
-  { letter: "N", name: "Cajas" },
+  { letter: "L", name: "Escalón de tiro" },
+  { letter: "M", name: "Escalón de tiro" },
+  { letter: "N", name: "Escalón de tiro" },
 ];
 
 function TerrainPiecesGallery() {
   return (
     <section aria-label="Piezas de terreno" className="mt-4">
       <h3 className="font-sheet mb-2 text-lg font-bold uppercase leading-tight">Piezas</h3>
+      <p className="mb-2 text-sm leading-snug text-[var(--dim)]">
+        Línea blanca gruesa: puerta. Línea delgada: pieza que queda bajo terreno elevado (Vantage).
+      </p>
       <ul className="grid grid-cols-3 gap-2 min-[390px]:grid-cols-4 md:grid-cols-7">
         {TERRAIN_PIECES.map((piece) => (
           <li key={piece.letter} className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">

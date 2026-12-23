@@ -5,7 +5,7 @@ import { teamReroll, teamRerollText, type TeamReroll } from "../../../data/teamR
 import { COMMAND_REROLL_COST, combatSetup, rollsHot, sideOf } from "../../../lib/combatStages";
 import { defenseCount, getRemainingWounds, parseWeaponRules, type ParsedWeaponRules } from "../../../lib/kt24Rules";
 import type { CombatRollState } from "../../../types/game";
-import { HudButton, IconButton } from "../../hud";
+import { HudButton, HudChip, IconButton } from "../../hud";
 import { splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
 import type { BoardState } from "../useBoardState";
@@ -164,10 +164,14 @@ function DamageCounter({
   );
 }
 
+/** Si el 1D6 sale menos que el Impacto del arma, quien dispara sufre el doble. */
+const hotDamage = (die: number, hit: number): number => (die > 0 && die < hit ? die * 2 : 0);
+
 /** Se tira en la mesa: la app dice qué tirar a cada uno y el daño se escribe al terminar. */
 export function PhysicalCombat({ board, combat }: { board: BoardState; combat: CombatRollState }) {
   const [dealt, setDealt] = useState(0);
   const [taken, setTaken] = useState(0);
+  const [hotDie, setHotDie] = useState(0);
   const attacker = board.operatives.find((op) => op.id === combat.attackerOperativeId);
   const defender = board.operatives.find((op) => op.id === combat.defenderOperativeId);
   const { physical, reply, spread } = combatSetup(combat);
@@ -182,21 +186,18 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
   const mySide = sideOf(combat, me?.id);
   const isAttacker = me?.id === combat.attackerPlayerId;
   const cp = me?.commandPoints ?? 0;
+  const received = hot ? hotDamage(hotDie, combat.hitThreshold) : taken;
   const teamRerolls = (playerId: string, dice: "attack" | "defense") => {
     const player = board.playersById[playerId];
     return player ? teamReroll(player.factionId, dice) : null;
   };
 
-  // La sala solo aplica el daño al objetivo; el de la réplica lo anota aquí quien atacó, o después con su botón.
-  const apply = async () => {
-    const done = await board.resolveCombat(combat, { dealt, taken });
-    if (done && isFight && isAttacker && taken > 0) board.setDamage(attacker, attacker.damage + taken);
-  };
+  const apply = () => board.resolveCombat(combat, { dealt, taken: hot ? hotDamage(hotDie, combat.hitThreshold) : taken });
 
   return (
     <div className="flex min-h-full flex-col gap-3">
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] items-start gap-2">
-        <Corner op={attacker} board={board} damage={taken || null} side="left" compact />
+        <Corner op={attacker} board={board} damage={received || null} side="left" compact />
         <h2 className="min-w-0 self-center text-center">
           <FitText text={combat.weaponName} max={18} className="font-sheet font-bold uppercase" />
         </h2>
@@ -280,13 +281,32 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
               max={getRemainingWounds(defender.maxWounds, defender.damage)}
               onChange={setDealt}
             />
-            {isFight || hot ? (
+            {isFight ? (
               <DamageCounter
-                label={isFight ? `Daño a ${attackerName}` : `Sobrecalentamiento en ${attackerName}`}
+                label={`Daño a ${attackerName}`}
                 value={taken}
                 max={getRemainingWounds(attacker.maxWounds, attacker.damage)}
                 onChange={setTaken}
               />
+            ) : null}
+            {hot ? (
+              <div role="group" aria-label="Sobrecalentamiento" className="bg-[var(--surface)] p-2">
+                <p className="text-[15px] leading-snug">
+                  Sobrecalentamiento: tira 1D6 y toca lo que salió.{" "}
+                  {hotDie === 0
+                    ? `Menos de ${combat.hitThreshold} daña a ${attackerName}.`
+                    : received > 0
+                      ? `${attackerName} recibe ${received}.`
+                      : "Sin daño."}
+                </p>
+                <div className="mt-1 flex gap-1.5">
+                  {[1, 2, 3, 4, 5, 6].map((value) => (
+                    <HudChip key={value} selected={hotDie === value} onClick={() => setHotDie(value)} className="flex-1">
+                      {value}
+                    </HudChip>
+                  ))}
+                </div>
+              </div>
             ) : null}
             <div className="flex gap-2">
               {isAttacker ? (
@@ -302,11 +322,11 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
               <HudButton
                 tone="primary"
                 size="lg"
-                disabled={board.busy}
+                disabled={board.busy || (hot && hotDie === 0)}
                 onClick={() => void apply()}
                 className="flex-1"
               >
-                {board.busy ? "Aplicando" : dealt + taken > 0 ? "Aplicar" : "Aplicar sin daño"}
+                {board.busy ? "Aplicando" : hot && hotDie === 0 ? "Falta el dado" : dealt + received > 0 ? "Aplicar" : "Aplicar sin daño"}
               </HudButton>
             </div>
           </>

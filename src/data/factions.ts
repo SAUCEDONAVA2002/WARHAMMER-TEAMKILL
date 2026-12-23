@@ -3,6 +3,7 @@ import type {
   FactionPloy,
   OperativeTemplate,
 } from "../types/game";
+import { SKILLS_AT_ARMS } from "../lib/skillAtArms";
 import { FACTION_IMAGES_MANIFEST } from "./factionImagesManifest";
 import { REAL_FACTION_ROSTERS } from "./factionRealRosters";
 
@@ -314,6 +315,132 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     ],
     rules: [],
     keywords: ["Vigías de la Muerte", "Imperium", "Adeptus Astartes", "Tirador"],
+  },
+  {
+    id: "deathwatch-blademaster",
+    name: "Veterano Maestro de la Espada",
+    codename: "",
+    role: "Espadachín xenofase",
+    apl: 3,
+    mov: 6,
+    save: 3,
+    wounds: 15,
+    baseMm: 32,
+    portraitUrl: "",
+    weapons: [
+      { id: "deathwatch-blademaster-w1", name: "Pistola bólter de edición especial", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"', "Penetración 1"] },
+      { id: "deathwatch-blademaster-w2", name: "Hoja xenofase (duelo)", kind: "melee", atk: 5, hit: 3, dmgNormal: 4, dmgCrit: 6, rules: ["Brutal", "Letal 5+"] },
+      { id: "deathwatch-blademaster-w3", name: "Hoja xenofase (barrido de fase)", kind: "melee", atk: 4, hit: 3, dmgNormal: 4, dmgCrit: 6, rules: ["Brutal", "Letal 5+", "Barrido de fase*"] },
+    ],
+    rules: [
+      { name: "Esgrima adaptativa", description: "Ignora los cambios al Impacto de su hoja xenofase. Al combatir o replicar, puede resolver uno de sus éxitos antes del orden normal si lo usa para bloquear." },
+    ],
+    keywords: ["Vigías de la Muerte", "Imperium", "Espadachín xenofase"],
+  },
+  {
+    id: "deathwatch-breacher",
+    name: "Veterano de Brecha",
+    codename: "",
+    role: "Asalto Gravis",
+    apl: 3,
+    mov: 5,
+    save: 3,
+    wounds: 18,
+    baseMm: 40,
+    portraitUrl: "",
+    weapons: [
+      { id: "deathwatch-breacher-w1", name: "Lanzagranadas auxiliar (fragmentación)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 2, dmgCrit: 4, rules: ['Área 2"'] },
+      { id: "deathwatch-breacher-w2", name: "Lanzagranadas auxiliar (perforante)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: ["Penetración 1"] },
+      { id: "deathwatch-breacher-w3", name: "Rifle bólter Hellstorm", kind: "ranged", atk: 4, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: ['Ráfaga 1"'] },
+      { id: "deathwatch-breacher-w4", name: "Bomba de fusión", kind: "ranged", atk: 4, hit: 3, dmgNormal: 5, dmgCrit: 3, rules: ['Alcance 3"', "Devastadora 3", "Pesada (solo Reposición)", "Limitada 1", "Penetración 2"] },
+      { id: "deathwatch-breacher-w5", name: "Puños", kind: "melee", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: [] },
+    ],
+    rules: [],
+    keywords: ["Vigías de la Muerte", "Imperium", "Asalto Gravis"],
+  },
+  {
+    id: "deathwatch-demolisher",
+    name: "Veterano Demoledor",
+    codename: "",
+    role: "Portador del martillo",
+    apl: 3,
+    mov: 6,
+    save: 3,
+    wounds: 15,
+    baseMm: 32,
+    portraitUrl: "",
+    weapons: [
+      { id: "deathwatch-demolisher-w1", name: "Pistola bólter", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"'] },
+      { id: "deathwatch-demolisher-w2", name: "Martillo trueno pesado", kind: "melee", atk: 5, hit: 4, dmgNormal: 6, dmgCrit: 7, rules: ["Choque", "Aturdidor"] },
+    ],
+    rules: [
+      { name: "Asalto brutal", description: "Al combatir, su martillo gana Brutal. Si además cargó, gana Incesante hasta el final de la activación o contraacción." },
+      { name: "Fuerza agresiva", description: "Al combatir o replicar, cada daño normal o crítico de 3 o más le hace 1 menos." },
+    ],
+    keywords: ["Vigías de la Muerte", "Imperium", "Portador del martillo"],
+  },
+  {
+    id: "deathwatch-headtaker",
+    name: "Veterano Cazacabezas",
+    codename: "",
+    role: "Asesino infiltrado",
+    apl: 3,
+    mov: 7,
+    save: 3,
+    wounds: 13,
+    baseMm: 32,
+    portraitUrl: "",
+    weapons: [
+      { id: "deathwatch-headtaker-w1", name: "Pistola bólter de edición especial", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"', "Penetración 1"] },
+      { id: "deathwatch-headtaker-w2", name: "Cuchillos de combate", kind: "melee", atk: 5, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: [] },
+    ],
+    rules: [
+      { name: "Gravicaídas y lanzagarfios", description: "Al trepar, la distancia vertical cuenta como 2″. Al saltar hacia abajo la ignora." },
+      { name: "Cazacabezas clandestino", description: "Puede Cargar con orden Oculto. Si combate contra un enemigo para el que no era visible al empezar la activación, con su primer golpe resuelve además otro éxito como golpe." },
+    ],
+    keywords: ["Vigías de la Muerte", "Imperium", "Asesino infiltrado"],
+  },
+  {
+    id: "deathwatch-horde-slayer",
+    name: "Veterano Matahordas",
+    codename: "",
+    role: "Apoyo pesado Gravis",
+    apl: 3,
+    mov: 5,
+    save: 3,
+    wounds: 18,
+    baseMm: 40,
+    portraitUrl: "",
+    weapons: [
+      { id: "deathwatch-horde-slayer-w1", name: "Pistola bólter", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"'] },
+      { id: "deathwatch-horde-slayer-w2", name: "Bólter pesado Infernus (llama)", kind: "ranged", atk: 5, hit: 2, dmgNormal: 3, dmgCrit: 3, rules: ['Alcance 8"', "Saturación", 'Ráfaga 2"'] },
+      { id: "deathwatch-horde-slayer-w3", name: "Bólter pesado Infernus (concentrado)", kind: "ranged", atk: 5, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: ["Críticos de penetración 1"] },
+      { id: "deathwatch-horde-slayer-w4", name: "Bólter pesado Infernus (barrido)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: ["Críticos de penetración 1", 'Ráfaga 1"'] },
+      { id: "deathwatch-horde-slayer-w5", name: "Puños", kind: "melee", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: [] },
+    ],
+    rules: [],
+    keywords: ["Vigías de la Muerte", "Imperium", "Apoyo pesado Gravis"],
+  },
+  {
+    id: "deathwatch-marksman",
+    name: "Veterano Tirador Stalker",
+    codename: "",
+    role: "Tirador de largo alcance",
+    apl: 3,
+    mov: 6,
+    save: 3,
+    wounds: 15,
+    baseMm: 32,
+    portraitUrl: "",
+    weapons: [
+      { id: "deathwatch-marksman-w1", name: "Rifle bólter Stalker (en movimiento)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: [] },
+      { id: "deathwatch-marksman-w2", name: "Rifle bólter Stalker (pesado)", kind: "ranged", atk: 4, hit: 2, dmgNormal: 3, dmgCrit: 5, rules: ["Pesada (solo Carrera)", "Letal 5+", "Críticos de penetración 1"] },
+      { id: "deathwatch-marksman-w3", name: "Puños", kind: "melee", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: [] },
+    ],
+    rules: [
+      { name: "Tirador vigilante", description: "Puede hacer Guardia en cualquier zona de aniquilación. Con las reglas de espacios cerrados, una vez por punto de inflexión, tras un Disparar gratis en Guardia puede volver a ponerse en Guardia gratis, pero entonces no puede contraactuar en ese punto de inflexión." },
+    ],
+    keywords: ["Vigías de la Muerte", "Imperium", "Tirador de largo alcance"],
   },
 ];
 
@@ -898,6 +1025,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
       {
         name: "Comunicaciones de batalla",
         apCost: 1,
+        perActivation: 2,
         description:
           "Elige otro agente Kasrkin amigo distinto; hasta el final de su siguiente activación, suma 1 a su LPA (máximo 3). Puede realizar esta acción dos veces durante su activación fuera de zona de control enemiga.",
       },
@@ -907,14 +1035,6 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
 ];
 
 const KASRKIN_PLOYS: FactionPloy[] = [
-  {
-    id: "ks-strat-habilidad",
-    name: "Habilidad con armas",
-    kind: "strategy",
-    cpCost: 1,
-    description:
-      "Elige una habilidad con armas (precisión, asalto, cobertura o combate) para todos tus agentes Kasrkin hasta el final del punto de inflexión.",
-  },
   {
     id: "ks-strat-reubicarse",
     name: "Reubicarse",
@@ -1220,6 +1340,16 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     teamSize: 11,
   },
   {
+    id: "legion-of-the-damned",
+    name: "Legión de los Condenados",
+    englishName: "Legion of the Damned",
+    allegiance: "Imperium",
+    accentColor: "#d0661c",
+    iconSvg: SVG_ICONS.astartes,
+    summary: "Marines espectrales en llamas que se materializan desde la reserva y ganan poder cada ronda.",
+    teamSize: 8,
+  },
+  {
     id: "legionaries",
     name: "Legionarios",
     englishName: "Legionaries",
@@ -1240,6 +1370,16 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     teamSize: 9,
   },
   {
+    id: "murderwing",
+    name: "Ala Asesina",
+    englishName: "Murderwing",
+    allegiance: "Caos",
+    accentColor: "#8a2f3a",
+    iconSvg: SVG_ICONS.chaos,
+    summary: "Marines del Caos con retrorreactores que caen sobre presas aisladas.",
+    teamSize: 6,
+  },
+  {
     id: "nemesis-claw",
     name: "Garra Némesis",
     englishName: "Nemesis Claw",
@@ -1248,6 +1388,16 @@ const FACTION_META_SEEDS: FactionMetadataSeed[] = [
     iconSvg: SVG_ICONS.chaos,
     summary: "Amos de la Noche especialistas en terror psicológico, emboscadas nocturnas y combate sangriento.",
     teamSize: 6,
+  },
+  {
+    id: "nobz-mob",
+    name: "Mob de Nobz",
+    englishName: "Nobz Mob",
+    allegiance: "Xenos",
+    accentColor: "#5f8f2e",
+    iconSvg: SVG_ICONS.ork,
+    summary: "Los orkos más grandes de la banda, con armas kustom y tres Grots de apoyo.",
+    teamSize: 8,
   },
   {
     id: "novitiates",
@@ -1468,19 +1618,17 @@ const CORE_FACTIONS: FactionData[] = [
           'Toda regla que mencione armas potenciadas aplica a las armas a distancia cuyo nombre incluya "potenciada" o "potenciado".',
       },
       {
+        name: "Habilidad con armas",
+        description: `Gambito de estrategia, sin coste de PM: en cada fase de estrategia eliges una para tus Kasrkin hasta la siguiente. ${SKILLS_AT_ARMS.map((skill) => `${skill.name} (${skill.englishName}): ${skill.text}`).join(" ")}`,
+      },
+      {
         name: "Composición del comando (10 agentes)",
         description:
           "1 Sargento Kasrkin y 9 agentes de la lista. Salvo Soldado Kasrkin, máximo uno de cada especialista y como máximo 4 Artilleros.",
       },
     ],
     ploys: KASRKIN_PLOYS,
-    // Regla de facción: todas sus armas a distancia tienen Severo.
-    operatives: KASRKIN_OPERATIVES.map((operative) => ({
-      ...operative,
-      weapons: operative.weapons.map((weapon) =>
-        weapon.kind === "ranged" ? { ...weapon, rules: [...weapon.rules, "Severo"] } : weapon,
-      ),
-    })),
+    operatives: KASRKIN_OPERATIVES,
   },
 ];
 

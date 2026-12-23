@@ -1,6 +1,8 @@
 import { lazy, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { backend } from "../../lib/backend";
-import type { FactionData, RoomSnapshot } from "../../types/game";
+import { deployDoneEntry, groupEntry, zoneEntry } from "../../lib/deployment";
+import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
+import { deriveDeployment, type Deployment, type DeploymentStep } from "./deploymentState";
 import { describeError } from "./entryData";
 import { deriveInitiative, type InitiativeState } from "./initiativeState";
 import { LoadBoundary } from "./LoadBoundary";
@@ -8,6 +10,7 @@ import { LoadingScreen } from "./StatusScreen";
 
 export const loadInitiative = () => import("./InitiativeScreen");
 const InitiativeScreen = lazy(() => loadInitiative().then((m) => ({ default: m.InitiativeScreen })));
+const DeploymentScreen = lazy(() => import("./DeploymentScreen").then((m) => ({ default: m.DeploymentScreen })));
 
 const LEAVE_MS = 960;
 
@@ -21,7 +24,7 @@ interface InitiativeGateProps {
   children: ReactNode;
 }
 
-/** Muestra la iniciativa sobre el tablero mientras la ronda actual no tenga quién empiece. */
+/** Muestra la iniciativa sobre el tablero mientras la ronda no tenga quién empiece y, en la ronda 1, el despliegue. */
 export function InitiativeGate({
   snapshot,
   currentPlayerId,
@@ -32,25 +35,33 @@ export function InitiativeGate({
   children,
 }: InitiativeGateProps) {
   const state = useMemo(() => deriveInitiative(snapshot), [snapshot]);
+  const deployment = useMemo(() => deriveDeployment(snapshot), [snapshot]);
   const [busy, setBusy] = useState<"rolling" | "choosing" | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [watchedKey, setWatchedKey] = useState<string | null>(null);
   const [held, setHeld] = useState<InitiativeState | null>(null);
+  const [heldDeployment, setHeldDeployment] = useState<Deployment | null>(null);
   const rerolled = useRef<string | null>(null);
 
   const { code, round } = snapshot.room;
   const isOpen = state.stage !== "done" && state.key !== watchedKey;
   // Al resolverse conserva la última tirada para que la pantalla se despida sin volver a montarse.
   if (isOpen && held !== state) setHeld(state);
+  const isDeploying = deployment !== null && state.key !== watchedKey;
+  if (isDeploying && heldDeployment !== deployment) setHeldDeployment(deployment);
 
   const run = useCallback(
-    async (kind: "rolling" | "choosing", action: () => Promise<RoomSnapshot>) => {
+    async (
+      kind: "rolling" | "choosing",
+      action: () => Promise<RoomSnapshot>,
+      fallback = "No se pudo registrar la iniciativa.",
+    ) => {
       setBusy(kind);
       setErrorMessage(null);
       try {
         onSnapshotChange(await action());
       } catch (err: unknown) {
-        setErrorMessage(describeError(err, "No se pudo registrar la iniciativa."));
+        setErrorMessage(describeError(err, fallback));
       } finally {
         setBusy(null);
       }
@@ -67,6 +78,7 @@ export function InitiativeGate({
     const name = snapshot.players.find((p) => p.id === starterId)?.displayName ?? "Jugador";
     void run("choosing", async () => {
       await backend.updateRoom(code, { actorPlayerId: currentPlayerId, activePlayerId: starterId });
+      await backend.grantRoundCp(code, currentPlayerId, starterId);
       return backend.logAction(code, {
         playerId: currentPlayerId,
         kind: "initiative",
@@ -75,6 +87,30 @@ export function InitiativeGate({
       });
     });
   };
+
+  const chooseZone = (winner: PlayerRecord, zones: Record<string, number>, how: "winner" | "skip") =>
+    void run("choosing", async () => {
+      await backend.updateRoom(code, { actorPlayerId: currentPlayerId, activePlayerId: winner.id });
+      await backend.grantRoundCp(code, currentPlayerId, winner.id);
+      return backend.logAction(code, zoneEntry(currentPlayerId, winner, zones, how));
+    });
+
+  const placeGroup = (step: DeploymentStep) => {
+    const player = snapshot.players.find((p) => p.id === step.playerId);
+    if (!player) return;
+    void run(
+      "choosing",
+      () => backend.logAction(code, groupEntry(currentPlayerId, player, step.group, step.count)),
+      "No se pudo guardar el despliegue.",
+    );
+  };
+
+  const finishDeployment = () =>
+    void run(
+      "choosing",
+      () => backend.logAction(code, deployDoneEntry(currentPlayerId)),
+      "No se pudo guardar el despliegue.",
+    );
 
   const voidedKey = state.voidedPlayerId === currentPlayerId ? state.voidedKey : null;
   useEffect(() => {
@@ -89,12 +125,43 @@ export function InitiativeGate({
     return () => window.clearTimeout(timer);
   }, [isOpen, held]);
 
+  useEffect(() => {
+    if (isDeploying || !heldDeployment) return;
+    const timer = window.setTimeout(() => setHeldDeployment(null), LEAVE_MS);
+    return () => window.clearTimeout(timer);
+  }, [isDeploying, heldDeployment]);
+
   const visible = isOpen ? state : held && { ...held, starterId: state.starterId };
   return (
     <>
-      <div className="isolate" inert={isOpen}>
+      <div className="isolate" inert={isOpen || isDeploying}>
         {children}
       </div>
+      {heldDeployment ? (
+        <LoadBoundary
+          label="Preparando el despliegue"
+          loading={
+            <div className="fixed inset-0 z-40 bg-[var(--bg)]">
+              <LoadingScreen label="Preparando el despliegue" />
+            </div>
+          }
+        >
+          <DeploymentScreen
+            snapshot={snapshot}
+            deployment={heldDeployment}
+            currentPlayerId={currentPlayerId}
+            busy={busy !== null}
+            errorMessage={errorMessage}
+            offline={offline}
+            leaving={!isDeploying}
+            isComplete={deployment === null}
+            onPlace={placeGroup}
+            onFinish={finishDeployment}
+            onLeaveRoom={onLeaveRoom}
+            onWatchBoard={() => setWatchedKey(state.key)}
+          />
+        </LoadBoundary>
+      ) : null}
       {visible ? (
         <LoadBoundary
           label="Preparando los dados"
@@ -116,6 +183,7 @@ export function InitiativeGate({
             leaving={!isOpen}
             onRoll={roll}
             onChoose={choose}
+            onChooseZone={chooseZone}
             onLeaveRoom={onLeaveRoom}
             onWatchBoard={() => setWatchedKey(state.key)}
           />

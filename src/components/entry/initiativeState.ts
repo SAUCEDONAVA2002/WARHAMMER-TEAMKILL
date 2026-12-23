@@ -74,10 +74,15 @@ export function skipOffer(state: InitiativeState, isHost: boolean, waited: boole
   return isHost || waited ? "skip" : null;
 }
 
+/** Ya se juega con los agentes, o la partida no está en su fase de estrategia. */
+export function hasRoundBegun({ room, operatives }: Pick<RoomSnapshot, "room" | "operatives">): boolean {
+  if (room.status !== "playing" || room.phase !== "strategy") return true;
+  return operatives.some((op) => op.activated || op.reacted || op.apSpent > 0);
+}
+
 export function deriveInitiative(snapshot: RoomSnapshot): InitiativeState {
-  const { room, logs, operatives } = snapshot;
-  if (room.status !== "playing" || room.phase !== "strategy") return DONE;
-  if (operatives.some((op) => op.activated || op.reacted || op.apSpent > 0)) return DONE;
+  if (hasRoundBegun(snapshot)) return DONE;
+  const { room, logs } = snapshot;
 
   const roundLogs = logs.filter((log) => log.round === room.round).sort(byTime);
   const start = roundLogs.filter(startsRound).at(-1);

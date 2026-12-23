@@ -1,6 +1,6 @@
 # Team Kill: Tablero Táctico Multijugador
 
-Aplicación web en español para dirigir partidas de Kill Team en tiempo real entre dos o más dispositivos, con las 47 facciones oficiales completas, hojas de datos, ardides, glosario de reglas y motor de dados 3D.
+Aplicación web en español para dirigir partidas de Kill Team en tiempo real entre dos o más dispositivos, con las 50 facciones oficiales completas, hojas de datos, ardides, glosario de reglas y motor de dados 3D.
 
 ## Cómo correr en local entre dos navegadores (5 pasos)
 

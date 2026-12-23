@@ -1,5 +1,5 @@
 import type { RoomMapRecord } from "../types/game";
-import { VOLKUS_PIECES, isVolkusKind, volkusPlan, volkusSlots, type VolkusKind } from "./volkus";
+import { VOLKUS_PIECES, isVolkusKind, volkusPlan, volkusSlots, type FireStep, type VolkusKind } from "./volkus";
 import { VOLKUS_TRIOS, type VolkusTrio } from "./volkusTrios";
 
 export type MapPlayers = RoomMapRecord["players"];
@@ -136,6 +136,11 @@ export interface Placement {
   across: { from: "left" | "right" | "axis" | "overhang" | "longEdge"; toward: "left" | "right" | null; value: number };
 }
 
+export interface PlacedFireStep {
+  letter: FireStep["letter"];
+  box: Box;
+}
+
 export interface MapPiece {
   id: string;
   letter: string;
@@ -150,6 +155,8 @@ export interface MapPiece {
   walls: Box[];
   /** Tapan la línea de tiro, pero se cruzan. */
   doors: Box[];
+  /** Solo se dibujan: no cuentan para colocar piezas ni para medir el mapa. */
+  fireSteps: PlacedFireStep[];
   footprint: Box;
 }
 
@@ -510,6 +517,7 @@ const CORNER_DIRECTIONS: ReadonlyArray<readonly [number, number]> = [
 interface Shape {
   walls: Box[];
   doors: Box[];
+  fireSteps: PlacedFireStep[];
   outline: Point[];
   floor: Point[] | null;
 }
@@ -571,6 +579,7 @@ function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
     return {
       walls: plan.walls.map((rectangle) => placeBox(rectBox(...rectangle))),
       doors: plan.doors.map((rectangle) => placeBox(rectBox(...rectangle))),
+      fireSteps: (plan.fireSteps ?? []).map(({ letter, rect: step }) => ({ letter, box: placeBox(rectBox(...step)) })),
       outline: plan.outline.map(place),
       floor: plan.floor ? plan.floor.map(place) : null,
     };
@@ -580,6 +589,7 @@ function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
     const end = RUIN_WALL + RUIN_FLOOR;
     return {
       doors: [],
+      fireSteps: [],
       walls: [rectBox(0, 0, w, RUIN_WALL), rectBox(0, RUIN_WALL, RUIN_WALL, d)].map(placeBox),
       outline: [
         { x: 0, y: 0 },
@@ -593,13 +603,14 @@ function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
     };
   }
   const outline = rect(0, 0, w, d);
-  return { walls: [footprint], doors: [], outline, floor: vantage ? outline : null };
+  return { walls: [footprint], doors: [], fireSteps: [], outline, floor: vantage ? outline : null };
 }
 
 function transformShape(t: Transform, shape: Shape): Shape {
   return {
     walls: shape.walls.map((box) => transformBox(t, box)),
     doors: shape.doors.map((box) => transformBox(t, box)),
+    fireSteps: shape.fireSteps.map(({ letter, box }) => ({ letter, box: transformBox(t, box) })),
     outline: shape.outline.map((p) => apply(t, p)),
     floor: shape.floor ? shape.floor.map((p) => apply(t, p)) : null,
   };
@@ -1297,13 +1308,21 @@ const hasWholeInches = (map: GeneratedMap): boolean =>
  * Se parte de una distribución ya comprobada y se mueven piezas mientras las medidas sigan parejas.
  */
 function varyVolkusTrio(input: GenerateMapInput, board: Board, rng: Rng): GeneratedMap {
-  const trio = VOLKUS_TRIOS[randomInt(rng, 0, VOLKUS_TRIOS.length - 1)]!;
   const measure = (layout: Layout) => {
     const map = assemble(input, board, layout, 0);
     const sight = measureSight(map);
     return { layout, map, sight, flaws: layoutFlaws(board, layout, sight) };
   };
-  let current = measure(trioLayout(board, trio, randomInt(rng, 0, 2)));
+  const first = randomInt(rng, 0, VOLKUS_TRIOS.length - 1);
+  const turn = randomInt(rng, 0, 2);
+  let trio!: VolkusTrio;
+  let current!: ReturnType<typeof measure>;
+  // No todas las guardadas siguen parejas al contar el 1" extra de las puertas.
+  for (let step = 0; step < VOLKUS_TRIOS.length; step += 1) {
+    trio = VOLKUS_TRIOS[(first + step) % VOLKUS_TRIOS.length]!;
+    current = measure(trioLayout(board, trio, turn));
+    if (evaluateMap(current.map, current.sight).worstSpread <= VOLKUS_FAIR) break;
+  }
   const maxFlaws = current.flaws + TRIO_FLAW_MARGIN;
   for (let i = 0, moves = 0; i < TRIO_ATTEMPTS && moves < TRIO_MOVES; i += 1) {
     const slots = trio.pieces.map(([kind]): Slot => ({ kind, site: "own", frame: randomInt(rng, 0, 2) }));
@@ -1431,7 +1450,23 @@ function sitesOf(board: Board): LatticeSite[] {
  * Red triangular centrada en la mesa: es igual a sí misma al girarla 120° o reflejarla, así que la
  * medición no favorece a nadie por la orientación de la cuadrícula.
  */
-function walkLattice(board: Board, solids: Box[]): Lattice {
+/** Cruzar una puerta de Volkus cuesta 1" de movimiento extra. */
+const DOOR_COST = 1;
+
+function crossesDoor(a: Point, b: Point, door: Box): boolean {
+  const local = ({ x, y }: Point) => {
+    const u = (x - door.cx) * door.ux + (y - door.cy) * door.uy;
+    const v = (y - door.cy) * door.ux - (x - door.cx) * door.uy;
+    return door.hx < door.hy ? { depth: u, side: v } : { depth: v, side: u };
+  };
+  const from = local(a);
+  const to = local(b);
+  if (from.depth <= 0 === to.depth <= 0) return false;
+  const t = from.depth / (from.depth - to.depth);
+  return Math.abs(from.side + (to.side - from.side) * t) <= Math.max(door.hx, door.hy);
+}
+
+function walkLattice(board: Board, solids: Box[], doors: Box[]): Lattice {
   const points: Point[] = [];
   const index = new Map<number, number>();
   const zoneNodes: number[][] = Array.from({ length: board.players }, () => []);
@@ -1455,14 +1490,18 @@ function walkLattice(board: Board, solids: Box[]): Lattice {
     const twiceX = (id % 256) - 128;
     const near = ring.map(([dx, dy]) => index.get(latticeKey(twiceX + dx, row + dy)));
     const list = links[node]!;
+    const link = (target: number, length: number) => {
+      const crossed = doors.some((door) => crossesDoor(points[node]!, points[target]!, door));
+      list.push(target, crossed ? length + DOOR_COST : length);
+    };
     near.forEach((neighbour, i) => {
       if (neighbour === undefined) return;
-      list.push(neighbour, 1);
+      link(neighbour, 1);
       const next = near[(i + 1) % 6];
       const a = ring[i]!;
       const b = ring[(i + 1) % 6]!;
       const far = index.get(latticeKey(twiceX + a[0] + b[0], row + a[1] + b[1]));
-      if (next !== undefined && far !== undefined) list.push(far, 2 * SIN_60);
+      if (next !== undefined && far !== undefined) link(far, 2 * SIN_60);
     });
   }
   return { points, links, zoneNodes };
@@ -1601,7 +1640,11 @@ const solidsOf = (piece: MapPiece): Box[] =>
 /** Mide a cada jugador por su cuenta, a partir de la geometría final y sin suponer simetría. */
 export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSight(map)): MapBalance {
   const board = boardOf(map);
-  const lattice = walkLattice(board, map.pieces.flatMap((piece) => piece.walls));
+  const lattice = walkLattice(
+    board,
+    map.pieces.flatMap((piece) => piece.walls),
+    map.pieces.flatMap((piece) => piece.doors),
+  );
   const { zoneNodes } = lattice;
   const walks = zoneNodes.map((nodes) => walkFrom(lattice, nodes));
 

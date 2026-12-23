@@ -12,6 +12,7 @@ import {
   type MapPiece,
   type Point,
 } from "../../lib/mapGenerator";
+import { isGroundCover, type SightWall } from "../../lib/mapSight";
 import { IconButton } from "../hud";
 import type { Dimension } from "./dimensions";
 import { DimensionLabel, DimensionLine, placeDimensions, platesOverlap, type Plate } from "./PlanDimension";
@@ -189,6 +190,7 @@ export function BoardPlan({
                 {map.pieces.map((piece) => (
                   <PieceShape
                     key={piece.id}
+                    map={map}
                     piece={piece}
                     projection={projection}
                     tag={tags.get(piece.id) ?? project(piece.center)}
@@ -482,7 +484,16 @@ function pieceTag(piece: MapPiece, { project, scale, turn }: PlanProjection, tok
   return tagAt(project(middle));
 }
 
+/** Eje largo del tramo, para dibujar los barrotes por el centro del muro. */
+function spanLine(wall: SightWall, project: PlanProjection["project"]): string {
+  const [dx, dy] = wall.hx > wall.hy ? [wall.ux * wall.hx, wall.uy * wall.hx] : [-wall.uy * wall.hy, wall.ux * wall.hy];
+  const from = project({ x: wall.cx - dx, y: wall.cy - dy });
+  const to = project({ x: wall.cx + dx, y: wall.cy + dy });
+  return `M${from.x.toFixed(1)} ${from.y.toFixed(1)}L${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+}
+
 function PieceShape({
+  map,
   piece,
   projection,
   tag,
@@ -492,6 +503,7 @@ function PieceShape({
   state,
   isUnderFloor,
 }: {
+  map: GeneratedMap;
   piece: MapPiece;
   projection: PlanProjection;
   tag: Point;
@@ -504,6 +516,9 @@ function PieceShape({
   const { project } = projection;
   const spec = PIECES[piece.kind];
   const outline = toPath(piece.outline, project);
+  const hasWallHeights = spec.shape !== "block" && map.scenario === "volkus";
+  const tallWalls = hasWallHeights ? piece.sight.filter(isGroundCover) : [];
+  const windows = hasWallHeights ? piece.sight.filter(({ barred }) => barred) : [];
   const isTagOnBody = spec.weight === "heavy" && !isThin(piece) && spec.shape === "block";
   const body =
     spec.shape === "block" || piece.doors.length === 0
@@ -526,10 +541,17 @@ function PieceShape({
           </g>
         );
       })}
-      <path className="plan-body" d={body} />
+      {piece.levels.slice(1).map(({ height, outline: level }) => (
+        <path key={height} className="plan-floor" fill={vantageFill} d={toPath(level, project)} />
+      ))}
+      <path className="plan-body" data-low={hasWallHeights || undefined} d={body} />
+      {tallWalls.length > 0 ? (
+        <path className="plan-body" d={tallWalls.map((wall) => toPath(boxCorners(wall), project)).join("")} />
+      ) : null}
       {piece.doors.map((door) => (
         <path key={`${door.cx}:${door.cy}`} className="plan-door" d={toPath(boxCorners(door), project)} />
       ))}
+      {windows.length > 0 ? <path className="plan-bars" d={windows.map((wall) => spanLine(wall, project)).join("")} /> : null}
       {spec.weight === "light" ? <path fill={lightFill} d={outline} /> : null}
       {spec.shape === "block" && spec.vantage ? <path className="plan-roof" fill={vantageFill} d={outline} /> : null}
       <text

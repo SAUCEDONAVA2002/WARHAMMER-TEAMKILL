@@ -1,6 +1,6 @@
 # Generador de mapas
 
-Código: `src/lib/mapGenerator.ts` (reglas y equilibrio), `src/lib/volkus.ts` (piezas de Volkus), `src/lib/volkusTrios.ts` (distribuciones para 3), `src/components/map/` (plano y montaje). Consultado el 21 y 22 de diciembre de 2026.
+Código: `src/lib/mapGenerator.ts` (reglas y equilibrio), `src/lib/volkus.ts` (piezas de Volkus), `src/lib/volkusLayouts.ts` (distribuciones guardadas), `src/lib/mapSight.ts` (líneas de tiro con alturas), `src/components/map/` (plano y montaje). Consultado el 21 y 22 de diciembre de 2026.
 
 Hay dos escenarios. **Volkus** es el de siempre: usa las piezas reales de Killzone: Volkus. **Otro terreno** usa piezas genéricas y simétricas, con cantidad a elegir. Los mapas guardados antes de que existiera Volkus se abren como "Otro terreno".
 
@@ -9,7 +9,7 @@ Hay dos escenarios. **Volkus** es el de siempre: usa las piezas reales de Killzo
 | Dato | Edición | Fuente |
 |---|---|---|
 | Un tablero mide 30" × 22" | Kill Team 2024 | [1], [2] |
-| Zonas de 3" en los bordes largos o de 6" en los cortos: quedan 16" o 18" entre rivales | Kill Team 2024, mapas de Approved Ops 2025 | [3] |
+| Zonas de 3" en los bordes largos o de 4" en los cortos: quedan 16" o 22" entre rivales | Kill Team 2024, mapas de Volkus de Approved Ops 2026 | [9] |
 | Tres objetivos con 2 jugadores: uno al centro y uno por jugador, acotados desde las líneas del centro | Kill Team 2024, mapas de Approved Ops 2025 | [3] |
 | Ficha de objetivo de 40 mm y control a 1" | Kill Team 2024 | [4] |
 | Terreno pesado, ligero y Vantage | Kill Team 2024 | [4] |
@@ -42,13 +42,21 @@ Los nombres y las letras son los de la clave oficial de los mapas [3], [8].
 | J | Light Rubble | 2½" × ¾" | Ligero |
 | K | Light Rubble | 2" × ¾" | Ligero |
 
-Las huellas se midieron sobre los seis mapas oficiales, que están a escala, y se redondearon a ¼". Games Workshop no publica esas medidas: conviene comprobarlas con una regla sobre las piezas. La altura no aparece en los mapas, así que la app no la muestra.
+Las huellas se midieron sobre los mapas oficiales, que están a escala, y se redondearon a ¼". Games Workshop no publica esas medidas: conviene comprobarlas con una regla sobre las piezas.
+
+Alturas, tampoco oficiales:
+
+- Pisos: 3" en el Stronghold A, 3" y 6" en el B, 3½" en las Large Ruin. Son medidas de la comunidad (reseña de Tale of Painters).
+- Muros bajos de los Stronghold: 1.4", el punto más bajo de esa misma fuente.
+- Small Ruin y Heavy Rubble: estimadas sobre las fotos oficiales. Las puntas y las ventanas rotas se cuentan como huecos.
 
 Cuántas piezas se usan:
 
 - **2 jugadores:** una caja completa.
 - **4 jugadores:** dos cajas. Los lados de enfrente repiten el reparto girado 180°.
 - **3 jugadores:** una caja completa, con los dos Stronghold, dentro del hexágono.
+
+Con 2 jugadores Volkus solo usa los bordes cortos: en los largos no encontramos ninguna distribución que tape todas las líneas entre zonas (0 de 5 búsquedas de 400 000 pasos).
 
 Reglas de colocación propias de Volkus:
 
@@ -57,22 +65,21 @@ Reglas de colocación propias de Volkus:
 - Los escombros (G a K) pueden ir bajo un piso elevado, como en los mapas oficiales. Los muros de otra ruina no.
 - Toda puerta tiene al menos 2" libres hasta el borde de la mesa.
 
+### Nadie dispara desde su zona a otra
+
+La comprobación usa el borde de cada zona, por donde sale cualquier línea. Pone un punto de tiro cada 0.05" y calcula sin muestreo qué parte del borde rival queda a la vista. Los operativos se cuentan de 1.6" de alto. Tapan los muros más altos que eso, las puertas cerradas y las ventanas con barrotes que no estén a 1" de una zona. No tapan los muros bajos, las puntas rotas ni el terreno ligero.
+
+| Jugadores | Líneas abiertas | Mayor diferencia entre jugadores |
+|---|---|---|
+| 2 | ninguna | 20 % o menos |
+| 4 | ninguna | 20 % o menos |
+| 3 | menos de 1 % | hasta 37 % |
+
+Con 3 todavía no hay una distribución que cumpla las dos cosas. La hoja del mapa dice cuántas líneas quedan abiertas.
+
 ### Cómo se equilibra sin simetría
 
-Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. El generador da una pieza de cada pareja a cada lado, las coloca sueltas y las va moviendo mientras mide a cada jugador por separado. Se queda con el mapa cuando la mayor diferencia es de 14 % o menos y las líneas de tiro limpias entre zonas son 9 % o menos. Si no lo logra en 14 rondas, entrega el mejor que encontró. Así se hacen los mapas de 2 y de 4.
-
-Con 3 jugadores hay once piezas para tres lados y apenas caben: buscando desde cero, solo 25 de 173 intentos de 5 a 25 s quedaron en 14 % o menos. Por eso la búsqueda se hizo antes, fuera de la app, y se guardaron 31 distribuciones que cumplen, contando las de ensayos previos. Cada semilla elige una, la gira 0°, 120° o 240° y mueve piezas y objetivos hasta 60 veces. Un cambio solo se acepta si, medido el mapa de nuevo, sigue en 14 % o menos, con 9 % o menos de líneas limpias y las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
-
-Medidos con la misma vara:
-
-| Mapas | Mayor diferencia entre jugadores |
-|---|---|
-| Los 6 oficiales de Volkus en Approved Ops 2025 | de 17 % a 57 % |
-| 100 generados para 2 | mediana 9 %, máximo 17 % |
-| 100 generados para 3 | mediana 13 %, máximo 14 % |
-| 40 generados para 4 | mediana 9 %, máximo 12 % |
-
-La comparación solo dice que el generador es más parejo en estas medidas. Los mapas oficiales también buscan variedad y misiones distintas.
+Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. Las distribuciones se buscaron fuera de la app y se guardaron. Cada semilla elige una, la gira y mueve piezas y objetivos hasta 40 veces. Un cambio solo se acepta si no abre líneas entre zonas, si la diferencia sigue en 15 % o en la de la distribución guardada, y si cumple las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
 
 ## Por qué 3 jugadores es el caso difícil
 
@@ -96,7 +103,7 @@ En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se re
 3. La mejor se retoca de 320 a 480 veces para cortar líneas de tiro entre zonas, repartir la cobertura y dejar los objetivos disputables.
 4. Si quedan demasiadas líneas de tiro limpias, se vuelve a empezar, hasta 12 rondas.
 
-Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congelar la pantalla. En una PC, Volkus para 2 o 4 tarda entre 0.8 y 1.5 s de mediana y hasta 7 s en el peor caso; para 3, 0.2 s de mediana y 0.6 s en el peor de 100. En un teléfono real no se ha medido.
+Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congelar la pantalla. En un teléfono real no se ha medido cuánto tardan.
 
 ## Cómo se comprueba el equilibrio
 
@@ -106,14 +113,18 @@ Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congela
 - Piezas y contorno para cubrirse a 6" de su zona.
 - Líneas de tiro rivales que entran a su zona y líneas de su zona a los objetivos.
 - Camino a la plataforma elevada más cercana.
+- En Volkus, líneas desde los pisos elevados a su zona, con sus lados abiertos y sus parapetos.
+- En Volkus, camino al interior de los Stronghold entrando por la puerta.
 - Terreno al que llega antes que nadie.
 
-`bun test src/lib/mapGenerator.test.ts` lo repite en 600 mapas (80 semillas con 2 y con 3 jugadores, 40 con 4, por cada cantidad de terreno) y falla si dos jugadores difieren más de 0.5 %. Otras pruebas mueven un objetivo o quitan una pieza y exigen que la medición lo note. En Volkus se revisan 22 mapas: piezas de la caja, giro correcto, pisos, puertas, pasos, medidas en pulgadas enteras y una diferencia máxima de 17 %.
+`bun test src/lib/mapGenerator.test.ts` lo repite en 600 mapas (80 semillas con 2 y con 3 jugadores, 40 con 4, por cada cantidad de terreno) y falla si dos jugadores difieren más de 0.5 %. Otras pruebas mueven un objetivo o quitan una pieza y exigen que la medición lo note. En Volkus se revisan 22 mapas: piezas de la caja, giro correcto, pisos, puertas, pasos, medidas en pulgadas enteras, líneas entre zonas y diferencia entre jugadores.
 
 ## Límites
 
 - El equilibrio es del mapa. No cuenta la facción, la iniciativa ni quién juega mejor.
-- Las líneas de tiro se calculan en planta, solo con terreno pesado. No consideran altura: de Vantage solo se compara cuánto camina cada jugador para subir.
+- En "Otro terreno" quedan líneas de tiro abiertas entre zonas; ahí solo se busca que sean pocas.
+- Un operativo más alto que 1.6" puede asomar sobre los escombros y el tramo medio de la Small Ruin F.
+- De los parapetos de los Stronghold no hay medidas de cada ventana: el tramo con barrotes se cuenta como una sola.
 - Las medidas suponen piezas del tamaño indicado. Con sustitutos, coloca el centro de la pieza donde marca el plano.
 - Si cambia el algoritmo hay que subir `GENERATOR_VERSION`: las semillas guardadas darían otro mapa.
 
@@ -127,3 +138,4 @@ Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congela
 6. Togelius y otros, 2013, "Controllable procedural map generation via multiobjective evolution": https://doi.org/10.1007/s10710-012-9174-5
 7. "To ensure balance through level design, game designers often rely on nearly (point) symmetric map architectures": https://arxiv.org/abs/2503.18748
 8. Killzone: Volkus, Compound Mission Pack: https://assets.warhammer-community.com/eng_kt_volkus_compound_mission_pack-oai8j5hmhd-a6ugpgdgkj.pdf
+9. Approved Ops 2026, mapas de Killzone: Volkus: https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf

@@ -1,18 +1,27 @@
 import type { RoomMapRecord } from "../types/game";
-import { VOLKUS_PIECES, isVolkusKind, volkusPlan, volkusSlots, type FireStep, type VolkusKind } from "./volkus";
-import { VOLKUS_TRIOS, type VolkusTrio } from "./volkusTrios";
+import { boxCorners, distanceToPolygon, pointBoxDistance, segmentHitsBox, type Box, type Point } from "./boxes";
+import {
+  EYE_HEIGHT,
+  isGroundCover,
+  openShare,
+  sightBlocker,
+  watchedShare,
+  type Eye,
+  type Front,
+  type RaisedLevel,
+  type SightWall,
+} from "./mapSight";
+import { VOLKUS_PIECES, isVolkusKind, volkusPlan, type FireStep, type VolkusKind } from "./volkus";
+import { VOLKUS_LAYOUTS, type VolkusLayout } from "./volkusLayouts";
+
+export { boxCorners };
+export type { Point };
 
 export type MapPlayers = RoomMapRecord["players"];
 export type MapDensity = RoomMapRecord["density"];
 export type MapScenario = NonNullable<RoomMapRecord["scenario"]>;
 
-export const GENERATOR_VERSION = 1;
-
-/** Pulgadas desde el centro de la mesa: x a la derecha, y hacia abajo. */
-export interface Point {
-  x: number;
-  y: number;
-}
+export const GENERATOR_VERSION = 2;
 
 type GenericKind = "ruin" | "container" | "wall" | "tower" | "barricade" | "crates";
 export type PieceKind = GenericKind | VolkusKind;
@@ -119,16 +128,6 @@ const SIN_60 = 0.8660254037844386;
 const HEX_APOTHEM = 15;
 export const HEX_RADIUS = HEX_APOTHEM / SIN_60;
 
-/** Rectángulo orientado: centro, semiejes y vector unitario del eje largo. */
-interface Box {
-  cx: number;
-  cy: number;
-  hx: number;
-  hy: number;
-  ux: number;
-  uy: number;
-}
-
 export interface Placement {
   /** Hacia el jugador: desde su borde o, en el hexágono, desde el centro de la mesa. */
   along: { from: "ownEdge" | "center"; value: number };
@@ -157,6 +156,10 @@ export interface MapPiece {
   doors: Box[];
   /** Solo se dibujan: no cuentan para colocar piezas ni para medir el mapa. */
   fireSteps: PlacedFireStep[];
+  /** Muros, puertas y parapetos con su altura: lo que tapa la vista. */
+  sight: SightWall[];
+  /** Pisos elevados de Volkus, de abajo hacia arriba. */
+  levels: RaisedLevel[];
   footprint: Box;
 }
 
@@ -191,8 +194,13 @@ export interface GeneratedMap {
   zones: DeploymentZone[];
   objectives: MapObjective[];
   pieces: MapPiece[];
+  /** De 0 a 1: líneas entre zonas rivales que nada tapa al empezar. Con 0 nadie puede disparar desde su despliegue a otro. */
+  openLineShare: number;
   score: number;
 }
+
+/** Mapa a medio buscar: aún no se sabe cuántas líneas deja abiertas. */
+type MeasurableMap = Omit<GeneratedMap, "openLineShare">;
 
 export interface GenerateMapInput {
   seed: string;
@@ -323,27 +331,6 @@ function transformBox(t: Transform, box: Box): Box {
   };
 }
 
-export function boxCorners(box: Box): Point[] {
-  const ax = box.ux * box.hx;
-  const ay = box.uy * box.hx;
-  const bx = -box.uy * box.hy;
-  const by = box.ux * box.hy;
-  return [
-    { x: box.cx + ax + bx, y: box.cy + ay + by },
-    { x: box.cx + ax - bx, y: box.cy + ay - by },
-    { x: box.cx - ax - bx, y: box.cy - ay - by },
-    { x: box.cx - ax + bx, y: box.cy - ay + by },
-  ];
-}
-
-function pointBoxDistance(px: number, py: number, box: Box): number {
-  const dx = px - box.cx;
-  const dy = py - box.cy;
-  const u = Math.max(0, Math.abs(dx * box.ux + dy * box.uy) - box.hx);
-  const v = Math.max(0, Math.abs(dy * box.ux - dx * box.uy) - box.hy);
-  return Math.sqrt(u * u + v * v);
-}
-
 function separatedOnAxis(a: Box, b: Box, nx: number, ny: number): boolean {
   const reach = (box: Box) =>
     box.hx * Math.abs(box.ux * nx + box.uy * ny) + box.hy * Math.abs(box.ux * ny - box.uy * nx);
@@ -363,37 +350,6 @@ function boxDistance(a: Box, b: Box): number {
   return best;
 }
 
-/** Una línea que solo roza una esquina no cuenta como tapada; evita empates por redondeo. */
-const GRAZE = 1e-6;
-
-function segmentHitsBox(ax: number, ay: number, bx: number, by: number, box: Box): boolean {
-  const dx = ax - box.cx;
-  const dy = ay - box.cy;
-  const ex = bx - ax;
-  const ey = by - ay;
-  const startU = dx * box.ux + dy * box.uy;
-  const startV = dy * box.ux - dx * box.uy;
-  const deltaU = ex * box.ux + ey * box.uy;
-  const deltaV = ey * box.ux - ex * box.uy;
-  let enter = 0;
-  let exit = 1;
-  for (let axis = 0; axis < 2; axis += 1) {
-    const start = axis === 0 ? startU : startV;
-    const delta = axis === 0 ? deltaU : deltaV;
-    const half = (axis === 0 ? box.hx : box.hy) - GRAZE;
-    if (Math.abs(delta) < 1e-9) {
-      if (Math.abs(start) > half) return false;
-      continue;
-    }
-    const t1 = (-half - start) / delta;
-    const t2 = (half - start) / delta;
-    enter = Math.max(enter, Math.min(t1, t2));
-    exit = Math.min(exit, Math.max(t1, t2));
-    if (enter > exit) return false;
-  }
-  return true;
-}
-
 interface Board {
   players: MapPlayers;
   variant: BoardVariant;
@@ -403,11 +359,12 @@ interface Board {
   zoneWidth: number;
 }
 
+/** Fondo de las zonas de Volkus en los mapas de Approved Ops 2026: 3" en los bordes largos y 4" en los cortos. */
 function boardFor(players: MapPlayers, longEdge: boolean): Board {
   if (players === 2) {
     return longEdge
       ? { players, variant: "long-edge", width: 30, height: 22, zoneDepth: 3, zoneWidth: 30 }
-      : { players, variant: "short-edge", width: 22, height: 30, zoneDepth: 6, zoneWidth: 22 };
+      : { players, variant: "short-edge", width: 22, height: 30, zoneDepth: 4, zoneWidth: 22 };
   }
   if (players === 3) {
     return {
@@ -518,6 +475,8 @@ interface Shape {
   walls: Box[];
   doors: Box[];
   fireSteps: PlacedFireStep[];
+  sight: SightWall[];
+  levels: RaisedLevel[];
   outline: Point[];
   floor: Point[] | null;
 }
@@ -552,7 +511,7 @@ function rectBox(x0: number, y0: number, x1: number, y1: number): Box {
 
 /** Dibuja la pieza dentro de su huella, con un giro de cuartos de vuelta. */
 function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
-  const { width: w, depth: d, vantage } = PIECES[kind];
+  const { width: w, depth: d, height, vantage } = PIECES[kind];
   const place = (p: Point): Point => {
     const lx = p.x - w / 2;
     const ly = p.y - d / 2;
@@ -580,17 +539,29 @@ function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
       walls: plan.walls.map((rectangle) => placeBox(rectBox(...rectangle))),
       doors: plan.doors.map((rectangle) => placeBox(rectBox(...rectangle))),
       fireSteps: (plan.fireSteps ?? []).map(({ letter, rect: step }) => ({ letter, box: placeBox(rectBox(...step)) })),
+      sight: plan.sight.map(({ rect: wall, ...span }) => ({ ...placeBox(rectBox(...wall)), ...span })),
+      levels: plan.levels.map((level) => ({
+        height: level.height,
+        outline: level.outline.map(place),
+        posts: level.posts.map(place),
+      })),
       outline: plan.outline.map(place),
       floor: plan.floor ? plan.floor.map(place) : null,
     };
   }
 
+  const upright = (walls: Box[]): SightWall[] =>
+    walls.map((wall) => ({ ...wall, base: 0, top: height ?? 0, barred: false }));
+
   if (kind === "ruin") {
     const end = RUIN_WALL + RUIN_FLOOR;
+    const walls = [rectBox(0, 0, w, RUIN_WALL), rectBox(0, RUIN_WALL, RUIN_WALL, d)].map(placeBox);
     return {
       doors: [],
       fireSteps: [],
-      walls: [rectBox(0, 0, w, RUIN_WALL), rectBox(0, RUIN_WALL, RUIN_WALL, d)].map(placeBox),
+      walls,
+      sight: upright(walls),
+      levels: [],
       outline: [
         { x: 0, y: 0 },
         { x: w, y: 0 },
@@ -603,7 +574,15 @@ function buildShape(kind: PieceKind, footprint: Box, turn: Turn): Shape {
     };
   }
   const outline = rect(0, 0, w, d);
-  return { walls: [footprint], doors: [], fireSteps: [], outline, floor: vantage ? outline : null };
+  return {
+    walls: [footprint],
+    doors: [],
+    fireSteps: [],
+    sight: upright([footprint]),
+    levels: [],
+    outline,
+    floor: vantage ? outline : null,
+  };
 }
 
 function transformShape(t: Transform, shape: Shape): Shape {
@@ -611,6 +590,12 @@ function transformShape(t: Transform, shape: Shape): Shape {
     walls: shape.walls.map((box) => transformBox(t, box)),
     doors: shape.doors.map((box) => transformBox(t, box)),
     fireSteps: shape.fireSteps.map(({ letter, box }) => ({ letter, box: transformBox(t, box) })),
+    sight: shape.sight.map((wall) => ({ ...wall, ...transformBox(t, wall) })),
+    levels: shape.levels.map(({ height, outline, posts }) => ({
+      height,
+      outline: outline.map((p) => apply(t, p)),
+      posts: posts.map((p) => apply(t, p)),
+    })),
     outline: shape.outline.map((p) => apply(t, p)),
     floor: shape.floor ? shape.floor.map((p) => apply(t, p)) : null,
   };
@@ -1088,6 +1073,57 @@ function buildZones(board: Board): DeploymentZone[] {
   });
 }
 
+/** El arco se guarda como cuerdas: alejarlas de la esquina esta proporción las deja por fuera del círculo. */
+const OUTSIDE_ARC = 1.0087;
+
+/** Lados de la zona por los que se sale a la mesa: los que no son borde del área de juego. */
+function zoneFronts(board: Board): Front[][] {
+  return buildZones(board).map(({ outline, shape, anchor }) => {
+    const reach = shape === "corner" ? OUTSIDE_ARC : 1;
+    const push = (p: Point): Point => ({ x: anchor.x + (p.x - anchor.x) * reach, y: anchor.y + (p.y - anchor.y) * reach });
+    const middle = {
+      x: sumOf(outline.map((p) => p.x)) / outline.length,
+      y: sumOf(outline.map((p) => p.y)) / outline.length,
+    };
+    return outline.flatMap((a, i): Front[] => {
+      const b = outline[(i + 1) % outline.length]!;
+      if (insideMargin(board, (a.x + b.x) / 2, (a.y + b.y) / 2) <= 1e-6) return [];
+      const from = push(a);
+      const to = push(b);
+      const length = Math.sqrt((to.x - from.x) ** 2 + (to.y - from.y) ** 2);
+      const normal = { x: (from.y - to.y) / length, y: (to.x - from.x) / length };
+      const isInward = (middle.x - from.x) * normal.x + (middle.y - from.y) * normal.y > 0;
+      return [{ from, to, length, out: isInward ? { x: -normal.x, y: -normal.y } : normal }];
+    });
+  });
+}
+
+const knownFronts = new Map<string, Front[][]>();
+
+function frontsOf(board: Board): Front[][] {
+  const known = knownFronts.get(board.variant) ?? zoneFronts(board);
+  knownFronts.set(board.variant, known);
+  return known;
+}
+
+/** Una ventana con barrotes pegada a una zona no tapa: quien la tenga a 1" ve a través de ella. */
+const BAR_REACH = 1;
+
+function zoneOpenShare(board: Board, sight: SightWall[], step: number, stopAtFirst: boolean): number {
+  const isOpenWindow = (wall: SightWall) =>
+    wall.barred && SYMMETRY[board.players].some((_, player) => boxZoneDistance(board, player, wall) <= BAR_REACH);
+  const walls = sight.filter((wall) => isGroundCover(wall) && !isOpenWindow(wall));
+  return openShare(frontsOf(board), walls, step, stopAtFirst);
+}
+
+const layoutOpenShare = (board: Board, { orbits }: Layout, step: number, stopAtFirst = false): number =>
+  zoneOpenShare(
+    board,
+    orbits.flatMap(({ slot, shapes }) => (PIECES[slot.kind].weight === "heavy" ? shapes.flatMap(({ sight }) => sight) : [])),
+    step,
+    stopAtFirst,
+  );
+
 const LETTERS = "ABCDEFGHJKLM";
 const DENSITY_CODE: Record<MapDensity, string> = { low: "P", medium: "M", high: "D" };
 
@@ -1135,7 +1171,11 @@ function volkusPieces(board: Board, layout: Layout): MapPiece[] {
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
-function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: number): GeneratedMap {
+function finish(input: GenerateMapInput, board: Board, layout: Layout, score: number): GeneratedMap {
+  return { ...assemble(input, board, layout, score), openLineShare: layoutOpenShare(board, layout, FINAL_SIGHT_STEP) };
+}
+
+function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: number): MeasurableMap {
   const transforms = SYMMETRY[board.players];
   const pieces = input.scenario === "volkus" ? volkusPieces(board, layout) : genericPieces(layout);
   const objectives: MapObjective[] = [
@@ -1174,17 +1214,8 @@ function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: 
   };
 }
 
-/** Las dos fortalezas dejan poco hueco: muchos intentos no caben, y descartarlos cuesta poco. */
-const VOLKUS_ATTEMPTS = 400;
-const VOLKUS_CANDIDATES = 3;
-const VOLKUS_SIGHT_REFINEMENTS = 260;
-const VOLKUS_WALK_REFINEMENTS = 240;
-const VOLKUS_MIN_REFINEMENTS = 60;
-const VOLKUS_ROUNDS = 14;
-/** Diferencia entre jugadores con la que se deja de buscar; tras tres rondas se acepta la segunda. */
-const VOLKUS_EVEN = 0.1;
-const VOLKUS_FAIR = 0.14;
-const VOLKUS_CLEAR_LINES = 0.09;
+/** Diferencia entre jugadores a la que se aspira; una distribución guardada puede llegar a 0.2. */
+const VOLKUS_GOAL = 0.15;
 
 /** Lo que vuelve malo un mapa aunque sea parejo: tiros limpios, objetivos sin disputa y huecos sin terreno. */
 function layoutFlaws(board: Board, layout: Layout, { clearLineShare, players }: SightBalance): number {
@@ -1205,83 +1236,22 @@ function layoutFlaws(board: Board, layout: Layout, { clearLineShare, players }: 
   return 170 * clearLineShare + 3 * bare + 2.5 * Math.max(0, open - 4) + 0.6 * Math.max(0, 14 - leastCover);
 }
 
-interface ScoredMap {
-  layout: Layout;
-  map: GeneratedMap;
-  spread: number;
-  clearLines: number;
-  score: number;
-}
-
 const unevenness = ({ worstSpread, totalSpread }: { worstSpread: number; totalSpread: number }): number =>
   220 * worstSpread + 40 * totalSpread;
 
-/** Hasta 1 el mapa es aceptable; por encima, cuánto se pasa en lo peor. */
-const excessOf = ({ spread, clearLines }: ScoredMap): number =>
-  Math.max(1, spread / VOLKUS_FAIR, clearLines / VOLKUS_CLEAR_LINES);
-
-const isBetterMap = (a: ScoredMap, b: ScoredMap): boolean =>
-  excessOf(a) === excessOf(b) ? a.score > b.score : excessOf(a) < excessOf(b);
+const VOLKUS_ATTEMPTS = 500;
+const VOLKUS_MOVES = 40;
+/** Cuánto puede empeorar lo que no es equilibrio al mover piezas de una distribución comprobada. */
+const VOLKUS_FLAW_MARGIN = 3;
+/** Separación entre puntos de tiro al comprobar que ninguna zona ve a otra. */
+const ZONE_SIGHT_STEP = 0.5;
+const FINAL_SIGHT_STEP = 0.05;
 
 /**
- * Las parejas de Volkus no miden lo mismo, así que no hay reparto simétrico posible: se colocan sueltas y
- * se busca que cada jugador, medido por separado, quede con lo mismo.
+ * `shift` cambia qué jugador recibe cada lado: girar la mesa no altera las medidas. Con 4 los lados de
+ * enfrente ya son iguales y pasar una pieza al lado contiguo pediría reflejarla.
  */
-function searchVolkus(input: GenerateMapInput, board: Board, rng: Rng): GeneratedMap {
-  let best: ScoredMap | null = null;
-  for (let round = 1; ; ) {
-    const slots = volkusSlots(rng).map((slot): Slot => ({ ...slot, site: "own" }));
-    const bySight = (layout: Layout) => {
-      const sight = measureSight(assemble(input, board, layout, 0));
-      return -layoutFlaws(board, layout, sight) - 90 * sight.worstSpread;
-    };
-    let current: { layout: Layout; score: number } | null = null;
-    let found = 0;
-    for (let i = 0; i < VOLKUS_ATTEMPTS && found < VOLKUS_CANDIDATES; i += 1) {
-      const layout = randomLayout(board, slots, rng);
-      if (!layout) continue;
-      found += 1;
-      const score = bySight(layout);
-      if (!current || score > current.score) current = { layout, score };
-    }
-    if (!current) continue;
-    for (let i = 0; i < VOLKUS_SIGHT_REFINEMENTS; i += 1) {
-      const layout = mutateLayout(board, current.layout, slots, rng);
-      if (!layout) continue;
-      const score = bySight(layout);
-      if (score > current.score) current = { layout, score };
-    }
-
-    const byWalk = (layout: Layout, toBeat: number): ScoredMap | null => {
-      const map = assemble(input, board, layout, 0);
-      const sight = measureSight(map);
-      const base = 100 - layoutFlaws(board, layout, sight);
-      if (base - unevenness(sight) <= toBeat) return null;
-      const balance = evaluateMap(map, sight);
-      if (balance.players.some((player) => player.objectiveTotal === Infinity)) return null;
-      const score = base - unevenness(balance);
-      return score > toBeat ? { layout, map: { ...map, score }, spread: balance.worstSpread, clearLines: sight.clearLineShare, score } : null;
-    };
-    let walked = byWalk(current.layout, -Infinity);
-    for (let i = 0; i < VOLKUS_WALK_REFINEMENTS; i += 1) {
-      if (walked && walked.spread <= VOLKUS_EVEN && i >= VOLKUS_MIN_REFINEMENTS) break;
-      const layout = mutateLayout(board, walked?.layout ?? current.layout, slots, rng);
-      if (layout) walked = byWalk(layout, walked?.score ?? -Infinity) ?? walked;
-    }
-    if (walked && (!best || isBetterMap(walked, best))) best = walked;
-    const isEnough = best && excessOf(best) <= 1 && (round >= 3 || best.spread <= VOLKUS_EVEN);
-    if (best && (isEnough || round >= VOLKUS_ROUNDS)) return best.map;
-    round += 1;
-  }
-}
-
-const TRIO_ATTEMPTS = 700;
-const TRIO_MOVES = 60;
-/** Cuánto puede empeorar lo que no es equilibrio al mover piezas de una distribución comprobada. */
-const TRIO_FLAW_MARGIN = 3;
-
-/** `shift` cambia qué jugador recibe cada lado: girar 120° no altera las medidas. */
-function trioLayout(board: Board, { objective: [x, y], pieces }: VolkusTrio, shift: number): Layout {
+function storedLayout(board: Board, { objective: [x, y], pieces }: VolkusLayout, shift: number): Layout {
   const objective = { x, y };
   const objectives = layoutObjectives(board, objective);
   const orbits: Orbit[] = [];
@@ -1289,7 +1259,7 @@ function trioLayout(board: Board, { objective: [x, y], pieces }: VolkusTrio, shi
     const { width, depth } = PIECES[kind];
     const turn = TURNS[quarter]!;
     const [hx, hy] = turn[0] !== 0 ? [width / 2, depth / 2] : [depth / 2, width / 2];
-    const slot: Slot = { kind, site: "own", frame: (frame + shift) % 3 };
+    const slot: Slot = { kind, site: "own", frame: (frame + shift) % board.players };
     const orbit = placeAt(board, slot, { cx, cy, hx, hy, ux: 1, uy: 0 }, turn, orbits, objectives);
     if (!orbit) throw new Error(`${PIECES[kind].name} no cabe en la distribución guardada`);
     orbits.push(orbit);
@@ -1297,55 +1267,51 @@ function trioLayout(board: Board, { objective: [x, y], pieces }: VolkusTrio, shi
   return { objective, orbits };
 }
 
-const hasWholeInches = (map: GeneratedMap): boolean =>
+const hasWholeInches = (map: MeasurableMap): boolean =>
   map.pieces.every((piece) => {
     const { along, across } = measurePiece(map, piece);
     return [along.value, across.value].every((value) => Number.isInteger(value) && value >= 0);
   });
 
 /**
- * Las once piezas de una caja apenas caben en el hexágono y buscar desde cero rara vez da un mapa parejo.
- * Se parte de una distribución ya comprobada y se mueven piezas mientras las medidas sigan parejas.
+ * Las parejas de Volkus no miden lo mismo, así que no hay reparto simétrico posible, y pocas distribuciones
+ * son parejas y además tapan toda línea entre zonas. Se parte de una ya comprobada y se mueven piezas
+ * mientras siga cumpliendo las dos cosas.
  */
-function varyVolkusTrio(input: GenerateMapInput, board: Board, rng: Rng): GeneratedMap {
+function generateVolkus(input: GenerateMapInput, rng: Rng): GeneratedMap {
+  const board = boardFor(input.players, false);
   const measure = (layout: Layout) => {
     const map = assemble(input, board, layout, 0);
     const sight = measureSight(map);
     return { layout, map, sight, flaws: layoutFlaws(board, layout, sight) };
   };
-  const first = randomInt(rng, 0, VOLKUS_TRIOS.length - 1);
-  const turn = randomInt(rng, 0, 2);
-  let trio!: VolkusTrio;
-  let current!: ReturnType<typeof measure>;
-  // No todas las guardadas siguen parejas al contar el 1" extra de las puertas.
-  for (let step = 0; step < VOLKUS_TRIOS.length; step += 1) {
-    trio = VOLKUS_TRIOS[(first + step) % VOLKUS_TRIOS.length]!;
-    current = measure(trioLayout(board, trio, turn));
-    if (evaluateMap(current.map, current.sight).worstSpread <= VOLKUS_FAIR) break;
-  }
-  const maxFlaws = current.flaws + TRIO_FLAW_MARGIN;
-  for (let i = 0, moves = 0; i < TRIO_ATTEMPTS && moves < TRIO_MOVES; i += 1) {
-    const slots = trio.pieces.map(([kind]): Slot => ({ kind, site: "own", frame: randomInt(rng, 0, 2) }));
+  const layouts = VOLKUS_LAYOUTS[input.players];
+  const sides = board.players === 4 ? 2 : board.players;
+  const stored = layouts[randomInt(rng, 0, layouts.length - 1)]!;
+  const shift = board.players === 4 ? 0 : randomInt(rng, 0, board.players - 1);
+  let current = measure(storedLayout(board, stored, shift));
+  const maxFlaws = current.flaws + VOLKUS_FLAW_MARGIN;
+  const maxSpread = Math.max(VOLKUS_GOAL, evaluateMap(current.map, current.sight).worstSpread);
+  const maxOpen = layoutOpenShare(board, current.layout, FINAL_SIGHT_STEP);
+  const hidesZones = (layout: Layout, step: number) => layoutOpenShare(board, layout, step, maxOpen === 0) <= maxOpen;
+  for (let i = 0, moves = 0; i < VOLKUS_ATTEMPTS && moves < VOLKUS_MOVES; i += 1) {
+    const slots = current.layout.orbits.map(({ slot }): Slot => ({ ...slot, frame: randomInt(rng, 0, sides - 1) }));
     const layout = mutateLayout(board, current.layout, slots, rng);
-    if (!layout) continue;
+    if (!layout || !hidesZones(layout, ZONE_SIGHT_STEP)) continue;
     const next = measure(layout);
-    const { sight, map, flaws } = next;
-    const isSound = flaws <= maxFlaws && sight.clearLineShare <= VOLKUS_CLEAR_LINES && hasWholeInches(map);
-    if (!isSound || sight.worstSpread > VOLKUS_FAIR) continue;
-    const isFair = evaluateMap(map, sight).worstSpread <= VOLKUS_FAIR;
-    if (!isFair) continue;
+    if (next.flaws > maxFlaws || next.sight.worstSpread > maxSpread || !hasWholeInches(next.map)) continue;
+    if (!(evaluateMap(next.map, next.sight).worstSpread <= maxSpread)) continue;
+    if (maxOpen === 0 && !hidesZones(layout, FINAL_SIGHT_STEP)) continue;
     current = next;
     moves += 1;
   }
-  const { map, sight, flaws } = current;
-  return { ...map, score: 100 - flaws - unevenness(evaluateMap(map, sight)) };
+  const { layout, map, sight, flaws } = current;
+  return finish(input, board, layout, 100 - flaws - unevenness(evaluateMap(map, sight)));
 }
 
 export function generateMap(input: GenerateMapInput): GeneratedMap {
   if (input.scenario === "volkus") {
-    const rng = createRng(`${GENERATOR_VERSION}:volkus:${input.players}:${input.seed}`);
-    const board = boardFor(input.players, rng() < 0.5);
-    return input.players === 3 ? varyVolkusTrio(input, board, rng) : searchVolkus(input, board, rng);
+    return generateVolkus(input, createRng(`${GENERATOR_VERSION}:volkus:${input.players}:${input.seed}`));
   }
   const rng = createRng(`${GENERATOR_VERSION}:${input.players}:${input.density}:${input.seed}`);
   const board = boardFor(input.players, rng() < 0.5);
@@ -1356,15 +1322,24 @@ export function generateMap(input: GenerateMapInput): GeneratedMap {
     if (found && (!best || found.score > best.score)) best = found;
     const limit = round < EARLY_ROUNDS ? GOOD_CLEAR_LINES : TOLERABLE_CLEAR_LINES;
     if (best && (best.clearLines <= limit || round >= MAX_ROUNDS)) {
-      return assemble(input, board, best.layout, best.score);
+      return finish(input, board, best.layout, best.score);
     }
     if (!best && round % ROUNDS_BEFORE_DROPPING === 0) slots = slots.slice(0, -1);
   }
 }
 
-function boardOf(map: GeneratedMap): Board {
+function boardOf(map: MeasurableMap): Board {
   return boardFor(map.players, map.variant === "long-edge");
 }
+
+/** `openLineShare` de un mapa terminado, con los puntos de tiro separados `step` pulgadas. */
+export const mapOpenShare = (map: GeneratedMap, step: number): number =>
+  zoneOpenShare(
+    boardOf(map),
+    map.pieces.flatMap(({ kind, sight }) => (PIECES[kind].weight === "heavy" ? sight : [])),
+    step,
+    false,
+  );
 
 export interface PlayerBalance {
   player: number;
@@ -1378,6 +1353,10 @@ export interface PlayerBalance {
   /** De 0 a 1: líneas rectas desde zonas rivales que llegan sin cruzar terreno pesado. */
   exposure: number;
   objectiveView: number;
+  /** De 0 a 1: líneas desde todos los pisos elevados que llegan a su zona. */
+  watchedZone: number;
+  /** Pulgadas hasta entrar por la puerta en los dos Stronghold más cercanos, de media. */
+  strongholdWalk: number;
   /** Pulgadas hasta poder trepar a la plataforma elevada más cercana. */
   vantageWalk: number;
   /** Pulgadas cuadradas a las que este jugador llega antes que nadie. */
@@ -1396,7 +1375,7 @@ export interface MapBalance {
   clearLineShare: number;
 }
 
-type SightMetric = "coverPieces" | "coverInches" | "exposure" | "objectiveView";
+type SightMetric = "coverPieces" | "coverInches" | "exposure" | "objectiveView" | "watchedZone";
 
 interface SightBalance {
   players: Array<Pick<PlayerBalance, SightMetric>>;
@@ -1409,26 +1388,47 @@ interface SightBalance {
 const BASE_CLEARANCE = 0.49;
 const COVER_RANGE = 6;
 
-interface Lattice {
+/** Puntos de la mesa vacía y sus vecinos: no cambian de un mapa a otro. -1 donde no hay vecino. */
+interface Grid {
   points: Point[];
-  links: number[][];
-  /** Nodos que caen en la zona de cada jugador. */
+  /** Seis vecinos a 1" por punto, en orden de giro. */
+  near: Int32Array;
+  /** Los seis siguientes, a dos pasos entre un vecino y el que le sigue. */
+  far: Int32Array;
+  /** Puntos que caen en la zona de cada jugador. */
   zoneNodes: number[][];
 }
 
-interface LatticeSite extends Point {
-  key: number;
-  zone: number;
+interface Lattice {
+  grid: Grid;
+  isOpen: Uint8Array;
+  /** Pulgadas extra de cada paso, por punto: seis cercanos y seis lejanos. */
+  toll: Uint8Array;
 }
 
-const latticeSites = new Map<BoardVariant, LatticeSite[]>();
-const latticeKey = (twiceX: number, row: number) => (row + 64) * 256 + twiceX + 128;
+const NEAR_STEPS: ReadonlyArray<readonly [number, number]> = [
+  [2, 0],
+  [1, 1],
+  [-1, 1],
+  [-2, 0],
+  [-1, -1],
+  [1, -1],
+];
+const FAR_LENGTH = 2 * SIN_60;
 
-/** Los puntos de la mesa vacía no cambian de un mapa a otro. */
-function sitesOf(board: Board): LatticeSite[] {
-  const known = latticeSites.get(board.variant);
+const knownGrids = new Map<BoardVariant, Grid>();
+
+/**
+ * Red triangular centrada en la mesa: es igual a sí misma al girarla 120° o reflejarla, así que la
+ * medición no favorece a nadie por la orientación de la cuadrícula.
+ */
+function gridOf(board: Board): Grid {
+  const known = knownGrids.get(board.variant);
   if (known) return known;
-  const sites: LatticeSite[] = [];
+  const points: Point[] = [];
+  const cells: Array<readonly [twiceX: number, row: number]> = [];
+  const index = new Map<string, number>();
+  const zoneNodes: number[][] = Array.from({ length: board.players }, () => []);
   const rows = Math.ceil(board.height / 2 / SIN_60);
   const columns = Math.ceil(board.width / 2) + 1;
   for (let row = -rows; row <= rows; row += 1) {
@@ -1437,21 +1437,32 @@ function sitesOf(board: Board): LatticeSite[] {
       const x = twiceX / 2;
       const y = row * SIN_60;
       if (insideMargin(board, x, y) < BASE_CLEARANCE) continue;
-      let zone = -1;
-      for (let k = 0; k < board.players; k += 1) if (pointZoneDistance(board, k, x, y) < 1e-6) zone = k;
-      sites.push({ x, y, key: latticeKey(twiceX, row), zone });
+      zoneNodes.forEach((nodes, player) => {
+        if (pointZoneDistance(board, player, x, y) < 1e-6) nodes.push(points.length);
+      });
+      index.set(`${twiceX}:${row}`, points.length);
+      points.push({ x, y });
+      cells.push([twiceX, row]);
     }
   }
-  latticeSites.set(board.variant, sites);
-  return sites;
+  const at = (twiceX: number, row: number) => index.get(`${twiceX}:${row}`) ?? -1;
+  const near = Int32Array.from(cells.flatMap(([x, row]) => NEAR_STEPS.map(([dx, dy]) => at(x + dx, row + dy))));
+  const far = Int32Array.from(
+    cells.flatMap(([x, row]) =>
+      NEAR_STEPS.map(([dx, dy], i) => {
+        const [ex, ey] = NEAR_STEPS[(i + 1) % 6]!;
+        return at(x + dx + ex, row + dy + ey);
+      }),
+    ),
+  );
+  const grid = { points, near, far, zoneNodes };
+  knownGrids.set(board.variant, grid);
+  return grid;
 }
 
-/**
- * Red triangular centrada en la mesa: es igual a sí misma al girarla 120° o reflejarla, así que la
- * medición no favorece a nadie por la orientación de la cuadrícula.
- */
 /** Cruzar una puerta de Volkus cuesta 1" de movimiento extra. */
 const DOOR_COST = 1;
+const LONGEST_LINK = 2;
 
 function crossesDoor(a: Point, b: Point, door: Box): boolean {
   const local = ({ x, y }: Point) => {
@@ -1466,63 +1477,56 @@ function crossesDoor(a: Point, b: Point, door: Box): boolean {
   return Math.abs(from.side + (to.side - from.side) * t) <= Math.max(door.hx, door.hy);
 }
 
+const isWithin = ({ x, y }: Point, box: Box, reach: number): boolean => {
+  const dx = x - box.cx;
+  const dy = y - box.cy;
+  const far = box.hx + box.hy + reach;
+  return dx * dx + dy * dy < far * far && pointBoxDistance(x, y, box) < reach;
+};
+
 function walkLattice(board: Board, solids: Box[], doors: Box[]): Lattice {
-  const points: Point[] = [];
-  const index = new Map<number, number>();
-  const zoneNodes: number[][] = Array.from({ length: board.players }, () => []);
-  for (const site of sitesOf(board)) {
-    if (solids.some((box) => pointBoxDistance(site.x, site.y, box) < BASE_CLEARANCE)) continue;
-    index.set(site.key, points.length);
-    zoneNodes[site.zone]?.push(points.length);
-    points.push(site);
-  }
-  const links: number[][] = points.map(() => []);
-  const ring: ReadonlyArray<readonly [number, number]> = [
-    [2, 0],
-    [1, 1],
-    [-1, 1],
-    [-2, 0],
-    [-1, -1],
-    [1, -1],
-  ];
-  for (const [id, node] of index) {
-    const row = Math.floor(id / 256) - 64;
-    const twiceX = (id % 256) - 128;
-    const near = ring.map(([dx, dy]) => index.get(latticeKey(twiceX + dx, row + dy)));
-    const list = links[node]!;
-    const link = (target: number, length: number) => {
-      const crossed = doors.some((door) => crossesDoor(points[node]!, points[target]!, door));
-      list.push(target, crossed ? length + DOOR_COST : length);
-    };
-    near.forEach((neighbour, i) => {
-      if (neighbour === undefined) return;
-      link(neighbour, 1);
-      const next = near[(i + 1) % 6];
-      const a = ring[i]!;
-      const b = ring[(i + 1) % 6]!;
-      const far = index.get(latticeKey(twiceX + a[0] + b[0], row + a[1] + b[1]));
-      if (next !== undefined && far !== undefined) link(far, 2 * SIN_60);
+  const grid = gridOf(board);
+  const { points, near, far } = grid;
+  const isOpen = Uint8Array.from(points, (p) => (solids.some((box) => isWithin(p, box, BASE_CLEARANCE)) ? 0 : 1));
+  const toll = new Uint8Array(points.length * 12);
+  for (const door of doors) {
+    points.forEach((p, node) => {
+      if (!isWithin(p, door, LONGEST_LINK)) return;
+      for (let i = 0; i < 6; i += 1) {
+        const a = points[near[node * 6 + i]!];
+        const b = points[far[node * 6 + i]!];
+        if (a && crossesDoor(p, a, door)) toll[node * 12 + i] = DOOR_COST;
+        if (b && crossesDoor(p, b, door)) toll[node * 12 + 6 + i] = DOOR_COST;
+      }
     });
   }
-  return { points, links, zoneNodes };
+  return { grid, isOpen, toll };
 }
 
-function walkFrom(lattice: Lattice, sources: number[]): Float64Array {
-  const distance = new Float64Array(lattice.points.length).fill(Infinity);
-  let frontier = sources.map((node) => ({ node, cost: 0 }));
-  for (const source of sources) distance[source] = 0;
+function walkFrom({ grid: { near, far }, isOpen, toll }: Lattice, sources: number[]): Float64Array {
+  const distance = new Float64Array(isOpen.length).fill(Infinity);
+  const isQueued = new Uint8Array(isOpen.length);
+  let frontier = sources.filter((node) => isOpen[node]);
+  for (const source of frontier) distance[source] = 0;
   while (frontier.length > 0) {
-    const next: Array<{ node: number; cost: number }> = [];
-    for (const { node, cost } of frontier) {
-      if (cost > distance[node]!) continue;
-      const list = lattice.links[node]!;
-      for (let i = 0; i < list.length; i += 2) {
-        const target = list[i]!;
-        const total = cost + list[i + 1]!;
-        if (total < distance[target]! - 1e-9) {
-          distance[target] = total;
-          next.push({ node: target, cost: total });
-        }
+    const next: number[] = [];
+    const reach = (node: number, total: number) => {
+      if (total >= distance[node]! - 1e-9) return;
+      distance[node] = total;
+      if (isQueued[node]) return;
+      isQueued[node] = 1;
+      next.push(node);
+    };
+    for (const node of frontier) {
+      isQueued[node] = 0;
+      const cost = distance[node]!;
+      for (let i = 0; i < 6; i += 1) {
+        const a = near[node * 6 + i]!;
+        if (a < 0 || !isOpen[a]) continue;
+        reach(a, cost + 1 + toll[node * 12 + i]!);
+        const b = near[node * 6 + ((i + 1) % 6)]!;
+        const c = far[node * 6 + i]!;
+        if (b >= 0 && c >= 0 && isOpen[b] && isOpen[c]) reach(c, cost + FAR_LENGTH + toll[node * 12 + 6 + i]!);
       }
     }
     frontier = next;
@@ -1557,38 +1561,39 @@ function spreadOf<T>(players: T[], metric: keyof T & BalanceMetric): number {
   const max = Math.max(...values);
   const min = Math.min(...values);
   if (max - min < 1e-9) return 0;
-  const isShare = metric === "exposure" || metric === "objectiveView";
+  const isShare = metric === "exposure" || metric === "objectiveView" || metric === "watchedZone";
   if (isShare) return max - min;
-  return (max - min) / (metric === "vantageWalk" ? Math.max(max, ONE_MOVE) : max);
+  return (max - min) / (metric === "vantageWalk" || metric === "strongholdWalk" ? Math.max(max, ONE_MOVE) : max);
 }
 
 const sumOf = (values: number[]): number => values.reduce((sum, value) => sum + value, 0);
 
 /** La parte que no camina: cobertura y líneas de tiro. */
-function measureSight(map: GeneratedMap): SightBalance {
+function measureSight(map: MeasurableMap): SightBalance {
   const board = boardOf(map);
-  const isBlocked = lineBlocker(
-    map.pieces
-      .filter((piece) => PIECES[piece.kind].weight === "heavy")
-      .flatMap((piece) => [...piece.walls, ...piece.doors]),
+  const sight = map.pieces.flatMap((piece) =>
+    PIECES[piece.kind].weight === "heavy" ? piece.sight.filter(({ top }) => top > EYE_HEIGHT) : [],
   );
-  const samples = SYMMETRY[map.players].map((t) => zoneSamples(board, 2.2).map((p) => apply(t, p)));
-  let clearLines = 0;
-  let totalLines = 0;
-  const players = samples.map((own, player) => {
-    let clear = 0;
-    let lines = 0;
-    samples.forEach((rival, other) => {
-      if (other === player) return;
-      for (const from of rival) {
-        for (const to of own) {
-          lines += 1;
-          if (!isBlocked(from, to)) clear += 1;
+  const isBlocked = sightBlocker(sight.filter(isGroundCover));
+  const isHidden = sightBlocker(sight);
+  const levels = map.pieces.flatMap((piece) => piece.levels);
+  const samples = SYMMETRY[map.players].map((t) =>
+    zoneSamples(board, 2.2).map((p): Eye => ({ ...apply(t, p), z: EYE_HEIGHT })),
+  );
+  const clear = samples.map(() => 0);
+  samples.forEach((own, player) => {
+    for (let other = player + 1; other < samples.length; other += 1) {
+      for (const from of own) {
+        for (const to of samples[other]!) {
+          if (isBlocked(from, to)) continue;
+          clear[player]! += 1;
+          clear[other]! += 1;
         }
       }
-    });
-    clearLines += clear;
-    totalLines += lines;
+    }
+  });
+  const linesPerPlayer = samples[0]!.length ** 2 * (samples.length - 1);
+  const players = samples.map((own, player) => {
     let seen = 0;
     for (const from of own) {
       for (const objective of map.objectives) if (!isBlocked(from, objective)) seen += 1;
@@ -1597,8 +1602,9 @@ function measureSight(map: GeneratedMap): SightBalance {
     return {
       coverPieces: cover.filter((inches) => inches > 0).length,
       coverInches: cover.reduce((sum, inches) => sum + inches, 0),
-      exposure: clear / lines,
+      exposure: clear[player]! / linesPerPlayer,
       objectiveView: seen / (own.length * map.objectives.length),
+      watchedZone: watchedShare(own, levels, isHidden),
     };
   });
   const spreads = [
@@ -1606,51 +1612,39 @@ function measureSight(map: GeneratedMap): SightBalance {
     spreadOf(players, "coverInches"),
     spreadOf(players, "exposure"),
     spreadOf(players, "objectiveView"),
+    spreadOf(players, "watchedZone"),
   ];
   return {
     players,
     worstSpread: Math.max(...spreads),
     totalSpread: sumOf(spreads),
-    clearLineShare: clearLines / totalLines,
+    clearLineShare: sumOf(clear) / (linesPerPlayer * samples.length),
   };
-}
-
-function distanceToPolygon(p: Point, polygon: Point[]): number {
-  let isInside = false;
-  let best = Infinity;
-  polygon.forEach((a, i) => {
-    const b = polygon[(i + 1) % polygon.length]!;
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    if (a.y > p.y !== b.y > p.y && p.x < a.x + (dx * (p.y - a.y)) / dy) isInside = !isInside;
-    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
-    const ex = p.x - a.x - t * dx;
-    const ey = p.y - a.y - t * dy;
-    best = Math.min(best, Math.sqrt(ex * ex + ey * ey));
-  });
-  return isInside ? 0 : best;
 }
 
 /** Un operativo trepa a lo que tiene a 1" en horizontal. */
 const CLIMB_REACH = 1;
 
+/** Del borde de la huella hacia adentro: lo que ya queda detrás del muro y de la puerta. */
+const ROOM_MARGIN = 0.7;
+
 const solidsOf = (piece: MapPiece): Box[] =>
   isVolkusKind(piece.kind) ? [...piece.walls, ...piece.doors] : [piece.footprint];
 
 /** Mide a cada jugador por su cuenta, a partir de la geometría final y sin suponer simetría. */
-export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSight(map)): MapBalance {
+export function evaluateMap(map: MeasurableMap, sight: SightBalance = measureSight(map)): MapBalance {
   const board = boardOf(map);
   const lattice = walkLattice(
     board,
     map.pieces.flatMap((piece) => piece.walls),
     map.pieces.flatMap((piece) => piece.doors),
   );
-  const { zoneNodes } = lattice;
+  const { points, zoneNodes } = lattice.grid;
   const walks = zoneNodes.map((nodes) => walkFrom(lattice, nodes));
 
   const walkTo = (player: number, target: Point): number => {
     let best = Infinity;
-    lattice.points.forEach((p, node) => {
+    points.forEach((p, node) => {
       const dx = p.x - target.x;
       const dy = p.y - target.y;
       const offset = Math.sqrt(dx * dx + dy * dy);
@@ -1659,11 +1653,24 @@ export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSigh
     return best;
   };
 
+  const rooms = map.pieces.filter((piece) => isVolkusKind(piece.kind) && PIECES[piece.kind].shape === "room");
+  const interiors = rooms.map(({ footprint }) => {
+    const inside = { ...footprint, hx: footprint.hx - ROOM_MARGIN, hy: footprint.hy - ROOM_MARGIN };
+    return points.flatMap((p, node) => (pointBoxDistance(p.x, p.y, inside) === 0 ? [node] : []));
+  });
+  const strongholdWalk = (player: number): number => {
+    const walksIn = interiors
+      .map((nodes) => nodes.reduce((best, node) => Math.min(best, walks[player]![node]!), Infinity))
+      .sort((a, b) => a - b)
+      .slice(0, 2);
+    return walksIn.length === 0 ? 0 : sumOf(walksIn) / walksIn.length;
+  };
+
   const raised = map.pieces.filter((piece) => piece.floor);
-  const climbable = lattice.points.flatMap((p, node) =>
+  const climbable = points.flatMap((p, node) =>
     raised.some(
       ({ floor, footprint }) =>
-        pointBoxDistance(p.x, p.y, footprint) <= CLIMB_REACH + BASE_CLEARANCE &&
+        isWithin(p, footprint, CLIMB_REACH + BASE_CLEARANCE + 1e-9) &&
         distanceToPolygon(p, floor!) <= CLIMB_REACH + BASE_CLEARANCE,
     )
       ? [node]
@@ -1672,7 +1679,7 @@ export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSigh
 
   const nodeArea = SIN_60;
   const territory = map.zones.map(() => 0);
-  lattice.points.forEach((_, node) => {
+  points.forEach((_, node) => {
     let nearest = Infinity;
     for (const walk of walks) nearest = Math.min(nearest, walk[node]!);
     if (nearest === Infinity) return;
@@ -1698,6 +1705,7 @@ export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSigh
       centerObjective: reach[0]!,
       objectiveTotal: reach.reduce((sum, value) => sum + value, 0),
       rivalGap,
+      strongholdWalk: strongholdWalk(player),
       vantageWalk: climbable.reduce((best, node) => Math.min(best, walks[player]![node]!), Infinity),
       territory: territory[player]!,
       firstMove,
@@ -1713,6 +1721,8 @@ export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSigh
     coverInches: spreadOf(players, "coverInches"),
     exposure: spreadOf(players, "exposure"),
     objectiveView: spreadOf(players, "objectiveView"),
+    watchedZone: spreadOf(players, "watchedZone"),
+    strongholdWalk: spreadOf(players, "strongholdWalk"),
     vantageWalk: spreadOf(players, "vantageWalk"),
     territory: spreadOf(players, "territory"),
     firstMove: spreadOf(players, "firstMove"),
@@ -1725,7 +1735,9 @@ export function evaluateMap(map: GeneratedMap, sight: SightBalance = measureSigh
     }
     for (const other of map.pieces.slice(i + 1)) {
       for (const a of solidsOf(piece)) {
-        for (const b of solidsOf(other)) narrowestPassage = Math.min(narrowestPassage, boxDistance(a, b));
+        for (const b of solidsOf(other)) {
+          if (tooClose(a, b, narrowestPassage)) narrowestPassage = boxDistance(a, b);
+        }
       }
     }
   });
@@ -1789,7 +1801,7 @@ export function pieceAbove(map: GeneratedMap, piece: MapPiece): MapPiece | null 
 }
 
 /** Las dos medidas que bastan para colocar la pieza. */
-export function measurePiece(map: GeneratedMap, piece: MapPiece): Placement {
+export function measurePiece(map: MeasurableMap, piece: MapPiece): Placement {
   const bounds = boundsInFrame(piece.outline, ownerFrame(map.players, piece.frame));
   const halfW = map.width / 2;
   const halfH = map.height / 2;

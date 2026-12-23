@@ -1,4 +1,5 @@
 import { parseWeaponRules } from "../lib/kt24Rules";
+import type { SkillAtArmsId } from "../lib/skillAtArms";
 import type { OperativeState, WeaponProfile } from "../types/game";
 
 export type CombatRole = "attack" | "defend" | "any";
@@ -15,6 +16,8 @@ export interface CombatRule {
   role: CombatRole;
   /** Sin tipo, vale para disparar y para combatir. */
   kind?: CombatKind;
+  /** Habilidad con armas que debe estar elegida esta ronda. */
+  skill?: SkillAtArmsId;
   text: string;
 }
 
@@ -122,8 +125,9 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "inquisitorial-agents", needs: "inquisitorial-hexorcist", role: "any", text: 'Un enemigo visible a 6" o menos de tu Hexorcista no puede repetir dados.' },
 
   { factionId: "kasrkin", role: "attack", kind: "shoot", text: "Si no se mueve, puede disparar 2 veces con pistola bólter o arma láser de alta potencia." },
-  { factionId: "kasrkin", role: "any", kind: "fight", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
-  { factionId: "kasrkin", role: "defend", kind: "shoot", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
+  { factionId: "kasrkin", skill: "for-cadia", role: "attack", kind: "fight", text: "Su primer golpe hace 1 de daño más." },
+  { factionId: "kasrkin", skill: "ice-in-your-veins", role: "any", kind: "fight", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
+  { factionId: "kasrkin", skill: "ice-in-your-veins", role: "defend", kind: "shoot", text: "El primer dado que le haga 3 o más de daño Normal hace 1 menos." },
   { factionId: "kasrkin", onlyFor: ["francotirador-kasrkin"], role: "defend", kind: "shoot", text: NO_SATURATE },
   { factionId: "kasrkin", needs: "medico-combate-kasrkin", othersOnly: true, role: "defend", text: medic("1 herida") },
 
@@ -253,6 +257,7 @@ export function combatRulesFor({
   role,
   kind,
   standing,
+  skill = null,
 }: {
   factionId: string;
   templateId: string;
@@ -260,12 +265,14 @@ export function combatRulesFor({
   kind: CombatKind;
   /** Agentes del mismo equipo que siguen en pie. */
   standing: readonly string[];
+  skill?: SkillAtArmsId | null;
 }): string[] {
   const texts = COMBAT_RULES.filter(
     (rule) =>
       rule.factionId === factionId &&
       (rule.role === "any" || rule.role === role) &&
       (!rule.kind || rule.kind === kind) &&
+      (!rule.skill || rule.skill === skill) &&
       (!rule.onlyFor || rule.onlyFor.includes(templateId)) &&
       (!rule.needs || standing.includes(rule.needs)) &&
       !(rule.othersOnly && rule.needs === templateId),

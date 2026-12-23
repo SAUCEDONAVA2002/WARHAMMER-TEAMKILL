@@ -743,6 +743,8 @@ const COMMANDS: Record<string, Command> = {
       "op-03": { head: ["calva"], right: "dos:maza" },
       "op-04": { right: "rifle:lanzallamas", colors: { glow: "#ffa53a" } },
       "op-05": { right: "baston:baculo_psi", left: "abierta:llama", colors: { glow: "#5fd8d0" } },
+      bombardier: { right: "alto:granada", left: "guardia:rifle" },
+      warrior: { right: "rifle:bolter" },
     },
   },
   novitiates: {
@@ -973,8 +975,18 @@ export function portraitKey(portraitUrl: string): { command: string; photo: stri
   return match ? { command: match[1] ?? match[2], photo: match[3] } : null;
 }
 
+/** Operativos sin foto: el comando no se puede deducir de la ruta del retrato. */
+const WITHOUT_PORTRAIT: Record<string, { command: string; photo: string }> = {
+  bombardier: { command: "plague-marines", photo: "bombardier" },
+  warrior: { command: "plague-marines", photo: "warrior" },
+};
+
+export function miniatureKey(operative: OperativeTemplate): { command: string; photo: string } | null {
+  return portraitKey(operative.portraitUrl) ?? WITHOUT_PORTRAIT[operative.id] ?? null;
+}
+
 function resolveLook(operative: OperativeTemplate): Look {
-  const key = portraitKey(operative.portraitUrl);
+  const key = miniatureKey(operative);
   const command = key ? COMMANDS[key.command] : undefined;
   if (!key || !command) {
     return { ...DEFAULT_LOOK, ...handsFromWeapons(operative), ...gearFromRole(operative) };

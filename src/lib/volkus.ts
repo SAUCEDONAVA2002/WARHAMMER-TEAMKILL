@@ -15,12 +15,19 @@ export type VolkusKind =
 
 type Rect = readonly [x0: number, y0: number, x1: number, y1: number];
 
+/** Vantage, insignificante y expuesto: no tapa la línea de tiro ni estorba el paso. */
+export interface FireStep {
+  letter: "L" | "M" | "N";
+  rect: Rect;
+}
+
 /** Planta de una pieza en pulgadas, con el origen en una esquina de su huella y sin girar. */
 export interface VolkusPlan {
   walls: readonly Rect[];
   doors: readonly Rect[];
   outline: readonly Point[];
   floor: readonly Point[] | null;
+  fireSteps?: readonly FireStep[];
 }
 
 const points = (...pairs: ReadonlyArray<readonly [number, number]>): Point[] => pairs.map(([x, y]) => ({ x, y }));
@@ -64,7 +71,10 @@ const block = (kind: VolkusKind): VolkusPlan => {
   return { walls: [[0, 0, width, depth]], doors: [], outline: rectangle(width, depth), floor: null };
 };
 
-/** El primer punto del contorno es siempre el ángulo de la L. */
+/**
+ * El primer punto del contorno es siempre el ángulo de la L. Sitio y tamaño de los escalones de tiro
+ * están medidos sobre el mapa oficial (Volkus Compound); Games Workshop no publica sus medidas.
+ */
 const PLANS: Record<VolkusKind, VolkusPlan> = {
   strongholdA: {
     walls: [
@@ -77,6 +87,7 @@ const PLANS: Record<VolkusKind, VolkusPlan> = {
     doors: [[8 - WALL, 3.9, 8, 5.7]],
     outline: rectangle(8, 6),
     floor: points([8, 6], [8, 0], [5.5, 0], [5.5, 1.2], [4.6, 2], [4.6, 3.2], [3.6, 4.2], [3, 4.2], [2.5, 4.7], [2.5, 6]),
+    fireSteps: [{ letter: "M", rect: [0.35, 3.15, 1.85, 5.65] }],
   },
   strongholdB: {
     walls: [
@@ -89,6 +100,10 @@ const PLANS: Record<VolkusKind, VolkusPlan> = {
     doors: [[3.75, 8 - WALL, 5.65, 8]],
     outline: rectangle(8, 8),
     floor: points([0, 8], [0, 4.2], [1.9, 4.2], [4, 5.3], [4.8, 5.3], [6, 4.2], [8, 4.2], [8, 8]),
+    fireSteps: [
+      { letter: "L", rect: [0.35, 0.35, 2.35, 3.85] },
+      { letter: "N", rect: [6.5, 0.35, 7.75, 2.85] },
+    ],
   },
   largeRuinC: {
     walls: [

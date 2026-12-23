@@ -417,15 +417,18 @@ const TERRAIN_PIECES: Array<{ letter: string; name: string }> = [
   { letter: "I", name: "Escombro ligero" },
   { letter: "J", name: "Escombro ligero" },
   { letter: "K", name: "Escombro ligero" },
-  { letter: "L", name: "Plataforma" },
-  { letter: "M", name: "Plataforma pequeña" },
-  { letter: "N", name: "Cajas" },
+  { letter: "L", name: "Escalón de tiro" },
+  { letter: "M", name: "Escalón de tiro" },
+  { letter: "N", name: "Escalón de tiro" },
 ];
 
 function TerrainPiecesGallery() {
   return (
     <section aria-label="Piezas de terreno" className="mt-4">
       <h3 className="font-sheet mb-2 text-lg font-bold uppercase leading-tight">Piezas</h3>
+      <p className="mb-2 text-sm leading-snug text-[var(--dim)]">
+        Línea blanca gruesa: puerta. Línea delgada: pieza que queda bajo terreno elevado (Vantage).
+      </p>
       <ul className="grid grid-cols-3 gap-2 min-[390px]:grid-cols-4 md:grid-cols-7">
         {TERRAIN_PIECES.map((piece) => (
           <li key={piece.letter} className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">

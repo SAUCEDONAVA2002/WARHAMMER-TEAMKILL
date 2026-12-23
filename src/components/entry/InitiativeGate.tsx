@@ -67,6 +67,7 @@ export function InitiativeGate({
     const name = snapshot.players.find((p) => p.id === starterId)?.displayName ?? "Jugador";
     void run("choosing", async () => {
       await backend.updateRoom(code, { actorPlayerId: currentPlayerId, activePlayerId: starterId });
+      await backend.grantRoundCp(code, currentPlayerId, starterId);
       return backend.logAction(code, {
         playerId: currentPlayerId,
         kind: "initiative",

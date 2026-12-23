@@ -661,6 +661,8 @@ export interface CoreActionEntry {
   category: "movimiento" | "combate" | "mision" | "especial";
   summary: string;
   restrictions: string[];
+  /** Acciones que no caben en la misma activación. */
+  notWith?: readonly string[];
 }
 
 export const CORE_ACTIONS: CoreActionEntry[] = [
@@ -675,6 +677,7 @@ export const CORE_ACTIONS: CoreActionEntry[] = [
       "No puede usarse si está en la zona de control de un enemigo.",
       "No puede combinarse en la misma activación con Cargar o Retroceder.",
     ],
+    notWith: ["charge", "fall-back"],
   },
   {
     id: "dash",
@@ -687,6 +690,7 @@ export const CORE_ACTIONS: CoreActionEntry[] = [
       "No puede usarse si está en la zona de control de un enemigo.",
       "No puede combinarse en la misma activación con Cargar.",
     ],
+    notWith: ["charge"],
   },
   {
     id: "fall-back",
@@ -699,6 +703,7 @@ export const CORE_ACTIONS: CoreActionEntry[] = [
       "Solo disponible si hay al menos un enemigo en su zona de control.",
       "No puede combinarse con Reposicionar o Cargar en la misma activación.",
     ],
+    notWith: ["reposition", "charge"],
   },
   {
     id: "charge",
@@ -711,6 +716,7 @@ export const CORE_ACTIONS: CoreActionEntry[] = [
       "Prohibido con orden de Ocultarse o si ya está en zona de control enemiga.",
       "No puede combinarse con Reposicionar, Correr o Retroceder.",
     ],
+    notWith: ["reposition", "dash", "fall-back"],
   },
   {
     id: "shoot",

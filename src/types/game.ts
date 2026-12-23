@@ -20,6 +20,8 @@ export interface OperativeRule {
   name: string;
   description: string;
   apCost?: number; // 0, 1, 2
+  /** Veces por activación si es una acción. Sin él, una. */
+  perActivation?: number;
 }
 
 export interface OperativeTemplate {
@@ -288,6 +290,10 @@ export interface RoomSnapshot {
   physicalDice?: boolean;
   gameMode?: import("../lib/gameModes").GameModeId;
   objectives?: import("../lib/gameModes").ObjectiveState[];
+  /** Habilidad con armas elegida esta ronda, por jugador. */
+  skillsAtArms?: Record<string, import("../lib/skillAtArms").SkillAtArmsId>;
+  /** Acciones hechas esta ronda y las que tienen límite por partida. */
+  actionUses?: import("../lib/operativeActions").ActionUse[];
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

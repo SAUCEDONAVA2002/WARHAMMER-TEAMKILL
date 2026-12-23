@@ -203,8 +203,17 @@ export function Scorebug({
     </span>
   );
 
+  const strategy = room.phase === "strategy";
   const turnTitle = finished
     ? "Partida terminada"
+    : board.initiativePending
+      ? "Falta la iniciativa"
+    : strategy
+      ? isMyTurn
+        ? board.canChooseSkill ? "Elige habilidad" : "Tus ardides"
+        : active
+          ? `Ardides: ${active.displayName}`
+          : "Turno sin asignar"
     : allActivated
       ? "Todos jugaron"
       : isMyTurn
@@ -220,12 +229,12 @@ export function Scorebug({
       ? `${myHealth.pending} por jugar`
       : "";
 
-  const pill = !canEdit
+  const pill = !canEdit || board.initiativePending
     ? null
     : allActivated || (isMyTurn && activePlayers.length < 2 && room.phase === "firefight")
       ? { label: room.round >= LAST_ROUND ? "Finalizar" : `Cerrar R${room.round}`, run: onEndRound }
-      : isMyTurn && room.phase === "strategy"
-        ? { label: "A tiroteo", run: () => board.setPhase("firefight") }
+      : isMyTurn && strategy
+        ? { label: "Pasar", run: () => void board.passStrategy() }
         : isMyTurn
           ? { label: "Terminar", run: board.passTurn }
           : null;

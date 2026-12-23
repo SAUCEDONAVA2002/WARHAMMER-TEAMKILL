@@ -17970,7 +17970,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
   },
   "tempestus-aquilons": {
     "slug": "tempestus-aquilons",
-    "teamSize": 10,
+    "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
@@ -18332,7 +18332,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
   },
   "vespid-stingwings": {
     "slug": "vespid-stingwings",
-    "teamSize": 10,
+    "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {

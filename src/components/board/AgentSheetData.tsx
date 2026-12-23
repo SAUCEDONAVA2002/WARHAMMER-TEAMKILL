@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
-import { CORE_ACTIONS, lookupWeaponRule } from "../../data/glossary";
+import { lookupWeaponRule } from "../../data/glossary";
 import { getEffectiveStats } from "../../lib/kt24Rules";
 import type {
   FactionData,
@@ -95,6 +95,7 @@ function ActionPoints({
 }) {
   const stats = getEffectiveStats(template, op);
   const left = Math.max(0, stats.apl - op.apSpent);
+  const last = board.lastActionOf(op);
   return (
     <Section title="Acciones">
       <div className="mb-2 flex items-center justify-between gap-3">
@@ -126,20 +127,37 @@ function ActionPoints({
         ) : null}
       </div>
       {editable ? (
-        <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-3">
-          {CORE_ACTIONS.map((action) => (
+        <>
+          <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-3">
+            {board.actionsOf(op).map(({ action, cost, blocked }) => (
+              <button
+                key={action.id}
+                type="button"
+                disabled={stats.incapacitated || board.busy || blocked !== null || cost > left}
+                onClick={() => void board.spendAction(op, action)}
+                className={`hud-cut-sm hud-press font-sheet flex min-h-[52px] items-center justify-between gap-2 bg-[var(--surface)] px-3 py-1.5 text-left text-[17px] font-bold leading-tight ${
+                  blocked ? "text-[var(--dim)]" : "disabled:opacity-40"
+                }`}
+              >
+                <span className="min-w-0">
+                  {action.name}
+                  {blocked ? <span className="block text-sm font-semibold">{blocked}</span> : null}
+                </span>
+                <span className={`shrink-0 text-[15px] tabular-nums ${blocked ? "" : "text-[var(--amber)]"}`}>{cost} PA</span>
+              </button>
+            ))}
+          </div>
+          {last ? (
             <button
-              key={action.id}
               type="button"
-              disabled={stats.incapacitated || board.busy || action.apCost > left}
-              onClick={() => void board.spendAction(op, action.name, action.apCost)}
-              className="hud-cut-sm hud-press font-sheet flex min-h-[52px] items-center justify-between gap-2 bg-[var(--surface)] px-3 py-1.5 text-left text-[17px] font-bold leading-tight disabled:opacity-40"
+              disabled={board.busy}
+              onClick={() => void board.correctAction(op, last)}
+              className="mt-1 min-h-11 text-left text-[15px] font-bold text-[var(--accent-text)] underline underline-offset-4 disabled:opacity-40"
             >
-              <span className="min-w-0">{action.name}</span>
-              <span className="shrink-0 text-[15px] tabular-nums text-[var(--amber)]">{action.apCost} PA</span>
+              Corregir: quitar {last.name}
             </button>
-          ))}
-        </div>
+          ) : null}
+        </>
       ) : null}
     </Section>
   );

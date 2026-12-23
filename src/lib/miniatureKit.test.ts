@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { FACTIONS } from "../data/factions";
-import { getMiniatureKit, modelUrl, PAINT_SLOTS, portraitKey } from "./miniatureKit";
+import { getMiniatureKit, modelUrl, PAINT_SLOTS, miniatureKey } from "./miniatureKit";
 
 interface GltfNode {
   name: string;
@@ -46,10 +46,10 @@ const roster = FACTIONS.flatMap((faction) =>
 );
 
 describe("kit de miniaturas", () => {
-  test("los 47 comandos están cubiertos por la ruta de su retrato", () => {
+  test("los 47 comandos están cubiertos por su retrato o por su id", () => {
     assert.equal(FACTIONS.length, 47);
     for (const { faction, operative, label } of roster) {
-      assert.equal(portraitKey(operative.portraitUrl)?.command, faction.id, label);
+      assert.equal(miniatureKey(operative)?.command, faction.id, label);
     }
   });
 

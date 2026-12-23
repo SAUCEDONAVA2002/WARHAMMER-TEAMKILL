@@ -48,6 +48,8 @@ import {
   type TypedDamage,
 } from "./combatStages";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
+import { actionUses } from "./operativeActions";
+import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
 import { captureVpAlreadyScored, deriveGameMode, deriveObjectives, isCaptureScored, scoreCapture } from "./gameModes";
 
@@ -142,6 +144,7 @@ export interface LogActionInput {
   kind?: ActionLogEntry["kind"];
   summary: string;
   payload?: Record<string, unknown>;
+  /** PA que gasta el agente. En negativo, los devuelve. */
   apCost?: number;
 }
 
@@ -537,6 +540,13 @@ type KillTeamDatabase = {
           p_actor_player_id: string;
         };
         Returns: { round: number };
+      };
+      grant_round_cp: {
+        Args: {
+          p_room_id: string;
+          p_starter_player_id: string;
+        };
+        Returns: { granted: boolean };
       };
       resolve_combat_roll_tx: {
         Args: {
@@ -988,6 +998,8 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     mapRes,
     diceRes,
     modeRes,
+    skillsRes,
+    usesRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1054,6 +1066,22 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .or("payload->gameMode.not.is.null,payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null")
       .order("created_at", { ascending: false })
       .limit(120),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomRow.id)
+      .or("payload->skillAtArms.not.is.null,payload->skipVs.not.is.null")
+      .order("created_at", { ascending: false })
+      .limit(20),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomRow.id)
+      .or(
+        `payload->skipVs.not.is.null,payload->opActionUndo.not.is.null,payload->opActionBattle.not.is.null,and(round.eq.${roomRow.round},payload->opAction.not.is.null)`,
+      )
+      .order("created_at", { ascending: false })
+      .limit(400),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1077,6 +1105,8 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (rulesRes.error) throw mapSupabaseError(rulesRes.error);
   if (mapRes.error) throw mapSupabaseError(mapRes.error);
   if (diceRes.error) throw mapSupabaseError(diceRes.error);
+  if (skillsRes.error) throw mapSupabaseError(skillsRes.error);
+  if (usesRes.error) throw mapSupabaseError(usesRes.error);
 
   const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
@@ -1110,6 +1140,8 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     physicalDice: diceRes.data[0]?.payload.physicalDice === true,
     gameMode: deriveGameMode((modeRes.data ?? []).map(mapActionLogRow)),
     objectives: deriveObjectives((modeRes.data ?? []).map(mapActionLogRow)),
+    skillsAtArms: skillsInRound(skillsRes.data.map(mapActionLogRow), roomRow.round),
+    actionUses: actionUses(usesRes.data.map(mapActionLogRow)),
   };
 }
 
@@ -1698,7 +1730,7 @@ export async function logAction(
   const before = await fetchSnapshot(code);
   const sb = getSupabaseClient();
 
-  if (input.operativeId && input.apCost && input.apCost > 0) {
+  if (input.operativeId && input.apCost) {
     const op = before.operatives.find((o) => o.id === input.operativeId);
     if (op) {
       await sb
@@ -2196,6 +2228,31 @@ export async function advanceRound(
     label: `Punto de Inflexión ${nextRound}`,
   });
 
+  return fetchSnapshot(code);
+}
+
+/** Da los PM de la ronda una vez, cuando ya se sabe quién tiene la iniciativa. */
+export async function grantRoundCp(
+  roomCode: string,
+  actorPlayerId: string,
+  starterId: string,
+): Promise<RoomSnapshot> {
+  const code = normalizeCode(roomCode);
+  if (!isSupabaseConfigured()) {
+    const res = await localFetch<{ snapshot: RoomSnapshot }>(
+      `/api/rooms/${encodeURIComponent(code)}/round-cp`,
+      { method: "POST", body: JSON.stringify({ actorPlayerId, starterId }) },
+    );
+    return res.snapshot;
+  }
+
+  const before = await fetchSnapshot(code);
+  const { error } = await getSupabaseClient().rpc("grant_round_cp", {
+    p_room_id: before.room.id,
+    p_starter_player_id: starterId,
+  });
+  // Sin la migración no existe la función, y esa base ya dio los PM al avanzar de ronda.
+  if (error && error.code !== "PGRST202") throw mapSupabaseError(error);
   return fetchSnapshot(code);
 }
 
@@ -2846,6 +2903,7 @@ export const backend = {
   discardCombatRoll,
   resolveCombatRoll,
   advanceRound,
+  grantRoundCp,
   undoLastChange,
   rematchRoom,
   broadcastFx,

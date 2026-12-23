@@ -26,7 +26,13 @@ export function useBoardMoments(board: BoardState, soundOn: boolean): Moment | n
     if (room.status === "finished") return;
 
     const active = room.activePlayerId ? board.playersById[room.activePlayerId] : undefined;
-    const starter = isMyTurn ? "¡Es tu turno! Empiezas tú" : active ? `Empieza ${active.displayName}` : null;
+    const starter = board.initiativePending
+      ? "Tiren la iniciativa"
+      : isMyTurn
+        ? "¡Es tu turno! Empiezas tú"
+        : active
+          ? `Empieza ${active.displayName}`
+          : null;
     const fresh = !previous && !operatives.some((op) => op.activated || !isStanding(op));
     const newRound = previous !== null && previous.round !== room.round;
     const newPhase = previous !== null && !newRound && previous.phase !== room.phase;

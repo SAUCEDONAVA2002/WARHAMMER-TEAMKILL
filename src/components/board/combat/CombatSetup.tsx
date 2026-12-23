@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Dices, Eye, Flame, ShieldHalf, Swords, Target } from "lucide-react";
 import { getEffectiveHit, isWounded, parseWeaponRules } from "../../../lib/kt24Rules";
+import { skillAtArmsById } from "../../../lib/skillAtArms";
 import type { FactionData, OperativeState } from "../../../types/game";
 import { HudButton, HudChip, IconButton, ORDER_LABEL, OrderIcon } from "../../hud";
 import { isStanding, resolvePortrait, splitAgentName } from "../boardUtils";
@@ -12,6 +13,7 @@ import type { BoardState } from "../useBoardState";
 import { loadDice } from "./CombatLive";
 import { FighterTile } from "./FighterTile";
 import { TeamRules } from "./TeamRules";
+import { VantagePicker } from "./VantagePicker";
 import { weaponNotices } from "./weaponNotices";
 import { STEP_ORDER, type CombatFlow, type CombatStep } from "./useCombatFlow";
 
@@ -120,7 +122,8 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
   const { step, attacker, selected, target } = flow;
   const stepIndex = STEP_ORDER.indexOf(step);
   const hurt = attacker ? isWounded(attacker.op.maxWounds, attacker.op.damage) : false;
-  const rules = parseWeaponRules(selected?.weapon.rules ?? []);
+  const rules = parseWeaponRules(flow.attackRules);
+  const skill = attacker ? skillAtArmsById(board.skillOf(attacker.op.playerId)) : null;
   const owner = ownerId ? board.playersById[ownerId] : undefined;
   const candidates = owner ? board.opsOf(owner.id).filter(isStanding) : [];
 
@@ -306,6 +309,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 {getEffectiveHit(selected.weapon.hit, hurt)}+
               </span>
               , daño {selected.weapon.dmgNormal}/{selected.weapon.dmgCrit}
+              {rules.accurate > 0 ? <>, Preciso {rules.accurate}</> : null}
               {selected.mode === "shoot" ? (
                 <>, salva a <span className="text-[var(--life)]">{target.template.save}+</span></>
               ) : null}
@@ -327,6 +331,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                   title="Oscurecido"
                   effect="Sin críticos, y el ataque descarta un éxito."
                 />
+                <VantagePicker value={flow.vantage} onChange={flow.setVantage} />
               </>
             ) : (
               <fieldset className="hud-cut bg-[var(--surface)] px-4 pb-3 pt-2">
@@ -365,6 +370,19 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                     : `Ráfaga ${rules.torrent}": después de este blanco puedes disparar a otros rivales a ${rules.torrent}" o menos de él.`}
               </p>
             ) : null}
+            {skill?.id === "light-em-up" && selected.mode === "shoot" ? (
+              <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--accent-text)]">
+                <Target aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+                {skill.name}: esta arma tiene Severo en esta ronda.
+              </p>
+            ) : null}
+            {selected.mode === "shoot" && flow.vantage > 0 && target.op.orderState === "engage" ? (
+              <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--accent-text)]">
+                <Target aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
+                Vantage: contra este objetivo el arma tiene Preciso {rules.accurate},{" "}
+                {rules.accurate === 1 ? "1 éxito normal" : `${rules.accurate} éxitos normales`} sin tirar.
+              </p>
+            ) : null}
             {rules.hot ? (
               <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--danger-text)]">
                 <Flame aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
@@ -385,10 +403,25 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 los enemigos y a 1" o menos de terreno pesado.
               </p>
             ) : null}
-            {target.op.orderState === "conceal" && selected.mode === "shoot" ? (
+            {flow.hiddenInCover ? (
+              <Toggle
+                pressed={flow.coverExempt}
+                onClick={() => flow.setCoverExempt((on) => !on)}
+                icon={<OrderIcon order="conceal" className="h-8 w-8 shrink-0 text-[var(--conceal)]" />}
+                title="Disparar igualmente"
+                effect="Oculto y en cobertura no es objetivo válido. Si disparas desde Vantage, márcalo arriba. Actívalo solo si otra regla lo permite."
+              />
+            ) : null}
+            {target.op.orderState === "conceal" && selected.mode === "shoot" && !flow.hiddenInCover ? (
               <p className="flex items-start gap-2 text-[15px] leading-snug text-[var(--conceal)]">
                 <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
-                El objetivo está Oculto: solo es válido si no tiene cobertura.
+                {flow.vantage === 0
+                  ? "El objetivo está Oculto: solo es válido si no tiene cobertura."
+                  : `Vantage: el objetivo está Oculto y el terreno ligero no evita que lo elijas. Tras terreno pesado sigue sin ser válido.${
+                      flow.inCover && !rules.saturate
+                        ? " Conserva su salvación por cobertura y puede guardarla como crítica o guardar una más: eso se aplica a mano."
+                        : ""
+                    }`}
               </p>
             ) : null}
 

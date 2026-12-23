@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { concealedShot } from "../../../data/combatRules";
 import { combatSetup, isDiscarded, replyDamage } from "../../../lib/combatStages";
 import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
+import { isHiddenInCover, withVantage, type VantageDrop } from "../../../lib/vantage";
 import type { CombatMode, CombatRollState, CombatSpread, OperativeState, WeaponProfile } from "../../../types/game";
 import { actionErrorText, isStanding } from "../boardUtils";
 import type { BoardState } from "../useBoardState";
@@ -70,6 +71,8 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   const [defenderWeaponId, setDefenderWeaponId] = useState<string | null>(null);
   const [inCover, setInCover] = useState(false);
   const [obscured, setObscured] = useState(false);
+  const [vantage, setVantage] = useState<VantageDrop>(0);
+  const [coverExempt, setCoverExempt] = useState(false);
   const [step, setStep] = useState<CombatStep>("attacker");
   const [direction, setDirection] = useState<"fx-next" | "fx-prev">("fx-next");
   const [dismissedId, setDismissedId] = useState<string | null>(null);
@@ -98,7 +101,15 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
       : "clear";
   /** Disparar obliga a activarse En guardia: al lanzar se corrige la orden que quedó de antes. */
   const engagesOnLaunch = concealed === "pending" && attacker?.op.playerId === board.current?.id;
-  const canLaunch = !launching && !board.busy && concealed !== "blocked";
+  const hiddenInCover =
+    selected?.mode === "shoot" &&
+    !!target &&
+    isHiddenInCover(target.op.orderState, inCover, selected.weapon.rules, vantage);
+  const attackRules =
+    selected?.mode === "shoot" && target
+      ? withVantage(selected.weapon.rules, vantage, target.op.orderState)
+      : (selected?.weapon.rules ?? []);
+  const canLaunch = !launching && !board.busy && concealed !== "blocked" && (!hiddenInCover || coverExempt);
 
   const defenderMelee = target?.template.weapons.filter((w) => w.kind === "melee") ?? [];
   const defenderWeapons = defenderMelee.length > 0 ? defenderMelee : [FALLBACK_MELEE_WEAPON];
@@ -116,6 +127,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   const pickAttacker = (op: OperativeState) => {
     setAttackerId(op.id);
     if (op.id !== attackerId) {
+      setVantage(0);
       const options = weaponChoices(board.templateOf(op).weapons);
       const only = options.length === 1 ? options[0] : undefined;
       setChoice(only ? { weaponId: only.weapon.id, mode: only.mode } : null);
@@ -137,6 +149,8 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
       setDefenderWeaponId(null);
       setInCover(false);
       setObscured(false);
+      setVantage(0);
+      setCoverExempt(false);
     }
     goTo("dice");
   };
@@ -148,6 +162,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     setAttackerId(op.id);
     setChoice({ weaponId: weapon.id, mode: weapon.kind === "melee" ? "fight" : "shoot" });
     setTargetId(null);
+    setVantage(0);
     setDirection("fx-next");
     setStep("target");
   };
@@ -164,7 +179,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     try {
       await board.createCombat(
         selected.mode === "shoot"
-          ? buildShooting({ ...base, inCover, obscured, spread })
+          ? buildShooting({ ...base, inCover, obscured, vantage, spread })
           : buildFight({ ...base, defenderWeapon }),
       );
     } catch (err: unknown) {
@@ -176,7 +191,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   };
 
   /** El mismo disparo contra otro blanco: no gasta otra activación. */
-  const spreadTo = async (op: OperativeState, against: { inCover: boolean; obscured: boolean }) => {
+  const spreadTo = async (op: OperativeState, against: { inCover: boolean; obscured: boolean; vantage: VantageDrop }) => {
     const shooter = asFighter(standing(outcome?.attackerId ?? null));
     const weapon = shooter?.template.weapons.find((w) => w.kind === "ranged" && w.name === outcome?.weaponName);
     if (!shooter || !weapon || !outcome?.spread) return;
@@ -244,6 +259,8 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     setTargetId(null);
     setInCover(false);
     setObscured(false);
+    setVantage(0);
+    setCoverExempt(false);
     setStep("attacker");
     setAttackerId(null);
     setChoice(null);
@@ -263,6 +280,12 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     setDefenderWeaponId,
     inCover,
     setInCover,
+    vantage,
+    setVantage,
+    attackRules,
+    hiddenInCover,
+    coverExempt,
+    setCoverExempt,
     obscured,
     setObscured,
     pickAttacker,

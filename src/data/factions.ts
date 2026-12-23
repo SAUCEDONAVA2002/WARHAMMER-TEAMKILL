@@ -3,6 +3,7 @@ import type {
   FactionPloy,
   OperativeTemplate,
 } from "../types/game";
+import { SKILLS_AT_ARMS } from "../lib/skillAtArms";
 import { FACTION_IMAGES_MANIFEST } from "./factionImagesManifest";
 import { REAL_FACTION_ROSTERS } from "./factionRealRosters";
 
@@ -898,6 +899,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
       {
         name: "Comunicaciones de batalla",
         apCost: 1,
+        perActivation: 2,
         description:
           "Elige otro agente Kasrkin amigo distinto; hasta el final de su siguiente activación, suma 1 a su LPA (máximo 3). Puede realizar esta acción dos veces durante su activación fuera de zona de control enemiga.",
       },
@@ -907,14 +909,6 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
 ];
 
 const KASRKIN_PLOYS: FactionPloy[] = [
-  {
-    id: "ks-strat-habilidad",
-    name: "Habilidad con armas",
-    kind: "strategy",
-    cpCost: 1,
-    description:
-      "Elige una habilidad con armas (precisión, asalto, cobertura o combate) para todos tus agentes Kasrkin hasta el final del punto de inflexión.",
-  },
   {
     id: "ks-strat-reubicarse",
     name: "Reubicarse",
@@ -1468,19 +1462,17 @@ const CORE_FACTIONS: FactionData[] = [
           'Toda regla que mencione armas potenciadas aplica a las armas a distancia cuyo nombre incluya "potenciada" o "potenciado".',
       },
       {
+        name: "Habilidad con armas",
+        description: `Gambito de estrategia, sin coste de PM: en cada fase de estrategia eliges una para tus Kasrkin hasta la siguiente. ${SKILLS_AT_ARMS.map((skill) => `${skill.name} (${skill.englishName}): ${skill.text}`).join(" ")}`,
+      },
+      {
         name: "Composición del comando (10 agentes)",
         description:
           "1 Sargento Kasrkin y 9 agentes de la lista. Salvo Soldado Kasrkin, máximo uno de cada especialista y como máximo 4 Artilleros.",
       },
     ],
     ploys: KASRKIN_PLOYS,
-    // Regla de facción: todas sus armas a distancia tienen Severo.
-    operatives: KASRKIN_OPERATIVES.map((operative) => ({
-      ...operative,
-      weapons: operative.weapons.map((weapon) =>
-        weapon.kind === "ranged" ? { ...weapon, rules: [...weapon.rules, "Severo"] } : weapon,
-      ),
-    })),
+    operatives: KASRKIN_OPERATIVES,
   },
 ];
 

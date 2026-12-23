@@ -12,6 +12,7 @@ Referencia única de reglas para la app y para cualquier agente que trabaje en e
 | [equipos/INDICE.md](equipos/INDICE.md) | 50 equipos: 28 competitivos (Classified) y los 22 que ya no lo son pero están en la app. |
 | `equipos/<slug>.json` | Datos importables: selección, reglas de facción, 8 ardides, 4 de equipo, fichas con atributos, armas y habilidades. |
 | `equipos/<slug>.md` | Lo mismo para leer. |
+| [graphify-out/](graphify-out/GRAPH_REPORT.md) | Grafo de graphify para consultar por partes (`graphify query/explain/section --graph docs/reglas/graphify-out/graph.json`). Cómo se construye: [graphify-scripts/LEEME.md](graphify-scripts/LEEME.md). |
 | [grafo/](grafo/README.md) | Grafo de conceptos: notas estilo Obsidian con `[[enlaces]]` y `grafo.json` con nodos y aristas. |
 | [CLAUDE-reglas.md](CLAUDE-reglas.md) | Bloque para pegar en `CLAUDE.md` / `AGENTS.md`. |
 

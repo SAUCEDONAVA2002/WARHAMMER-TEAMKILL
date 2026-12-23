@@ -10,3 +10,5 @@
 - Datos de equipos: importa desde `docs/reglas/equipos/*.json`; los nombres de reglas de arma van en inglés canónico, como los lee `parseWeaponRules`.
 - No copies texto de Games Workshop al repo: resume con tus palabras y enlaza la fuente.
 - Pendientes de reglas conocidos: `docs/reglas/discrepancias.md`.
+- Para consultar las reglas usa graphify (skill `reglas-killteam`): `graphify query "<duda>" --graph docs/reglas/graphify-out/graph.json`, `graphify explain "<regla, arma u operativo>"` y `graphify section "<archivo.md>::<encabezado>"` con el mismo `--graph`. Devuelve solo lo relevante; no leas `docs/reglas/grafo/` ni carpetas enteras.
+- Si cambias `docs/reglas/`, regenera el grafo con `uvx --from graphifyy python docs/reglas/graphify-scripts/construir_grafo.py`.

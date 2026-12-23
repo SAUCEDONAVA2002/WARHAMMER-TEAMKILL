@@ -15500,54 +15500,24 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "keywords": ["Marines de Plaga", "Caos", "Granadero"]
       },
       {
-        "id": "icon-bearer",
-        "name": "Portador del Icono",
+        "id": "warrior",
+        "name": "Guerrero Marine de Plaga",
         "codename": "",
-        "role": "Estandarte de Contagio",
+        "role": "Guerrero",
         "apl": 3,
         "mov": 5,
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "/operatives/plague-marines/op-02.jpg",
+        "portraitUrl": "",
         "weapons": [
-          {
-            "id": "icon-bearer-w1",
-            "name": "Pistola bólter",
-            "kind": "ranged",
-            "atk": 4,
-            "hit": 3,
-            "dmgNormal": 3,
-            "dmgCrit": 4,
-            "rules": [
-              "Alcance 8\""
-            ]
-          },
-          {
-            "id": "icon-bearer-w2",
-            "name": "Cuchillo de plaga",
-            "kind": "melee",
-            "atk": 5,
-            "hit": 3,
-            "dmgNormal": 3,
-            "dmgCrit": 4,
-            "rules": [
-              "Severo",
-              "Veneno*"
-            ]
-          }
+          { "id": "warrior-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Tóxica*"] },
+          { "id": "warrior-w2", "name": "Cuchillo de plaga", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Severo", "Veneno*"] }
         ],
         "rules": [
-          {
-            "name": "Icono del Contagio",
-            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más. Icono de Contagio: si está en territorio enemigo, el ardid Contagio cuesta 0 PM."
-          }
+          { "name": "Fortaleza repulsiva", "description": "Al dispararle, sus resultados de dados de defensa de 5+ son éxitos críticos." }
         ],
-        "keywords": [
-          "Marines de Plaga",
-          "Caos",
-          "Estandarte de Contagio"
-        ]
+        "keywords": ["Marines de Plaga", "Caos", "Guerrero"]
       },
       {
         "id": "fighter",
@@ -15738,24 +15708,54 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ]
       },
       {
-        "id": "warrior",
-        "name": "Guerrero Marine de Plaga",
+        "id": "icon-bearer",
+        "name": "Portador del Icono",
         "codename": "",
-        "role": "Guerrero",
+        "role": "Estandarte de Contagio",
         "apl": 3,
         "mov": 5,
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/plague-marines/op-02.jpg",
         "weapons": [
-          { "id": "warrior-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Tóxica*"] },
-          { "id": "warrior-w2", "name": "Cuchillo de plaga", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Severo", "Veneno*"] }
+          {
+            "id": "icon-bearer-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "icon-bearer-w2",
+            "name": "Cuchillo de plaga",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Severo",
+              "Veneno*"
+            ]
+          }
         ],
         "rules": [
-          { "name": "Fortaleza repulsiva", "description": "Al dispararle, sus resultados de dados de defensa de 5+ son éxitos críticos." }
+          {
+            "name": "Icono del Contagio",
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más. Icono de Contagio: si está en territorio enemigo, el ardid Contagio cuesta 0 PM."
+          }
         ],
-        "keywords": ["Marines de Plaga", "Caos", "Guerrero"]
+        "keywords": [
+          "Marines de Plaga",
+          "Caos",
+          "Estandarte de Contagio"
+        ]
       }
     ]
   },

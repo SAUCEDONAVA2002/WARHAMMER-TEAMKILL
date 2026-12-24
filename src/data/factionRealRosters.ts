@@ -3543,44 +3543,24 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 14,
     "archetypesEs": "Infiltración / Buscar y destruir",
     "factionRules": [
-      {
-        "name": "Mutación profana",
-        "description": "Los Devotos del Caos pueden mutar en Mutantes o Tormentos al inicio del turno o tras incapacitar enemigos."
-      },
-      {
-        "name": "Devoción fanática",
-        "description": "Mientras un Demagogo o Iconarca siga en pie, los cultistas cercanos no sufren penalizadores por Herido."
-      }
+      { "name": "Mutación", "description": "Gambito estratégico: muta tantos amigos como indique el punto de inflexión (punto de inflexión 1 = 2, punto de inflexión 2 = 2, punto de inflexión 3 = 3, punto de inflexión 4+ = 4). Además, un Devoto que incapacita a un enemigo en su alcance de control puede mutar. Opciones: Devoto → Mutante, Mutante → Tormento (máx. 2 por punto de inflexión) o recuperar D3+1 heridas. Cada operativo muta una vez por punto de inflexión. Máximo 5 Mutantes y 3 Tormentos a la vez; la nueva miniatura conserva posición y estado, pero usa la nueva ficha." },
+      { "name": "Dones Malditos", "description": "La primera mutación Devoto→Mutante elige el don primario y la primera Mutante→Tormento el secundario (sin repetir). Los Mutantes tienen el primario; los Tormentos ambos." },
+      { "name": "Alas Deformes (don)", "description": "Escalar cuenta como 2\" verticales; al descender ignora la distancia vertical." },
+      { "name": "Veloz (don)", "description": "+1\" a Mov." },
+      { "name": "Quitinoso (don)", "description": "Mejora 1 su Salv." },
+      { "name": "Cornudo (don)", "description": "Tras mover en una Carga, inflige 1 de daño (D3 si es Tormento) a un enemigo en su alcance de control." },
+      { "name": "Fibroso (don)", "description": "Sus armas cuerpo a cuerpo ignoran el empeoramiento de Imp por herida y ganan Brutal." },
+      { "name": "Espinoso (don)", "description": "Al combatir o replicar el enemigo no recibe apoyo; en su primer golpe inflige además 1 de daño (D3 si es Tormento) a cada otro enemigo en su alcance de control." }
     ],
     "ploys": [
-      {
-        "id": "chaos-cult-strat-1",
-        "name": "Bendición del Caos",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Asciende gratuitamente a un Devoto a Mutante o a un Mutante a Tormento en la fase de estrategia."
-      },
-      {
-        "id": "chaos-cult-strat-2",
-        "name": "Frenesí de la horda",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los Mutantes y Tormentos ganan +1\" a su Movimiento y Desgarradora en combate."
-      },
-      {
-        "id": "chaos-cult-fire-3",
-        "name": "Sacrificio ritual",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Incapacita a un Devoto cercano para restaurar 1D6 heridas a un Tormento o Demagogo."
-      },
-      {
-        "id": "chaos-cult-fire-4",
-        "name": "Oleada fanática",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Tras finalizar una activación, activa inmediatamente a un segundo cultista adyacente."
-      }
+      { "id": "chaos-cult-strat-1", "name": "Éxtasis en el Dolor", "kind": "strategy", "cpCost": 1, "description": "Los amigos ignoran el empeoramiento de Imp por herida; cuando disparan a un amigo herido, repite un dado de defensa." },
+      { "id": "chaos-cult-strat-2", "name": "Embate Ferviente", "kind": "strategy", "cpCost": 1, "description": "Las armas cuerpo a cuerpo amigas ganan Preciso 1 (Preciso 2 para Mutantes y Tormentos)." },
+      { "id": "chaos-cult-strat-3", "name": "Criaturas de Pesadilla", "kind": "strategy", "cpCost": 1, "description": "Al disputar un marcador, el LPA enemigo cuenta 1 menos si alguno está a 2\" o menos de un Mutante o Tormento amigo (acumulable)." },
+      { "id": "chaos-cult-strat-4", "name": "Aura Nauseabunda", "kind": "strategy", "cpCost": 1, "description": "Los enemigos dentro del alcance de control de un Mutante o Tormento amigo empeoran 1 el Imp de sus armas (no acumulable con estar herido)." },
+      { "id": "chaos-cult-fire-5", "name": "Seguidor Fiel", "kind": "firefight", "cpCost": 1, "description": "Cuando un amigo COMUNIÓN OSCURA es objetivo de Disparar o Combatir, otro amigo (no COMUNIÓN OSCURA) visible y a 3\" o menos pasa a ser el objetivo." },
+      { "id": "chaos-cult-fire-6", "name": "Mutación Aberrante", "kind": "firefight", "cpCost": 1, "description": "Al activarse un amigo que no es COMUNIÓN OSCURA, gana un Don Maldito; cada operativo una vez por batalla." },
+      { "id": "chaos-cult-fire-7", "name": "Muerte Frenética", "kind": "firefight", "cpCost": 1, "description": "Si un Mutante o Tormento queda incapacitado, antes de retirarlo inflige D3 de daño (D6 si es Tormento) a un enemigo visible a 2\" o menos." },
+      { "id": "chaos-cult-fire-8", "name": "Desatar al Demonio", "kind": "firefight", "cpCost": 1, "description": "Un Mutante o Tormento puede hacer dos acciones de Combatir en su activación, una de ellas gratis." }
     ],
     "operatives": [
       {
@@ -3635,10 +3615,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Sermón de la disformidad",
-            "description": "Insufla fervor blasfemo a los cultistas cercanos para acelerar su mutación en combate y obligarles a luchar más allá de su resistencia natural."
-          }
+          { "name": "Incitar a la Matanza", "description": "Un amigo visible a 9\" o menos hace un Combatir gratis. No en alcance de control enemigo." },
+          { "name": "Incitar a la Prisa", "description": "Un amigo visible a 9\" o menos hace una Carga gratis (máx. 3\") o un Correr. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3696,10 +3674,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Icono de fuego ruinoso",
-            "description": "El incensario profano que corona su estandarte debilita a los enemigos cercanos e inflige quemaduras disformes al inicio de la activación."
-          }
+          { "name": "Portaestandarte", "description": "Su LPA cuenta 1 más para controlar marcadores." },
+          { "name": "Icono Ruinoso", "description": "Elige Vigorizar (amigos a 4\" o menos reciben 1 menos de daño de golpes de 4+) o Deteriorar (enemigos a 4\" o menos reciben 1 más de daño), hasta su siguiente activación, hasta caer o hasta repetir la acción." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3743,10 +3719,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mutación impía",
-            "description": "Al causar bajas o sobrevivir al combate puede sucumbir a la bendición oscura, mutando progresivamente en una forma más letal y resistente."
-          }
+          { "name": "Activación en Grupo", "description": "Al quedar activado, activa otro Devoto preparado antes que el rival; nunca más de dos seguidos." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3780,10 +3753,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Comunión sanguinaria",
-            "description": "Su vínculo con la hoja comunal absorbe la vitalidad de sus víctimas y le permite interceptar golpes en cuerpo a cuerpo con agilidad antinatural."
-          }
+          { "name": "Abatirlos", "description": "Cuando un enemigo hace Retroceder desde su alcance de control, antes de que mueva inflige D3+1 de daño (2D3+2 si está en alcance de control de las dos Hojas)." },
+          { "name": "Unidos en Propósito", "description": "Al activarse puede activar a la vez a la otra Hoja Bendita preparada a 6\" o menos." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3830,10 +3801,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Maleficio mental",
-            "description": "Proyecta tormentos telepáticos que confunden los sentidos del enemigo, restando acciones o infligiendo daño directo a través de la cobertura."
-          }
+          { "name": "Diluvio Atroz", "description": "Psíquica: un enemigo tiene -1 LPA hasta el final de su próxima activación." },
+          { "name": "Vórtice Maléfico", "description": "Psíquica: coloca un marcador; los enemigos a 1\" o menos reciben 1 de daño al colocarlo y otra vez en cada paso de preparación de la fase de Estrategia." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3856,8 +3825,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "chaos-cult-mutant-w1", "name": "Apéndices blasfemos", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante", "Desgarradora"] }
         ],
         "rules": [
-          { "name": "Mutante maldito", "description": "No se elige al armar el comando: aparece cuando un Devoto muta, con un máximo de 5 en mesa. No hace acciones únicas; recoger marcadores y las acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)." },
-          { "name": "Regeneración antinatural", "description": "Por cada dado de ataque que le inflija 3 o más de daño, tira 1D6: con 5+ resta 1 a ese daño." }
+          { "name": "Mutante Maldito", "description": "No hace acciones únicas; Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)." },
+          { "name": "Regeneración Antinatural", "description": "Cuando un dado de ataque le inflige 3 o más de daño, tira 1D6: con 5+ reduce ese daño en 1." }
         ],
         "keywords": ["Culto del Caos", "Caos", "Devoto transformado"]
       },
@@ -3876,9 +3845,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "chaos-cult-torment-w1", "name": "Mutaciones horrendas", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Desgarradora"] }
         ],
         "rules": [
-          { "name": "Tormento maldito", "description": "No se elige al armar el comando: aparece cuando un Mutante vuelve a mutar, con un máximo de 3 en mesa. Solo usa las armas de su ficha y no puede recoger marcadores ni hacer acciones únicas o de misión (salvo Brecha y Accionar escotilla)." },
-          { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno ligero para estar a cubierto, aunque conserva su salvación por cobertura." },
-          { "name": "Regeneración antinatural", "description": "Por cada dado de ataque que le inflija 3 o más de daño, tira 1D6: con 5+ resta 1 a ese daño." }
+          { "name": "Tormento Maldito", "description": "Solo usa armas de su ficha; no puede Recoger marcador ni hacer acciones únicas ni de misión (salvo Brecha y Accionar escotilla)." },
+          { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno Ligero para estar a cubierto (sí conserva su salvación por cobertura)." },
+          { "name": "Regeneración Antinatural", "description": "Cuando un dado de ataque le inflige 3 o más de daño, tira 1D6: con 5+ reduce ese daño en 1." }
         ],
         "keywords": ["Culto del Caos", "Caos", "Abominación mutante"]
       }
@@ -6104,44 +6073,19 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 5,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
-      {
-        "name": "Vínculo Dracónico",
-        "description": "Los Maestros Dragón y sus Drakolitas comparten conciencia de caza para coordinar cargas y emboscadas."
-      },
-      {
-        "name": "Senda de los Mundos Vírgenes",
-        "description": "Ignoran terreno difícil y obtienen bonificación de cobertura en escenografía natural o ruinas."
-      }
+      { "name": "Tácticas de caballería dracónica", "description": "Los Drakolitos se despliegan normal; los montados empiezan en reserva y entran en la primera fase de tiroteo tocando tu borde del killzone (cuenta como acción Giro). Cada montado se activa dos veces por punto de inflexión, con máximo 3 PA por activación y sin pasar de su LPA en el punto de inflexión. No pueden estar en cobertura ni oscurecidos por terreno ligero, partes de menos de 2\" de alto o terreno que no interponga por completo. Al combatir, su alcance de control es 1\" en horizontal y 4\" en vertical." },
+      { "name": "Agilidad del corcel", "description": "Los montados no pueden hacer Carga, Correr, Retroceder ni Reposicionar; usan Sprint (0 PA: recto hacia delante hasta 9\" o atrás hasta 3\" por activación, máximo 12\" por punto de inflexión, incrementos redondeados a la pulgada, giro de hasta 45° antes o después de cada incremento; para el rival cuenta como Reposicionar, o Carga si acaba en control de un enemigo) y Giro (1 PA: giro de hasta 45° sin gastar movimiento; cuenta como Correr, o Carga si acaba en control). Con orden Oculto no pueden usar Sprint ni Giro para acabar en alcance de control de un enemigo." },
+      { "name": "Velocidad mercurial", "description": "Cada montado tiene VELOCIDAD 3- (inicial), 4+ o 7+. Acaba Sprint tras avanzar 4\"+ → 4+; 7\"+ → 7+. Vuelve a 3- si retrocede, avanza menos de 4\" o termina la activación sin Sprint. Si le disparan con 4+, el defensor puede retener un dado de defensa como éxito normal sin tirarlo; con 7+, como crítico." }
     ],
     "ploys": [
-      {
-        "id": "exodite-dragon-masters-strat-1",
-        "name": "Cacería ancestral",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus Drakolitas y cazadores suman +1\" a Cargar durante el punto de inflexión."
-      },
-      {
-        "id": "exodite-dragon-masters-strat-2",
-        "name": "Escamas refractarias",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Empeora en 1 la Penetración de las armas a distancia que impacten contra tus Drakolitas."
-      },
-      {
-        "id": "exodite-dragon-masters-fire-3",
-        "name": "Asalto coordinado",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Tras cargar un Maestro Dragón, su Drakolita adyacente puede cargar gratis al mismo objetivo."
-      },
-      {
-        "id": "exodite-dragon-masters-fire-4",
-        "name": "Emboscada entre frondas",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Cambia la orden de un Exodita de Ocultarse a Trabarse al inicio de un disparo oportuno."
-      }
+      { "id": "exodite-dragon-masters-strat-1", "name": "Precisión veloz como el viento", "kind": "strategy", "cpCost": 1, "description": "Operativo amigo con VELOCIDAD 4+ que dispara: sus armas a distancia ganan Equilibrado." },
+      { "id": "exodite-dragon-masters-strat-2", "name": "Furia dracónica", "kind": "strategy", "cpCost": 1, "description": "Al combatir: con VELOCIDAD 4+ las armas cuerpo a cuerpo ganan Equilibrado; con 7+ ganan Incesante." },
+      { "id": "exodite-dragon-masters-strat-3", "name": "Flujo sinuoso", "kind": "strategy", "cpCost": 1, "description": "Si un enemigo dispara a un amigo con VELOCIDAD 4+ o 7+ desde más de 6\", no puede repetir dados de ataque." },
+      { "id": "exodite-dragon-masters-strat-4", "name": "Arrollarlos", "kind": "strategy", "cpCost": 1, "description": "Una vez por activación, al acabar Sprint: si avanzó 4\"+, 1 daño a un enemigo en su alcance de control; si avanzó 7\"+ o es el Hoja del Clan, D3 daños." },
+      { "id": "exodite-dragon-masters-fire-5", "name": "Maestría de jinete", "kind": "firefight", "cpCost": 1, "description": "Durante un Sprint, el montado puede hacer además Recoger marcador, Colocar marcador o una acción de misión, y luego seguir con el movimiento restante." },
+      { "id": "exodite-dragon-masters-fire-6", "name": "Espíritu superviviente", "kind": "firefight", "cpCost": 1, "description": "Antes o después de una acción de un montado, los atributos de sus armas ignoran el penalizador por herido hasta su siguiente activación." },
+      { "id": "exodite-dragon-masters-fire-7", "name": "Salto", "kind": "firefight", "cpCost": 1, "description": "En lugar de moverse con Sprint, se retira y se vuelve a colocar a 1\" o menos en horizontal de su posición; no se mide a través de terreno de más de 2\" ni puede acabar en terreno elevado de más de 2\". Cuenta como si hubiera movido 4\" y queda con VELOCIDAD 3-." },
+      { "id": "exodite-dragon-masters-fire-8", "name": "Hambre feral", "kind": "firefight", "cpCost": 1, "description": "Tras tirar dados de ataque de un Maestro Dragón que combate a un enemigo herido con las garras y colmillos, puede repetir cualquiera de ellos." }
     ],
     "operatives": [
       {
@@ -6195,10 +6139,12 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Furia del Jinete del Clan",
-            "description": "Al cargar montado en su dragón, obtiene dados de ataque adicionales y puede ejecutar órdenes tácticas para el clan."
-          }
+          { "name": "Escudo de escamas", "description": "Si le disparan y no se retiene ningún crítico de ataque, la Penetración del arma empeora en 1 (Penetración 1 se ignora)." },
+          { "name": "Reflejo concentrado", "description": "Mejora. Si le disparan a 6\" o menos y bloquea con críticos, tras la acción inflige 1 daño por crítico usado." },
+          { "name": "Punta de lanza del clan", "description": "Mejora. Al combatir: con VELOCIDAD 4+ el primer éxito normal hace +1 daño; con 7+, +1 al daño normal cuerpo a cuerpo." },
+          { "name": "Cosecha del canto lunar", "description": "Mejora. Una vez por activación, tras un Sprint hacia delante e incapacitar en un Combatir, Sprint gratis hacia delante (sin giro) con la distancia sobrante; suma para la VELOCIDAD." },
+          { "name": "Nimbo espectral", "description": "Mejora. Una vez por punto de inflexión, al combatir o replicar, el rival no puede retener como crítico resultados menores de 6." },
+          { "name": "Guardia de filo", "description": "Mejora. Al combatir o replicar con las hojas lunares, resuelve un éxito antes del orden normal; debe usarse para bloquear." }
         ],
         "keywords": [
           "Maestros Dragón Exoditas",
@@ -6274,10 +6220,12 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Canto del Espíritu Mundial",
-            "description": "Canaliza energías psíquicas del Espíritu Mundial para proteger a sus compañeros o desatar descargas arcanas."
-          }
+          { "name": "Canto de renovación", "description": "PSÍQUICA. Un Maestro Dragón amigo visible recupera hasta 2D3 heridas, o cada Maestro Dragón amigo recupera hasta D3. No en control de enemigos; una vez por punto de inflexión." },
+          { "name": "Lamentos del mundo", "description": "Mejora. PSÍQUICA. Enemigo visible y enemigos a 2\" de él: -2\" de Mov hasta el final de su siguiente activación; luego 2D3 a cada uno, daño igual al resultado menos su nuevo Mov. No afecta a MONTADOS. No en control de enemigos; una vez por punto de inflexión." },
+          { "name": "Gracia del viento", "description": "Mejora. PSÍQUICA. Un Maestro Dragón amigo visible sube un nivel de VELOCIDAD hasta la primera activación de este operativo en el siguiente punto de inflexión (o hasta que caiga o se repita la acción). Mismas restricciones." },
+          { "name": "Purificación de la luna pálida", "description": "Mejora. PSÍQUICA. Quita un efecto o cambio de atributo de un Maestro Dragón amigo visible (no devuelve heridas). No en control de enemigos; puede repetirse en el mismo punto de inflexión." },
+          { "name": "Ira de la tierra", "description": "El arma Ira de la tierra gana Letal 5+ si el objetivo está en cobertura." },
+          { "name": "Sembrar las semillas", "description": "Mejora. Una vez por punto de inflexión, antes o después de una acción, elige un objetivo que controle: lo disputa y controla con LPA 1 hasta que caiga, repita la mejora o un enemigo lo controle." }
         ],
         "keywords": [
           "Maestros Dragón Exoditas",
@@ -6349,10 +6297,13 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Rastreador de Líneas Ley",
-            "description": "Puede disparar desde ocultación manteniendo cobertura y reubicarse rápidamente por las líneas ley del terreno."
-          }
+          { "name": "Apuntado", "description": "No puede disparar con este perfil si movió más de 3\" en la activación, ni mover más de 3\" en la activación en que lo usó. No afecta a Guardia." },
+          { "name": "Escamaoscura implacable", "description": "Ignora el cambio de Impacto por herido en garras y colmillos." },
+          { "name": "Fantasma esquivo", "description": "Mejora. Al final de cada fase de tiroteo, si no está en control de enemigos, Sprint o Giro gratis de 3\" o menos; no cambia la VELOCIDAD." },
+          { "name": "Disparo predestinado", "description": "Mejora. Una vez por punto de inflexión, con el rifle largo: o el objetivo no puede estar oscurecido, o los amigos en control del enemigo no impiden elegirlo." },
+          { "name": "Verdugo nómada", "description": "Mejora. Durante un Sprint puede hacer Disparar en un punto legal; usa la VELOCIDAD que tenía antes del Sprint." },
+          { "name": "Centinela del nexo", "description": "Mejora. Una vez por punto de inflexión puede hacer Guardia en cualquier killzone si tiene VELOCIDAD 3-; sus disparos a quemarropa desde Guardia no empeoran el Impacto." },
+          { "name": "Manto del ocaso", "description": "Mejora. Si le disparan desde más de 8\": sin salvación por cobertura retiene un dado de defensa como normal; con cobertura, como crítico." }
         ],
         "keywords": [
           "Maestros Dragón Exoditas",
@@ -6386,10 +6337,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Instinto Depredador",
-            "description": "Se mueve con agilidad por terreno abrupto y gana bonificaciones al cazar presas heridas por los jinetes."
-          }
+          { "name": "Evasión preternatural", "description": "Tras Carga, Retroceder o Reposicionar: si acaba a más de 2\" de donde estaba, VELOCIDAD 4+; a más de 5\", 7+ (se mide desde la posición previa, no la distancia recorrida). Si termina la activación sin ganar ninguna, VELOCIDAD 3-." },
+          { "name": "Bestia", "description": "Solo puede hacer Carga, Correr, Retroceder, Combatir, Guardia, Recoger marcador, Colocar marcador, Reposicionar y acciones de misión; las de marcador y misión requieren un Acechador Ley amigo no incapacitado. Solo usa las armas de su ficha." }
         ],
         "keywords": [
           "Maestros Dragón Exoditas",
@@ -7833,44 +7782,19 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 8,
     "archetypesEs": "Reconocimiento / Buscar y destruir",
     "factionRules": [
-      {
-        "name": "Tanques de Sangre",
-        "description": "Cada Traficante de Sangre acumula carga sanguínea al herir o eliminar enemigos para desbloquear mejoras de velocidad y daño."
-      },
-      {
-        "name": "Bendición de Khorne",
-        "description": "Al activar sus implantes sanguíneos, ganan +1\" de Movimiento y Letal 5+ cuerpo a cuerpo."
-      }
+      { "name": "Tanques de Sangre", "description": "Cada operativo tiene un tanque con 3 niveles (vacío, medio, lleno) y empieza a medio. Sube un nivel cuando el operativo incapacita a otro dentro de su alcance de control o visible a 2\"; baja un nivel cada vez que usa una regla Sanguavitae." },
+      { "name": "Runas de Khorne", "description": "Un operativo propio no puede perder más de 8 heridas por cada acción de Disparar enemiga." },
+      { "name": "Sanguavitae", "description": "Opciones que cuestan bajar el tanque un nivel. Cada una máx. 1 vez por activación/contraataque y máx. 2 distintas por activación; Manía y Furia no juntas. Manía: +1 LPA hasta su próxima activación. Furia: dos acciones de Combatir, la segunda gratis. Rejuvenecer: recupera 1D3+1 heridas. Rabia: +1 Atq cuerpo a cuerpo durante un Combatir. Desgarro: tras mover en una Carga en su activación, 1D3 de daño a un enemigo en alcance de control. Oleada: +1\" de Movimiento en Carga o Reposición." }
     ],
     "ploys": [
-      {
-        "id": "goremongers-strat-1",
-        "name": "Derramamiento sagrado",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Todos los Traficantes de Sangre con carga sanguínea repiten un dado de ataque en combate."
-      },
-      {
-        "id": "goremongers-strat-2",
-        "name": "Sed insaciable",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Permite cargar desde Ocultarse a los agentes equipados con implantes de Khorne."
-      },
-      {
-        "id": "goremongers-fire-3",
-        "name": "Transfusión de combate",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Gasta la carga sanguínea de un agente para recuperar 1D6 heridas tras matar a un enemigo."
-      },
-      {
-        "id": "goremongers-fire-4",
-        "name": "Furia biomecánica",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Realiza una acción adicional de Combatir gratuita al incapacitar a tu objetivo inicial."
-      }
+      { "id": "goremongers-strat-1", "name": "Tenacidad Sangrienta", "kind": "strategy", "cpCost": 1, "description": "Al combatir o responder, el primer golpe que recibe un operativo propio inflige la mitad del daño (redondeo arriba, mínimo 2)." },
+      { "id": "goremongers-strat-2", "name": "Caza de Sangre", "kind": "strategy", "cpCost": 1, "description": "Cambia a En guardia la orden de un operativo propio con orden Oculto; puede hacer una Carga gratis de hasta 3\"." },
+      { "id": "goremongers-strat-3", "name": "Violencia Potenciada", "kind": "strategy", "cpCost": 1, "description": "Armas cuerpo a cuerpo ganan Equilibrado si el tanque está a medio y Implacable si está lleno (se mira tras gastar Sanguavitae)." },
+      { "id": "goremongers-strat-4", "name": "Resistencia Aumentada", "kind": "strategy", "cpCost": 1, "description": "Al recibir disparos: con tanque a medio repite un dado de defensa; lleno, repite los que quieras." },
+      { "id": "goremongers-fire-5", "name": "Final Destructivo", "kind": "firefight", "cpCost": 1, "description": "Cuando cae un operativo propio, antes de retirarlo inflige 1D3 (vacío), 1D3+1 (medio) o 1D3+2 (lleno) a un enemigo en su alcance de control." },
+      { "id": "goremongers-fire-6", "name": "Lacerar la Carne", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraatacar con un operativo de tanque vacío, súbelo; al final bájalo (no cuenta como Sanguavitae) y si no puede, sufre 1D3." },
+      { "id": "goremongers-fire-7", "name": "Agresión Desatada", "kind": "firefight", "cpCost": 1, "description": "Si combate en una activación en la que cargó, sus armas cuerpo a cuerpo ganan Severo esa secuencia." },
+      { "id": "goremongers-fire-8", "name": "Sed de Sangre", "kind": "firefight", "cpCost": 1, "description": "Puedes contraatacar con un operativo con orden Oculto: pasa a En guardia y solo puede Cargar, Disparar o Combatir." }
     ],
     "operatives": [
       {
@@ -7912,10 +7836,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Icono de Khorne",
-            "description": "Porta el Icono de Khorne para inspirar cargas sangrientas y rellenar los depósitos de sangre de sus aliados cercanos."
-          }
+          { "name": "Favor de Khorne", "description": "Una vez por activación, antes o después de una acción, si su tanque está vacío, súbelo." },
+          { "name": "Apoteosis Inminente", "description": "Una vez por batalla, ignora el daño normal de un dado de ataque." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -7961,10 +7883,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Cosecha carmesí",
-            "description": "Cosecha sangre de los enemigos abatidos en combate cercano para potenciar a su comando."
-          }
+          { "name": "Ritual", "description": "Regla de arma: la primera vez que inflige daño en la secuencia a un operativo en su alcance de control, puede subir su tanque (se suma a la subida normal)." },
+          { "name": "Ritual de Transfusión", "description": "Baja su tanque para subir el de otro operativo propio a 8\" (no cuenta como Sanguavitae). No en alcance de control enemigo ni con tanque vacío." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -8023,10 +7943,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Gancho de caza",
-            "description": "Dispara su empalacarne para ensartar a su presa y arrastrarla hacia una distancia letal de combate."
-          }
+          { "name": "Arrastre", "description": "Regla de arma: antes de resolver daño, mueve al objetivo hacia el Empalador hasta 2\" por cada éxito sin bloquear; después puedes descartar éxitos para no infligir su daño." },
+          { "name": "Combustible de Sangre", "description": "Baja su tanque; hasta que use un perfil de ensartacarne, todos sus perfiles ganan Severo. No en alcance de control enemigo ni con tanque vacío." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -8076,10 +7994,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Lluvia de plomo sangrienta",
-            "description": "Desata ráfagas gemelas mientras avanza sin perder ímpetu hacia la línea frontal enemiga."
-          }
+          { "name": "Incitar la Caza", "description": "Si incapacita a un enemigo a más de 2\", sube el tanque de un propio a 8\" de él. Si daña sin incapacitar con sus pistolas, el enemigo recibe una ficha de Sangrado; un propio a 8\" de él puede retirarlo para subir su tanque." },
+          { "name": "Correr y Rociar", "description": "Hace un Correr y un Disparo gratis en cualquier orden (solo perfil concentrado). No con orden Oculto ni en alcance de control enemigo." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -8125,10 +8041,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tajo decapitador",
-            "description": "Ejecuta golpes devastadores capaces de partir blindajes pesados y reclama trofeos de sus víctimas."
-          }
+          { "name": "Bruto", "description": "Cuando un dado le inflige daño crítico, puede recibir el normal en su lugar." },
+          { "name": "Reclamar Cráneo", "description": "Una vez por punto de inflexión, si incapacita a un enemigo con la gran hacha sierra, ganas 1 PM." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -8174,10 +8088,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Salto depredador",
-            "description": "Escala muros y coberturas verticales con sus picos desgarradores para emboscar objetivos aislados."
-          }
+          { "name": "Picos de Escalada", "description": "Al trepar, la distancia vertical puede contarse como 2\"." },
+          { "name": "Acechador de Azoteas", "description": "Si en esta activación saltó desde terreno elevado a 2\" o más del suelo, o combate contra un enemigo en ese terreno, sus armas cuerpo a cuerpo ganan Implacable." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -8223,10 +8135,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Frenesí de tanque sanguíneo",
-            "description": "Carga impulsado por la sed de sangre de Khorne para trabarse rápidamente con su guja sierra."
-          }
+          { "name": "Sed de Sangre Obsesiva", "description": "Una vez por punto de inflexión, al acabar un Combatir sin enemigos en su alcance de control, hace una Carga gratis de hasta 2\" aunque ya haya cargado." }
         ],
         "keywords": [
           "Traficantes de Sangre",
@@ -9439,44 +9348,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 10,
     "archetypesEs": "Infiltración / Buscar y destruir",
     "factionRules": [
-      {
-        "name": "Vanguardia Ingeniosa",
-        "description": "Despliegan trampas de mina ocultas y marcadores de emboscada antes de iniciar la fase de tiroteo."
-      },
-      {
-        "name": "Supervivientes Kin",
-        "description": "Conservan cobertura adicional y reducen el daño de armas de área en campo abierto."
-      }
+      { "name": "Ingeniosos", "description": "En el paso de preparación de cada fase de estrategia a partir de la segunda, ganas puntos de Ingenio según cuántos Yaegirs no estén en alcance de control enemigo: 5 o más, 2 puntos; de 1 a 4, 1 punto. Se pierden al final del punto de inflexión. En cada activación de un Yaegir puedes gastar 1 (si no está en alcance de control enemigo): +1 LPA hasta el final de la activación, o al activarse recupera hasta D3+1 heridas." },
+      { "name": "Exploradores Intrépidos", "description": "En el punto de inflexión 1, los Yaegirs totalmente en tu zona de despliegue pueden hacer un Reposicionar gratis terminando a 4\" o menos de ella." }
     ],
     "ploys": [
-      {
-        "id": "hernkyn-yaegirs-strat-1",
-        "name": "Terreno minado",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Coloca o reubica una trampa de mina adicional dentro de tu zona de despliegue."
-      },
-      {
-        "id": "hernkyn-yaegirs-strat-2",
-        "name": "Tiro a bocajarro",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las escopetas y revólveres Yaegir ganan Letal 5+ a 6\" o menos."
-      },
-      {
-        "id": "hernkyn-yaegirs-fire-3",
-        "name": "Emboscada de pioneros",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Detona una mina o dispara inmediatamente cuando un enemigo cruce a 3\" de un Yaegir oculto."
-      },
-      {
-        "id": "hernkyn-yaegirs-fire-4",
-        "name": "Resiliencia Kin",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Repite todos tus dados de defensa fallidos una vez por secuencia de disparo."
-      }
+      { "id": "hernkyn-yaegirs-strat-1", "name": "Enfrentamiento Oculto", "kind": "strategy", "cpCost": 1, "description": "Si dispara estando a cubierto desde la perspectiva del objetivo, sus armas ganan Incesante. Si el arma ya tenía Incesante (Bombast, Artillero) gana además Equilibrado." },
+      { "id": "hernkyn-yaegirs-strat-2", "name": "Maestría con la Hoja", "kind": "strategy", "cpCost": 1, "description": "Al combatir, o al replicar con orden Oculto, las armas cuerpo a cuerpo ganan +1 Atq (máx. 4) y Equilibrado; si ya tenían Equilibrado, ganan Incesante." },
+      { "id": "hernkyn-yaegirs-strat-3", "name": "Supervivientes Duros", "kind": "strategy", "cpCost": 1, "description": "La primera vez por punto de inflexión que un dado de ataque daña a cada Yaegir, ese daño se reduce a la mitad (redondeando arriba, mínimo 2)." },
+      { "id": "hernkyn-yaegirs-strat-4", "name": "En Posición", "kind": "strategy", "cpCost": 1, "description": "Un Yaegir con orden Oculto en cobertura no puede ser objetivo válido salvo desde 2\" o menos." },
+      { "id": "hernkyn-yaegirs-fire-5", "name": "Robusto", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan a un Yaegir, los críticos conservados por el atacante pasan a ser éxitos normales." },
+      { "id": "hernkyn-yaegirs-fire-6", "name": "Lazos que Unen", "kind": "firefight", "cpCost": 1, "description": "Al activarse un Yaegir, otro Yaegir preparado cercano puede activarse justo después, antes que el rival." },
+      { "id": "hernkyn-yaegirs-fire-7", "name": "Ningún Kin Atrás", "kind": "firefight", "cpCost": 1, "description": "Al caer un Yaegir, coloca el marcador de Kin Caído en su alcance de control; los Yaegirs a 3\" o menos convierten un fallo en éxito normal o un éxito normal en crítico al disparar, combatir o replicar." },
+      { "id": "hernkyn-yaegirs-fire-8", "name": "Defensa Firme", "kind": "firefight", "cpCost": 1, "description": "Si un enemigo termina una Carga en alcance de control de un Yaegir, otro Yaegir a 6\" o menos de este y fuera de alcance de control enemigo hace un Disparar gratis solo contra ese enemigo (sin granadas, Área ni Devastadora con distancia)." }
     ],
     "operatives": [
       {
@@ -9539,10 +9422,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Astucia de pionero",
-            "description": "Coordina emboscadas desde cobertura y mejora el impacto de su comando mediante tácticas de exploración Kin."
-          }
+          { "name": "Aventurero Veterano", "description": "Desde la segunda fase de Estrategia ganas 1 punto de Ingenio extra si está en la zona de combate y fuera de alcance de control enemigo." },
+          { "name": "Convicción Absoluta", "description": "La primera vez que iba a quedar incapacitado, se queda con 1 herida y no puede caer durante el resto de la acción; se descartan los dados de ataque restantes." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9592,10 +9473,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Emboscada silenciosa",
-            "description": "Ataca por sorpresa desde ocultación con sus hojas de plasma gemelas para abatir enemigos antes de que respondan."
-          }
+          { "name": "Acechador", "description": "Puede Cargar con orden Oculto." },
+          { "name": "Dureza Irreprimible", "description": "Si cae durante un Combatir, antes de retirarse golpea una vez con un éxito sin resolver." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9641,10 +9520,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Doble descarga forjada",
-            "description": "Dispara sus revólveres forjados en sucesión rápida para abrumar a enemigos que se acerquen a su posición."
-          }
+          { "name": "Negociación a Revólver", "description": "Gambito estratégico: hace un Disparar gratis (puede pasar a orden En guardia)." },
+          { "name": "Asesino Descarado", "description": "Tras incapacitar a un enemigo con los revólveres, tira 1D6 por cada otro enemigo a 2\" o menos; si supera su LPA, ese enemigo tiene -1 LPA hasta el final de su próxima activación." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9688,10 +9565,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Campos de minas tácticos",
-            "description": "Despliega minas subterráneas ocultas en el campo de batalla para castigar el avance enemigo."
-          }
+          { "name": "Campo de Minas", "description": "Tienes 5 marcadores boca abajo (3 minas HY-Pex y 2 señuelos) con límites de colocación. Al prepararse, si no está en alcance de control enemigo, puede volver a poner boca abajo un marcador girado en su alcance de control." },
+          { "name": "Minas HY-Pex", "description": "Si un enemigo entra en el alcance de control de un marcador (sin Yaegirs en él), se gira. Si es mina: 3 de daño y luego 1D6; si sale por debajo de su Salv, suma ese resultado como daño extra. Si sobrevive, su acción termina." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9765,10 +9640,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Munición de alto impacto",
-            "description": "Alterna entre munición perforante y explosiva para destruir objetivos blindados o grupos enemigos."
-          }
+          { "name": "Bípode", "description": "Regla de arma: gana Incesante si el operativo no se ha movido en esta activación o si es una contraacción." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9843,10 +9715,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tiro emboscado",
-            "description": "Dispara desde cobertura oculta sin revelar su posición gracias a su capa de camuflaje y rifle silenciado."
-          }
+          { "name": "Posición Oculta", "description": "El perfil oculto solo en su primer Disparar de la batalla." },
+          { "name": "Capa Weavewërke", "description": "Ignora Saturación; conserva una salvación por cobertura adicional o una como crítico." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9905,10 +9775,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ojo del rastreador",
-            "description": "Marca rutas seguras para sus aliados y abate centinelas enemigos en absoluto silencio."
-          }
+          { "name": "Visor Panespectral", "description": "Al disparar a un operativo a 6\" o menos, sus armas ganan Buscar ligera y el objetivo no puede estar oscurecido." },
+          { "name": "Rastreador", "description": "Al disparar o combatir contra un enemigo ya activado a 6\" o menos, sus armas ganan Castigador." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -9986,10 +9854,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tenacidad de la frontera",
-            "description": "Avanza cubriendo flancos con escopetas bólter o combinaciones de revólver y cuchillo de plasma."
-          }
+          { "name": "Intrépido", "description": "Si gastas un punto de Ingenio en él, el +1 LPA dura hasta el inicio de su siguiente activación y la recuperación pasa a 4 heridas." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -11580,44 +11445,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 12,
     "archetypesEs": "Cualquier arquetipo",
     "factionRules": [
-      {
-        "name": "Séquito del Ordo",
-        "description": "Combinan especialistas de la Inquisición con tropas auxiliares imperiales y el Cráneo-Tomo retransmisor."
-      },
-      {
-        "name": "Voluntad Inquisitorial",
-        "description": "Pueden anular ardides enemigos una vez por batalla mediante autoridad absoluta del Interrogador."
-      }
+      { "name": "Requisa Inquisitorial", "description": "Los requisados cambian su palabra clave de facción por AGENTE INQUISITORIAL, no usan ardides ni equipo de su facción original y solo conservan las reglas de facción que indique su ficha de requisa." },
+      { "name": "Tomos Inquisitoriales", "description": "Gambito estratégico del Interrogador: él recibe una regla de tomo y el Cráneo-Tomo la otra. Denuncia: amigos a 2\" ganan +1 Atq al atacar o replicar contra enemigos dentro de 2\" del portador. Santificación: enemigos que atacan a amigos dentro de 2\" del portador tienen -1 Atq, sin bajar de 2." }
     ],
     "ploys": [
-      {
-        "id": "inquisitorial-agents-strat-1",
-        "name": "Autoridad del Ordo",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Aumenta en 1 el coste en PM del próximo ardid que intente usar tu oponente."
-      },
-      {
-        "id": "inquisitorial-agents-strat-2",
-        "name": "Purga inquebrantable",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los agentes inquisitoriales ganan Equilibrado contra enemigos del Caos o Xenos."
-      },
-      {
-        "id": "inquisitorial-agents-fire-3",
-        "name": "Sello de interrogación",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Obliga a un agente enemigo cercano a revelar su orden o sufrir -1 a su próximo ataque."
-      },
-      {
-        "id": "inquisitorial-agents-fire-4",
-        "name": "Sacrificio por el Imperio",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Redirige un ataque hacia un auxiliar aliado o realiza una acción de disparo gratuita al caer."
-      }
+      { "id": "inquisitorial-agents-strat-1", "name": "Denunciar", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo y tira 1D3: no puede activarse hasta ser el último enemigo o hasta que el rival active tantos enemigos como el resultado. Cuesta 1 PM más por cada uso anterior." },
+      { "id": "inquisitorial-agents-strat-2", "name": "Escrutinio Intenso", "kind": "strategy", "cpCost": 1, "description": "Los enemigos a 4\" o menos de un agente amigo no pueden estar a cubierto al elegirlos como objetivo (conservan la salvación por cobertura salvo que el agente esté a 2\" o menos)." },
+      { "id": "inquisitorial-agents-strat-3", "name": "Presa", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo como presa del punto de inflexión: los agentes ganan Incesante al disparar, combatir o replicar contra él; si cae, elige otra." },
+      { "id": "inquisitorial-agents-strat-4", "name": "Jurisdicción Irrefutable", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un agente a 3\" o menos de un objetivo, repite un dado de defensa; si disputa el marcador, repite todos los que muestren un resultado elegido." },
+      { "id": "inquisitorial-agents-fire-5", "name": "Autoridad Absoluta", "kind": "firefight", "cpCost": 1, "description": "Cancela un ardid del rival (no Repetición de mando ni ardides de 0 PM); recupera sus PM y no puede repetirlo ese punto de inflexión; cada ardid solo una vez por batalla. Cuesta 2 PM si cancelas un ardid de estrategia." },
+      { "id": "inquisitorial-agents-fire-6", "name": "Persecución Implacable", "kind": "firefight", "cpCost": 1, "description": "Si un enemigo a 2\" o menos de un agente preparado se mueve, el agente hace un Reposicionar gratis (terminando a 2\" o menos de él) o una Carga gratis; si no puede, se devuelve el ardid." },
+      { "id": "inquisitorial-agents-fire-7", "name": "La Voluntad del Emperador", "kind": "firefight", "cpCost": 1, "description": "Al activarse un agente, ignora los cambios a sus atributos (incluidas armas) durante esa activación." },
+      { "id": "inquisitorial-agents-fire-8", "name": "Presencia Intimidante", "kind": "firefight", "cpCost": 1, "description": "Un enemigo a 3\" o menos de un agente (6\" de un Místico) paga 1 PA más por Recoger marcador o acciones de misión (salvo Accionar escotilla)." }
     ],
     "operatives": [
       {
@@ -11657,10 +11496,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Autoridad absoluta",
-            "description": "Emite decretos inquisitoriales que alteran la iniciativa y coordinan las operaciones tácticas del séquito."
-          }
+          { "name": "Tomos Inquisitoriales", "description": "Gambito estratégico (si está en la zona de combate): reparte Denuncia y Santificación entre él y el Cráneo-Tomo (ver reglas de facción)." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11681,10 +11517,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "portraitUrl": "/operatives/inquisitorial-agents/op-02.jpg",
         "weapons": [],
         "rules": [
-          {
-            "name": "Lectura de edictos",
-            "description": "Proyecta plegarias y registros prohibidos que conceden repeticiones de tiradas y protegen la voluntad de los agentes cercanos."
-          }
+          { "name": "Tomo Consagrado", "description": "Puede llevar una regla de tomo y la conserva aunque el Interrogador caiga." },
+          { "name": "Máquina", "description": "Solo hace Carga, Correr, Retroceder y Reposicionar (y Brecha/Accionar escotilla en Tomb World); no replica ni apoya; su LPA cuenta 1 menos para controlar marcadores; con orden Oculto en cobertura no es objetivo salvo desde 2\"." },
+          { "name": "Prescindible", "description": "No cuenta para operaciones de eliminación rivales, recuento de operativos iniciales ni puntuaciones de escapar, sobrevivir o incapacitar." },
+          { "name": "Activación en Grupo", "description": "Se activa encadenado con el Interrogador (uno justo después del otro, si se puede)." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11730,10 +11566,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Fervor implacable",
-            "description": "Canaliza su devoción inquisitorial para ignorar heridas graves y cargar con su enorme espada sierra a dos manos."
-          }
+          { "name": "Propósito Irreprimible", "description": "Si cae durante un Combatir, golpea una vez con un éxito sin resolver antes de retirarse." },
+          { "name": "Fanático", "description": "Cuando un dado de ataque le inflige 3 o más de daño, tira 1D6: con 5+ reduce ese daño en 1." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11789,10 +11623,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Superviviente endurecido",
-            "description": "Su instinto de caza en mundos hostiles le permite resistir daño letal y golpear primero en cuerpo a cuerpo."
-          }
+          { "name": "Cazador", "description": "Puede Cargar con orden Oculto." },
+          { "name": "Curtido", "description": "Una vez por punto de inflexión, al combatir o replicar, ignora el daño de un éxito normal enemigo." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11836,10 +11668,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Anatema psíquica",
-            "description": "Purga la disformidad mediante salmos sancionadores que suprimen poderes psíquicos y acciones de apoyo rivales."
-          }
+          { "name": "Hexorcizar", "description": "Mientras un enemigo esté visible y a 6\" o menos, el rival no puede repetir dados de ataque ni de defensa para él." },
+          { "name": "Castigar", "description": "Un enemigo objetivo válido a 6\" o menos pierde una de sus reglas (no de arma) hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11885,10 +11715,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Redención en combate",
-            "description": "Lucha de forma temeraria en primera línea para expiar sus crímenes mediante asaltos incendiarios."
-          }
+          { "name": "Máscara Química", "description": "Ignora cambios de LPA y penalizaciones por herida; no le afectan Choque ni Aturdidor." },
+          { "name": "Cruel", "description": "Contra enemigos heridos, sus armas ganan Implacable." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11961,10 +11789,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Doble desenfunde",
-            "description": "Dispara sus dos pistolas en rápida sucesión eliminando centinelas en silencio o perforando blindajes con plasma."
-          }
+          { "name": "Pistolero", "description": "Ignora cambios al Imp de sus armas a distancia." },
+          { "name": "Andanada de Pistolas", "description": "Hace dos Disparar gratis, uno con la pistola de plasma y otro con la autopistola, en cualquier orden. No con orden Oculto ni en una activación en que ya disparó (ni dispara después)." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -12067,10 +11893,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mente esclavizada",
-            "description": "Su chasis cibernético soporta armamento pesado de apoyo bajo la dirección táctica directa del séquito inquisitorial."
-          }
+          { "name": "Lobotomizado", "description": "Al activarse, si está visible y a 3\" o menos de otro agente amigo (no Servidor Artillero), gana +1 LPA durante esa activación." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -12093,9 +11916,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "inquisitorial-agents-autosavant-w1", "name": "Apéndices mecánicos", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Escribano", "description": "Si está en la zona de aniquilación, cada vez que el rival usa un ardid después del primero (salvo Repetición de mando) ganas 1 PM. Máximo 2 PM por punto de inflexión." },
-          { "name": "Informe irrefutable", "description": "Si disputa un objetivo o tu marcador de misión, siempre lo controla." },
-          { "name": "Armado a la ligera", "description": "Solo puede usar las armas de su ficha y no hace acciones únicas." }
+          { "name": "Escribano", "description": "Cada vez que el rival usa un ardid tras el primero (salvo Repetición de mando), ganas 1 PM si está en la zona de combate; máx. 2 PM por punto de inflexión." },
+          { "name": "Informe Irrefutable", "description": "Si disputa un objetivo o tu marcador de misión, siempre lo controla." },
+          { "name": "Armado a la Ligera", "description": "Solo usa armas de su ficha y no hace acciones únicas." }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Escriba del Ordo"]
       },
@@ -12115,8 +11938,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "inquisitorial-agents-enlightener-w2", "name": "Hojas gemelas", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado", "Desgarradora"] }
         ],
         "rules": [
-          { "name": "Sin escapatoria", "description": "Si un enemigo en su zona de control intenta Retroceder, tira 1D6 (−1 si ese enemigo tiene más Heridas que él, +1 si está herido): con 4+ no puede hacerlo y pierde los PA." },
-          { "name": "Extraer información", "description": "Ganas 1 PM cuando un enemigo cae dentro de su zona de control." }
+          { "name": "Sin Escapatoria", "description": "Si un enemigo en su alcance de control intenta Retroceder, tira 1D6 (-1 si el enemigo tiene más Heridas, +1 si está herido): con 4+ no puede hacerlo y pierde los PA." },
+          { "name": "Extraer Información", "description": "Ganas 1 PM cuando un enemigo cae dentro de su alcance de control." }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Extractor de confesiones"]
       },
@@ -12136,9 +11959,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "inquisitorial-agents-mystic-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Portaicono", "description": "Su LPA cuenta 1 más para controlar marcadores." },
-          { "name": "Armado a la ligera", "description": "Solo puede usar las armas de su ficha." },
-          { "name": "Escrutar", "description": "Psíquica. Un Agente Inquisitorial a 6″ o menos gana Guía (al atacar, convierte un fallo en éxito normal o un normal en crítico) o Protección (lo mismo con un dado de defensa contra disparos) hasta la próxima activación del Místico, hasta que este caiga o hasta que repita la acción. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+          { "name": "Portaestandarte", "description": "Su LPA cuenta 1 más para controlar marcadores (acumulable)." },
+          { "name": "Armado a la Ligera", "description": "Solo usa armas de su ficha." },
+          { "name": "Escrutar", "description": "Psíquica: un agente a 6\" o menos gana Guía (al atacar convierte un fallo en normal o un normal en crítico) o Protección (lo mismo en defensa contra disparos) hasta la siguiente activación del Místico, su caída o repetir la acción. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Vidente psíquico", "Psíquico"]
       }

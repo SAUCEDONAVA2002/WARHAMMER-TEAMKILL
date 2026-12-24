@@ -722,44 +722,17 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 10,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      {
-        "name": "Red noética",
-        "description": "El Tecnoarqueólogo y el Subcapataz generan puntos de red que los servidores gastan para mejorar sus tiradas o realizar acciones."
-      },
-      {
-        "name": "Protocolos de servidor",
-        "description": "Mientras estén en alcance de un nodo noético, los servidores repiten un dado de ataque o defensa por activación."
-      }
+      { "name": "Red Noosférica", "description": "Una vez por activación de un servidor amigo, antes o después de una acción, puedes gastar 1 PA para TRANSFERIR ENERGÍA (deja un -1 LPA). Tras esa activación, otro servidor amigo puede hacer un CONTRAATAQUE DE RED antes de que actúe el rival: elige orden y hace gratis una acción de 1 PA sin moverse más de 2\". No necesita orden En guardia; nadie contraataca dos veces por punto de inflexión; operativos con LPA menor que 2 no pueden usar esta regla." }
     ],
     "ploys": [
-      {
-        "id": "battleclade-strat-1",
-        "name": "Sobrecarga binárica",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las armas de arco y plasma de tus servidores ganan Penetración Crítica 1 hasta el final del turno."
-      },
-      {
-        "id": "battleclade-strat-2",
-        "name": "Cántico del Omnissiah",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los servidores amigos recuperan 1D3 heridas al iniciar su activación dentro de cobertura."
-      },
-      {
-        "id": "battleclade-fire-3",
-        "name": "Enlace de prioridad",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Activa inmediatamente a un servidor conectado a la red tras finalizar la activación del Tecnoarqueólogo."
-      },
-      {
-        "id": "battleclade-fire-4",
-        "name": "Blindaje cibernético",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Reduce en 1 el daño de cada éxito normal recibido por un servidor durante una secuencia de disparo."
-      }
+      { "id": "battleclade-strat-1", "name": "Deber de Recuperación", "kind": "strategy", "cpCost": 1, "description": "Una vez por acción, la repetición de mando cuesta 0 PM si la tirada es de un operativo propio que disputa un objetivo o tu marcador de misión." },
+      { "id": "battleclade-strat-2", "name": "Encantamiento del Alma de Hierro", "kind": "strategy", "cpCost": 1, "description": "Cuando un dado de ataque inflige 3 o más de daño a un operativo propio, tira 1D6: con 4+ resta 1 a ese daño." },
+      { "id": "battleclade-strat-3", "name": "Posesión Noosférica", "kind": "strategy", "cpCost": 1, "description": "APOYO. Servidores propios a 6\" de un Auto-Proxy o del Supervisor amigos ganan Preciso 1 (alcance +3\" si ese operativo controla tu dispositivo de comunicaciones)." },
+      { "id": "battleclade-strat-4", "name": "Adquisición Prioritaria", "kind": "strategy", "cpCost": 1, "description": "Elige un objetivo o tu marcador de misión: el LPA de tus operativos que lo disputan cuenta +1 para controlarlo, y los que estén a 3\" ganan +1 Atq cuerpo a cuerpo (máx. 4)." },
+      { "id": "battleclade-fire-5", "name": "Acceso Remoto", "kind": "firefight", "cpCost": 1, "description": "Durante la activación de un Tecnosacerdote propio, una vez: puede hacer una acción de misión con el marcador a 4\" en vez de en su alcance de control, u Accionar escotilla a 4\" del acceso." },
+      { "id": "battleclade-fire-6", "name": "Súplica Autoférrica", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan a un Tecnosacerdote propio, ignora la regla Penetración en esa secuencia." },
+      { "id": "battleclade-fire-7", "name": "Exorcismo de Sistema", "kind": "firefight", "cpCost": 1, "description": "Al ir a activar un operativo propio, quítale un efecto o cambio de atributo enemigo (también el -1 LPA de Transferir Energía); no cura heridas, ni quita la herida grave ni reglas del pack de misión." },
+      { "id": "battleclade-fire-8", "name": "Sustitución Servil", "kind": "firefight", "cpCost": 1, "description": "Cuando atacan a un Tecnosacerdote propio (disparo o combate), un servidor propio a 3\" pasa a ser el objetivo; en disparo solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." }
     ],
     "operatives": [
       {
@@ -803,10 +776,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Escáner Omnispex",
-            "description": "Permite a los servidores cercanos ignorar cobertura ligera y reduce el coste de acciones de misión."
-          }
+          { "name": "Buscador de Arcanos Divinos", "description": "Gambito estratégico: cambia su orden y/o hace gratis Omniescáner, Retroceder, Place/Recoger marcador, Reposicionar o acción de misión; los movimientos deben acabar en tu zona o controlando un objetivo/marcador." },
+          { "name": "Omniescáner", "description": "Marca un enemigo visible o a 8\"; tus operativos que le disparan, combaten o responden ganan Incesante. No dentro de alcance de control enemigo." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -852,10 +823,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vínculo de Mando Noético",
-            "description": "Otorga puntos de red a los servidores aliados para mejorar sus tiradas de impacto o ejecucion de ordenes."
-          }
+          { "name": "Acumulador Datacoronal", "description": "APOYO: tira 1D3 por los operativos propios a 6\" de él o de un Auto-Proxy; si el resultado no supera los objetivos que disputan, ganas 1 PM." },
+          { "name": "Anulación de Red", "description": "APOYO: un servidor a 6\" de él o de un Auto-Proxy hace al instante un Contraataque de Red sin Transferir Energía (o un Auto-Proxy hace un Correr gratis); hasta dos veces por activación, no en alcance de control enemigo." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -890,10 +859,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Nodo Auto-Proxy",
-            "description": "Actua como nodo repetidor de ordenes para servidores aliados a corta distancia e interfiere comunicadores rivales."
-          }
+          { "name": "Ojo Aquiliano", "description": "Si un operativo propio dispara a un enemigo visible para este, sus armas a distancia ganan Saturación (no si este está en alcance de control enemigo)." },
+          { "name": "Mirada del Omnissiah", "description": "Elige un enemigo visible: hasta fin del punto de inflexión, al dispararle tus operativos ganan Buscar ligera y el enemigo no puede estar oscurecido." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -954,10 +921,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Corte Estructural",
-            "description": "Sus herramientas de corte atraviesan blindajes pesados y coberturas reforzadas en combate cercano."
-          }
+          { "name": "Brecha", "description": "Coloca un marcador de Brecha junto a un elemento de terreno en su alcance de control; partes de hasta 1\" de grosor a 1\" del marcador son accesibles." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -991,10 +955,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Protocolo Servoquirurgico",
-            "description": "Una vez por punto de inflexión, restaura heridas perdidas a un agente aliado cercano o evita su baja."
-          }
+          { "name": "Matriz de Mecanosutura", "description": "Una vez por punto de inflexión, si otro operativo propio visible a 3\" va a quedar incapacitado (y ninguno está en alcance de control enemigo), queda con 1 herida y no puede caer en esa acción; después hace un Correr gratis hasta el alcance de control de este. No si este es objetivo del mismo disparo." },
+          { "name": "Reparación Expeditiva", "description": "Un operativo propio en su alcance de control recupera 1D3+3 heridas (no el salvado por Matriz de Mecanosutura ese punto de inflexión). No en alcance de control enemigo." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -1066,12 +1028,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Rutina de Asalto",
-            "description": "Al recibir señal de red del Subcapataz, puede encadenar disparo y carga en la misma activación."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Clado de Batalla",
           "Imperium",
@@ -1144,12 +1101,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             ]
           }
         ],
-        "rules": [
-          {
-            "name": "Estabilización Bipédica",
-            "description": "Conserva precisión al disparar armamento pesado mientras mantiene una posición estable en cobertura."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Clado de Batalla",
           "Imperium",
@@ -1163,44 +1115,32 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 8,
     "archetypesEs": "Buscar y Destruir / Seguridad / Reconocimiento / Infiltración",
     "factionRules": [
-      {
-        "name": "Técnicas de Aspecto",
-        "description": "Cada guerrero Vengador, Banshee o Escorpión accede a cinco técnicas exclusivas de su Senda (una por activación)."
-      },
-      {
-        "name": "Agilidad Aeldari",
-        "description": "Tus agentes ignoran las primeras 2\" de descenso vertical y cruzan terreno ligero sin penalización al cargar."
-      }
+      { "name": "Técnicas de Aspecto", "description": "Cada técnica pertenece a un Aspecto y solo la usa un operativo de ese Aspecto. Máximo una técnica por activación o contraacción, y cada técnica una vez por punto de inflexión (dos veces si todo el equipo es del mismo Aspecto)." },
+      { "name": "La Aflicción (Banshee)", "description": "Si tras una Carga incapacita al enemigo y queda fuera de alcance de control de enemigos, puede hacer otra Carga gratis con el movimiento sobrante (hasta dos Cargas en la activación)." },
+      { "name": "Grito que Roba (Banshee)", "description": "Al combatir o replicar, resuelve un éxito antes de empezar y debe usarse para bloquear." },
+      { "name": "Alarido que Mata (Banshee)", "description": "Al Disparar puede usar un arma a distancia especial: Atq 5, Imp 3+, Daño 1/2, Alcance 6\", Saturación, Buscar ligera, Aturdidor, Ráfaga 1\"." },
+      { "name": "Lluvia de Lágrimas (Banshee)", "description": "Tras golpear con un crítico a un enemigo que sobrevive, termina la secuencia de combate y hace un Correr o Retroceder gratis de hasta 3\"." },
+      { "name": "Acrobacia (Banshee)", "description": "Durante una acción de movimiento ignora distancia vertical, puede atravesar y moverse dentro del alcance de control enemigo y salir de él al Cargar; la Carga queda limitada a su Mov." },
+      { "name": "Vigilancia del Vengador", "description": "Al Disparar con catapulta shuriken (o gemela), el arma gana Letal 5+ en esa acción." },
+      { "name": "Inquebrantable, Inamovible (Vengador)", "description": "Cuando le disparan y saca dos o más fallos en defensa, descarta uno para convertir otro en éxito normal." },
+      { "name": "Huracán Cortante (Vengador)", "description": "Durante un Reposicionar puede Disparar con un arma shuriken y luego seguir con el movimiento sobrante." },
+      { "name": "Muerte de Mil Filos (Vengador)", "description": "Al Disparar con catapulta shuriken (o gemela), el arma gana Ráfaga 2\" pero solo un objetivo secundario." },
+      { "name": "Furia de la Llama Moribunda (Vengador)", "description": "Hasta su siguiente activación ignora los cambios de atributos por estar herido (incluidas sus armas)." },
+      { "name": "Golpear y Desvanecerse (Escorpión)", "description": "Si incapacita a un enemigo al combatir o replicar y queda a más de 3\" de enemigos, pasa a orden Oculto y hace un Correr gratis." },
+      { "name": "Ojo del Escorpión", "description": "Al Disparar con pistola shuriken, el arma gana Buscar ligera en esa acción." },
+      { "name": "Acecho Paciente, Golpe Súbito (Escorpión)", "description": "Al Reposicionar desde orden Oculto puede pasar por el alcance de control enemigo (sin terminar ahí) e infligir D3+2 de daño a un enemigo junto al que pasó." },
+      { "name": "Golpes Despiadados (Escorpión)", "description": "La primera vez que golpea con un crítico en un combate, su arma cuerpo a cuerpo gana Choque hasta el final de la secuencia." },
+      { "name": "Uno con la Penumbra (Escorpión)", "description": "Hasta su siguiente activación, con orden Oculto y en cobertura no puede ser elegido como objetivo válido salvo desde 2\" o menos." }
     ],
     "ploys": [
-      {
-        "id": "blades-of-khaine-strat-1",
-        "name": "Danza de la muerte",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus guerreros pueden realizar una acción gratuita de Correr tras incapacitar a un enemigo en combate."
-      },
-      {
-        "id": "blades-of-khaine-strat-2",
-        "name": "Gracia de Khaine",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Al defender en cobertura o combatir en objetivos, repite un dado por activación."
-      },
-      {
-        "id": "blades-of-khaine-fire-3",
-        "name": "Grito paralizante",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Al cargar con una Banshee, el objetivo sufre -1 a sus dados de ataque en esa secuencia de combate."
-      },
-      {
-        "id": "blades-of-khaine-fire-4",
-        "name": "Golpe de las sombras",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Un Escorpión puede combatir inmediatamente tras salir de Ocultarse sin esperar represalia."
-      }
+      { "id": "blades-of-khaine-strat-1", "name": "Prevenidos", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un operativo amigo que está preparado, repites los dados de defensa que muestren un resultado elegido." },
+      { "id": "blades-of-khaine-strat-2", "name": "Danza de la Muerte", "kind": "strategy", "cpCost": 1, "description": "Intercambia la posición de dos operativos amigos visibles entre sí y a 6\" o menos." },
+      { "id": "blades-of-khaine-strat-3", "name": "Aplomo Implacable", "kind": "strategy", "cpCost": 1, "description": "Al combatir contra un enemigo preparado, las armas cuerpo a cuerpo amigas ganan Incesante." },
+      { "id": "blades-of-khaine-strat-4", "name": "Venganza de Khaine", "kind": "strategy", "cpCost": 1, "description": "Al disparar a un enemigo ya activado, las armas a distancia amigas ganan Incesante." },
+      { "id": "blades-of-khaine-fire-5", "name": "Viento de Filos", "kind": "firefight", "cpCost": 1, "description": "Un operativo amigo puede hacer dos acciones de Combatir en su activación." },
+      { "id": "blades-of-khaine-fire-6", "name": "Lluvia de Estrellas", "kind": "firefight", "cpCost": 1, "description": "Un operativo amigo puede hacer dos acciones de Disparar en su activación." },
+      { "id": "blades-of-khaine-fire-7", "name": "Luz Menguante", "kind": "firefight", "cpCost": 1, "description": "Durante la activación de un operativo amigo, antes o después de una acción, puede hacer Retroceder con 1 PA menos." },
+      { "id": "blades-of-khaine-fire-8", "name": "Desdén", "kind": "firefight", "cpCost": 1, "description": "Cuando un operativo amigo replica o recibe disparos, el rival no puede repetir dados de ataque." }
     ],
     "operatives": [
       {
@@ -1300,10 +1240,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Escudo Destellante",
-            "description": "Su escudo destellante otorga salvación invulnerable frente a disparos enemigos a corta distancia."
-          }
+          { "name": "Exarca", "description": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación." },
+          { "name": "Tácticas Defensivas", "description": "Sus armas ganan Equilibrado cuando disputa un objetivo o dispara a un enemigo que disputa uno." },
+          { "name": "Escudo Destellante", "description": "Solo con esa opción: quien dispare a un amigo visible y a 2\" o menos del portador ignora Penetración." }
         ],
         "keywords": [
           "Filos de Khaine",
@@ -1347,10 +1286,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Técnica de Fuego Vigilante",
-            "description": "Puede emplear técnicas de aspecto para disparar en alerta o potenciar sus descargas shuriken."
-          }
+          { "name": "Tácticas Defensivas", "description": "Sus armas ganan Equilibrado cuando disputa un objetivo o dispara a un enemigo que disputa uno." }
         ],
         "keywords": [
           "Filos de Khaine",
@@ -1448,10 +1384,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Máscara Banshee",
-            "description": "Su máscara aullante reduce el impacto de los enemigos trabados en combate tras una carga."
-          }
+          { "name": "Exarca", "description": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación." },
+          { "name": "Máscara Banshee", "description": "Mientras combate, las armas cuerpo a cuerpo del enemigo empeoran 1 su Imp (no acumulable con estar herido)." }
         ],
         "keywords": [
           "Filos de Khaine",
@@ -1498,10 +1432,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Grito Acrobático",
-            "description": "Salta sobre terreno ligero al cargar y anula el fuego defensivo enemigo mediante técnicas de aspecto."
-          }
+          { "name": "Máscara Banshee", "description": "Mientras combate, las armas cuerpo a cuerpo del enemigo empeoran 1 su Imp (no acumulable con estar herido)." }
         ],
         "keywords": [
           "Filos de Khaine",
@@ -1588,10 +1519,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mandiblasters",
-            "description": "Sus mandiblasters infligen daño automático al iniciar un combate cuerpo a cuerpo antes de tirar dados."
-          }
+          { "name": "Exarca", "description": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación." },
+          { "name": "Mandiblásters", "description": "Al Combatir, al inicio del paso de tirar dados de ataque, puede infligir 2 de daño al enemigo de esa secuencia." }
         ],
         "keywords": [
           "Filos de Khaine",
@@ -1638,10 +1567,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Senda de las Sombras",
-            "description": "Mantiene ocultación en terreno denso y mejora sus ataques cuerpo a cuerpo al emboscar desde cobertura."
-          }
+          { "name": "Mandiblásters", "description": "Al Combatir, al inicio del paso de tirar dados de ataque, puede infligir 2 de daño al enemigo de esa secuencia." }
         ],
         "keywords": [
           "Filos de Khaine",
@@ -2248,44 +2174,17 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 13,
     "archetypesEs": "Infiltración / Seguridad",
     "factionRules": [
-      {
-        "name": "Emboscada del Culto",
-        "description": "En el primer punto de inflexión, tus Hermanos de Progenie pueden cambiar su orden inicial al activarse y repetir unos al impactar."
-      },
-      {
-        "name": "Vínculo genético",
-        "description": "El Patriarca, Primus o Magus extienden auras telepáticas que potencian las órdenes y tiradas cercanas."
-      }
+      { "name": "Fuego Cruzado", "description": "Cuando un amigo dispara o combate (no al replicar) contra un enemigo que sobrevive, ese enemigo recibe una de tus fichas de Fuego Cruzado. Al disparar, combatir o replicar contra un enemigo con fichas, puedes retirar fichas: cada una permite repetir un dado de ataque." }
     ],
     "ploys": [
-      {
-        "id": "brood-brothers-strat-1",
-        "name": "Insurrección coordinada",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Dos agentes amigos a 6\" de un marcador de objetivo pueden ganar +1 LPA hasta el final de su activación."
-      },
-      {
-        "id": "brood-brothers-strat-2",
-        "name": "Ocultos entre las filas",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los agentes con orden de Ocultarse conservan un dado de defensa adicional en cobertura."
-      },
-      {
-        "id": "brood-brothers-fire-3",
-        "name": "Fuego cruzado",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Tras disparar a un objetivo, el siguiente disparo amigo contra ese mismo blanco gana Incesante."
-      },
-      {
-        "id": "brood-brothers-fire-4",
-        "name": "Por los Cuatro Brazos",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Permite que un Hermano de Progenie realice una acción de misión gratuita aunque esté en zona de control."
-      }
+      { "id": "brood-brothers-strat-1", "name": "Omnipresentes", "kind": "strategy", "cpCost": 1, "description": "En cada activación amiga, ignora las primeras 2\" de distancia vertical en una escalada." },
+      { "id": "brood-brothers-strat-2", "name": "Alzamiento", "kind": "strategy", "cpCost": 1, "description": "La primera vez que un amigo dispara o combate en una activación tras pasar de Oculto a En guardia, su objetivo recibe una ficha de Fuego Cruzado al ser elegido (no si se activó en alcance de control enemigo)." },
+      { "id": "brood-brothers-strat-3", "name": "Atrincherados", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un amigo que tiene salvación por cobertura de terreno Pesado, conserva una salvación por cobertura adicional." },
+      { "id": "brood-brothers-strat-4", "name": "Devoción al Culto", "kind": "strategy", "cpCost": 1, "description": "Si un amigo (no Patriarca) queda incapacitado combatiendo o replicando, tira 1D6 para golpear al enemigo con un éxito sin resolver antes de retirarlo." },
+      { "id": "brood-brothers-fire-5", "name": "Coordinación Despiadada", "kind": "firefight", "cpCost": 1, "description": "Al disparar, determina terreno interpuesto y cobertura desde otro amigo visible para tirador y objetivo que no esté en alcance de control enemigo." },
+      { "id": "brood-brothers-fire-6", "name": "Lealtad Incondicional", "kind": "firefight", "cpCost": 1, "description": "Cuando un LÍDER amigo es elegido como objetivo, un BROODGUARD cercano (no LÍDER) pasa a ser el objetivo; sin efecto contra Área o Ráfaga. El Veterano puede usarlo a 0 PM si es él quien recibe el ataque." },
+      { "id": "brood-brothers-fire-7", "name": "Idolatría", "kind": "firefight", "cpCost": 1, "description": "Un amigo a 6\" o menos de un LÍDER o ICONWARD que dispara o combate convierte un fallo en éxito normal, o un éxito normal en crítico." },
+      { "id": "brood-brothers-fire-8", "name": "Insidiosos", "kind": "firefight", "cpCost": 1, "description": "Tras una activación, un amigo que no sea objetivo válido ni al inicio ni al final puede hacer un Correr gratis. No en el primer punto de inflexión." }
     ],
     "operatives": [
       {
@@ -2374,10 +2273,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mente Táctica del Culto",
-            "description": "Coordina emboscadas de fuego cruzado y cede prioridad de activación a los hermanos de progenie cercanos."
-          }
+          { "name": "Coordinar", "description": "Gambito estratégico (si está en la zona de combate): un enemigo recibe una ficha de Fuego Cruzado." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2412,10 +2308,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Soberano Telepático",
-            "description": "Cuenta como tres selecciones del comando, lanza poderes psíquicos devastadores y destroza blindajes."
-          }
+          { "name": "Depredador Alfa", "description": "Quien le dispara ignora Penetración. Puede activarse dos veces por punto de inflexión mientras tenga PA (sigue preparado tras la primera); por punto de inflexión no mueve más de 9\" ni gasta más de 4 PA." },
+          { "name": "Monstruo", "description": "No usa armas ni acciones únicas ajenas a su ficha (salvo A las Sombras y Control Mental). Con orden Oculto no puede usar terreno Ligero para estar a cubierto." },
+          { "name": "A las Sombras", "description": "Cambia su orden. No en alcance de control enemigo." },
+          { "name": "Control Mental", "description": "Psíquica: tirada enfrentada 1D6 + LPA contra un enemigo visible a 2\" o menos; si ganas, ese enemigo pasa a ser amigo hasta el final de la activación, puedes cambiar su orden y hace una acción gratis (solo Correr como movimiento). Ese segundo efecto una vez por batalla." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2476,10 +2372,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Maestro de Emboscada",
-            "description": "Cuenta como dos selecciones y marca objetivos prioritarios para que todo el comando repita tiradas contra ellos."
-          }
+          { "name": "Puño del Patriarca", "description": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación." },
+          { "name": "Cerebro", "description": "Una vez por punto de inflexión, tras la tirada de iniciativa (si está en la zona de combate): suma 1 a tu resultado, o repite si no tuviste la iniciativa el punto anterior. Cada opción una vez por batalla." },
+          { "name": "Conspirar", "description": "Ganas 1 PM. Una vez por punto de inflexión; no en alcance de control enemigo." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2538,10 +2433,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Hipnosis Mental",
-            "description": "Cuenta como dos selecciones y proyecta interferencia telepática que altera las ordenes del enemigo."
-          }
+          { "name": "Líder Espiritual", "description": "Gambito estratégico (si está en la zona de combate): hasta el final del punto de inflexión o hasta que caiga, los amigos ignoran los cambios de atributos por estar heridos (incluidas armas) o ignoran los cambios de LPA." },
+          { "name": "Sobrecarga Telepática", "description": "Psíquica: un enemigo objetivo válido tiene -1 LPA hasta el final de su activación. No en alcance de control enemigo." },
+          { "name": "Asalto Mental", "description": "Psíquica: inflige 2 de daño (4 si está a 6\" o menos) y sigue tirando 1D6; cada resultado mayor que el LPA del objetivo repite ese daño, hasta 8 en total. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2650,12 +2544,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Arsenal de Insurrección",
-            "description": "Despliega armamento especial sustraido de arsenales imperiales para destruir objetivos blindados."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Hermanos de Progenie",
           "Xenos",
@@ -2703,10 +2592,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Trampas Explosivas",
-            "description": "Coloca cargas de demolición y trampas explosivas en puntos estrategicos para frenar el avance enemigo."
-          }
+          { "name": "Desafío Final", "description": "Si queda incapacitado, puede hacer una acción Explosivos gratis antes de retirarse." },
+          { "name": "Granadero", "description": "Usa granadas frag y krak sin gastar su Limitada y con +1 al Imp." },
+          { "name": "Explosivos", "description": "Primera vez: coloca el marcador de explosivos en su alcance de control. Segunda vez: 2D6 de daño (tirados por separado) a cada operativo a 2\" o menos del marcador salvo que haya terreno Pesado totalmente interpuesto. Máx. dos veces por batalla; no en alcance de control enemigo ni en una activación con Carga, Correr o Retroceder." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2776,10 +2664,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vigilia Subterránea",
-            "description": "Mantiene ocultación al vigilar corredores de tiro y elimina líderes enemigos a larga distancia."
-          }
+          { "name": "Posición Oculta", "description": "El perfil oculto solo puede usarse la primera vez que dispara en la batalla." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2814,10 +2699,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Embestida Venenosa",
-            "description": "Sus hojas impregnadas en toxinas xenos infligen golpes críticos letales en espacios cerrados."
-          }
+          { "name": "Asesino", "description": "Puede Cargar con orden Oculto." },
+          { "name": "Contraataque", "description": "Al combatir o replicar, cada vez que el rival resuelve un éxito normal, inflige 1 de daño al enemigo de esa secuencia." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2841,7 +2724,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Devoto", "description": "Una vez por punto de inflexión, al combatir o replicar, ignora el daño de un éxito normal enemigo." },
-          { "name": "Emisor psiren", "description": "Cuando un aliado dispara, combate o replica contra un enemigo a 6″ o menos de este agente, puede repetir un dado de ataque." }
+          { "name": "Emisor Psiren", "description": "Cuando un amigo dispara, combate o replica contra un enemigo a 6\" o menos de este operativo, repite un dado de ataque." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Orador del culto"]
       },
@@ -2860,8 +2743,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-iconward-w1", "name": "Cuchillo grande", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 5, "rules": [] }
         ],
         "rules": [
-          { "name": "Icono del culto", "description": "Al decidir quién controla un marcador a 4″ o menos de él, el LPA total de tus agentes cuenta 1 más si al menos uno lo disputa." },
-          { "name": "Devoción a la mente de progenie", "description": "Una vez por punto de inflexión, si un Hermano de Progenie preparado, visible y a 6″ o menos queda incapacitado, antes de retirarlo puede hacer una acción gratis de 1 PA (ni Combatir ni Explosivos) y cambiar su orden. No se combina con ¡Médico! sobre el mismo agente." }
+          { "name": "Icono del Culto", "description": "Al determinar el control de un marcador a 4\" o menos de él, el total de LPA amigo cuenta 1 más si al menos un amigo lo disputa." },
+          { "name": "Devoción a la Mente de Progenie", "description": "Una vez por punto de inflexión, si un BROODGUARD preparado visible y a 6\" o menos queda incapacitado, puede hacer una acción gratuita de 1 PA (no Combatir ni Explosivos) y cambiar su orden antes de retirarse. No combinable con ¡Médico! sobre el mismo operativo." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Portador del icono del culto"]
       },
@@ -2882,8 +2765,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-medic-w3", "name": "Aguja génica", "kind": "melee", "atk": 1, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Letal 5+", "Limitada 1"] }
         ],
         "rules": [
-          { "name": "¡Médico!", "description": "Una vez por punto de inflexión, si otro aliado (salvo el Patriarca) visible y a 3″ o menos iba a quedar incapacitado, y ninguno de los dos está en la zona de control de un enemigo, se queda con 1 herida, puede Correr gratis hasta la zona de control del Médico y resta 1 a su LPA hasta el final de su próxima activación. No vale si el Médico está incapacitado o es el blanco del disparo." },
-          { "name": "Botiquín", "description": "Un aliado en su zona de control (salvo el Patriarca, o quien ya usó ¡Médico! este punto de inflexión) recupera hasta 2D3 heridas. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+          { "name": "¡Médico!", "description": "Una vez por punto de inflexión: si otro amigo (no Patriarca) visible y a 3\" o menos iba a quedar incapacitado (ninguno en alcance de control enemigo), se queda con 1 herida, hace un Correr gratis hasta el alcance de control del médico y tiene -1 LPA hasta el final de su próxima activación. No si el médico está incapacitado o es objetivo de un Disparar." },
+          { "name": "Botiquín", "description": "Un amigo (no Patriarca) en su alcance de control que no fue objetivo de ¡Médico! este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Sanitario del culto"]
       },
@@ -2903,7 +2786,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-trooper-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Activación en grupo", "description": "Cuando termina su activación, si puedes, activa enseguida otro Soldado preparado antes de que juegue el rival. Nunca más de dos seguidos." }
+          { "name": "Activación en Grupo", "description": "Al quedar activado, debes activar otro SOLDADO preparado (si puedes) antes que el rival; nunca más de dos seguidos." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Infantería de línea del culto"]
       },
@@ -2925,7 +2808,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Resistente", "description": "El daño normal de 3 o más le hace 1 menos." },
-          { "name": "Guardaespaldas", "description": "Puede usar Lealtad Incuestionable por 0 PM si es él quien recibe el ataque." }
+          { "name": "Guardaespaldas", "description": "Puede usar Lealtad Incondicional a 0 PM si es él el BROODGUARD que recibe el ataque." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Guardaespaldas curtido"]
       },
@@ -2945,8 +2828,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-vox-operator-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Señal", "description": "Un Hermano de Progenie visible y a 6″ o menos suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 },
-          { "name": "Interferir", "description": "1 PA. Elige un enemigo que sea blanco válido (o uno visible, pagando 2 PA) y tira 1D6: no puede activarse hasta que el rival complete tantas activaciones como el resultado o hasta que sea el último que le quede. Una vez por punto de inflexión, y nunca en la zona de control de un enemigo." }
+          { "name": "Señal", "description": "Acción de apoyo: un BROODGUARD amigo visible a 6\" o menos gana +1 LPA hasta el final de su próxima activación. No en alcance de control enemigo.", "apCost": 1 },
+          { "name": "Interferir", "description": "Tira 1D6: un enemigo objetivo válido (o uno visible pagando 2 PA) no puede activarse hasta ser el último enemigo o hasta que el rival complete tantas activaciones como el resultado. Una vez por punto de inflexión; no en alcance de control enemigo." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Especialista en comunicaciones"]
       },
@@ -2965,9 +2848,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-psychic-familiar-w1", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] }
         ],
         "rules": [
-          { "name": "Pequeño", "description": "Solo usa las armas y acciones de su ficha. Con orden Oculto y a cubierto, solo es blanco válido desde 2″ o menos. Retroceder le cuesta 1 PA menos." },
-          { "name": "Activación en grupo", "description": "Cuando termina su activación, si puedes, activa enseguida el otro Familiar Psíquico preparado antes de que juegue el rival." },
-          { "name": "Escurridizo", "description": "Puede hacer acciones de misión en la zona de control de un enemigo, moverse a través de ella y salir de ella al Cargar." }
+          { "name": "Pequeño", "description": "No usa armas ni acciones únicas ajenas a su ficha; con orden Oculto y en cobertura no es objetivo válido salvo desde 2\" o menos; Retroceder cuesta 1 PA menos." },
+          { "name": "Activación en Grupo", "description": "Al quedar activado, debes activar el otro FAMILIAR PSÍQUICO preparado (si puedes) antes que el rival." },
+          { "name": "Escurridizo", "description": "Puede hacer acciones de misión en alcance de control enemigo, moverse a través y dentro de él, y salir de él al Cargar." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Criatura vinculada"]
       }
@@ -2978,44 +2861,17 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 8,
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
-      {
-        "name": "Protocolos de Matriz",
-        "description": "El Geomante y los nodos Canoptek proyectan campos de reparación y nodos de control sobre los objetivos."
-      },
-      {
-        "name": "Metal viviente",
-        "description": "Al inicio de cada punto de inflexión, cada constructo Canoptek recupera 1D3 heridas perdidas."
-      }
+      { "name": "Matriz de nodos obelisco", "description": "Gambito estratégico en el primer punto de inflexión: colocas 3 marcadores Obelisk Node totalmente en tu territorio; en cada punto de inflexión posterior, gambito para mover cada uno hasta 3\" en horizontal. Un nodo controla los demás marcadores a 1\" que ningún enemigo dispute (si dos jugadores lo harían, nadie). Dos nodos a 6\" o menos en horizontal forman una matriz (franja de 20 mm entre ellos; no atraviesa muros); los tres a distancia forman una combinada. Los operativos del Círculo dentro de tu matriz: armas de su ficha con Preciso 1 y +1 LPA (máx. 3)." }
     ],
     "ploys": [
-      {
-        "id": "canoptek-circle-strat-1",
-        "name": "Pulso de reanimación",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Todos los constructos Canoptek a 6\" del Geomante recuperan 2 heridas adicionales."
-      },
-      {
-        "id": "canoptek-circle-strat-2",
-        "name": "Protocolo de exterminio",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las armas de fase y descarga sísmica ganan Letal 5+ frente a enemigos en marcadores."
-      },
-      {
-        "id": "canoptek-circle-fire-3",
-        "name": "Desplazamiento dimensional",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Teletransporta un nodo Canoptek hasta 6\" ignorando terreno entre coberturas."
-      },
-      {
-        "id": "canoptek-circle-fire-4",
-        "name": "Sobrecarga del nodo",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Duplica el valor de control de objetivos de un constructo Canoptek hasta el final del punto de inflexión."
-      }
+      { "id": "canoptek-circle-strat-1", "name": "Hiperescudo", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un operativo del Círculo y tu matriz se interpone o está dentro de ella, puedes repetir los dados de defensa que muestren un mismo resultado (por ejemplo, los 2)." },
+      { "id": "canoptek-circle-strat-2", "name": "Repulsión criptogravítica", "kind": "strategy", "cpCost": 1, "description": "Una vez por acción, la primera vez que un enemigo entraría en tu matriz, ese movimiento cuenta 1\" más." },
+      { "id": "canoptek-circle-strat-3", "name": "Amplificación transdinámica", "kind": "strategy", "cpCost": 1, "description": "Los del Círculo que disparan con la matriz interpuesta o a un objetivo dentro de ella ganan Incesante." },
+      { "id": "canoptek-circle-strat-4", "name": "Drenaje de almas", "kind": "strategy", "cpCost": 1, "description": "Los enemigos dentro de tu matriz (o que combaten a amigos protegidos por ella) restan 1 a ambos daños de sus armas cuerpo a cuerpo (mínimo 2)." },
+      { "id": "canoptek-circle-fire-5", "name": "Destello de escudo", "kind": "firefight", "cpCost": 1, "description": "Si un dado de ataque iba a infligir daño normal a un operativo del Círculo y la matriz se interpone o está dentro, ignora ese daño." },
+      { "id": "canoptek-circle-fire-6", "name": "Respuesta nodal", "kind": "firefight", "cpCost": 1, "description": "Durante una activación del Círculo, cambia un ardid de estrategia usado este punto de inflexión o usa uno ahora a su coste." },
+      { "id": "canoptek-circle-fire-7", "name": "Animar nodos obelisco", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraactuar, en lugar de hacerlo, mueve los nodos hasta 6\" en total (redondeando a la pulgada); luego activa el rival." },
+      { "id": "canoptek-circle-fire-8", "name": "Siervo sacrificial", "kind": "firefight", "cpCost": 1, "description": "Si eligen al Geomante como objetivo de Disparar o Combatir, pasa a serlo otro operativo CANOPTEK amigo visible a 3\" o menos." }
     ],
     "operatives": [
       {
@@ -3073,10 +2929,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Alteración telúrica",
-            "description": "Manipula placas tectónicas y nodos de matriz para ralentizar a los enemigos cercanos y potenciar a los constructos aliados dentro de su aura de control."
-          }
+          { "name": "Control de nodos", "description": "Para acciones de misión que exigen controlar un marcador puede usar un nodo en vez de su posición; puede abrir/cerrar una escotilla cuyo acceso esté a 1\" de un nodo. Su LPA no se usa para el control de marcadores." },
+          { "name": "Perturbación geomántica", "description": "Elige un punto de terreno visible a 8\" o menos: cada operativo a 2\" tira 2D6 y sufre daño igual a lo que el resultado supere sus heridas restantes. No con orden Oculto ni en control de enemigos." },
+          { "name": "Control canóptico", "description": "APOYO. Un CANOPTEK del Círculo a 6\" (o en la matriz) hace gratis una acción de 1 PA sin mover más de 2\". No en control de enemigos ni al contraactuar." },
+          { "name": "Brecha molecular", "description": "APOYO. Un operativo del Círculo a 6\" (o en la matriz) sustituye su siguiente acción de movimiento por retirarse y recolocarse dentro de su Mov (3\" si es Correr); en killzones cerrados puede atravesar muros. No en control de enemigos." }
         ],
         "keywords": [
           "Círculo Canoptek",
@@ -3147,10 +3003,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Plataforma estabilizada",
-            "description": "Su chasis blindado y estabilizadores pesados le permiten disparar armas de gran potencia sin penalización tras moverse por terreno accidentado."
-          }
+          { "name": "Destierro dimensional", "description": "Tras usarla, si infligió daño o retuvo un crítico y el objetivo no estaba ya incapacitado, tira 2D6: si supera sus heridas restantes, queda incapacitado ignorando reglas que lo impidan (sin ficha de reanimación de Hierotek). No afecta a NEMESIS ni al NPO Red Terror." },
+          { "name": "Centinela armado", "description": "Con orden Oculto no puede usar terreno ligero como cobertura (conserva otras salvaciones por cobertura)." },
+          { "name": "Firme", "description": "Para el control de marcadores, su LPA cuenta como 3 (ignora cambios de LPA)." }
         ],
         "keywords": [
           "Círculo Canoptek",
@@ -3198,10 +3053,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Pulso acelerador",
-            "description": "Emite pulsos cronoenergéticos hacia un aliado cercano para otorgarle un punto de acción adicional o mejorar la cadencia de su armamento."
-          }
+          { "name": "Sobrecarga", "description": "Un CANOPTEK del Círculo a 3\" (o en la matriz) gana +1 LPA hasta el final de su siguiente activación." },
+          { "name": "Sobrecarga craneal", "description": "Un enemigo a 3\" (o en la matriz) pierde 1 LPA hasta el final de su siguiente activación." }
         ],
         "keywords": [
           "Círculo Canoptek",
@@ -3246,10 +3099,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Haz de reconstrucción",
-            "description": "Proyecta haces de nanoescarabajos reparadores que restauran heridas perdidas a constructos aliados cercanos y facilitan su autoreparación."
-          }
+          { "name": "Reanimar", "description": "Una vez por punto de inflexión, si otro amigo del Círculo a 6\" (o ambos en la matriz, ninguno en control de enemigos) iba a quedar incapacitado, se queda con 1 herida y no puede caer en el resto de la acción; luego Correr gratis, y ambos tienen -1 LPA hasta sus siguientes activaciones." },
+          { "name": "Haz de nanoescarabajos", "description": "Un amigo del Círculo a 6\" (o en la matriz) recupera hasta 3D3 heridas. Una vez por punto de inflexión; no sobre uno reanimado este punto de inflexión." }
         ],
         "keywords": [
           "Círculo Canoptek",
@@ -3315,10 +3166,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Protocolo de escolta nodal",
-            "description": "Avanza en formación coordinada bajo las órdenes de la red nodal para asegurar objetivos y hostigar flancos con fuego gauss o tesla."
-          }
+          { "name": "Defensa agresiva", "description": "Si un enemigo a 2\" o menos lo incapacita, antes de retirarlo tira 1D3: con 2+ inflige 1 de daño a ese enemigo." },
+          { "name": "Constructo prescindible", "description": "Se ignora para las operaciones de eliminación del rival y ciertas condiciones de PV de escapar/sobrevivir." },
+          { "name": "Correteo incesante", "description": "GAMBITO ESTRATÉGICO desde el segundo punto de inflexión: si tienes menos de 3 Macrocitos guerreros no incapacitados, despliega uno listo con orden Oculto en tu zona de despliegue (cuenta como operativo nuevo)." }
         ],
         "keywords": [
           "Círculo Canoptek",
@@ -3333,44 +3183,21 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 9,
     "archetypesEs": "Seguridad / Buscar y destruir",
     "factionRules": [
-      {
-        "name": "Cazadoras de Brujas",
-        "description": "Ignoran modificadores enemigos por poderes psíquicos y ganan bonificación de ataque contra objetivos psíquicos o del Caos."
-      },
-      {
-        "name": "Fervor de la Eclesiarquía",
-        "description": "Gastan reliquias y votos sagrados para repetir tiradas de salvación y ataques en disputa de objetivos."
-      }
+      { "name": "Inspiración", "description": "Una Insidiante que incapacita a un enemigo de 6+ heridas, o que Carga (antes de moverse), pasa a INSPIRANDO. Mientras lo es, sus armas tienen Severo." },
+      { "name": "Martirio", "description": "Cuando incapacitan a una amiga INSPIRANDO, antes de retirarla, elige otra Insidiante visible para ella o a 6\" o menos: recibe una Bendición." },
+      { "name": "Bendiciones", "description": "Ardor: +1 LPA hasta el final de la batalla (no a la Superior). Ira: sus armas tienen Incesante hasta el final de la batalla. Restauración: recupera hasta D3+2 heridas. Exigencia: Carga gratis (máx. 3\") o Correr gratis, acabando más cerca de la amiga INSPIRANDO caída." },
+      { "name": "Armas de las cazadoras de brujas", "description": "Las armas a distancia PSÍQUICAS no pueden dañar a Insidiantes; no pueden ser elegidas por acciones PSÍQUICAS. A 3\" o menos de una Insidiante, ningún operativo puede hacer acciones PSÍQUICAS, usar reglas PSÍQUICAS ni armas a distancia PSÍQUICAS, y sus armas cuerpo a cuerpo PSÍQUICAS pierden sus reglas y tienen como máximo daño 3/4." },
+      { "name": "Antipsíquico", "description": "Contra operativos PSÍQUICO, el arma gana Letal 5+." }
     ],
     "ploys": [
-      {
-        "id": "celestian-insidiants-strat-1",
-        "name": "Voto de purga",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las armas sagradas de tus Celestianas ganan Saturación contra objetivos en cobertura ligera."
-      },
-      {
-        "id": "celestian-insidiants-strat-2",
-        "name": "Escudo de fe",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus agentes pueden repetir un dado de defensa por cada ataque psíquico o de energía recibido."
-      },
-      {
-        "id": "celestian-insidiants-fire-3",
-        "name": "Juicio inmediato",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Dispara gratuitamente en alerta cuando un psíquico enemigo realice una acción visible."
-      },
-      {
-        "id": "celestian-insidiants-fire-4",
-        "name": "Martirio devoto",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Al caer incapacitada, una Celestiana inflige 1D3 heridas mortales a un enemigo en su zona de control."
-      }
+      { "id": "celestian-insidiants-strat-1", "name": "Sospechar y eliminar", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo (y los enemigos visibles a 2\" o menos de él) o un marcador (los enemigos que lo disputan): reciben tu ficha de Sospecha hasta el final del punto de inflexión. Las Insidiantes que disparan o combaten contra quien tenga ficha tienen Castigador." },
+      { "id": "celestian-insidiants-strat-2", "name": "Sufrimiento y sacrificio", "kind": "strategy", "cpCost": 1, "description": "Una Insidiante herida que dispara, combate o replica tiene Equilibrado." },
+      { "id": "celestian-insidiants-strat-3", "name": "Determinación iracunda", "kind": "strategy", "cpCost": 1, "description": "Si disparan a una Insidiante con orden En guardia, puedes repetir un dado de defensa." },
+      { "id": "celestian-insidiants-strat-4", "name": "Resiliencia sagrada", "kind": "strategy", "cpCost": 1, "description": "Cuando una Insidiante INSPIRANDO combate o replica, el daño normal y crítico de 4+ que recibe se reduce en 1." },
+      { "id": "celestian-insidiants-fire-5", "name": "Gloria a las mártires", "kind": "firefight", "cpCost": 1, "description": "Si incapacitan a una Insidiante mientras combate o replica, golpea con un éxito sin resolver antes de retirarla; si eso incapacita al enemigo, pasa a INSPIRANDO y se resuelve Martirio." },
+      { "id": "celestian-insidiants-fire-6", "name": "Persecución inquebrantable", "kind": "firefight", "cpCost": 1, "description": "Durante la activación ignora cambios a su Mov; si es INSPIRANDO, +1\" de Mov (si se inspiró por Carga, úsalo antes de mover)." },
+      { "id": "celestian-insidiants-fire-7", "name": "Fe y furia", "kind": "firefight", "cpCost": 1, "description": "Cuando golpea con un crítico en combate, tras resolverlo inflige D3 daños a cada otro enemigo visible y a 2\" o menos (tirada por separado)." },
+      { "id": "celestian-insidiants-fire-8", "name": "Odio ferviente", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataques contra un enemigo no IMPERIUM, sus armas tienen Incesante; si además es CAOS o PSÍQUICO, Implacable." }
     ],
     "operatives": [
       {
@@ -3443,10 +3270,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Fervor de caza inquisitorial",
-            "description": "Canaliza la fe inquebrantable de su orden para repetir tiradas de ataque contra psíquicos y coordinar actos de fe inmediatos en el campo de batalla."
-          }
+          { "name": "Ejemplo sagrado", "description": "Una vez por punto de inflexión, si es INSPIRANDO, puede usar un ardid de tiroteo por 0 PM sobre ella (incluida la repetición de mando)." },
+          { "name": "Mentora espiritual", "description": "APOYO. Una Insidiante amiga visible a 6\" o menos pasa a INSPIRANDO. No en control de enemigos; una vez por punto de inflexión." }
         ],
         "keywords": [
           "Celestianas Insidiantes",
@@ -3505,10 +3330,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Relicario de nulidad",
-            "description": "Su estandarte relicario irradia un aura de protección espiritual que refuerza la determinación de las hermanas cercanas y bloquea poderes psíquicos."
-          }
+          { "name": "Portaestandarte del simulacro", "description": "Para el control de marcadores, si al menos un enemigo que lo disputa está a 3\" o menos, el LPA total enemigo cuenta 1 menos." },
+          { "name": "Devoción", "description": "Al final de su activación, si es INSPIRANDO y controla un objetivo o tu marcador de misión, una Insidiante amiga visible a 6\" o menos pasa a INSPIRANDO." }
         ],
         "keywords": [
           "Celestianas Insidiantes",
@@ -3544,10 +3367,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Incienso de purificación",
-            "description": "Los humos sagrados de su incensario perturban la concentración enemiga y reducen el impacto de los ataques psíquicos o heréticos cercanos."
-          }
+          { "name": "Portaestandarte", "description": "Para el control de marcadores cuenta su LPA como 1 más." },
+          { "name": "Campo nulo", "description": "Empieza con alcance nulo de 1\". Los enemigos dentro tienen -2\" de Mov y empeoran su Impacto en 1 (no acumulable con herido)." },
+          { "name": "Ritual anulador", "description": "Suma 1\" al alcance nulo (máx. 5\"). No en control de enemigos; una vez por punto de inflexión." }
         ],
         "keywords": [
           "Celestianas Insidiantes",
@@ -3593,10 +3415,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Baluarte praesidium",
-            "description": "Su escudo praesidium proyecta un campo defensor que permite bloquear impactos críticos enemigos y proteger a las hermanas adyacentes."
-          }
+          { "name": "Escudo", "description": "Al combatir o replicar con este perfil, cada bloqueo puede parar dos éxitos sin resolver." },
+          { "name": "Defensora sagrada", "description": "Una vez por punto de inflexión, si eligen a una Insidiante amiga a 2\" o menos como objetivo de Disparar o Combatir, el objetivo pasa a ser esta. Al disparar solo cuenta cobertura/oscurecido si lo tenía la original; no sirve contra Área ni Ráfaga." }
         ],
         "keywords": [
           "Celestianas Insidiantes",
@@ -3644,10 +3464,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Proclama de condena",
-            "description": "Proclama letanías acusatorias contra un objetivo visible para privarlo de cobertura y facilitar la concentración de fuego del comando."
-          }
+          { "name": "Exorcista acusadora", "description": "Mientras sea INSPIRANDO, Sospechar y eliminar cuesta 0 PM si el enemigo o marcador elegido está visible o a 6\" o menos." },
+          { "name": "Proclama sus hazañas", "description": "APOYO. Una Insidiante INSPIRANDO a 6\" o menos deja de serlo; otra Insidiante a 6\" o menos recibe una Bendición de Martirio (no Exigencia). No en control de enemigos." }
         ],
         "keywords": [
           "Celestianas Insidiantes",
@@ -3672,7 +3490,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "celestian-insidiants-cremator-w3", "name": "Maza anuladora", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Choque", "Antipsíquico*"] }
         ],
         "rules": [
-          { "name": "Pira inspiradora", "description": "Una vez por punto de inflexión, si daña a un enemigo con el lanzallamas sin incapacitarlo, una Insidiante amiga a 6″ o menos pasa a estar Inspirando." }
+          { "name": "Pira inspiradora", "description": "Una vez por punto de inflexión, si daña a un enemigo con el lanzallamas sin incapacitarlo, una Insidiante amiga a 6\" o menos pasa a INSPIRANDO." },
+          { "name": "Torrente 0", "description": "El perfil diluvio no tiene objetivos secundarios, pero sigue contando como Ráfaga para otras reglas." }
         ],
         "keywords": ["Celestianas Insidiantes", "Imperium", "Purificadora con lanzallamas"]
       },
@@ -3691,8 +3510,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "celestian-insidiants-mortisanctus-w1", "name": "Mandoble bendito", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+", "Brutal"] }
         ],
         "rules": [
-          { "name": "Ultimátum fanático", "description": "Gambito estratégico, una vez por batalla: desafía a un enemigo a 8″ o menos. Si acepta, su mandoble suma 1 a sus Ataques contra él, y 1 más tras la primera incapacitación (máximo 5). Si lo rechaza, las armas de ese enemigo restan 1 a sus Ataques al combatir o replicar contra Insidiantes." },
-          { "name": "Guardia de filo", "description": "Al combatir o replicar, puede resolver uno de sus éxitos antes del orden normal si lo usa para bloquear." }
+          { "name": "Ultimátum fanático", "description": "GAMBITO ESTRATÉGICO una vez por batalla: desafía a un enemigo a 8\" o menos. Si acepta (operativo no jugador: 4+ en D6), +1 Atq del mandoble contra él y +1 más tras la primera incapacitación (máx. 5). Si rechaza, sus armas tienen -1 Atq al combatir o replicar contra Insidiantes." },
+          { "name": "Guardia de filo", "description": "Al combatir o replicar, resuelve un éxito antes del orden normal; debe usarse para bloquear." }
         ],
         "keywords": ["Celestianas Insidiantes", "Imperium", "Duelista con mandoble"]
       },
@@ -3713,7 +3532,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "celestian-insidiants-warrior-w3", "name": "Maza anuladora", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Choque", "Antipsíquico*"] }
         ],
         "rules": [
-          { "name": "Golpes inspirados", "description": "Mientras esté Inspirando, suma 1 al daño crítico de las armas de su ficha." }
+          { "name": "Golpes inspirados", "description": "Mientras sea INSPIRANDO, +1 al daño crítico de las armas de su ficha." }
         ],
         "keywords": ["Celestianas Insidiantes", "Imperium", "Cazabrujas de línea"]
       }

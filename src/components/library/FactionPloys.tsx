@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { FACTION_LOADOUTS } from "../../data/loadouts";
 import type { FactionData, FactionPloy } from "../../types/game";
 
 function Entry({ name, cost, description, index }: { name: string; cost?: string; description: string; index: number }) {
@@ -39,6 +40,7 @@ function PloyGroup({ title, tone, ploys, empty }: { title: string; tone: string;
 }
 
 export function FactionPloys({ faction }: { faction: FactionData }) {
+  const equipment = FACTION_LOADOUTS[faction.id]?.equipment ?? [];
   return (
     <div className="space-y-5">
       <section>
@@ -65,6 +67,16 @@ export function FactionPloys({ faction }: { faction: FactionData }) {
         ploys={faction.ploys.filter((ploy) => ploy.kind === "firefight")}
         empty="Sin ardides de tiroteo registrados."
       />
+      {equipment.length > 0 ? (
+        <section>
+          <h2 className="mb-2 text-xl font-bold uppercase text-[var(--accent-text)]">Equipo de facción</h2>
+          <ul className={listClass}>
+            {equipment.map(({ id, name, text }, index) => (
+              <Entry key={id} index={index} name={name} description={text} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

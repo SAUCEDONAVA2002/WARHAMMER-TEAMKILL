@@ -1,6 +1,7 @@
 import { lazy, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { backend } from "../../lib/backend";
 import { deployDoneEntry, groupEntry, zoneEntry } from "../../lib/deployment";
+import { loadoutDoneEntry, loadoutEntry, type Loadout } from "../../lib/loadout";
 import type { FactionData, PlayerRecord, RoomSnapshot } from "../../types/game";
 import { deriveDeployment, type Deployment, type DeploymentStep } from "./deploymentState";
 import { describeError } from "./entryData";
@@ -10,6 +11,7 @@ import { LoadingScreen } from "./StatusScreen";
 
 export const loadInitiative = () => import("./InitiativeScreen");
 const InitiativeScreen = lazy(() => loadInitiative().then((m) => ({ default: m.InitiativeScreen })));
+const LoadoutScreen = lazy(() => import("./LoadoutScreen").then((m) => ({ default: m.LoadoutScreen })));
 const DeploymentScreen = lazy(() => import("./DeploymentScreen").then((m) => ({ default: m.DeploymentScreen })));
 
 const LEAVE_MS = 960;
@@ -24,7 +26,7 @@ interface InitiativeGateProps {
   children: ReactNode;
 }
 
-/** Muestra la iniciativa sobre el tablero mientras la ronda no tenga quién empiece y, en la ronda 1, el despliegue. */
+/** Sobre el tablero: en la ronda 1, la selección de equipo y el despliegue; en todas, la iniciativa mientras no haya quién empiece. */
 export function InitiativeGate({
   snapshot,
   currentPlayerId,
@@ -44,7 +46,9 @@ export function InitiativeGate({
   const rerolled = useRef<string | null>(null);
 
   const { code, round } = snapshot.room;
-  const isOpen = state.stage !== "done" && state.key !== watchedKey;
+  const isUndecided = state.stage !== "done" && state.key !== watchedKey;
+  const isSelecting = isUndecided && round === 1 && snapshot.loadouts?.revealed === null;
+  const isOpen = isUndecided && !isSelecting;
   // Al resolverse conserva la última tirada para que la pantalla se despida sin volver a montarse.
   if (isOpen && held !== state) setHeld(state);
   const isDeploying = deployment !== null && state.key !== watchedKey;
@@ -105,6 +109,19 @@ export function InitiativeGate({
     );
   };
 
+  const confirmLoadout = (loadout: Loadout) => {
+    const player = snapshot.players.find((p) => p.id === currentPlayerId);
+    if (!player) return;
+    void run("choosing", () => backend.logAction(code, loadoutEntry(player, loadout)), "No se pudo guardar tu equipo.");
+  };
+
+  const finishLoadouts = () =>
+    void run(
+      "choosing",
+      () => backend.logAction(code, loadoutDoneEntry(currentPlayerId)),
+      "No se pudo cerrar la selección de equipo.",
+    );
+
   const finishDeployment = () =>
     void run(
       "choosing",
@@ -134,9 +151,32 @@ export function InitiativeGate({
   const visible = isOpen ? state : held && { ...held, starterId: state.starterId };
   return (
     <>
-      <div className="isolate" inert={isOpen || isDeploying}>
+      <div className="isolate" inert={isUndecided || isDeploying}>
         {children}
       </div>
+      {isSelecting ? (
+        <LoadBoundary
+          label="Preparando el equipo"
+          loading={
+            <div className="fixed inset-0 z-40 bg-[var(--bg)]">
+              <LoadingScreen label="Preparando el equipo" />
+            </div>
+          }
+        >
+          <LoadoutScreen
+            key={state.key}
+            snapshot={snapshot}
+            currentPlayerId={currentPlayerId}
+            busy={busy !== null}
+            errorMessage={errorMessage}
+            offline={offline}
+            onConfirm={confirmLoadout}
+            onFinish={finishLoadouts}
+            onLeaveRoom={onLeaveRoom}
+            onWatchBoard={() => setWatchedKey(state.key)}
+          />
+        </LoadBoundary>
+      ) : null}
       {heldDeployment ? (
         <LoadBoundary
           label="Preparando el despliegue"

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Crown } from "lucide-react";
-import type { RoomSnapshot } from "../../types/game";
+import type { PlayerRecord, RoomSnapshot } from "../../types/game";
+import { loadoutNames } from "../board/LoadoutStrip";
 import { BottomSheet, HudButton, HudPanel, OrderIcon } from "../hud";
 import { dropZoneCount, rerollCardHolders, type Deployment, type DeploymentStep } from "./deploymentState";
 import { GateHeader } from "./GateHeader";
@@ -53,6 +54,10 @@ export function DeploymentScreen({
   const active = getActivePlayers(players);
   const me = active.find((p) => p.id === currentPlayerId);
   const nameOf = (id: string) => active.find((p) => p.id === id)?.displayName ?? "Jugador";
+  const equipmentOf = ({ id, factionId }: PlayerRecord) => {
+    const loadout = snapshot.loadouts?.revealed?.[id];
+    return loadout ? loadoutNames(factionId, loadout) : null;
+  };
   const zoneOf = (id: string) => (zones[id] ?? 0) + 1;
   const order = [...new Set(steps.map((step) => step.playerId))].flatMap((id) => active.find((p) => p.id === id) ?? []);
   const isMyTurn = next.playerId === currentPlayerId;
@@ -109,6 +114,7 @@ export function DeploymentScreen({
                       </span>
                     ) : null}
                   </p>
+                  <p className="mt-1 text-sm leading-snug empty:hidden">{equipmentOf(player)}</p>
                 </div>
                 <ol className="flex gap-1.5" aria-label={`Grupos de ${player.displayName}`}>
                   {steps

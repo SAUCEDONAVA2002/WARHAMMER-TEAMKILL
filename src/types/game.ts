@@ -303,6 +303,8 @@ export interface RoomSnapshot {
   actionUses?: import("../lib/operativeActions").ActionUse[];
   /** Zonas elegidas y grupos colocados en la ronda 1. */
   deployment?: import("../lib/deployment").DeploymentRecord | null;
+  /** Tácticas y equipo elegidos antes de la partida. */
+  loadouts?: import("../lib/loadout").LoadoutRecord;
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

@@ -52,6 +52,7 @@ import {
 import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
 import { deploymentFromLogs } from "../src/lib/deployment";
 import { actionUses } from "../src/lib/operativeActions";
+import { hideLoadouts, loadoutsFromLogs } from "../src/lib/loadout";
 import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
 
@@ -662,18 +663,22 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
         `SELECT * FROM public.action_logs
          WHERE room_id = $1
            AND (payload->'skipVs' IS NOT NULL OR payload->'dropZones' IS NOT NULL
-             OR payload->'deployGroup' IS NOT NULL OR payload->'deployDone' IS NOT NULL)
+             OR payload->'deployGroup' IS NOT NULL OR payload->'deployDone' IS NOT NULL
+             OR payload->'loadout' IS NOT NULL OR payload->'loadoutDone' IS NOT NULL)
          ORDER BY created_at DESC LIMIT 60`,
         [roomRow.id],
       ),
     ]);
   const map = mapRes.rows[0]?.map;
+  const players = playersRes.rows.map(mapPlayer);
+  const setupLogs = deploymentRes.rows.map(mapLog);
+  const loadouts = loadoutsFromLogs(setupLogs, players);
 
   return {
     room: mapRoom(roomRow),
-    players: playersRes.rows.map(mapPlayer),
+    players,
     operatives: opsRes.rows.map(mapOperative),
-    logs: logsRes.rows.map(mapLog),
+    logs: hideLoadouts(logsRes.rows.map(mapLog), loadouts),
     activeCombat: combatRes.rows[0] ? mapCombat(combatRes.rows[0]) : null,
     lastUndo: undoRes.rows[0] ? mapUndo(undoRes.rows[0]) : null,
     rulesVersion,
@@ -681,7 +686,8 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     physicalDice: diceRes.rows[0]?.physical === true,
     skillsAtArms: skillsInRound(skillsRes.rows.map(mapLog), roomRow.round),
     actionUses: actionUses(usesRes.rows.map(mapLog)),
-    deployment: deploymentFromLogs(deploymentRes.rows.map(mapLog)),
+    deployment: deploymentFromLogs(setupLogs),
+    loadouts,
   };
 }
 

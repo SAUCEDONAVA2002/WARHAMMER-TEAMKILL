@@ -11,6 +11,9 @@ interface Sheet {
   operatives: Record<string, Record<string, number | null>>;
 }
 
+/** Entradas de la lista de reglas que no son reglas de facción de la ficha. */
+const NOT_RULES = ["Equipo de facción", "Datos sin confirmar"];
+
 /** Nombres copiados de las fichas oficiales (rama docs/reglas-oficiales, docs/reglas/equipos). */
 const SHEETS: Record<string, Sheet> = {
   "battleclade": {
@@ -161,12 +164,85 @@ const SHEETS: Record<string, Sheet> = {
       "inquisitorial-agents-mystic": { "Portaestandarte": null, "Armado a la Ligera": null, "Escrutar": 1 },
     },
   },
+  "legion-of-the-damned": {
+    rules: ["Llegar en la hora de necesidad", "Que arda vuestro odio (Pyromortis)"],
+    strategy: ["Bólteres de la condenación", "Malicia ardiente", "Aparecidos inmortales", "Fuerza sobrenatural"],
+    firefight: ["Infundir terror", "Mártires eternos", "Formas espectrales", "La ira del Emperador"],
+    operatives: {
+      "legion-of-the-damned-sergeant": { "Asidero en la realidad": null, "Halo de hierro": null },
+      "legion-of-the-damned-gunner": {},
+      "legion-of-the-damned-ancient": { "Vexilla Mortis": null, "Portaicono": null },
+      "legion-of-the-damned-incinerator": { "Vanguardia ardiente": null, "Torrente 0\"": null },
+      "legion-of-the-damned-spectral-legionnaire": { "Venganza llameante": null },
+    },
+  },
+  "mandrakes": {
+    rules: ["En las Sombras", "Golpe al Alma", "Pasaje de Sombras", "Entidades Umbrías"],
+    strategy: ["Horror Reptante", "Manto Crepuscular", "Filo en la Oscuridad", "Pesadilla Ineludible"],
+    firefight: ["Escurrirse de la Vista", "Festín de Almas", "Ningún Lugar donde Esconderse", "Mordisco de la Sombra"],
+    operatives: {
+      "mandrakes-nightfiend": { "Susurros Desgarradores": null, "Oubliex": null },
+      "mandrakes-abyssal": { "Fuego Funesto": null, "Envolver en Fuego Funesto": 1 },
+      "mandrakes-chooser-of-the-flesh": { "Cosecha de Almas": null, "Coleccionista de Piezas": null },
+      "mandrakes-dirgemaw": { "Foco Obsesivo": null, "Proyección Pareidólica": 1 },
+      "mandrakes-shadeweaver": { "Portal de Sombras": null, "Tejer Oscuridad": 1 },
+      "mandrakes-warrior": { "Guerrero Sombrío": null },
+    },
+  },
+  "murderwing": {
+    rules: ["Retrorreactor", "Acciones de BOOST", "Astartes"],
+    strategy: ["Sacrificar al débil", "Pesadilla en las alturas", "Depredadores desde arriba", "Infundir miedo"],
+    firefight: ["Descenso asesino", "Honor olvidado", "Narcisismo malicioso", "Alas de oscuridad"],
+    operatives: {
+      "murderwing-chaos-lord": { "Senda de la condenación": null },
+      "murderwing-chaos-champion": { "Campeón del Caos": null, "Senda de la gloria": null },
+      "murderwing-curseclaw": { "Ataque frenético": null, "Arrebatar": 1 },
+      "murderwing-depredator": { "Desmembramiento horrible": null, "Tajo": 1 },
+      "murderwing-huntmaster": { "Golpe desde arriba": 1, "Presa acorralada": null },
+      "murderwing-raptor": { "Emoción del vuelo": null },
+      "murderwing-shrieker": { "Alarido": 1, "Vocotransmisores modificados": null },
+      "murderwing-skysear": {},
+      "murderwing-warp-talon": { "Rasgar el velo": null },
+    },
+  },
+  "nemesis-claw": {
+    rules: ["Astartes", "Vestidos de Medianoche"],
+    strategy: ["Venimos a por Vosotros", "La Caza Negra", "Vista de Presa", "Regreso a la Oscuridad"],
+    firefight: ["Alarido Vox", "Muerte al Falso Emperador", "Propensión al Asesinato", "Luchador Sucio"],
+    operatives: {
+      "nemesis-claw-visionary": { "Presciencia": null, "Premonición": 1 },
+      "nemesis-claw-fearmonger": { "Terroquímica": null, "Envenenar Objetivo": 1 },
+      "nemesis-claw-ventrilokar": { "Portaestandarte": null, "Mímica Inquietante": 1 },
+      "nemesis-claw-skinthief": { "Desollarlos Vivos": null, "Tirano de los Fosos de Desuello": null },
+      "nemesis-claw-gunner": {},
+      "nemesis-claw-heavy-gunner": {},
+      "nemesis-claw-screecher": { "Chillón": null, "Apetito de Crueldad": null },
+      "nemesis-claw-warrior": { "Atormentador Cruel": null },
+    },
+  },
+  "nobz-mob": {
+    rules: ["El más fuerte manda", "Grot de munición"],
+    strategy: ["¡Dakka! ¡Dakka! ¡Dakka!", "¡Waaagh!", "¡A por ellos!", "Los orkos nunca pierden"],
+    firefight: ["Con ganas de bronca", "Grot con suerte", "Zurra", "¡Allá vamos!"],
+    operatives: {
+      "nobz-mob-killa-boss": { "¡Dejad de hacer el tonto!": null, "Amenaza verde": null },
+      "nobz-mob-boss-nob": { "Kustom": null },
+      "nobz-mob-dakka-boss": { "Salva / Rociada": null },
+      "nobz-mob-hacka-boss": { "Blindado": null, "Tajo": 1 },
+      "nobz-mob-klaw-boss": { "Estrujar": null, "Agarrar": null, "Manos de garra": null },
+      "nobz-mob-klobber-boss": { "Tipo duro": null, "Porrazo": 1 },
+      "nobz-mob-skorcha-boss": { "Quemar / ¡Kabum!": null },
+      "nobz-mob-bomb-grot": { "Palos explosivos": null, "¡Bum!": null },
+      "nobz-mob-knife-grot": { "Escurridizo": null, "Luchador tramposo": null },
+      "nobz-mob-gun-grot": { "¡Eh, eso es mío!": null, "¡Déjame probar esa!": null },
+    },
+  },
 };
 
 test("reglas de facción y ardides coinciden con la ficha oficial", () => {
   for (const [factionId, sheet] of Object.entries(SHEETS)) {
     const { factionRules, ploys } = FACTION_MAP[factionId];
-    assert.deepEqual(factionRules.map((rule) => rule.name), sheet.rules, `${factionId} reglas`);
+    assert.deepEqual(factionRules.map((rule) => rule.name).filter((name) => !NOT_RULES.includes(name)), sheet.rules, `${factionId} reglas`);
     for (const kind of ["strategy", "firefight"] as const) {
       const names = ploys.filter((ploy) => ploy.kind === kind).map((ploy) => ploy.name);
       assert.deepEqual(names, sheet[kind], `${factionId} ${kind}`);

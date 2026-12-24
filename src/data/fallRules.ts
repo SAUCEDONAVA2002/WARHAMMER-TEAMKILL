@@ -116,8 +116,8 @@ export const FALL_RULES: readonly FallRule[] = [
   {
     factionId: "murderwing",
     fallen: "enemy",
-    needs: "murderwing-chaos-lord",
-    text: "Si lo abatió el Señor del Caos y tenía tu ficha de Desafío, ganas 1 PM.",
+    needs: "murderwing-chaos-champion",
+    text: "Si lo abatió el Campeón del Caos y tenía tu ficha de Desafío, ganas 1 PM.",
     commandPoints: 1,
   },
   {

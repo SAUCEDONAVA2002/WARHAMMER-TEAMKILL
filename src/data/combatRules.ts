@@ -170,7 +170,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "mandrakes", onlyFor: ["mandrakes-nightfiend"], role: "defend", text: "Con el oubliex activo tira 1D6 ante un dado de daño: con 5+ lo ignora y el oubliex se apaga." },
 
   { factionId: "nemesis-claw", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter o bólter.` },
-  { factionId: "nemesis-claw", role: "defend", kind: "shoot", text: 'Queda oscurecido si está a más de 8" del enemigo y a 1" de terreno pesado igual de alto o más, o bajo terreno elevado.' },
+  { factionId: "nemesis-claw", role: "defend", kind: "shoot", text: 'Queda oscurecido si está a más de 8" de los enemigos que lo ven y tiene terreno pesado en su alcance de control o parte de la peana bajo terreno elevado.' },
   { factionId: "nemesis-claw", onlyFor: ["nemesis-claw-skinthief"], role: "any", kind: "fight", text: "Todo daño de 3 o más le hace 1 menos." },
   { factionId: "nemesis-claw", onlyFor: ["nemesis-claw-warrior"], role: "any", text: "Contra un enemigo lesionado o con 7 heridas o menos de máximo, sus armas ganan Letal 5+." },
   { factionId: "nemesis-claw", needs: "nemesis-claw-screecher", role: "any", text: 'Un enemigo a 3" o menos de tu Aullador no puede repetir dados de ataque.' },

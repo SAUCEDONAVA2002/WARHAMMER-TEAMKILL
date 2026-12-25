@@ -176,11 +176,11 @@ const signedArea = (outline: Point[]): number =>
 /** Piezas de cada caja: con 2 o 3 jugadores se usa una y con 4, dos. */
 const VOLKUS_BOX = "ABCDEFGHIJK";
 const VOLKUS_SEEDS: Record<MapPlayers, number> = { 2: 6, 3: 12, 4: 4 };
-/** La meta es 15 % y se acepta hasta 20 % sin ninguna línea entre zonas. Con 3 aún no hay mapas que lleguen. */
+/** La meta es 14 % sin ninguna línea entre zonas. Con 3 aún no hay mapas que lleguen. */
 const VOLKUS_LIMITS: Record<MapPlayers, { spread: number; openLines: number }> = {
-  2: { spread: 0.2, openLines: 0 },
+  2: { spread: 0.14, openLines: 0 },
   3: { spread: 0.37, openLines: 0.01 },
-  4: { spread: 0.2, openLines: 0 },
+  4: { spread: 0.14, openLines: 0 },
 };
 
 describe("Killzone: Volkus", () => {

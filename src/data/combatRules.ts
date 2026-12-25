@@ -238,6 +238,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "wyrmblade", onlyFor: ["wyrmblade-locus"], role: "any", kind: "fight", text: "Puede resolver uno de sus éxitos antes del orden normal si lo usa para bloquear." },
 
   { factionId: "xv26-stealth-battlesuits", role: "attack", kind: "shoot", text: 'Según dónde esté el objetivo: Preciso 1 a 3" de tu territorio, 2 dentro de él, 3 a 3" de tu zona de despliegue.' },
+  { factionId: "xv26-stealth-battlesuits", needs: "xv26-designator", role: "attack", kind: "shoot", text: "Si el Designador tiene marcado al objetivo, el arma gana Severo." },
   { factionId: "xv26-stealth-battlesuits", needs: "xv26-stealth-battlesuits-marker-drone", othersOnly: true, role: "attack", kind: "shoot", text: "Si el Dron Marcador tiene marcado al objetivo, el arma gana Severo." },
 ];
 

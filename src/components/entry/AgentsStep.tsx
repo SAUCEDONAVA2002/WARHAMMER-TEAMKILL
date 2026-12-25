@@ -154,7 +154,7 @@ export function AgentsStep({ faction, squad, getRoster, onChange, choices, onCho
                 <button
                   type="button"
                   aria-pressed={isIn}
-                  aria-label={isMany ? `${op.customName}: ${isIn ? "dejar fuera" : "llevar"}` : undefined}
+                  aria-label={isMany ? `${title}: ${isIn ? "dejar fuera" : "llevar"}` : undefined}
                   onClick={() => {
                     if (!isIn) add(id, op.customName);
                     else if (count === squadCount(squad)) setNotice("El comando necesita al menos un agente.");
@@ -200,7 +200,7 @@ export function AgentsStep({ faction, squad, getRoster, onChange, choices, onCho
                   <div className="flex w-full items-stretch border-t border-[var(--border-subtle)]">
                     <button
                       type="button"
-                      aria-label={`Quitar un ${op.customName}`}
+                      aria-label={`Quitar un ${title}`}
                       disabled={!isIn}
                       onClick={() => remove(id)}
                       className="hud-press flex h-11 flex-1 items-center justify-center disabled:opacity-35"
@@ -212,7 +212,7 @@ export function AgentsStep({ faction, squad, getRoster, onChange, choices, onCho
                     </span>
                     <button
                       type="button"
-                      aria-label={`Llevar otro ${op.customName}`}
+                      aria-label={`Llevar otro ${title}`}
                       onClick={() => add(id, op.customName)}
                       className="hud-press flex h-11 flex-1 items-center justify-center text-[var(--accent-text)]"
                     >

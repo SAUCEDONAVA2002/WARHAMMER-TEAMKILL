@@ -681,7 +681,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
       db.query<ActionLogDbRow>(
         `SELECT * FROM public.action_logs
          WHERE room_id = $1 AND payload->'weaponPicks' IS NOT NULL
-         ORDER BY created_at DESC LIMIT 40`,
+         ORDER BY created_at DESC LIMIT 100`,
         [roomRow.id],
       ),
     ]);

@@ -1125,7 +1125,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .eq("room_id", roomRow.id)
       .not("payload->weaponPicks", "is", null)
       .order("created_at", { ascending: false })
-      .limit(40),
+      .limit(100),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);

@@ -50,6 +50,7 @@ import {
   type CombatSide,
 } from "../src/lib/combatStages";
 import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
+import { armamentFromLogs } from "../src/lib/armament";
 import { deploymentFromLogs } from "../src/lib/deployment";
 import { actionUses } from "../src/lib/operativeActions";
 import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "../src/lib/grenades";
@@ -611,7 +612,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes, armamentRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -677,6 +678,12 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 200`,
         [roomRow.id],
       ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1 AND payload->'weaponPicks' IS NOT NULL
+         ORDER BY created_at DESC LIMIT 100`,
+        [roomRow.id],
+      ),
     ]);
   const map = mapRes.rows[0]?.map;
   const players = playersRes.rows.map(mapPlayer);
@@ -698,6 +705,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     grenadeUses: grenadeUses(grenadesRes.rows.map(mapLog)),
     deployment: deploymentFromLogs(setupLogs),
     loadouts,
+    armament: armamentFromLogs(armamentRes.rows.map(mapLog)),
   };
 }
 

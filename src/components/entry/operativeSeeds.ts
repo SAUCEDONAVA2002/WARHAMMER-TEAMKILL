@@ -1,5 +1,7 @@
 import { FACTIONS, getFactionById } from "../../data/factions";
 import { defaultSquad, type Squad } from "../../data/rosterLimits";
+import { resolveArmament, weaponOptionsOf } from "../../data/weaponOptions";
+import { squadCopies, type WeaponChoices } from "../../lib/armament";
 import type { OperativeSeedInput } from "../../lib/backend";
 import type { FactionData, OperativeTemplate } from "../../types/game";
 import { isCleanPortraitUrl } from "./entryData";
@@ -20,9 +22,11 @@ const KASRKIN_NAMES: Record<string, string[]> = {
   "explorador-kasrkin": ["Explorador Lena Voss"],
   "francotirador-kasrkin": ["Francotirador Pavel Orsk"],
   "vocosoldado-kasrkin": ["Vocosoldado Ana Mirek"],
-  "artillero-kasrkin": ["Artillero (Plasma)", "Artillero (Fusión)", "Artillero (Lanzagranadas)"],
   "soldado-kasrkin": ["Soldado Tomás Rell"],
 };
+
+/** El artillero Kasrkin se llama por su arma: número de la primera arma de cada opción. */
+const KASRKIN_GUNNER: Record<number, string> = { 1: "Lanzallamas", 2: "Lanzagranadas", 4: "Repetidor", 6: "Fusión", 7: "Plasma" };
 
 function formatOperativeSeedName(operative: OperativeTemplate): string {
   const codename = operative.codename?.trim() ?? "";
@@ -50,24 +54,40 @@ function resolvePortrait(operative: OperativeTemplate, pool: string[], index: nu
   return pool[index % pool.length] ?? "";
 }
 
-export function buildOperativeSeedsForFaction(factionId: string, chosen?: Squad): OperativeSeedInput[] {
+export function buildOperativeSeedsForFaction(factionId: string, chosen?: Squad, choices?: WeaponChoices): OperativeSeedInput[] {
   const faction = getFactionById(factionId) ?? FACTIONS[0];
   if (!faction) return [];
 
   const pool = collectCleanPortraits(faction);
   const squad = chosen ?? defaultSquad(faction);
-  return faction.operatives
-    .flatMap((op, index) => {
-      const copies = squad[op.id] ?? 0;
-      const name = formatOperativeSeedName(op);
-      return Array.from({ length: copies }, (_, copy) => ({
-        templateId: op.id,
-        customName: KASRKIN_NAMES[op.id]?.[copy] ?? (copies > 1 ? `${name.slice(0, 57)} ${copy + 1}` : name),
+  const copies = squadCopies(faction, squad, choices);
+  const armed = resolveArmament(faction.id, copies);
+  const templates = new Map(faction.operatives.map((op, index) => [op.id, { op, index }]));
+  const seen: Record<string, number> = {};
+
+  return copies.flatMap(({ templateId }, sortOrder) => {
+    const entry = templates.get(templateId);
+    if (!entry) return [];
+    const { op, index } = entry;
+    const copy = seen[templateId] ?? 0;
+    seen[templateId] = copy + 1;
+    const name = formatOperativeSeedName(op);
+    const option = armed[sortOrder];
+    const weapons = typeof option === "number" ? weaponOptionsOf(faction.id, templateId)[option] : undefined;
+    const gunner = templateId === "artillero-kasrkin" ? KASRKIN_GUNNER[weapons?.[0] ?? 0] : undefined;
+    return [
+      {
+        templateId,
+        customName: gunner
+          ? `Artillero (${gunner})`
+          : (KASRKIN_NAMES[templateId]?.[copy] ?? ((squad[templateId] ?? 0) > 1 ? `${name.slice(0, 57)} ${copy + 1}` : name)),
         role: op.role,
         maxWounds: op.wounds,
         baseApl: op.apl,
         portraitUrl: resolvePortrait(op, pool, index),
-      }));
-    })
-    .map((seed, sortOrder) => ({ ...seed, sortOrder }));
+        sortOrder,
+        ...(weapons ? { weapons } : {}),
+      },
+    ];
+  });
 }

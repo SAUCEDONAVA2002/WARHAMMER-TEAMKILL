@@ -50,6 +50,7 @@ import {
   type MeleeOrder,
   type TypedDamage,
 } from "./combatStages";
+import { armamentFromLogs } from "./armament";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
 import { deploymentFromLogs } from "./deployment";
 import type { GrenadeKind } from "../data/grenades";
@@ -70,6 +71,8 @@ export interface OperativeSeedInput {
   baseApl: number;
   portraitUrl: string;
   sortOrder?: number;
+  /** Armas elegidas; no van a la tabla, se guardan en el registro (`armamentEntry`). */
+  weapons?: readonly number[];
 }
 
 export interface CreateRoomInput {
@@ -1017,6 +1020,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     usesRes,
     deploymentRes,
     grenadesRes,
+    armamentRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1115,6 +1119,13 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .or("payload->skipVs.not.is.null,payload->opActionUndo.not.is.null,payload->grenade.not.is.null,payload->combatDiscarded.not.is.null")
       .order("created_at", { ascending: false })
       .limit(200),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomRow.id)
+      .not("payload->weaponPicks", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(100),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1142,6 +1153,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (usesRes.error) throw mapSupabaseError(usesRes.error);
   if (deploymentRes.error) throw mapSupabaseError(deploymentRes.error);
   if (grenadesRes.error) throw mapSupabaseError(grenadesRes.error);
+  if (armamentRes.error) throw mapSupabaseError(armamentRes.error);
 
   const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
@@ -1183,6 +1195,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     grenadeUses: grenadeUses(grenadesRes.data.map(mapActionLogRow)),
     deployment: deploymentFromLogs(setupLogs),
     loadouts,
+    armament: armamentFromLogs(armamentRes.data.map(mapActionLogRow)),
   };
 }
 

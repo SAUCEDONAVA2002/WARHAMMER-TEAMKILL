@@ -164,7 +164,6 @@ const RULES: Record<string, RosterRule> = {
   "tempestus-aquilons": {
     leaders: ["tempestor"],
     repeatable: ["tempestus-aquilons-trooper"],
-    shared: [{ ids: ["gunner-melta", "gunner-plasma"], max: 1 }],
     fixed: { "tempestus-aquilons-servo-sentry": 1 },
   },
   "vespid-stingwings": { leaders: ["strain-leader"], repeatable: ["warrior"], fixed: { "oversight-drone": 1 } },

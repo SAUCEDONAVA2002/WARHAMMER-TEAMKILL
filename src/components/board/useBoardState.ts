@@ -20,6 +20,7 @@ import type {
 import type { SheetAction } from "../../data/operativeActions";
 import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
 import { diceModeEntry } from "../../lib/diceMode";
+import { armedTemplate } from "../../lib/armament";
 import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import type { Loadout } from "../../lib/loadout";
@@ -155,7 +156,8 @@ export function useBoardState({
 
   const templateOf = (op: OperativeState): OperativeTemplate => {
     const owner = playersById[op.playerId];
-    const template = resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined);
+    const sheet = resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined);
+    const template = owner ? armedTemplate(sheet, owner.factionId, op, snapshot.armament?.[owner.id]) : sheet;
     const armed = owner ? withGrenades(template, owner.factionId, grenadesFor(op)) : template;
     return withSkillAtArms(armed, skillOf(op.playerId));
   };

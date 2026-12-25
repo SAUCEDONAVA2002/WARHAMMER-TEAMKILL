@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronLeft } from "lucide-react";
 import { defaultSquad, squadCount, type Squad } from "../../data/rosterLimits";
+import type { WeaponChoices } from "../../lib/armament";
 import type { OperativeSeedInput } from "../../lib/backend";
 import type { FactionData } from "../../types/game";
 import { HudButton, IconButton } from "../hud";
@@ -63,6 +64,7 @@ export function EntryFlow({
 }: EntryFlowProps) {
   const [profile, setProfile] = useState(() => loadProfile(factions));
   const [customSquad, setCustomSquad] = useState<Squad | null>(null);
+  const [weaponChoices, setWeaponChoices] = useState<WeaponChoices>({});
   const [settings, setSettings] = useState<MatchSettings>({
     mode: "complete",
     teamFormat: "duel",
@@ -129,6 +131,7 @@ export function EntryFlow({
       factionId: faction?.id ?? "",
       colorHex: profile.colorHex,
       squad,
+      weaponChoices,
     };
     if (intent === "create") onCreateRoom({ ...identity, ...settings });
     else onJoinRoom({ ...identity, code, isSpectator: spectator });
@@ -259,6 +262,7 @@ export function EntryFlow({
               if (factionId === profile.factionId) return;
               updateProfile({ factionId });
               setCustomSquad(null);
+              setWeaponChoices({});
             }}
           />
         ) : null}
@@ -268,7 +272,16 @@ export function EntryFlow({
             squad={squad}
             getRoster={getRoster}
             onChange={setCustomSquad}
-            onReset={customSquad ? () => setCustomSquad(null) : null}
+            choices={weaponChoices}
+            onChoose={setWeaponChoices}
+            onReset={
+              customSquad || Object.keys(weaponChoices).length > 0
+                ? () => {
+                    setCustomSquad(null);
+                    setWeaponChoices({});
+                  }
+                : null
+            }
           />
         ) : null}
       </main>

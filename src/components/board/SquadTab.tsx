@@ -5,6 +5,7 @@ import { counteractsWithAnyOrder } from "../../data/combatRules";
 import type { FactionData, OperativeState, PlayerRecord } from "../../types/game";
 import { HudButton, HudChip, IconButton } from "../hud";
 import { AgentCard } from "./AgentCard";
+import { LoadoutStrip } from "./LoadoutStrip";
 import { isHurt, isStanding, normalizeText, resolveAgentAction, squadHealth } from "./boardUtils";
 import type { BoardState } from "./useBoardState";
 
@@ -57,6 +58,7 @@ export function SquadTab({
     if (searchOpen) inputRef.current?.focus();
   }, [searchOpen]);
 
+  const loadout = board.loadoutOf(owner.id);
   const ops = board.opsOf(owner.id);
   const enemies = board.enemiesOf(owner.id);
   const health = squadHealth(ops);
@@ -158,6 +160,8 @@ export function SquadTab({
           )}
         </section>
       ) : null}
+
+      {loadout ? <LoadoutStrip owner={owner} loadout={loadout} /> : null}
 
       {reactionMode && editable ? (
         <p role="status" className="fx-toast font-sheet hud-cut-sm bg-[var(--life-deep)] px-4 py-2 text-base font-bold uppercase leading-tight text-[var(--life)]">

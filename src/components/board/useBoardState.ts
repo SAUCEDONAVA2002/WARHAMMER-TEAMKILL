@@ -21,6 +21,7 @@ import type { SheetAction } from "../../data/operativeActions";
 import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
 import { diceModeEntry } from "../../lib/diceMode";
 import { killTallies, withKillOp } from "../../lib/killOp";
+import type { Loadout } from "../../lib/loadout";
 import { actionEntry, actionUndoEntry, lastUse, sheetActions, type ActionUse } from "../../lib/operativeActions";
 import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
 import { passEntry, passesInRow, ployEntry, usedPloys } from "../../lib/strategyPhase";
@@ -355,6 +356,7 @@ export function useBoardState({
 
   return {
     ...derived,
+    loadoutOf: (playerId: string): Loadout | null => snapshot.loadouts?.revealed?.[playerId] ?? null,
     initiativePending,
     deploying,
     usedPloys: current ? usedPloys(snapshot.logs, current.id, room.round) : new Set<string>(),

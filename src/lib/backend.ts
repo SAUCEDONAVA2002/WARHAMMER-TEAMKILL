@@ -52,6 +52,7 @@ import {
 } from "./combatStages";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
 import { deploymentFromLogs } from "./deployment";
+import { hideLoadouts, loadoutsFromLogs } from "./loadout";
 import { actionUses } from "./operativeActions";
 import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
@@ -1099,7 +1100,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .select("*")
       .eq("room_id", roomRow.id)
       .or(
-        "payload->skipVs.not.is.null,payload->dropZones.not.is.null,payload->deployGroup.not.is.null,payload->deployDone.not.is.null",
+        "payload->skipVs.not.is.null,payload->dropZones.not.is.null,payload->deployGroup.not.is.null,payload->deployDone.not.is.null,payload->loadout.not.is.null,payload->loadoutDone.not.is.null",
       )
       .order("created_at", { ascending: false })
       .limit(60),
@@ -1147,12 +1148,15 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
         notes: "Semilla inicial oficial KT24-2026.12.",
         pendingReviewCount: pendingRes.count ?? 0,
       };
+  const players = playersRes.data.map(mapPlayerRow);
+  const setupLogs = deploymentRes.data.map(mapActionLogRow);
+  const loadouts = loadoutsFromLogs(setupLogs, players);
 
   return {
     room: mapRoomRow(roomRow),
-    players: playersRes.data.map(mapPlayerRow),
+    players,
     operatives: operativesRes.data.map(mapOperativeRow),
-    logs: logsRes.data.map(mapActionLogRow),
+    logs: hideLoadouts(logsRes.data.map(mapActionLogRow), loadouts),
     activeCombat: combatRes.data[0]
       ? mapCombatRollRow(combatRes.data[0])
       : null,
@@ -1164,7 +1168,8 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     objectives: deriveObjectives((modeRes.data ?? []).map(mapActionLogRow)),
     skillsAtArms: skillsInRound(skillsRes.data.map(mapActionLogRow), roomRow.round),
     actionUses: actionUses(usesRes.data.map(mapActionLogRow)),
-    deployment: deploymentFromLogs(deploymentRes.data.map(mapActionLogRow)),
+    deployment: deploymentFromLogs(setupLogs),
+    loadouts,
   };
 }
 

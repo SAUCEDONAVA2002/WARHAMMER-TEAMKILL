@@ -15866,10 +15866,6 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       {
         "name": "Asquerosamente Resistente",
         "description": "Por cada dado de ataque que le inflija 3 o más de daño, tira 1D6: con 4+ resta 1 a ese daño."
-      },
-      {
-        "name": "Equipo de facción",
-        "description": "Campanas de plaga: ignora los cambios de estadísticas por estar Herido. Granadas de plaga (máx. 2 usos): 4 ataques, Impacto 4+, daño 2/4, Alcance 6″, Área 2″, Saturación, Severo, Veneno*. Proyectiles de plaga: bólteres y pistolas bólter ganan Veneno* y Severo. Ventilas venenosas: al activarse un enemigo a 3″ o menos, con 3 en 1D3 gana tu ficha de Veneno; si ya la tenía, sufre 1D3 de daño en vez de 1."
       }
     ],
     "ploys": [

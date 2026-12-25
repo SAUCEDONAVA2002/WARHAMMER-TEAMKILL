@@ -55,6 +55,7 @@ import { deploymentFromLogs } from "../src/lib/deployment";
 import { actionUses } from "../src/lib/operativeActions";
 import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "../src/lib/grenades";
 import { hideLoadouts, loadoutsFromLogs } from "../src/lib/loadout";
+import { effectUses } from "../src/lib/effectUses";
 import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
 
@@ -649,8 +650,11 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
       ),
       db.query<ActionLogDbRow>(
         `SELECT * FROM public.action_logs
-         WHERE room_id = $1 AND (payload->'skillAtArms' IS NOT NULL OR payload->'skipVs' IS NOT NULL)
-         ORDER BY created_at DESC LIMIT 20`,
+         WHERE room_id = $1
+           AND (payload->'skillAtArms' IS NOT NULL OR payload->'skipVs' IS NOT NULL
+             OR payload->'ploy' IS NOT NULL OR payload->'effect' IS NOT NULL
+             OR payload->'combatDiscarded' IS NOT NULL)
+         ORDER BY created_at DESC LIMIT 300`,
         [roomRow.id],
       ),
       db.query<ActionLogDbRow>(
@@ -701,6 +705,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     map: isMapRecord(map) ? map : null,
     physicalDice: diceRes.rows[0]?.physical === true,
     skillsAtArms: skillsInRound(skillsRes.rows.map(mapLog), roomRow.round),
+    effectUses: effectUses(skillsRes.rows.map(mapLog)),
     actionUses: actionUses(usesRes.rows.map(mapLog)),
     grenadeUses: grenadeUses(grenadesRes.rows.map(mapLog)),
     deployment: deploymentFromLogs(setupLogs),

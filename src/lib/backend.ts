@@ -57,6 +57,7 @@ import type { GrenadeKind } from "../data/grenades";
 import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "./grenades";
 import { hideLoadouts, loadoutsFromLogs } from "./loadout";
 import { actionUses } from "./operativeActions";
+import { effectUses } from "./effectUses";
 import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
 import { captureVpAlreadyScored, deriveGameMode, deriveObjectives, isCaptureScored, scoreCapture } from "./gameModes";
@@ -1093,9 +1094,11 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .from("action_logs")
       .select("*")
       .eq("room_id", roomId)
-      .or("payload->skillAtArms.not.is.null,payload->skipVs.not.is.null")
+      .or(
+        "payload->skillAtArms.not.is.null,payload->skipVs.not.is.null,payload->ploy.not.is.null,payload->effect.not.is.null,payload->combatDiscarded.not.is.null",
+      )
       .order("created_at", { ascending: false })
-      .limit(20),
+      .limit(300),
     sb
       .from("action_logs")
       .select("*")
@@ -1196,6 +1199,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     gameMode: deriveGameMode((modeRes.data ?? []).map(mapActionLogRow)),
     objectives: deriveObjectives((modeRes.data ?? []).map(mapActionLogRow)),
     skillsAtArms: skillsInRound(skillsRes.data.map(mapActionLogRow), roomRow.round),
+    effectUses: effectUses(skillsRes.data.map(mapActionLogRow)),
     actionUses: actionUses(usesRes.data.map(mapActionLogRow)),
     grenadeUses: grenadeUses(grenadesRes.data.map(mapActionLogRow)),
     deployment: deploymentFromLogs(setupLogs),

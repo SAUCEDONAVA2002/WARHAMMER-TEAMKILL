@@ -19,7 +19,10 @@ import type {
 } from "../../types/game";
 import type { SheetAction } from "../../data/operativeActions";
 import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
+import type { PendingUse } from "../../lib/autoEffects";
+import { PLOY_NEEDS, PLOY_OPTIONS } from "../../data/autoEffects";
 import { diceModeEntry } from "../../lib/diceMode";
+import { effectEntry, usedInRound, type EffectUse } from "../../lib/effectUses";
 import { armedTemplate } from "../../lib/armament";
 import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
@@ -34,7 +37,7 @@ import {
   type ActionUse,
 } from "../../lib/operativeActions";
 import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
-import { passEntry, passesInRow, ployEntry, usedPloys } from "../../lib/strategyPhase";
+import { passEntry, passesInRow, ployEntry } from "../../lib/strategyPhase";
 import { deriveDeployment } from "../entry/deploymentState";
 import { deriveInitiative } from "../entry/initiativeState";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
@@ -335,12 +338,27 @@ export function useBoardState({
   const updateRoom = (change: Omit<UpdateRoomInput, "actorPlayerId">) =>
     run(() => backend.updateRoom(room.code, { actorPlayerId: currentPlayerId, ...change }));
 
-  const createCombat = async (combat: CreateCombatRollInput): Promise<void> => {
+  const createCombat = async (combat: CreateCombatRollInput, uses: readonly PendingUse[] = []): Promise<void> => {
     setError(null);
     setBusy(true);
     try {
       await writeChain.current;
-      onSnapshotChange(await backend.createCombatRoll(room.code, combat));
+      let next = await backend.createCombatRoll(room.code, combat);
+      onSnapshotChange(next);
+      const combatId = next.activeCombat?.id;
+      for (const use of uses) {
+        const { ploys } = factionsById[playersById[use.playerId]?.factionId ?? ""] ?? {};
+        const ploy = ploys?.find((item) => item.id === use.ploy);
+        if (ploy && current) {
+          adjustCp(-ploy.cpCost);
+          const entry = ployEntry(current.id, room.round, current.displayName, ploy, { operativeId: use.operativeId });
+          next = await backend.logAction(room.code, entry);
+        } else {
+          const owner = playersById[use.playerId]?.displayName ?? "";
+          next = await backend.logAction(room.code, effectEntry(use, owner, combatId));
+        }
+        onSnapshotChange(next);
+      }
     } finally {
       setBusy(false);
     }
@@ -379,12 +397,25 @@ export function useBoardState({
   const deploying = deriveDeployment(snapshot) !== null;
   const initiativePending = deploying || deriveInitiative(snapshot).stage !== "done";
 
-  const usePloy = async (ploy: FactionPloy) => {
-    if (!current || current.commandPoints < ploy.cpCost) return;
+  const effectUses: readonly EffectUse[] = snapshot.effectUses ?? [];
+  const usedPloys = usedInRound(effectUses, currentPlayerId, room.round);
+
+  const canUsePloy = (ploy: FactionPloy): boolean => {
+    const needed = PLOY_NEEDS[ploy.id];
+    return (current?.commandPoints ?? 0) >= ploy.cpCost && !usedPloys.has(ploy.id) && (!needed || usedPloys.has(needed));
+  };
+
+  // Un segundo toque antes de que llegue el registro no debe cobrar el ardid otra vez.
+  const inPloy = useRef(false);
+  const usePloy = async (ploy: FactionPloy, choiceId?: string) => {
+    if (!current || !canUsePloy(ploy) || inPloy.current) return;
+    inPloy.current = true;
+    const choice = PLOY_OPTIONS[ploy.id]?.find((option) => option.id === choiceId);
     adjustCp(-ploy.cpCost);
     const done = await run(() =>
-      backend.logAction(room.code, ployEntry(current.id, room.round, current.displayName, ploy)),
+      backend.logAction(room.code, ployEntry(current.id, room.round, current.displayName, ploy, { choice })),
     );
+    inPloy.current = false;
     if (done && ploy.kind === "strategy" && room.phase === "strategy" && isMyTurn && nextPlayer) {
       await updateRoom({ activePlayerId: nextPlayer.id });
     }
@@ -430,8 +461,10 @@ export function useBoardState({
     loadoutOf: (playerId: string): Loadout | null => snapshot.loadouts?.revealed?.[playerId] ?? null,
     initiativePending,
     deploying,
-    usedPloys: current ? usedPloys(snapshot.logs, current.id, room.round) : new Set<string>(),
+    usedPloys,
+    canUsePloy,
     usePloy,
+    effectUsesOf: (playerId: string) => effectUses.filter((use) => use.playerId === playerId),
     passStrategy,
     skillOf,
     canChooseSkill,

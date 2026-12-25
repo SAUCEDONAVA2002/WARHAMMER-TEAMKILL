@@ -10,6 +10,7 @@ import { splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
 import type { BoardState } from "../useBoardState";
 import { Corner } from "./CombatLive";
+import { AppliedRules } from "./EffectChoices";
 import { TeamRules } from "./TeamRules";
 
 interface Brief {
@@ -264,6 +265,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
         </div>
       ) : null}
 
+      <AppliedRules combat={combat} names={{ attacker: attackerName, defender: defenderName }} />
       <TeamRules board={board} attacker={attacker} defender={defender} mode={combat.mode} />
       <RuleList title={`Reglas de ${combat.weaponName}`} rules={combat.weaponRules} />
       {isFight && reply ? <RuleList title={`Reglas de ${reply.name}`} rules={reply.rules} /> : null}

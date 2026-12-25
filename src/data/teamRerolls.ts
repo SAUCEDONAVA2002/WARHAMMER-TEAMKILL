@@ -1,4 +1,4 @@
-import { FACTION_MAP } from "./factions";
+import { FACTION_LOADOUTS } from "./loadouts";
 
 /**
  * Lo que las reglas propias de un equipo dejan repetir como mucho en una misma tirada, sumando las que
@@ -17,62 +17,33 @@ const SAME_AND_TWO: TeamReroll = { single: 2, sameResult: 1 };
 
 /** null: el equipo no tiene ninguna regla para repetir esos dados. */
 const TEAM_REROLLS: Readonly<Record<string, Record<"attack" | "defense", TeamReroll | null>>> = {
-  "angels-of-death": { attack: ONE, defense: null },
-  battleclade: { attack: SAME_AND_ONE, defense: null },
-  "blades-of-khaine": { attack: SAME_AND_ONE, defense: SAME },
   blooded: { attack: "any", defense: "any" },
-  "brood-brothers": { attack: "any", defense: null },
-  "canoptek-circle": { attack: SAME, defense: SAME },
-  "celestian-insidiants": { attack: "any", defense: TWO },
-  "chaos-cult": { attack: null, defense: ONE },
   "corsair-voidscarred": { attack: "any", defense: TWO },
   "death-korps": { attack: "any", defense: "any" },
-  deathwatch: { attack: "any", defense: ONE },
   "elucidian-starstriders": { attack: "any", defense: ONE },
   "exaction-squad": { attack: "any", defense: ONE },
-  "exodite-dragon-masters": { attack: "any", defense: null },
   "farstalker-kinband": { attack: "any", defense: null },
   "fellgor-ravagers": { attack: "any", defense: null },
   "gellerpox-infected": { attack: ONE, defense: ONE },
-  goremongers: { attack: "any", defense: "any" },
   "hand-of-the-archon": { attack: "any", defense: { single: 1, sameResult: 2 } },
   "hearthkyn-salvagers": { attack: "any", defense: ONE },
-  "hernkyn-yaegirs": { attack: SAME_AND_ONE, defense: ONE },
   "hierotek-circle": { attack: SAME_AND_ONE, defense: null },
   "hunter-clade": { attack: SAME, defense: null },
   "imperial-navy-breachers": { attack: SAME, defense: SAME_AND_TWO },
-  "inquisitorial-agents": { attack: "any", defense: SAME_AND_TWO },
   kasrkin: { attack: "any", defense: TWO },
   kommandos: { attack: ONE, defense: null },
-  "legion-of-the-damned": { attack: "any", defense: null },
   legionaries: { attack: SAME_AND_ONE, defense: null },
-  mandrakes: { attack: ONE, defense: null },
-  murderwing: { attack: ONE, defense: ONE },
-  "nemesis-claw": { attack: "any", defense: null },
-  "nobz-mob": { attack: ONE, defense: "any" },
   novitiates: { attack: SAME_AND_ONE, defense: ONE },
   pathfinders: { attack: ONE, defense: null },
   "phobos-strike-team": { attack: TWO, defense: ONE },
-  "plague-marines": { attack: SAME, defense: null },
-  ratlings: { attack: TWO, defense: null },
-  raveners: { attack: SAME_AND_ONE, defense: SAME_AND_ONE },
-  sanctifiers: { attack: "any", defense: SAME },
-  "scout-squad": { attack: "any", defense: ONE },
-  "spectre-squad": { attack: "any", defense: null },
-  "tempestus-aquilons": { attack: "any", defense: TWO },
-  "vespid-stingwings": { attack: SAME_AND_TWO, defense: null },
   "void-dancer-troupe": { attack: TWO, defense: TWO },
   warpcoven: { attack: SAME_AND_ONE, defense: "any" },
-  "wolf-scouts": { attack: "any", defense: TWO },
-  "wrecka-krew": { attack: ONE, defense: ONE },
   wyrmblade: { attack: "any", defense: null },
-  "xv26-stealth-battlesuits": { attack: ONE, defense: null },
 };
 
-/** No toleréis al xenos (Vigías) solo da Implacable contra Xenos: contra el resto quedan Incesante y Equilibrado. */
-export function teamReroll(factionId: string, dice: "attack" | "defense", rivalFactionId?: string): TeamReroll | null {
-  const rival = rivalFactionId ? FACTION_MAP[rivalFactionId]?.allegiance : undefined;
-  if (factionId === "deathwatch" && dice === "attack" && rival && rival !== "Xenos") return SAME_AND_ONE;
+/** Los equipos con ardides y equipo cotejados no lo necesitan: la app ofrece cada una de sus reglas por su nombre. */
+export function teamReroll(factionId: string, dice: "attack" | "defense"): TeamReroll | null {
+  if (FACTION_LOADOUTS[factionId]) return null;
   const team = TEAM_REROLLS[factionId];
   return team ? team[dice] : "any";
 }

@@ -26,7 +26,8 @@ const WORD: Record<DieState, string> = {
 };
 
 function dieWord(die: DiceDieResult, state: DieState, keptWord: string): string {
-  if (die.cancelledBy === "obscured") return "desc.";
+  if (die.cancelledBy === "obscured" || (die.settled && !die.isSuccess)) return "desc.";
+  if (die.cancelledBy === "ignored") return "ignor.";
   if (die.autoRetained && state === "success") return keptWord;
   return WORD[state];
 }

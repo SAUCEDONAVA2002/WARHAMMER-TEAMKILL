@@ -1,4 +1,4 @@
-import type { OperativeState, OperativeTemplate, SideEffects, WeaponProfile } from "../types/game";
+import type { OperativeState, OperativeTemplate, PowerAction, SideEffects, WeaponProfile } from "../types/game";
 import type { EffectUse } from "./effectUses";
 import { parseWeaponRules } from "./kt24Rules";
 import type { Loadout } from "./loadout";
@@ -101,8 +101,16 @@ export interface AutoEffect {
   limit?: EffectLimit;
   /** Mira el resultado de otras reglas y por eso va al final. */
   last?: true;
-  apply: (context: EffectContext) => void;
+  /** Cambia la tirada antes de lanzarla. */
+  apply?: (context: EffectContext) => void;
+  /** Se ofrece a su dueño después de tirar, con su límite y su precio. */
+  power?: (context: EffectContext) => PowerAction;
+  /** De los poderes del mismo grupo solo se usa uno por tirada. */
+  group?: string;
 }
+
+/** Equipo universal: lo puede llevar cualquier comando. */
+export const ANY_TEAM = "*";
 
 /** Impacto con el que tira: las reglas del rival no se suman a estar herido. */
 export const hitOf = ({ weapon, wounded, worsened, hitCap }: SideDraft): number =>

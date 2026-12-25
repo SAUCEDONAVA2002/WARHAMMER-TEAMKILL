@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Shield, Swords } from "lucide-react";
 import type { MeleeOrder } from "../../../lib/combatStages";
 import {
+  dieDamage,
   legalBlocks,
   nextActor,
   rivalOf,
@@ -25,7 +26,7 @@ function targetText(targets: DiceDieResult[]): string {
 }
 
 const damageOf = (targets: DiceDieResult[], owner: FightSide): number =>
-  targets.reduce((sum, die) => sum + strikeDamage(owner, die), 0);
+  targets.reduce((sum, die) => sum + dieDamage(owner, die), 0);
 
 /** Dado y bloqueo elegidos por quien tiene el turno. Vive aquí para que las filas y los botones los compartan. */
 export function useMelee(fight: Fight | null, side: CombatSide | null) {
@@ -75,7 +76,9 @@ export function MeleePanel({ melee, busy, onOrder, discard }: MeleePanelProps) {
     if (await onOrder(order)) chooseBlock(0);
   };
   const blockNote = !block
-    ? rivalOpen.length > 0 && rivalOpen.every((own) => own.isCrit)
+    ? fight.noBlocks
+      ? "Zurra: en este combate no se puede bloquear."
+      : rivalOpen.length > 0 && rivalOpen.every((own) => own.isCrit)
       ? "Un éxito normal no bloquea críticos."
       : "Brutal: contra esta arma solo se bloquea con críticos."
     : block.length === 0
@@ -124,7 +127,7 @@ export function MeleePanel({ melee, busy, onOrder, discard }: MeleePanelProps) {
           icon={<Swords aria-hidden="true" className="h-6 w-6 shrink-0" />}
           className="flex-[1.6] px-2!"
         >
-          Golpear, {strikeDamage(fight[side], die)} de daño
+          Golpear, {strikeDamage(fight, side, die)} de daño
         </HudButton>
       </div>
       <div className="flex gap-2">

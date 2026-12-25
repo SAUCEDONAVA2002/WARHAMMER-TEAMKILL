@@ -37,6 +37,9 @@ export const ignoreWound: Apply = ({ me }) => {
 export const worsenFoe: Apply = ({ foe }) => {
   foe.worsened = true;
 };
+export const noRerolls: Apply = ({ foe }) => {
+  foe.effects.noRerolls = true;
+};
 export const clearSight: Apply = ({ shot }) => {
   shot.obscured = false;
 };

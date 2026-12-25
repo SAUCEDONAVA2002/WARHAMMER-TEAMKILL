@@ -28,14 +28,13 @@ import type {
 } from "../types/game";
 import {
   chooseMelee,
-  COMMAND_REROLL_COST,
   combatRev,
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
   keepDice,
   rerollDice,
-  rerollSummary,
+  rerollEntry,
   rollInApp,
   rollInAppSummary,
   settleFight,
@@ -43,6 +42,7 @@ import {
   sideContext,
   sideOf,
   startCombat,
+  stepCost,
   type CombatContext,
   type CombatPatch,
   type CombatSide,
@@ -172,6 +172,8 @@ export interface RerollCombatDiceInput {
   playerId: string;
   rule: RerollRule;
   dieIds: string[];
+  /** Con la regla "power", cuál. */
+  power?: string;
 }
 
 export interface KeepCombatDiceInput {
@@ -1922,18 +1924,17 @@ function combatContext(
     "attackerPlayerId" | "defenderPlayerId" | "attackerOperativeId" | "defenderOperativeId"
   >,
 ): CombatContext {
-  const side = (playerId: string, operativeId: string, rivalId: string) => {
+  const side = (playerId: string, operativeId: string) => {
     const player = snapshot.players.find((p) => p.id === playerId);
-    const rival = snapshot.players.find((p) => p.id === rivalId);
     const operative = snapshot.operatives.find((op) => op.id === operativeId);
     if (!player || !operative) {
       throw new BackendError("Falta un agente de esta tirada.", "INVALID_COMBAT", 404);
     }
-    return sideContext(player, operative, rival?.factionId);
+    return sideContext(player, operative);
   };
   return {
-    attacker: side(combat.attackerPlayerId, combat.attackerOperativeId, combat.defenderPlayerId),
-    defender: side(combat.defenderPlayerId, combat.defenderOperativeId, combat.attackerPlayerId),
+    attacker: side(combat.attackerPlayerId, combat.attackerOperativeId),
+    defender: side(combat.defenderPlayerId, combat.defenderOperativeId),
   };
 }
 
@@ -2013,13 +2014,13 @@ export async function rerollCombatDice(
 
   let next: CombatPatch;
   try {
-    next = rerollDice(combat, side, input.rule, input.dieIds, combatContext(before, combat));
+    next = rerollDice(combat, side, input.rule, input.dieIds, combatContext(before, combat), input.power);
   } catch (err: unknown) {
     throw stageError(err);
   }
 
   const sb = getSupabaseClient();
-  const cost = input.rule === "command" ? COMMAND_REROLL_COST : 0;
+  const cost = stepCost(combat, side, input.rule, input.power);
   const left = player.commandPoints - cost;
   if (cost > 0) {
     const { data, error } = await sb
@@ -2058,13 +2059,15 @@ export async function rerollCombatDice(
     });
     if (error) throw mapSupabaseError(error);
   }
+  const entry = rerollEntry(combat, side, input, player, before.room.round);
   await sb.from("action_logs").insert({
     room_id: before.room.id,
     player_id: player.id,
+    operative_id: entry.operativeId,
     round: before.room.round,
-    kind: cost > 0 ? "cp" : "combat",
-    summary: rerollSummary(player.displayName, input.rule, input.dieIds.length),
-    payload: { combatId: combat.id, rule: input.rule, ...(cost > 0 ? { delta: -cost, total: left } : {}) },
+    kind: entry.kind,
+    summary: entry.summary,
+    payload: entry.payload,
   });
   return fetchSnapshot(code);
 }

@@ -2,6 +2,7 @@ import { AUTO_EFFECTS } from "../data/autoEffects";
 import { FACTION_MAP } from "../data/factions";
 import type { CombatSpread, WeaponProfile } from "../types/game";
 import {
+  ANY_TEAM,
   standing,
   type AutoEffect,
   type EffectContext,
@@ -85,7 +86,7 @@ export function chapterTactics(side: Pick<SideDraft, "loadout" | "uses" | "round
 function applies(effect: AutoEffect, situation: Situation, context: EffectContext): boolean {
   const { me } = context;
   return (
-    effect.factionId === me.factionId &&
+    (effect.factionId === ANY_TEAM || effect.factionId === me.factionId) &&
     effect.when.includes(situation) &&
     (!effect.onlyFor || effect.onlyFor.includes(me.op.templateId)) &&
     !effect.except?.includes(me.op.templateId) &&
@@ -139,11 +140,30 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
   const choices = new Map<string, EffectChoice>();
   const uses: PendingUse[] = [];
 
+  const offer = (effect: AutoEffect, context: EffectContext): void => {
+    if (!effect.power) return;
+    const { id, name, text, limit } = effect;
+    const paid = paidOnSheet(effect, context.me) !== undefined;
+    const group = effect.group ?? limit?.ploy;
+    (context.me.effects.powers ??= []).push({
+      id,
+      name,
+      text,
+      cost: paid ? 0 : (limit?.cost ?? 0),
+      ...(limit?.ploy && !paid ? { ploy: limit.ploy } : {}),
+      ...(group ? { group } : {}),
+      tracked: limit !== undefined && !paid,
+      action: effect.power(context),
+    });
+  };
+
   const consider = (effect: AutoEffect, side: CombatSide) => {
     const me = sides[side];
     const context: EffectContext = { me, foe: sides[side === "attacker" ? "defender" : "attacker"], shot, option: undefined };
     if (!applies(effect, situation[side], context)) return;
-    const { fact, limit } = effect;
+    const { fact, limit, power } = effect;
+    if (power && limit && spent(effect, me) && !paidOnSheet(effect, me)) return;
+    if (power && !fact) return offer(effect, context);
     const key = `${side}:${fact?.id ?? effect.id}`;
     const still = running(effect, me);
     // El disparo de una Ráfaga o un Área es uno solo: el uso ya se apuntó con el primer blanco.
@@ -177,7 +197,8 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
       });
     }
     if (!on) return;
-    effect.apply({ ...context, option: picked });
+    if (power) return offer(effect, { ...context, option: picked });
+    effect.apply?.({ ...context, option: picked });
     const chosen = options.find(({ id }) => id === picked)?.label;
     (me.effects.lines ??= []).push(chosen ? `${effect.name} (${chosen}): ${effect.text}` : text);
     if (limit && !settled) {

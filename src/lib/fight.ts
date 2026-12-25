@@ -10,11 +10,15 @@ export interface FightSide {
   dmgNormal: number;
   dmgCrit: number;
   woundsRemaining: number;
+  /** Daño que suma su primer golpe, sin pasar de 7. */
+  firstStrike?: number;
 }
 
 /** Los pasos son el registro: turno, dados por resolver y daño salen de repasarlos. */
 export interface Fight extends Record<CombatSide, FightSide> {
   steps: MeleeStep[];
+  /** Ningún lado puede bloquear. */
+  noBlocks?: boolean;
 }
 
 export type MeleeChoice =
@@ -80,7 +84,18 @@ export function openFight(attacker: FightSide, defender: FightSide): Fight {
   return { ...sides, steps };
 }
 
-export const strikeDamage = (side: FightSide, die: DiceDieResult): number => (die.isCrit ? side.dmgCrit : side.dmgNormal);
+/** Lo que hace ese dado según el arma. */
+export const dieDamage = (side: FightSide, die: DiceDieResult): number => (die.isCrit ? side.dmgCrit : side.dmgNormal);
+
+const FIRST_STRIKE_CAP = 7;
+
+/** Lo que haría ese dado si golpeara ahora. */
+export function strikeDamage(fight: Fight, side: CombatSide, die: DiceDieResult): number {
+  const base = dieDamage(fight[side], die);
+  const bonus = fight[side].firstStrike ?? 0;
+  if (bonus === 0 || fight.steps.some((step) => step.actor === side && step.action === "strike")) return base;
+  return Math.max(base, Math.min(FIRST_STRIKE_CAP, base + bonus));
+}
 
 /**
  * Lo que ese dado puede bloquear: un grupo por cada mezcla distinta de críticos y normales, primero la de más
@@ -88,6 +103,7 @@ export const strikeDamage = (side: FightSide, die: DiceDieResult): number => (di
  */
 export function legalBlocks(fight: Fight, side: CombatSide, die: DiceDieResult): DiceDieResult[][] {
   const rival = rivalOf(side);
+  if (fight.noBlocks) return [];
   if (parseWeaponRules(fight[rival].rules).brutal && !die.isCrit) return [];
   const open = unresolved(fight, rival);
   if (open.length === 0) return [[]];
@@ -124,7 +140,7 @@ export function applyChoice(fight: Fight, choice: MeleeChoice): Fight | null {
     const shocked = shockTarget(fight, actor, die);
     targets = shocked ? [shocked] : [];
     steps = [
-      { actor, action: "strike", dieId: die.id, targetDieId: shocked?.id, damageDealt: strikeDamage(fight[actor], die) },
+      { actor, action: "strike", dieId: die.id, targetDieId: shocked?.id, damageDealt: strikeDamage(fight, actor, die) },
     ];
   } else {
     const open = unresolved(fight, rival);
@@ -157,19 +173,19 @@ export function suggestChoice(fight: Fight): MeleeChoice | null {
   const crit = mine.find((die) => die.isCrit);
   const normal = mine.find((die) => !die.isCrit);
   const striker = crit ?? mine[0];
-  const strike = strikeDamage(fight[actor], striker);
+  const strike = strikeDamage(fight, actor, striker);
 
   const [block] = [crit, normal]
     .flatMap((die) => {
       const targets = die && legalBlocks(fight, actor, die)[0];
       if (!die || !targets || targets.length === 0) return [];
-      return [{ die, targets, prevented: targets.reduce((sum, target) => sum + strikeDamage(fight[rival], target), 0) }];
+      return [{ die, targets, prevented: targets.reduce((sum, target) => sum + dieDamage(fight[rival], target), 0) }];
     })
     .sort((a, b) => b.prevented - a.prevented || Number(a.die.isCrit) - Number(b.die.isCrit));
 
   if (block && strike < woundsLeft(fight, rival)) {
     const threat = theirs.find((die) => die.isCrit) ?? theirs[0];
-    const mustBlock = woundsLeft(fight, actor) <= strikeDamage(fight[rival], threat);
+    const mustBlock = woundsLeft(fight, actor) <= strikeDamage(fight, rival, threat);
     const paysOff = actor === "defender" && block.prevented >= strike;
     const doubleBlock = block.targets.length === 2 && block.prevented > strike;
     if (mustBlock || paysOff || doubleBlock) {

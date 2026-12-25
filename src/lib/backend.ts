@@ -609,6 +609,7 @@ let authInFlight: Promise<string> | null = null;
 
 const activeSupabaseChannels = new Map<string, RealtimeChannel>();
 const activeLocalSockets = new Map<string, WebSocket>();
+const knownRooms = new Map<string, Pick<RoomRow, "id" | "round">>();
 
 function getEnvString(value: string | undefined): string {
   return typeof value === "string" ? value.trim() : "";
@@ -994,18 +995,18 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
 
   const userId = await getCurrentUserId();
   const sb = getSupabaseClient();
-  const { data: roomRow, error: roomErr } = await sb
-    .from("rooms")
-    .select("*")
-    .eq("code", code)
-    .maybeSingle();
-
-  if (roomErr) throw mapSupabaseError(roomErr);
-  if (!roomRow) {
-    throw new BackendError(`Sala ${code} no encontrada.`, "ROOM_NOT_FOUND", 404);
-  }
+  const readRoom = async (): Promise<RoomRow> => {
+    const { data, error } = await sb.from("rooms").select("*").eq("code", code).maybeSingle();
+    if (error) throw mapSupabaseError(error);
+    if (!data) throw new BackendError(`Sala ${code} no encontrada.`, "ROOM_NOT_FOUND", 404);
+    return data;
+  };
+  // Con la sala ya conocida, su fila se pide a la vez que el resto y se ahorra una ida y vuelta.
+  let firstRead: RoomRow | null = null;
+  const { id: roomId, round } = knownRooms.get(code) ?? (firstRead = await readRoom());
 
   const [
+    roomRow,
     playersRes,
     operativesRes,
     logsRes,
@@ -1022,35 +1023,36 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     grenadesRes,
     armamentRes,
   ] = await Promise.all([
+    firstRead ?? readRoom(),
     sb
       .from("players")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .order("is_spectator", { ascending: true })
       .order("team_slot", { ascending: true })
       .order("connected_at", { ascending: true }),
     sb
       .from("operatives")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .order("sort_order", { ascending: true })
       .order("id", { ascending: true }),
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .order("created_at", { ascending: false })
       .limit(80),
     sb
       .from("combat_rolls")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .order("created_at", { ascending: false })
       .limit(1),
     sb
       .from("undo_stack")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .order("created_at", { ascending: false })
       .limit(1),
     sb
@@ -1066,7 +1068,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     sb
       .from("action_logs")
       .select("payload")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .eq("kind", "system")
       .not("payload->map", "is", null)
       .order("created_at", { ascending: false })
@@ -1074,7 +1076,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     sb
       .from("action_logs")
       .select("payload")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .eq("kind", "system")
       .not("payload->physicalDice", "is", null)
       .order("created_at", { ascending: false })
@@ -1082,7 +1084,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .eq("kind", "system")
       .or("payload->gameMode.not.is.null,payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null")
       .order("created_at", { ascending: false })
@@ -1090,23 +1092,23 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .or("payload->skillAtArms.not.is.null,payload->skipVs.not.is.null")
       .order("created_at", { ascending: false })
       .limit(20),
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .or(
-        `payload->skipVs.not.is.null,payload->opActionUndo.not.is.null,payload->opActionBattle.not.is.null,and(round.eq.${roomRow.round},payload->opAction.not.is.null)`,
+        `payload->skipVs.not.is.null,payload->opActionUndo.not.is.null,payload->opActionBattle.not.is.null,and(round.eq.${round},payload->opAction.not.is.null)`,
       )
       .order("created_at", { ascending: false })
       .limit(400),
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .or(
         "payload->skipVs.not.is.null,payload->dropZones.not.is.null,payload->deployGroup.not.is.null,payload->deployDone.not.is.null,payload->loadout.not.is.null,payload->loadoutDone.not.is.null",
       )
@@ -1115,18 +1117,21 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .or("payload->skipVs.not.is.null,payload->opActionUndo.not.is.null,payload->grenade.not.is.null,payload->combatDiscarded.not.is.null")
       .order("created_at", { ascending: false })
       .limit(200),
     sb
       .from("action_logs")
       .select("*")
-      .eq("room_id", roomRow.id)
+      .eq("room_id", roomId)
       .not("payload->weaponPicks", "is", null)
       .order("created_at", { ascending: false })
       .limit(100),
   ]);
+
+  knownRooms.set(code, { id: roomRow.id, round: roomRow.round });
+  if (roomRow.id !== roomId || roomRow.round !== round) return fetchSnapshot(code);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
   if (operativesRes.error) throw mapSupabaseError(operativesRes.error);
@@ -1781,31 +1786,40 @@ export async function logAction(
     return res.snapshot;
   }
 
-  const before = await fetchSnapshot(code);
+  await getCurrentUserId();
   const sb = getSupabaseClient();
+  const [roomRes, opRes] = await Promise.all([
+    sb.from("rooms").select("id, round").eq("code", code).maybeSingle(),
+    input.operativeId && input.apCost
+      ? sb.from("operatives").select("id, ap_spent").eq("id", input.operativeId).maybeSingle()
+      : null,
+  ]);
+  if (roomRes.error) throw mapSupabaseError(roomRes.error);
+  if (opRes?.error) throw mapSupabaseError(opRes.error);
+  const room = roomRes.data;
+  if (!room) throw new BackendError(`Sala ${code} no encontrada.`, "ROOM_NOT_FOUND", 404);
 
   let payload = input.payload ?? {};
   if ("grenade" in payload) {
+    const before = await fetchSnapshot(code);
     const state = input.operativeId ? usableGrenade(before, input.operativeId, payload.grenade) : null;
     if (!state) throw new BackendError(NO_GRENADE_MESSAGE, "NO_GRENADE", 409);
     payload = { ...payload, grenadeFree: state.free };
   }
 
-  if (input.operativeId && input.apCost) {
-    const op = before.operatives.find((o) => o.id === input.operativeId);
-    if (op) {
-      await sb
-        .from("operatives")
-        .update({ ap_spent: clamp(op.apSpent + input.apCost, 0, 6) })
-        .eq("id", op.id);
-    }
+  if (opRes?.data && input.apCost) {
+    const { error: apError } = await sb
+      .from("operatives")
+      .update({ ap_spent: clamp(opRes.data.ap_spent + input.apCost, 0, 6) })
+      .eq("id", opRes.data.id);
+    if (apError) throw mapSupabaseError(apError);
   }
 
   const { error } = await sb.from("action_logs").insert({
-    room_id: before.room.id,
+    room_id: room.id,
     player_id: input.playerId,
     operative_id: input.operativeId ?? null,
-    round: before.room.round,
+    round: room.round,
     kind: input.kind ?? "action",
     summary: input.summary.trim(),
     payload,

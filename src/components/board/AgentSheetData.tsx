@@ -137,7 +137,7 @@ function ActionPoints({
                 key={action.id}
                 type="button"
                 disabled={stats.incapacitated || board.busy || blocked !== null || cost > left}
-                onClick={() => void board.spendAction(op, action)}
+                onClick={() => board.spendAction(op, action)}
                 className={`hud-cut-sm hud-press font-sheet flex min-h-[52px] items-center justify-between gap-2 bg-[var(--surface)] px-3 py-1.5 text-left text-[17px] font-bold leading-tight ${
                   blocked ? "text-[var(--dim)]" : "disabled:opacity-40"
                 }`}
@@ -154,7 +154,7 @@ function ActionPoints({
             <button
               type="button"
               disabled={board.busy}
-              onClick={() => void board.correctAction(op, last)}
+              onClick={() => board.correctAction(op, last)}
               className="mt-1 min-h-11 text-left text-[15px] font-bold text-[var(--accent-text)] underline underline-offset-4 disabled:opacity-40"
             >
               Corregir: quitar {last.name}
@@ -194,7 +194,7 @@ function UtilityGrenades({
               <button
                 type="button"
                 disabled={stats.incapacitated || board.busy || blocked !== null || (counted && cost > left)}
-                onClick={() => void board.spendAction(op, action)}
+                onClick={() => board.spendAction(op, action)}
                 className="hud-cut-sm hud-press font-sheet flex min-h-[52px] w-full items-center justify-between gap-2 bg-[var(--surface-2)] px-3 py-1.5 text-left text-lg font-bold uppercase leading-tight disabled:opacity-60"
               >
                 <span className="min-w-0">
@@ -223,7 +223,7 @@ function UtilityGrenades({
         <button
           type="button"
           disabled={board.busy}
-          onClick={() => void board.correctAction(op, last)}
+          onClick={() => board.correctAction(op, last)}
           className="mt-1 min-h-11 text-left text-[15px] font-bold text-[var(--accent-text)] underline underline-offset-4 disabled:opacity-40"
         >
           Corregir: quitar {last.name}

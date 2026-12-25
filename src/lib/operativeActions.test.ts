@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { OPERATIVE_ACTIONS } from "../data/operativeActions";
 import { FACTIONS, FACTION_MAP } from "../data/factions";
 import type { ActionLogEntry, OperativeState } from "../types/game";
-import { actionEntry, actionsOf, actionUndoEntry, actionUses, lastUse, sheetActions } from "./operativeActions";
+import { actionEntry, actionsOf, actionUndoEntry, actionUses, lastUse, sheetActions, withPendingUses } from "./operativeActions";
 
 type Log = Pick<ActionLogEntry, "id" | "playerId" | "operativeId" | "round" | "payload" | "createdAt">;
 
@@ -213,5 +213,26 @@ describe("corregir una acción", () => {
     const spent = actionEntry(op, mark);
     const use = { logId: "x", operativeId: op.id, actionId: mark.id, name: mark.name, cost: spent.apCost, round: 1 };
     assert.equal(spent.apCost + actionUndoEntry(op, use).apCost, 0);
+  });
+});
+
+describe("acciones que aún se guardan", () => {
+  const op = operative("legionaries-shrivetalon");
+  const sheet = game("legionaries", op);
+  const action = sheetActions({ op, template: templateOf("legionaries", op.templateId), factionId: "legionaries", uses: [], round: 1 })[0]?.action;
+  assert.ok(action);
+  const pending = { logId: "k1", key: "k1", operativeId: op.id, actionId: action.id, name: action.name, cost: 1, round: 1 };
+  const log = { ...actionEntry(op, action, "k1"), id: "log-real", round: 1, createdAt: "2026-12-23T10:00:00Z" };
+
+  test("se ve antes de guardarse y no se cuenta dos veces cuando llega el registro", () => {
+    assert.deepEqual(withPendingUses([], [pending], []), [pending]);
+    const saved = actionUses([...sheet.logs, log]);
+    assert.deepEqual(withPendingUses(saved, [pending], []), saved);
+    assert.equal(saved[0]?.logId, "log-real");
+  });
+
+  test("corregirla la quita tanto si ya tiene registro como si no", () => {
+    assert.deepEqual(withPendingUses([], [pending], [pending]), []);
+    assert.deepEqual(withPendingUses(actionUses([log]), [], [pending]), []);
   });
 });

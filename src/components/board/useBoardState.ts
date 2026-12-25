@@ -24,7 +24,15 @@ import { armedTemplate } from "../../lib/armament";
 import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import type { Loadout } from "../../lib/loadout";
-import { actionEntry, actionUndoEntry, lastUse, sheetActions, type ActionUse } from "../../lib/operativeActions";
+import {
+  actionCost,
+  actionEntry,
+  actionUndoEntry,
+  lastUse,
+  sheetActions,
+  withPendingUses,
+  type ActionUse,
+} from "../../lib/operativeActions";
 import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
 import { passEntry, passesInRow, ployEntry, usedPloys } from "../../lib/strategyPhase";
 import { deriveDeployment } from "../entry/deploymentState";
@@ -32,10 +40,11 @@ import { deriveInitiative } from "../entry/initiativeState";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 
 const MAX_CP = 20;
+const MAX_AP_SPENT = 6;
 
 type OperativeChange = Pick<
   UpdateOperativeInput,
-  "damage" | "activated" | "reacted" | "orderState" | "aplModifier"
+  "damage" | "activated" | "reacted" | "orderState" | "aplModifier" | "apSpent"
 >;
 type ScoreChange = Pick<UpdatePlayerScoreInput, "victoryPoints" | "commandPoints" | "automatic"> & {
   vpBreakdown?: VpBreakdown;
@@ -81,6 +90,11 @@ function useOptimistic<T extends { id: string }>(items: T[]) {
   return { merged, start, settle };
 }
 
+interface PendingUses {
+  added: ActionUse[];
+  undone: ActionUse[];
+}
+
 interface BoardStateInput {
   snapshot: RoomSnapshot;
   currentPlayerId: string;
@@ -102,6 +116,9 @@ export function useBoardState({
   const optimisticOps = useOptimistic(snapshot.operatives);
   const optimisticPlayers = useOptimistic(snapshot.players);
   const operatives = optimisticOps.merged;
+  const [pendingUses, setPendingUses] = useState<PendingUses>({ added: [], undone: [] });
+  const savedUseIds = useRef(new Map<string, string>());
+  const actionUses = withPendingUses(snapshot.actionUses ?? [], pendingUses.added, pendingUses.undone);
   const stored = optimisticPlayers.merged;
 
   const kills = useMemo(
@@ -187,11 +204,12 @@ export function useBoardState({
   };
 
   // En fila: dos toques seguidos no deben pisarse.
-  const enqueue = (action: () => Promise<RoomSnapshot>, settle: () => void) => {
+  const enqueue = (action: () => Promise<RoomSnapshot | null>, settle: () => void) => {
     setError(null);
     writeChain.current = writeChain.current.then(async () => {
       try {
-        onSnapshotChange(await action());
+        const next = await action();
+        if (next) onSnapshotChange(next);
       } catch (err: unknown) {
         setError(errorText(err));
       } finally {
@@ -206,6 +224,53 @@ export function useBoardState({
     enqueue(
       () => backend.updateOperative(room.code, op.id, { actorPlayerId: currentPlayerId, ...change }),
       () => optimisticOps.settle(op.id),
+    );
+  };
+
+  const spendAction = (op: OperativeState, action: SheetAction) => {
+    if (!canEdit || op.playerId !== currentPlayerId) return;
+    const key = `${op.id}:${Date.now()}`;
+    const cost = actionCost(action, op);
+    const use: ActionUse = {
+      logId: key,
+      key,
+      operativeId: op.id,
+      actionId: action.id,
+      name: action.name,
+      cost,
+      round: room.round,
+    };
+    optimisticOps.start(op.id, { apSpent: clamp(op.apSpent + cost, 0, MAX_AP_SPENT) });
+    setPendingUses((prev) => ({ ...prev, added: [...prev.added, use] }));
+    enqueue(
+      async () => {
+        const next = await backend.logAction(room.code, actionEntry(op, action, key));
+        const saved = next.actionUses?.find((item) => item.key === key);
+        if (saved) savedUseIds.current.set(key, saved.logId);
+        return next;
+      },
+      () => {
+        optimisticOps.settle(op.id);
+        setPendingUses((prev) => ({ ...prev, added: prev.added.filter((item) => item !== use) }));
+      },
+    );
+  };
+
+  const correctAction = (op: OperativeState, use: ActionUse) => {
+    if (!canEdit || op.playerId !== currentPlayerId) return;
+    optimisticOps.start(op.id, { apSpent: clamp(op.apSpent - use.cost, 0, MAX_AP_SPENT) });
+    setPendingUses((prev) => ({ ...prev, undone: [...prev.undone, use] }));
+    enqueue(
+      async () => {
+        const isUnsaved = use.logId === use.key;
+        const logId = isUnsaved ? savedUseIds.current.get(use.logId) : use.logId;
+        // Si la acción no llegó a guardarse, no hay nada que devolver.
+        return logId ? backend.logAction(room.code, actionUndoEntry(op, { ...use, logId })) : null;
+      },
+      () => {
+        optimisticOps.settle(op.id);
+        setPendingUses((prev) => ({ ...prev, undone: prev.undone.filter((item) => item !== use) }));
+      },
     );
   };
 
@@ -408,15 +473,13 @@ export function useBoardState({
         op,
         template: templateOf(op),
         factionId: playersById[op.playerId]?.factionId,
-        uses: snapshot.actionUses ?? [],
+        uses: actionUses,
         round: room.round,
         grenades: grenadesFor(op),
       }),
-    lastActionOf: (op: OperativeState) => lastUse(snapshot.actionUses ?? [], op.id, room.round),
-    spendAction: (op: OperativeState, action: SheetAction) =>
-      run(() => backend.logAction(room.code, actionEntry(op, action))),
-    correctAction: (op: OperativeState, use: ActionUse) =>
-      run(() => backend.logAction(room.code, actionUndoEntry(op, use))),
+    lastActionOf: (op: OperativeState) => lastUse(actionUses, op.id, room.round),
+    spendAction,
+    correctAction,
     rename: (op: OperativeState, name: string) => {
       const next = name.trim().slice(0, 60);
       if (!next || next === op.customName) return;

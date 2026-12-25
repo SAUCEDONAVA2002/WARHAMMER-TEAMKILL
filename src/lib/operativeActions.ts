@@ -12,6 +12,8 @@ export interface ActionUse {
   name: string;
   cost: number;
   round: number;
+  /** Clave puesta por el teléfono que la gastó: reconoce la acción antes de que tenga registro. */
+  key?: string;
 }
 
 export interface SheetActionState {
@@ -35,7 +37,7 @@ export function actionsOf(factionId: string | undefined, template: OperativeTemp
 export const actionCost = (action: SheetAction, op: OperativeState): number =>
   op.orderState === "conceal" ? (action.concealedApCost ?? action.apCost) : action.apCost;
 
-export const actionEntry = (op: OperativeState, action: SheetAction) => {
+export const actionEntry = (op: OperativeState, action: SheetAction, key?: string) => {
   const cost = actionCost(action, op);
   return {
     playerId: op.playerId,
@@ -47,6 +49,7 @@ export const actionEntry = (op: OperativeState, action: SheetAction) => {
       opAction: action.id,
       opActionName: action.name,
       opActionCost: cost,
+      ...(key === undefined ? {} : { opActionKey: key }),
       ...(action.perBattle === undefined ? {} : { opActionBattle: true }),
       ...(action.grenade === undefined ? {} : { grenade: action.grenade }),
     },
@@ -72,11 +75,31 @@ export function actionUses(
   return current
     .filter((log) => !undone.has(log.id))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
-    .flatMap(({ id, operativeId, round, payload: { opAction, opActionName, opActionCost } }) =>
+    .flatMap(({ id, operativeId, round, payload: { opAction, opActionName, opActionCost, opActionKey } }) =>
       operativeId && typeof opAction === "string" && typeof opActionCost === "number"
-        ? [{ logId: id, operativeId, round, actionId: opAction, name: String(opActionName ?? opAction), cost: opActionCost }]
+        ? [
+            {
+              logId: id,
+              operativeId,
+              round,
+              actionId: opAction,
+              name: String(opActionName ?? opAction),
+              cost: opActionCost,
+              ...(typeof opActionKey === "string" ? { key: opActionKey } : {}),
+            },
+          ]
         : [],
     );
+}
+
+/** Los usos guardados con lo que este teléfono ya gastó o corrigió y sigue guardándose. */
+export function withPendingUses(
+  saved: readonly ActionUse[],
+  added: readonly ActionUse[],
+  undone: readonly ActionUse[],
+): ActionUse[] {
+  const same = (a: ActionUse) => (b: ActionUse) => a.logId === b.logId || (a.key !== undefined && a.key === b.key);
+  return [...saved, ...added.filter((use) => !saved.some(same(use)))].filter((use) => !undone.some(same(use)));
 }
 
 export const lastUse = (uses: readonly ActionUse[], operativeId: string, round: number): ActionUse | null =>

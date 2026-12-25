@@ -1214,8 +1214,8 @@ function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: 
   };
 }
 
-/** Diferencia entre jugadores a la que se aspira; una distribución guardada puede llegar a 0.2. */
-const VOLKUS_GOAL = 0.15;
+/** Mayor diferencia aceptada entre jugadores, salvo que la distribución guardada ya la rebase. */
+const VOLKUS_GOAL = 0.14;
 
 /** Lo que vuelve malo un mapa aunque sea parejo: tiros limpios, objetivos sin disputa y huecos sin terreno. */
 function layoutFlaws(board: Board, layout: Layout, { clearLineShare, players }: SightBalance): number {

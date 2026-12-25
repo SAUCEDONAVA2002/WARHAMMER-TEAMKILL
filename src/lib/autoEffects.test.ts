@@ -1,0 +1,499 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { AUTO_EFFECTS, PLOY_NEEDS, PLOY_OPTIONS } from "../data/autoEffects";
+import { FACTION_MAP } from "../data/factions";
+import { FACTION_LOADOUTS } from "../data/loadouts";
+import type { OperativeState, OperativeTemplate, WeaponProfile } from "../types/game";
+import { chapterTactics, resolveEffects, type CombatScene, type Picks, type ResolvedEffects } from "./autoEffects";
+import { hitOf, type AutoEffect, type SideScene } from "./effectDraft";
+
+/** Lo que hay que forzar para que la regla tenga algo que hacer. */
+interface Trial {
+  /** Agente que lleva la regla, si no sirve el primero al que se aplica. */
+  as?: string;
+  weapon?: string;
+  option?: string;
+  round?: number;
+  me?: Partial<OperativeState>;
+  foe?: Partial<OperativeState>;
+  /** Los demás de su comando. */
+  mates?: Partial<OperativeState>[];
+  /** Reglas del arma del rival. */
+  foeRules?: string[];
+  commandPoints?: number;
+}
+
+const operative = (template: OperativeTemplate, playerId: string, change: Partial<OperativeState> = {}): OperativeState => ({
+  id: `${playerId}-${template.id}`,
+  roomId: "room",
+  playerId,
+  templateId: template.id,
+  customName: template.name,
+  role: template.role,
+  maxWounds: template.wounds,
+  damage: 0,
+  baseApl: template.apl,
+  aplModifier: 0,
+  apSpent: 0,
+  orderState: "engage",
+  activated: false,
+  reacted: false,
+  medicSavedThisRound: false,
+  portraitUrl: "",
+  sortOrder: 0,
+  updatedAt: "",
+  ...change,
+});
+
+function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
+  const { operatives } = FACTION_MAP[effect.factionId];
+  const situation = effect.when[0];
+  const kind = situation === "shoot" || situation === "target" ? "shoot" : "fight";
+  const usable = (weapon: WeaponProfile) =>
+    (weapon.kind === "ranged") === (kind === "shoot") &&
+    (trial.weapon ? weapon.name === trial.weapon : !effect.weapon || effect.weapon.test(weapon.name));
+  const template = operatives.find(
+    (item) =>
+      item.id === (trial.as ?? item.id) &&
+      (!effect.onlyFor || effect.onlyFor.includes(item.id)) &&
+      !effect.except?.includes(item.id) &&
+      (situation === "target" || item.weapons.some(usable)),
+  );
+  if (!template) throw new Error(`Nadie puede llevar ${effect.id}`);
+  const round = trial.round ?? 2;
+  const op = operative(template, "me", trial.me);
+  const mates = [...(effect.needs ? [{ templateId: effect.needs }] : []), ...(trial.mates ?? [])];
+  const ploy = effect.ploys?.[0];
+  const me: SideScene = {
+    op,
+    template,
+    factionId: effect.factionId,
+    weapon: situation === "target" ? null : (template.weapons.find(usable) ?? null),
+    loadout: { choices: effect.tactic ? { primary: effect.tactic } : {}, equipment: effect.gear ? [effect.gear] : [] },
+    team: [op, ...mates.map((mate, i) => operative(template, "me", { id: `mate-${i}`, ...mate }))],
+    uses: ploy ? [{ id: ploy, playerId: "me", operativeId: null, round, choice: effect.chosen ?? trial.option }] : [],
+    round,
+    commandPoints: trial.commandPoints ?? 1,
+    canPay: true,
+  };
+  const foeTemplate = FACTION_MAP["death-korps"].operatives[0];
+  const foeOp = operative(foeTemplate, "foe", { maxWounds: 10, ...trial.foe });
+  const foe: SideScene = {
+    op: foeOp,
+    template: foeTemplate,
+    factionId: "death-korps",
+    weapon:
+      situation === "shoot"
+        ? null
+        : { id: "foe", name: "Arma rival", kind: "melee", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: trial.foeRules ?? ["Penetración 1", "Saturación", "Letal 5+"] },
+    loadout: null,
+    team: [foeOp],
+    uses: [],
+    round,
+    commandPoints: 0,
+    canPay: false,
+  };
+  const mine = situation === "shoot" || situation === "fight";
+  return { kind, attacker: mine ? me : foe, defender: mine ? foe : me, inCover: false, obscured: true, picks: {} };
+}
+
+const keyOf = (effect: AutoEffect): string =>
+  `${effect.when[0] === "shoot" || effect.when[0] === "fight" ? "attacker" : "defender"}:${effect.fact?.id ?? effect.id}`;
+
+const facts = (effect: AutoEffect, { attacker, defender, obscured, softerPiercing }: ResolvedEffects) => {
+  const mine = keyOf(effect).startsWith("attacker");
+  const [me, foe] = mine ? [attacker, defender] : [defender, attacker];
+  const of = (side: typeof me) => ({ Ataques: side.weapon.atk, Impacto: hitOf(side), Normal: side.weapon.dmgNormal, Crítico: side.weapon.dmgCrit });
+  return { me: { ...of(me), Salva: me.save }, foe: of(foe), rules: { me: me.weapon.rules, foe: foe.weapon.rules }, obscured, softerPiercing };
+};
+
+/** En qué cambia la tirada al poner la regla, en palabras cortas. */
+function changeOf(effect: AutoEffect, trial: Trial = {}): string {
+  const scene = sceneFor(effect, trial);
+  const key = keyOf(effect);
+  const options = effect.fact?.options ?? effect.limit?.options;
+  const run = (picks: Picks) => facts(effect, resolveEffects({ ...scene, picks }));
+  const before = run({ [key]: false });
+  const after = run({ [key]: options ? (trial.option ?? options[0].id) : true });
+  const changes: string[] = [];
+  for (const side of ["me", "foe"] as const) {
+    const label = side === "foe" ? "rival " : "";
+    const old: Record<string, number> = before[side];
+    for (const [name, value] of Object.entries(after[side])) if (old[name] !== value) changes.push(`${label}${name} ${old[name]}>${value}`);
+    changes.push(...before.rules[side].filter((rule) => !after.rules[side].includes(rule)).map((rule) => `${label}-${rule}`));
+    changes.push(...after.rules[side].filter((rule) => !before.rules[side].includes(rule)).map((rule) => `${label}+${rule}`));
+  }
+  if (before.obscured !== after.obscured) changes.push("no oscurecido");
+  if (before.softerPiercing !== after.softerPiercing) changes.push("Penetración 1 menos");
+  return changes.join(", ");
+}
+
+const WOUNDED: Trial = { me: { damage: 10, maxWounds: 14 } };
+const WEAK_FOE: Trial = { foe: { damage: 1 } };
+const SPENT_FOE: Trial = { foe: { activated: true } };
+
+type Case = string | [change: string, trial: Trial];
+
+/** Qué cambia cada regla en la tirada. Una regla nueva sin fila aquí hace fallar la prueba. */
+const CASES: Record<string, Case | Case[]> = {
+  "aod-doctrine-devastator": "+Equilibrado",
+  "aod-doctrine-tactical": "+Equilibrado",
+  "aod-doctrine-assault": "+Equilibrado",
+  "angels-of-death-strat-3": ["Impacto 4>3", WOUNDED],
+  aggressive: "+Desgarradora",
+  sharpshooter: "+Preciso 1, +Severo",
+  "siege-specialist": "+Saturación",
+  "aod-auspex": "no oscurecido",
+  "aod-eliminator-cloak": "rival -Saturación",
+  "aod-eliminator-optics": "no oscurecido",
+
+  "dw-strat-tacticas-mision": [
+    ["+Equilibrado", { option: "engage" }],
+    ["", { option: "conceal" }],
+    ["+Equilibrado", { option: "conceal", foe: { orderState: "conceal" } }],
+  ],
+  "dw-strat-sin-miedo": ["Impacto 4>3", WOUNDED],
+  "dw-fire-auspex": "+Saturación, no oscurecido",
+  "dw-special-ammo": [['+Área 1"', {}], ["+Severo", { option: "Severo" }]],
+  "dw-demolisher": "+Brutal",
+  "dw-demolisher-charge": "+Incesante",
+
+  "plague-marines-strat-1": [["rival Impacto 3>4", {}], ["", { foe: { damage: 6 } }]],
+  "plague-marines-strat-2": "+Incesante",
+  "pm-heavy-death-reply": "+Incesante",
+  "pm-plague-rounds": "+Veneno*, +Severo",
+  "pm-plague-bells": ["Impacto 4>3", WOUNDED],
+  "pm-toxic": ["Normal 3>4, Crítico 4>5", { as: "warrior", weapon: "Bólter" }],
+
+  "battleclade-strat-3": "+Preciso 1",
+  "battleclade-strat-4": [["", {}], ["Ataques 3>4", { as: "bc-combat-servitor" }]],
+  "bc-electromantic-capacitors": ["+Choque", { as: "bc-breacher" }],
+  "bc-capacitors-reply": ["+Choque, +Severo", { as: "bc-breacher" }],
+  "bc-omniscanner": "+Incesante",
+  "bc-achillan-eye": "+Saturación",
+  "bc-omnissiah-gaze": "+Buscar ligera, no oscurecido",
+
+  "blades-of-khaine-strat-3": [["+Incesante", {}], ["", SPENT_FOE]],
+  "blades-of-khaine-strat-4": [["", {}], ["+Incesante", SPENT_FOE]],
+  "bok-banshee-mask": "rival Impacto 3>4",
+  "bok-avenger-exarch": [["rival -Penetración 1", {}], ["", { foeRules: [] }]],
+  "bok-avenger-vigilance": "+Letal 5+",
+  "bok-thousand-edges": '+Ráfaga gemela 2"',
+  "bok-dying-flame": ["Impacto 4>3", WOUNDED],
+  "bok-defence-tactics": "+Equilibrado",
+
+  "bb-patriarch-piercing": ["rival -Críticos de penetración 1", { foeRules: ["Críticos de penetración 1"] }],
+
+  "canoptek-circle-strat-3": "+Incesante",
+  "canoptek-circle-strat-4": "rival Normal 3>2, rival Crítico 4>3",
+  "cc-node-matrix": "+Preciso 1",
+  "cc-phase-shifter": "Penetración 1 menos",
+
+  "celestian-insidiants-strat-1": "+Castigador",
+  "celestian-insidiants-strat-2": [["", {}], ["+Equilibrado", WOUNDED]],
+  "ci-inspired": ["+Severo", { as: "celestian-superior" }],
+  "ci-warrior-inspired": "Crítico 4>5, +Severo",
+  "ci-wrath": "+Incesante",
+  "ci-antipsyker": ["+Letal 5+", { as: "celestian-insidiants-warrior", weapon: "Lanzaestacas Condemnor" }],
+  "ci-null-field": "rival Impacto 3>4",
+  "ci-ultimatum": [["Ataques 4>5", {}], ["Ataques 4>5", { option: "2" }]],
+  "ci-ultimatum-refused": "rival Ataques 4>3",
+
+  "chaos-cult-strat-1": ["Impacto 5>4", WOUNDED],
+  "chaos-cult-strat-2": "+Preciso 1",
+  "cult-fervour-aberrant": "+Preciso 2",
+  "chaos-cult-strat-4": "rival Impacto 3>4",
+  "cult-ruinous-icon": "Normal 3>4, Crítico 6>7",
+
+  "exodite-dragon-masters-strat-1": "+Equilibrado",
+  "exodite-dragon-masters-strat-2": [["+Equilibrado", {}], ["+Incesante", { option: "7" }]],
+  "exodite-dragon-masters-fire-6": ["Impacto 4>3", WOUNDED],
+  "edm-lileathan-crystal-matrices": "+Penetración 1",
+  "edm-darkscale": ["Impacto 4>3", WOUNDED],
+
+  "goremongers-strat-3": [["+Equilibrado", {}], ["+Implacable", { option: "full" }]],
+  "goremongers-fire-7": "+Severo",
+  "gm-chaos-sigil": "Penetración 1 menos",
+  "gm-blood-fuel": "+Severo",
+  "gm-rooftop-stalker": "+Implacable",
+
+  "hernkyn-yaegirs-strat-1": "+Incesante",
+  "hernkyn-yaegirs-strat-2": ["Ataques 3>4, +Equilibrado", { as: "yaegir-gunner" }],
+  "hy-bladework-reply": [["", {}], ["Ataques 3>4, +Equilibrado", { as: "yaegir-gunner", me: { orderState: "conceal" } }]],
+  "hy-riflekyn-cloak": "rival -Saturación",
+  "hy-stabilised-bolt-shells": "Impacto 5>4, Normal 2>3, Crítico 3>4, +Preciso 1",
+  "hy-firestorm-bolt-shells": '+Área 1"',
+  "hy-bipod": "+Incesante",
+  "hy-visor": "+Buscar ligera, no oscurecido",
+  "hy-tracker": ["+Buscar ligera, +Castigador, no oscurecido", SPENT_FOE],
+
+  "inquisitorial-agents-strat-3": "+Incesante",
+  "ia-penal-legionnaire": [["", {}], ["+Implacable", WEAK_FOE]],
+  "ia-denunciation": "Ataques 4>5",
+  "ia-sanctification": "rival Ataques 4>3",
+
+  "legion-of-the-damned-strat-1": [["", { round: 1 }], ["+Letal 5+", { round: 2 }]],
+  "legion-of-the-damned-strat-4": [["", {}], ["Ataques 4>5", { as: "legion-of-the-damned-gunner" }]],
+  "lod-pyromortis": [["", { round: 3 }], ["Normal 3>4, Crítico 4>5", { round: 4 }]],
+  "lod-gheist-shells": '+Saturación, +1" Devastadora 1',
+
+  "mk-umbral": "rival -Penetración 1",
+  "mk-umbral-shadow": "Salva 5>4",
+  "mk-soul-gem": '+Área 1"',
+  "mk-balefire": "Normal 3>4, Crítico 4>5, +Saturación",
+  "mk-balefire-shield": "rival Normal 3>2, rival Crítico 4>3",
+  "mk-shadow-warrior": "Crítico 5>6",
+
+  "murderwing-strat-1": [["", {}], ["+Castigador", WEAK_FOE], ["+Castigador", { foe: { aplModifier: -1 } }]],
+  "murderwing-prey-below": "+Castigador",
+  "murderwing-strat-3": "+Equilibrado",
+  "murderwing-challenge": [["+Equilibrado", {}], ["+Castigador", { option: "Castigador" }]],
+
+  "nc-warrior": [["", {}], ["+Letal 5+", { foe: { damage: 6 } }], ["+Letal 5+", { foe: { maxWounds: 7 } }]],
+  "nc-grisly-trophy": "rival Ataques 4>3",
+  "nc-cruelty": [["", {}], ["+Letal 4+", WEAK_FOE]],
+
+  "nobz-mob-strat-1": "+Castigador",
+  "nobz-mob-strat-2": "+Equilibrado",
+  "nm-bosspoles": ["Impacto 6>5", { ...WOUNDED, as: "nobz-mob-boss-nob" }],
+  "nm-mek-speshul": "Normal 3>4, Crítico 4>5",
+  "nm-hacka-plates": ["rival -Letal 5+, rival -Desgarradora, rival -Severo", { foeRules: ["Letal 5+", "Desgarradora", "Severo", "Castigador"] }],
+  "nm-kustom": [["+Brutal", {}], ["+Letal 5+", { option: "Letal 5+" }]],
+
+  "ratlings-strat-2": "+Equilibrado",
+  "ratlings-strat-4": "+Equilibrado",
+  "rt-designated": "+Letal 5+",
+  "rt-hunter": "Ataques 3>4, +Brutal",
+  "rt-optics": "no oscurecido",
+  "rt-optics-static": "+Letal 5+, no oscurecido",
+  "rt-spotted": "+Buscar ligera, no oscurecido",
+
+  "raveners-strat-1": [["+Equilibrado", {}], ["+Incesante", { option: "inside" }]],
+  "rav-warrior": [["", {}], ["+Letal 5+", WEAK_FOE]],
+  "rav-warrior-retreat": [["+Letal 5+", {}], ["", WEAK_FOE]],
+  "rav-dorsal-sac": 'Ataques 4>5, -Alcance 8", +Letal 5+',
+
+  "sanctifiers-strat-2": "+Incesante",
+  "sanctifiers-strat-3": "+Letal 5+",
+  "sa-spread-the-word": "+Severo",
+
+  "scout-squad-strat-2": [["+Equilibrado", {}], ["+Incesante", SPENT_FOE]],
+  "scout-squad-fire-6": ["Impacto 3>2", WOUNDED],
+  "sc-targeting-oculars": "+Letal 5+, +Saturación",
+  "sc-sniper-cloak": "rival -Saturación",
+  "sc-bipod": "+Incesante",
+  "sc-grapnel-assault": "+Letal 3+",
+  "sc-sniper-optics": "no oscurecido",
+  "sc-auspex-scan": "no oscurecido",
+
+  "spectre-squad-strat-2": "+Equilibrado",
+  "spectre-squad-strat-3": "+Devastadora 1",
+  "spectre-squad-strat-4": [["+Implacable", {}], ["", { mates: [{}] }], ["+Implacable", { mates: [{ activated: true }, { damage: 99 }] }]],
+  "sp-tvid-feed-triangulation": "no oscurecido",
+  "sp-suppressive-fire": "rival Ataques 4>3",
+
+  "tempestus-aquilons-strat-1": [["+Equilibrado", {}], ["", { mates: [{ activated: true }] }], ["+Equilibrado", { mates: [{ activated: true }, {}, {}] }]],
+  "tempestus-aquilons-strat-2": [["+Severo", {}], ["", SPENT_FOE]],
+  "tempestus-aquilons-strat-4": ["Ataques 3>4", { as: "grenadier" }],
+  "ta-marksman": [["+Severo", {}], ["", { foe: { orderState: "conceal" } }]],
+
+  "vespid-stingwings-strat-3": "+Equilibrado, +Penetración 1",
+  "vs-neutron-charge": "+Penetración 1",
+  "vespid-stingwings-strat-4": "Impacto 4>3, +Letal 5+, +Choque",
+  "vs-aggression-stimulant": "+Incesante",
+  "vs-piercing": "rival -Penetración 1",
+  "vs-aerial-guidance": "+Letal 5+, +Saturación",
+
+  "wolf-scouts-strat-2": "rival Ataques 4>3",
+  "wolf-scouts-strat-3": "+Equilibrado",
+  "ws-frost-weapons": "+Letal 5+",
+  "wolf-scouts-fire-5": '+Buscar ligera, +Alcance 6", no oscurecido',
+  "ws-runic-charms": "Penetración 1 menos",
+  "ws-hunters-senses": [["+Severo", {}], ["+Saturación, no oscurecido", { option: "saturate" }]],
+  "ws-tempest-fury": ["-Sobrecalentamiento, +Castigador", { weapon: "Rifle de plasma (sobrecarga)" }],
+  "ws-fierce-temperament": "+Severo",
+
+  "wrecka-krew-strat-1": "+Saturación",
+  "wrecka-krew-strat-3": "+Equilibrado",
+  "wrecka-krew-fire-6": '-Área 1", +Área 2", +Severo',
+  "wk-drill-rokkits": '-Área 1", +Penetración 1',
+  "wk-engine-oil": ["Impacto 6>5", WOUNDED],
+  "wk-krusha-plates": "rival -Letal 5+",
+
+  "xv26-stealth-battlesuits-strat-1": [["", {}], ["+Equilibrado", SPENT_FOE]],
+  "xv26-patient-shot": ["+Equilibrado, +Saturación", SPENT_FOE],
+  "xv26-kauyon": [["+Preciso 1", {}], ["+Preciso 3", { option: "3" }]],
+  "xv26-designated": "+Severo",
+  "xv26-marked": "+Severo",
+  "xv-multitrackers": '-Ráfaga 1", +Ráfaga 2"',
+  "xv26-focused-markerlight": "Impacto 4>3",
+
+  "ks-sniper-cloak": "rival -Saturación",
+  "es-piercing": "rival -Penetración 1",
+  "es-vhane": [["", {}], ["+Equilibrado", WEAK_FOE]],
+  "cv-fate-dealer": "rival -Saturación",
+  "gp-glitchling": "rival -Penetración 1",
+  "ph-incursor": "no oscurecido",
+};
+
+const casesOf = (cases: Case | Case[]): [string, Trial][] => {
+  if (typeof cases === "string") return [[cases, {}]];
+  return (typeof cases[0] === "string" ? [cases as Case] : (cases as Case[])).map((item) => (typeof item === "string" ? [item, {}] : item));
+};
+
+const effect = (id: string): AutoEffect => {
+  const found = AUTO_EFFECTS.find((item) => item.id === id);
+  assert.ok(found, id);
+  return found;
+};
+
+describe("lo que cambia cada regla", () => {
+  for (const item of AUTO_EFFECTS) {
+    test(`${item.factionId}: ${item.id}`, () => {
+      assert.ok(CASES[item.id], "falta su fila en CASES");
+      for (const [change, trial] of casesOf(CASES[item.id])) assert.equal(changeOf(item, trial), change, JSON.stringify(trial));
+    });
+  }
+
+  test("no hay filas de reglas que ya no existen ni reglas repetidas", () => {
+    const ids = AUTO_EFFECTS.map((item) => item.id);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.deepEqual(Object.keys(CASES).filter((id) => !ids.includes(id)), []);
+  });
+});
+
+test("cada regla apunta a agentes, ardides, equipo y tácticas que existen", () => {
+  for (const { id, factionId, onlyFor = [], except = [], needs, ploys = [], gear, tactic, limit } of AUTO_EFFECTS) {
+    const faction = FACTION_MAP[factionId];
+    const agents = faction.operatives.map((item) => item.id);
+    for (const agent of [...onlyFor, ...except, ...(needs ? [needs] : [])]) assert.ok(agents.includes(agent), `${id}: ${agent}`);
+    for (const ploy of [...ploys, ...(limit?.ploy ? [limit.ploy] : [])]) {
+      const found = faction.ploys.find((item) => item.id === ploy);
+      assert.ok(found, `${id}: ${ploy}`);
+      if (limit?.ploy) assert.equal(limit.cost, found.cpCost, id);
+    }
+    const loadout = FACTION_LOADOUTS[factionId];
+    if (gear) assert.ok(loadout?.equipment.some((item) => item.id === gear), `${id}: ${gear}`);
+    if (tactic) assert.ok(loadout?.choices?.some(({ options }) => options.some((item) => item.id === tactic)), `${id}: ${tactic}`);
+  }
+  const ploys = Object.values(FACTION_MAP).flatMap((faction) => faction.ploys.map((ploy) => ploy.id));
+  for (const id of [...Object.keys(PLOY_OPTIONS), ...Object.entries(PLOY_NEEDS).flat()]) assert.ok(ploys.includes(id), id);
+});
+
+describe("cuándo se ofrece una regla", () => {
+  const without = (item: AutoEffect, change: (scene: CombatScene) => CombatScene) =>
+    resolveEffects(change(sceneFor(item))).choices.some((choice) => choice.key === keyOf(item));
+  const attacker = (scene: CombatScene, change: Partial<SideScene>): CombatScene => ({ ...scene, attacker: { ...scene.attacker, ...change } });
+
+  test("sin usar el ardid, sin llevar el equipo o sin la táctica no aparece", () => {
+    assert.equal(without(effect("nobz-mob-strat-1"), (scene) => scene), true);
+    assert.equal(without(effect("nobz-mob-strat-1"), (scene) => attacker(scene, { uses: [] })), false);
+    assert.equal(without(effect("sc-targeting-oculars"), (scene) => attacker(scene, { loadout: null })), false);
+    assert.equal(without(effect("siege-specialist"), (scene) => attacker(scene, { loadout: { choices: {}, equipment: [] } })), false);
+    assert.equal(without(effect("siege-specialist"), (scene) => attacker(scene, { loadout: { choices: { secondary: "siege-specialist" }, equipment: [] } })), true);
+  });
+
+  test("un ardid de otro punto de inflexión ya no vale", () => {
+    assert.equal(without(effect("nobz-mob-strat-1"), (scene) => attacker(scene, { round: 3 })), false);
+  });
+
+  test("si cae el agente del que sale la regla, desaparece", () => {
+    const marked = effect("xv26-designated");
+    assert.equal(without(marked, (scene) => scene), true);
+    const fallen = (scene: CombatScene) =>
+      attacker(scene, { team: scene.attacker.team.map((mate) => (mate.templateId === marked.needs ? { ...mate, damage: 99 } : mate)) });
+    assert.equal(without(marked, fallen), false);
+  });
+
+  test("las condiciones de la mesa empiezan apagadas y lo que siempre vale, puesto", () => {
+    const [far] = resolveEffects(sceneFor(effect("aod-doctrine-devastator"))).choices;
+    assert.deepEqual([far.kind, far.on], ["fact", false]);
+    const always = resolveEffects(sceneFor(effect("nobz-mob-strat-1")));
+    assert.deepEqual([always.choices[0].kind, always.choices[0].on], ["auto", true]);
+    assert.deepEqual(always.attacker.effects.lines?.length, 1);
+  });
+
+  test("Tácticas adaptativas cambia la táctica secundaria solo ese punto de inflexión", () => {
+    const side = { loadout: { choices: { primary: "dueller", secondary: "hardy" }, equipment: [] }, round: 2 };
+    const use = { id: "angels-of-death-strat-4", playerId: "me", operativeId: null, round: 2, choice: "siege-specialist" };
+    assert.deepEqual(chapterTactics({ ...side, uses: [use] }), ["dueller", "siege-specialist"]);
+    assert.deepEqual(chapterTactics({ ...side, uses: [use], round: 3 }), ["dueller", "hardy"]);
+  });
+});
+
+describe("usos y PM", () => {
+  const run = (id: string, change: Partial<SideScene> = {}, scene: Partial<CombatScene> = {}) => {
+    const item = effect(id);
+    const start = sceneFor(item);
+    const full = { ...start, attacker: { ...start.attacker, ...change }, picks: { [keyOf(item)]: true }, ...scene };
+    const resolved = resolveEffects(full);
+    return { resolved, choice: resolved.choices.find((entry) => entry.key === keyOf(item)), op: full.attacker.op };
+  };
+
+  test("un ardid de tiroteo pide sus PM y deja apuntado el pago", () => {
+    const { resolved, choice, op } = run("dw-fire-auspex", { commandPoints: 1 });
+    assert.equal(choice?.cost, 1);
+    assert.deepEqual(resolved.uses.map(({ id, ploy, operativeId }) => ({ id, ploy, operativeId })), [
+      { id: "dw-fire-auspex", ploy: "dw-fire-auspex", operativeId: op.id },
+    ]);
+  });
+
+  test("sin PM, o si quien lanza no es su dueño, no se ofrece", () => {
+    assert.equal(run("dw-fire-auspex", { commandPoints: 0 }).choice, undefined);
+    assert.equal(run("dw-fire-auspex", { canPay: false }).choice, undefined);
+  });
+
+  test("si el ardid se pagó en la hoja de ardides, se ofrece apagado y no se cobra otra vez", () => {
+    const uses = [{ id: "dw-fire-auspex", playerId: "me", operativeId: null, round: 2 }];
+    const { resolved, choice } = run("dw-fire-auspex", { uses, commandPoints: 0 });
+    assert.deepEqual([choice?.cost, resolved.uses], [0, []]);
+    assert.equal(run("dw-fire-auspex", { uses }, { picks: {} }).choice?.on, false);
+  });
+
+  test("ya usado en el punto de inflexión por otro agente no se repite, y vuelve en el siguiente", () => {
+    const used = { id: "sp-tvid-feed-triangulation", playerId: "me", operativeId: "otro", round: 2 };
+    assert.equal(run("sp-tvid-feed-triangulation", { uses: [used] }).choice, undefined);
+    assert.ok(run("sp-tvid-feed-triangulation", { uses: [used], round: 3 }).choice);
+  });
+
+  test("dos usos por punto de inflexión son dos", () => {
+    const used = { id: "sc-targeting-oculars", playerId: "me", operativeId: "otro", round: 2 };
+    assert.ok(run("sc-targeting-oculars", { uses: [used] }).choice);
+    assert.equal(run("sc-targeting-oculars", { uses: [used, used] }).choice, undefined);
+  });
+
+  test("lo que dura toda la activación sigue gratis para el mismo agente, y acaba con ella", () => {
+    const { op } = run("dw-fire-auspex");
+    const uses = [{ id: "dw-fire-auspex", playerId: "me", operativeId: op.id, round: 2 }];
+    const second = run("dw-fire-auspex", { uses, commandPoints: 0 });
+    assert.deepEqual([second.choice?.cost, second.choice?.on, second.resolved.uses.length], [0, true, 0]);
+    assert.equal(run("dw-fire-auspex", { uses, op: { ...op, activated: true } }).choice, undefined);
+  });
+
+  test("lo que dura hasta su siguiente activación aguanta hasta que vuelve a activarse", () => {
+    const item = effect("scout-squad-fire-6");
+    const op = { ...sceneFor(item, WOUNDED).attacker.op };
+    const uses = [{ id: "scout-squad-fire-6", playerId: "me", operativeId: op.id, round: 2 }];
+    const at = (round: number, activated: boolean) => run("scout-squad-fire-6", { uses, op: { ...op, activated }, round, commandPoints: 0 }).choice;
+    assert.ok(at(2, true));
+    assert.ok(at(3, false));
+    assert.equal(at(3, true), undefined);
+    assert.equal(at(4, false), undefined);
+  });
+
+  test("los demás blancos de una Ráfaga no vuelven a gastar el uso", () => {
+    const used = { id: "sp-tvid-feed-triangulation", playerId: "me", operativeId: "otro", round: 2 };
+    const spread = { primaryId: "a", doneIds: ["a", "b"] };
+    const { resolved, choice } = run("sp-tvid-feed-triangulation", { uses: [used] }, { spread });
+    assert.equal(choice?.on, true);
+    assert.deepEqual(resolved.uses, []);
+  });
+
+  test("la segunda técnica de un comando de un solo Aspecto también vale", () => {
+    const used = { id: "bok-avenger-vigilance", playerId: "me", operativeId: "otro", round: 2 };
+    assert.ok(run("bok-avenger-vigilance", { uses: [used] }).choice);
+    const { attacker } = sceneFor(effect("bok-avenger-vigilance"));
+    const mixed = [...attacker.team, { ...attacker.op, id: "m", templateId: "bok-banshee-warrior" }];
+    assert.equal(run("bok-avenger-vigilance", { uses: [used], team: mixed }).choice, undefined);
+  });
+});

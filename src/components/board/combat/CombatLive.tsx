@@ -19,6 +19,7 @@ import { FitText } from "../FitText";
 import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
 import { DiceRow } from "./DiceRow";
+import { AppliedRules } from "./EffectChoices";
 import { MeleePanel, useMelee } from "./MeleePanel";
 import { RerollPanel, useReroll } from "./RerollPanel";
 import { TeamRules } from "./TeamRules";
@@ -318,6 +319,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
                 {note}
               </p>
             ))}
+            <AppliedRules combat={combat} names={{ attacker: attackerName, defender: defenderName }} />
             <TeamRules board={board} attacker={attacker} defender={defender} mode={combat.mode} />
             {strikes.length > 0 ? (
               <details className="board-sheet-body border-t border-[var(--border-subtle)]">

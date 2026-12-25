@@ -79,6 +79,7 @@ export interface CombatStart {
   reply?: ReplyWeapon & { attacks: number };
   spread?: CombatSpread;
   physical?: boolean;
+  effects?: CombatSetup["effects"];
 }
 
 export type CombatPatch = Pick<
@@ -327,6 +328,7 @@ function startPhysical(input: CombatStart, seed: string, critThreshold: number):
   }
   if (shoot && input.stormShield) setup.stormShield = true;
   if (shoot && input.spread) setup.spread = input.spread;
+  if (input.effects) setup.effects = input.effects;
   return {
     mode: input.mode,
     seed,
@@ -349,7 +351,7 @@ function startPhysical(input: CombatStart, seed: string, critThreshold: number):
 
 /** Pasa a dados de la app una tirada física pendiente. Usa su semilla: pedirlo dos veces da los mismos dados. */
 export function rollInApp(combat: StagedCombat, context: CombatContext): StagedCombat {
-  const { physical, reply, stormShield, spread } = combatSetup(combat);
+  const { physical, reply, stormShield, spread, effects } = combatSetup(combat);
   if (combat.status !== "defense_ready" || !physical) {
     throw new CombatStageError("Esta tirada ya no espera dados físicos.", "STAGE_CLOSED");
   }
@@ -366,6 +368,7 @@ export function rollInApp(combat: StagedCombat, context: CombatContext): StagedC
       obscured: combat.obscured,
       stormShield,
       spread,
+      effects,
       reply: reply && { ...reply, attacks: physical.replyAttacks },
     },
     combat.seed,
@@ -450,6 +453,7 @@ export function startCombat(input: CombatStart, seed: string, context: CombatCon
     attackDice[0].setup = { stormShield: true };
   }
   if (!fight && input.spread) attackDice[0].setup = { ...attackDice[0].setup, spread: input.spread };
+  if (input.effects) attackDice[0].setup = { ...attackDice[0].setup, effects: input.effects };
   const rolled = advance(
     {
       mode: input.mode,

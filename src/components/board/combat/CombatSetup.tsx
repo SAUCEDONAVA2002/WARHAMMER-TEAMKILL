@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Dices, Eye, Flame, ShieldHalf, Swords, Target } from "lucide-react";
 import { grenadeNote } from "../../../lib/grenades";
+import { hitOf } from "../../../lib/effectDraft";
 import { getEffectiveHit, isWounded, parseWeaponRules } from "../../../lib/kt24Rules";
 import { skillAtArmsById } from "../../../lib/skillAtArms";
 import type { FactionData, OperativeState } from "../../../types/game";
@@ -12,6 +13,7 @@ import { PlayerMark } from "../PlayerMark";
 import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
 import { loadDice } from "./CombatLive";
+import { EffectChoices } from "./EffectChoices";
 import { FighterTile } from "./FighterTile";
 import { TeamRules } from "./TeamRules";
 import { VantagePicker } from "./VantagePicker";
@@ -124,6 +126,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
   const stepIndex = STEP_ORDER.indexOf(step);
   const hurt = attacker ? isWounded(attacker.op.maxWounds, attacker.op.damage) : false;
   const rules = parseWeaponRules(flow.attackRules);
+  const attack = flow.resolved?.attacker;
   const skill = attacker ? skillAtArmsById(board.skillOf(attacker.op.playerId)) : null;
   const owner = ownerId ? board.playersById[ownerId] : undefined;
   const candidates = owner ? board.opsOf(owner.id).filter(isStanding) : [];
@@ -308,17 +311,17 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
           )
         ) : null}
 
-        {step === "dice" && attacker && target && selected ? (
+        {step === "dice" && attacker && target && selected && attack ? (
           <div className="flex flex-col gap-2">
             <p className="font-sheet text-center text-xl font-bold leading-tight tabular-nums">
-              {selected.weapon.atk} {selected.weapon.atk === 1 ? "dado" : "dados"} a{" "}
-              <span className={hurt ? "text-[var(--danger-text)]" : "text-[var(--accent-text)]"}>
-                {getEffectiveHit(selected.weapon.hit, hurt)}+
+              {attack.weapon.atk} {attack.weapon.atk === 1 ? "dado" : "dados"} a{" "}
+              <span className={hitOf(attack) > selected.weapon.hit ? "text-[var(--danger-text)]" : "text-[var(--accent-text)]"}>
+                {hitOf(attack)}+
               </span>
-              , daño {selected.weapon.dmgNormal}/{selected.weapon.dmgCrit}
+              , daño {attack.weapon.dmgNormal}/{attack.weapon.dmgCrit}
               {rules.accurate > 0 ? <>, Preciso {rules.accurate}</> : null}
               {selected.mode === "shoot" ? (
-                <>, salva a <span className="text-[var(--life)]">{target.template.save}+</span></>
+                <>, salva a <span className="text-[var(--life)]">{flow.resolved?.defender.save ?? target.template.save}+</span></>
               ) : null}
             </p>
 
@@ -441,6 +444,14 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 {notice}
               </p>
             ))}
+            <EffectChoices
+              choices={flow.resolved?.choices ?? []}
+              names={{
+                attacker: splitAgentName(attacker.op.customName).name,
+                defender: splitAgentName(target.op.customName).name,
+              }}
+              onPick={flow.pickEffect}
+            />
             <TeamRules board={board} attacker={attacker.op} defender={target.op} mode={selected.mode} />
 
             <HudButton icon={<Swords aria-hidden="true" className="h-5 w-5" />} disabled={!flow.canLaunch} onClick={onPreviewClash} className="self-center">

@@ -18,11 +18,13 @@ export const ployEntry = (
   round: number,
   name: string,
   ploy: { id: string; name: string; cpCost: number; kind: "strategy" | "firefight" },
+  { choice, operativeId }: { choice?: { id: string; label: string }; operativeId?: string } = {},
 ) => ({
   playerId,
+  ...(operativeId ? { operativeId } : {}),
   kind: "action" as const,
-  summary: `${name} usa ${ploy.name} (${ploy.cpCost} PM).`,
-  payload: { ploy: ploy.id, ployRound: round, ployKind: ploy.kind },
+  summary: `${name} usa ${ploy.name}${choice ? `, ${choice.label}` : ""} (${ploy.cpCost} PM).`,
+  payload: { ploy: ploy.id, ployRound: round, ployKind: ploy.kind, ...(choice ? { ployChoice: choice.id } : {}) },
 });
 
 /** La revancha conserva el registro: lo anterior a ella es de otra partida. */
@@ -42,15 +44,4 @@ export function passesInRow(logs: readonly StrategyLog[], round: number): number
     else if (step.playerId) passed.add(step.playerId);
   }
   return passed.size;
-}
-
-/** Ardides que ese jugador ya gastó en este punto de inflexión: cada uno se usa una vez. */
-export function usedPloys(logs: readonly StrategyLog[], playerId: string, round: number): ReadonlySet<string> {
-  return new Set(
-    sinceRematch(logs).flatMap((log) =>
-      log.playerId === playerId && log.payload.ployRound === round && typeof log.payload.ploy === "string"
-        ? [log.payload.ploy]
-        : [],
-    ),
-  );
 }

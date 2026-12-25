@@ -7,6 +7,7 @@ import { HudButton } from "../../hud";
 import { isStanding, splitAgentName } from "../boardUtils";
 import type { BoardState } from "../useBoardState";
 import { Toggle } from "./CombatSetup";
+import { EffectChoices } from "./EffectChoices";
 import { FighterTile } from "./FighterTile";
 import type { CombatFlow, CombatOutcome, SpreadShot } from "./useCombatFlow";
 import { VantagePicker } from "./VantagePicker";
@@ -47,11 +48,8 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
   const dealt = lossOf(outcome.defenderId, outcome.defenderBefore);
   const burned = lossOf(outcome.attackerId, outcome.attackerBefore);
 
-  const shoot = (op: OperativeState) =>
-    void flow.spreadTo(op, {
-      ...(isBlast ? { inCover: spread.inCover, obscured: spread.obscured } : { inCover, obscured }),
-      vantage,
-    });
+  const against = isBlast ? { inCover: spread.inCover, obscured: spread.obscured } : { inCover, obscured };
+  const shoot = (op: OperativeState) => void flow.spreadTo(op, { ...against, vantage });
 
   return (
     <div className="flex min-h-full flex-col gap-3">
@@ -98,6 +96,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
                     setInCover(false);
                     setObscured(false);
                     setVantage(0);
+                    flow.clearTargetPicks();
                   }}
                 />
               ))}
@@ -126,6 +125,13 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
           </div>
         ) : null}
         {picked ? <VantagePicker value={vantage} onChange={setVantage} /> : null}
+        {picked ? (
+          <EffectChoices
+            choices={flow.effectsInSpread(picked, against)}
+            names={{ attacker: nameOf(attacker.id), defender: nameOf(picked.id) }}
+            onPick={flow.pickEffect}
+          />
+        ) : null}
         {picked ? (
           <HudButton
             tone="primary"

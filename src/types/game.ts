@@ -157,7 +157,14 @@ export interface CombatSpread {
   doneIds: string[];
 }
 
+/** Reglas de un lado que la app ya aplicó o que tiene que aplicar durante la tirada. */
+export interface SideEffects {
+  /** Lo aplicado, con palabras: lo ve toda la sala. */
+  lines?: string[];
+}
+
 export interface CombatSetup {
+  effects?: Partial<Record<"attacker" | "defender", SideEffects>>;
   stormShield?: boolean;
   reply?: ReplyWeapon;
   spread?: CombatSpread;
@@ -311,6 +318,8 @@ export interface RoomSnapshot {
   armament?: Record<string, import("../lib/armament").ArmamentRecord>;
   /** Granadas ya usadas en esta partida. */
   grenadeUses?: import("../lib/grenades").GrenadeUse[];
+  /** Ardides y reglas con límite de usos ya usados en esta partida, en orden. */
+  effectUses?: import("../lib/effectUses").EffectUse[];
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

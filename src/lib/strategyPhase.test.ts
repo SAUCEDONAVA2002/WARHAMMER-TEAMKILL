@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { passEntry, passesInRow, ployEntry, usedPloys } from "./strategyPhase";
+import { passEntry, passesInRow, ployEntry } from "./strategyPhase";
 
 const at = <T extends object>(entry: T, second: number, round = 2) => ({
   ...entry,
@@ -19,16 +19,13 @@ describe("fase de estrategia", () => {
     assert.equal(passesInRow(logs, 2), 1);
   });
 
-  test("los pases de otra ronda no cuentan y un ardid gastado vuelve en la siguiente", () => {
+  test("los pases de otra ronda no cuentan", () => {
     const logs = [at(passEntry("a", 1, "A"), 1, 1), at(ployEntry("a", 2, "A", ploy), 2)];
     assert.equal(passesInRow(logs, 2), 0);
-    assert.deepEqual([...usedPloys(logs, "a", 2)], ["p1"]);
-    assert.equal(usedPloys(logs, "a", 3).size, 0);
   });
 
-  test("una revancha borra los pases y ardides anteriores", () => {
+  test("una revancha borra los pases anteriores", () => {
     const logs = [at(passEntry("a", 2, "A"), 1), at(ployEntry("a", 2, "A", ploy), 2), at({ playerId: "a", payload: { skipVs: true } }, 3)];
     assert.equal(passesInRow(logs, 2), 0);
-    assert.equal(usedPloys(logs, "a", 2).size, 0);
   });
 });

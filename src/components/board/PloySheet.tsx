@@ -1,6 +1,8 @@
+import { useState } from "react";
+import { PLOY_NEEDS, PLOY_OPTIONS } from "../../data/autoEffects";
 import type { FactionPloy } from "../../types/game";
 import { hasSkillAtArms, SKILLS_AT_ARMS } from "../../lib/skillAtArms";
-import { BottomSheet, HudButton } from "../hud";
+import { BottomSheet, HudButton, HudChip } from "../hud";
 import type { BoardState } from "./useBoardState";
 
 const GROUPS = [
@@ -19,11 +21,16 @@ export function PloyList({
   readOnly?: boolean;
   onUsed?: () => void;
 }) {
-  const points = board.current?.commandPoints ?? 0;
+  const [choosing, setChoosing] = useState<string | null>(null);
   const groups = [...GROUPS].sort((a) => (a.kind === board.room.phase ? -1 : 1));
 
-  const spend = (ploy: FactionPloy) => {
-    void board.usePloy(ploy);
+  const spend = (ploy: FactionPloy, choice?: string) => {
+    if (PLOY_OPTIONS[ploy.id] && !choice) {
+      setChoosing(choosing === ploy.id ? null : ploy.id);
+      return;
+    }
+    setChoosing(null);
+    void board.usePloy(ploy, choice);
     onUsed?.();
   };
 
@@ -42,7 +49,7 @@ export function PloyList({
                     <h4 className="min-w-0 text-xl font-bold uppercase leading-tight">{ploy.name}</h4>
                     {board.canEdit && !readOnly ? (
                       <HudButton
-                        disabled={points < ploy.cpCost || board.usedPloys.has(ploy.id)}
+                        disabled={!board.canUsePloy(ploy)}
                         onClick={() => spend(ploy)}
                         aria-label={`Usar ${ploy.name} por ${ploy.cpCost} PM`}
                         className="shrink-0 whitespace-nowrap"
@@ -54,6 +61,16 @@ export function PloyList({
                     )}
                   </div>
                   <p className="mt-1 text-[15px] leading-snug text-[var(--dim)]">{ploy.description}</p>
+                  {choosing === ploy.id ? (
+                    <div role="group" aria-label={`Qué eliges con ${ploy.name}`} className="mt-2 flex flex-wrap gap-1.5">
+                      {PLOY_OPTIONS[ploy.id]?.map(({ id, label }) => (
+                        <HudChip key={id} selected={false} onClick={() => spend(ploy, id)}>
+                          {label}
+                        </HudChip>
+                      ))}
+                    </div>
+                  ) : null}
+                  <PloyNote board={board} ploy={ploy} ploys={ploys} />
                 </li>
               ))}
             </ul>
@@ -62,6 +79,21 @@ export function PloyList({
       })}
     </div>
   );
+}
+
+/** Lo elegido con ese ardid en este punto de inflexión, o por qué no se puede usar todavía. */
+function PloyNote({ board, ploy, ploys }: { board: BoardState; ploy: FactionPloy; ploys: readonly FactionPloy[] }) {
+  const needed = ploys.find(({ id }) => id === PLOY_NEEDS[ploy.id]);
+  const use = board.current
+    ? board.effectUsesOf(board.current.id).filter(({ id, round }) => id === ploy.id && round === board.room.round).at(-1)
+    : undefined;
+  const chosen = PLOY_OPTIONS[ploy.id]?.find(({ id }) => id === use?.choice);
+  const text = chosen
+    ? `Elegido: ${chosen.label}`
+    : needed && !board.usedPloys.has(needed.id)
+      ? `Antes tienes que usar ${needed.name} en este punto de inflexión.`
+      : null;
+  return text ? <p className="mt-1 text-[15px] font-bold leading-snug text-[var(--accent-text)]">{text}</p> : null;
 }
 
 function SkillList({ board, onUsed }: { board: BoardState; onUsed: () => void }) {

@@ -52,6 +52,7 @@ import {
 import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
 import { deploymentFromLogs } from "../src/lib/deployment";
 import { actionUses } from "../src/lib/operativeActions";
+import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "../src/lib/grenades";
 import { hideLoadouts, loadoutsFromLogs } from "../src/lib/loadout";
 import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
@@ -610,7 +611,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -668,6 +669,14 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 60`,
         [roomRow.id],
       ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1
+           AND (payload->'skipVs' IS NOT NULL OR payload->'opActionUndo' IS NOT NULL
+             OR payload->'grenade' IS NOT NULL OR payload->'combatDiscarded' IS NOT NULL)
+         ORDER BY created_at DESC LIMIT 200`,
+        [roomRow.id],
+      ),
     ]);
   const map = mapRes.rows[0]?.map;
   const players = playersRes.rows.map(mapPlayer);
@@ -686,6 +695,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     physicalDice: diceRes.rows[0]?.physical === true,
     skillsAtArms: skillsInRound(skillsRes.rows.map(mapLog), roomRow.round),
     actionUses: actionUses(usesRes.rows.map(mapLog)),
+    grenadeUses: grenadeUses(grenadesRes.rows.map(mapLog)),
     deployment: deploymentFromLogs(setupLogs),
     loadouts,
   };
@@ -1758,6 +1768,14 @@ async function handleApiRequest(
       throw new HttpError(400, "EMPTY_SUMMARY", "Resumen de acción requerido.");
     }
 
+    let payload = body.payload ?? {};
+    if ("grenade" in payload) {
+      const before = await loadRoomSnapshot(db, code);
+      const state = body.operativeId ? usableGrenade(before, body.operativeId, payload.grenade) : null;
+      if (!state) throw new HttpError(409, "NO_GRENADE", NO_GRENADE_MESSAGE);
+      payload = { ...payload, grenadeFree: state.free };
+    }
+
     if (body.operativeId && body.apCost) {
       await db.query(
         `UPDATE public.operatives
@@ -1777,7 +1795,7 @@ async function handleApiRequest(
         room.round,
         body.kind ?? "action",
         summary,
-        JSON.stringify(body.payload ?? {}),
+        JSON.stringify(payload),
       ],
     );
 
@@ -1797,6 +1815,11 @@ async function handleApiRequest(
       throw new HttpError(400, "INVALID_COMBAT", "Faltan datos de atacante/defensor.");
     }
     await assertActivePlayer(db, room.id, body.attackerPlayerId);
+
+    const before = await loadRoomSnapshot(db, code);
+    const attacker = before.operatives.find((op) => op.id === body.attackerOperativeId);
+    const grenade = spendsGrenade(body) ? usableGrenade(before, body.attackerOperativeId, body.grenade) : null;
+    if (spendsGrenade(body) && !grenade) throw new HttpError(409, "NO_GRENADE", NO_GRENADE_MESSAGE);
 
     const seed = createSeed();
     const rolled = startCombat(body, seed, await loadCombatContext(db, room.id, body));
@@ -1831,6 +1854,15 @@ async function handleApiRequest(
     const combatId = inserted.rows[0]?.id;
     if (!combatId) throw new HttpError(500, "INVALID_COMBAT", "No se guardó la tirada.");
     await saveCombat(db, combatId, rolled);
+
+    if (grenade && attacker) {
+      const entry = grenadeShotEntry(attacker, grenade, combatId);
+      await db.query(
+        `INSERT INTO public.action_logs (room_id, player_id, operative_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)`,
+        [room.id, entry.playerId, entry.operativeId, room.round, entry.kind, entry.summary, JSON.stringify(entry.payload)],
+      );
+    }
 
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });
@@ -1974,7 +2006,7 @@ async function handleApiRequest(
           actor.id,
           room.round,
           `${combat.weaponName}: tirada descartada, sin daño.`,
-          JSON.stringify({ combatId: combat.id }),
+          JSON.stringify({ combatId: combat.id, combatDiscarded: true }),
         ],
       );
     });

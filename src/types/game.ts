@@ -14,6 +14,8 @@ export interface WeaponProfile {
   dmgNormal: number;
   dmgCrit: number;
   rules: string[];
+  /** Granada del equipo o de la regla del agente: no viene en su ficha. */
+  grenade?: import("../data/grenades").GrenadeKind;
 }
 
 export interface OperativeRule {
@@ -305,6 +307,8 @@ export interface RoomSnapshot {
   deployment?: import("../lib/deployment").DeploymentRecord | null;
   /** Tácticas y equipo elegidos antes de la partida. */
   loadouts?: import("../lib/loadout").LoadoutRecord;
+  /** Granadas ya usadas en esta partida. */
+  grenadeUses?: import("../lib/grenades").GrenadeUse[];
 }
 
 /** El mapa se regenera igual en cada teléfono a partir de estos datos. */

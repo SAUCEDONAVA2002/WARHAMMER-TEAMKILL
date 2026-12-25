@@ -60,7 +60,7 @@ export function weaponChoices(weapons: WeaponProfile[]): WeaponChoice[] {
   const melee = weapons.filter((w) => w.kind === "melee");
   return [
     ...ranged.map((weapon) => ({ weapon, mode: "shoot" as const })),
-    ...(melee.length > 0 ? melee : ranged).map((weapon) => ({ weapon, mode: "fight" as const })),
+    ...(melee.length > 0 ? melee : ranged.filter((w) => !w.grenade)).map((weapon) => ({ weapon, mode: "fight" as const })),
   ];
 }
 
@@ -99,6 +99,10 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     attacker && selected?.mode === "shoot"
       ? concealedShot(board.playersById[attacker.op.playerId]?.factionId ?? "", attacker.op, selected.weapon)
       : "clear";
+  const grenade =
+    attacker && selected?.weapon.grenade
+      ? board.grenadesOf(attacker.op).find((state) => state.kind === selected.weapon.grenade)
+      : undefined;
   /** Disparar obliga a activarse En guardia: al lanzar se corrige la orden que quedó de antes. */
   const engagesOnLaunch = concealed === "pending" && attacker?.op.playerId === board.current?.id;
   const hiddenInCover =
@@ -109,7 +113,8 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     selected?.mode === "shoot" && target
       ? withVantage(selected.weapon.rules, vantage, target.op.orderState)
       : (selected?.weapon.rules ?? []);
-  const canLaunch = !launching && !board.busy && concealed !== "blocked" && (!hiddenInCover || coverExempt);
+  const canLaunch =
+    !launching && !board.busy && concealed !== "blocked" && (!hiddenInCover || coverExempt) && !grenade?.blocked;
 
   const defenderMelee = target?.template.weapons.filter((w) => w.kind === "melee") ?? [];
   const defenderWeapons = defenderMelee.length > 0 ? defenderMelee : [FALLBACK_MELEE_WEAPON];
@@ -273,6 +278,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     attacker,
     choices,
     selected,
+    grenade,
     targets,
     target,
     defenderWeapons,

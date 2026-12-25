@@ -52,6 +52,8 @@ import {
 } from "./combatStages";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
 import { deploymentFromLogs } from "./deployment";
+import type { GrenadeKind } from "../data/grenades";
+import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "./grenades";
 import { hideLoadouts, loadoutsFromLogs } from "./loadout";
 import { actionUses } from "./operativeActions";
 import { skillsInRound } from "./skillAtArms";
@@ -159,6 +161,7 @@ export interface CreateCombatRollInput extends CombatStart {
   attackerOperativeId: string;
   defenderOperativeId: string;
   weaponName: string;
+  grenade?: GrenadeKind;
 }
 
 export interface RerollCombatDiceInput {
@@ -1013,6 +1016,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     skillsRes,
     usesRes,
     deploymentRes,
+    grenadesRes,
   ] = await Promise.all([
     sb
       .from("players")
@@ -1104,6 +1108,13 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       )
       .order("created_at", { ascending: false })
       .limit(60),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomRow.id)
+      .or("payload->skipVs.not.is.null,payload->opActionUndo.not.is.null,payload->grenade.not.is.null,payload->combatDiscarded.not.is.null")
+      .order("created_at", { ascending: false })
+      .limit(200),
   ]);
 
   if (playersRes.error) throw mapSupabaseError(playersRes.error);
@@ -1130,6 +1141,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (skillsRes.error) throw mapSupabaseError(skillsRes.error);
   if (usesRes.error) throw mapSupabaseError(usesRes.error);
   if (deploymentRes.error) throw mapSupabaseError(deploymentRes.error);
+  if (grenadesRes.error) throw mapSupabaseError(grenadesRes.error);
 
   const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
@@ -1168,6 +1180,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     objectives: deriveObjectives((modeRes.data ?? []).map(mapActionLogRow)),
     skillsAtArms: skillsInRound(skillsRes.data.map(mapActionLogRow), roomRow.round),
     actionUses: actionUses(usesRes.data.map(mapActionLogRow)),
+    grenadeUses: grenadeUses(grenadesRes.data.map(mapActionLogRow)),
     deployment: deploymentFromLogs(setupLogs),
     loadouts,
   };
@@ -1758,6 +1771,13 @@ export async function logAction(
   const before = await fetchSnapshot(code);
   const sb = getSupabaseClient();
 
+  let payload = input.payload ?? {};
+  if ("grenade" in payload) {
+    const state = input.operativeId ? usableGrenade(before, input.operativeId, payload.grenade) : null;
+    if (!state) throw new BackendError(NO_GRENADE_MESSAGE, "NO_GRENADE", 409);
+    payload = { ...payload, grenadeFree: state.free };
+  }
+
   if (input.operativeId && input.apCost) {
     const op = before.operatives.find((o) => o.id === input.operativeId);
     if (op) {
@@ -1775,7 +1795,7 @@ export async function logAction(
     round: before.room.round,
     kind: input.kind ?? "action",
     summary: input.summary.trim(),
-    payload: input.payload ?? {},
+    payload,
   });
   if (error) throw mapSupabaseError(error);
 
@@ -1799,11 +1819,14 @@ export async function createCombatRoll(
   }
 
   const before = await fetchSnapshot(code);
+  const attacker = before.operatives.find((op) => op.id === input.attackerOperativeId);
+  const grenade = spendsGrenade(input) ? usableGrenade(before, input.attackerOperativeId, input.grenade) : null;
+  if (spendsGrenade(input) && !grenade) throw new BackendError(NO_GRENADE_MESSAGE, "NO_GRENADE", 409);
   const seed = createSeed();
   const rolled = startCombat(input, seed, combatContext(before, input));
 
   const sb = getSupabaseClient();
-  const { error } = await sb.from("combat_rolls").insert({
+  const { data: created, error } = await sb.from("combat_rolls").insert({
     room_id: before.room.id,
     mode: input.mode,
     attacker_player_id: input.attackerPlayerId,
@@ -1822,8 +1845,20 @@ export async function createCombatRoll(
     in_cover: rolled.inCover,
     obscured: rolled.obscured,
     ...combatPatchRow(rolled),
-  });
+  }).select("id").single();
   if (error) throw mapSupabaseError(error);
+
+  if (grenade && attacker) {
+    const { playerId, operativeId, ...entry } = grenadeShotEntry(attacker, grenade, created.id);
+    const { error: logError } = await sb.from("action_logs").insert({
+      ...entry,
+      room_id: before.room.id,
+      player_id: playerId,
+      operative_id: operativeId,
+      round: before.room.round,
+    });
+    if (logError) throw mapSupabaseError(logError);
+  }
 
   await broadcastFx(code, {
     type: "clash",
@@ -2152,7 +2187,7 @@ export async function discardCombatRoll(
       round: before.room.round,
       kind: "combat",
       summary: `${combat.weaponName}: tirada descartada, sin daño.`,
-      payload: { combatId: combat.id },
+      payload: { combatId: combat.id, combatDiscarded: true },
     });
   }
   return fetchSnapshot(code);

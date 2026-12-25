@@ -945,7 +945,7 @@ function gearFor(
   rules: ReadonlyArray<readonly [RegExp, string]>,
 ): string | undefined {
   for (const weapon of operative.weapons) {
-    if (weapon.kind !== kind) continue;
+    if (weapon.kind !== kind || weapon.grenade) continue;
     const match = rules.find(([pattern]) => pattern.test(weapon.name));
     if (match) return match[1];
   }

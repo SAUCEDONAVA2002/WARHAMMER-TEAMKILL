@@ -15959,9 +15959,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "portraitUrl": "",
         "weapons": [
           { "id": "bombardier-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
-          { "id": "bombardier-w2", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
-          { "id": "bombardier-w3", "name": "Granada de plaga", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Alcance 6″", "Área 2″", "Saturación", "Severo", "Veneno*", "Tóxica*"] },
-          { "id": "bombardier-w4", "name": "Granada krak", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 6″", "Penetración 1", "Saturación"] }
+          { "id": "bombardier-w2", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
         ],
         "rules": [
           { "name": "Granadero", "description": "Puede usar granadas de plaga y krak sin gastar los usos limitados del equipo; mejora en 1 su Impacto con ellas (ya aplicado: 3+) y sus granadas de plaga ganan Tóxica*." }

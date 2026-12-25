@@ -42,6 +42,7 @@ function base({ attacker, defender, weapon, physical }: Attack) {
     defenderOperativeId: defender.op.id,
     weaponName: weapon.name,
     weaponRules: weapon.rules,
+    grenade: weapon.grenade,
     attacks: weapon.atk,
     hitThreshold: hitOf(attacker, weapon),
     dmgNormal: weapon.dmgNormal,

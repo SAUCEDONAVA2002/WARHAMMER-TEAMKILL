@@ -140,7 +140,7 @@ const CHAPTER_TACTICS: readonly LoadoutOption[] = [
   },
 ];
 
-/** Equipo de cada facción. Las que no están aquí no pasan por la selección previa a la partida. */
+/** Equipo de cada facción. Las que no están aquí solo eligen equipo universal. */
 export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
   "angels-of-death": {
     choices: [

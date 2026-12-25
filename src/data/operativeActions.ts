@@ -14,6 +14,7 @@ export interface SheetAction {
   fromRound?: number;
   /** Acciones que no caben en la misma activación. */
   notWith?: readonly string[];
+  grenade?: import("./grenades").GrenadeKind;
 }
 
 type Extra = Omit<SheetAction, "id" | "name" | "apCost">;

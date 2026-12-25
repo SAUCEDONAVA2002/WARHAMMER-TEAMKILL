@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
+import { GRENADE_SPLITS } from "../../data/grenades";
 import { FACTION_LOADOUTS, MAX_EQUIPMENT, UNIVERSAL_EQUIPMENT, type LoadoutOption } from "../../data/loadouts";
 import { isLoadoutComplete, loadoutChoosers, type Loadout } from "../../lib/loadout";
 import type { RoomSnapshot } from "../../types/game";
@@ -50,6 +51,8 @@ export function LoadoutScreen({
   const factionId = me?.factionId ?? "";
   const canFinish = me !== undefined && !isChoosing && (me.isHost || stuckAt === confirmed.length);
   const isComplete = isLoadoutComplete(factionId, draft);
+  const factionChoices = FACTION_LOADOUTS[factionId]?.choices ?? [];
+  const missingChoice = factionChoices.some(({ id }) => draft.choices[id] === undefined);
   const count = draft.equipment.length;
 
   useEffect(() => {
@@ -67,20 +70,24 @@ export function LoadoutScreen({
       equipment: equipment.includes(id) ? equipment.filter((item) => item !== id) : [...equipment, id],
     }));
 
+  const choose = (id: string, optionId: string) =>
+    setDraft((prev) => ({ ...prev, choices: { ...prev.choices, [id]: optionId } }));
+
   const equipmentList = (title: string, options: readonly LoadoutOption[]) => (
     <section aria-label={title}>
       <h2 className="mb-2 text-xl font-bold uppercase leading-none">{title}</h2>
       <ul className="grid gap-2 sm:grid-cols-2">
         {options.map(({ id, name, englishName, text }) => {
           const isIn = draft.equipment.includes(id);
+          const splits = isIn ? GRENADE_SPLITS[id] : undefined;
           return (
-            <li key={id} className="flex">
+            <li key={id} className="flex flex-col gap-1.5">
               <button
                 type="button"
                 aria-pressed={isIn}
                 disabled={!isIn && count >= MAX_EQUIPMENT}
                 onClick={() => toggle(id)}
-                className="en-card hud-cut-sm hud-press gap-1 px-3 py-2.5 disabled:opacity-60"
+                className="en-card hud-cut-sm hud-press w-full flex-1 gap-1 px-3 py-2.5 disabled:opacity-60"
               >
                 <span className="flex w-full items-start gap-2">
                   <span className="font-sheet min-w-0 flex-1 text-lg font-bold uppercase leading-tight">
@@ -95,6 +102,15 @@ export function LoadoutScreen({
                 </span>
                 <span className="text-sm leading-snug text-[var(--dim)]">{text}</span>
               </button>
+              {splits ? (
+                <div role="group" aria-label={`Reparto de ${name}`} className="flex flex-wrap gap-1.5">
+                  {splits.map((split) => (
+                    <HudChip key={split.id} selected={draft.choices[id] === split.id} onClick={() => choose(id, split.id)}>
+                      {split.name}
+                    </HudChip>
+                  ))}
+                </div>
+              ) : null}
             </li>
           );
         })}
@@ -122,7 +138,7 @@ export function LoadoutScreen({
         <div className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-4">
           {isChoosing ? (
             <>
-              {FACTION_LOADOUTS[factionId]?.choices?.map(({ id, title, hint, options }) => {
+              {factionChoices.map(({ id, title, hint, options }) => {
                 const picked = options.find((option) => option.id === draft.choices[id]);
                 return (
                   <section key={id} aria-label={title}>
@@ -133,7 +149,7 @@ export function LoadoutScreen({
                         <HudChip
                           key={option.id}
                           selected={option === picked}
-                          onClick={() => setDraft((prev) => ({ ...prev, choices: { ...prev.choices, [id]: option.id } }))}
+                          onClick={() => choose(id, option.id)}
                         >
                           {option.name}
                         </HudChip>
@@ -145,7 +161,7 @@ export function LoadoutScreen({
                   </section>
                 );
               })}
-              {equipmentList("Equipo de facción", FACTION_LOADOUTS[factionId]?.equipment ?? [])}
+              {FACTION_LOADOUTS[factionId] ? equipmentList("Equipo de facción", FACTION_LOADOUTS[factionId].equipment) : null}
               {equipmentList("Equipo universal", UNIVERSAL_EQUIPMENT)}
             </>
           ) : (
@@ -204,7 +220,15 @@ export function LoadoutScreen({
                 onConfirm(draft);
               }}
             >
-              {busy ? "Guardando" : !isComplete ? "Faltan tácticas por elegir" : count === 0 ? "Confirmar sin equipo" : "Confirmar equipo"}
+              {busy
+                ? "Guardando"
+                : missingChoice
+                  ? "Faltan tácticas por elegir"
+                  : !isComplete
+                    ? "Elige el reparto de granadas"
+                    : count === 0
+                      ? "Confirmar sin equipo"
+                      : "Confirmar equipo"}
             </HudButton>
           </>
         ) : (

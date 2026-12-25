@@ -6,10 +6,12 @@ import { WeaponIcon } from "./icons";
 interface WeaponCardProps {
   weapon: WeaponProfile;
   hurt: boolean;
+  /** Usos que quedan, en las granadas. */
+  note?: string;
   onAttack?: () => void;
 }
 
-export function WeaponCard({ weapon, hurt, onAttack }: WeaponCardProps) {
+export function WeaponCard({ weapon, hurt, note, onAttack }: WeaponCardProps) {
   const hit = getEffectiveHit(weapon.hit, hurt);
   const content = (
     <>
@@ -36,6 +38,7 @@ export function WeaponCard({ weapon, hurt, onAttack }: WeaponCardProps) {
         {weapon.rules.length > 0 ? (
           <span className="mt-1.5 block text-sm leading-snug text-[var(--dim)]">{weapon.rules.join(", ")}</span>
         ) : null}
+        {note ? <span className="mt-1 block text-sm font-bold text-[var(--accent-text)]">{note}</span> : null}
       </span>
       {onAttack ? <ChevronRight aria-hidden="true" className="h-6 w-6 shrink-0 self-center text-[var(--accent-text)]" /> : null}
     </>

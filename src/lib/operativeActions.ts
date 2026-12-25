@@ -1,6 +1,8 @@
 import { CORE_ACTIONS } from "../data/glossary";
+import { GRENADE_NAMES } from "../data/grenades";
 import { ACTIVATES_TWICE, OPERATIVE_ACTIONS, type SheetAction } from "../data/operativeActions";
 import type { ActionLogEntry, OperativeState, OperativeTemplate } from "../types/game";
+import { grenadeNote, isUtilityGrenade, type GrenadeState } from "./grenades";
 import { sinceRematch } from "./strategyPhase";
 
 export interface ActionUse {
@@ -17,6 +19,8 @@ export interface SheetActionState {
   cost: number;
   /** Por qué no se puede hacer ahora; null si se puede. */
   blocked: string | null;
+  /** Usos que quedan, en las granadas. */
+  note?: string;
 }
 
 /** Las comunes a todos y, después, las propias de esa ficha. */
@@ -44,6 +48,7 @@ export const actionEntry = (op: OperativeState, action: SheetAction) => {
       opActionName: action.name,
       opActionCost: cost,
       ...(action.perBattle === undefined ? {} : { opActionBattle: true }),
+      ...(action.grenade === undefined ? {} : { grenade: action.grenade }),
     },
   };
 };
@@ -83,14 +88,26 @@ export function sheetActions({
   factionId,
   uses,
   round,
+  grenades = [],
 }: {
   op: OperativeState;
   template: OperativeTemplate;
   factionId: string | undefined;
   uses: readonly ActionUse[];
   round: number;
+  grenades?: readonly GrenadeState[];
 }): SheetActionState[] {
-  const actions = actionsOf(factionId, template);
+  const utility = grenades.filter(({ kind }) => isUtilityGrenade(kind));
+  const actions: SheetAction[] = [
+    ...actionsOf(factionId, template),
+    ...utility.map(({ kind }) => ({
+      id: `grenade-${kind}`,
+      name: GRENADE_NAMES[kind],
+      apCost: 1,
+      perActivation: 1,
+      grenade: kind,
+    })),
+  ];
   const own = uses.filter((use) => use.operativeId === op.id);
   const thisRound = own.filter((use) => use.round === round);
   // La contraacción no es una activación: lo hecho antes no la limita.
@@ -108,12 +125,14 @@ export function sheetActions({
 
   return actions.map((action) => {
     const other = clash(action);
+    const grenade = utility.find(({ kind }) => kind === action.grenade);
     let blocked: string | null = null;
-    if (reached(action, own, action.perBattle)) blocked = "Agotada en esta partida";
+    if (grenade?.blocked) blocked = grenade.blocked;
+    else if (reached(action, own, action.perBattle)) blocked = "Agotada en esta partida";
     else if (round < (action.fromRound ?? 1)) blocked = `Desde la ronda ${action.fromRound}`;
     else if (reached(action, thisRound, action.perRound)) blocked = "Ya usada esta ronda";
     else if (reached(action, thisActivation, action.perActivation)) blocked = "Ya usada en esta activación";
     else if (other) blocked = `No se combina con ${other.name}`;
-    return { action, cost: actionCost(action, op), blocked };
+    return { action, cost: actionCost(action, op), blocked, note: grenade && grenadeNote(grenade) };
   });
 }

@@ -20,6 +20,7 @@ import type {
 import type { SheetAction } from "../../data/operativeActions";
 import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
 import { diceModeEntry } from "../../lib/diceMode";
+import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import type { Loadout } from "../../lib/loadout";
 import { actionEntry, actionUndoEntry, lastUse, sheetActions, type ActionUse } from "../../lib/operativeActions";
@@ -150,10 +151,13 @@ export function useBoardState({
   const skillOf = (playerId: string): SkillAtArmsId | null =>
     hasSkillAtArms(playersById[playerId]?.factionId) ? (snapshot.skillsAtArms?.[playerId] ?? null) : null;
 
+  const grenadesFor = (op: OperativeState): GrenadeState[] => grenadesOf({ ...snapshot, players, operatives }, op.id);
+
   const templateOf = (op: OperativeState): OperativeTemplate => {
     const owner = playersById[op.playerId];
     const template = resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined);
-    return withSkillAtArms(template, skillOf(op.playerId));
+    const armed = owner ? withGrenades(template, owner.factionId, grenadesFor(op)) : template;
+    return withSkillAtArms(armed, skillOf(op.playerId));
   };
 
   const enemiesOf = (playerId: string): OperativeState[] => {
@@ -379,6 +383,7 @@ export function useBoardState({
     // Solo se ofrece si el último cambio de la sala es tuyo.
     undoEntry: canEdit && lastUndo?.playerId === currentPlayerId ? lastUndo : null,
     templateOf,
+    grenadesOf: grenadesFor,
     enemiesOf,
     opsOf: (playerId: string) => opsByPlayer[playerId] ?? [],
     setDamage,
@@ -403,6 +408,7 @@ export function useBoardState({
         factionId: playersById[op.playerId]?.factionId,
         uses: snapshot.actionUses ?? [],
         round: room.round,
+        grenades: grenadesFor(op),
       }),
     lastActionOf: (op: OperativeState) => lastUse(snapshot.actionUses ?? [], op.id, room.round),
     spendAction: (op: OperativeState, action: SheetAction) =>

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Dices, Eye, Flame, ShieldHalf, Swords, Target } from "lucide-react";
+import { grenadeNote } from "../../../lib/grenades";
 import { getEffectiveHit, isWounded, parseWeaponRules } from "../../../lib/kt24Rules";
 import { skillAtArmsById } from "../../../lib/skillAtArms";
 import type { FactionData, OperativeState } from "../../../types/game";
@@ -126,6 +127,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
   const skill = attacker ? skillAtArmsById(board.skillOf(attacker.op.playerId)) : null;
   const owner = ownerId ? board.playersById[ownerId] : undefined;
   const candidates = owner ? board.opsOf(owner.id).filter(isStanding) : [];
+  const grenades = attacker ? board.grenadesOf(attacker.op) : [];
 
   // Al llegar al último paso los dados ya están en el teléfono.
   useEffect(() => {
@@ -230,13 +232,15 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 const { weapon, mode } = option;
                 const improvised = mode === "fight" && weapon.kind === "ranged";
                 const isSelected = selected?.weapon.id === weapon.id && selected.mode === mode;
+                const grenade = weapon.grenade && grenades.find((state) => state.kind === weapon.grenade);
                 return (
                   <li key={`${mode}-${weapon.id}`}>
                     <button
                       type="button"
                       aria-pressed={isSelected}
+                      disabled={Boolean(grenade?.blocked)}
                       onClick={() => flow.pickWeapon(option)}
-                      className={`hud-cut hud-press flex w-full items-center gap-3 px-3 py-2.5 text-left ${isSelected ? "bg-[var(--accent-deep)]" : "bg-[var(--surface)]"}`}
+                      className={`hud-cut hud-press flex w-full items-center gap-3 px-3 py-2.5 text-left disabled:opacity-50 ${isSelected ? "bg-[var(--accent-deep)]" : "bg-[var(--surface)]"}`}
                     >
                       <WeaponIcon kind={mode === "fight" ? "melee" : "ranged"} className="h-8 w-8 text-[var(--accent-text)]" />
                       <span className="min-w-0 flex-1">
@@ -246,6 +250,9 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                             ? "Cuerpo a cuerpo con el perfil de su arma de disparo."
                             : [mode === "fight" ? "Cuerpo a cuerpo" : "Disparo", ...weapon.rules].join(", ")}
                         </span>
+                        {grenade ? (
+                          <span className="mt-0.5 block text-sm font-bold text-[var(--accent-text)]">{grenadeNote(grenade)}</span>
+                        ) : null}
                       </span>
                       <span className="font-sheet shrink-0 text-right text-2xl font-bold leading-none tabular-nums">
                         {weapon.atk}
@@ -425,7 +432,10 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
               </p>
             ) : null}
 
-            {weaponNotices(selected.weapon).map((notice) => (
+            {[
+              ...weaponNotices(selected.weapon),
+              ...(flow.grenade ? [`Granada: ${grenadeNote(flow.grenade).toLowerCase()}.`, flow.grenade.notice ?? ""] : []),
+            ].filter(Boolean).map((notice) => (
               <p key={notice} className="flex items-start gap-2 text-[15px] leading-snug text-[var(--amber)]">
                 <Target aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
                 {notice}

@@ -67,11 +67,29 @@ describe("selección de equipo", () => {
     assert.deepEqual(loadoutsFromLogs(logs, players), { confirmed: [], revealed: null });
   });
 
-  test("solo se espera a las facciones con equipo en la app", () => {
-    assert.deepEqual(loadoutsFromLogs([], [kasrkin]).revealed, {});
+  test("también elige quien no tiene equipo de facción en la app; los espectadores no", () => {
+    assert.equal(loadoutsFromLogs([], [kasrkin]).revealed, null);
     const logs = [at(loadoutEntry(vigil, vigilPick), 1)];
-    assert.deepEqual(loadoutsFromLogs(logs, [vigil, kasrkin]).revealed, { b: vigilPick });
+    assert.equal(loadoutsFromLogs(logs, [vigil, kasrkin]).revealed, null);
     assert.deepEqual(loadoutsFromLogs(logs, [vigil, { ...angels, isSpectator: true }]).revealed, { b: vigilPick });
+    const universal: Loadout = { choices: {}, equipment: ["ue-mines", "aod-auspex"] };
+    const both = [...logs, at(loadoutEntry(kasrkin, universal), 2)];
+    assert.deepEqual(loadoutsFromLogs(both, [vigil, kasrkin]).revealed?.c, { choices: {}, equipment: ["ue-mines"] });
+  });
+
+  test("las granadas necesitan su reparto y solo se guarda el de lo elegido", () => {
+    const pick: Loadout = {
+      choices: { "ue-explosive-grenades": "frag-krak", "ue-utility-grenades": "nada" },
+      equipment: ["ue-explosive-grenades"],
+    };
+    const read = (loadout: Loadout) => loadoutsFromLogs([at(loadoutEntry(kasrkin, loadout), 1)], [kasrkin]).revealed?.c;
+    assert.deepEqual(read(pick), { choices: { "ue-explosive-grenades": "frag-krak" }, equipment: ["ue-explosive-grenades"] });
+    assert.equal(isLoadoutComplete("kasrkin", pick), true);
+    assert.equal(isLoadoutComplete("kasrkin", { choices: {}, equipment: ["ue-explosive-grenades"] }), false);
+    assert.equal(
+      describeLoadout("kasrkin", pick).equipment[0]?.option.name,
+      "Granadas explosivas (1 frag y 1 krak)",
+    );
   });
 
   test("cerrar la selección o elegir zona la revela y ya no entra nadie, ni aunque se una otro jugador", () => {

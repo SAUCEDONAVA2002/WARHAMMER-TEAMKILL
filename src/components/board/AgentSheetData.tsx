@@ -1,7 +1,9 @@
 import { useMemo, type ReactNode } from "react";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import { lookupWeaponRule } from "../../data/glossary";
+import { UTILITY_GRENADE_TEXT } from "../../data/grenades";
 import { baseLabel } from "../../lib/baseSize";
+import { grenadeNote } from "../../lib/grenades";
 import { getEffectiveStats } from "../../lib/kt24Rules";
 import type {
   FactionData,
@@ -130,7 +132,7 @@ function ActionPoints({
       {editable ? (
         <>
           <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-3">
-            {board.actionsOf(op).map(({ action, cost, blocked }) => (
+            {board.actionsOf(op).filter(({ action }) => !action.grenade).map(({ action, cost, blocked }) => (
               <button
                 key={action.id}
                 type="button"
@@ -164,6 +166,73 @@ function ActionPoints({
   );
 }
 
+/** Humo y aturdidora: se usan aquí en los dos modos de sala. */
+function UtilityGrenades({
+  op,
+  template,
+  board,
+  editable,
+}: {
+  op: OperativeState;
+  template: OperativeTemplate;
+  board: BoardState;
+  editable: boolean;
+}) {
+  const actions = board.actionsOf(op).filter(({ action }) => action.grenade);
+  if (actions.length === 0) return null;
+  const stats = getEffectiveStats(template, op);
+  const counted = board.room.mode === "complete";
+  const left = Math.max(0, stats.apl - op.apSpent);
+  const last = board.lastActionOf(op);
+  const states = board.grenadesOf(op);
+  return (
+    <Section title="Granadas de utilidad">
+      <ul className="flex flex-col gap-2">
+        {actions.map(({ action, cost, blocked, note }) => (
+          <li key={action.id} className="hud-cut bg-[var(--surface)] p-3">
+            {editable ? (
+              <button
+                type="button"
+                disabled={stats.incapacitated || board.busy || blocked !== null || (counted && cost > left)}
+                onClick={() => void board.spendAction(op, action)}
+                className="hud-cut-sm hud-press font-sheet flex min-h-[52px] w-full items-center justify-between gap-2 bg-[var(--surface-2)] px-3 py-1.5 text-left text-lg font-bold uppercase leading-tight disabled:opacity-60"
+              >
+                <span className="min-w-0">
+                  Usar {action.name}
+                  <span className="block text-sm font-semibold normal-case">{blocked ?? note}</span>
+                </span>
+                <span className="shrink-0 text-[15px] tabular-nums text-[var(--amber)]">{cost} PA</span>
+              </button>
+            ) : (
+              <p className="font-sheet text-lg font-bold uppercase leading-tight">
+                {action.name}
+                <span className="block text-sm font-semibold normal-case text-[var(--accent-text)]">{note}</span>
+              </p>
+            )}
+            {states
+              .filter((state) => state.kind === action.grenade)
+              .map((state) => (
+                <p key={state.kind} className="mt-1.5 text-sm leading-snug text-[var(--dim)]">
+                  {UTILITY_GRENADE_TEXT[state.kind]} {state.notice}
+                </p>
+              ))}
+          </li>
+        ))}
+      </ul>
+      {editable && !counted && actions.some(({ action }) => action.id === last?.actionId) && last ? (
+        <button
+          type="button"
+          disabled={board.busy}
+          onClick={() => void board.correctAction(op, last)}
+          className="mt-1 min-h-11 text-left text-[15px] font-bold text-[var(--accent-text)] underline underline-offset-4 disabled:opacity-40"
+        >
+          Corregir: quitar {last.name}
+        </button>
+      ) : null}
+    </Section>
+  );
+}
+
 interface AgentSheetDataProps {
   op: OperativeState;
   template: OperativeTemplate;
@@ -186,6 +255,7 @@ export function AgentSheetData({
   const stats = getEffectiveStats(template, op);
   const hurt = stats.wounded && !stats.incapacitated;
   const hasRanged = template.weapons.some((w) => w.kind === "ranged");
+  const grenades = board.grenadesOf(op);
   const glossary = useMemo(() => {
     const found = new Map<string, { label: string; summary: string }>();
     for (const rule of template.weapons.flatMap((w) => w.rules)) {
@@ -208,14 +278,18 @@ export function AgentSheetData({
             </p>
           ) : null}
           <div className="grid gap-2 lg:grid-cols-2">
-            {template.weapons.map((weapon) => (
-              <WeaponCard
-                key={weapon.id}
-                weapon={weapon}
-                hurt={hurt}
-                onAttack={onAttack && !stats.incapacitated ? () => onAttack(weapon) : undefined}
-              />
-            ))}
+            {template.weapons.map((weapon) => {
+              const grenade = weapon.grenade && grenades.find((state) => state.kind === weapon.grenade);
+              return (
+                <WeaponCard
+                  key={weapon.id}
+                  weapon={weapon}
+                  hurt={hurt}
+                  note={grenade ? grenadeNote(grenade) : undefined}
+                  onAttack={onAttack && !stats.incapacitated && !grenade?.blocked ? () => onAttack(weapon) : undefined}
+                />
+              );
+            })}
           </div>
         </Section>
       ) : (
@@ -225,6 +299,8 @@ export function AgentSheetData({
       {board.room.mode === "complete" ? (
         <ActionPoints op={op} template={template} board={board} editable={editable} />
       ) : null}
+
+      <UtilityGrenades op={op} template={template} board={board} editable={editable} />
 
       {template.rules.length > 0 ? (
         <Section title="Reglas especiales">

@@ -1,9 +1,10 @@
+import { GRENADE_SPLITS } from "../data/grenades";
 import { FACTION_LOADOUTS, MAX_EQUIPMENT, UNIVERSAL_EQUIPMENT, type LoadoutOption } from "../data/loadouts";
 import type { ActionLogEntry, PlayerRecord } from "../types/game";
 import { sinceRematch } from "./strategyPhase";
 
 export interface Loadout {
-  /** Opción tomada en cada elección obligatoria de la facción. */
+  /** Opción tomada en cada elección obligatoria de la facción y reparto de cada equipo de granadas. */
   choices: Record<string, string>;
   equipment: string[];
 }
@@ -18,11 +19,8 @@ export interface LoadoutRecord {
 type LoadoutLog = Pick<ActionLogEntry, "playerId" | "payload" | "createdAt">;
 type Chooser = Pick<PlayerRecord, "id" | "factionId" | "isSpectator">;
 
-export const hasLoadout = (factionId: string | undefined): boolean =>
-  factionId !== undefined && Object.hasOwn(FACTION_LOADOUTS, factionId);
-
 export const loadoutChoosers = <T extends Chooser>(players: readonly T[]): T[] =>
-  players.filter((player) => !player.isSpectator && hasLoadout(player.factionId));
+  players.filter((player) => !player.isSpectator);
 
 export const equipmentFor = (factionId: string): readonly LoadoutOption[] => [
   ...(FACTION_LOADOUTS[factionId]?.equipment ?? []),
@@ -37,17 +35,22 @@ function parseLoadout(factionId: string, value: unknown): Loadout | null {
   if (!isRecord(value) || !Array.isArray(value.equipment) || !isRecord(value.choices)) return null;
   const taken = new Set<unknown>(value.equipment);
   const { choices } = value;
+  const equipment = equipmentFor(factionId)
+    .filter(({ id }) => taken.has(id))
+    .slice(0, MAX_EQUIPMENT)
+    .map(({ id }) => id);
+  const asked = [
+    ...(FACTION_LOADOUTS[factionId]?.choices ?? []),
+    ...equipment.flatMap((id) => (GRENADE_SPLITS[id] ? [{ id, options: GRENADE_SPLITS[id] }] : [])),
+  ];
   return {
     choices: Object.fromEntries(
-      (FACTION_LOADOUTS[factionId]?.choices ?? []).flatMap(({ id, options }) => {
+      asked.flatMap(({ id, options }) => {
         const option = options.find((item) => item.id === choices[id]);
         return option ? [[id, option.id]] : [];
       }),
     ),
-    equipment: equipmentFor(factionId)
-      .filter(({ id }) => taken.has(id))
-      .slice(0, MAX_EQUIPMENT)
-      .map(({ id }) => id),
+    equipment,
   };
 }
 
@@ -72,8 +75,9 @@ export function loadoutsFromLogs(logs: readonly LoadoutLog[], players: readonly 
 export const hideLoadouts = (logs: ActionLogEntry[], { revealed }: LoadoutRecord): ActionLogEntry[] =>
   revealed ? logs : logs.map((log) => ("loadout" in log.payload ? { ...log, payload: {} } : log));
 
-export const isLoadoutComplete = (factionId: string, { choices }: Loadout): boolean =>
-  (FACTION_LOADOUTS[factionId]?.choices ?? []).every(({ id }) => choices[id] !== undefined);
+export const isLoadoutComplete = (factionId: string, { choices, equipment }: Loadout): boolean =>
+  (FACTION_LOADOUTS[factionId]?.choices ?? []).every(({ id }) => choices[id] !== undefined) &&
+  equipment.every((id) => !GRENADE_SPLITS[id] || choices[id] !== undefined);
 
 /** Lo elegido, con sus textos, en el orden de la ficha. */
 export function describeLoadout(factionId: string, loadout: Loadout) {
@@ -85,7 +89,13 @@ export function describeLoadout(factionId: string, loadout: Loadout) {
     }),
     equipment: equipmentFor(factionId)
       .filter(({ id }) => loadout.equipment.includes(id))
-      .map((option) => ({ option, isUniversal: !faction.has(option) })),
+      .map((option) => {
+        const split = GRENADE_SPLITS[option.id]?.find((item) => item.id === loadout.choices[option.id]);
+        return {
+          option: split ? { ...option, name: `${option.name} (${split.name})` } : option,
+          isUniversal: !faction.has(option),
+        };
+      }),
   };
 }
 

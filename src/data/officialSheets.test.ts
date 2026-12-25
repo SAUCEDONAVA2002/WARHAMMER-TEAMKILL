@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { actionsOf } from "../lib/operativeActions";
 import { FACTION_MAP } from "./factions";
+import { FACTION_LOADOUTS } from "./loadouts";
 
 interface Sheet {
   rules: string[];
@@ -424,4 +425,48 @@ test("cada agente trae las habilidades de su ficha y sus acciones con su coste",
       }
     }
   }
+});
+
+/** Las 4 piezas de equipo de facción de cada equipo Classified, según el PDF oficial de GW. */
+const EQUIPMENT: Record<string, string[]> = {
+  "angels-of-death": ["Purity Seals", "Auspex", "Chapter Reliquaries", "Tilting Shields"],
+  "battleclade": ["Electromantic Capacitors", "Concealed Apparatus", "Covert Guises", "Neurocyclic Reserve Cells"],
+  "blades-of-khaine": ["Rune of Prophecy", "Wraithbone Talisman", "Rune of Shielding", "Rune of Foresight"],
+  "brood-brothers": ["Covert Guises", "Cult Knives", "Cult Talisman", "Lookout"],
+  "canoptek-circle": ["Nanoscarab Caskets", "Phase Shifter", "Matrix Manipulator", "Awakened Obelisk Nodes"],
+  "celestian-insidiants": ["Saintly Relics", "Auto-Flagellator", "Psyk-Out Grenades", "Vocifera Mortis"],
+  "chaos-cult": ["Baleful Script", "Covert Guises", "Unholy Talisman", "Vile Blessing"],
+  "deathwatch": ["Sanctus-V Bioscryer Cuffs", "Ammunition Reserve", "Digital Weapons", "Scrutavore Servo-Thrall"],
+  "exodite-dragon-masters": ["Dragonscale Mesh", "Clan Talismans", "Lileathan Crystal Matrices", "Spirit Stones"],
+  "goremongers": ["Chaos Sigil", "Wrist Chains", "Gory Totem", "Bloody Cadaver"],
+  "hernkyn-yaegirs": ["Stabilised Bolt Shells", "Firestorm Bolt Shells", "Plasma Knives", "KV-Ceramide Undersuit"],
+  "inquisitorial-agents": ["Inquisitorial Rosette", "Combat Daggers", "Armoured Bodysuits", "Servo-Skull"],
+  "legion-of-the-damned": ["Gheist Shells", "Imperial Tarot Scryer", "Ghostly Flames", "Seals of Execration"],
+  "mandrakes": ["Chain Snare", "Shadow Glyph", "Soul Gem", "Bone Darts"],
+  "murderwing": ["Clawed Armour", "Warp Fuel", "Bladefins", "Vox-casters"],
+  "nemesis-claw": ["Chain Snare", "Grisly Trophy", "Flayed Skin", "Comms Jammers"],
+  "nobz-mob": ["Bosspoles", "Skav Squig", "Mek Speshul", "'Eavy Armour"],
+  "plague-marines": ["Plague Rounds", "Poison Vents", "Plague Bells", "Blight Grenades"],
+  "ratlings": ["Stolen Goods", "Improvised Armour", "Purloined Rations", "Lucky Round"],
+  "raveners": ["Chromatospore Camouflage", "Heightened Senses", "Acid Blood", "Metamorphic Flesh"],
+  "sanctifiers": ["Sanctification Orbs", "Imperial Cult Symbols", "Purity Seals", "Ecclesiarchy Texts"],
+  "scout-squad": ["Camo Cloak", "Targeting Oculars", "Combat Blades", "Tactical Vox-Link"],
+  "spectre-squad": ["Starshell Flare", "Advanced Camouflage", "Sniper Overwatch", "Tvid-Feed Triangulation"],
+  "tempestus-aquilons": ["Tempestus Daggers", "Combat Stimms", "Drop Augury", "Remote Overseer"],
+  "vespid-stingwings": ["Neurostimulant", "Convergence Stimulant", "Accelerant Stimulant", "Aggression Stimulant"],
+  "wolf-scouts": ["Wolfteeth Necklaces", "Talismanic Trophies", "Frost Weapons", "Runic Charms"],
+  "wrecka-krew": ["Engine Oil", "Glyphs", "Drill Rokkits", "Extra Armour"],
+  "xv26-stealth-battlesuits": ["Advanced Blacksun Filters", "Hardwired Target Locks", "XV26 Multitrackers", "Counter-Network Jammers"],
+};
+
+test("cada equipo Classified tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {
+  assert.deepEqual(Object.keys(FACTION_LOADOUTS).sort(), Object.keys(EQUIPMENT).sort());
+  for (const [factionId, names] of Object.entries(EQUIPMENT)) {
+    const { equipment } = FACTION_LOADOUTS[factionId];
+    assert.deepEqual(equipment.map((item) => item.englishName), names, factionId);
+    assert.ok(equipment.every((item) => item.name && item.text), factionId);
+    assert.ok(!FACTION_MAP[factionId].factionRules.some((rule) => rule.name === "Equipo de facción"), factionId);
+  }
+  const ids = Object.values(FACTION_LOADOUTS).flatMap(({ equipment }) => equipment.map((item) => item.id));
+  assert.equal(new Set(ids).size, ids.length);
 });

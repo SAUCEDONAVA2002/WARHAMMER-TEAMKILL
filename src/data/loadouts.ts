@@ -240,4 +240,704 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  battleclade: {
+    equipment: [
+      {
+        id: "bc-electromantic-capacitors",
+        name: "Condensadores electromantes",
+        englishName: "Electromantic Capacitors",
+        text: "Las armas cuerpo a cuerpo de tus agentes de Battleclade tienen Choque. Al replicar, además tienen Severo.",
+      },
+      {
+        id: "bc-concealed-apparatus",
+        name: "Aparato oculto",
+        englishName: "Concealed Apparatus",
+        text: "Una vez por batalla, un Servidor de Combate o un Servidor Artillero puede usar otra opción de arma de su ficha que no elegiste para la batalla.",
+      },
+      {
+        id: "bc-covert-guises",
+        name: "Disfraces encubiertos",
+        englishName: "Covert Guises",
+        text: 'Al revelarlo tira 1D3. Como gambito estratégico en el primer punto de inflexión, hasta ese número de agentes tuyos totalmente en tu zona de despliegue hacen un Reposicionar gratis, acabando totalmente a 3" o menos de ella. El Tecnoarqueólogo no puede hacer más de un Reposicionar en esa fase de Estrategia.',
+      },
+      {
+        id: "bc-neurocyclic-reserve-cells",
+        name: "Células de reserva neurocíclicas",
+        englishName: "Neurocyclic Reserve Cells",
+        text: "Una vez por punto de inflexión, cuando uses Transferir Energía, puedes hacerlo por 0 PA.",
+      },
+    ],
+  },
+  "blades-of-khaine": {
+    equipment: [
+      {
+        id: "bok-rune-of-prophecy",
+        name: "Runa de profecía",
+        englishName: "Rune of Prophecy",
+        text: "Una vez por batalla, tras tirar por la iniciativa, puedes sumar o restar 1D3 a tu resultado.",
+      },
+      {
+        id: "bok-wraithbone-talisman",
+        name: "Talismán de hueso espectral",
+        englishName: "Wraithbone Talisman",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispare, combata o replique, si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal.",
+      },
+      {
+        id: "bok-rune-of-shielding",
+        name: "Runa de escudo",
+        englishName: "Rune of Shielding",
+        text: "Una vez por batalla, cuando un dado de ataque inflija daño normal a un agente tuyo, puedes ignorar ese daño.",
+      },
+      {
+        id: "bok-rune-of-foresight",
+        name: "Runa de presciencia",
+        englishName: "Rune of Foresight",
+        text: "Al revelarlo tira 1D3. En la fase de Estrategia del punto de inflexión igual al resultado ganas 1 PM adicional.",
+      },
+    ],
+  },
+  "brood-brothers": {
+    equipment: [
+      {
+        id: "bb-covert-guises",
+        name: "Disfraces encubiertos",
+        englishName: "Covert Guises",
+        text: 'Al revelarlo tira 1D3. Como gambito estratégico en el primer punto de inflexión, hasta ese número de BROODGUARD tuyos totalmente en tu zona de despliegue hacen un Reposicionar gratis, acabando totalmente a 3" o menos de ella.',
+      },
+      {
+        id: "bb-cult-knives",
+        name: "Cuchillos del culto",
+        englishName: "Cult Knives",
+        text: "Tus BROODGUARD tienen el cuchillo del culto, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4.",
+      },
+      {
+        id: "bb-cult-talisman",
+        name: "Talismán del culto",
+        englishName: "Cult Talisman",
+        text: "Una vez por punto de inflexión, cuando disparen a un agente tuyo (salvo el Patriarca), al tirar los dados de defensa puedes retener uno de tus éxitos normales como crítico.",
+      },
+      {
+        id: "bb-lookout",
+        name: "Vigía",
+        englishName: "Lookout",
+        text: "Gambito estratégico: un enemigo visible para un agente tuyo gana una ficha de Fuego Cruzado.",
+      },
+    ],
+  },
+  "canoptek-circle": {
+    equipment: [
+      {
+        id: "cc-nanoscarab-caskets",
+        name: "Cofres de nanoescarabajos",
+        englishName: "Nanoscarab Caskets",
+        text: "Cada vez que un agente tuyo se activa, recupera hasta 1D3 heridas.",
+      },
+      {
+        id: "cc-phase-shifter",
+        name: "Desplazador de fase",
+        englishName: "Phase Shifter",
+        text: "Una vez por punto de inflexión, cuando disparen a tu Geomante, al empezar la tirada de defensa puedes empeorar en 1 la Penetración del arma en esa secuencia (Penetración 1 se ignora).",
+      },
+      {
+        id: "cc-matrix-manipulator",
+        name: "Manipulador de matriz",
+        englishName: "Matrix Manipulator",
+        text: "Una vez por batalla, durante la activación o contraacción de un agente tuyo: hasta que termine, tu Geomante cuenta como cuarto marcador de nodo obelisco.",
+      },
+      {
+        id: "cc-awakened-obelisk-nodes",
+        name: "Nodos obelisco despiertos",
+        englishName: "Awakened Obelisk Nodes",
+        text: "Al revelarlo tira 1D3. Ese número de veces en la batalla puedes usar el ardid Animar nodos obelisco por 0 PM.",
+      },
+    ],
+  },
+  "celestian-insidiants": {
+    equipment: [
+      {
+        id: "ci-saintly-relics",
+        name: "Reliquias santas",
+        englishName: "Saintly Relics",
+        text: "Cuando un dado de ataque vaya a infligir daño a un agente tuyo, puedes tirar 1D6 (2D6 si está INSPIRANDO): si sale algún 6, ignora ese daño. No puedes ignorar así más de un dado de ataque por punto de inflexión ni más de dos por batalla.",
+      },
+      {
+        id: "ci-auto-flagellator",
+        name: "Autoflagelador",
+        englishName: "Auto-Flagellator",
+        text: "Cuando un agente tuyo se active, puedes tirar 1D6 e infligirle la mitad del resultado (redondeando arriba); con 4+ además pasa a estar INSPIRANDO. Así no puede pasar a INSPIRANDO más de un agente por punto de inflexión.",
+      },
+      {
+        id: "ci-psyk-out-grenades",
+        name: "Granadas psicoanuladoras",
+        englishName: "Psyk-Out Grenades",
+        text: "Tomas dos granadas de utilidad y las dos deben ser aturdidoras; si además eliges las Granadas de utilidad normales, ahí no puedes tomar aturdidoras. Si una prueba de aturdimiento por la granada de un agente tuyo da 3+, también inflige daño igual a la mitad del dado (redondeando arriba), o el resultado completo contra un PSYKER.",
+      },
+      {
+        id: "ci-vocifera-mortis",
+        name: "Vocifera Mortis",
+        englishName: "Vocifera Mortis",
+        text: 'Una vez por batalla, cuando incapaciten a un agente tuyo INSPIRANDO, el agente que elijas para Martirio puede no ser visible para él ni estar a 6" o menos.',
+      },
+    ],
+  },
+  "chaos-cult": {
+    equipment: [
+      {
+        id: "cult-baleful-script",
+        name: "Escritura funesta",
+        englishName: "Baleful Script",
+        text: "Una vez por batalla, gambito estratégico: cambia uno de tus Dones Malditos. Si es un don que un agente tiene por Mutación Aberrante, solo le beneficia a él.",
+      },
+      {
+        id: "cult-covert-guises",
+        name: "Disfraces encubiertos",
+        englishName: "Covert Guises",
+        text: 'Al revelarlo tira 1D3. Como gambito estratégico en el primer punto de inflexión, hasta ese número de Devotos tuyos totalmente en tu zona de despliegue hacen un Reposicionar gratis, acabando totalmente a 3" o menos de ella.',
+      },
+      {
+        id: "cult-unholy-talisman",
+        name: "Talismán impío",
+        englishName: "Unholy Talisman",
+        text: "Una vez por punto de inflexión, cuando disparen a un agente tuyo, al tirar los dados de defensa puedes retener uno de tus éxitos normales como crítico.",
+      },
+      {
+        id: "cult-vile-blessing",
+        name: "Bendición vil",
+        englishName: "Vile Blessing",
+        text: "Una vez por batalla, cuando un dado de ataque inflija daño normal a un agente tuyo (salvo Devotos), puedes ignorar ese daño. En un Mutante o Tormento, ese mismo dado no admite a la vez esto y Regeneración Antinatural.",
+      },
+    ],
+  },
+  "exodite-dragon-masters": {
+    equipment: [
+      {
+        id: "edm-dragonscale-mesh",
+        name: "Malla de escamas de dragón",
+        englishName: "Dragonscale Mesh",
+        text: "Una vez por punto de inflexión, cuando disparen a un agente montado tuyo, al tirar los dados de defensa puedes retener uno de tus éxitos normales como crítico.",
+      },
+      {
+        id: "edm-clan-talismans",
+        name: "Talismanes del clan",
+        englishName: "Clan Talismans",
+        text: "Una vez por punto de inflexión, cuando un agente montado tuyo dispare, combata o replique, si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal.",
+      },
+      {
+        id: "edm-lileathan-crystal-matrices",
+        name: "Matrices de cristal de Lileath",
+        englishName: "Lileathan Crystal Matrices",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispare con la carabina solar o un perfil de su rifle largo, el arma gana Penetración 1 hasta el final de la activación.",
+      },
+      {
+        id: "edm-spirit-stones",
+        name: "Piedras espirituales",
+        englishName: "Spirit Stones",
+        text: "Cada vez que incapaciten a un agente montado tuyo, ganas 1 PM.",
+      },
+    ],
+  },
+  goremongers: {
+    equipment: [
+      {
+        id: "gm-chaos-sigil",
+        name: "Sigilo del Caos",
+        englishName: "Chaos Sigil",
+        text: "Una vez por punto de inflexión, cuando disparen a un agente tuyo, al empezar la tirada de defensa puedes empeorar en 1 la Penetración del arma en esa secuencia (Penetración 1 se ignora).",
+      },
+      {
+        id: "gm-wrist-chains",
+        name: "Cadenas de muñeca",
+        englishName: "Wrist Chains",
+        text: 'Una vez por punto de inflexión, al elegir arma para Disparar, hasta el final de la acción estas armas cuerpo a cuerpo cuentan como armas a distancia con Alcance 2": Hoja sierra, Guja sierra, Gran hacha sierra (ignorando Brutal) y Picos desgarradores. Conservan Equilibrado o Implacable si los tienen por Violencia Potenciada.',
+      },
+      {
+        id: "gm-gory-totem",
+        name: "Tótem sangriento",
+        englishName: "Gory Totem",
+        text: 'Antes de la batalla puedes colocar 1 marcador totalmente en tu territorio, a más de 2" de otros marcadores (salvo tu Cadáver sangriento). Un enemigo a 3" o menos de él no puede repetir dados de ataque al disparar, combatir o replicar.',
+      },
+      {
+        id: "gm-bloody-cadaver",
+        name: "Cadáver sangriento",
+        englishName: "Bloody Cadaver",
+        text: 'Antes de la batalla puedes colocar 1 marcador totalmente en tu territorio, a más de 2" de otros marcadores (salvo tu Tótem sangriento). Tus agentes pueden hacer Recoger marcador con él. En el paso de Preparación puedes subir el Tanque de Sangre de un agente tuyo que lo controle, si no está en la zona de control de un enemigo.',
+      },
+    ],
+  },
+  "hernkyn-yaegirs": {
+    equipment: [
+      {
+        id: "hy-stabilised-bolt-shells",
+        name: "Proyectiles bólter estabilizados",
+        englishName: "Stabilised Bolt Shells",
+        text: "Hasta dos veces por punto de inflexión, al Disparar con la Escopeta bólter (largo alcance): hasta el final de la acción mejora 1 su Impacto, suma 1 a ambos daños y gana Preciso 1.",
+      },
+      {
+        id: "hy-firestorm-bolt-shells",
+        name: "Proyectiles de tormenta de fuego",
+        englishName: "Firestorm Bolt Shells",
+        text: 'Una vez por punto de inflexión, al Disparar con la Escopeta bólter (corto alcance): hasta el final de la acción tiene Área 1".',
+      },
+      {
+        id: "hy-plasma-knives",
+        name: "Cuchillos de plasma",
+        englishName: "Plasma Knives",
+        text: "Tus Yaegirs tienen el cuchillo de plasma, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/5, Letal 5+. Quien ya lo tenga con mejores atributos usa el suyo, que gana Equilibrado durante la batalla.",
+      },
+      {
+        id: "hy-kv-ceramide-undersuit",
+        name: "Malla de KV-ceramida",
+        englishName: "KV-Ceramide Undersuit",
+        text: "Cuando disparen a un agente tuyo con un arma de Área o Ráfaga, puedes repetir un dado de defensa. Además, la regla Devastadora con distancia solo les afecta si son el objetivo.",
+      },
+    ],
+  },
+  "inquisitorial-agents": {
+    equipment: [
+      {
+        id: "ia-inquisitorial-rosette",
+        name: "Roseta inquisitorial",
+        englishName: "Inquisitorial Rosette",
+        text: "Una vez por batalla, al activar un agente tuyo, si usaste el ardid Presa en este punto de inflexión, puedes elegir un nuevo enemigo como presa hasta que termine.",
+      },
+      {
+        id: "ia-combat-daggers",
+        name: "Dagas de combate",
+        englishName: "Combat Daggers",
+        text: "Tus agentes tienen la daga de combate, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4. Una Hermana del Silencio suma 1 ataque al usarla.",
+      },
+      {
+        id: "ia-armoured-bodysuits",
+        name: "Trajes blindados",
+        englishName: "Armoured Bodysuits",
+        text: "Cuando disparen a un agente tuyo con Salvación 5+ (salvo el Cráneo-Tomo), puedes retener un resultado de 4 en defensa como éxito normal.",
+      },
+      {
+        id: "ia-servo-skull",
+        name: "Servocráneo",
+        englishName: "Servo-Skull",
+        text: "Una vez por batalla, un agente tuyo puede hacer una acción de misión por 1 PA menos.",
+      },
+    ],
+  },
+  "legion-of-the-damned": {
+    equipment: [
+      {
+        id: "lod-gheist-shells",
+        name: "Proyectiles fantasma",
+        englishName: "Gheist Shells",
+        text: 'Una vez por punto de inflexión, al Disparar con pistola bólter o bólter: hasta el final de la acción el arma tiene Saturación y 1" Devastadora 1.',
+      },
+      {
+        id: "lod-imperial-tarot-scryer",
+        name: "Tarot imperial",
+        englishName: "Imperial Tarot Scryer",
+        text: "En el paso de Preparación de cada fase de Estrategia tira 3D6: si dos o más resultados coinciden, ganas 1 PM. Después, si coincidieron los tres o ya ganaste 2 PM así, no puedes volver a usarlo en la batalla.",
+      },
+      {
+        id: "lod-ghostly-flames",
+        name: "Llamas fantasmales",
+        englishName: "Ghostly Flames",
+        text: "Una vez por punto de inflexión, cuando un enemigo termine de Cargar con agentes tuyos en su zona de control, puedes infligirle 1D3 de daño.",
+      },
+      {
+        id: "lod-seals-of-execration",
+        name: "Sellos de execración",
+        englishName: "Seals of Execration",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispare, combata o replique, si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal.",
+      },
+    ],
+  },
+  mandrakes: {
+    equipment: [
+      {
+        id: "mk-chain-snare",
+        name: "Lazo de cadenas",
+        englishName: "Chain Snare",
+        text: "Cuando un enemigo vaya a Retroceder desde la zona de control de un agente tuyo que no tenga otros enemigos en la suya, puedes tirar 2D6 (1D6 si el enemigo tiene más Heridas que él): con algún 4+ no puede hacerlo en esa activación o contraacción, sin gastar PA, y no puedes volver a usarlo en este punto de inflexión.",
+      },
+      {
+        id: "mk-shadow-glyph",
+        name: "Glifo de sombra",
+        englishName: "Shadow Glyph",
+        text: 'Una vez por punto de inflexión, al activar un agente tuyo en sombra: hasta su siguiente activación, mientras tenga la orden Oculto y esté en cobertura no puede ser objetivo salvo a 2" o menos. Prevalece sobre las demás reglas.',
+      },
+      {
+        id: "mk-soul-gem",
+        name: "Gema de almas",
+        englishName: "Soul Gem",
+        text: 'Una vez por punto de inflexión, al Disparar con la Ráfaga funesta: hasta el final de la acción tiene Área 1".',
+      },
+      {
+        id: "mk-bone-darts",
+        name: "Dardos de hueso",
+        englishName: "Bone Darts",
+        text: 'Una vez por punto de inflexión, un agente tuyo puede usar el dardo de hueso, arma a distancia: 4 ataques, Impacto 3+, daño 2/4, Alcance 6", Desgarradora, Silenciosa.',
+      },
+    ],
+  },
+  murderwing: {
+    equipment: [
+      {
+        id: "mw-clawed-armour",
+        name: "Armadura con garras",
+        englishName: "Clawed Armour",
+        text: "Tus agentes tienen la acción de impulso Carga con garras (0 PA), que se hace durante una Carga tras colocarse por impulso: inflige 1 de daño a un enemigo en su zona de control y la Carga termina.",
+      },
+      {
+        id: "mw-warp-fuel",
+        name: "Combustible disforme",
+        englishName: "Warp Fuel",
+        text: 'Una vez por punto de inflexión, cuando un enemigo termine de Retroceder en su activación y al empezar la acción hubiera un agente tuyo en su zona de control, uno de esos agentes puede Reposicionar o Cargar gratis, usando como máximo 3" de movimiento.',
+      },
+      {
+        id: "mw-bladefins",
+        name: "Aletas cortantes",
+        englishName: "Bladefins",
+        text: "Tus agentes tienen la acción de impulso Corte desde arriba (1 PA), que se hace al Retroceder o Reposicionar tras colocarse por impulso: inflige 1D3+1 de daño a un enemigo en su zona de impulso.",
+      },
+      {
+        id: "mw-vox-casters",
+        name: "Vocotransmisores",
+        englishName: "Vox-casters",
+        text: 'Una vez por punto de inflexión, un agente tuyo sin la orden Oculto puede hacer Grito de vox (1 PA): por cada enemigo a 2" o menos tira 1D6; con 3+ resta 1 a su LPA hasta el final de su siguiente activación.',
+      },
+    ],
+  },
+  "nemesis-claw": {
+    equipment: [
+      {
+        id: "nc-chain-snare",
+        name: "Lazo de cadenas",
+        englishName: "Chain Snare",
+        text: "Cuando un enemigo vaya a Retroceder desde la zona de control de un agente tuyo que no tenga otros enemigos en la suya, puedes tirar 2D6 (1D6 si el enemigo tiene más Heridas que él): con algún 4+ no puede hacerlo en esa activación o contraacción, sin gastar PA, y no puedes volver a usarlo en este punto de inflexión.",
+      },
+      {
+        id: "nc-grisly-trophy",
+        name: "Trofeo macabro",
+        englishName: "Grisly Trophy",
+        text: 'Una vez por batalla, cuando un agente tuyo incapacite a un enemigo a 2" o menos, puede ganar una ficha de Trofeo macabro. Los enemigos visibles y a 2" o menos de quien la tenga restan 1 a los Ataques de sus armas.',
+      },
+      {
+        id: "nc-flayed-skin",
+        name: "Piel desollada",
+        englishName: "Flayed Skin",
+        text: 'Un enemigo que dispare, combata o replique contra un agente tuyo a 2" o menos de él no puede repetir sus resultados de 1 en los dados de ataque.',
+      },
+      {
+        id: "nc-comms-jammers",
+        name: "Inhibidores de comunicaciones",
+        englishName: "Comms Jammers",
+        text: 'No se puede sumar LPA a un enemigo que esté a 3" o menos de un agente tuyo. No afecta a cambios ya aplicados.',
+      },
+    ],
+  },
+  "nobz-mob": {
+    equipment: [
+      {
+        id: "nm-bosspoles",
+        name: "Estandartes de jefe",
+        englishName: "Bosspoles",
+        text: "Puedes ignorar los cambios al LPA de tus agentes (salvo Grots) y el Impacto de sus armas no puede ser peor que 5+.",
+      },
+      {
+        id: "nm-skav-squig",
+        name: "Garrapato rastreador",
+        englishName: "Skav Squig",
+        text: 'Cuando se active un enemigo visible y a 6" o menos de un agente tuyo (salvo Grots), puedes tirar 1D6: si supera su LPA, resta 1 a su LPA hasta el final de esa activación y no puedes volver a usarlo en la batalla.',
+      },
+      {
+        id: "nm-mek-speshul",
+        name: "Especial del mek",
+        englishName: "Mek Speshul",
+        text: "Una vez por punto de inflexión, al Disparar con un arma akribilladora (salvo el gran akribillador kustom) o una piztola: hasta el final de la acción suma 1 a ambos daños, y por cada dado de ataque que descartes como fallo el tirador sufre 1 de daño al terminar. No se usa al repetir la secuencia con la regla ¡Déjame probar esa! del Grot Pistolero.",
+      },
+      {
+        id: "nm-eavy-armour",
+        name: "Armadura pesada",
+        englishName: "'Eavy Armour",
+        text: 'Tus agentes (salvo Grots) restan 1" a su Movimiento y mejoran 1 su Salvación.',
+      },
+    ],
+  },
+  ratlings: {
+    equipment: [
+      {
+        id: "rat-stolen-goods",
+        name: "Bienes robados",
+        englishName: "Stolen Goods",
+        text: "Al terminar la selección de agentes tira 1D3: con 1 pierdes 1 PM, con 2 ganas 1 PM y con 3 tu rival pierde 1 PM.",
+      },
+      {
+        id: "rat-improvised-armour",
+        name: "Armadura improvisada",
+        englishName: "Improvised Armour",
+        text: "Al disparar a tu Bullgryn u Ogryn, sus dados de defensa de 5+ son críticos.",
+      },
+      {
+        id: "rat-purloined-rations",
+        name: "Raciones sustraídas",
+        englishName: "Purloined Rations",
+        text: "Una vez por punto de inflexión, tras tirar los dados de ataque al disparar con un rifle, puedes mejorar 1 su Impacto hasta el final de la secuencia.",
+      },
+      {
+        id: "rat-lucky-round",
+        name: "Bala de la suerte",
+        englishName: "Lucky Round",
+        text: "Una vez por punto de inflexión, tras tirar los dados de ataque al disparar con un rifle, el arma gana Severo hasta el final de la secuencia.",
+      },
+    ],
+  },
+  raveners: {
+    equipment: [
+      {
+        id: "rav-chromatospore-camouflage",
+        name: "Camuflaje cromatósporo",
+        englishName: "Chromatospore Camouflage",
+        text: "Al disparar a un agente tuyo, si puede retener salvaciones por cobertura, retiene una más. No se suma a la cobertura mejorada por terreno elevado.",
+      },
+      {
+        id: "rav-heightened-senses",
+        name: "Sentidos agudizados",
+        englishName: "Heightened Senses",
+        text: 'Una vez por batalla, tras tirar por la iniciativa, si tienes un agente bajo tierra y hay un enemigo a 5" o menos de tu túnel, puedes repetir tu dado.',
+      },
+      {
+        id: "rav-acid-blood",
+        name: "Sangre ácida",
+        englishName: "Acid Blood",
+        text: "Cuando un agente tuyo combata o replique y un dado de ataque le inflija daño, tira 1D6: con 5+ inflige 1 de daño al enemigo de esa secuencia.",
+      },
+      {
+        id: "rav-metamorphic-flesh",
+        name: "Carne metamórfica",
+        englishName: "Metamorphic Flesh",
+        text: "Cada vez que un agente tuyo se activa, recupera hasta 1D3 heridas.",
+      },
+    ],
+  },
+  sanctifiers: {
+    equipment: [
+      {
+        id: "san-sanctification-orbs",
+        name: "Orbes de santificación",
+        englishName: "Sanctification Orbs",
+        text: 'Una vez por punto de inflexión, un agente tuyo (salvo Querubín, Asesina del Culto de la Muerte y Milagrista), sin enemigos en su zona de control, puede lanzar un orbe (1 PA): elige un enemigo visible a 6" o menos; él y cada otro enemigo a 1" o menos de él tiran 1D6 y con 3+ ganan una ficha de Empapado. Contra ellos tus armas con Llamarada tienen Buscar; la ficha se retira tras usar contra él un arma con Llamarada.',
+      },
+      {
+        id: "san-imperial-cult-symbols",
+        name: "Símbolos del culto imperial",
+        englishName: "Imperial Cult Symbols",
+        text: "Una vez por punto de inflexión, cuando disparen a un agente tuyo que se beneficie del Sermón, al recoger los dados de defensa puedes convertir un crítico retenido del atacante en éxito normal (las reglas de arma ya resueltas no cambian).",
+      },
+      {
+        id: "san-purity-seals",
+        name: "Sellos de pureza",
+        englishName: "Purity Seals",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispare o combata, si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal.",
+      },
+      {
+        id: "san-ecclesiarchy-texts",
+        name: "Textos de la Eclesiarquía",
+        englishName: "Ecclesiarchy Texts",
+        text: "En el paso de Preparación de cada fase de Estrategia tira 3D6: si el resultado es menor que las heridas que le quedan a un Orador tuyo, ganas 1 PM. Se tira antes de los gambitos, así que sin Orador en ese momento no se usa.",
+      },
+    ],
+  },
+  "scout-squad": {
+    equipment: [
+      {
+        id: "sc-camo-cloak",
+        name: "Capa de camuflaje",
+        englishName: "Camo Cloak",
+        text: "Al disparar a un agente tuyo (salvo el Francotirador), si puede retener salvaciones por cobertura, retiene una más. No se suma a la cobertura mejorada por terreno elevado.",
+      },
+      {
+        id: "sc-targeting-oculars",
+        name: "Oculares de puntería",
+        englishName: "Targeting Oculars",
+        text: "Hasta dos veces por punto de inflexión, al Disparar y elegir blanco: hasta el final de la acción las armas a distancia del agente tienen Letal 5+ y Saturación.",
+      },
+      {
+        id: "sc-combat-blades",
+        name: "Hojas de combate",
+        englishName: "Combat Blades",
+        text: "Tus agentes tienen la hoja de combate, arma cuerpo a cuerpo: 3 ataques, Impacto 3+, daño 4/5. Quien ya la tenga con mejores atributos usa la suya.",
+      },
+      {
+        id: "sc-tactical-vox-link",
+        name: "Enlace vox táctico",
+        englishName: "Tactical Vox-Link",
+        text: "Una vez por punto de inflexión, si tu Sargento está en el killzone, puedes usar el ardid Entrenamiento Astartes o Aspirante Envalentonado por 0 PM.",
+      },
+    ],
+  },
+  "spectre-squad": {
+    equipment: [
+      {
+        id: "sp-starshell-flare",
+        name: "Bengala",
+        englishName: "Starshell Flare",
+        text: "Gambito estratégico: un agente tuyo hace gratis la acción de granada aturdidora, sin que cuente para sus límites. Cuando con este gambito cambie el LPA de un enemigo, no puedes volver a usar este equipo en la batalla.",
+      },
+      {
+        id: "sp-advanced-camouflage",
+        name: "Camuflaje avanzado",
+        englishName: "Advanced Camouflage",
+        text: 'Tus agentes (salvo la Baliza Repetidora de Vox) tienen la acción Camuflaje avanzado (1 PA): hasta su siguiente activación, mientras tengan la orden Oculto y estén en cobertura no pueden ser objetivo salvo a 2" o menos. No pueden hacerla si son visibles para un enemigo a 3" o menos.',
+      },
+      {
+        id: "sp-sniper-overwatch",
+        name: "Vigilancia de francotirador",
+        englishName: "Sniper Overwatch",
+        text: "Una vez por punto de inflexión, un agente tuyo puede usar esta arma a distancia: 4 ataques, Impacto 3+, daño 3/3, Devastadora 2, Pesada (solo Carrera), Saturación, Silenciosa.",
+      },
+      {
+        id: "sp-tvid-feed-triangulation",
+        name: "Triangulación tvid",
+        englishName: "Tvid-Feed Triangulation",
+        text: 'Una vez por punto de inflexión, al Disparar y elegir blanco, este no puede estar oscurecido si también es blanco válido para otro agente tuyo o está a 6" o menos de tu Baliza Repetidora de Vox.',
+      },
+    ],
+  },
+  "tempestus-aquilons": {
+    equipment: [
+      {
+        id: "ta-tempestus-daggers",
+        name: "Dagas Tempestus",
+        englishName: "Tempestus Daggers",
+        text: "Tus agentes (salvo la Servotorreta) tienen la daga Tempestus, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4.",
+      },
+      {
+        id: "ta-combat-stimms",
+        name: "Estimulantes de combate",
+        englishName: "Combat Stimms",
+        text: "Puedes ignorar los cambios al Movimiento de tus agentes por estar Heridos.",
+      },
+      {
+        id: "ta-drop-augury",
+        name: "Augurio de descenso",
+        englishName: "Drop Augury",
+        text: "Una vez por batalla, al activar un agente tuyo que sigue arriba, antes de gastarlo o aterrizar, puedes mover de nuevo uno de tus marcadores de Descenso, sin acercarlo a la zona de despliegue rival.",
+      },
+      {
+        id: "ta-remote-overseer",
+        name: "Supervisor remoto",
+        englishName: "Remote Overseer",
+        text: "Una vez por batalla, tras tirar por la iniciativa, puedes repetir tu dado.",
+      },
+    ],
+  },
+  "vespid-stingwings": {
+    equipment: [
+      {
+        id: "vs-neurostimulant",
+        name: "Neuroestimulante",
+        englishName: "Neurostimulant",
+        text: "En el paso de Preparación, al determinar cuántos puntos de Comunión ganas, puedes tirar dos D3 y quedarte con uno.",
+      },
+      {
+        id: "vs-convergence-stimulant",
+        name: "Estimulante de convergencia",
+        englishName: "Convergence Stimulant",
+        text: "Una vez por punto de inflexión, un agente tuyo puede hacer Recoger marcador o una acción de misión sin que gastes un punto de Comunión.",
+      },
+      {
+        id: "vs-accelerant-stimulant",
+        name: "Estimulante acelerante",
+        englishName: "Accelerant Stimulant",
+        text: 'Cuando un agente tuyo (salvo el Dron) Cargue o Corra, puede mover 1" más; si usa VOLAR, puedes colocarlo 1" más lejos.',
+      },
+      {
+        id: "vs-aggression-stimulant",
+        name: "Estimulante de agresión",
+        englishName: "Aggression Stimulant",
+        text: "Cuando un agente tuyo (salvo el Dron) combata, sus armas cuerpo a cuerpo tienen Incesante.",
+      },
+    ],
+  },
+  "wolf-scouts": {
+    equipment: [
+      {
+        id: "ws-wolfteeth-necklaces",
+        name: "Collares de colmillos",
+        englishName: "Wolfteeth Necklaces",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo (salvo el Lobo Fenrisiano) dispare, combata o replique, si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal.",
+      },
+      {
+        id: "ws-talismanic-trophies",
+        name: "Trofeos talismánicos",
+        englishName: "Talismanic Trophies",
+        text: "Cuando un agente tuyo (salvo el Lobo Fenrisiano) totalmente en tu TORMENTA combata o replique, puedes restar 1 al daño que le inflija un éxito normal.",
+      },
+      {
+        id: "ws-frost-weapons",
+        name: "Armas de escarcha",
+        englishName: "Frost Weapons",
+        text: "Mientras un agente tuyo esté totalmente en tu TORMENTA, su hoja de combate (si la tiene) tiene Letal 5+.",
+      },
+      {
+        id: "ws-runic-charms",
+        name: "Amuletos rúnicos",
+        englishName: "Runic Charms",
+        text: "Una vez por punto de inflexión, cuando disparen a un agente tuyo (salvo el Lobo Fenrisiano) totalmente en tu TORMENTA, al empezar la tirada de defensa puedes empeorar en 1 la Penetración del arma en esa secuencia (Penetración 1 se ignora).",
+      },
+    ],
+  },
+  "wrecka-krew": {
+    equipment: [
+      {
+        id: "wk-engine-oil",
+        name: "Aceite de motor",
+        englishName: "Engine Oil",
+        text: "Una vez por punto de inflexión, al activar un agente tuyo (salvo el Garrapato Bomba), hasta el final de la activación puedes ignorar los cambios a sus estadísticas por estar Herido, incluidas las de sus armas.",
+      },
+      {
+        id: "wk-glyphs",
+        name: "Glifos",
+        englishName: "Glyphs",
+        text: "Al elegirlo, elige también el ardid ¡Waaagh! o Destrucción: la primera vez que lo uses en la batalla cuesta 0 PM; las siguientes cuesta 0 PM si tienes algún punto Wrecka.",
+      },
+      {
+        id: "wk-drill-rokkits",
+        name: "Kohetes taladro",
+        englishName: "Drill Rokkits",
+        text: "Una vez por punto de inflexión, al Disparar con un Lanzakohetez o Lanzakohetez pesado: hasta el final de la acción el arma pierde Área y tiene Penetración 1.",
+      },
+      {
+        id: "wk-extra-armour",
+        name: "Blindaje extra",
+        englishName: "Extra Armour",
+        text: 'Tus agentes (salvo el Garrapato Bomba) restan 1" a su Movimiento y mejoran 1 su Salvación. No se suma a la mejora de la Barricada portátil.',
+      },
+    ],
+  },
+  "xv26-stealth-battlesuits": {
+    equipment: [
+      {
+        id: "xv-advanced-blacksun-filters",
+        name: "Filtros Sol Negro avanzados",
+        englishName: "Advanced Blacksun Filters",
+        text: "Cuando un agente tuyo dispare a un enemigo oscurecido, no tienes que descartar un éxito por ello. El resto de efectos de estar oscurecido se aplica.",
+      },
+      {
+        id: "xv-hardwired-target-locks",
+        name: "Fijadores de objetivo",
+        englishName: "Hardwired Target Locks",
+        text: 'Cuando puedas contraactuar, puede hacerlo un agente tuyo con la orden Oculto a más de 3" de los enemigos: antes cambia su orden a En guardia y en esa contraacción solo puede Disparar.',
+      },
+      {
+        id: "xv-multitrackers",
+        name: "Multirrastreadores XV26",
+        englishName: "XV26 Multitrackers",
+        text: 'Una vez por punto de inflexión, al Disparar con el cañón rotativo (barrido): hasta el final de la acción tiene Ráfaga 2", o Ráfaga 3" sin poder elegir más de un blanco secundario.',
+      },
+      {
+        id: "xv-counter-network-jammers",
+        name: "Inhibidores de red",
+        englishName: "Counter-Network Jammers",
+        text: 'Gambito estratégico: elige un marcador de objetivo o de misión. Hasta el final del punto de inflexión, al determinar su control, el LPA total enemigo que lo disputa cuenta 1 menos si alguno de esos enemigos está a 3" o menos de agentes tuyos. No es un cambio de LPA, así que se acumula con ellos.',
+      },
+    ],
+  },
 };

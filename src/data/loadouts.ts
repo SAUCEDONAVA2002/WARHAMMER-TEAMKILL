@@ -124,7 +124,7 @@ const CHAPTER_TACTICS: readonly LoadoutOption[] = [
     id: "hardy",
     name: "Resistentes",
     englishName: "Hardy",
-    text: "Al dispararles, sus dados de defensa de 5+ son críticos. Al replicar, el primer dado que les haga 3 o más de daño normal hace 1 menos.",
+    text: "Al dispararles, sus dados de defensa de 5+ son críticos.",
   },
   {
     id: "sharpshooter",

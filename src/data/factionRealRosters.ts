@@ -40,7 +40,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       },
       {
         "name": "Tácticas de Capítulo",
-        "description": "Al elegir el comando seleccionas una táctica primaria y una secundaria para todos tus Ángeles de la Muerte durante la batalla. Repetir la misma no se acumula. En campaña o torneo se mantienen las mismas en todas las batallas. Agresivos: sus armas cuerpo a cuerpo tienen Desgarradora. Duelistas: al combatir o replicar, cada éxito normal puede bloquear un crítico sin resolver, salvo que el arma enemiga tenga Brutal. Resueltos: puedes ignorar los cambios a su LPA y no les afecta Choque. Sigilosos: al dispararles, si retienen alguna salvación por cobertura, retienen una más o convierten una en crítica (no se suma a la mejora por terreno elevado). Móviles: Retirarse cuesta 1 PA menos y pueden Cargar estando en contacto con un enemigo y salir de ese contacto. Resistentes: al dispararles, sus dados de defensa de 5+ son críticos; al replicar, el primer dado que les haga 3 o más de daño normal hace 1 menos. Tiradores: si en la activación no cargaron, se retiraron ni se reposicionaron, sus armas bólter tienen Preciso 1 y Severo al disparar. Especialistas en asedio: sus armas a distancia tienen Saturación y, al combatir o replicar, los enemigos no pueden apoyar."
+        "description": "Al elegir el comando seleccionas una táctica primaria y una secundaria para todos tus Ángeles de la Muerte durante la batalla. Repetir la misma no se acumula. En campaña o torneo se mantienen las mismas en todas las batallas. Agresivos: sus armas cuerpo a cuerpo tienen Desgarradora. Duelistas: al combatir o replicar, cada éxito normal puede bloquear un crítico sin resolver, salvo que el arma enemiga tenga Brutal. Resueltos: puedes ignorar los cambios a su LPA y no les afecta Choque. Sigilosos: al dispararles, si retienen alguna salvación por cobertura, retienen una más o convierten una en crítica (no se suma a la mejora por terreno elevado). Móviles: Retirarse cuesta 1 PA menos y pueden Cargar estando en contacto con un enemigo y salir de ese contacto. Resistentes: al dispararles, sus dados de defensa de 5+ son críticos. Tiradores: si en la activación no cargaron, se retiraron ni se reposicionaron, sus armas bólter tienen Preciso 1 y Severo al disparar. Especialistas en asedio: sus armas a distancia tienen Saturación y, al combatir o replicar, los enemigos no pueden apoyar."
       }
     ],
     "ploys": [
@@ -722,17 +722,17 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 10,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      { "name": "Red Noosférica", "description": "Una vez por activación de un servidor amigo, antes o después de una acción, puedes gastar 1 PA para TRANSFERIR ENERGÍA (deja un -1 LPA). Tras esa activación, otro servidor amigo puede hacer un CONTRAATAQUE DE RED antes de que actúe el rival: elige orden y hace gratis una acción de 1 PA sin moverse más de 2\". No necesita orden En guardia; nadie contraataca dos veces por punto de inflexión; operativos con LPA menor que 2 no pueden usar esta regla." }
+      { "name": "Red Noosférica", "description": "Una vez por activación de un servidor amigo, antes o después de una acción, puedes gastar 1 PA para TRANSFERIR ENERGÍA. Tras esa activación, otro servidor amigo puede hacer un CONTRAATAQUE DE RED antes de que actúe el rival: elige orden y hace gratis una acción de 1 PA sin moverse más de 2\". No necesita orden En guardia; nadie contraataca dos veces por punto de inflexión; operativos con LPA menor que 2 no pueden usar esta regla." }
     ],
     "ploys": [
       { "id": "battleclade-strat-1", "name": "Deber de Recuperación", "kind": "strategy", "cpCost": 1, "description": "Una vez por acción, la repetición de mando cuesta 0 PM si la tirada es de un operativo propio que disputa un objetivo o tu marcador de misión." },
       { "id": "battleclade-strat-2", "name": "Encantamiento del Alma de Hierro", "kind": "strategy", "cpCost": 1, "description": "Cuando un dado de ataque inflige 3 o más de daño a un operativo propio, tira 1D6: con 4+ resta 1 a ese daño." },
       { "id": "battleclade-strat-3", "name": "Posesión Noosférica", "kind": "strategy", "cpCost": 1, "description": "APOYO. Servidores propios a 6\" de un Auto-Proxy o del Supervisor amigos ganan Preciso 1 (alcance +3\" si ese operativo controla tu dispositivo de comunicaciones)." },
-      { "id": "battleclade-strat-4", "name": "Adquisición Prioritaria", "kind": "strategy", "cpCost": 1, "description": "Elige un objetivo o tu marcador de misión: el LPA de tus operativos que lo disputan cuenta +1 para controlarlo, y los que estén a 3\" ganan +1 Atq cuerpo a cuerpo (máx. 4)." },
-      { "id": "battleclade-fire-5", "name": "Acceso Remoto", "kind": "firefight", "cpCost": 1, "description": "Durante la activación de un Tecnosacerdote propio, una vez: puede hacer una acción de misión con el marcador a 4\" en vez de en su alcance de control, u Accionar escotilla a 4\" del acceso." },
+      { "id": "battleclade-strat-4", "name": "Adquisición Prioritaria", "kind": "strategy", "cpCost": 1, "description": "Elige un objetivo o tu marcador de misión: el LPA total de tus operativos que lo disputan cuenta 1 más para controlarlo, y los que estén a 3\" de él ganan +1 Atq cuerpo a cuerpo (máx. 4)." },
+      { "id": "battleclade-fire-5", "name": "Acceso Remoto", "kind": "firefight", "cpCost": 1, "description": "Durante la activación de un Tecnosacerdote propio, una vez: puede hacer una acción de misión con el marcador a 4\" en vez de en su alcance de control, si ningún enemigo lo disputa (puedes ignorar a los enemigos en alcance de control de otros Battleclade), u Accionar escotilla a 4\" del acceso." },
       { "id": "battleclade-fire-6", "name": "Súplica Autoférrica", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan a un Tecnosacerdote propio, ignora la regla Penetración en esa secuencia." },
-      { "id": "battleclade-fire-7", "name": "Exorcismo de Sistema", "kind": "firefight", "cpCost": 1, "description": "Al ir a activar un operativo propio, quítale un efecto o cambio de atributo enemigo (también el -1 LPA de Transferir Energía); no cura heridas, ni quita la herida grave ni reglas del pack de misión." },
-      { "id": "battleclade-fire-8", "name": "Sustitución Servil", "kind": "firefight", "cpCost": 1, "description": "Cuando atacan a un Tecnosacerdote propio (disparo o combate), un servidor propio a 3\" pasa a ser el objetivo; en disparo solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." }
+      { "id": "battleclade-fire-7", "name": "Exorcismo de Sistema", "kind": "firefight", "cpCost": 1, "description": "Al ir a activar un operativo propio, quítale un efecto o cambio de atributo que le haya aplicado el rival; no cura heridas, ni ignora los efectos de estar herido, ni quita reglas del pack de misión." },
+      { "id": "battleclade-fire-8", "name": "Sustitución Servil", "kind": "firefight", "cpCost": 1, "description": "Cuando atacan a un Tecnosacerdote propio (disparo o combate), un servidor propio visible y a 3\" pasa a ser el objetivo; en disparo solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." }
     ],
     "operatives": [
       {
@@ -766,7 +766,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "name": "Garra servoarco",
             "kind": "melee",
             "atk": 4,
-            "hit": 4,
+            "hit": 3,
             "dmgNormal": 3,
             "dmgCrit": 4,
             "rules": [
@@ -824,7 +824,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Acumulador Datacoronal", "description": "APOYO: tira 1D3 por los operativos propios a 6\" de él o de un Auto-Proxy; si el resultado no supera los objetivos que disputan, ganas 1 PM." },
-          { "name": "Anulación de Red", "description": "APOYO: un servidor a 6\" de él o de un Auto-Proxy hace al instante un Contraataque de Red sin Transferir Energía (o un Auto-Proxy hace un Correr gratis); hasta dos veces por activación, no en alcance de control enemigo." }
+          { "name": "Anulación de Red", "description": "APOYO: un servidor amigo a 6\" de él o de un Auto-Proxy hace al instante un Contraataque de Red (sin Transferir Energía) o un Correr gratis; hasta dos veces por activación, con un servidor distinto cada vez. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -860,7 +860,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Ojo Aquiliano", "description": "Si un operativo propio dispara a un enemigo visible para este, sus armas a distancia ganan Saturación (no si este está en alcance de control enemigo)." },
-          { "name": "Mirada del Omnissiah", "description": "Elige un enemigo visible: hasta fin del punto de inflexión, al dispararle tus operativos ganan Buscar ligera y el enemigo no puede estar oscurecido." }
+          { "name": "Mirada del Omnissiah", "description": "Elige un enemigo visible: hasta fin del punto de inflexión, al dispararle tus operativos ganan Buscar ligera y el enemigo no puede estar oscurecido. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -1116,10 +1116,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Buscar y Destruir / Seguridad / Reconocimiento / Infiltración",
     "factionRules": [
       { "name": "Técnicas de Aspecto", "description": "Cada técnica pertenece a un Aspecto y solo la usa un operativo de ese Aspecto. Máximo una técnica por activación o contraacción, y cada técnica una vez por punto de inflexión (dos veces si todo el equipo es del mismo Aspecto)." },
-      { "name": "La Aflicción (Banshee)", "description": "Si tras una Carga incapacita al enemigo y queda fuera de alcance de control de enemigos, puede hacer otra Carga gratis con el movimiento sobrante (hasta dos Cargas en la activación)." },
+      { "name": "La Aflicción (Banshee)", "description": "Si tras una Carga incapacita al enemigo y queda fuera de alcance de control de enemigos, puede hacer otra Carga gratis con el movimiento sobrante (hasta dos Cargas en la activación). Solo si no ha hecho otras acciones antes en esa activación." },
       { "name": "Grito que Roba (Banshee)", "description": "Al combatir o replicar, resuelve un éxito antes de empezar y debe usarse para bloquear." },
       { "name": "Alarido que Mata (Banshee)", "description": "Al Disparar puede usar un arma a distancia especial: Atq 5, Imp 3+, Daño 1/2, Alcance 6\", Saturación, Buscar ligera, Aturdidor, Ráfaga 1\"." },
-      { "name": "Lluvia de Lágrimas (Banshee)", "description": "Tras golpear con un crítico a un enemigo que sobrevive, termina la secuencia de combate y hace un Correr o Retroceder gratis de hasta 3\"." },
+      { "name": "Lluvia de Lágrimas (Banshee)", "description": "Cuando combate, tras golpear con un crítico a un enemigo que sobrevive, termina la secuencia y hace un Retroceder gratis de hasta 3\"." },
       { "name": "Acrobacia (Banshee)", "description": "Durante una acción de movimiento ignora distancia vertical, puede atravesar y moverse dentro del alcance de control enemigo y salir de él al Cargar; la Carga queda limitada a su Mov." },
       { "name": "Vigilancia del Vengador", "description": "Al Disparar con catapulta shuriken (o gemela), el arma gana Letal 5+ en esa acción." },
       { "name": "Inquebrantable, Inamovible (Vengador)", "description": "Cuando le disparan y saca dos o más fallos en defensa, descarta uno para convertir otro en éxito normal." },
@@ -2180,10 +2180,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "brood-brothers-strat-1", "name": "Omnipresentes", "kind": "strategy", "cpCost": 1, "description": "En cada activación amiga, ignora las primeras 2\" de distancia vertical en una escalada." },
       { "id": "brood-brothers-strat-2", "name": "Alzamiento", "kind": "strategy", "cpCost": 1, "description": "La primera vez que un amigo dispara o combate en una activación tras pasar de Oculto a En guardia, su objetivo recibe una ficha de Fuego Cruzado al ser elegido (no si se activó en alcance de control enemigo)." },
       { "id": "brood-brothers-strat-3", "name": "Atrincherados", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un amigo que tiene salvación por cobertura de terreno Pesado, conserva una salvación por cobertura adicional." },
-      { "id": "brood-brothers-strat-4", "name": "Devoción al Culto", "kind": "strategy", "cpCost": 1, "description": "Si un amigo (no Patriarca) queda incapacitado combatiendo o replicando, tira 1D6 para golpear al enemigo con un éxito sin resolver antes de retirarlo." },
+      { "id": "brood-brothers-strat-4", "name": "Devoción al Culto", "kind": "strategy", "cpCost": 1, "description": "Si un amigo (no Patriarca) queda incapacitado combatiendo o replicando y te quedan éxitos sin resolver, tira 1D6 como un dado de ataque de la misma arma (sin repeticiones): si es éxito, golpea con un éxito normal sin resolver (o con cualquiera si el D6 es crítico) antes de retirarlo." },
       { "id": "brood-brothers-fire-5", "name": "Coordinación Despiadada", "kind": "firefight", "cpCost": 1, "description": "Al disparar, determina terreno interpuesto y cobertura desde otro amigo visible para tirador y objetivo que no esté en alcance de control enemigo." },
-      { "id": "brood-brothers-fire-6", "name": "Lealtad Incondicional", "kind": "firefight", "cpCost": 1, "description": "Cuando un LÍDER amigo es elegido como objetivo, un BROODGUARD cercano (no LÍDER) pasa a ser el objetivo; sin efecto contra Área o Ráfaga. El Veterano puede usarlo a 0 PM si es él quien recibe el ataque." },
-      { "id": "brood-brothers-fire-7", "name": "Idolatría", "kind": "firefight", "cpCost": 1, "description": "Un amigo a 6\" o menos de un LÍDER o ICONWARD que dispara o combate convierte un fallo en éxito normal, o un éxito normal en crítico." },
+      { "id": "brood-brothers-fire-6", "name": "Lealtad Incondicional", "kind": "firefight", "cpCost": 1, "description": "Cuando un LÍDER amigo es elegido como objetivo, otro BROODGUARD (no LÍDER) visible y a 3\" de él pasa a ser el objetivo; sin efecto contra Área o Ráfaga. El Veterano puede usarlo a 0 PM si es él quien recibe el ataque." },
+      { "id": "brood-brothers-fire-7", "name": "Idolatría", "kind": "firefight", "cpCost": 1, "description": "Un amigo (no LÍDER) a 6\" o menos de un LÍDER o ICONWARD amigo que dispara, combate o replica convierte un fallo en éxito normal, o un éxito normal en crítico." },
       { "id": "brood-brothers-fire-8", "name": "Insidiosos", "kind": "firefight", "cpCost": 1, "description": "Tras una activación, un amigo que no sea objetivo válido ni al inicio ni al final puede hacer un Correr gratis. No en el primer punto de inflexión." }
     ],
     "operatives": [
@@ -2311,7 +2311,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "name": "Depredador Alfa", "description": "Quien le dispara ignora Penetración. Puede activarse dos veces por punto de inflexión mientras tenga PA (sigue preparado tras la primera); por punto de inflexión no mueve más de 9\" ni gasta más de 4 PA." },
           { "name": "Monstruo", "description": "No usa armas ni acciones únicas ajenas a su ficha (salvo A las Sombras y Control Mental). Con orden Oculto no puede usar terreno Ligero para estar a cubierto." },
           { "name": "A las Sombras", "description": "Cambia su orden. No en alcance de control enemigo." },
-          { "name": "Control Mental", "description": "Psíquica: tirada enfrentada 1D6 + LPA contra un enemigo visible a 2\" o menos; si ganas, ese enemigo pasa a ser amigo hasta el final de la activación, puedes cambiar su orden y hace una acción gratis (solo Correr como movimiento). Ese segundo efecto una vez por batalla." }
+          { "name": "Control Mental", "description": "Psíquica: tirada enfrentada 1D6 + LPA contra un enemigo visible a 2\" o menos; si ganas, ese enemigo pasa a ser amigo hasta el final de la activación, puedes cambiar su orden y hace una acción gratis (solo Correr como movimiento). Ese segundo efecto una vez por batalla. No en alcance de control enemigo, salvo que el único enemigo sea el elegido." }
         ],
         "keywords": [
           "Hermanos de Progenie",
@@ -2434,7 +2434,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Líder Espiritual", "description": "Gambito estratégico (si está en la zona de combate): hasta el final del punto de inflexión o hasta que caiga, los amigos ignoran los cambios de atributos por estar heridos (incluidas armas) o ignoran los cambios de LPA." },
-          { "name": "Sobrecarga Telepática", "description": "Psíquica: un enemigo objetivo válido tiene -1 LPA hasta el final de su activación. No en alcance de control enemigo." },
+          { "name": "Sobrecarga Telepática", "description": "Psíquica: un enemigo objetivo válido tiene -1 LPA hasta el final de su próxima activación. No en alcance de control enemigo." },
           { "name": "Asalto Mental", "description": "Psíquica: inflige 2 de daño (4 si está a 6\" o menos) y sigue tirando 1D6; cada resultado mayor que el LPA del objetivo repite ese daño, hasta 8 en total. No en alcance de control enemigo." }
         ],
         "keywords": [
@@ -2765,7 +2765,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-medic-w3", "name": "Aguja génica", "kind": "melee", "atk": 1, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Letal 5+", "Limitada 1"] }
         ],
         "rules": [
-          { "name": "¡Médico!", "description": "Una vez por punto de inflexión: si otro amigo (no Patriarca) visible y a 3\" o menos iba a quedar incapacitado (ninguno en alcance de control enemigo), se queda con 1 herida, hace un Correr gratis hasta el alcance de control del médico y tiene -1 LPA hasta el final de su próxima activación. No si el médico está incapacitado o es objetivo de un Disparar." },
+          { "name": "¡Médico!", "description": "Una vez por punto de inflexión: si otro amigo (no Patriarca) visible y a 3\" o menos iba a quedar incapacitado (ninguno en alcance de control enemigo), se queda con 1 herida, hace un Correr gratis hasta el alcance de control del médico y ambos tienen -1 LPA hasta el final de su próxima activación; si ocurre durante la activación del salvado, esta termina. No si el médico está incapacitado o es objetivo de un Disparar." },
           { "name": "Botiquín", "description": "Un amigo (no Patriarca) en su alcance de control que no fue objetivo de ¡Médico! este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Sanitario del culto"]
@@ -3675,7 +3675,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Portaestandarte", "description": "Su LPA cuenta 1 más para controlar marcadores." },
-          { "name": "Icono Ruinoso", "description": "Elige Vigorizar (amigos a 4\" o menos reciben 1 menos de daño de golpes de 4+) o Deteriorar (enemigos a 4\" o menos reciben 1 más de daño), hasta su siguiente activación, hasta caer o hasta repetir la acción." }
+          { "name": "Icono Ruinoso", "description": "Elige Vigorizar (amigos a 4\" o menos reciben 1 menos de daño de golpes de 4+) o Deteriorar (enemigos a 4\" o menos reciben 1 más de daño), hasta su siguiente activación, hasta caer o hasta repetir la acción. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3802,7 +3802,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Diluvio Atroz", "description": "Psíquica: un enemigo tiene -1 LPA hasta el final de su próxima activación." },
-          { "name": "Vórtice Maléfico", "description": "Psíquica: coloca un marcador; los enemigos a 1\" o menos reciben 1 de daño al colocarlo y otra vez en cada paso de preparación de la fase de Estrategia." }
+          { "name": "Vórtice Maléfico", "description": "Psíquica: retira tu marcador anterior y coloca el marcador visible para él (o en terreno elevado de una pieza visible). Cada enemigo que tenga el marcador en su alcance de control recibe 1 de daño al colocarlo y otra vez en cada paso de preparación de la fase de Estrategia. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -9349,7 +9349,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Buscar y destruir",
     "factionRules": [
       { "name": "Ingeniosos", "description": "En el paso de preparación de cada fase de estrategia a partir de la segunda, ganas puntos de Ingenio según cuántos Yaegirs no estén en alcance de control enemigo: 5 o más, 2 puntos; de 1 a 4, 1 punto. Se pierden al final del punto de inflexión. En cada activación de un Yaegir puedes gastar 1 (si no está en alcance de control enemigo): +1 LPA hasta el final de la activación, o al activarse recupera hasta D3+1 heridas." },
-      { "name": "Exploradores Intrépidos", "description": "En el punto de inflexión 1, los Yaegirs totalmente en tu zona de despliegue pueden hacer un Reposicionar gratis terminando a 4\" o menos de ella." }
+      { "name": "Exploradores Intrépidos", "description": "En el punto de inflexión 1, los Yaegirs totalmente en tu zona de despliegue pueden hacer un Reposicionar gratis terminando totalmente a 4\" o menos de ella." }
     ],
     "ploys": [
       { "id": "hernkyn-yaegirs-strat-1", "name": "Enfrentamiento Oculto", "kind": "strategy", "cpCost": 1, "description": "Si dispara estando a cubierto desde la perspectiva del objetivo, sus armas ganan Incesante. Si el arma ya tenía Incesante (Bombast, Artillero) gana además Equilibrado." },
@@ -9357,9 +9357,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "hernkyn-yaegirs-strat-3", "name": "Supervivientes Duros", "kind": "strategy", "cpCost": 1, "description": "La primera vez por punto de inflexión que un dado de ataque daña a cada Yaegir, ese daño se reduce a la mitad (redondeando arriba, mínimo 2)." },
       { "id": "hernkyn-yaegirs-strat-4", "name": "En Posición", "kind": "strategy", "cpCost": 1, "description": "Un Yaegir con orden Oculto en cobertura no puede ser objetivo válido salvo desde 2\" o menos." },
       { "id": "hernkyn-yaegirs-fire-5", "name": "Robusto", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan a un Yaegir, los críticos conservados por el atacante pasan a ser éxitos normales." },
-      { "id": "hernkyn-yaegirs-fire-6", "name": "Lazos que Unen", "kind": "firefight", "cpCost": 1, "description": "Al activarse un Yaegir, otro Yaegir preparado cercano puede activarse justo después, antes que el rival." },
+      { "id": "hernkyn-yaegirs-fire-6", "name": "Lazos que Unen", "kind": "firefight", "cpCost": 1, "description": "Al activarse un Yaegir, otro Yaegir preparado, visible y a 3\" o menos, puede activarse justo después, antes que el rival. Ninguno puede ser el Bombástico si usó Negociación Wroughtlock en este punto de inflexión." },
       { "id": "hernkyn-yaegirs-fire-7", "name": "Ningún Kin Atrás", "kind": "firefight", "cpCost": 1, "description": "Al caer un Yaegir, coloca el marcador de Kin Caído en su alcance de control; los Yaegirs a 3\" o menos convierten un fallo en éxito normal o un éxito normal en crítico al disparar, combatir o replicar." },
-      { "id": "hernkyn-yaegirs-fire-8", "name": "Defensa Firme", "kind": "firefight", "cpCost": 1, "description": "Si un enemigo termina una Carga en alcance de control de un Yaegir, otro Yaegir a 6\" o menos de este y fuera de alcance de control enemigo hace un Disparar gratis solo contra ese enemigo (sin granadas, Área ni Devastadora con distancia)." }
+      { "id": "hernkyn-yaegirs-fire-8", "name": "Defensa Firme", "kind": "firefight", "cpCost": 1, "description": "Si un enemigo termina una Carga en alcance de control de un Yaegir, otro Yaegir visible y a 6\" o menos de este y fuera de alcance de control enemigo hace un Disparar gratis solo contra ese enemigo (sin granadas, Área ni Devastadora con distancia). No en una activación en la que hayas interrumpido con Guardia (ni al revés)." }
     ],
     "operatives": [
       {
@@ -9521,7 +9521,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Negociación a Revólver", "description": "Gambito estratégico: hace un Disparar gratis (puede pasar a orden En guardia)." },
-          { "name": "Asesino Descarado", "description": "Tras incapacitar a un enemigo con los revólveres, tira 1D6 por cada otro enemigo a 2\" o menos; si supera su LPA, ese enemigo tiene -1 LPA hasta el final de su próxima activación." }
+          { "name": "Asesino Descarado", "description": "Tras incapacitar a un enemigo con los revólveres, tira 1D6 por cada otro enemigo visible y a 2\" o menos; si supera su LPA, ese enemigo tiene -1 LPA hasta el final de su próxima activación." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -11456,7 +11456,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "inquisitorial-agents-fire-5", "name": "Autoridad Absoluta", "kind": "firefight", "cpCost": 1, "description": "Cancela un ardid del rival (no Repetición de mando ni ardides de 0 PM); recupera sus PM y no puede repetirlo ese punto de inflexión; cada ardid solo una vez por batalla. Cuesta 2 PM si cancelas un ardid de estrategia." },
       { "id": "inquisitorial-agents-fire-6", "name": "Persecución Implacable", "kind": "firefight", "cpCost": 1, "description": "Si un enemigo a 2\" o menos de un agente preparado se mueve, el agente hace un Reposicionar gratis (terminando a 2\" o menos de él) o una Carga gratis; si no puede, se devuelve el ardid." },
       { "id": "inquisitorial-agents-fire-7", "name": "La Voluntad del Emperador", "kind": "firefight", "cpCost": 1, "description": "Al activarse un agente, ignora los cambios a sus atributos (incluidas armas) durante esa activación." },
-      { "id": "inquisitorial-agents-fire-8", "name": "Presencia Intimidante", "kind": "firefight", "cpCost": 1, "description": "Un enemigo a 3\" o menos de un agente (6\" de un Místico) paga 1 PA más por Recoger marcador o acciones de misión (salvo Accionar escotilla)." }
+      { "id": "inquisitorial-agents-fire-8", "name": "Presencia Intimidante", "kind": "firefight", "cpCost": 1, "description": "Un enemigo visible y a 3\" o menos de un agente (6\" de un Místico) paga 1 PA más por Recoger marcador o acciones de misión (salvo Brecha y Accionar escotilla)." }
     ],
     "operatives": [
       {
@@ -11716,7 +11716,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Máscara Química", "description": "Ignora cambios de LPA y penalizaciones por herida; no le afectan Choque ni Aturdidor." },
-          { "name": "Cruel", "description": "Contra enemigos heridos, sus armas ganan Implacable." }
+          { "name": "Cruel", "description": "Contra enemigos que han perdido heridas, sus armas ganan Implacable." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11916,7 +11916,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "inquisitorial-agents-autosavant-w1", "name": "Apéndices mecánicos", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Escribano", "description": "Cada vez que el rival usa un ardid tras el primero (salvo Repetición de mando), ganas 1 PM si está en la zona de combate; máx. 2 PM por punto de inflexión." },
+          { "name": "Escribano", "description": "Cada vez que el rival vuelve a usar un ardid que ya usó en la batalla (salvo Repetición de mando), ganas 1 PM si está en la zona de combate; máx. 2 PM por punto de inflexión." },
           { "name": "Informe Irrefutable", "description": "Si disputa un objetivo o tu marcador de misión, siempre lo controla." },
           { "name": "Armado a la Ligera", "description": "Solo usa armas de su ficha y no hace acciones únicas." }
         ],
@@ -11938,7 +11938,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "inquisitorial-agents-enlightener-w2", "name": "Hojas gemelas", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado", "Desgarradora"] }
         ],
         "rules": [
-          { "name": "Sin Escapatoria", "description": "Si un enemigo en su alcance de control intenta Retroceder, tira 1D6 (-1 si el enemigo tiene más Heridas, +1 si está herido): con 4+ no puede hacerlo y pierde los PA." },
+          { "name": "Sin Escapatoria", "description": "Si un enemigo en su alcance de control intenta Retroceder, tira 1D6 (-1 si el enemigo tiene más Heridas, +1 si ha perdido heridas): con 4+ no puede hacerlo y pierde los PA." },
           { "name": "Extraer Información", "description": "Ganas 1 PM cuando un enemigo cae dentro de su alcance de control." }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Extractor de confesiones"]
@@ -12398,19 +12398,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 8,
     "archetypesEs": "Seguridad, Buscar y Destruir",
     "factionRules": [
-      { "name": "Llegar en la hora de necesidad", "description": "Solo el Sargento y otro operativo se despliegan; el resto empieza en reserva. En los puntos de inflexión 1 a 3, como gambito estratégico colocas dos marcadores de Manifestación dentro de tu alcance de manifestación (2\" por número de punto de inflexión desde tu zona de despliegue). Los de reserva se activan después de tus demás operativos elegibles, aparecen disputando un marcador o en tu zona de despliegue y hacen un Reposicionar; si quedan fuera de la zona de despliegue o en control enemigo, toman orden En guardia. Se retira un marcador al usarlo y como máximo se materializan dos por punto de inflexión; los que sigan en reserva al final se consideran perdidos." },
-      { "name": "Que arda vuestro odio (Pyromortis)", "description": "El nivel de Pyromortis de cada operativo es igual al número de punto de inflexión (máximo 4) y solo puede subir 1 por encima de ese número. Efectos acumulativos: nivel 2, LPA 3 y contraataque con cualquier orden; nivel 3, dos Disparar (al menos uno con arma bólter) o dos Combatir por activación; nivel 4, +1 a ambos daños de sus armas y, tras su activación o contraataque, si incapacitó enemigos tira 1D3 por cada uno: con un 1 inflige 1D3 de daño psíquico a enemigos a 2\" y queda incapacitado." },
-      { "name": "Datos sin confirmar", "description": "No se ha encontrado la hoja oficial de este equipo: sus atributos, armas, ardides y peanas vienen de Wahapedia. Compruébalos con tus tarjetas antes de jugar." }
+      { "name": "Llegar en la hora de necesidad", "description": "Solo el Sargento y otro operativo se despliegan; el resto empieza en reserva. Gambito estratégico en los puntos de inflexión 1 a 3: coloca dos marcadores de Manifestación totalmente dentro de tu alcance de manifestación (2\" por número de punto de inflexión desde tu zona de despliegue). Los de reserva se activan cuando no quedan otros operativos elegibles y se materializan totalmente dentro de ese alcance disputando un marcador, o totalmente en tu zona de despliegue; fuera de la zona o en alcance de control enemigo toman orden En guardia. Cuenta como Reposicionar. Después se retira un marcador (el de su alcance de control, salvo que aparezca totalmente en tu zona). Como máximo dos por punto de inflexión; al colocar el segundo quedan agotados los demás que sigan en reserva." },
+      { "name": "Que arda vuestro odio (Pyromortis)", "description": "El nivel de Pyromortis de cada operativo es igual al número de punto de inflexión (máximo 4) y solo puede subir 1 por encima de ese número. Efectos acumulativos: nivel 2, LPA 3 y contraataque con cualquier orden; nivel 3, dos Disparar (al menos uno con pistola bólter o bólter) o dos Combatir por activación; nivel 4, +1 a ambos daños de sus armas y, al final de cada activación o contraataque en que incapacitó enemigos, tira 1D3 por cada uno: con algún 1 inflige 1D3 de daño psíquico a cada enemigo visible y a 2\" o menos (tirada por separado) y queda incapacitado." }
     ],
     "ploys": [
-      { "id": "legion-of-the-damned-strat-1", "name": "Bólteres de la condenación", "kind": "strategy", "cpCost": 1, "description": "Las armas bólter ganan Letal 5+ si el Pyromortis del operativo es igual o mayor que el LPA del objetivo." },
-      { "id": "legion-of-the-damned-strat-2", "name": "Malicia ardiente", "kind": "strategy", "cpCost": 1, "description": "Ganas puntos de Malicia iguales al punto de inflexión (máximo 4); gasta uno para repetir un dado al disparar o combatir si tus éxitos son menos que el Pyromortis del operativo. Se pierden al final del punto de inflexión." },
+      { "id": "legion-of-the-damned-strat-1", "name": "Bólteres de la condenación", "kind": "strategy", "cpCost": 1, "description": "Al disparar con pistola bólter o bólter, esas armas ganan Letal 5+ si el Pyromortis del operativo es igual o mayor que el LPA del objetivo." },
+      { "id": "legion-of-the-damned-strat-2", "name": "Malicia ardiente", "kind": "strategy", "cpCost": 1, "description": "Ganas puntos de Malicia iguales al punto de inflexión (máximo 4). Al disparar o combatir, tras tirar y antes de repetir, si tus éxitos son menos que el Pyromortis del operativo puedes gastar uno para repetir un dado. Se pierden al final del punto de inflexión." },
       { "id": "legion-of-the-damned-strat-3", "name": "Aparecidos inmortales", "kind": "strategy", "cpCost": 1, "description": "Un operativo recupera tantas heridas como su nivel de Pyromortis." },
       { "id": "legion-of-the-damned-strat-4", "name": "Fuerza sobrenatural", "kind": "strategy", "cpCost": 1, "description": "Las armas CaC ganan +1 Atq al combatir (máximo 5)." },
-      { "id": "legion-of-the-damned-fire-5", "name": "Infundir terror", "kind": "firefight", "cpCost": 1, "description": "Tras incapacitar a un enemigo, otro enemigo a 3\" de él resta 1 a su LPA hasta el final de su siguiente activación." },
-      { "id": "legion-of-the-damned-fire-6", "name": "Mártires eternos", "kind": "firefight", "cpCost": 1, "description": "Al final de una activación con orden En guardia, el operativo sufre 1D3 de daño psíquico y lo inflige a los enemigos a 2\"." },
+      { "id": "legion-of-the-damned-fire-5", "name": "Infundir terror", "kind": "firefight", "cpCost": 1, "description": "Tras incapacitar a un enemigo, otro enemigo visible y a 3\" o menos de él resta 1 a su LPA hasta el final de su siguiente activación." },
+      { "id": "legion-of-the-damned-fire-6", "name": "Mártires eternos", "kind": "firefight", "cpCost": 1, "description": "Al final de una activación con orden En guardia y sin haber fallado la prueba de desmaterialización: inflige 1D3 de daño psíquico al operativo y a cada enemigo visible y a 2\" o menos (tirada por separado)." },
       { "id": "legion-of-the-damned-fire-7", "name": "Formas espectrales", "kind": "firefight", "cpCost": 1, "description": "Al moverse resta 2\" a su Mov pero ignora el terreno, terminando en una posición válida." },
-      { "id": "legion-of-the-damned-fire-8", "name": "La ira del Emperador", "kind": "firefight", "cpCost": 1, "description": "Al atacar o replicar contra un enemigo en tu territorio, gana Incesante (Implacable si se materializó en esta activación)." }
+      { "id": "legion-of-the-damned-fire-8", "name": "La ira del Emperador", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataques al disparar, combatir o replicar contra un enemigo en tu territorio, sus armas ganan Incesante (Implacable en su lugar si se materializó en esta activación)." }
     ],
     "operatives": [
       {
@@ -12474,7 +12473,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "legion-of-the-damned-ancient-w2", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
         ],
         "rules": [
-          { "name": "Vexilla Mortis", "description": "Una vez por punto de inflexión, cuando un Legionario amigo a 6\" se activa o se materializa, su Pyromortis sube 1 hasta el final del punto de inflexión." },
+          { "name": "Vexilla Mortis", "description": "Una vez por punto de inflexión, cuando un Legionario amigo visible y a 6\" o menos se activa o se materializa, puedes subir 1 su Pyromortis hasta el final del punto de inflexión." },
           { "name": "Portaicono", "description": "Para el control de marcadores su LPA cuenta como 1 más (no cambia su atributo)." }
         ],
         "keywords": ["Legión de los Condenados", "Imperium", "Portaestandarte espectral"]
@@ -12518,7 +12517,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "legion-of-the-damned-spectral-legionnaire-w2", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
         ],
         "rules": [
-          { "name": "Venganza llameante", "description": "Al materializarse elige: tratar el Reposicionar como un Correr, o subir 1 su Pyromortis hasta el final de la activación." }
+          { "name": "Venganza llameante", "description": "Al materializarse puedes elegir una: hacer un Correr en vez de Reposicionar, o subir 1 su Pyromortis hasta el final de la activación." }
         ],
         "keywords": ["Legión de los Condenados", "Imperium", "Tropa espectral"]
       }
@@ -13164,16 +13163,16 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
       { "name": "En las Sombras", "description": "Un operativo está en sombra si está a 1\" o menos de terreno Pesado que no sea más bajo que él, si su peana está bajo terreno elevado, o si tiene un marcador de Portal de Sombras en su alcance de control." },
-      { "name": "Golpe al Alma", "description": "Regla de arma: los dados de defensa se comparan con el LPA del objetivo; resultados iguales o menores son éxitos, mayores fallan, un 1 es siempre crítico y un 6 siempre falla. Prevalece sobre reglas que cambian cómo se retienen resultados; una bajada de LPA por Aturdidor en la misma secuencia no cuenta." },
-      { "name": "Pasaje de Sombras", "description": "Una vez por punto de inflexión, una Mandrágora en sombra que hace Reposicionar se retira y se vuelve a colocar en otro lugar en sombra, con restricciones de distancia y de lo que puede hacer después." },
+      { "name": "Golpe al Alma", "description": "Regla de arma: los dados de defensa se comparan con el LPA del objetivo; resultados iguales o menores son éxitos, mayores fallan, un 1 es siempre crítico y un 6 siempre falla. Prevalece sobre reglas que cambian cómo se retienen resultados; una bajada de LPA por Aturdidor en la misma secuencia no cuenta. Si el objetivo no tiene LPA (p. ej. NEMESIS), cuenta como 4." },
+      { "name": "Pasaje de Sombras", "description": "Una vez por punto de inflexión, una Mandrágora en sombra que hace Reposicionar se retira y se vuelve a colocar en otro lugar en sombra. No puede quedar en alcance de control enemigo ni ser objetivo válido de un enemigo, y no puede Disparar ni Combatir hasta el siguiente punto de inflexión." },
       { "name": "Entidades Umbrías", "description": "Quien dispara a una Mandrágora ignora Penetración; una Mandrágora en sombra mejora 1 su Salv." }
     ],
     "ploys": [
-      { "id": "mandrakes-strat-1", "name": "Horror Reptante", "kind": "strategy", "cpCost": 1, "description": "Tras una activación enemiga, una Mandrágora con orden Oculto hace un Correr gratis que empieza y termina en sombra. No en el punto de inflexión 1." },
+      { "id": "mandrakes-strat-1", "name": "Horror Reptante", "kind": "strategy", "cpCost": 1, "description": "Tras una activación enemiga, una Mandrágora con orden Oculto hace un Correr gratis que empieza y termina en sombra. No en el punto de inflexión 1; cada Mandrágora, una vez por punto de inflexión." },
       { "id": "mandrakes-strat-2", "name": "Manto Crepuscular", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a una Mandrágora en sombra, conserva un dado de defensa como éxito normal." },
       { "id": "mandrakes-strat-3", "name": "Filo en la Oscuridad", "kind": "strategy", "cpCost": 1, "description": "Las Mandrágoras con orden Oculto pueden Cargar si empiezan o terminan en sombra." },
       { "id": "mandrakes-strat-4", "name": "Pesadilla Ineludible", "kind": "strategy", "cpCost": 1, "description": "Una Mandrágora en sombra repite un dado de ataque al disparar, combatir o replicar." },
-      { "id": "mandrakes-fire-5", "name": "Escurrirse de la Vista", "kind": "firefight", "cpCost": 1, "description": "Al final de su activación, una Mandrágora en sombra con orden En guardia pasa a orden Oculto." },
+      { "id": "mandrakes-fire-5", "name": "Escurrirse de la Vista", "kind": "firefight", "cpCost": 1, "description": "Al final de la activación de cualquier operativo, una Mandrágora en sombra con orden En guardia pasa a orden Oculto." },
       { "id": "mandrakes-fire-6", "name": "Festín de Almas", "kind": "firefight", "cpCost": 1, "description": "Tras atacar a un enemigo a 6\" o menos, recupera heridas igual al LPA del enemigo por cada dado de ataque que le hizo daño." },
       { "id": "mandrakes-fire-7", "name": "Ningún Lugar donde Esconderse", "kind": "firefight", "cpCost": 1, "description": "Durante una acción de movimiento puede atravesar terreno (con límites en la Carga)." },
       { "id": "mandrakes-fire-8", "name": "Mordisco de la Sombra", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo carga y combate contra una Mandrágora en sombra, la Mandrágora resuelve el primer dado de ataque." }
@@ -13218,7 +13217,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Susurros Desgarradores", "description": "Cuando un enemigo a 6\" o menos va a activarse, tira 1D6: si supera su LPA, no puede activarse en esa activación." },
+          { "name": "Susurros Desgarradores", "description": "Cuando un enemigo a 6\" o menos va a activarse, tira 1D6: si supera su LPA, no puede activarse en esa activación. No sobre un enemigo al que ya interrumpiste con esta regla o con Foco Obsesivo en este punto de inflexión, ni sin otro enemigo elegible." },
           { "name": "Oubliex", "description": "Se activa al prepararse o al incapacitar a un enemigo con la hoja espectral. Activo: ante un dado de ataque que le haría daño, con 5+ en 1D6 ignora ese daño y se desactiva." }
         ],
         "keywords": [
@@ -13279,7 +13278,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Fuego Funesto", "description": "Las Mandrágoras que disparan a un enemigo con tu ficha de Fuego Funesto ganan +1 a ambos daños y Saturación; los ataques contra una Mandrágora con tu ficha hacen -1 de daño (mín. 1)." },
+          { "name": "Fuego Funesto", "description": "Las Mandrágoras que disparan a un enemigo con tu ficha de Fuego Funesto ganan +1 a ambos daños y Saturación; quien dispare a una Mandrágora con tu ficha resta 1 a ambos daños (mín. 1)." },
           { "name": "Envolver en Fuego Funesto", "description": "Un operativo visible recibe tu ficha de Fuego Funesto hasta la siguiente activación del Abisal, su caída o repetir la acción. No en alcance de control enemigo." }
         ],
         "keywords": [
@@ -13390,8 +13389,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Foco Obsesivo", "description": "Gambito estratégico: marca un enemigo hasta la siguiente fase de Estrategia; cuando el rival vaya a activarlo, este Dirgemaw (si está preparado) se activa antes y debe dispararle o combatirle." },
-          { "name": "Proyección Pareidólica", "description": "Un enemigo objetivo válido o en sombra empeora 1 el Imp de sus armas y tiene -2\" de Mov hasta la siguiente activación del Dirgemaw." }
+          { "name": "Foco Obsesivo", "description": "Gambito estratégico: marca un enemigo hasta la siguiente fase de Estrategia; cuando el rival vaya a activarlo, este Dirgemaw (si está preparado) se activa antes y debe dispararle o combatirle (si no puede, su activación se cancela). No sobre un enemigo al que intentaste frenar con Susurros Desgarradores en este punto de inflexión." },
+          { "name": "Proyección Pareidólica", "description": "Un enemigo objetivo válido o en sombra empeora 1 el Imp de sus armas y tiene -2\" de Mov hasta la siguiente activación del Dirgemaw (no acumulable con estar herido). No en alcance de control enemigo, salvo que el único enemigo sea el elegido." }
         ],
         "keywords": [
           "Mandrágoras",
@@ -13499,18 +13498,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 6,
     "archetypesEs": "",
     "factionRules": [
-      { "name": "Retrorreactor", "description": "Al hacer Carga, Retroceder o Reposicionar, al inicio de cualquier tramo recto (sin estar bajo terreno elevado) puede usar impulso: se retira y se vuelve a colocar totalmente a la distancia horizontal que elijas, que se descuenta del movimiento de la acción. Con impulso en Carga no suma los 2\" extra y su movimiento no puede pasar de 7\". Solo puede acabar en control enemigo si es Carga y no atraviesa escotillas en espacios cerrados." },
-      { "name": "Acciones de BOOST", "description": "Solo una acción de impulso por activación o contraataque. Los enemigos bajo terreno elevado quedan fuera de la zona de impulso." },
+      { "name": "Retrorreactor", "description": "Al hacer Carga, Retroceder o Reposicionar en su activación, al inicio de cualquier tramo recto (sin parte de la peana bajo terreno elevado) puede usar impulso: se retira y se coloca totalmente dentro de una distancia horizontal a tu elección (redondeada a la pulgada superior), que cuenta para el movimiento de la acción; no puede quedar bajo terreno elevado. Salvo en Carga, no puede quedar en alcance de control enemigo. Si usa impulso en una Carga, su movimiento permitido no puede pasar de 7\". En espacios cerrados no atraviesa muros ni escotillas." },
+      { "name": "Acciones de BOOST", "description": "Solo una acción de impulso por activación. La zona de impulso es el área horizontal entre su posición y la posición desde la que usó impulso; los enemigos con parte de la peana bajo terreno elevado quedan fuera." },
       { "name": "Astartes", "description": "Cada operativo puede hacer dos Disparar o dos Combatir por activación; si dispara dos veces, al menos una con pistola bólter. Puede contraatacar con cualquier orden." },
     ],
     "ploys": [
-      { "id": "murderwing-strat-1", "name": "Sacrificar al débil", "kind": "strategy", "cpCost": 1, "description": "Tus armas ganan Castigador contra objetivos que están más abajo, tienen el LPA reducido o estaban heridos al inicio de la activación." },
-      { "id": "murderwing-strat-2", "name": "Pesadilla en las alturas", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a uno de tus operativos que está en altura o que usó impulso este punto de inflexión, puedes repetir un dado de defensa." },
-      { "id": "murderwing-strat-3", "name": "Depredadores desde arriba", "kind": "strategy", "cpCost": 1, "description": "Tus armas ganan Equilibrado estando en altura y durante la activación en que usa impulso." },
+      { "id": "murderwing-strat-1", "name": "Sacrificar al débil", "kind": "strategy", "cpCost": 1, "description": "Al disparar o combatir, tus armas ganan Castigador contra objetivos al menos 2\" más abajo, con el LPA reducido o que ya habían perdido heridas al inicio de la activación o contraataque." },
+      { "id": "murderwing-strat-2", "name": "Pesadilla en las alturas", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a uno de tus operativos que está al menos 2\" sobre el suelo o que usó impulso este punto de inflexión, puedes repetir un dado de defensa." },
+      { "id": "murderwing-strat-3", "name": "Depredadores desde arriba", "kind": "strategy", "cpCost": 1, "description": "Tus armas ganan Equilibrado mientras el operativo está al menos 2\" sobre el suelo, y durante la activación en que usa impulso." },
       { "id": "murderwing-strat-4", "name": "Infundir miedo", "kind": "strategy", "cpCost": 1, "description": "Cuando uno de tus operativos combate (no al replicar), cada daño normal de 3 o más que recibe se reduce en 1." },
-      { "id": "murderwing-fire-5", "name": "Descenso asesino", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo termina un movimiento cerca y más abajo de uno de tus operativos, este hace una Carga gratis contra él." },
-      { "id": "murderwing-fire-6", "name": "Honor olvidado", "kind": "firefight", "cpCost": 1, "description": "Al conservar un crítico al combatir o replicar, puedes terminar la secuencia y hacer un Retroceder gratis de hasta 3\" (si se impide, no recuperas los PM)." },
-      { "id": "murderwing-fire-7", "name": "Narcisismo malicioso", "kind": "firefight", "cpCost": 1, "description": "Si solo te queda un operativo preparado y tienes menos preparados que el rival, puedes saltarte activaciones." },
+      { "id": "murderwing-fire-5", "name": "Descenso asesino", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo termina una Carga, Correr, Retroceder o Reposicionar a 3\" o menos en horizontal y más de 2\" por debajo de uno de tus operativos, interrumpe: este hace una Carga gratis que debe acabar en su alcance de control (si no puede, el ardid no se usa)." },
+      { "id": "murderwing-fire-6", "name": "Honor olvidado", "kind": "firefight", "cpCost": 1, "description": "Al resolver un crítico al combatir o replicar, en vez de golpear o bloquear puedes terminar la secuencia y hacer un Retroceder gratis de hasta 3\" (si se impide, no recuperas los PM)." },
+      { "id": "murderwing-fire-7", "name": "Narcisismo malicioso", "kind": "firefight", "cpCost": 1, "description": "Cuando te toca activar y solo te queda un operativo preparado: hasta el final del punto de inflexión, mientras tengas menos preparados que el rival, puedes saltarte activaciones. No puedes contraatacar hasta que ese operativo quede agotado." },
       { "id": "murderwing-fire-8", "name": "Alas de oscuridad", "kind": "firefight", "cpCost": 1, "description": "Al usar impulso en Retroceder o Reposicionar suma hasta 3\", pero ese operativo no puede disparar, combatir ni usar Tajo hasta el siguiente punto de inflexión. No en el punto de inflexión 1 ni para alargar el movimiento de 4\" del Garra Disforme." }
     ],
     "operatives": [
@@ -13600,7 +13599,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "murderwing-depredator-w2", "name": "Gran hacha sierra", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal"] }
         ],
         "rules": [
-          { "name": "Desmembramiento horrible", "description": "Al incapacitar a un enemigo combatiendo o replicando, otro enemigo visible a 3\" resta 1 a su LPA hasta el final de su siguiente activación." },
+          { "name": "Desmembramiento horrible", "description": "Al incapacitar a un enemigo combatiendo o replicando, otro enemigo visible y a 3\" de él o del caído resta 1 a su LPA hasta el final de su siguiente activación." },
           { "name": "Tajo", "description": "Inflige 2D3 de daño a cada otro operativo visible a 2\" (tirada por separado). Cuenta como Combatir; no con orden Oculto ni en la misma activación que Corte desde arriba, Carga con garras o dos Combatir.", "apCost": 1 }
         ],
         "keywords": ["Ala Asesina", "Caos", "Carnicero con hacha sierra"]
@@ -13706,7 +13705,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "murderwing-warp-talon-w1", "name": "Garras relámpago", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Letal 5+", "Desgarradora"] }
         ],
         "rules": [
-          { "name": "Rasgar el velo", "description": "Puede empezar en la disformidad. En el primer tiroteo, al activarse coloca tu marcador de Warp en tu territorio y queda activado; en el segundo, aparece en tu zona de despliegue o en tu territorio disputando el marcador, y esa activación no puede gastar más de 2 PA ni mover más de 4\". Hasta la siguiente fase de estrategia está oculto para operativos a más de 3\"." }
+          { "name": "Rasgar el velo", "description": "Puede empezar en la disformidad. En la primera fase de Tiroteo, al activarlo coloca tu marcador de Warp en tu territorio y queda agotado; en la segunda, aparece en tu zona de despliegue o en tu territorio disputando el marcador, y en esa activación no puede hacer más de dos acciones ni mover más de 4\". Hasta la siguiente fase de Estrategia está oscurecido para operativos a más de 3\"." }
         ],
         "keywords": ["Ala Asesina", "Caos", "Cazador de la disformidad"]
       }
@@ -13721,11 +13720,11 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "name": "Vestidos de Medianoche", "description": "Cuando disparan a un operativo amigo, queda oscurecido si está a más de 8\" de los enemigos que lo ven y tiene terreno Pesado en su alcance de control o parte de su peana bajo terreno elevado." }
     ],
     "ploys": [
-      { "id": "nemesis-claw-strat-1", "name": "Venimos a por Vosotros", "kind": "strategy", "cpCost": 1, "description": "Al terminar el movimiento de una Carga, inflige D3 de daño a un enemigo en su alcance de control." },
-      { "id": "nemesis-claw-strat-2", "name": "La Caza Negra", "kind": "strategy", "cpCost": 1, "description": "Repite un dado de ataque al disparar, combatir o replicar contra un enemigo que estaba herido al empezar la acción." },
+      { "id": "nemesis-claw-strat-1", "name": "Venimos a por Vosotros", "kind": "strategy", "cpCost": 1, "description": "Si la primera acción de su activación es Carga, al terminar ese movimiento, inflige D3 de daño a un enemigo en su alcance de control." },
+      { "id": "nemesis-claw-strat-2", "name": "La Caza Negra", "kind": "strategy", "cpCost": 1, "description": "Repite un dado de ataque al disparar, combatir o replicar contra un enemigo que ya había perdido heridas al empezar la acción." },
       { "id": "nemesis-claw-strat-3", "name": "Vista de Presa", "kind": "strategy", "cpCost": 1, "description": "En un Disparar, las armas a distancia ganan Alcance 6\" y Buscar ligera." },
       { "id": "nemesis-claw-strat-4", "name": "Regreso a la Oscuridad", "kind": "strategy", "cpCost": 1, "description": "Retroceder o Reposicionar gratis (máx. 4\"), terminando junto a terreno Pesado o bajo elevado y no más cerca de enemigos." },
-      { "id": "nemesis-claw-fire-5", "name": "Alarido Vox", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo visible para un amigo va a activarse, tira 1D6: si supera su LPA no puede activarse en esa activación; si no, falla, recuperas los PM y no se repite ese punto de inflexión. Cuesta 1 PM más por cada uso previo en la batalla." },
+      { "id": "nemesis-claw-fire-5", "name": "Alarido Vox", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo visible para un amigo va a activarse, tira 1D6: si supera su LPA no puede activarse en esa activación; si no, falla, recuperas los PM y no se repite ese punto de inflexión. Sin efecto si el rival no tiene otro operativo que pueda activar." },
       { "id": "nemesis-claw-fire-6", "name": "Muerte al Falso Emperador", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataques contra un operativo IMPERIUM, las armas ganan Incesante (Implacable si es ADEPTUS ASTARTES)." },
       { "id": "nemesis-claw-fire-7", "name": "Propensión al Asesinato", "kind": "firefight", "cpCost": 1, "description": "Tras incapacitar a un enemigo en su alcance de control, hace una Carga gratis (máx. 3\") o un Correr." },
       { "id": "nemesis-claw-fire-8", "name": "Luchador Sucio", "kind": "firefight", "cpCost": 1, "description": "Al replicar, resuelve un éxito antes del orden normal; no se resuelven más éxitos en esa secuencia." }
@@ -14000,7 +13999,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Desollarlos Vivos", "description": "Una vez por punto de inflexión, tras incapacitar a un enemigo en su alcance de control, elige otro enemigo visible a 6\" o menos: hasta el siguiente punto de inflexión no controla marcadores ni hace Recoger marcador ni acciones de misión." },
+          { "name": "Desollarlos Vivos", "description": "Una vez por punto de inflexión, tras incapacitar a un enemigo en su alcance de control, elige otro enemigo visible y a 6\" o menos de él o del caído: hasta el siguiente punto de inflexión no controla marcadores ni hace Recoger marcador ni acciones de misión." },
           { "name": "Tirano de los Fosos de Desuello", "description": "Al combatir o replicar, el daño normal y crítico de 3 o más contra él se reduce en 1." }
         ],
         "keywords": [
@@ -14228,7 +14227,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Chillón", "description": "Los enemigos a 3\" o menos no pueden repetir dados de ataque al disparar, combatir o replicar." },
-          { "name": "Apetito de Crueldad", "description": "Al combatir contra un enemigo herido, sus garras ganan Letal 4+." }
+          { "name": "Apetito de Crueldad", "description": "Al combatir contra un enemigo que ha perdido heridas, sus garras ganan Letal 4+." }
         ],
         "keywords": [
           "Garra Némesis",
@@ -14307,19 +14306,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 8,
     "archetypesEs": "Seguridad, Buscar y Destruir",
     "factionRules": [
-      { "name": "El más fuerte manda", "description": "Los no-Grot pueden hacer dos Combatir por activación. Cuando un no-Grot recibe daño o se recogen sus dados puede pasar de Oculto a En guardia y ganar una ficha de Cabreo. Con orden En guardia puede gastarla para ignorar 1D6 de daño o sumar 1D3 de daño a un golpe al combatir o replicar; no se gana y se gasta en la misma acción." },
-      { "name": "Grot de munición", "description": "Un Grot con orden Oculto en cobertura no puede ser objetivo salvo desde 2\" o menos. Un no-Grot a 3\" de un Grot amigo visible puede disparar dos veces por activación si al menos una es con arma akribilladora." },
-      { "name": "Datos sin confirmar", "description": "No se ha encontrado la hoja oficial de este equipo: sus atributos, armas, ardides y casi todas las peanas vienen de Wahapedia. Compruébalos con tus tarjetas antes de jugar." }
+      { "name": "El más fuerte manda", "description": "Los no-Grot pueden hacer dos Combatir por activación. Cuando un no-Grot recibe daño o se recogen sus dados puede pasar de Oculto a En guardia y ganar una ficha de Cabreo. Con orden En guardia puede gastarla para ignorar 1D6 de daño (no el de Devastadora ni el daño crítico de un dado de ataque) o sumar 1D3 de daño a un golpe al combatir o replicar; no se gana y se gasta en la misma acción." },
+      { "name": "Grot de munición", "description": "Un Grot con orden Oculto en cobertura no puede ser objetivo salvo desde 2\" o menos. Un no-Grot a 3\" de un Grot amigo visible puede disparar dos veces por activación si al menos una es con arma akribilladora." }
     ],
     "ploys": [
       { "id": "nobz-mob-strat-1", "name": "¡Dakka! ¡Dakka! ¡Dakka!", "kind": "strategy", "cpCost": 1, "description": "Tus armas a distancia ganan Castigador." },
       { "id": "nobz-mob-strat-2", "name": "¡Waaagh!", "kind": "strategy", "cpCost": 1, "description": "Tus armas CaC ganan Equilibrado." },
-      { "id": "nobz-mob-strat-3", "name": "¡A por ellos!", "kind": "strategy", "cpCost": 1, "description": "Al inicio de la batalla, un no-Grot con orden En guardia hace un Combatir gratis (el Jefe Hacka puede hacer Tajo y el Jefe Porrazo, Porrazo)." },
+      { "id": "nobz-mob-strat-3", "name": "¡A por ellos!", "kind": "strategy", "cpCost": 1, "description": "Un no-Grot con orden En guardia hace de inmediato una acción gratis: Combatir, Tajo (solo el Jefe Hacka) o Porrazo (solo el Jefe Porrazo)." },
       { "id": "nobz-mob-strat-4", "name": "Los orkos nunca pierden", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un no-Grot: por cada dado de ataque retenido sin tirar puedes retener sin tirar un dado de defensa como el mismo tipo de éxito (la cobertura cuenta aquí); por cada dado de ataque repetido puedes repetir uno de defensa; y por cada fallo de ataque retenido como éxito puedes retener así un fallo de defensa." },
-      { "id": "nobz-mob-fire-5", "name": "Con ganas de bronca", "kind": "firefight", "cpCost": 1, "description": "Si una acción enemiga hiere sin incapacitar a un no-Grot, un operativo tuyo con orden En guardia a 2\" de ese enemigo le inflige 1D3+1 de daño." },
-      { "id": "nobz-mob-fire-6", "name": "Grot con suerte", "kind": "firefight", "cpCost": 1, "description": "Tras tirar con un Grot, cambia un dado al resultado de otro y descarta todos los fallos." },
+      { "id": "nobz-mob-fire-5", "name": "Con ganas de bronca", "kind": "firefight", "cpCost": 1, "description": "Al final de un Combatir o Disparar enemigo que hirió sin incapacitar a un no-Grot: si ese mismo operativo tiene orden En guardia y es visible y está a 2\" o menos del enemigo, le inflige 1D3+1 de daño." },
+      { "id": "nobz-mob-fire-6", "name": "Grot con suerte", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataque o defensa con un Grot, antes de repetir, cambia un dado al resultado de otro de la secuencia (también del rival) y descarta todos tus fallos." },
       { "id": "nobz-mob-fire-7", "name": "Zurra", "kind": "firefight", "cpCost": 1, "description": "En un combate de un no-Grot, tras tirar ataque, ningún bando puede bloquear." },
-      { "id": "nobz-mob-fire-8", "name": "¡Allá vamos!", "kind": "firefight", "cpCost": 1, "description": "Si un no-Grot carga e incapacita a un enemigo, puede hacer otra Carga gratis con el movimiento que le quede (hasta dos Cargas en esa activación)." }
+      { "id": "nobz-mob-fire-8", "name": "¡Allá vamos!", "kind": "firefight", "cpCost": 1, "description": "Si un no-Grot, tras Cargar, incapacita a un enemigo en el Combatir y sale de alcance de control enemigo, puede hacer otra Carga gratis con el movimiento que le quede (hasta dos Cargas). Solo si no hizo otras acciones antes en esa activación." }
     ],
     "operatives": [
       {
@@ -14345,7 +14343,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "¡Dejad de hacer el tonto!", "description": "Gambito estratégico de apoyo (si está en la zona): un no-Grot amigo visible a 6\" gana una ficha de Cabreo si no tenía." },
-          { "name": "Amenaza verde", "description": "Una vez por batalla: un golpe extra al combatir, o al disparar con arma akribilladora tira un dado de ataque extra por cada éxito de la primera tirada." }
+          { "name": "Amenaza verde", "description": "Una vez por batalla: al combatir, tras resolver tu primer dado resuelve otro de inmediato (sin quitar fichas de Cabreo en ninguno); o al disparar con arma akribilladora, antes de repetir, tira un dado extra por cada éxito retenido de la primera tirada (no se pueden repetir)." }
         ],
         "keywords": ["Mob de Nobz", "Xenos", "Líder orko"]
       },
@@ -14430,7 +14428,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "nobz-mob-klaw-boss-w1", "name": "Garras de kombate", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Incesante", "Choque", "Estrujar*"] }
         ],
         "rules": [
-          { "name": "Estrujar", "description": "Regla de arma: tras resolver los dados, si nadie quedó incapacitado, tirada enfrentada con dados extra según críticos para infligir daño adicional (hasta 6)." },
+          { "name": "Estrujar", "description": "Regla de arma: tras resolver los dados, si ninguno quedó incapacitado, tirada enfrentada en la que tiras tantos D6 como críticos y coges el mayor; si ganas, inflige la diferencia. Se repite hasta sumar 6 de daño, empatar o perder, o incapacitar." },
           { "name": "Agarrar", "description": "Si un enemigo en su control va a hacer Retroceder, tira 1D6 (+1 si el enemigo tiene 8 Heridas o menos, +1 si ya lo dañó con las garras): con 4+ no puede." },
           { "name": "Manos de garra", "description": "Solo puede hacer Brecha, Carga, Correr, Retroceder, Combatir, Accionar escotilla y Reposicionar, y solo usar las armas de su ficha." }
         ],
@@ -14479,7 +14477,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "nobz-mob-skorcha-boss-w6", "name": "Pinchagitz", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
         ],
         "rules": [
-          { "name": "Quemar / ¡Kabum!", "description": "Quemar: coloca un marcador a 6\" y dispara a cada operativo visible en su zona (sin cobertura, pero puede estar oculto). ¡Kabum!: al quedar incapacitado tira 1D6 (o 2D6) y con algún 4+ dispara gratis el Depósito de combustible antes de retirarlo." }
+          { "name": "Quemar / ¡Kabum!", "description": "Quemar: coloca un marcador a 6\" y dispara a cada operativo visible en su zona (sin cobertura, pero pueden estar oscurecidos). ¡Kabum!: al quedar incapacitado tira 1D6 (o 2D6) y con algún 4+ dispara gratis el Depósito de combustible antes de retirarlo." }
         ],
         "keywords": ["Mob de Nobz", "Xenos", "Nob con lanzallamas"]
       },
@@ -14544,7 +14542,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "¡Eh, eso es mío!", "description": "Si dispara con un arma de su ficha a 6\" de un no-Grot amigo, después sufre 2D3 de daño." },
-          { "name": "¡Déjame probar esa!", "description": "Una vez por punto de inflexión, si un no-Grot amigo a 3\" dispara sin hacer daño, repite la secuencia con el kombi-kohete (akribillador) de un Jefe Noble; no cuenta como otro Disparar." }
+          { "name": "¡Déjame probar esa!", "description": "Una vez por punto de inflexión, si un no-Grot amigo visible y a 3\" dispara sin hacer daño, repite la secuencia con el kombi-kohete (akribillador) de un Jefe Noble; no cuenta como otro Disparar." }
         ],
         "keywords": ["Mob de Nobz", "Xenos", "Grot tirador"]
       }
@@ -15870,7 +15868,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "plague-marines-strat-2", "name": "Muerte pesada", "kind": "strategy", "cpCost": 1, "description": "Al disparar o combatir en una activación en la que no se movió más de 3″, o al replicar, sus armas ganan Incesante." },
       { "id": "plague-marines-strat-3", "name": "Nube de moscas", "kind": "strategy", "cpCost": 1, "description": "Coloca tu marcador de Nube de Moscas: un Marine de Plaga totalmente a 1″ o menos de él queda oscurecido para quien le dispare desde más de 3″. Retira el marcador al inicio de la siguiente fase de Estrategia." },
       { "id": "plague-marines-strat-4", "name": "Nurglings", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo a 3″ o menos de un Marine de Plaga, o con tu ficha de Veneno a 7″ o menos de uno: resta 1 a su LPA hasta el final de su siguiente activación." },
-      { "id": "plague-marines-fire-5", "name": "Veneno virulento", "kind": "firefight", "cpCost": 1, "description": "En la activación o contraacción de un Marine de Plaga, elige una opción. Un enemigo a 3″ o menos, o visible a 7″ o menos, gana tu ficha de Veneno si no la tenía. O tira 2D6: con 7 o más, un enemigo a 7″ o menos la gana si no la tenía." },
+      { "id": "plague-marines-fire-5", "name": "Veneno virulento", "kind": "firefight", "cpCost": 1, "description": "En la activación o contraacción de un Marine de Plaga, antes o después de una acción: un enemigo a 3″ o menos, o visible y a 7″ o menos, gana tu ficha de Veneno si no la tenía." },
       { "id": "plague-marines-fire-6", "name": "Muerte venenosa", "kind": "firefight", "cpCost": 1, "description": "Al quedar incapacitado un Marine de Plaga, antes de retirarlo: cada enemigo visible a 3″ o menos gana tu ficha de Veneno; a los que ya la tenían (o la ganan así) les inflige 1 de daño en su lugar." },
       { "id": "plague-marines-fire-7", "name": "Resiliencia enfermiza", "kind": "firefight", "cpCost": 1, "description": "Cuando un dado inflija daño a un Marine de Plaga: hasta el final de la activación o contraacción, Asquerosamente Resistente resta 1 sin tirar (mínimo 2 de daño)." },
       { "id": "plague-marines-fire-8", "name": "Maldición de putrefacción", "kind": "firefight", "cpCost": 1, "description": "Al disparar o combatir contra un enemigo a 3″ o menos (7″ si tiene tu ficha de Veneno), tras sus tiradas: por cada 3 que saque sufre 1 de daño, ese dado no es éxito y no puede repetirse." }
@@ -16157,11 +16155,11 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Miasma venenoso",
-            "description": "1 PA, psíquica. Un enemigo visible a 7″ o menos, o que sea objetivo válido, gana tu ficha de Veneno; si ya la tenía, sufre 3 de daño. No puede hacerla en contacto con un enemigo."
+            "description": "1 PA, psíquica. Un enemigo visible a 7″ o menos, o que sea objetivo válido, gana tu ficha de Veneno; si ya la tenía, sufre 3 de daño. No puede hacerla en alcance de control enemigo."
           },
           {
             "name": "Vitalidad putrescente",
-            "description": "1 PA, psíquica, una vez por punto de inflexión. Elige un aliado visible a 3″ o menos y tira 2D6: si suman 7 recupera 7 heridas; si no, tantas como el dado mayor. No puede hacerla en contacto con un enemigo."
+            "description": "1 PA, psíquica, una vez por punto de inflexión. Elige un aliado visible a 3″ o menos y tira 2D6: si suman 7 recupera 7 heridas; si no, tantas como el dado mayor. No puede hacerla en alcance de control enemigo."
           }
         ],
         "keywords": [
@@ -16240,8 +16238,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "ratlings-strat-3", "name": "Posiciones de Tirador", "kind": "strategy", "cpCost": 1, "description": "Un Ratling a más de 6\" de enemigos y a 1\" de terreno Pesado gana Silenciosa en el perfil estático de su rifle." },
       { "id": "ratlings-strat-4", "name": "Tiradores de Élite", "kind": "strategy", "cpCost": 1, "description": "Los rifles ganan Equilibrado contra objetivos a más de 6\" si el operativo no ha cargado, retrocedido ni se ha recolocado en la activación." },
       { "id": "ratlings-fire-5", "name": "Ladronzuelo", "kind": "firefight", "cpCost": 1, "description": "En la activación de un Ratling (no Ogryn/Bullgryn), le basta disputar un marcador para recogerlo o hacer acciones de misión, aunque haya enemigos en su alcance de control." },
-      { "id": "ratlings-fire-6", "name": "Disparar y Esconderse", "kind": "firefight", "cpCost": 1, "description": "Tras disparar con un rifle con orden En guardia, si está a más de 3\" de enemigos o no es visible para todos, pasa a orden Oculto. Uso alternativo: al disparar desde terreno elevado, ignora para la visibilidad los parapetos de menos de 2\" dentro de su alcance de control." },
-      { "id": "ratlings-fire-7", "name": "Instinto de Supervivencia", "kind": "firefight", "cpCost": 1, "description": "Al defenderse un Ratling (no Ogryn/Bullgryn), un éxito normal puede bloquear un crítico y un crítico puede bloquear cualquier éxito." },
+      { "id": "ratlings-fire-6", "name": "Disparar y Esconderse", "kind": "firefight", "cpCost": 1, "description": "Tras disparar con un rifle con orden En guardia, si está a más de 3\" de enemigos o no es visible para ningún enemigo, pasa a orden Oculto. Uso alternativo: al disparar desde terreno elevado, ignora para la visibilidad los parapetos de menos de 2\" dentro de su alcance de control." },
+      { "id": "ratlings-fire-7", "name": "Instinto de Supervivencia", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan o combaten contra un Ratling (no Ogryn/Bullgryn), al asignar un bloqueo: un éxito normal puede bloquear un crítico, y un crítico puede bloquear dos éxitos (normales o críticos)." },
       { "id": "ratlings-fire-8", "name": "Tiro Preciso", "kind": "firefight", "cpCost": 1, "description": "Al disparar con rifle, los Ratlings propios en alcance de control del objetivo no impiden elegirlo." }
     ],
     "operatives": [
@@ -16303,7 +16301,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Contactos del Munitorum", "description": "Puedes elegir una opción de equipo adicional." },
-          { "name": "Designar Objetivo", "description": "Gambito estratégico: elige un enemigo visible; hasta fin del punto de inflexión, los rifles Ratling que le disparen ganan Letal 5+." }
+          { "name": "Designar Objetivo", "description": "Gambito estratégico: elige un enemigo; hasta fin del punto de inflexión, los rifles Ratling que le disparen ganan Letal 5+." }
         ],
         "keywords": [
           "Ratlings",
@@ -16335,7 +16333,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Alerta Temprana", "description": "Una vez por punto de inflexión, cuando un enemigo se mueve o se despliega, interrumpe: Ratlings propios (no Ogryn/Bullgryn) cerca de ambos pueden hacer Correr o Retroceder gratis de hasta 3\", sin acabar a 2\" de enemigos salvo ocultos a todos." },
+          { "name": "Alerta Temprana", "description": "Una vez por punto de inflexión, cuando un enemigo se mueve o se despliega, interrumpe: cada Ratling propio (no Ogryn/Bullgryn) a 6\" o menos del perro y a 2\" o menos de ese enemigo puede hacer un Correr o Retroceder gratis de hasta 3\", sin acabar a 2\" de un enemigo salvo que no sea visible para ninguno." },
           { "name": "Bestia", "description": "Solo puede Cargar, Correr, Retroceder, Combatir y Reposicionar, y solo con armas de su ficha." }
         ],
         "keywords": [
@@ -16477,7 +16475,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           { "name": "Escudo", "description": "Con escudo losa su Salv es 3+; con escudo bruto cada bloqueo en combate puede anular dos éxitos." },
           { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno Ligero como cobertura (sí conserva salvaciones por cobertura)." },
-          { "name": "Lento de Entendederas", "description": "Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Accionar escotilla)." }
+          { "name": "Lento de Entendederas", "description": "Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)." }
         ],
         "keywords": [
           "Ratlings",
@@ -16524,7 +16522,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           { "name": "Carga a la Bayoneta", "description": "Tras mover en una Carga, inflige 1D3+1 a un enemigo en su alcance de control." },
           { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno Ligero como cobertura (sí conserva salvaciones por cobertura)." },
-          { "name": "Lento de Entendederas", "description": "Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Accionar escotilla)." }
+          { "name": "Lento de Entendederas", "description": "Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)." }
         ],
         "keywords": [
           "Ratlings",
@@ -16589,7 +16587,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-raider-w3", "name": "Daga", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Tirachinas", "description": "Elige un punto de terreno visible a 6\"; se coloca a 6\" en horizontal de ese punto (altura máx. 5\"), fuera de alcance de control enemigo. Cuenta como Reposición; no si cargó, retrocedió o disparó." },
+          { "name": "Tirachinas", "description": "Elige un punto de terreno visible a 6\"; se coloca a 6\" en horizontal de ese punto, fuera de alcance de control enemigo. Cuenta como Reposición; no si cargó, retrocedió o disparó." },
           { "name": "Garfio", "description": "Al trepar, la distancia vertical cuenta como 2\"." }
         ],
         "keywords": ["Ratlings", "Imperium", "Escalador con garfio"]
@@ -16652,7 +16650,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-spotter-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Avistar", "description": "APOYO: elige un enemigo visible; una vez por punto de inflexión, cuando un Ratling a 3\" del Observador le dispare, gana Buscar ligera y el enemigo no puede estar oscurecido.", "apCost": 1 }
+          { "name": "Avistar", "description": "APOYO: elige un enemigo visible. Hasta el final del punto de inflexión, cuando un Ratling a 3\" o menos del Observador le dispare, puede ganar Buscar ligera y el enemigo no puede estar oscurecido. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Ratlings", "Imperium", "Señalador de blancos"]
       },
@@ -16706,7 +16704,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 5,
     "archetypesEs": "Infiltración, Buscar y Destruir",
     "factionRules": [
-      { "name": "Túnel", "description": "Al final del despliegue colocas el marcador de túnel 0 en tu zona de despliegue; como gambito en los puntos de inflexión 1-4 añades el siguiente (hasta el 4) a 5\" del anterior. El área entre marcadores consecutivos es tu TÚNEL. En killzones de interiores se mide a través de muros." },
+      { "name": "Túnel", "description": "Al final del despliegue colocas el marcador de túnel 0 totalmente en tu zona de despliegue, tocando tu borde de la killzone; como gambito en los puntos de inflexión 1-4 añades el siguiente (hasta el 4) a 5\" del anterior. El área entre marcadores consecutivos es tu TÚNEL. En killzones de interiores se mide a través de muros." },
       { "name": "Excavar", "description": "Los dos primeros operativos se despliegan normal; el resto puede empezar bajo tierra. Bajo tierra pueden activarse y contraatacar pero solo hacer la acción Excavar; si siguen bajo tierra al final, quedan incapacitados. Acción Excavar (1 PA): si está bajo tierra, sale en tu TÚNEL (puede quedar en alcance de control enemigo) con -2\" de Mov esa activación; si está en el túnel, se mete bajo tierra. No llevando marcador." },
       { "name": "Instinto Depredador", "description": "Pueden hacer dos Combatir por activación; contraatacan con cualquier orden y pueden cambiar de orden en vez de actuar; si el contraataque no incluye acción de misión, Excavar gratis." },
       { "name": "Dominar (cambio ago-26)", "description": "Para cumplir la operación táctica Dominate, deben salir del túnel." }
@@ -16714,7 +16712,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "ploys": [
       { "id": "raveners-strat-1", "name": "Muerte desde Abajo", "kind": "strategy", "cpCost": 1, "description": "Al combatir, armas cuerpo a cuerpo con Equilibrado si excavó esta activación y con Incesante si está en tu túnel." },
       { "id": "raveners-strat-2", "name": "Acechadores del Túnel", "kind": "strategy", "cpCost": 1, "description": "Los Raveners en tu túnel cuentan con cobertura salvo a 2\" del operativo activo." },
-      { "id": "raveners-strat-3", "name": "Emergencia Fulgurante", "kind": "strategy", "cpCost": 1, "description": "Al recibir disparos, repite un dado de defensa si excavó este punto de inflexión, o los que quieras si está en tu túnel." },
+      { "id": "raveners-strat-3", "name": "Emergencia Fulgurante", "kind": "strategy", "cpCost": 1, "description": "Al recibir disparos: si excavó este punto de inflexión, repite un dado de defensa; si está en tu túnel, repite cualquiera de tus dados de defensa de un mismo resultado." },
       { "id": "raveners-strat-4", "name": "Desaparecer Retorciéndose", "kind": "strategy", "cpCost": 1, "description": "Un Ravener en la killzone hace Excavar gratis; si está a 2\" del túnel puede antes hacer Retroceder o Reposicionar gratis." },
       { "id": "raveners-fire-5", "name": "Evasión Reptante", "kind": "firefight", "cpCost": 1, "description": "En su activación o contraataque, Retroceder le cuesta 1 PA menos y puede Cargar estando en alcance de control enemigo." },
       { "id": "raveners-fire-6", "name": "Frenesí de Muerte", "kind": "firefight", "cpCost": 1, "description": "Al caer un Ravener, cada enemigo en su alcance de control sufre 1D3 (2D3 si es un Escupeveneno con Hinchar Saco Dorsal activo)." },
@@ -16762,8 +16760,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Cresta Neurodepredadora", "description": "Enemigos a 3\" cuentan 1 LPA menos para controlar marcadores, pagan 1 PA más por Recoger marcador y acciones de misión, y su jugador no puede repetir sus dados." },
-          { "name": "Enlace Sináptico", "description": "Gambito estratégico: tira 1D6 contra el número del punto de inflexión; el doble o más: +1 PM; igual: nada; menos: sufre daño igual al resultado." }
+          { "name": "Cresta Neurodepredadora", "description": "Para el control de marcadores, el LPA total enemigo cuenta 1 menos si alguno está a 3\". Los enemigos a 3\" pagan 1 PA más por Recoger marcador y acciones de misión, y su jugador no puede repetir sus dados." },
+          { "name": "Enlace Sináptico", "description": "Gambito estratégico (si no está incapacitado): tira 1D6 contra el número del punto de inflexión; el doble o más: +1 PM; menos: sufre daño igual al resultado; cualquier otro resultado: nada." }
         ],
         "keywords": [
           "Mantifex",
@@ -16978,7 +16976,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Conducta Instintiva", "description": "Contra un operativo herido o que hizo Retroceder este punto de inflexión, sus armas ganan Letal 5+." }
+          { "name": "Conducta Instintiva", "description": "Contra un operativo que ha perdido heridas o que hizo Retroceder este punto de inflexión, sus armas ganan Letal 5+." }
         ],
         "keywords": [
           "Mantifex",
@@ -17004,7 +17002,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Veneno", "description": "Regla de arma: si un crítico causa daño, el objetivo recibe una ficha de Veneno (si no tiene); al activarse sufre 1D3." },
-          { "name": "Embestida Tóxica", "description": "Elige un enemigo a 2\" (o en tu túnel si está bajo tierra): sufre 1D3+2 y gana ficha de Veneno. Usable bajo tierra.", "apCost": 1 }
+          { "name": "Embestida Tóxica", "description": "Elige un enemigo visible a 2\" (con enemigos en su alcance de control, uno de ellos), o en tu túnel si está bajo tierra: sufre 1D3+2 y gana ficha de Veneno. Usable bajo tierra.", "apCost": 1 }
         ],
         "keywords": ["Mantifex", "Xenos", "Depredador venenoso"]
       }
@@ -17541,16 +17539,16 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 9,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      { "name": "Exploración Avanzada", "description": "Al final de Desplegar Operativos eliges hasta seis opciones (máx. usos entre paréntesis): Redespliegue (1) recoloca un tercio del equipo; Reposicionar (2) Reposicionar gratis desde tu zona terminando a 3\" o menos de ella; Alarma de cable (2) marcador a más de 6\" de la zona rival que da Buscar contra enemigos a 2\" en punto de inflexión 1-2; Trampa explosiva (1) marcador que hace 2D3 y termina la acción del primer enemigo que entre en su alcance de control; Maniobra táctica (1) gambito dos veces por batalla, +1 LPA a un amigo; Distracción (1) una vez por batalla, -1 LPA a un enemigo a 6\" de un borde; Trazar plan (1) +1 PM; Designar objetivo (1) ficha de objetivo que permite repetir un dado de ataque; Espiar (1) solo Approved Ops, el rival revela su operación táctica." }
+      { "name": "Exploración Avanzada", "description": "Al final de Desplegar Operativos eliges hasta seis opciones (máx. usos entre paréntesis): Redespliegue (1) recoloca un tercio del equipo (redondeando hacia arriba); Reposicionar (2) Reposicionar gratis desde tu zona terminando a 3\" o menos de ella; Alarma de cable (2) marcador a más de 6\" de la zona rival que da Buscar contra enemigos a 2\" en punto de inflexión 1-2; Trampa explosiva (1) marcador que hace 2D3 y termina la acción del primer enemigo que entre en su alcance de control; Maniobra táctica (1) gambito dos veces por batalla, +1 LPA a un amigo; Distracción (1) una vez por batalla, -1 LPA a un enemigo a 6\" de un borde; Trazar plan (1) +1 PM; Designar objetivo (1) ficha de objetivo que permite repetir un dado de ataque; Espiar (1) solo Approved Ops, el rival revela su operación táctica." }
     ],
     "ploys": [
-      { "id": "scout-squad-strat-1", "name": "Combate de Guerrilla", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un amigo en cobertura que está a más de 6\" de enemigos, repite un dado de defensa." },
-      { "id": "scout-squad-strat-2", "name": "Emboscada", "kind": "strategy", "cpCost": 1, "description": "Si dispara o combate tras pasar de Oculto a En guardia (o no era visible al inicio de su activación), sus armas ganan Equilibrado; Incesante si el objetivo ya se activó." },
+      { "id": "scout-squad-strat-1", "name": "Combate de Guerrilla", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un amigo en cobertura que está a más de 6\" de los enemigos para los que es visible, repite un dado de defensa." },
+      { "id": "scout-squad-strat-2", "name": "Emboscada", "kind": "strategy", "cpCost": 1, "description": "Si dispara o combate tras pasar de Oculto a En guardia (o no era visible al inicio de su activación), sus armas ganan Equilibrado; Incesante en su lugar si el objetivo ya se activó." },
       { "id": "scout-squad-strat-3", "name": "Entrenamiento Adaptable", "kind": "strategy", "cpCost": 1, "description": "Cambia la orden de hasta D3 amigos a más de 4\" de enemigos." },
       { "id": "scout-squad-strat-4", "name": "Reubicación Sigilosa", "kind": "strategy", "cpCost": 1, "description": "Hasta D3 amigos con orden Oculto a más de 4\" de enemigos hacen un Correr gratis. No en el punto de inflexión 1." },
       { "id": "scout-squad-fire-5", "name": "Entrenamiento Astartes", "kind": "firefight", "cpCost": 1, "description": "En su activación: dos Combatir, o dos Disparar (uno con escopeta Astartes, pistola bólter o bólter), o dos Disparar con bólter pesado, lanzamisiles o rifle de francotirador pagando 1 PA extra el segundo." },
       { "id": "scout-squad-fire-6", "name": "Fisiología en Bruto", "kind": "firefight", "cpCost": 1, "description": "Hasta su siguiente activación, +1\" de Mov e ignora los cambios de atributos por herida." },
-      { "id": "scout-squad-fire-7", "name": "Aspirante Envalentonado", "kind": "firefight", "cpCost": 1, "description": "Tras repeticiones en un Disparar o Combatir, convierte un éxito normal en crítico si es su primera acción así en el punto de inflexión o si el objetivo tiene más Heridas que él." },
+      { "id": "scout-squad-fire-7", "name": "Aspirante Envalentonado", "kind": "firefight", "cpCost": 1, "description": "Tras las repeticiones de un Disparar o Combatir, convierte un éxito normal en crítico si es el primer operativo amigo que Dispara o Combate en este punto de inflexión, o si el objetivo tiene más Heridas que él." },
       { "id": "scout-squad-fire-8", "name": "Posición Encubierta", "kind": "firefight", "cpCost": 1, "description": "Hasta su siguiente activación, con orden Oculto y en cobertura no puede ser objetivo salvo desde 2\" o menos." }
     ],
     "operatives": [
@@ -17719,7 +17717,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [],
+        "rules": [
+          { "name": "Bípode de arma pesada", "description": "Al disparar con un arma de su ficha, si no se ha movido en la activación o es un contraataque, esa arma gana Incesante; si ya la tenía, gana Implacable. Puede moverse después de disparar." }
+        ],
         "keywords": [
           "Escuadra de Exploradores",
           "Imperium",
@@ -18572,14 +18572,14 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
-      { "name": "Inserción por Descenso", "description": "Un tercio del equipo se despliega normal; cada tercio restante puede quedar 'arriba' como grupo con un marcador de Descenso en tu zona. En los gambitos de los puntos 1 y 2 el marcador se mueve hasta 4\". Al final del primer punto de inflexión debe quedar arriba menos de la mitad. Los grupos aterrizan en los puntos 2-3 junto a su marcador; los que sigan arriba al final del punto 2 quedan incapacitados." },
+      { "name": "Inserción por Descenso", "description": "Un tercio del equipo se despliega normal; cada tercio restante puede quedar entero arriba, con un marcador de Descenso en tu zona. Gambito en los puntos de inflexión 1 y 2: mueve tus marcadores hasta 4\". En Tiroteo, al activar a uno de arriba lo agotas o aterriza: a 3\" en horizontal de un marcador o totalmente en tu zona, fuera de alcance de control enemigo (salvo el Precursor), sin parte de la peana bajo terreno elevado y con la orden que quieras; cuenta como Reposicionar y queda oscurecido hasta el final de la siguiente activación o del punto de inflexión. Al final del primer punto de inflexión debe quedar arriba menos de la mitad. Al preparar en los puntos 2 y 3 retiras un marcador; los que sigan arriba al final del punto 2 quedan incapacitados." },
       { "name": "Graviparacaídas", "description": "Al saltar hacia abajo, ignoran la distancia vertical." }
     ],
     "ploys": [
       { "id": "tempestus-aquilons-strat-1", "name": "Ofensiva Súbita", "kind": "strategy", "cpCost": 1, "description": "Las armas propias ganan Equilibrado en las primeras activaciones del punto de inflexión, hasta la mitad (redondeo arriba) de los Aquilons en juego." },
       { "id": "tempestus-aquilons-strat-2", "name": "Mantener el Impulso", "kind": "strategy", "cpCost": 1, "description": "Las armas propias ganan Severo al disparar o combatir contra un enemigo preparado." },
       { "id": "tempestus-aquilons-strat-3", "name": "Ojo en lo Alto", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo: él y los demás enemigos a 3\" de él ganan una ficha Detectado hasta el final del punto de inflexión. Cuando uno de ellos dispara a un Aquilon tuyo, puedes repetir un dado de defensa; cuando combate o replica contra un Aquilon tuyo, uno de tus bloqueos anula dos éxitos." },
-      { "id": "tempestus-aquilons-strat-4", "name": "Descender y Asegurar", "kind": "strategy", "cpCost": 1, "description": "Elige un marcador: tus Aquilons que lo disputan cuentan +1 LPA para controlarlo y los que estén a 3\" ganan +1 Atq cuerpo a cuerpo (máx. 4); dura hasta el paso de Preparación del siguiente punto de inflexión." },
+      { "id": "tempestus-aquilons-strat-4", "name": "Descender y Asegurar", "kind": "strategy", "cpCost": 1, "description": "Elige un marcador: el LPA total de tus Aquilons que lo disputan cuenta 1 más para controlarlo, y los que estén a 3\" de él ganan +1 Atq cuerpo a cuerpo (máx. 4); dura hasta el paso de Preparación del siguiente punto de inflexión." },
       { "id": "tempestus-aquilons-fire-5", "name": "Descenso en Caliente", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataque con un Aquilon en territorio rival o que aterrizó/saltó desde elevado de 2\" o más en su activación, repite los dados que quieras si el objetivo está a 6\"." },
       { "id": "tempestus-aquilons-fire-6", "name": "Ajustar Coordenadas", "kind": "firefight", "cpCost": 1, "description": "Al aterrizar, colócalo a 5\" en horizontal de un marcador de Descenso; no puede hacer Correr, Disparar ni Combatir ese punto de inflexión." },
       { "id": "tempestus-aquilons-fire-7", "name": "Ejemplares Tempestus", "kind": "firefight", "cpCost": 1, "description": "En la activación de un Aquilon (no Servo-Sentry ni con LPA mayor que 2), Recoger marcador, Colocar marcador o una acción de misión cuesta 1 PA menos." },
@@ -18969,7 +18969,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "tempestus-aquilons-trooper-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Inserción Rápida", "description": "Gambito del primer punto de inflexión: cada Trooper totalmente en tu zona de despliegue puede recolocarse gratis acabando a 3\" de ella." },
+          { "name": "Inserción Rápida", "description": "Gambito del primer punto de inflexión: cada Trooper totalmente en tu zona de despliegue puede recolocarse gratis acabando totalmente a 3\" o menos de ella." },
           { "name": "Aterrizaje Veloz", "description": "Al aterrizar puede colocarse a 4\" en horizontal de un marcador de Descenso." }
         ],
         "keywords": ["Tempestus Aquilons", "Imperium", "Infantería de salto"]
@@ -18982,13 +18982,13 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       { "name": "Carga de Neutrones", "description": "Las armas de neutrones ganan Penetración 1 hasta fin del punto de inflexión cuando el operativo se mueve o usa Volar." },
-      { "name": "Comunión", "description": "En el paso de Preparación pierdes los puntos sobrantes y ganas 1D3 (+1 si tu Dron de Supervisión está en la killzone). Se gasta 1 punto para: disparar a un objetivo que no sea el enemigo más cercano a 8\" (para Área/Ráfaga solo el primero); acabar una Carga fuera del alcance de control del enemigo más cercano (no el Dron, errata jun-26); hacer Recoger marcador o acciones de misión (no Accionar escotilla ni Brecha); y repetir un dado de ataque al disparar (solo 1 punto). El Dron no está sujeto a Comunión." },
+      { "name": "Comunión", "description": "En el paso de Preparación de cada fase de Estrategia ganas 1D3 (+1 si tu Dron de Supervisión está en la killzone). Se gasta 1 punto para: disparar a un objetivo que no sea el enemigo más cercano a 8\" (sin contar a los que estén en alcance de control de otros Vespid) (para Área/Ráfaga solo el primero); acabar una Carga fuera del alcance de control del enemigo más cercano (no el Dron, errata jun-26); hacer Recoger marcador o acciones de misión (no Accionar escotilla ni Brecha); y repetir un dado de ataque al disparar (solo 1 punto). El Dron no está sujeto a Comunión." },
       { "name": "Volar", "description": "En acciones de movimiento se retira y se coloca dentro de su Mov en horizontal (3\" si es Correr), respetando muros y escotillas en interiores; no puede acabar en alcance de control enemigo salvo al Cargar." }
     ],
     "ploys": [
       { "id": "vespid-stingwings-strat-1", "name": "Exoesqueleto Endurecido", "kind": "strategy", "cpCost": 1, "description": "Al combatir o responder, el daño normal de 4 o más les inflige 1 menos (no al Dron)." },
-      { "id": "vespid-stingwings-strat-2", "name": "Agilidad Aérea", "kind": "strategy", "cpCost": 1, "description": "Si disparan a un propio que contraataca o que se movió/colocó, tira 1D6 por cada dado de daño normal: con 5+ ignóralo (una vez por secuencia)." },
-      { "id": "vespid-stingwings-strat-3", "name": "Depredadores Aéreos", "kind": "strategy", "cpCost": 1, "description": "Cuando un propio se mueve o usa Volar, sus armas ganan Equilibrado hasta el final de la activación." },
+      { "id": "vespid-stingwings-strat-2", "name": "Agilidad Aérea", "kind": "strategy", "cpCost": 1, "description": "Si un tirador dispara a un propio al contraatacar o interrumpir, o en una activación en la que se movió o fue colocado, tira 1D6 cuando un dado vaya a infligir daño normal: con 5+ ignóralo (máx. un dado por Disparar)." },
+      { "id": "vespid-stingwings-strat-3", "name": "Depredadores Aéreos", "kind": "strategy", "cpCost": 1, "description": "Cuando un propio se mueve o usa Volar en su activación, sus armas ganan Equilibrado hasta el final de la activación." },
       { "id": "vespid-stingwings-strat-4", "name": "Aguijón", "kind": "strategy", "cpCost": 1, "description": "Las garras ganan +1 a impactar, Letal 5+ y Choque." },
       { "id": "vespid-stingwings-fire-5", "name": "Ocelos", "kind": "firefight", "cpCost": 1, "description": "Al disparar tras usar Volar, cuenta como en elevado con 3\" más de altura (no cuenta para la distancia de Comunión)." },
       { "id": "vespid-stingwings-fire-6", "name": "Vuelo Raudo", "kind": "firefight", "cpCost": 1, "description": "En una Reposición mueve o colócate 1D3\" extra (Volar); no puede disparar ni combatir el resto del punto de inflexión." },
@@ -19032,7 +19032,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Yelmo de Comunión", "description": "Una vez por activación, gasta 1 punto de Comunión gratis." },
+          { "name": "Yelmo de Comunión", "description": "Una vez por activación, elige: gasta 1 punto de Comunión gratis, o gasta 1 punto y otro Vespid amigo a 3\" o menos hace de inmediato una acción de misión de 1 PA gratis (que sigue costando su punto de Comunión, sin poder ignorarlo con el Estimulante de Convergencia)." },
           { "name": "Comulgar", "description": "Al seleccionar el equipo eliges un ardid de estrategia Vespid; cuesta 0 PM mientras este operativo esté en la killzone y fuera de alcance de control enemigo." }
         ],
         "keywords": [

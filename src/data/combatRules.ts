@@ -136,7 +136,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-questkeeper"], role: "defend", text: minusOn(5) },
   { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-death-world-veteran"], role: "any", kind: "fight", text: IGNORE_FIGHT },
-  { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-penal-legionnaire"], role: "any", text: "Contra un enemigo herido, sus armas ganan Implacable." },
+  { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-penal-legionnaire"], role: "any", text: "Contra un enemigo que ha perdido heridas, sus armas ganan Implacable." },
   { factionId: "inquisitorial-agents", needs: "inquisitorial-hexorcist", role: "any", text: 'Un enemigo visible a 6" o menos de tu Hexorcista no puede repetir dados.' },
 
   { factionId: "kasrkin", role: "attack", kind: "shoot", text: "Si no se mueve, puede disparar 2 veces con pistola bólter o arma láser de alta potencia." },
@@ -148,7 +148,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "kommandos", onlyFor: ["kommandos-boss-nob"], role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
 
-  { factionId: "legion-of-the-damned", role: "attack", text: "Con Pyromortis 3 o más puede hacer 2 disparos (al menos uno con arma bólter) o 2 combates en esta activación." },
+  { factionId: "legion-of-the-damned", role: "attack", text: "Con Pyromortis 3 o más puede hacer 2 disparos (al menos uno con pistola bólter o bólter) o 2 combates en esta activación." },
   { factionId: "legion-of-the-damned", role: "any", text: "Con Pyromortis 4, sus armas suman 1 a ambos daños." },
   { factionId: "legion-of-the-damned", onlyFor: ["legion-of-the-damned-sergeant"], role: "defend", text: IGNORE_ONCE },
 
@@ -157,7 +157,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "nobz-mob", onlyFor: NOBS, role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "nobz-mob", onlyFor: NOBS, role: "attack", kind: "shoot", text: 'Con un Grot amigo visible a 3" o menos puede hacer 2 disparos en esta activación, al menos uno con un arma akribilladora.' },
-  { factionId: "nobz-mob", onlyFor: NOBS, role: "any", text: "Con orden En guardia puede gastar su ficha de Cabreo para ignorar 1D6 de daño o sumar 1D3 a un golpe en combate." },
+  { factionId: "nobz-mob", onlyFor: NOBS, role: "any", text: "Con orden En guardia puede gastar su ficha de Cabreo para ignorar 1D6 de daño (no el de Devastadora ni el daño crítico de un dado de ataque) o sumar 1D3 a un golpe en combate." },
   { factionId: "nobz-mob", onlyFor: ["nobz-mob-hacka-boss"], role: "defend", text: "El rival solo puede retener críticos con 6, aunque tenga Letal, Desgarrador o Severo." },
   { factionId: "nobz-mob", onlyFor: ["nobz-mob-klobber-boss"], role: "any", kind: "fight", text: LESS_FROM_THREE },
 
@@ -195,7 +195,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "raveners", role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "raveners", onlyFor: ["wrecker"], role: "defend", text: "Todo daño de 4 o más le hace 1 menos." },
-  { factionId: "raveners", onlyFor: ["ravener-warrior"], role: "any", text: "Contra un enemigo herido o que retrocedió en esta ronda, sus armas ganan Letal 5+." },
+  { factionId: "raveners", onlyFor: ["ravener-warrior"], role: "any", text: "Contra un enemigo que ha perdido heridas o que retrocedió en esta ronda, sus armas ganan Letal 5+." },
 
   { factionId: "sanctifiers", role: "defend", text: "Si le beneficia el Sermón, todo daño de 4 o más le hace 1 menos." },
   { factionId: "sanctifiers", onlyFor: ["miraculist"], role: "defend", text: "La primera vez que vaya a caer en la batalla queda con 1 herida y se descartan los dados que falten." },

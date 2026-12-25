@@ -55,7 +55,7 @@ const TEAM_REROLLS: Readonly<Record<string, Record<"attack" | "defense", TeamRer
   "phobos-strike-team": { attack: TWO, defense: ONE },
   "plague-marines": { attack: SAME, defense: null },
   ratlings: { attack: TWO, defense: null },
-  raveners: { attack: SAME_AND_ONE, defense: "any" },
+  raveners: { attack: SAME_AND_ONE, defense: SAME_AND_ONE },
   sanctifiers: { attack: "any", defense: SAME },
   "scout-squad": { attack: "any", defense: ONE },
   "spectre-squad": { attack: "any", defense: null },

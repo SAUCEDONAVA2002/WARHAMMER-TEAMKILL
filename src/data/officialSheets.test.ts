@@ -13,7 +13,7 @@ interface Sheet {
 }
 
 /** Entradas de la lista de reglas que no son reglas de facción de la ficha. */
-const NOT_RULES = ["Equipo de facción", "Datos sin confirmar"];
+const NOT_RULES = ["Equipo de facción"];
 
 /** Nombres copiados de las fichas oficiales (rama docs/reglas-oficiales, docs/reglas/equipos). */
 const SHEETS: Record<string, Sheet> = {
@@ -295,7 +295,7 @@ const SHEETS: Record<string, Sheet> = {
     firefight: ["Entrenamiento Astartes", "Fisiología en Bruto", "Aspirante Envalentonado", "Posición Encubierta"],
     operatives: {
       "sergeant": { "Astartes": null, "Guía y Experiencia": null },
-      "heavy-gunner": {},
+      "heavy-gunner": { "Bípode de arma pesada": null },
       "hunter": { "Lanzagarfios": null, "Asalto con Garfio": null },
       "sniper": { "Capa de Camuflaje": null, "Óptica": 1 },
       "tracker": { "Rastrear Enemigo": 1, "Escaneo Auspex": 1 },

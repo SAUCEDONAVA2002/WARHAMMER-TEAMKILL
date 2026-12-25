@@ -16236,44 +16236,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Seguridad, Infiltración",
     "factionRules": [
-      {
-        "name": "Francotiradores Abhumanos",
-        "description": "Los Ratlings disparan y se ocultan tras cobertura mediante su maniobra de Escabullirse tras disparar."
-      },
-      {
-        "name": "Escolta Ogryn / Bullgryn",
-        "description": "Cuentan con guardaespaldas Ogryn y Bullgryn de alta resistencia para proteger la retaguardia."
-      }
+      { "name": "Escabullirse", "description": "Tras cada activación enemiga, un Ratling propio (no Bullgryn, Ogryn ni Sneak) puede hacer un Correr gratis; no puede acabar a 3\" de un enemigo salvo que no sea visible para ninguno. Una vez por operativo y punto de inflexión, y no tras la última activación." },
+      { "name": "Brecha (Tomb World)", "description": "En Killzone: Tomb World, sus reglas que restringen acciones permiten Brecha además de Accionar escotilla." }
     ],
     "ploys": [
-      {
-        "id": "ratlings-strat-1",
-        "name": "Tiro certero y retirada",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tras realizar una acción de Disparar, los Ratlings ejecutan una acción gratuita de Correr de 2\"."
-      },
-      {
-        "id": "ratlings-strat-2",
-        "name": "Suministros ocultos",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus francotiradores ganan Letal 5+ en el primer disparo realizado desde cobertura."
-      },
-      {
-        "id": "ratlings-fire-3",
-        "name": "¡Cuidado, pequeñín!",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Un Bullgryn o Ogryn a 3\" intercepta una carga dirigida contra un Ratling cercano."
-      },
-      {
-        "id": "ratlings-fire-4",
-        "name": "Ojo de águila",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Ignora el estado Oscurecido del objetivo al disparar con un rifle de francotirador Ratling."
-      }
+      { "id": "ratlings-strat-1", "name": "Escurridizo", "kind": "strategy", "cpCost": 1, "description": "Un Ratling (no Ogryn/Bullgryn) con orden Oculto y en cobertura no puede ser elegido como objetivo salvo por enemigos a 2\"." },
+      { "id": "ratlings-strat-2", "name": "Asalto de Primera Línea", "kind": "strategy", "cpCost": 1, "description": "Bullgryn y Ogryn ganan Equilibrado al disparar, combatir o responder si están en territorio rival o a 3\" de un objetivo." },
+      { "id": "ratlings-strat-3", "name": "Posiciones de Tirador", "kind": "strategy", "cpCost": 1, "description": "Un Ratling a más de 6\" de enemigos y a 1\" de terreno Pesado gana Silenciosa en el perfil estático de su rifle." },
+      { "id": "ratlings-strat-4", "name": "Tiradores de Élite", "kind": "strategy", "cpCost": 1, "description": "Los rifles ganan Equilibrado contra objetivos a más de 6\" si el operativo no ha cargado, retrocedido ni se ha recolocado en la activación." },
+      { "id": "ratlings-fire-5", "name": "Ladronzuelo", "kind": "firefight", "cpCost": 1, "description": "En la activación de un Ratling (no Ogryn/Bullgryn), le basta disputar un marcador para recogerlo o hacer acciones de misión, aunque haya enemigos en su alcance de control." },
+      { "id": "ratlings-fire-6", "name": "Disparar y Esconderse", "kind": "firefight", "cpCost": 1, "description": "Tras disparar con un rifle con orden En guardia, si está a más de 3\" de enemigos o no es visible para todos, pasa a orden Oculto. Uso alternativo: al disparar desde terreno elevado, ignora para la visibilidad los parapetos de menos de 2\" dentro de su alcance de control." },
+      { "id": "ratlings-fire-7", "name": "Instinto de Supervivencia", "kind": "firefight", "cpCost": 1, "description": "Al defenderse un Ratling (no Ogryn/Bullgryn), un éxito normal puede bloquear un crítico y un crítico puede bloquear cualquier éxito." },
+      { "id": "ratlings-fire-8", "name": "Tiro Preciso", "kind": "firefight", "cpCost": 1, "description": "Al disparar con rifle, los Ratlings propios en alcance de control del objetivo no impiden elegirlo." }
     ],
     "operatives": [
       {
@@ -16333,10 +16307,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Suministros de contrabando",
-            "description": "Coordina el despliegue de la escuadra y redistribuye munición especial y artilugios entre los Ratlings."
-          }
+          { "name": "Contactos del Munitorum", "description": "Puedes elegir una opción de equipo adicional." },
+          { "name": "Designar Objetivo", "description": "Gambito estratégico: elige un enemigo visible; hasta fin del punto de inflexión, los rifles Ratling que le disparen ganan Letal 5+." }
         ],
         "keywords": [
           "Ratlings",
@@ -16368,10 +16340,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Olfato de caza",
-            "description": "Detecta operativos ocultos a corto alcance y protege a los francotiradores trabando amenazas en combate."
-          }
+          { "name": "Alerta Temprana", "description": "Una vez por punto de inflexión, cuando un enemigo se mueve o se despliega, interrumpe: Ratlings propios (no Ogryn/Bullgryn) cerca de ambos pueden hacer Correr o Retroceder gratis de hasta 3\", sin acabar a 2\" de enemigos salvo ocultos a todos." },
+          { "name": "Bestia", "description": "Solo puede Cargar, Correr, Retroceder, Combatir y Reposicionar, y solo con armas de su ficha." }
         ],
         "keywords": [
           "Ratlings",
@@ -16443,10 +16413,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Marcadores de cable trampa",
-            "description": "Despliega marcadores de cable trampa explosivos que detonan cuando un enemigo cruza el paso."
-          }
+          { "name": "Cable Trampa", "description": "Antes de la batalla coloca hasta 2 marcadores en tu territorio (a más de 2\" de marcadores, accesos y terreno accesible). Cuando un enemigo entra en su alcance de control, se retira, el enemigo pierde 1 LPA hasta el final de su próxima activación y su acción termina." },
+          { "name": "Mina", "description": "Las minas del equipo universal hacen 2D3+3 y los Ratlings propios (no Ogryn/Bullgryn) las ignoran." }
         ],
         "keywords": [
           "Ratlings",
@@ -16512,10 +16480,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Escudo losa y proteccion",
-            "description": "Su escudo losa mejora su salvación a 3+ y bloquea ataques enemigos mientras protege la linea frontal."
-          }
+          { "name": "Escudo", "description": "Con escudo losa su Salv es 3+; con escudo bruto cada bloqueo en combate puede anular dos éxitos." },
+          { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno Ligero como cobertura (sí conserva salvaciones por cobertura)." },
+          { "name": "Lento de Entendederas", "description": "Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Accionar escotilla)." }
         ],
         "keywords": [
           "Ratlings",
@@ -16560,10 +16527,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Avalancha abhumana",
-            "description": "Causa daño mortal al cargar y absorbe fuego pesado gracias a su enorme reserva de heridas."
-          }
+          { "name": "Carga a la Bayoneta", "description": "Tras mover en una Carga, inflige 1D3+1 a un enemigo en su alcance de control." },
+          { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno Ligero como cobertura (sí conserva salvaciones por cobertura)." },
+          { "name": "Lento de Entendederas", "description": "Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Accionar escotilla)." }
         ],
         "keywords": [
           "Ratlings",
@@ -16587,9 +16553,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-big-shot-w2", "name": "Rifle rompetanques (estático)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 4, "dmgCrit": 2, "rules": ["Devastadora 4", "Pesada", "Penetración 1", "Severo"] },
           { "id": "ratlings-big-shot-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
-        "rules": [
-          { "name": "Mina", "description": "Las minas de tu equipo universal hacen 2D3+3 de daño y tus Ratlings (no el Ogryn ni el Bullgryn) las ignoran." }
-        ],
+        "rules": [],
         "keywords": ["Ratlings", "Imperium", "Tirador antiblindaje"]
       },
       {
@@ -16608,8 +16572,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-hardbit-w2", "name": "Cuchillo de combate", "kind": "melee", "atk": 3, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado"] }
         ],
         "rules": [
-          { "name": "Cazador", "description": "Puede Cargar con orden Oculto. Si lo hace, su cuchillo suma 1 a sus Ataques y gana Brutal en esa activación." },
-          { "name": "Al acecho", "description": "Cuando replica con terreno ligero o pesado en su zona de control, resuelve primero su primer dado." }
+          { "name": "Cazador", "description": "Puede Cargar con orden Oculto; si lo hace, su cuchillo gana +1 Atq y Brutal esa activación." },
+          { "name": "Al Acecho", "description": "Al responder con terreno Ligero o Pesado en su alcance de control, resuelve primero su primer dado." }
         ],
         "keywords": ["Ratlings", "Imperium", "Luchador de emboscada"]
       },
@@ -16630,8 +16594,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-raider-w3", "name": "Daga", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Tirachinas", "description": "1 PA. Elige un punto de terreno visible a 6″ o menos y colócalo a 6″ o menos en horizontal de ese punto, a un máximo de 5″ de altura y fuera de la zona de control de enemigos. Cuenta como Reposicionar; no puede hacerla si cargó, retrocedió o disparó." },
-          { "name": "Garfio", "description": "Al trepar, la distancia vertical cuenta como 2″." }
+          { "name": "Tirachinas", "description": "Elige un punto de terreno visible a 6\"; se coloca a 6\" en horizontal de ese punto (altura máx. 5\"), fuera de alcance de control enemigo. Cuenta como Reposición; no si cargó, retrocedió o disparó." },
+          { "name": "Garfio", "description": "Al trepar, la distancia vertical cuenta como 2\"." }
         ],
         "keywords": ["Ratlings", "Imperium", "Escalador con garfio"]
       },
@@ -16652,8 +16616,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-sneak-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Óptica", "description": "Hasta su próxima activación, los enemigos no pueden estar oscurecidos para él y el perfil estático de su rifle gana Letal 5+. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 },
-          { "name": "Evadir", "description": "Una vez por punto de inflexión, tras una acción enemiga, puede interrumpir para Correr gratis. Sustituye a Escabullirse." }
+          { "name": "Óptica", "description": "Hasta su próxima activación, los enemigos no pueden estar oscurecidos ante él y su perfil estático gana Letal 5+. No en alcance de control enemigo.", "apCost": 1 },
+          { "name": "Evadir", "description": "Una vez por punto de inflexión, tras una acción enemiga, interrumpe para hacer un Correr gratis (sustituye a Escabullirse)." }
         ],
         "keywords": ["Ratlings", "Imperium", "Infiltrador silencioso"]
       },
@@ -16693,7 +16657,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-spotter-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Avistar", "description": "Elige un enemigo visible. Una vez por punto de inflexión, cuando un Ratling a 3″ o menos del Observador le dispare, el arma gana Buscar ligera y ese enemigo no puede estar oscurecido.", "apCost": 1 }
+          { "name": "Avistar", "description": "APOYO: elige un enemigo visible; una vez por punto de inflexión, cuando un Ratling a 3\" del Observador le dispare, gana Buscar ligera y el enemigo no puede estar oscurecido.", "apCost": 1 }
         ],
         "keywords": ["Ratlings", "Imperium", "Señalador de blancos"]
       },
@@ -16714,8 +16678,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-stashmaster-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Ligero de manos", "description": "Una vez por activación, recoger o colocar un marcador, o una acción de misión, le cuesta 1 PA menos." },
-          { "name": "Bien surtido", "description": "Si eliges el Alijo de munición como equipo, colocas uno adicional." }
+          { "name": "Ligero de Manos", "description": "Una vez por activación, un Recoger marcador, Colocar marcador o acción de misión cuesta 1 PA menos." },
+          { "name": "Bien Surtido", "description": "Si eliges Ammo Cache, colocas uno adicional." }
         ],
         "keywords": ["Ratlings", "Imperium", "Guardián del botín"]
       },
@@ -16736,7 +16700,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-vox-thief-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "Interceptar comunicaciones", "description": "Otro Ratling visible y a 6″ o menos suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+          { "name": "Interceptar Comunicaciones", "description": "APOYO: otro Ratling visible a 6\" gana +1 LPA hasta el final de su próxima activación. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Ratlings", "Imperium", "Escucha de comunicaciones"]
       }
@@ -16747,44 +16711,20 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 5,
     "archetypesEs": "Infiltración, Buscar y Destruir",
     "factionRules": [
-      {
-        "name": "Red de Túneles",
-        "description": "Emergen desde marcadores de túnel subterráneos para emboscar por sorpresa y reaparecer en otros sectores."
-      },
-      {
-        "name": "Sinapsis depredadora",
-        "description": "El Ravener Prime coordina emboscadas múltiples y mantiene la ferocidad de la prole."
-      }
+      { "name": "Túnel", "description": "Al final del despliegue colocas el marcador de túnel 0 en tu zona de despliegue; como gambito en los puntos de inflexión 1-4 añades el siguiente (hasta el 4) a 5\" del anterior. El área entre marcadores consecutivos es tu TÚNEL. En killzones de interiores se mide a través de muros." },
+      { "name": "Excavar", "description": "Los dos primeros operativos se despliegan normal; el resto puede empezar bajo tierra. Bajo tierra pueden activarse y contraatacar pero solo hacer la acción Excavar; si siguen bajo tierra al final, quedan incapacitados. Acción Excavar (1 PA): si está bajo tierra, sale en tu TÚNEL (puede quedar en alcance de control enemigo) con -2\" de Mov esa activación; si está en el túnel, se mete bajo tierra. No llevando marcador." },
+      { "name": "Instinto Depredador", "description": "Pueden hacer dos Combatir por activación; contraatacan con cualquier orden y pueden cambiar de orden en vez de actuar; si el contraataque no incluye acción de misión, Excavar gratis." },
+      { "name": "Dominar (cambio ago-26)", "description": "Para cumplir la operación táctica Dominate, deben salir del túnel." }
     ],
     "ploys": [
-      {
-        "id": "raveners-strat-1",
-        "name": "Excavación veloz",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Coloca un nuevo marcador de túnel hasta a 6\" de un Ravener al iniciar la fase de estrategia."
-      },
-      {
-        "id": "raveners-strat-2",
-        "name": "Frenesí subterráneo",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los Raveners que emergen de un túnel ganan Equilibrado y +1 ataque al cargar."
-      },
-      {
-        "id": "raveners-fire-3",
-        "name": "Emboscada sísmica",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Interrumpe el movimiento enemigo haciendo emerger un Ravener desde un túnel a 3\"."
-      },
-      {
-        "id": "raveners-fire-4",
-        "name": "Repliegue bajo tierra",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Retira un Ravener herido hacia la red de túneles tras combatir para curar 1D3 heridas."
-      }
+      { "id": "raveners-strat-1", "name": "Muerte desde Abajo", "kind": "strategy", "cpCost": 1, "description": "Al combatir, armas cuerpo a cuerpo con Equilibrado si excavó esta activación y con Incesante si está en tu túnel." },
+      { "id": "raveners-strat-2", "name": "Acechadores del Túnel", "kind": "strategy", "cpCost": 1, "description": "Los Raveners en tu túnel cuentan con cobertura salvo a 2\" del operativo activo." },
+      { "id": "raveners-strat-3", "name": "Emergencia Fulgurante", "kind": "strategy", "cpCost": 1, "description": "Al recibir disparos, repite un dado de defensa si excavó este punto de inflexión, o los que quieras si está en tu túnel." },
+      { "id": "raveners-strat-4", "name": "Desaparecer Retorciéndose", "kind": "strategy", "cpCost": 1, "description": "Un Ravener en la killzone hace Excavar gratis; si está a 2\" del túnel puede antes hacer Retroceder o Reposicionar gratis." },
+      { "id": "raveners-fire-5", "name": "Evasión Reptante", "kind": "firefight", "cpCost": 1, "description": "En su activación o contraataque, Retroceder le cuesta 1 PA menos y puede Cargar estando en alcance de control enemigo." },
+      { "id": "raveners-fire-6", "name": "Frenesí de Muerte", "kind": "firefight", "cpCost": 1, "description": "Al caer un Ravener, cada enemigo en su alcance de control sufre 1D3 (2D3 si es un Escupeveneno con Hinchar Saco Dorsal activo)." },
+      { "id": "raveners-fire-7", "name": "Horror Subterráneo", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo combate contra un Ravener en tu túnel, tú resuelves el primer dado." },
+      { "id": "raveners-fire-8", "name": "Golpe Excavador", "kind": "firefight", "cpCost": 1, "description": "Al hacer Excavar, cada enemigo en su alcance de control sufre 1D3+1. No en fase de estrategia ni junto a Embestida Tóxica." }
     ],
     "operatives": [
       {
@@ -16827,10 +16767,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Depredador sinaptico",
-            "description": "Dirige los túneles de la prole y coordina emboscadas subterráneas desde los marcadores de túnel."
-          }
+          { "name": "Cresta Neurodepredadora", "description": "Enemigos a 3\" cuentan 1 LPA menos para controlar marcadores, pagan 1 PA más por Recoger marcador y acciones de misión, y su jugador no puede repetir sus dados." },
+          { "name": "Enlace Sináptico", "description": "Gambito estratégico: tira 1D6 contra el número del punto de inflexión; el doble o más: +1 PM; igual: nada; menos: sufre daño igual al resultado." }
         ],
         "keywords": [
           "Mantifex",
@@ -16877,10 +16815,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Emboscada subterránea",
-            "description": "Puede interrumpir activaciones enemigas emergiendo desde túneles cercanos cuando un rival se aproxima."
-          }
+          { "name": "Emboscada Subterránea", "description": "Una vez por punto de inflexión, cuando un enemigo acaba un movimiento de más de 2\" a 2\" de tu túnel, si está bajo tierra y preparado (o sin contraatacar) interrumpe: se activa o contraataca y debe disparar o combatir primero a ese enemigo." },
+          { "name": "Cazador Hipersensorial", "description": "Puede Cargar con orden Oculto si excavó en la misma activación o contraataque." }
         ],
         "keywords": [
           "Mantifex",
@@ -16953,10 +16889,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Glándulas ácidas",
-            "description": "Sus disparos corrosivos atraviesan cobertura e intoxican a multiples enemigos cercanos al impacto."
-          }
+          { "name": "Hinchar Saco Dorsal", "description": "Hasta que dispare la descarga venenosa, repita la acción o haga Excavar, sus perfiles de descarga venenosa ganan +1 Atq y Letal 5+ y pierden Alcance 8\"." }
         ],
         "keywords": [
           "Mantifex",
@@ -17004,10 +16937,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Caparazon reforzado",
-            "description": "Reduce el daño entrante y aplasta objetivos en cuerpo a cuerpo con sus pinzas trituradoras."
-          }
+          { "name": "Aplastar", "description": "Regla de arma: al golpear, tirada enfrentada (+1 si el objetivo tiene 9 heridas o menos); si ganas, daño extra igual a la diferencia (máx. 3)." },
+          { "name": "Caparazón Reforzado", "description": "El daño normal y crítico de 4 o más le inflige 1 menos." }
         ],
         "keywords": [
           "Mantifex",
@@ -17052,10 +16983,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Excavador veloz",
-            "description": "Puede entrar y salir de la red de túneles subterraneos para flanquear rápidamente cualquier sector."
-          }
+          { "name": "Conducta Instintiva", "description": "Contra un operativo herido o que hizo Retroceder este punto de inflexión, sus armas ganan Letal 5+." }
         ],
         "keywords": [
           "Mantifex",
@@ -17080,8 +17008,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "raveners-felltalon-w3", "name": "Guadañas tóxicas", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Letal 5+", "Choque", "Veneno*"] }
         ],
         "rules": [
-          { "name": "Veneno", "description": "Si un crítico de un arma con Veneno* inflige daño, el blanco recibe una ficha de Veneno si no tenía. Al activarse con ella sufre 1D3 de daño." },
-          { "name": "Embestida tóxica", "description": "Un enemigo a 2″ o menos (o en tu túnel, si este agente está bajo tierra) sufre 1D3+2 de daño y gana una ficha de Veneno. Puede hacerla bajo tierra.", "apCost": 1 }
+          { "name": "Veneno", "description": "Regla de arma: si un crítico causa daño, el objetivo recibe una ficha de Veneno (si no tiene); al activarse sufre 1D3." },
+          { "name": "Embestida Tóxica", "description": "Elige un enemigo a 2\" (o en tu túnel si está bajo tierra): sufre 1D3+2 y gana ficha de Veneno. Usable bajo tierra.", "apCost": 1 }
         ],
         "keywords": ["Mantifex", "Xenos", "Depredador venenoso"]
       }
@@ -17092,44 +17020,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Seguridad, Buscar y Destruir",
     "factionRules": [
-      {
-        "name": "Fervor Purificador",
-        "description": "El Confesor emite sermones que otorgan repeticiones cuerpo a cuerpo e inmunidad al miedo."
-      },
-      {
-        "name": "Llamas consagradas",
-        "description": "Sus lanzallamas y reliquias incendian objetivos aplicando marcadores de combustión continua."
-      }
+      { "name": "Llamarada", "description": "Cuando un arma con Llamarada inflige daño con críticos, el objetivo recibe una ficha de Llamarada. Al activarse sufre 1D3 y su controlador elige: tirar 3+ para quitar la ficha o restar 1 LPA esa activación." },
+      { "name": "Sermón del Ministorum", "description": "Gambito: un Sanctifier pasa a ser ORADOR (obligatorio el Confesor si vive). Los Sanctifiers a 3\" de un Orador (6\" si es el Confesor) se benefician del Sermón: el daño normal y crítico de 4 o más les inflige 1 menos." }
     ],
     "ploys": [
-      {
-        "id": "sanctifiers-strat-1",
-        "name": "Sermón de purificación",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los Santificadores a 6\" del Confesor ganan Equilibrado al combatir contra herejes o xenos."
-      },
-      {
-        "id": "sanctifiers-strat-2",
-        "name": "Fuego bendito",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Todas las armas incendiarias del comando aumentan su daño normal en +1 este turno."
-      },
-      {
-        "id": "sanctifiers-fire-3",
-        "name": "Milagro ardiente",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "La Milagrista inflige 1D3 heridas mortales en área cuando un enemigo termina en cobertura."
-      },
-      {
-        "id": "sanctifiers-fire-4",
-        "name": "Mártir de la Fe",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Un Santificador incapacitado realiza un ataque gratuito con su arma de combate antes de caer."
-      }
+      { "id": "sanctifiers-strat-1", "name": "El Emperador Protege", "kind": "strategy", "cpCost": 1, "description": "Al disparar a un Sanctifier que se beneficia del Sermón, puede repetir los dados de defensa con un resultado elegido." },
+      { "id": "sanctifiers-strat-2", "name": "Reyerta Ferviente", "kind": "strategy", "cpCost": 1, "description": "Los que se benefician del Sermón tienen Incesante cuerpo a cuerpo; si se activan dentro del alcance de un Orador, mantienen el beneficio toda la activación." },
+      { "id": "sanctifiers-strat-3", "name": "Persecución Celosa", "kind": "strategy", "cpCost": 1, "description": "Los que se benefician del Sermón y combaten tras cargar ganan Letal 5+ cuerpo a cuerpo." },
+      { "id": "sanctifiers-strat-4", "name": "Reunir al Rebaño", "kind": "strategy", "cpCost": 1, "description": "Los que se benefician del Sermón (no Orador) hacen Correr o Retroceder gratis de hasta 3\" acabando más cerca y visibles de un Orador. No en el primer punto de inflexión." },
+      { "id": "sanctifiers-fire-5", "name": "Rosarius", "kind": "firefight", "cpCost": 1, "description": "Cuando un ataque inflige daño normal a un Sanctifier, ignora ese daño." },
+      { "id": "sanctifiers-fire-6", "name": "Erradicación Ardiente", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataque contra un enemigo dentro del alcance de un Orador, repite los dados que quieras." },
+      { "id": "sanctifiers-fire-7", "name": "Redimido por el Fuego", "kind": "firefight", "cpCost": 1, "description": "Cuando cae un Sanctifier con arma con Llamarada, los enemigos a 2\" reciben ficha de Llamarada." },
+      { "id": "sanctifiers-fire-8", "name": "Devoción Inquebrantable", "kind": "firefight", "cpCost": 1, "description": "Cuando atacan a un Orador o Milagrista, otro Sanctifier a 3\" (no Confesor, Milagrista ni Orador) pasa a ser el objetivo; solo tiene cobertura/oscurecimiento si el original lo tenía." }
     ],
     "operatives": [
       {
@@ -17159,10 +17061,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Sermón del Ministorum",
-            "description": "Emite un aura de fervor que permite a los Santificadores cercanos repetir ataques en combate cuerpo a cuerpo."
-          }
+          { "name": "Declamación Imperiosa", "description": "Una vez por batalla, cuando un enemigo visible a 6\" va a hacer una acción, tira 1D6: si supera su LPA la acción no se hace (no recupera PA; un contraataque termina)." },
+          { "name": "Encabezar la Procesión", "description": "Desde el segundo punto de inflexión, siendo Orador y al Cargar, Retroceder o Reposicionar, puede mover antes a otros Sanctifiers con Sermón hasta 3\", acabando con beneficio del Sermón." }
         ],
         "keywords": [
           "Santificadores",
@@ -17196,10 +17096,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vuelo protector",
-            "description": "Vuela ignorando terreno y estimula la devocion de aliados cercanos para otorgar bonificaciones de activación."
-          }
+          { "name": "Querubín", "description": "Cuenta 1 LPA menos para controlar marcadores; con orden Oculto y cobertura no puede ser objetivo salvo a 2\"; solo usa armas de su ficha y la acción Incentivar." },
+          { "name": "Volar", "description": "Al Cargar, Retroceder o Reposicionar puede retirarse y colocarse dentro de su Mov en horizontal." },
+          { "name": "Incentivar", "description": "APOYO: un Sanctifier a 2\" (no Confesor, Asesina del Culto de la Muerte, Milagrista ni Orador) gana +1 LPA hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Santificadores",
@@ -17244,10 +17143,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Postura de hojas",
-            "description": "Bloquea automaticamente un golpe enemigo al inicio del combate gracias a su maestría con dos espadas."
-          }
+          { "name": "Postura de Hojas", "description": "Al combatir o responder, puede resolver antes un éxito, que debe usarse para bloquear." },
+          { "name": "Asesina Entrenada", "description": "Cambia su orden. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Santificadores",
@@ -17282,10 +17179,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Cráneo anulador",
-            "description": "Impide que enemigos a 4 pulgadas aumenten su LPA y protege a los aliados cercanos de penalizaciones por herida."
-          }
+          { "name": "Disciplinario de la Schola Progenium", "description": "Los Sanctifiers a 6\" ignoran los cambios de atributos por estar heridos." },
+          { "name": "Cráneo Nulo", "description": "Los enemigos a 4\" no pueden tener mejoras de LPA (se les quitan); uno que entre a 4\" con su último PA puede superar su límite." }
         ],
         "keywords": [
           "Santificadores",
@@ -17363,10 +17258,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Milagro viviente",
-            "description": "Desata llamas sagradas que aplican marcadores de combustion continua sobre enemigos alcanzados."
-          }
+          { "name": "Envuelta en Llamas", "description": "Regla de arma: puede disparar estando en alcance de control enemigo; ella misma es el objetivo principal (no se ve afectada) y solo se atacan objetivos secundarios." },
+          { "name": "Milagro", "description": "La primera vez que va a quedar incapacitada en la batalla, queda con 1 herida y no puede caer en esa acción; se descartan los dados restantes y puede hacer Correr o Retroceder (máx. 3\") gratis." }
         ],
         "keywords": [
           "Santificadores",
@@ -17491,10 +17384,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Reliquia sagrada y brasero",
-            "description": "Porta una reliquia sagrada o brasero de fuego bendito para purgar posiciones con llamas consagradas."
-          }
+          { "name": "Reliquia Sagrada", "description": "Si lleva reliquia, siempre se beneficia del Sermón." },
+          { "name": "Difundir la Palabra del Dios-Emperador", "description": "Sus armas ganan Severo mientras esté a más de 6\" de otros operativos propios." }
         ],
         "keywords": [
           "Santificadores",
@@ -17543,10 +17434,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Caza de herejes",
-            "description": "Combina descargas incendiarias a quemarropa con tajos devastadores de su sierra pesada a dos manos."
-          }
+          { "name": "Castigo Despiadado", "description": "Tras su primer Combatir de la activación, si ninguno cae, hace otro Combatir gratis contra el mismo enemigo." },
+          { "name": "Retribución Fanática", "description": "Si cae durante un Combatir, golpea con un éxito sin resolver antes de ser retirado." }
         ],
         "keywords": [
           "Santificadores",
@@ -17578,10 +17467,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Botiquin de salvación",
-            "description": "Atiende a los operativos Santificadores heridos dentro de su alcance de control restaurando heridas vitales."
-          }
+          { "name": "Campo de Conversión", "description": "Si un operativo a más de 6\" dispara a un Sanctifier a 6\" de este, el Sanctifier mejora su Salv en 1." },
+          { "name": "Botiquín", "description": "Un Sanctifier en su alcance de control recupera hasta 2D3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Santificadores",
@@ -17606,7 +17493,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "sanctifiers-conflagrator-w3", "name": "Culatas", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Soporte de santificación", "description": "Puede lanzar orbes de santificación sin gastar el uso por punto de inflexión." }
+          { "name": "Torrente Gemelo", "description": "Regla de arma: elige hasta dos objetivos válidos distintos fuera del alcance de control de operativos propios y dispara a cada uno por separado." },
+          { "name": "Soporte de Santificación", "description": "Puede lanzar orbes de santificación sin gastar el uso por punto de inflexión." }
         ],
         "keywords": ["Santificadores", "Imperium", "Portador de llamas gemelas"]
       },
@@ -17626,7 +17514,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "sanctifiers-preacher-w2", "name": "Espada sierra", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
         ],
         "rules": [
-          { "name": "Defender la fe", "description": "Mientras controla un objetivo, se beneficia del Sermón." }
+          { "name": "Defender la Fe", "description": "Mientras controla un objetivo, se beneficia del Sermón." }
         ],
         "keywords": ["Santificadores", "Imperium", "Fiel del Ministorum"]
       },
@@ -17646,8 +17534,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "sanctifiers-reliquant-w2", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Icono del culto", "description": "Al decidir quién controla un marcador a 4″ o menos de él, el LPA total de tus Santificadores cuenta 1 más si al menos uno lo disputa." },
-          { "name": "Devoción al culto imperial", "description": "Una vez por punto de inflexión, cuando cae un Santificador preparado, visible y a 6″ o menos, puede hacer una acción gratis (no Combatir) antes de retirarse." }
+          { "name": "Icono del Culto", "description": "En marcadores a 4\", el LPA total de los Sanctifiers que lo disputan cuenta +1 si al menos uno lo disputa." },
+          { "name": "Devoción al Culto Imperial", "description": "Una vez por punto de inflexión, cuando cae un Sanctifier preparado visible a 6\", puede hacer una acción gratis (no Combatir) antes de retirarse." }
         ],
         "keywords": ["Santificadores", "Imperium", "Portador de reliquias"]
       }
@@ -17658,44 +17546,17 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 9,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      {
-        "name": "Despliegue Avanzado",
-        "description": "Los Exploradores Astartes colocan trampas, mirillas y líneas de tiro antes del primer turno."
-      },
-      {
-        "name": "Entrenamiento de Capítulo",
-        "description": "Pueden cambiar su orden al activarse y beneficiarse de cobertura adicional en terreno ligero."
-      }
+      { "name": "Exploración Avanzada", "description": "Al final de Desplegar Operativos eliges hasta seis opciones (máx. usos entre paréntesis): Redespliegue (1) recoloca un tercio del equipo; Reposicionar (2) Reposicionar gratis desde tu zona terminando a 3\" o menos de ella; Alarma de cable (2) marcador a más de 6\" de la zona rival que da Buscar contra enemigos a 2\" en punto de inflexión 1-2; Trampa explosiva (1) marcador que hace 2D3 y termina la acción del primer enemigo que entre en su alcance de control; Maniobra táctica (1) gambito dos veces por batalla, +1 LPA a un amigo; Distracción (1) una vez por batalla, -1 LPA a un enemigo a 6\" de un borde; Trazar plan (1) +1 PM; Designar objetivo (1) ficha de objetivo que permite repetir un dado de ataque; Espiar (1) solo Approved Ops, el rival revela su operación táctica." }
     ],
     "ploys": [
-      {
-        "id": "scout-squad-strat-1",
-        "name": "Reconocimiento previo",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Reposiciona gratis hasta dos Exploradores antes de tirar la iniciativa del primer turno."
-      },
-      {
-        "id": "scout-squad-strat-2",
-        "name": "Emboscada de flanco",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los Exploradores con orden de Ocultarse ganan Letal 5+ en su primer disparo."
-      },
-      {
-        "id": "scout-squad-fire-3",
-        "name": "Trampa de cordón",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Detona una trampa colocada por el Rastreador cuando un enemigo cruce a 2\"."
-      },
-      {
-        "id": "scout-squad-fire-4",
-        "name": "Disciplina de Neófito",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Realiza una acción gratuita de Correr tras completar una acción de misión."
-      }
+      { "id": "scout-squad-strat-1", "name": "Combate de Guerrilla", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un amigo en cobertura que está a más de 6\" de enemigos, repite un dado de defensa." },
+      { "id": "scout-squad-strat-2", "name": "Emboscada", "kind": "strategy", "cpCost": 1, "description": "Si dispara o combate tras pasar de Oculto a En guardia (o no era visible al inicio de su activación), sus armas ganan Equilibrado; Incesante si el objetivo ya se activó." },
+      { "id": "scout-squad-strat-3", "name": "Entrenamiento Adaptable", "kind": "strategy", "cpCost": 1, "description": "Cambia la orden de hasta D3 amigos a más de 4\" de enemigos." },
+      { "id": "scout-squad-strat-4", "name": "Reubicación Sigilosa", "kind": "strategy", "cpCost": 1, "description": "Hasta D3 amigos con orden Oculto a más de 4\" de enemigos hacen un Correr gratis. No en el punto de inflexión 1." },
+      { "id": "scout-squad-fire-5", "name": "Entrenamiento Astartes", "kind": "firefight", "cpCost": 1, "description": "En su activación: dos Combatir, o dos Disparar (uno con escopeta Astartes, pistola bólter o bólter), o dos Disparar con bólter pesado, lanzamisiles o rifle de francotirador pagando 1 PA extra el segundo." },
+      { "id": "scout-squad-fire-6", "name": "Fisiología en Bruto", "kind": "firefight", "cpCost": 1, "description": "Hasta su siguiente activación, +1\" de Mov e ignora los cambios de atributos por herida." },
+      { "id": "scout-squad-fire-7", "name": "Aspirante Envalentonado", "kind": "firefight", "cpCost": 1, "description": "Tras repeticiones en un Disparar o Combatir, convierte un éxito normal en crítico si es su primera acción así en el punto de inflexión o si el objetivo tiene más Heridas que él." },
+      { "id": "scout-squad-fire-8", "name": "Posición Encubierta", "kind": "firefight", "cpCost": 1, "description": "Hasta su siguiente activación, con orden Oculto y en cobertura no puede ser objetivo salvo desde 2\" o menos." }
     ],
     "operatives": [
       {
@@ -17766,10 +17627,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mando de reconocimiento",
-            "description": "Una vez por batalla puede usar un ardid estratégico de Escuadrón Scout por 0 PM y emitir órdenes de despliegue avanzado."
-          }
+          { "name": "Astartes", "description": "Puede hacer dos Disparar (uno con escopeta Astartes, pistola bólter o bólter) o dos Combatir en su activación, y contraactuar con cualquier orden." },
+          { "name": "Guía y Experiencia", "description": "Una vez por activación, otro amigo en la zona de combate gana +1 LPA hasta el final de su próxima activación." }
         ],
         "keywords": [
           "Escuadra de Exploradores",
@@ -17865,12 +17724,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Apoyo pesado de escuadra",
-            "description": "Proporciona cobertura anticarro o de saturación con su lanzamisiles o bólter pesado."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Escuadra de Exploradores",
           "Imperium",
@@ -17913,10 +17767,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Lanzagarfios táctico",
-            "description": "Puede escalar terrenos elevados y atravesar huecos verticales ignorando penalizaciones de distancia vertical con el lanzagarfios."
-          }
+          { "name": "Lanzagarfios", "description": "Al escalar, la distancia vertical cuenta siempre como 2\"." },
+          { "name": "Asalto con Garfio", "description": "En una Carga en la que escala, desciende, salta o pasa bajo terreno elevado, sus armas cuerpo a cuerpo ganan Letal 3+ hasta el final de la activación." }
         ],
         "keywords": [
           "Escuadra de Exploradores",
@@ -17984,10 +17836,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Capa de camuflaje",
-            "description": "La capa de camuflaje le otorga salvación mejorada en cobertura y evita ser elegido como objetivo a larga distancia cuando está oculto."
-          }
+          { "name": "Capa de Camuflaje", "description": "Quien le dispara ignora Saturación; conserva una salvación por cobertura adicional o una como crítico." },
+          { "name": "Óptica", "description": "Hasta su siguiente activación, los enemigos a los que dispara no pueden estar oscurecidos. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra de Exploradores",
@@ -18029,10 +17879,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Auspex de exploración",
-            "description": "Puede escanear a un enemigo visible a 8 pulgadas para que los disparos aliados contra ese objetivo ignoren ocultación y cobertura leve."
-          }
+          { "name": "Rastrear Enemigo", "description": "Elige un enemigo ya activado a 8\" o menos: hasta el final del punto de inflexión las armas a distancia amigas ganan Buscar ligera contra él. No en alcance de control enemigo." },
+          { "name": "Escaneo Auspex", "description": "Hasta su siguiente activación o su caída, los enemigos a 8\" o menos de él no pueden estar oscurecidos ante disparos amigos (el Francotirador con Óptica gana además Buscar ligera). No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra de Exploradores",
@@ -18108,10 +17956,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Entrenamiento neófito",
-            "description": "Puede elegir libremente entre escopeta Astartes, rifle bólter o pistola bólter con hoja de combate según la misión."
-          }
+          { "name": "Equipo Adaptable", "description": "Una vez por punto de inflexión cada una: un Warrior puede hacer la acción de granada de humo y otro la acción de granada aturdidora, sin contar para los límites de granadas." }
         ],
         "keywords": [
           "Escuadra de Exploradores",
@@ -18126,44 +17971,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      {
-        "name": "Operaciones Encubiertas",
-        "description": "Mantienen el sigilo en infiltración profunda y anulan la detección enemiga a larga distancia."
-      },
-      {
-        "name": "Eliminación Selectiva",
-        "description": "Obtienen repeticiones de impacto frente a líderes y especialistas enemigos aislados."
-      }
+      { "name": "Pericia de élite", "description": "En cada paso de preparación ganas 1 punto de pericia (2 si un Operador de vox amigo está en el killzone y fuera de control enemigo); se descartan al final del punto de inflexión. Gasta 1 para interrumpir la acción de un enemigo con orden En guardia: un Espectro preparado hace gratis Disparar (no Guardia), Correr o Reposicionar. Cada activación enemiga solo se interrumpe una vez y cada Espectro solo hace una acción gratis así por punto de inflexión." },
+      { "name": "Capas de camuflaje", "description": "Si disparan a un Espectro (salvo la Baliza) que puede retener salvación por cobertura, retiene una salvación de cobertura adicional, o una como crítico. No se acumula con terreno elevado." }
     ],
     "ploys": [
-      {
-        "id": "spectre-squad-strat-1",
-        "name": "Protocolo fantasma",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus agentes mantienen orden de Ocultarse aunque disparen armas con Silenciosa en cobertura."
-      },
-      {
-        "id": "spectre-squad-strat-2",
-        "name": "Fuego quirúrgico",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las armas de precisión de la Escuadra Espectro ganan Penetración Crítica 1."
-      },
-      {
-        "id": "spectre-squad-fire-3",
-        "name": "Extracción táctica",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Ejecuta una maniobra de Retroceder por 1 PA menos tras quedar trabado en combate."
-      },
-      {
-        "id": "spectre-squad-fire-4",
-        "name": "Designación letal",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Otorga Saturación a todos los disparos aliados contra un objetivo marcado este turno."
-      }
+      { "id": "spectre-squad-strat-1", "name": "Desaparecer", "kind": "strategy", "cpCost": 1, "description": "Un Espectro hace Reposicionar gratis sin acabar más cerca de enemigos ni de la zona de despliegue rival; no puede volver a hacer Reposicionar ese punto de inflexión." },
+      { "id": "spectre-squad-strat-2", "name": "Combate oculto", "kind": "strategy", "cpCost": 1, "description": "Un Espectro que dispara estando en cobertura respecto al objetivo gana Equilibrado." },
+      { "id": "spectre-squad-strat-3", "name": "Andanada emboscada", "kind": "strategy", "cpCost": 1, "description": "Si se activa a más de 3\" de enemigos y sin ser objetivo válido, sus armas a distancia ganan Devastadora 1 (o +1 a Devastadora) esa activación; no aplica al perfil supresión del tronador automático." },
+      { "id": "spectre-squad-strat-4", "name": "Paciencia", "kind": "strategy", "cpCost": 1, "description": "O saltas una de tus activaciones (solo tras la primera del rival), o el último Espectro activado gana Implacable en su Disparar o Combatir de esa acción." },
+      { "id": "spectre-squad-fire-5", "name": "Esquivar", "kind": "firefight", "cpCost": 1, "description": "Retroceder cuesta 1 PA menos a ese Espectro durante la activación." },
+      { "id": "spectre-squad-fire-6", "name": "Asesinos silenciosos", "kind": "firefight", "cpCost": 1, "description": "Un Espectro con orden Oculto que no es objetivo válido puede hacer Carga con orden Oculto; su primer golpe hace +3 daño, pero no resuelve más éxitos." },
+      { "id": "spectre-squad-fire-7", "name": "Reflejos agudos", "kind": "firefight", "cpCost": 1, "description": "Tras actuar un enemigo con orden Oculto a 8\" de un Espectro, puedes interrumpir con Pericia de élite sin importar su orden." },
+      { "id": "spectre-squad-fire-8", "name": "Defensa preparada", "kind": "firefight", "cpCost": 1, "description": "Al replicar, resuelve un éxito antes (debe bloquear) o un bloqueo para dos éxitos. No en una activación en la que interrumpiste con Pericia de élite." }
     ],
     "operatives": [
       {
@@ -18203,10 +18022,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Brazo biónico y mando",
-            "description": "Puede emitir una orden táctica gratuita por turno a los agentes cercanos dentro de 6 pulgadas y golpear con su brazo biónico."
-          }
+          { "name": "Asignar misión", "description": "Elige un Espectro visible que ya se haya activado (no la Baliza) y que no haya interrumpido con Pericia de élite en este punto de inflexión: hasta el final del punto de inflexión puede hacerlo aunque ya se haya activado. Si lo hace, no puede contraactuar ni hacer Reposicionar si ya lo hizo. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18277,12 +18093,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Armamento especial de escuadra",
-            "description": "Porta un rifle de plasma o un rifle de fusión para neutralizar infantería pesada y blindaje ligero."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Escuadra Espectro",
           "Imperium",
@@ -18354,10 +18165,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Fuego de supresión automático",
-            "description": "Satura corredores y posiciones enemigas con ráfagas sostenidas de su tronador automático."
-          }
+          { "name": "Fuego de supresión", "description": "Un enemigo visible a 3\" o menos tiene -1 Atq (mín. 1) si este tiene orden En guardia y no está en control de otros enemigos; no aplica si cargó este punto de inflexión." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18427,10 +18235,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disparo desde ocultación",
-            "description": "Dispara sin perder la orden de ocultación al usar su rifle láser largo desde posición estacionaria."
-          }
+          { "name": "Posición oculta", "description": "El perfil oculto solo se usa en la primera acción Disparar del operativo en la batalla." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18487,10 +18292,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Equipo médico de campaña",
-            "description": "Una vez por punto de inflexión puede evitar la incapacidad de un aliado cercano y restaurarle heridas en combate."
-          }
+          { "name": "¡Médico!", "description": "Una vez por punto de inflexión, si un Espectro cercano y visible (no Baliza) iba a caer, se queda con 1 herida y no cae el resto de la acción; luego Correr gratis hasta el control del médico y ambos -1 LPA hasta sus siguientes activaciones. No si el médico está incapacitado o es objetivo de ese Disparar." },
+          { "name": "Botiquín", "description": "Un Espectro en su alcance de control recupera hasta 2D3 heridas (no uno salvado con ¡Médico! este punto de inflexión)." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18547,10 +18350,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Arnés de granadas",
-            "description": "Lleva granadas de fragmentación y perforantes sin coste adicional de equipo para despejar cobertura."
-          }
+          { "name": "Granadero", "description": "Usa granadas de fragmentación, perforantes y de humo sin gastar usos limitados; frag y krak con +1 al Impacto." },
+          { "name": "Mina melta", "description": "Lleva el marcador de mina; puede recogerlo; al colocarlo hace Correr gratis; no se coloca en control de enemigos." },
+          { "name": "Mina de proximidad", "description": "Cuando la mina entra en el control de otro operativo se retira e inflige 2D6+3 daños; si sobrevive, termina su acción. El granadero es inmune." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18620,10 +18422,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Batería de misiles portátil",
-            "description": "Alterna proyectiles perforantes contra blindados y cargas de fragmentación contra grupos enemigos."
-          }
+          { "name": "Equipo de arma", "description": "Si un Cargador amigo está en su alcance de control al activarse, el lanzamisiles tiene Pesada (solo Carrera) en vez de Pesada esa activación." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18680,10 +18479,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Activación de escuadra",
-            "description": "Puede activarse en parejas mediante acción coordinada para asegurar marcadores de objetivo."
-          }
+          { "name": "Sangre fría", "description": "Una vez por punto de inflexión puede interrumpir con Pericia de élite por 0 puntos." }
         ],
         "keywords": [
           "Escuadra Espectro",
@@ -18704,9 +18500,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "portraitUrl": "",
         "weapons": [],
         "rules": [
-          { "name": "Predespliegue", "description": "Puede desplegarse fuera de tu zona de despliegue, por completo en tu territorio y a más de 2″ de marcadores y equipo." },
-          { "name": "Prescindible", "description": "Solo puede hacer Señal: no contraactúa, no replica, no da apoyo ni disputa marcadores. No cuenta para las bajas; se puede atravesar y su zona de control se ignora." },
-          { "name": "Señal", "description": "Un Espectro visible y a 6″ o menos suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+          { "name": "Predespliegue", "description": "Puede desplegarse fuera de tu zona de despliegue, totalmente en tu territorio, a más de 2\" de marcadores y equipo." },
+          { "name": "Prescindible", "description": "Solo puede hacer Señal; no contraactiva, replica, ayuda ni disputa. Se ignora para eliminaciones y ciertas condiciones de victoria; se puede atravesar y su alcance de control se ignora." },
+          { "name": "Señal", "description": "Un Espectro visible a 6\" gana +1 LPA hasta el final de su siguiente activación. No en control de enemigos.", "apCost": 1 }
         ],
         "keywords": ["Escuadra Espectro", "Imperium", "Equipo de enlace desplegado"]
       },
@@ -18727,8 +18523,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "spectre-squad-guide-w3", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Zona preparada", "description": "Llevas una opción de equipo más, que debe ser un Alijo de munición o un elemento de terreno." },
-          { "name": "Terreno explorado", "description": "El terreno en tu territorio o a 3″ o menos del Guía queda explorado, aunque él caiga. Una vez por activación, un Espectro ignora las primeras 2″ verticales al trepar por él, o Accionar escotilla le cuesta 1 PA menos si el acceso está explorado." }
+          { "name": "Killzone preparado", "description": "Una opción de equipo extra, que debe ser un Ammo Cache o un elemento de terreno de equipo." },
+          { "name": "Terreno explorado", "description": "El terreno en tu territorio o a 3\" del guía queda explorado; una vez por activación un Espectro ignora los primeros 2\" verticales de una escalada en él, u Accionar escotilla cuesta 1 PA menos si el acceso está explorado (sigue explorado si cae el guía)." }
         ],
         "keywords": ["Escuadra Espectro", "Imperium", "Explorador del terreno"]
       },
@@ -18748,8 +18544,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "spectre-squad-loader-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Asistencia de arma", "description": "Cuando un Espectro cercano dispara, puede repetir un dado de ataque." },
-          { "name": "Cargar arma", "description": "1 PA. Un Espectro en su zona de control y a más de 3″ de los enemigos puede Disparar gratis (no Guardia) y cambiar su orden. No puede hacerla en la zona de control de un enemigo, al contraactuar, ni en la misma activación que Cargar, Correr o Disparar." }
+          { "name": "Asistencia de arma", "description": "Cuando un Espectro cercano dispara, repite un dado de ataque." },
+          { "name": "Cargar arma", "description": "Un Espectro en su control y a más de 3\" de enemigos hace Disparar gratis (no Guardia) y puede cambiar su orden. No en control de enemigos, al contraactuar, ni en la misma activación que Carga, Correr o Disparar." }
         ],
         "keywords": ["Escuadra Espectro", "Imperium", "Asistente de armas"]
       },
@@ -18770,8 +18566,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "spectre-squad-vox-operator-w3", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Señal", "description": "Un Espectro visible (no la Baliza) suma 1 a su LPA hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 },
-          { "name": "Enlace de pericia", "description": "Si está en la zona de aniquilación y fuera de la zona de control de enemigos, ganas 2 puntos de pericia en vez de 1." }
+          { "name": "Señal", "description": "APOYO. Un Espectro visible (no Baliza) gana +1 LPA hasta el final de su siguiente activación. No en control de enemigos.", "apCost": 1 }
         ],
         "keywords": ["Escuadra Espectro", "Imperium", "Especialista en comunicaciones"]
       }

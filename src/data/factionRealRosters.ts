@@ -13618,7 +13618,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "portraitUrl": "",
         "weapons": [
           { "id": "murderwing-huntmaster-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
-          { "id": "murderwing-huntmaster-w2", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
+          { "id": "murderwing-huntmaster-w2", "name": "Arma de energía", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] }
         ],
         "rules": [
           { "name": "Golpe desde arriba", "description": "impulso tras colocarse en Retroceder o Reposicionar: inflige 2D3+1 de daño a un enemigo en su zona de impulso.", "apCost": 1 },
@@ -13661,7 +13661,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "portraitUrl": "",
         "weapons": [
           { "id": "murderwing-shrieker-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
-          { "id": "murderwing-shrieker-w2", "name": "Arma de energía", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] }
+          { "id": "murderwing-shrieker-w2", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
         ],
         "rules": [
           { "name": "Alarido", "description": "Elige un enemigo visible a 6\" (o en su zona de impulso como acción de impulso; si hay enemigos en su control, uno de ellos): le inflige 1D3 de daño y resta 1 a su LPA hasta el final de su siguiente activación. No con orden Oculto.", "apCost": 1 },

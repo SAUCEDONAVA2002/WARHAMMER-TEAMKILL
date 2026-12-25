@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check, Minus, Plus } from "lucide-react";
+import { Check, ChevronDown, Minus, Plus } from "lucide-react";
 import {
   absentOperatives,
   leaderToReplace,
@@ -12,6 +12,8 @@ import {
   type AddBlock,
   type Squad,
 } from "../../data/rosterLimits";
+import { canChoose, resolveArmament, weaponOptionsOf } from "../../data/weaponOptions";
+import { optionLabel, squadCopies, type WeaponChoices } from "../../lib/armament";
 import type { OperativeSeedInput } from "../../lib/backend";
 import type { FactionData } from "../../types/game";
 import { Pop } from "../hud";
@@ -23,7 +25,9 @@ interface AgentsStepProps {
   squad: Squad;
   getRoster: (factionId: string, squad?: Squad) => OperativeSeedInput[];
   onChange: (squad: Squad) => void;
-  /** Null si la escuadra es la de arranque. */
+  choices: WeaponChoices;
+  onChoose: (choices: WeaponChoices) => void;
+  /** Null si la escuadra y sus armas son las de arranque. */
   onReset: (() => void) | null;
 }
 
@@ -49,7 +53,7 @@ function blockMessage(block: AddBlock, name: string, faction: FactionData): stri
   }
 }
 
-export function AgentsStep({ faction, squad, getRoster, onChange, onReset }: AgentsStepProps) {
+export function AgentsStep({ faction, squad, getRoster, onChange, choices, onChoose, onReset }: AgentsStepProps) {
   const [notice, setNotice] = useState<string | null>(null);
   const catalog = useMemo(
     () => getRoster(faction.id, Object.fromEntries(faction.operatives.map((op) => [op.id, 1]))),
@@ -60,6 +64,8 @@ export function AgentsStep({ faction, squad, getRoster, onChange, onReset }: Age
   const used = squadSelections(faction, squad);
   const capacity = squadCapacity(faction);
   const absent = absentOperatives(faction);
+  const copies = squadCopies(faction, squad, choices);
+  const armed = resolveArmament(faction.id, copies);
 
   const setCount = (id: string, count: number) => {
     const { [id]: _previous, ...rest } = squad;
@@ -139,6 +145,9 @@ export function AgentsStep({ faction, squad, getRoster, onChange, onReset }: Age
           const isMany = operativeMax(faction, id) > 1;
           const template = templates.get(id);
           const note = WEIGHT_NOTE[selectionWeight(faction, id)];
+          const options = weaponOptionsOf(faction.id, id);
+          const own = options.length > 0 ? copies.flatMap((copy, at) => (copy.templateId === id ? [{ key: copy.key, at }] : [])) : [];
+          const title = options.length > 0 && isMany ? (template?.name ?? op.customName) : op.customName;
           return (
             <li key={id} className="en-enter flex" style={{ ["--i" as string]: index + 1 }}>
               <div className="en-card hud-cut-sm" data-in={isIn}>
@@ -164,7 +173,7 @@ export function AgentsStep({ faction, squad, getRoster, onChange, onReset }: Age
                   />
                   <span className="flex w-full flex-1 flex-col justify-between gap-2 px-2.5 py-2">
                     <span className="flex items-center gap-2">
-                      <FitText max="1.125rem" className={isIn ? "" : "text-[var(--dim)]"}>{op.customName}</FitText>
+                      <FitText max="1.125rem" className={isIn ? "" : "text-[var(--dim)]"}>{title}</FitText>
                       {isMany ? null : (
                         <span
                           key={isIn ? "in" : "out"}
@@ -211,6 +220,39 @@ export function AgentsStep({ faction, squad, getRoster, onChange, onReset }: Age
                     </button>
                   </div>
                 ) : null}
+                {template
+                  ? own.map(({ key, at }, copy) => {
+                      const selected = armed[at] ?? 0;
+                      const labels = options.map((option) => optionLabel(faction.id, template, option));
+                      return (
+                        <label
+                          key={key}
+                          className="relative flex min-h-11 w-full items-center gap-1.5 border-t border-[var(--border-subtle)] px-2.5 py-1.5 text-sm font-semibold leading-tight focus-within:shadow-[inset_0_0_0_2px_var(--accent)]"
+                        >
+                          <span className="min-w-0 flex-1">
+                            {own.length > 1 ? <span className="text-[var(--dim)]">{copy + 1}. </span> : null}
+                            {labels[selected]}
+                          </span>
+                          <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+                          <select
+                            aria-label={`Armas de ${title}${own.length > 1 ? ` ${copy + 1}` : ""}`}
+                            value={selected}
+                            onChange={(event) => onChoose({ ...choices, [key]: Number(event.target.value) })}
+                            className="absolute inset-0 w-full cursor-pointer bg-[var(--surface)] text-base text-[var(--text)] opacity-0"
+                          >
+                            {labels.map((label, option) => {
+                              const isOpen = option === selected || canChoose(faction.id, copies, at, option);
+                              return (
+                                <option key={option} value={option} disabled={!isOpen}>
+                                  {isOpen ? label : `${label} (tope alcanzado)`}
+                                </option>
+                              );
+                            })}
+                          </select>
+                        </label>
+                      );
+                    })
+                  : null}
               </div>
             </li>
           );

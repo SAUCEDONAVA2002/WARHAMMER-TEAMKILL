@@ -1,4 +1,5 @@
 import type { Squad } from "../../data/rosterLimits";
+import type { WeaponChoices } from "../../lib/armament";
 import type { FactionData, RoomMode, TeamFormat } from "../../types/game";
 import type { GameModeId } from "../../lib/gameModes";
 
@@ -19,12 +20,14 @@ export interface MatchSettings {
 
 export interface CreateRoomInput extends PlayerProfileInput, MatchSettings {
   squad: Squad;
+  weaponChoices: WeaponChoices;
 }
 
 export interface JoinRoomInput extends PlayerProfileInput {
   code: string;
   isSpectator: boolean;
   squad: Squad;
+  weaponChoices: WeaponChoices;
 }
 
 export interface EntryError {

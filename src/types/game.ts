@@ -307,6 +307,8 @@ export interface RoomSnapshot {
   deployment?: import("../lib/deployment").DeploymentRecord | null;
   /** Tácticas y equipo elegidos antes de la partida. */
   loadouts?: import("../lib/loadout").LoadoutRecord;
+  /** Armas elegidas al armar cada comando, por jugador. */
+  armament?: Record<string, import("../lib/armament").ArmamentRecord>;
   /** Granadas ya usadas en esta partida. */
   grenadeUses?: import("../lib/grenades").GrenadeUse[];
 }

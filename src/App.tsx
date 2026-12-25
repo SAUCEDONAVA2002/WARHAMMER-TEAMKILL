@@ -24,7 +24,8 @@ import type { RulesReviewItem } from "./components/MatchHistoryModal";
 import { RoomLobby } from "./components/RoomLobby";
 import type { ClashAgentsInfo } from "./components/VsHyperFrames";
 import { FACTIONS, FACTION_MAP } from "./data/factions";
-import { backend, BackendError, type ConnectionState, type RulesStatusPayload } from "./lib/backend";
+import { backend, BackendError, type ConnectionState, type OperativeSeedInput, type RulesStatusPayload } from "./lib/backend";
+import { armamentEntry } from "./lib/armament";
 import { diceModeEntry } from "./lib/diceMode";
 import { gameModeEntry } from "./lib/gameModes";
 import type { BroadcastFxEvent, MatchHistoryRecord, RoomSnapshot, RulesVersionRecord } from "./types/game";
@@ -63,7 +64,18 @@ function toEntryError(err: unknown, fallback: string): EntryError {
 }
 
 function pickOperatives(input: CreateRoomInput | JoinRoomInput) {
-  return buildOperativeSeedsForFaction(input.factionId, input.squad);
+  return buildOperativeSeedsForFaction(input.factionId, input.squad, input.weaponChoices);
+}
+
+/** Quien vuelve a una sala conserva sus operativos y las armas que ya tenían. */
+function isNewSquad(snapshot: RoomSnapshot, playerId: string, seeds: readonly OperativeSeedInput[]): boolean {
+  const own = snapshot.operatives.filter((op) => op.playerId === playerId);
+  return (
+    snapshot.room.status === "lobby" &&
+    !snapshot.armament?.[playerId] &&
+    own.length === seeds.length &&
+    seeds.every((seed) => own.some((op) => op.sortOrder === seed.sortOrder && op.templateId === seed.templateId))
+  );
 }
 
 /** Antes de unirse la sala no es legible en Supabase: nombre y color repetidos se corrigen después. */
@@ -233,15 +245,19 @@ export function App() {
 
   const createRoom = (input: CreateRoomInput) =>
     run(async () => {
-      const { squad: _squad, physicalDice, gameMode, ...room } = input;
-      const res = await backend.createRoom({ ...room, turnTimerSeconds: 0, operatives: pickOperatives(input) });
+      const { squad: _squad, weaponChoices: _weaponChoices, physicalDice, gameMode, ...room } = input;
+      const operatives = pickOperatives(input);
+      const res = await backend.createRoom({ ...room, turnTimerSeconds: 0, operatives });
       enterRoom(res.snapshot, res.playerId);
       setSnapshot(await backend.logAction(res.snapshot.room.code, gameModeEntry(res.playerId, gameMode)));
       if (physicalDice) setSnapshot(await backend.logAction(res.snapshot.room.code, diceModeEntry(res.playerId, true)));
+      const armament = armamentEntry(res.playerId, input.factionId, operatives);
+      if (armament) setSnapshot(await backend.logAction(res.snapshot.room.code, armament));
     }, "No se pudo crear la sala.");
 
   const joinRoom = (input: JoinRoomInput) =>
     run(async () => {
+      const operatives = input.isSpectator ? [] : pickOperatives(input);
       const res = await backend.joinRoom({
         code: input.code,
         displayName: input.displayName,
@@ -249,7 +265,7 @@ export function App() {
         factionId: input.factionId,
         colorHex: input.colorHex,
         asSpectator: input.isSpectator,
-        operatives: input.isSpectator ? [] : pickOperatives(input),
+        operatives,
       });
       try {
         enterRoom(await resolveDuplicates(res.snapshot, res.playerId, input), res.playerId);
@@ -257,6 +273,10 @@ export function App() {
         enterRoom(res.snapshot, res.playerId);
         throw err;
       }
+      const armament = isNewSquad(res.snapshot, res.playerId, operatives)
+        ? armamentEntry(res.playerId, input.factionId, operatives)
+        : null;
+      if (armament) setSnapshot(await backend.logAction(res.snapshot.room.code, armament));
     }, "No se pudo unir a la sala.");
 
   const updateRoomFlow = (action: (code: string, playerId: string) => Promise<RoomSnapshot>, fallback: string) =>
@@ -309,8 +329,12 @@ export function App() {
 
   const chooseFaction = async (factionId: string) => {
     await updateRoomFlow(
-      (code, playerId) =>
-        backend.updatePlayer(code, playerId, { factionId, operatives: buildOperativeSeedsForFaction(factionId) }),
+      async (code, playerId) => {
+        const operatives = buildOperativeSeedsForFaction(factionId);
+        const next = await backend.updatePlayer(code, playerId, { factionId, operatives });
+        const armament = armamentEntry(playerId, factionId, operatives);
+        return armament ? backend.logAction(code, armament) : next;
+      },
       "No se pudo cambiar la facción del comando.",
     );
     setLibrary(null);

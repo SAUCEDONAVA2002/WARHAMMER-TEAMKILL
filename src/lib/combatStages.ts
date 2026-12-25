@@ -33,6 +33,7 @@ import {
   rollHot,
   seededRollD6,
 } from "./kt24Rules";
+import { bestVantageCover } from "./vantage";
 
 /**
  * Una tirada pasa por ataque, repeticiones, defensa, repeticiones y daño; en cuerpo a cuerpo los dos
@@ -76,6 +77,8 @@ export interface CombatStart {
   inCover?: boolean;
   obscured?: boolean;
   stormShield?: boolean;
+  /** El objetivo tiene la salvación por cobertura mejorada de Vantage. */
+  vantageCover?: boolean;
   reply?: ReplyWeapon & { attacks: number };
   spread?: CombatSpread;
   physical?: boolean;
@@ -224,9 +227,21 @@ function hasDecision(combat: StagedCombat, side: CombatSide, context: SideContex
   return rerollOffers(combat, side, context).length > 0;
 }
 
-function rollDefense(combat: StagedCombat): StagedCombat {
+function rollDefense(combat: StagedCombat, woundsRemaining: number): StagedCombat {
   const parsed = parseWeaponRules(combat.weaponRules);
   const attackDice = lock(retainAttack(combat.attackDice, parsed, combat.obscured));
+  const { stormShield, vantageCover } = combatSetup(combat);
+  const improved = vantageCover
+    ? bestVantageCover({
+        attackDice,
+        parsed,
+        save: combat.saveThreshold,
+        stormShield: Boolean(stormShield),
+        dmgNormal: combat.dmgNormal,
+        dmgCrit: combat.dmgCrit,
+        woundsRemaining,
+      })
+    : undefined;
   return {
     ...combat,
     attackDice,
@@ -237,7 +252,8 @@ function rollDefense(combat: StagedCombat): StagedCombat {
         parsed,
         save: combat.saveThreshold,
         inCover: combat.inCover,
-        stormShield: Boolean(combatSetup(combat).stormShield),
+        stormShield: Boolean(stormShield),
+        improved,
       }),
     ),
   };
@@ -307,7 +323,7 @@ function advance(combat: StagedCombat, side: CombatSide, context: CombatContext)
   let next = combat;
   if (next.defenseDice.length === 0) {
     if (!isLocked(next.attackDice) && hasDecision(next, "attacker", context.attacker)) return next;
-    next = rollDefense(next);
+    next = rollDefense(next, context.defender.woundsRemaining);
   }
   if (!isLocked(next.defenseDice) && hasDecision(next, "defender", context.defender)) return next;
   return withHot(finishShot(next));
@@ -327,6 +343,7 @@ function startPhysical(input: CombatStart, seed: string, critThreshold: number):
     setup.reply = reply;
   }
   if (shoot && input.stormShield) setup.stormShield = true;
+  if (shoot && input.vantageCover) setup.vantageCover = true;
   if (shoot && input.spread) setup.spread = input.spread;
   if (input.effects) setup.effects = input.effects;
   return {
@@ -351,7 +368,7 @@ function startPhysical(input: CombatStart, seed: string, critThreshold: number):
 
 /** Pasa a dados de la app una tirada física pendiente. Usa su semilla: pedirlo dos veces da los mismos dados. */
 export function rollInApp(combat: StagedCombat, context: CombatContext): StagedCombat {
-  const { physical, reply, stormShield, spread, effects } = combatSetup(combat);
+  const { physical, reply, stormShield, spread, effects, vantageCover } = combatSetup(combat);
   if (combat.status !== "defense_ready" || !physical) {
     throw new CombatStageError("Esta tirada ya no espera dados físicos.", "STAGE_CLOSED");
   }
@@ -367,6 +384,7 @@ export function rollInApp(combat: StagedCombat, context: CombatContext): StagedC
       inCover: combat.inCover,
       obscured: combat.obscured,
       stormShield,
+      vantageCover,
       spread,
       effects,
       reply: reply && { ...reply, attacks: physical.replyAttacks },
@@ -454,6 +472,7 @@ export function startCombat(input: CombatStart, seed: string, context: CombatCon
   }
   if (!fight && input.spread) attackDice[0].setup = { ...attackDice[0].setup, spread: input.spread };
   if (input.effects) attackDice[0].setup = { ...attackDice[0].setup, effects: input.effects };
+  if (!fight && input.vantageCover) attackDice[0].setup = { ...attackDice[0].setup, vantageCover: true };
   const rolled = advance(
     {
       mode: input.mode,

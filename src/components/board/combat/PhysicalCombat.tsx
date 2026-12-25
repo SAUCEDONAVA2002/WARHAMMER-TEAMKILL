@@ -57,6 +57,7 @@ function defenseBrief(combat: CombatRollState): Brief {
   const pool = defenseCount(parsed, false, stormShield);
   const onCrit = combat.obscured ? pool : defenseCount(parsed, true, stormShield);
   const cover = combat.inCover && !parsed.saturate && pool > 0;
+  const improved = cover && Boolean(combatSetup(combat).vantageCover);
   const shield = stormShield ? " y escudo de tormenta" : "";
   return {
     dice: pool - (cover ? 1 : 0),
@@ -73,7 +74,14 @@ function defenseBrief(combat: CombatRollState): Brief {
           ]
         : []),
       ...(onCrit < pool ? [`Si el ataque retiene un crítico, ${pool - onCrit} menos por Penetración crítica.`] : []),
-      ...(cover ? ["Cobertura: guarda 1 éxito normal sin tirar."] : []),
+      ...(cover && !improved ? ["Cobertura: guarda 1 éxito normal sin tirar."] : []),
+      ...(improved
+        ? [
+            pool > 1
+              ? `Cobertura mejorada por Vantage, elige: guarda 1 crítico sin tirar y tira ${pool - 1}, o guarda 2 normales y tira ${pool - 2}.`
+              : "Cobertura mejorada por Vantage: guarda 1 crítico sin tirar.",
+          ]
+        : []),
       ...(combat.inCover && parsed.saturate ? ["Saturación anula la cobertura."] : []),
     ],
   };

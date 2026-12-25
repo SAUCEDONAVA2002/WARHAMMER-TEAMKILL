@@ -16,7 +16,7 @@ import { loadDice } from "./CombatLive";
 import { EffectChoices } from "./EffectChoices";
 import { FighterTile } from "./FighterTile";
 import { TeamRules } from "./TeamRules";
-import { VantagePicker } from "./VantagePicker";
+import { CoverTerrainPicker, VantagePicker } from "./VantagePicker";
 import { weaponNotices } from "./weaponNotices";
 import { STEP_ORDER, type CombatFlow, type CombatStep } from "./useCombatFlow";
 
@@ -342,6 +342,14 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                   effect="Sin críticos, y el ataque descarta un éxito."
                 />
                 <VantagePicker value={flow.vantage} onChange={flow.setVantage} />
+                {flow.asksCoverTerrain ? (
+                  <CoverTerrainPicker value={flow.coverTerrain} onChange={flow.setCoverTerrain} />
+                ) : null}
+                {flow.vantage > 0 && flow.obscured ? (
+                  <p className="text-sm leading-snug text-[var(--dim)]">
+                    Desde o hacia Vantage, el terreno pesado unido a la pieza que pisa cualquiera de los dos no oscurece.
+                  </p>
+                ) : null}
               </>
             ) : (
               <fieldset className="hud-cut bg-[var(--surface)] px-4 pb-3 pt-2">
@@ -413,7 +421,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 los enemigos y a 1" o menos de terreno pesado.
               </p>
             ) : null}
-            {flow.hiddenInCover ? (
+            {flow.hiddenInCover && !(flow.asksCoverTerrain && !flow.coverTerrain) ? (
               <Toggle
                 pressed={flow.coverExempt}
                 onClick={() => flow.setCoverExempt((on) => !on)}
@@ -427,11 +435,13 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 <OrderIcon order="conceal" className="mt-0.5 h-5 w-5" />
                 {flow.vantage === 0
                   ? "El objetivo está Oculto: solo es válido si no tiene cobertura."
-                  : `Vantage: el objetivo está Oculto y el terreno ligero no evita que lo elijas. Tras terreno pesado sigue sin ser válido.${
-                      flow.inCover && !rules.saturate
-                        ? " Conserva su salvación por cobertura y puede guardarla como crítica o guardar una más: eso se aplica a mano."
-                        : ""
-                    }`}
+                  : !flow.inCover
+                    ? "El objetivo está Oculto: es válido porque no tiene cobertura."
+                    : rules.saturate
+                      ? "Vantage: el terreno ligero no lo oculta. Saturación anula su cobertura."
+                      : rules.seek
+                        ? "Buscar: es objetivo válido y guarda su cobertura normal, sin la mejora de Vantage."
+                        : "Vantage: es objetivo válido y su cobertura mejora. Guarda 1 éxito como crítico, o 2 normales."}
               </p>
             ) : null}
 

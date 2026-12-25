@@ -2,7 +2,7 @@ import type { ResolvedEffects } from "../../../lib/autoEffects";
 import type { CreateCombatRollInput } from "../../../lib/backend";
 import { hitOf } from "../../../lib/effectDraft";
 import { getEffectiveStats } from "../../../lib/kt24Rules";
-import { withVantage, type VantageDrop } from "../../../lib/vantage";
+import { hasVantageCover, withVantage, type CoverTerrain, type VantageDrop } from "../../../lib/vantage";
 import type { CombatSetup, CombatSpread, OperativeState, OperativeTemplate, WeaponProfile } from "../../../types/game";
 
 export interface Fighter {
@@ -70,17 +70,30 @@ export function buildShooting({
   inCover,
   obscured,
   vantage = 0,
+  coverTerrain = null,
+  vantageCover,
   spread,
   ...attack
-}: Attack & { inCover: boolean; obscured: boolean; vantage?: VantageDrop; spread?: CombatSpread }): CreateCombatRollInput {
+}: Attack & {
+  inCover: boolean;
+  obscured: boolean;
+  vantage?: VantageDrop;
+  coverTerrain?: CoverTerrain | null;
+  /** Solo en los blancos secundarios de Área: heredan la del principal. */
+  vantageCover?: boolean;
+  spread?: CombatSpread;
+}): CreateCombatRollInput {
   const { resolved } = attack;
+  const rules = (resolved?.attacker.weapon ?? attack.weapon).rules;
   return {
     ...base(attack),
-    weaponRules: withVantage((resolved?.attacker.weapon ?? attack.weapon).rules, vantage, attack.defender.op.orderState),
+    weaponRules: withVantage(rules, vantage, attack.defender.op.orderState),
     mode: "shoot",
     saveThreshold: resolved?.defender.save ?? attack.defender.template.save,
     inCover,
     obscured: resolved?.obscured ?? obscured,
+    vantageCover:
+      vantageCover ?? hasVantageCover(attack.defender.op.orderState, inCover, rules, vantage, coverTerrain),
     spread,
     stormShield: worsensPiercing(attack.defender) || Boolean(resolved?.softerPiercing),
   };

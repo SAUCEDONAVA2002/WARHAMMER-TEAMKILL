@@ -251,7 +251,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
             <span className="text-[13px] font-semibold leading-tight text-[var(--accent-text)]">
               {[
                 combat.mode === "shoot" ? "Disparo" : "Cuerpo a cuerpo",
-                combat.inCover ? "con cobertura" : null,
+                combat.inCover ? (combatSetup(combat).vantageCover ? "con cobertura mejorada" : "con cobertura") : null,
                 combat.obscured ? "oscurecido" : null,
               ]
                 .filter(Boolean)

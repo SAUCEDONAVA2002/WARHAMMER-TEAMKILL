@@ -766,7 +766,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "name": "Garra servoarco",
             "kind": "melee",
             "atk": 4,
-            "hit": 4,
+            "hit": 3,
             "dmgNormal": 3,
             "dmgCrit": 4,
             "rules": [

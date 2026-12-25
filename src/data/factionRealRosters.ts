@@ -18577,44 +18577,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
-      {
-        "name": "Inserción Aérea",
-        "description": "Despliegan mediante descenso gravítico desde reserva aérea para golpear la retaguardia enemiga."
-      },
-      {
-        "name": "Servo-torreta de apoyo",
-        "description": "Coordinan fuego de supresión con su torreta autónoma y armas potenciadas de alta energía."
-      }
+      { "name": "Inserción por Descenso", "description": "Un tercio del equipo se despliega normal; cada tercio restante puede quedar 'arriba' como grupo con un marcador de Descenso en tu zona. En los gambitos de los puntos 1 y 2 el marcador se mueve hasta 4\". Al final del primer punto de inflexión debe quedar arriba menos de la mitad. Los grupos aterrizan en los puntos 2-3 junto a su marcador; los que sigan arriba al final del punto 2 quedan incapacitados." },
+      { "name": "Graviparacaídas", "description": "Al saltar hacia abajo, ignoran la distancia vertical." }
     ],
     "ploys": [
-      {
-        "id": "tempestus-aquilons-strat-1",
-        "name": "Descenso coordinado",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Despliega hasta dos Aquilons desde la zona de aterrizaje en cualquier sector abierto."
-      },
-      {
-        "id": "tempestus-aquilons-strat-2",
-        "name": "Fuego gravítico",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Las carabinas láser potenciadas ganan Penetración 1 tras aterrizar o reposicionar."
-      },
-      {
-        "id": "tempestus-aquilons-fire-3",
-        "name": "¡Gloria al Militarum!",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Permite disparar inmediatamente al Aquilon recién aterrizado antes de que el enemigo reaccione."
-      },
-      {
-        "id": "tempestus-aquilons-fire-4",
-        "name": "Descarga de servo-torreta",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "La servo-torreta realiza un ataque de vigilancia gratuito contra un enemigo que mueva a 6\"."
-      }
+      { "id": "tempestus-aquilons-strat-1", "name": "Ofensiva Súbita", "kind": "strategy", "cpCost": 1, "description": "Las armas propias ganan Equilibrado en las primeras activaciones del punto de inflexión, hasta la mitad (redondeo arriba) de los Aquilons en juego." },
+      { "id": "tempestus-aquilons-strat-2", "name": "Mantener el Impulso", "kind": "strategy", "cpCost": 1, "description": "Las armas propias ganan Severo al disparar o combatir contra un enemigo preparado." },
+      { "id": "tempestus-aquilons-strat-3", "name": "Ojo en lo Alto", "kind": "strategy", "cpCost": 1, "description": "Elige un enemigo: él y los demás enemigos a 3\" de él ganan una ficha Detectado hasta el final del punto de inflexión. Cuando uno de ellos dispara a un Aquilon tuyo, puedes repetir un dado de defensa; cuando combate o replica contra un Aquilon tuyo, uno de tus bloqueos anula dos éxitos." },
+      { "id": "tempestus-aquilons-strat-4", "name": "Descender y Asegurar", "kind": "strategy", "cpCost": 1, "description": "Elige un marcador: tus Aquilons que lo disputan cuentan +1 LPA para controlarlo y los que estén a 3\" ganan +1 Atq cuerpo a cuerpo (máx. 4); dura hasta el paso de Preparación del siguiente punto de inflexión." },
+      { "id": "tempestus-aquilons-fire-5", "name": "Descenso en Caliente", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataque con un Aquilon en territorio rival o que aterrizó/saltó desde elevado de 2\" o más en su activación, repite los dados que quieras si el objetivo está a 6\"." },
+      { "id": "tempestus-aquilons-fire-6", "name": "Ajustar Coordenadas", "kind": "firefight", "cpCost": 1, "description": "Al aterrizar, colócalo a 5\" en horizontal de un marcador de Descenso; no puede hacer Correr, Disparar ni Combatir ese punto de inflexión." },
+      { "id": "tempestus-aquilons-fire-7", "name": "Ejemplares Tempestus", "kind": "firefight", "cpCost": 1, "description": "En la activación de un Aquilon (no Servo-Sentry ni con LPA mayor que 2), Recoger marcador, Colocar marcador o una acción de misión cuesta 1 PA menos." },
+      { "id": "tempestus-aquilons-fire-8", "name": "Progena", "kind": "firefight", "cpCost": 1, "description": "Al activarse un Aquilon (no Servo-Sentry), recupera hasta 2D3 heridas e ignora cambios de LPA esa activación." }
     ],
     "operatives": [
       {
@@ -18698,10 +18672,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mando de descenso orbital",
-            "description": "Coordina el descenso por gravedad y puede ejecutar una orden táctica gratuita por punto de inflexión."
-          }
+          { "name": "Veterano Tempestus", "description": "Una vez por batalla, usa un ardid de tiroteo en este operativo por 0 PM, o la repetición de mando por 0 PM en una tirada suya." },
+          { "name": "Mando", "description": "APOYO: otro Aquilon visible a 6\" (no Servo-Sentry) gana +1 LPA hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Tempestus Aquilons",
@@ -18761,10 +18733,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Especialista en cargas de fusión",
-            "description": "Puede detonar su bomba de fusión a corto alcance para destruir objetivos fuertemente blindados."
-          }
+          { "name": "Granadero", "description": "Usa granadas de fragmentación, perforantes, de humo y aturdidoras sin gastar usos limitados; las de fragmentación y perforantes con +1 a impactar." }
         ],
         "keywords": [
           "Tempestus Aquilons",
@@ -18809,12 +18778,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Inserción gravítica de fusión",
-            "description": "Desciende cerca de la vanguardia enemiga para vaporizar objetivos blindados con su carabina de fusión."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Tempestus Aquilons",
           "Imperium",
@@ -18870,12 +18834,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Descarga de plasma aéreo",
-            "description": "Puede sobrecargar su carabina de plasma tras aterrizar para castigar unidades de élite enemigas."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Tempestus Aquilons",
           "Imperium",
@@ -18921,10 +18880,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Asalto de vanguardia",
-            "description": "Puede cargar inmediatamente tras desplegar por paracaídas gravítico y combatir con letalidad en cuerpo a cuerpo."
-          }
+          { "name": "Cuchillero Despiadado", "description": "Al combatir, tras resolver su primer dado puede resolver otro antes que el rival." },
+          { "name": "Dinámico", "description": "Tras Disparar o Combatir puede hacer un Correr gratis, aunque haya cargado." }
         ],
         "keywords": [
           "Tempestus Aquilons",
@@ -18949,7 +18906,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "tempestus-aquilons-gunfighter-w3", "name": "Pistolas láser potenciadas (a bocajarro)", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante"] }
         ],
         "rules": [
-          { "name": "Duelo de pistolas", "description": "Cuando un enemigo a 8″ o menos le dispara, cuenta los fallos que ese enemigo descarta. Tras la acción puede Disparar gratis solo contra él (puede pasar a En guardia), con el perfil concentrado y tantos dados como fallos más 1, con un máximo de 4." }
+          { "name": "Salva", "description": "Regla de arma: elige hasta dos objetivos válidos distintos fuera del alcance de control de operativos propios y dispara a cada uno por separado." },
+          { "name": "Duelo de Pistolas", "description": "Cuando un enemigo a 8\" le dispara, cuenta los fallos que descarta; tras la acción puede devolver un Disparo gratis (puede pasar a En guardia) solo contra él, con el perfil concentrado y tantos dados como fallos +1 (máx. 4); con 0 fallos tira 1 dado." }
         ],
         "keywords": ["Tempestus Aquilons", "Imperium", "Duelista de dos pistolas"]
       },
@@ -18971,7 +18929,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "tempestus-aquilons-marksman-w4", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Atalaya del tirador", "description": "En terreno elevado, al disparar a un enemigo En guardia que esté al menos 2″ más abajo, los perfiles de su láser largo ganan Severo." }
+          { "name": "Posición Oculta", "description": "Regla de arma: el perfil oculto solo se usa en su primer Disparar de la batalla." },
+          { "name": "Atalaya del Tirador", "description": "En terreno elevado, al disparar a un enemigo con orden En guardia al menos 2\" más bajo, sus perfiles de rifle láser largo ganan Severo." }
         ],
         "keywords": ["Tempestus Aquilons", "Imperium", "Tirador aerotransportado"]
       },
@@ -18994,7 +18953,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "tempestus-aquilons-servo-sentry-w5", "name": "Fusil repetidor potenciado (barrido)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Críticos de penetración 1", "Ráfaga 1\""] }
         ],
         "rules": [
-          { "name": "Máquina", "description": "Solo puede Correr, Retroceder, Reposicionar y Disparar, con las armas de su ficha. No replica ni da apoyo en combate." },
+          { "name": "Máquina", "description": "Solo puede Correr, Retroceder, Reposicionar y Disparar; no responde en combate, no ayuda y solo usa armas de su ficha." },
           { "name": "Torreta", "description": "Puede hacer dos acciones de Disparar por activación." }
         ],
         "keywords": ["Tempestus Aquilons", "Imperium", "Torreta autónoma"]
@@ -19015,8 +18974,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "tempestus-aquilons-trooper-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Inserción rápida", "description": "Gambito estratégico del primer punto de inflexión: cada Soldado que esté por completo en tu zona de despliegue puede Reposicionar gratis y acabar a 3″ o menos de ella." },
-          { "name": "Aterrizaje veloz", "description": "Al aterrizar puedes colocarlo a 4″ o menos en horizontal de un marcador de Descenso." }
+          { "name": "Inserción Rápida", "description": "Gambito del primer punto de inflexión: cada Trooper totalmente en tu zona de despliegue puede recolocarse gratis acabando a 3\" de ella." },
+          { "name": "Aterrizaje Veloz", "description": "Al aterrizar puede colocarse a 4\" en horizontal de un marcador de Descenso." }
         ],
         "keywords": ["Tempestus Aquilons", "Imperium", "Infantería de salto"]
       }
@@ -19027,44 +18986,19 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
-      {
-        "name": "Vuelo Insectoide",
-        "description": "Ignoran obstáculos verticales y terreno elevado al volar por encima del campo de batalla."
-      },
-      {
-        "name": "Comunión del Bien Supremo",
-        "description": "El Dron de Supervisión enlaza al enjambre para mejorar su puntería al atacar objetivos."
-      }
+      { "name": "Carga de Neutrones", "description": "Las armas de neutrones ganan Penetración 1 hasta fin del punto de inflexión cuando el operativo se mueve o usa Volar." },
+      { "name": "Comunión", "description": "En el paso de Preparación pierdes los puntos sobrantes y ganas 1D3 (+1 si tu Dron de Supervisión está en la killzone). Se gasta 1 punto para: disparar a un objetivo que no sea el enemigo más cercano a 8\" (para Área/Ráfaga solo el primero); acabar una Carga fuera del alcance de control del enemigo más cercano (no el Dron, errata jun-26); hacer Recoger marcador o acciones de misión (no Accionar escotilla ni Brecha); y repetir un dado de ataque al disparar (solo 1 punto). El Dron no está sujeto a Comunión." },
+      { "name": "Volar", "description": "En acciones de movimiento se retira y se coloca dentro de su Mov en horizontal (3\" si es Correr), respetando muros y escotillas en interiores; no puede acabar en alcance de control enemigo salvo al Cargar." }
     ],
     "ploys": [
-      {
-        "id": "vespid-stingwings-strat-1",
-        "name": "Enjambre en picado",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los Véspid que vuelen más de 4\" ganan Equilibrado en su próximo disparo de neutrones."
-      },
-      {
-        "id": "vespid-stingwings-strat-2",
-        "name": "Exoesqueleto quitinoso",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Ignora el modificador de Penetración 1 mientras el Véspid esté en terreno elevado."
-      },
-      {
-        "id": "vespid-stingwings-fire-3",
-        "name": "Sobrecarga de neutrones",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Aumenta en +1 el daño crítico del bláster de neutrones en disparos a 6\" o menos."
-      },
-      {
-        "id": "vespid-stingwings-fire-4",
-        "name": "Vuelo evasivo",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Desplázate hasta 3\" en vuelo tras recibir fuego enemigo sin quedar expuesto."
-      }
+      { "id": "vespid-stingwings-strat-1", "name": "Exoesqueleto Endurecido", "kind": "strategy", "cpCost": 1, "description": "Al combatir o responder, el daño normal de 4 o más les inflige 1 menos (no al Dron)." },
+      { "id": "vespid-stingwings-strat-2", "name": "Agilidad Aérea", "kind": "strategy", "cpCost": 1, "description": "Si disparan a un propio que contraataca o que se movió/colocó, tira 1D6 por cada dado de daño normal: con 5+ ignóralo (una vez por secuencia)." },
+      { "id": "vespid-stingwings-strat-3", "name": "Depredadores Aéreos", "kind": "strategy", "cpCost": 1, "description": "Cuando un propio se mueve o usa Volar, sus armas ganan Equilibrado hasta el final de la activación." },
+      { "id": "vespid-stingwings-strat-4", "name": "Aguijón", "kind": "strategy", "cpCost": 1, "description": "Las garras ganan +1 a impactar, Letal 5+ y Choque." },
+      { "id": "vespid-stingwings-fire-5", "name": "Ocelos", "kind": "firefight", "cpCost": 1, "description": "Al disparar tras usar Volar, cuenta como en elevado con 3\" más de altura (no cuenta para la distancia de Comunión)." },
+      { "id": "vespid-stingwings-fire-6", "name": "Vuelo Raudo", "kind": "firefight", "cpCost": 1, "description": "En una Reposición mueve o colócate 1D3\" extra (Volar); no puede disparar ni combatir el resto del punto de inflexión." },
+      { "id": "vespid-stingwings-fire-7", "name": "Sobrecarga de Neutrones", "kind": "firefight", "cpCost": 1, "description": "Con un crítico de arma de neutrones tras moverse o usar Volar, 1D3 de daño extra si el objetivo está a 4\"." },
+      { "id": "vespid-stingwings-fire-8", "name": "Veneno Feroz", "kind": "firefight", "cpCost": 1, "description": "Con un crítico al combatir (no el Dron), 1D3 de daño extra." }
     ],
     "operatives": [
       {
@@ -19103,10 +19037,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Yelmo de comunión",
-            "description": "Canaliza puntos de comunión para coordinar a los Vespid cercanos y puede volar por encima de terreno impasable."
-          }
+          { "name": "Yelmo de Comunión", "description": "Una vez por activación, gasta 1 punto de Comunión gratis." },
+          { "name": "Comulgar", "description": "Al seleccionar el equipo eliges un ardid de estrategia Vespid; cuesta 0 PM mientras este operativo esté en la killzone y fuera de alcance de control enemigo." }
         ],
         "keywords": [
           "Alas Aguijón Véspid",
@@ -19166,10 +19098,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Descenso incendiario",
-            "description": "Vuela sobre la cobertura enemiga para purgar posiciones atrincheradas con su lanzallamas."
-          }
+          { "name": "Antorcha Celeste", "description": "Regla de arma: solo en Asalto de Antorcha Celeste; sin objetivo principal, dispara a cada operativo de la zona de antorcha (salvo los totalmente bajo terreno elevado), sin cobertura ni oscurecimiento, del más lejano al más cercano." },
+          { "name": "Asalto de Antorcha Celeste", "description": "Reposición gratis con Volar y +2\", luego Disparo gratis solo con el perfil de antorcha aérea. No con orden Oculto ni en alcance de control enemigo." }
         ],
         "keywords": [
           "Alas Aguijón Véspid",
@@ -19230,10 +19160,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Camuflaje aéreo",
-            "description": "Su visor de camuflaje dificulta los ataques a distancia mientras permanece oculto y vuela entre coberturas."
-          }
+          { "name": "Equipo Fantasma", "description": "Con orden Oculto, solo puede ser objetivo de tiradores a 6\" (no aplica como objetivo secundario)." },
+          { "name": "Camuflado", "description": "Los enemigos ignoran Penetración al dispararle y sus salvaciones por cobertura cuentan como críticas (no como objetivo secundario)." }
         ],
         "keywords": [
           "Alas Aguijón Véspid",
@@ -19265,10 +19193,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Enlace de supervisión T'au",
-            "description": "Permite a los Vespid cercanos repetir tiradas de ataque o ejecutar acciones de misión mediante enlace de telemetría."
-          }
+          { "name": "Dron Evasivo", "description": "Solo puede hacer Guía Aérea, Cargar, Correr, Retroceder, Combatir y Reposición; cuenta 1 LPA menos para controlar marcadores; con orden Oculto y cobertura no puede ser objetivo salvo a 2\"; los enemigos ignoran Penetración al dispararle." },
+          { "name": "Guía Aérea", "description": "APOYO: hasta su próxima activación, los Vespid a 6\" que disparen a un enemigo visible para el Dron ganan Letal 5+ y Saturación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Alas Aguijón Véspid",
@@ -19312,10 +19238,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Alas membranosas",
-            "description": "Se desplaza volando sobre obstáculos del campo de batalla y satura a la infantería con armamento de neutrones."
-          }
+          { "name": "Instinto Guerrero", "description": "Si no gasta puntos de Comunión en la secuencia de disparo, su bláster de neutrones gana Preciso 1." }
         ],
         "keywords": [
           "Alas Aguijón Véspid",
@@ -19339,7 +19262,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "vespid-stingwings-longsting-w2", "name": "Rifle de riel de neutrones (apuntado)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 2", "Pesada (solo Carrera)", "Letal 5+", "Fragmento de neutrones*"] },
           { "id": "vespid-stingwings-longsting-w3", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
         ],
-        "rules": [],
+        "rules": [
+          { "name": "Fragmento de Neutrones", "description": "Regla de arma: si el objetivo sobrevive y resolviste algún dado, gana una ficha; al activarse sufre 1D3 por cada ficha (tiradas separadas)." }
+        ],
         "keywords": ["Alas Aguijón Véspid", "Xenos", "Tirador de rifle de riel"]
       },
       {
@@ -19357,7 +19282,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "vespid-stingwings-skyblast-w1", "name": "Lanzagranadas de neutrones", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Área 2\"", "Devastadora 2", "Bombardeo de neutrones*"] },
           { "id": "vespid-stingwings-skyblast-w2", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
         ],
-        "rules": [],
+        "rules": [
+          { "name": "Bombardeo de Neutrones", "description": "Regla de arma: coloca un marcador de Lluvia de Neutrones en el alcance de control del objetivo principal; una vez por activación enemiga, quien entre a 2\" de uno sufre 1D3 (no acumulable)." }
+        ],
         "keywords": ["Alas Aguijón Véspid", "Xenos", "Bombardero alado"]
       }
     ]
@@ -20407,44 +20334,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 6,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
-      {
-        "name": "Sentidos de Fenris",
-        "description": "Ignoran Oscurecido a corto alcance y detectan infiltradores enemigos en cobertura."
-      },
-      {
-        "name": "Cacería Salvaje",
-        "description": "El Sacerdote Rúnico invoca tormentas protectoras mientras los cazadores flanquean objetivos."
-      }
+      { "name": "Tormenta elemental", "description": "Gambito estratégico: colocas o mueves tu marcador de Tormenta en el killzone. Un operativo totalmente a 6\" en horizontal de él está totalmente dentro de tu TORMENTA (no se mide a través de muros en espacios cerrados)." },
+      { "name": "Astartes cazadores", "description": "Cada Wolf Scout puede hacer dos Disparar o dos Combatir por activación; si los dos disparos son con armas de plasma, el segundo cuesta 1 PA más, y no puede elegir dos armas a distancia PSÍQUICAS. Puede contraactuar con cualquier orden; dentro de tu TORMENTA puede cambiar de orden antes, o en lugar de hacer una acción (cuenta como contraactuar)." }
     ],
     "ploys": [
-      {
-        "id": "wolf-scouts-strat-1",
-        "name": "Tormenta de Fenris",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "El Sacerdote Rúnico proyecta un aura de 6\" que considera Oscurecidos a todos los aliados."
-      },
-      {
-        "id": "wolf-scouts-strat-2",
-        "name": "Rastreo implacable",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los Exploradores Lobo ganan +1\" al Cargar y Desgarradora contra enemigos aislados."
-      },
-      {
-        "id": "wolf-scouts-fire-3",
-        "name": "Mordisco del lobo",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "El Lobo Fenrisiano realiza un ataque gratuito cuando un aliado carga al mismo objetivo."
-      },
-      {
-        "id": "wolf-scouts-fire-4",
-        "name": "Contraataque feroz",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Permite combatir primero al recibir una carga si el Explorador tiene orden de Trabarse."
-      }
+      { "id": "wolf-scouts-strat-1", "name": "Velado por la tormenta", "kind": "strategy", "cpCost": 1, "description": "Si disparan a un Wolf Scout totalmente dentro de tu TORMENTA, repite un dado de defensa." },
+      { "id": "wolf-scouts-strat-2", "name": "Mordisco de la tormenta", "kind": "strategy", "cpCost": 1, "description": "Cuando un Wolf Scout combate a un enemigo totalmente en tu TORMENTA, ese enemigo resta 1 a Atq de sus armas cuerpo a cuerpo (mínimo 3)." },
+      { "id": "wolf-scouts-strat-3", "name": "Ira tempestuosa", "kind": "strategy", "cpCost": 1, "description": "Sus armas cuerpo a cuerpo ganan Equilibrado al combatir o replicar si está en tu TORMENTA o lo estaba al empezar la activación." },
+      { "id": "wolf-scouts-strat-4", "name": "Luchadores salvajes", "kind": "strategy", "cpCost": 1, "description": "Tras replicar, si sigue en pie y en control de ese enemigo, le inflige D3+1 daños." },
+      { "id": "wolf-scouts-fire-5", "name": "Sentidos agudos", "kind": "firefight", "cpCost": 1, "description": "Durante una acción de Disparar, sus armas a distancia ganan Alcance 6\" y Buscar ligera, y los enemigos no pueden estar oscurecidos." },
+      { "id": "wolf-scouts-fire-6", "name": "Tocado por Lokyar", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataques de un Wolf Scout (no el lobo) que combate a más de 5\" de otros amigos, repite cualquier dado." },
+      { "id": "wolf-scouts-fire-7", "name": "Contraataque", "kind": "firefight", "cpCost": 1, "description": "Al final de una activación enemiga, o tras un Combatir enemigo, un Wolf Scout hace Combatir gratis contra un objetivo restringido (no puede elegir otro enemigo)." },
+      { "id": "wolf-scouts-fire-8", "name": "Fisiología transhumana", "kind": "firefight", "cpCost": 1, "description": "Si disparan a un Wolf Scout (no el lobo), retén un éxito de defensa normal como crítico." }
     ],
     "operatives": [
       {
@@ -20501,10 +20402,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Líder veterano",
-            "description": "Permite repetir la tirada de iniciativa al inicio del punto de inflexión y combate con fiereza contra los enemigos más resistentes dentro de la Tormenta Elemental."
-          }
+          { "name": "Astucia lupina", "description": "Una vez por batalla, tras tirar iniciativa y si está en el killzone, repite tu dado." },
+          { "name": "Veterano curtido", "description": "La primera vez que iba a caer, se queda con 1 herida y no cae en el resto de la acción; se descartan los dados de ataque restantes y no se pueden usar Contraataque ni Luchadores salvajes al final de esa acción." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20539,10 +20438,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Depredador de Fenris",
-            "description": "Puede realizar la acción de Cargar incluso con orden de Ocultarse y emplear el gambito estratégico Abalanzarse para trabar a enemigos clave en combate."
-          }
+          { "name": "Depredador instintivo", "description": "Solo puede hacer Carga, Correr, Retroceder, Combatir, Guardia y Reposicionar, con las armas de su ficha; puede cargar con orden Oculto." },
+          { "name": "Abalanzarse", "description": "GAMBITO ESTRATÉGICO una vez por batalla: si tiene LPA 2+, hace gratis Carga, Retroceder o Reposicionar; hasta el final de su siguiente activación tiene -1 LPA y no puede hacer esas tres acciones." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20587,10 +20484,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Cirugía espiritual",
-            "description": "Asiste a los Exploradores Lobo cercanos restaurando heridas en combate y fortaleciendo su aguante cuando operan dentro de la Tormenta Elemental."
-          }
+          { "name": "Cirugía espiritual", "description": "Los Wolf Scout amigos (no el lobo) ignoran los cambios de atributos por herido, también en armas; se mantiene aunque caiga el Portacolmillos." },
+          { "name": "Bálsamos curativos", "description": "Un Wolf Scout amigo en su control recupera hasta D3+3 heridas. No en control de enemigos; una vez por punto de inflexión." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20635,10 +20530,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vigilancia silenciosa",
-            "description": "Combina disparos con la regla Silenciosa y acciones de Guardia de alta precisión mientras permanece posicionado dentro de la Tormenta Elemental."
-          }
+          { "name": "Ejecución velada", "description": "Totalmente en tu TORMENTA puede hacer Guardia en cualquier killzone y también con orden Oculto." },
+          { "name": "Sentidos de cazador", "description": "Hasta su siguiente activación, su carabina gana Severo, o Saturación y los enemigos no pueden estar oscurecidos para ella. No en control de enemigos." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20696,10 +20589,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tormenta canalizada",
-            "description": "Al disparar su rifle de plasma en sobrecarga completamente dentro del área de la Tormenta Elemental, pierde la regla Sobrecalentamiento y gana Castigadora."
-          }
+          { "name": "Furia de la tempestad", "description": "Totalmente en tu TORMENTA, los perfiles del rifle de plasma tienen Castigador y el de sobrecarga pierde Sobrecalentamiento." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20759,10 +20649,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mina disruptora",
-            "description": "Coloca un marcador de mina disruptora que detona al entrar un enemigo en su zona de control, restándole 1 LPA e infligiendo daño mortal agravado cerca de la tormenta."
-          }
+          { "name": "Mina disruptora", "description": "Lleva tu marcador de mina y puede recogerlo; no se coloca en el control de otro operativo; si cae llevándola y no puede colocarse, se retira." },
+          { "name": "Mina de proximidad", "description": "La primera vez que la mina queda en el control de otro operativo, se retira: -1 LPA hasta el final de su siguiente activación y 2D3+3 daños (D3+6 si la mina está a 6\" en horizontal de tu marcador de Tormenta). Si sobrevive, termina su acción. El Maestro de Trampas es inmune." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20840,10 +20728,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Invocar la Tormenta",
-            "description": "Puede invocar o reubicar el marcador de Tormenta Elemental durante el punto de inflexión y proteger a sus compañeros otorgándoles oscurecimiento dentro de la tempestad."
-          }
+          { "name": "Echar las runas", "description": "Antes de la batalla tira 3D6: cada 1-4 da una repetición de mando por 0 PM en el punto de inflexión de ese número; cada 5-6 da 1 PM." },
+          { "name": "Invocar la tormenta", "description": "PSÍQUICA. O mueves tu marcador de Tormenta, o eliges un Wolf Scout amigo que queda oscurecido mientras esté totalmente en tu TORMENTA y a más de 3\" del operativo activo, hasta la siguiente activación de este. No en control de enemigos." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20903,10 +20789,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Cacería implacable",
-            "description": "Especialistas repetibles del comando que aprovechan la Tormenta Elemental para cargar desde ocultamiento y dominar los flancos en combate cercano."
-          }
+          { "name": "Temperamento feroz", "description": "Totalmente en tu TORMENTA, sus armas tienen Severo." }
         ],
         "keywords": [
           "Exploradores Lobo",
@@ -20921,44 +20804,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 8,
     "archetypesEs": "Buscar y Destruir / Seguridad",
     "factionRules": [
-      {
-        "name": "Racha Destroza",
-        "description": "Cada 6 en ataque genera dados de Racha Destroza que puedes gastar en repetir tiradas o potenciar detonaciones."
-      },
-      {
-        "name": "Brutalidad Orka",
-        "description": "Los martillos rompetanques y baterías de kohetes demuelen blindajes y coberturas."
-      }
+      { "name": "Hasta Arriba", "description": "La primera vez en cada activación o contraataque que un operativo propio (no Garrapato Bomba) con orden En guardia hace Cargar, Disparar o Combatir (no Guardia), gana +1 LPA hasta su próxima activación; en Carga se aplica al empezar, antes de mover." },
+      { "name": "Arrase Destroza", "description": "Cada 6 retenido en un dado de ataque da 1 punto Wrecka (máx. 6 acumulados). En cada acción puedes gastar hasta 2 para retener fallos como éxitos normales; los Garrapatos Bomba no pueden gastarlos." }
     ],
     "ploys": [
-      {
-        "id": "wrecka-krew-strat-1",
-        "name": "¡A martillazos!",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Tus martillos rompetanques ganan +1 ataque al cargar contra objetivos con salvación 3+ o mejor."
-      },
-      {
-        "id": "wrecka-krew-strat-2",
-        "name": "¡Más pólvora!",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Gana 2 puntos de Racha Destroza adicionales al inicio de la fase de tiroteo."
-      },
-      {
-        "id": "wrecka-krew-fire-3",
-        "name": "¡Kabooom!",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Activa el Garrapato Bomba inmediatamente para estallar en medio de una formación enemiga."
-      },
-      {
-        "id": "wrecka-krew-fire-4",
-        "name": "¡Aguanta el golpe!",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Reduce a la mitad el daño de un impacto crítico enemigo usando pura terquedad orka."
-      }
+      { "id": "wrecka-krew-strat-1", "name": "Destrucción", "kind": "strategy", "cpCost": 1, "description": "Las armas a distancia propias tienen Saturación." },
+      { "id": "wrecka-krew-strat-2", "name": "Pasado de Vueltas", "kind": "strategy", "cpCost": 1, "description": "Cada operativo propio con orden En guardia recupera 1D3+1 heridas." },
+      { "id": "wrecka-krew-strat-3", "name": "¡Waaagh!", "kind": "strategy", "cpCost": 1, "description": "Las armas cuerpo a cuerpo propias tienen Equilibrado." },
+      { "id": "wrecka-krew-strat-4", "name": "Tipos Duros", "kind": "strategy", "cpCost": 1, "description": "Al disparar a un propio con orden En guardia, puede repetir un dado de defensa." },
+      { "id": "wrecka-krew-fire-5", "name": "Pelea de Verdad", "kind": "firefight", "cpCost": 1, "description": "Un Chiko Rompedor o el Nob Jefe puede hacer dos acciones de Combatir en su activación." },
+      { "id": "wrecka-krew-fire-6", "name": "¡Kabum!", "kind": "firefight", "cpCost": 1, "description": "Para un Disparo con arma Área: +1\" al Área y Severo contra el objetivo principal. No junto a Drill Rokkits." },
+      { "id": "wrecka-krew-fire-7", "name": "Solo un Rasguño", "kind": "firefight", "cpCost": 1, "description": "Cuando un propio (no Garrapato Bomba) recibe daño normal de un dado, ignóralo." },
+      { "id": "wrecka-krew-fire-8", "name": "Trabajo de Demolición", "kind": "firefight", "cpCost": 1, "description": "Tras Disparar o Combatir coloca un marcador junto al objetivo; los propios (no Garrapato Bomba) que ataquen a operativos a 3\" de él gastan un punto Wrecka gratis. Se retira en la siguiente Preparación." }
     ],
     "operatives": [
       {
@@ -20999,10 +20856,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Detonación rompetanques",
-            "description": "Su martillo rompetanques puede detonar en combate para infligir daño explosivo masivo a todo objetivo en su zona de control y abrir brechas en la escenografía."
-          }
+          { "name": "Detonar", "description": "Regla de arma: al infligir daño por primera vez, causa 1D6+6 (2D6+6 si es crítico) al objetivo y a cada otro operativo en su alcance de control; no se puede ignorar ni reducir; la acción termina." },
+          { "name": "Temperamento Temerario", "description": "El daño normal de 4 o más le inflige 1 menos; con orden En guardia también el crítico de 4 o más." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21036,10 +20891,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "A tope de energía",
-            "description": "Al combatir o disparar bajo orden de Trabarse, gana +1 LPA gracias a la regla de facción A tope de energía y genera puntos Destroza con cada resultado de 6."
-          }
+          { "name": "Romper Cosas", "description": "Elige terreno en su alcance de control: si es equipo lo retira; si no, coloca un marcador de Brecha y las partes de hasta 1\" de grosor a 1\" de él son accesibles." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21124,10 +20976,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Furor Destroza",
-            "description": "Dirige la carga brutal de la Krew Destroza y gasta puntos Destroza acumulados para convertir fallos de ataque en éxitos devastadores."
-          }
+          { "name": "Salva", "description": "Regla de arma: elige hasta dos objetivos válidos distintos fuera del alcance de control de operativos propios y dispara a cada uno por separado." },
+          { "name": "Jefe Destroza", "description": "Gana 1 punto Wrecka cuando hace Disparar o Combatir (no Guardia)." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21163,10 +21013,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Blindado hasta los dientes",
-            "description": "Con su blindaje reforzado, los oponentes no pueden retener dados de ataque por debajo de 6 como éxitos críticos al dispararle o combatir contra él."
-          }
+          { "name": "Machacar", "description": "Regla de arma: al golpear, puede empujar al enemigo 1\" en línea recta y luego moverse 1\" para seguir en su alcance de control." },
+          { "name": "Acorazado", "description": "Al dispararle, combatirle o responderle, el rival no puede retener como críticos resultados menores de 6." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21223,10 +21071,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Racha kompetitiva",
-            "description": "Una vez por acción de Disparar, si dispara contra un enemigo al que ya disparó otro aliado en este punto de inflexión, gana 1 punto Destroza adicional."
-          }
+          { "name": "Vena Kompetitiva", "description": "Una vez por Disparo, gana 1 punto Wrecka si dispara a un enemigo al que ya disparó otro propio este punto de inflexión." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21299,10 +21144,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Onda de choque",
-            "description": "Despliega un marcador de pulso con su kohete de pulso para crear una onda de choque que reduce el movimiento y empeora los impactos de los enemigos cercanos."
-          }
+          { "name": "Pulsa", "description": "Regla de arma: coloca un marcador Pulsa sin elegir objetivo; la tirada de ataque le da puntos Pulsa y los operativos totalmente dentro de su radio sufren 1D3; la acción termina." },
+          { "name": "Onda de Choque", "description": "Los operativos dentro del radio del marcador Pulsa tienen -2\" de Mov y empeoran en 1 el Impacto de sus armas; el marcador pierde 1 punto en cada Preparación." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21348,10 +21191,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "¡Bum!",
-            "description": "Agente prescindible que no otorga puntos de baja al rival. Al quedar incapacitado sin haber detonado, tira 1D6 y con 4+ dispara gratis sus explosivos antes de retirarse."
-          }
+          { "name": "Explosivo", "description": "Regla de arma: puede disparar en alcance de control enemigo sin elegir objetivo; él mismo es el objetivo principal y no puede tener cobertura ni oscurecimiento." },
+          { "name": "Tonto", "description": "No puede tener orden Oculto; solo Carga, Correr, Combatir, Reposición y Disparar, con armas de su ficha." },
+          { "name": "¡Bum!", "description": "Si queda incapacitado sin haber usado sus explosivos, tira dados: con algún 4+ dispara gratis los explosivos antes de retirarse." },
+          { "name": "Prescindible", "description": "No cuenta para ciertas condiciones de victoria y PV de matar, escapar o sobrevivir del rival." }
         ],
         "keywords": [
           "Krew Destroza",
@@ -21783,44 +21626,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 7,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      {
-        "name": "Campos de Camuflaje Óptico",
-        "description": "Mientras estén en cobertura o a más de 6\", los disparos enemigos sufren penalización de Oscurecido."
-      },
-      {
-        "name": "Baliza de Guiado",
-        "description": "La Estrella Guía y el Designador coordinan ataques quirúrgicos desde cualquier ángulo."
-      }
+      { "name": "Kauyon", "description": "Las armas a distancia de los battlesuits amigos ganan Preciso según dónde esté el enemigo: a 3\" de tu territorio, Preciso 1; dentro de tu territorio, Preciso 2; a 3\" de tu zona de despliegue, Preciso 3." },
+      { "name": "Campos de sigilo", "description": "Con orden Oculto, un battlesuit no puede ser visto por enemigos a más de 3\" (prevalece sobre otras reglas) y hace Retroceder por 1 PA menos." }
     ],
     "ploys": [
-      {
-        "id": "xv26-stealth-battlesuits-strat-1",
-        "name": "Interferencia electromagnética",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Los disparos realizados desde más de 6\" contra tus XV26 no pueden retener críticos."
-      },
-      {
-        "id": "xv26-stealth-battlesuits-strat-2",
-        "name": "Protocolo de infiltración",
-        "kind": "strategy",
-        "cpCost": 1,
-        "description": "Todas las armaduras de sigilo pueden realizar una acción gratuita de Correr tras disparar."
-      },
-      {
-        "id": "xv26-stealth-battlesuits-fire-3",
-        "name": "Sobrecarga de cañón rotativo",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Otorga Incesante y Saturación a un cañón rotativo hasta el final de la activación."
-      },
-      {
-        "id": "xv26-stealth-battlesuits-fire-4",
-        "name": "Despliegue de baliza",
-        "kind": "firefight",
-        "cpCost": 1,
-        "description": "Reposiciona un dron o armadura amiga hasta 6\" alrededor de la Estrella Guía."
-      }
+      { "id": "xv26-stealth-battlesuits-strat-1", "name": "Cazadores pacientes", "kind": "strategy", "cpCost": 1, "description": "Los ataques contra enemigos agotados ganan Equilibrado; los ataques a distancia además Saturación." },
+      { "id": "xv26-stealth-battlesuits-strat-2", "name": "Preparar emboscada", "kind": "strategy", "cpCost": 1, "description": "Coloca un marcador de Emboscada en tu territorio a más de 2\" de enemigos; los ataques a distancia contra enemigos a 2\" de él ganan Buscar. Se retira al final de esa acción o en el siguiente paso de preparación." },
+      { "id": "xv26-stealth-battlesuits-strat-3", "name": "Lazos de unidad", "kind": "strategy", "cpCost": 1, "description": "Si un battlesuit no dron se activa a 6\" de otro, ignora cambios a su LPA y además el penalizador de Mov o el de Impacto por herido esa activación." },
+      { "id": "xv26-stealth-battlesuits-strat-4", "name": "Contramedidas holográficas", "kind": "strategy", "cpCost": 1, "description": "Si disparan a un battlesuit desde más de 6\", el atacante descarta un éxito normal (o un crítico si no tiene normales); no se acumula con oscurecido." },
+      { "id": "xv26-stealth-battlesuits-fire-5", "name": "Retrorreactores vectoriales", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo acaba una Carga en el control de un battlesuit, interrumpe: Retroceder gratis de hasta 3\" (el rival no puede impedirlo); luego el enemigo hace Reposicionar gratis con el movimiento que le sobre." },
+      { "id": "xv26-stealth-battlesuits-fire-6", "name": "Activar retrorreactor", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraactuar, ignora la distancia vertical de una escalada y un descenso (no evita la pulgada extra del alambre de espino)." },
+      { "id": "xv26-stealth-battlesuits-fire-7", "name": "Velo fantasma", "kind": "firefight", "cpCost": 1, "description": "Al final de una activación cambia una orden de En guardia a Oculto; cada operativo una vez por batalla." },
+      { "id": "xv26-stealth-battlesuits-fire-8", "name": "Protocolos salvadores", "kind": "firefight", "cpCost": 1, "description": "Si eligen a un battlesuit como objetivo de Disparar, pasa a serlo un dron amigo visible a 3\" o menos; no sirve contra Área ni Ráfaga." }
     ],
     "operatives": [
       {
@@ -21913,10 +21730,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Controlador de drones XV26",
-            "description": "Coordina los drones MV15 y MV75 mediante Controlador de drones y realiza Marcado telemétrico concentrado por 1 PA para potenciar los disparos del equipo."
-          }
+          { "name": "Controlador de drones", "description": "GAMBITO ESTRATÉGICO si está en el killzone: un dron amigo ignora los dos primeros puntos de su regla Dron hasta el final de su siguiente activación." },
+          { "name": "Por el Bien Supremo", "description": "En el killzone, si 2+ battlesuits no dron amigos están incapacitados, suma 1 a la X de Kauyon (máx. Preciso 3; requiere al menos Preciso 1)." }
         ],
         "keywords": [
           "Armaduras de Sigilo XV26",
@@ -22000,10 +21815,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Campos de sigilo",
-            "description": "Especialista repetible equipado con campos de sigilo ópticos que lo vuelven indetectable a larga distancia mientras mantiene orden de Ocultarse."
-          }
+          { "name": "Protocolos encubiertos", "description": "Puede contraactuar con cualquier orden; si tiene orden Oculto al contraactuar, solo puede hacer Recoger marcador, Colocar marcador o acciones de misión." }
         ],
         "keywords": [
           "Armaduras de Sigilo XV26",
@@ -22087,10 +21899,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Lanzagranadas de fotones e interferencia",
-            "description": "Dispara granadas de fotones por 1 PA para desorientar enemigos visibles y emplea interferencia de sistemas para frustrar jugadas y activaciones rivales."
-          }
+          { "name": "Sensores multiespectro", "description": "APOYO. Una vez por punto de inflexión, cuando el rival va a activar un enemigo a 8\" o menos, cada battlesuit a 3\" puede hacer Correr gratis (sin acabar a 3\" de enemigos) o cambiar de orden." },
+          { "name": "Interferencia de sistemas", "description": "Un enemigo visible pierde 1 LPA hasta el final de su siguiente activación. 1 PA (2 PA con orden Oculto). No en control de enemigos." }
         ],
         "keywords": [
           "Armaduras de Sigilo XV26",
@@ -22174,10 +21984,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Marcador telemétrico",
-            "description": "Mantiene línea de visión sobre objetivos enemigos para aplicar marcadores telemétricos que mejoran los impactos y anulan la cobertura aliada."
-          }
+          { "name": "Marcador láser", "description": "Los enemigos que son objetivo válido para este operativo, o visibles para él y a 2\" de tu marcador de Emboscada, quedan marcados; los battlesuits amigos que les disparan ganan Severo." },
+          { "name": "Marcador concentrado", "description": "Elige un enemigo visible; una vez por punto de inflexión, cuando un battlesuit le dispara, mejora en 1 el Impacto de sus armas a distancia en esa acción. No en control de enemigos." }
         ],
         "keywords": [
           "Armaduras de Sigilo XV26",
@@ -22279,10 +22087,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Granadero táctico",
-            "description": "Granadero táctico armado con bomba PEM y explosivos avanzados para neutralizar objetivos acorazados y posiciones enemigas fortificadas."
-          }
+          { "name": "Granadero", "description": "Usa granadas frag, krak, de humo y de aturdimiento sin gastar usos limitados; frag y krak con +1 al Impacto." }
         ],
         "keywords": [
           "Armaduras de Sigilo XV26",
@@ -22366,10 +22171,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Baliza de guiado",
-            "description": "Transporta la Baliza de guiado para generar puntos de mando adicionales y activa contramedidas eléctricas que disuaden el fuego enemigo."
-          }
+          { "name": "Lanzador de electrochaff", "description": "Una vez por punto de inflexión, si disparan a un battlesuit (no dron) y este no está en control enemigo: hasta el final de la acción, el atacante ignora Penetración contra battlesuits visibles para el Lodestar a 3\" de él y a más de 2\" del tirador, que además cuentan como oscurecidos." },
+          { "name": "Baliza de guía", "description": "Lleva tu marcador de baliza; los no drones pueden recogerlo; si lo recoge un enemigo se descarta. En el paso de preparación, si está en el killzone y ganas PM, tira D6 +1 por objetivo a 6\": con 5+ ganas 1 PM." }
         ],
         "keywords": [
           "Armaduras de Sigilo XV26",
@@ -22393,8 +22196,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "xv26-stealth-battlesuits-gun-drone-w2", "name": "Embestida", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Dron", "description": "Solo puede Cargar, Correr, Retroceder, Combatir, Reposicionar, Disparar y usar el Lanzagranadas de fotones, con las armas de su ficha. Su LPA cuenta 1 menos para controlar marcadores y no cuenta para las bajas." },
-          { "name": "Lanzagranadas de fotones", "description": "Elige un enemigo visible y tira 1D6: con 3+ resta 2″ a su Movimiento hasta el final de su próxima activación. No puede hacerla en la zona de control de un enemigo.", "apCost": 1 }
+          { "name": "Dron", "description": "Solo puede hacer Carga, Correr, Retroceder, Combatir, Reposicionar y Disparar (el Dron de Armas también Lanzagranadas de fotones), con las armas de su ficha; su cabeza es el disco redondo; su LPA cuenta 1 menos para el control de objetivos; se ignora para las eliminaciones del rival y condiciones de escapar/sobrevivir/incapacitar." },
+          { "name": "Lanzagranadas de fotones", "description": "Elige un enemigo visible y tira D6: con 3+, -2\" de Mov hasta el final de su siguiente activación. No en control de enemigos.", "apCost": 1 }
         ],
         "keywords": ["Armaduras de Sigilo XV26", "Xenos", "Dron de fuego de apoyo"]
       },
@@ -22413,8 +22216,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "xv26-stealth-battlesuits-marker-drone-w1", "name": "Embestida", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Dron", "description": "Solo puede Cargar, Correr, Retroceder, Combatir, Reposicionar y Disparar, con las armas de su ficha. Su LPA cuenta 1 menos para controlar marcadores y no cuenta para las bajas." },
-          { "name": "Marcador láser", "description": "Quedan marcados los enemigos que sean blanco válido para él, o visibles para él y a 2″ o menos de tu marcador de Emboscada. Tus Armaduras de Sigilo ganan Severo al dispararles." }
+          { "name": "Dron", "description": "Solo puede hacer Carga, Correr, Retroceder, Combatir, Reposicionar y Disparar (el Dron de Armas también Lanzagranadas de fotones), con las armas de su ficha; su cabeza es el disco redondo; su LPA cuenta 1 menos para el control de objetivos; se ignora para las eliminaciones del rival y condiciones de escapar/sobrevivir/incapacitar." },
+          { "name": "Marcador láser", "description": "Los enemigos que son objetivo válido para este operativo, o visibles para él y a 2\" de tu marcador de Emboscada, quedan marcados; los battlesuits amigos que les disparan ganan Severo." }
         ],
         "keywords": ["Armaduras de Sigilo XV26", "Xenos", "Dron de designación"]
       }

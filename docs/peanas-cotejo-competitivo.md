@@ -4,8 +4,8 @@ La medida oficial de cada peana está en `docs/peanas-cotejo.csv`, con el PDF y 
 
 ## Estado
 
-- Los 393 agentes de la app coinciden con el cotejo. 380 tienen fuente oficial y 13 quedan sin confirmar.
-- Sin confirmar (solo comunidad, sin hoja oficial publicada): los 5 de Legión de los Condenados y 8 de los 10 de Mob de Nobz. El Jefe Noble y el Grot Cuchillo sí salen en una tarjeta de Warhammer Community.
+- Los 393 agentes de la app coinciden con el cotejo y todos tienen fuente oficial.
+- Las peanas de Legión de los Condenados y Mob de Nobz se confirmaron el 2026-12-24 con las fichas oficiales de cada equipo.
 - Corregidas en esta revisión: Servidores de Brecha y de Combate (Battleclade), Comandante (Hermanos de Progenie), Geomante, Acelerador y Reanimador (Canoptek), Iconarca y Bruja Mental (Culto del Caos), los tres jinetes exoditas (75 × 42 mm, ovalada), Lobo Fenrisiano (60 × 35 mm, ovalada) y Artillero de los Brecheros Navales.
 - El Artillero Explorador del Clado Cazador lleva 25 mm, o 60 × 35 mm ovalada con arcabuz transuránico. La app lo avisa en el texto; el visor 3D dibuja la redonda.
 

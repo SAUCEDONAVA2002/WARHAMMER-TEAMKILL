@@ -202,7 +202,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "scout-squad", onlyFor: ["sergeant"], role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con escopeta, pistola bólter o bólter.` },
   { factionId: "scout-squad", role: "any", text: "Contra un enemigo con tu ficha de Objetivo puede repetir un dado de ataque." },
-  { factionId: "scout-squad", onlyFor: ["sniper"], role: "defend", kind: "shoot", text: NO_SATURATE },
+  { factionId: "scout-squad", onlyFor: ["sniper"], role: "defend", kind: "shoot", text: `${NO_SATURATE} ${EXTRA_COVER}` },
 
   { factionId: "spectre-squad", role: "defend", kind: "shoot", text: EXTRA_COVER },
   { factionId: "spectre-squad", needs: "spectre-squad-loader", othersOnly: true, role: "attack", kind: "shoot", text: "Con el Cargador cerca, puede repetir un dado de ataque." },

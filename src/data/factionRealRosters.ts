@@ -1752,10 +1752,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Favor Oscuro",
-            "description": "Reclama fichas de Sed de Sangre para inspirar a los renegados cercanos y potenciar sus ataques."
-          }
+          { "name": "Icono de los Sangrientos", "description": "Una vez por punto de inflexión, cuando cae un Sangriento propio que tenía una de tus fichas Sangriento, si este agente está a 6\" o menos, puedes recuperar la ficha." },
+          { "name": "Liderar con fuerza", "description": "Mientras tenga una de tus fichas Sangriento o esté totalmente en el territorio rival, cuenta como bajo la Mirada de los Dioses." }
         ],
         "keywords": [
           "Sangrientos",
@@ -1791,10 +1789,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Matanza Desenfrenada",
-            "description": "Obtiene dados adicionales y golpes letales cuando carga contra agentes enemigos ya heridos."
-          }
+          { "name": "Sustento impío", "description": "Al combatir o replicar, si incapacita al enemigo de esa secuencia, recupera hasta D3 heridas." },
+          { "name": "Ofrenda de sangre", "description": "Regla de arma: al combatir o replicar con ella, la primera vez que golpea con un éxito crítico en la secuencia, ganas una ficha Sangriento." }
         ],
         "keywords": [
           "Sangrientos",
@@ -1829,10 +1825,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Mole Imparable",
-            "description": "Cuenta como dos selecciones del comando, ignora aturdimiento y aplasta a sus rivales al cargar."
-          }
+          { "name": "Avalancha de músculo", "description": "Al terminar el movimiento de una Carga, puede infligir D3 de daño a un enemigo en su zona de control." },
+          { "name": "Potenciado químicamente", "description": "Ignora los cambios a su LPA y no le afectan Choque ni Aturdidor de las armas enemigas." },
+          { "name": "Bruto", "description": "Con orden Oculto no puede usar terreno ligero como cobertura para no ser elegido (conserva sus salvaciones por cobertura)." },
+          { "name": "Corto de luces", "description": "Recoger marcador y las acciones de misión (salvo Brecha y Accionar escotilla) le cuestan 1 PA más." }
         ],
         "keywords": [
           "Sangrientos",
@@ -1878,10 +1874,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Coacción Brutal",
-            "description": "Cuenta como dos selecciones y puede forzar a un aliado cercano a ejecutar una acción extra."
-          }
+          { "name": "Disciplinario implacable", "description": "Los Sangrientos a 6\" o menos ignoran los cambios de atributos por estar heridos, también en sus armas; si uno se activa a 6\" o menos, los ignora hasta el final de su activación." },
+          { "name": "Hacer cumplir", "description": "Otro Sangriento visible a 3\" o menos hace gratis una acción de 1 PA sin mover más de 2\" (un Operador de comunicaciones no puede hacer Activación sacrílega ni Señal). No en control de enemigos." }
         ],
         "keywords": [
           "Sangrientos",
@@ -1937,10 +1931,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disparo Oculto",
-            "description": "Dispara desde cobertura manteniendo orden de ocultación cuando apunta a objetivos aislados."
-          }
+          { "name": "Capa de camuflaje", "description": "Al dispararle, si puedes retener salvaciones por cobertura, retienes una más (no se suma a la mejora por terreno elevado)." },
+          { "name": "Un nombre susurrado en sangre", "description": "GAMBITO ESTRATÉGICO en el primer punto de inflexión: elige un enemigo; al dispararle, cuenta como si tuviera una ficha Sangriento y estuviera bajo la Mirada de los Dioses." }
         ],
         "keywords": [
           "Sangrientos",
@@ -2049,12 +2041,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Fuego Sin Piedad",
-            "description": "Porta armamento especial para abrir brecha incluso disparando hacia combates trabados."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Sangrientos",
           "Caos",
@@ -2099,10 +2086,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Escudo de Asalto",
-            "description": "Su escudo reforzado mejora su salvación y bloquea impactos críticos enemigos en combate cercano."
-          }
+          { "name": "Escudo", "description": "Regla de arma: al combatir o replicar con ella, cada uno de tus bloqueos puede anular dos éxitos sin resolver." },
+          { "name": "Parapetarse", "description": "Al activarse puedes usarla: hasta el inicio de su siguiente activación resta 2\" a su Movimiento y, cuando le disparen, puedes repetir cualquiera de tus dados de defensa." }
         ],
         "keywords": [
           "Sangrientos",
@@ -2156,10 +2141,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Estimulantes Profanos",
-            "description": "Administra estimulantes químicos para curar heridas o aumentar la agresividad de un aliado cercano."
-          }
+          { "name": "Dosis regular", "description": "Al final de la selección de agentes, si está en el comando, puedes dar a otro Sangriento una regla de ESTIMULANTE para toda la batalla (no Rejuvenecido)." },
+          { "name": "Estimulantes", "description": "Un Sangriento en su zona de control recibe Rejuvenecido (recupera hasta 2D3 heridas) u otra regla para la batalla: Enfurecido (sus armas cuerpo a cuerpo tienen Implacable) o Fortificado (cuando un dado le inflige 3 o más de daño, con 5+ en 1D6 resta 1). Cada regla, una vez por agente y batalla. No en control de enemigos." }
         ],
         "keywords": [
           "Sangrientos",
@@ -3963,10 +3946,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Incursor implacable",
-            "description": "Coordina incursiones relámpago permitiendo que un aliado cercano actúe inmediatamente tras su activación mediante señas tácticas corsarias."
-          }
+          { "name": "Incursor veterano", "description": "En su activación puede hacer gratis una acción de 1 PA por la regla de Incursores Aeldari, en vez de la acción Correr." },
+          { "name": "Un paso por delante", "description": "Una vez por batalla, tras una acción enemiga, si está preparado, tira 1D6: si supera el LPA del enemigo, interrumpes y hace gratis Disparar o Combatir solo contra él (los blancos secundarios de Área sí cuentan). Después, -1 LPA hasta el final de su siguiente activación." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -4035,10 +4016,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Acechante fantasmal",
-            "description": "Su capa camaleónica y puntería aeldari le permiten disparar desde ocultación sin delatar su posición en la primera ronda."
-          }
+          { "name": "Capa de camuflaje", "description": "Cuando le disparan se ignora Saturación; si puedes retener salvaciones por cobertura, retienes una más o conviertes una en éxito crítico (no se suma a la mejora por terreno elevado)." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -4099,10 +4077,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Salto entre sombras",
-            "description": "Utiliza un arnés de salto dimensional para atravesar muros y volar sobre terreno elevado durante cargas o repliegues rápidos."
-          }
+          { "name": "Salto disforme", "description": "Al Cargar, Retroceder o Reposicionar puede saltar: se retira y se coloca totalmente a 7\" o menos en horizontal (en killzones cerrados se mide a través de muros). Salvo al Cargar, no puede quedar en control de un enemigo." },
+          { "name": "Ataque cortante", "description": "Al Reposicionar con salto, traza una línea de hasta 7\" entre la posición anterior y la nueva e inflige D3+2 de daño a un enemigo que cruce y que viera al empezar la acción." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -4171,12 +4147,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Flanqueo quirúrgico",
-            "description": "Aprovecha la movilidad corsaria para flanquear vehículos o infantería pesada y abrir brechas con descargas de energía oscura."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Corsarios Marcavacío",
           "Xenos",
@@ -4237,10 +4208,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ojo del Faolchú",
-            "description": "Envía a su halcón psíquico Faolchú a marcar objetivos ocultos tras cobertura, anulando su sigilo ante el fuego aliado."
-          }
+          { "name": "Vínculo con Faolchú", "description": "La primera vez en cada punto de inflexión que replica, si está preparado, resuelve él el primer dado de ataque." },
+          { "name": "Cazador erudito", "description": "GAMBITO ESTRATÉGICO: elige un enemigo a 9\" o menos. Una vez en el punto de inflexión, tras una acción suya con movimiento, puedes interrumpir: Reposicionar gratis (sin acabar más lejos de él) o Cargar gratis (puede cambiar de orden y debe acabar en su zona de control)." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -4288,10 +4257,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Danza de las dos hojas",
-            "description": "Combate con dos hojas de energía en perfecta sincronía, permitiéndole parar golpes mortales y contraatacar en el mismo intercambio."
-          }
+          { "name": "Maestro de esgrima", "description": "Puede Correr en una activación en la que ha Cargado, solo con el movimiento que le sobrara de la Carga (máx. 3\")." },
+          { "name": "Postura de hojas", "description": "Al combatir o replicar, puedes resolver un éxito antes del orden normal; debe usarse para bloquear." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -4338,10 +4305,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tejido de piedra espiritual",
-            "description": "Recoge la energía anímica de caídos para sanar heridas de los corsarios cercanos o concederles un punto de acción adicional."
-          }
+          { "name": "Canal de almas", "description": "PSÍQUICA. Otro corsario visible a 6\" o menos gana +1 LPA hasta el final de su siguiente activación. No en control de enemigos." },
+          { "name": "Curación de almas", "description": "PSÍQUICA. Un corsario visible a 6\" o menos recupera hasta 2D3 heridas. No en control de enemigos." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -4417,10 +4382,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Senda del vacío",
-            "description": "Teje runas protectoras alrededor de sus compañeros para desviar disparos entrantes o teleportar a un aliado fuera de peligro."
-          }
+          { "name": "Pliegue disforme", "description": "PSÍQUICA. Dos corsarios visibles a 5\" o menos intercambian sus posiciones. Si uno Cargó, Retrocedió o Reposicionó en este punto de inflexión y el otro está preparado, este no puede hacer esas acciones en su activación. No en control de enemigos." },
+          { "name": "Escudo protector", "description": "PSÍQUICA. Un corsario visible a 6\" o menos ignora el primer daño normal que le inflija un dado de ataque, hasta la siguiente activación de este agente (o hasta que caiga o repita la acción). No en control de enemigos." }
         ],
         "keywords": [
           "Corsarios Marcavacío",
@@ -20737,7 +20700,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Echar las runas", "description": "Antes de la batalla tira 3D6: cada 1-4 da una repetición de mando por 0 PM en el punto de inflexión de ese número; cada 5-6 da 1 PM." },
+          { "name": "Echar las runas", "description": "Antes de la batalla tira 3D6: cada 1-4 da una repetición de mando por 0 PM en el punto de inflexión de ese número; si al menos un dado saca 5-6, ganas 1 PM (solo 1)." },
           { "name": "Invocar la tormenta", "description": "PSÍQUICA. O mueves tu marcador de Tormenta, o eliges un Wolf Scout amigo que queda oscurecido mientras esté totalmente en tu TORMENTA y a más de 3\" del operativo activo, hasta la siguiente activación de este. No en control de enemigos." }
         ],
         "keywords": [
@@ -20865,7 +20828,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Detonar", "description": "Regla de arma: al infligir daño por primera vez, causa 1D6+6 (2D6+6 si es crítico) al objetivo y a cada otro operativo en su alcance de control; no se puede ignorar ni reducir; la acción termina." },
+          { "name": "Detonar", "description": "Regla de arma: al infligir daño por primera vez, causa 1D6+6 (2D6+6 si es crítico) al objetivo y a cada otro operativo en su alcance de control; no se puede ignorar ni reducir; la acción termina y ganas 1 punto Wrecka, más 1 por cada operativo incapacitado en ella." },
           { "name": "Temperamento Temerario", "description": "El daño normal de 4 o más le inflige 1 menos; con orden En guardia también el crítico de 4 o más." }
         ],
         "keywords": [

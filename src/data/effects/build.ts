@@ -22,6 +22,11 @@ function sourceName(factionId: string, { ploys, gear, tactic, limit }: EffectDra
   return loadout?.choices?.flatMap((choice) => choice.options).find((option) => option.id === tactic)?.name;
 }
 
+/** Fichas que lleva quien aplica la regla o su rival. */
+export const mine = (id: string, min?: number): AutoEffect["token"] => ({ on: "me", id, min });
+export const theirs = (id: string, min?: number): AutoEffect["token"] => ({ on: "foe", id, min });
+export const ours = (id: string): AutoEffect["token"] => ({ on: "team", id });
+
 export const team = (factionId: string, drafts: readonly EffectDraft[]): AutoEffect[] =>
   drafts.map((draft) => {
     const id = draft.id ?? draft.ploys?.[0] ?? draft.limit?.ploy ?? draft.gear ?? draft.tactic;

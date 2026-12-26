@@ -96,8 +96,8 @@ export interface AutoEffect {
   gear?: string;
   /** Táctica de Capítulo del comando. */
   tactic?: string;
-  /** Ficha propia que tiene que llevar encima quien aplica la regla o su rival. */
-  token?: { on: "me" | "foe"; id: string; min?: number };
+  /** Ficha propia que tiene que llevar encima quien aplica la regla, su rival o alguno de su comando en pie. */
+  token?: { on: "me" | "foe" | "team"; id: string; min?: number };
   /** Condición que la app sí conoce. */
   onlyIf?: (context: EffectContext) => boolean;
   fact?: TableFact;
@@ -122,8 +122,8 @@ export const hitOf = ({ weapon, wounded, worsened, hitCap }: SideDraft): number 
   Math.min(hitCap, weapon.hit + (wounded || worsened ? 1 : 0));
 
 /** Fichas de quien aplica la regla que lleva uno de los dos. */
-export const ownTokens = ({ me, foe }: Pick<EffectContext, "me" | "foe">, on: "me" | "foe", id: string): number =>
-  tokensOn((on === "me" ? me : foe).op, id, me.op.playerId);
+export const ownTokens = ({ me, foe }: Pick<EffectContext, "me" | "foe">, on: "me" | "foe" | "team", id: string): number =>
+  (on === "team" ? standing(me) : [(on === "me" ? me : foe).op]).reduce((sum, op) => sum + tokensOn(op, id, me.op.playerId), 0);
 
 export const standing = ({ team }: Pick<SideDraft, "team">): OperativeState[] =>
   team.filter((mate) => mate.damage < mate.maxWounds);

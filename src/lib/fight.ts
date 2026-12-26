@@ -13,6 +13,8 @@ export interface FightSide {
   woundsRemaining: number;
   /** Daño que suma su primer golpe, sin pasar de 7. */
   firstStrike?: number;
+  /** Lo que suma a su primer golpe sin ese tope. */
+  extraStrike?: number;
   /** Lo que rebaja el daño de los golpes que recibe. */
   wards?: readonly DamageWard[];
   /** Sus éxitos normales pueden bloquear críticos. */
@@ -124,9 +126,9 @@ const FIRST_STRIKE_CAP = 7;
 /** El golpe de ese dado ahora, con lo que suma por ser el primero. */
 function nextBlow(fight: Fight, side: CombatSide, die: DiceDieResult): Blow {
   const blow = blowOf(fight[side], die);
-  const { firstStrike = 0 } = fight[side];
-  if (firstStrike === 0 || fight.steps.some((step) => step.actor === side && step.action === "strike")) return blow;
-  return { ...blow, damage: Math.max(blow.damage, Math.min(FIRST_STRIKE_CAP, blow.damage + firstStrike)) };
+  const { firstStrike = 0, extraStrike = 0 } = fight[side];
+  if (firstStrike + extraStrike === 0 || fight.steps.some((step) => step.actor === side && step.action === "strike")) return blow;
+  return { ...blow, damage: Math.max(blow.damage, Math.min(FIRST_STRIKE_CAP, blow.damage + firstStrike)) + extraStrike };
 }
 
 /** Lo que haría ese dado si golpeara ahora, sin contar las defensas que tiran un D6. */

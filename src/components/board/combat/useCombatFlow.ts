@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { concealedShot } from "../../../data/combatRules";
 import { resolveEffects, type Picks, type ResolvedEffects } from "../../../lib/autoEffects";
+import { combatTokens, type CombatTokens } from "../../../lib/combatTokens";
 import { combatSetup, isDiscarded, replyDamage } from "../../../lib/combatStages";
 import type { SideScene } from "../../../lib/effectDraft";
 import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
@@ -34,6 +35,8 @@ export interface CombatOutcome {
   attackerBefore: number;
   /** Lo que la réplica hizo a quien atacó. La sala no lo aplica sola. */
   replyDamage: number;
+  /** Fichas que puso y gastó la tirada, y las que falta confirmar. */
+  tokens: CombatTokens;
   /** Ráfaga o Área: el disparo puede seguir con otros blancos. */
   spread: SpreadShot | null;
 }
@@ -303,9 +306,11 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   };
 
   // El resultado se enseña a toda la sala, también en el teléfono que no aplicó el daño.
-  const tracked = useRef<CombatOutcome | null>(null);
+  const tracked = useRef<Omit<CombatOutcome, "tokens"> | null>(null);
+  const beforeResolving = useRef<BoardState | null>(null);
   useLayoutEffect(() => {
     if (live) {
+      beforeResolving.current = board;
       if (tracked.current?.combatId !== live.id) {
         tracked.current = {
           combatId: live.id,
@@ -324,7 +329,13 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     }
     if (tracked.current && combat?.id === tracked.current.combatId && combat.status === "resolved") {
       if (isDiscarded(combat)) onNotice(`Tirada con ${combat.weaponName} descartada, sin daño`);
-      else setOutcome({ ...tracked.current, replyDamage: replyDamage(combat) });
+      else {
+        setOutcome({
+          ...tracked.current,
+          replyDamage: replyDamage(combat),
+          tokens: combatTokens(combat, beforeResolving.current ?? board),
+        });
+      }
     }
     tracked.current = null;
   });

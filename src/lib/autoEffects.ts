@@ -81,7 +81,7 @@ const draftOf = (side: SideScene): SideDraft => ({
   wounded: isWounded(side.op.maxWounds, side.op.damage),
   worsened: tokenStats(side.op).worsened,
   hitCap: 6,
-  save: side.template.save,
+  save: tokenStats(side.op).save ?? side.template.save,
   effects: side.weapon && tokenLines(side).length > 0 ? { lines: tokenLines(side) } : {},
 });
 

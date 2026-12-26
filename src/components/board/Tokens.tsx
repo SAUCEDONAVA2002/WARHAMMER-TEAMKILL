@@ -1,6 +1,6 @@
 import { CircleDot, Dices, Minus, Plus } from "lucide-react";
 import { TOKEN_BY_ID, type TokenDef } from "../../data/tokens";
-import { canRemoveToken, tokensOn } from "../../lib/tokens";
+import { canRemoveToken, EXIT_ROLL, tokensOn, type HurtExit } from "../../lib/tokens";
 import type { OperativeState, OperativeToken } from "../../types/game";
 import { BottomSheet, HudButton, IconButton } from "../hud";
 import { isStanding, splitAgentName } from "./boardUtils";
@@ -12,7 +12,10 @@ interface Badge {
   harms: boolean;
 }
 
-const countLabel = (name: string, count: number): string => (count > 1 ? `${name} ${count}` : name);
+const countLabel = ({ name, levels }: TokenDef, count: number): string => {
+  if (levels && count > 0) return `${name} ${levels[count - 1]}`;
+  return count > 1 ? `${name} ${count}` : name;
+};
 
 function badgesOf(op: OperativeState): Badge[] {
   if (!isStanding(op)) return [];
@@ -20,7 +23,7 @@ function badgesOf(op: OperativeState): Badge[] {
   return [
     ...(op.tokens ?? []).flatMap((token) => {
       const def = TOKEN_BY_ID.get(token.id);
-      return def ? [{ key: `${token.id}-${token.playerId}`, label: countLabel(def.name, token.count), harms: def.on !== "friend" }] : [];
+      return def ? [{ key: `${token.id}-${token.playerId}`, label: countLabel(def, token.count), harms: def.on !== "friend" }] : [];
     }),
     ...(aplModifier !== 0 ? [{ key: "apl", label: `LPA ${aplModifier > 0 ? "+" : ""}${aplModifier}`, harms: aplModifier < 0 }] : []),
   ];
@@ -80,7 +83,7 @@ function TokenRow({ op, def, token, ownerId, board }: { op: OperativeState; def:
     <li className={`flex items-center gap-3 px-3 py-2 ${token ? "bg-[var(--accent-deep)]" : "bg-[var(--surface-2)]"}`}>
       <span className="min-w-0 flex-1">
         <span className="font-sheet block text-lg font-bold leading-tight">
-          {countLabel(def.name, token?.count ?? 0)}
+          {countLabel(def, token?.count ?? 0)}
           {own || !owner ? null : <span className="ml-2 text-sm text-[var(--dim)]">de {owner.displayName}</span>}
         </span>
         <span className="block text-sm leading-snug text-[var(--dim)]">{def.text}</span>
@@ -92,18 +95,26 @@ function TokenRow({ op, def, token, ownerId, board }: { op: OperativeState; def:
 
 /** Todas las fichas que este jugador puede poner o quitar de un agente. */
 export function TokenSheet({ op, board, onClose }: { op: OperativeState | null; board: BoardState; onClose: () => void }) {
-  const held = op?.tokens ?? [];
-  const available = op ? board.tokensFor(op).filter((def) => tokensOn(op, def.id, board.current?.id ?? "") === 0) : [];
+  const me = board.current?.id ?? "";
+  const own = op ? board.tokensFor(op) : [];
+  const others = (op?.tokens ?? []).filter(({ id, playerId }) => playerId !== me || !own.some((def) => def.id === id));
   return (
     <BottomSheet open={op !== null} onClose={onClose} title={op ? `Fichas de ${splitAgentName(op.customName).name}` : ""}>
       {op ? (
         <ul className="flex flex-col gap-1.5">
-          {held.map((token) => {
+          {others.map((token) => {
             const def = TOKEN_BY_ID.get(token.id);
             return def ? <TokenRow key={`${token.id}-${token.playerId}`} op={op} def={def} token={token} ownerId={token.playerId} board={board} /> : null;
           })}
-          {available.map((def) => (
-            <TokenRow key={def.id} op={op} def={def} ownerId={board.current?.id ?? ""} board={board} />
+          {own.map((def) => (
+            <TokenRow
+              key={def.id}
+              op={op}
+              def={def}
+              token={op.tokens?.find(({ id, playerId }) => id === def.id && playerId === me)}
+              ownerId={me}
+              board={board}
+            />
           ))}
         </ul>
       ) : null}
@@ -111,23 +122,29 @@ export function TokenSheet({ op, board, onClose }: { op: OperativeState | null; 
   );
 }
 
+const EXIT_LABELS: Record<HurtExit, string> = {
+  roll: `y 1D6 para apagarla (${EXIT_ROLL}+)`,
+  apl: "y apagarla con 1 LPA menos",
+};
+
 /** Daño que le hacen al activarse las fichas que lleva. Lo aplica su dueño una vez por ronda. */
 export function ActivationHurt({ op, board }: { op: OperativeState; board: BoardState }) {
   if (!board.canEdit || op.playerId !== board.current?.id || !isStanding(op)) return null;
-  return board.activationHurtOf(op).map((hurt) => {
+  return board.activationHurtOf(op).flatMap((hurt) => {
     const amount = hurt.roll ? `${hurt.count}D3` : hurt.count;
-    return (
+    const exits: readonly (HurtExit | undefined)[] = hurt.def.hurt?.exits ?? [undefined];
+    return exits.map((exit) => (
       <HudButton
-        key={`${hurt.token.id}-${hurt.token.playerId}`}
+        key={`${hurt.token.id}-${hurt.token.playerId}-${exit ?? ""}`}
         tone="danger"
         disabled={board.busy}
-        onClick={() => board.applyActivationHurt(op, hurt)}
+        onClick={() => board.applyActivationHurt(op, hurt, exit)}
         icon={hurt.roll ? <Dices aria-hidden="true" className="h-5 w-5 shrink-0" /> : <Minus aria-hidden="true" className="h-5 w-5 shrink-0" strokeWidth={3} />}
         className="w-full normal-case!"
       >
-        Se activa con {hurt.def.name}: {hurt.roll ? "tirar" : "aplicar"} {amount} de daño
+        Se activa con {hurt.def.name}: {hurt.roll ? "tirar" : "aplicar"} {amount} de daño{exit ? ` ${EXIT_LABELS[exit]}` : ""}
       </HudButton>
-    );
+    ));
   });
 }
 

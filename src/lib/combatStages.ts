@@ -43,6 +43,7 @@ import {
   canRerollDie,
   combatSetup,
   DICE_OF,
+  extraStrikeOf,
   firstStrikeBonus,
   hitOn,
   powerHelps,
@@ -360,6 +361,7 @@ export function meleeFight(
     wards: wardsOf(combat, "attacker"),
     woundsRemaining: wounds.attacker.woundsRemaining,
     firstStrike: firstStrikeBonus(combat, "attacker"),
+    extraStrike: extraStrikeOf(combat, "attacker"),
     ...defences(effects?.attacker),
   };
   const defender = {
@@ -370,6 +372,7 @@ export function meleeFight(
     wards: wardsOf(combat, "defender"),
     woundsRemaining: wounds.defender.woundsRemaining,
     firstStrike: firstStrikeBonus(combat, "defender"),
+    extraStrike: extraStrikeOf(combat, "defender"),
     ...defences(effects?.defender),
   };
   const fight = combat.meleePairs ? { attacker, defender, steps: combat.meleePairs } : openFight(attacker, defender);
@@ -645,7 +648,7 @@ export function rerollDice(
   const dice = (offer.power ? spendPower(combat, side, offer.power, dieIds) : combat[key]).map((die) => {
     if (!dieIds.includes(die.id)) return die;
     const [value] = seededRollD6(`${combat.seed}:reroll:${die.id}`, 1);
-    return { ...die, value, ...readDie(value, hit, crit, obscured), rerolledFrom: die.value, rerollRule: rule };
+    return { ...die, value, ...readDie(value, hit, crit, obscured), rerolledFrom: die.value, rerollRule: rule, ...(offer.power ? { rerollPower: offer.power.id } : {}) };
   });
   return advance({ ...combat, [key]: touch(dice) }, side, after);
 }

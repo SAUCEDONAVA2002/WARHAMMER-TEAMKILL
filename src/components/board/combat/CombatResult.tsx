@@ -1,4 +1,6 @@
-import { Crosshair, Minus } from "lucide-react";
+import { useState } from "react";
+import { Crosshair, Dices, Minus } from "lucide-react";
+import { soakFor } from "../../../lib/combatTokens";
 import { getRemainingWounds, isWounded } from "../../../lib/kt24Rules";
 import type { OperativeState } from "../../../types/game";
 import { HudButton, SegmentedBar } from "../../hud";
@@ -63,6 +65,8 @@ interface CombatResultProps {
 }
 
 export function CombatResult({ board, flow, outcome, onMarkPlayed }: CombatResultProps) {
+  /** Daño que cada uno ignoró gastando su ficha. */
+  const [soaked, setSoaked] = useState<Record<string, number>>({});
   const attacker = board.operatives.find((op) => op.id === outcome.attackerId);
   const defender = board.operatives.find((op) => op.id === outcome.defenderId);
   if (!attacker || !defender) return null;
@@ -71,11 +75,19 @@ export function CombatResult({ board, flow, outcome, onMarkPlayed }: CombatResul
   if (isOwner && outcome.spread && isStanding(attacker)) {
     return <SpreadPrompt board={board} flow={flow} outcome={outcome} spread={outcome.spread} attacker={attacker} />;
   }
-  const owed = attackerHit ? 0 : outcome.replyDamage;
+  const owed = attackerHit || soaked[attacker.id] !== undefined ? 0 : outcome.replyDamage;
   const bothHit = attackerHit || owed > 0;
   const canNote = isOwner && owed > 0;
   const canMark = isOwner && !canNote && !attacker.activated && isStanding(attacker);
   const attackerName = splitAgentName(attacker.customName).name;
+  const soaks = (["attacker", "defender"] as const).flatMap((side) => {
+    const op = side === "attacker" ? attacker : defender;
+    const mine = board.canEdit && op.playerId === board.current?.id;
+    const soak = mine && board.combat?.id === outcome.combatId ? soakFor(board.combat, side, op) : null;
+    return soak && soaked[op.id] === undefined
+      ? [{ op, soak, before: side === "attacker" ? outcome.attackerBefore : outcome.defenderBefore }]
+      : [];
+  });
 
   return (
     <div role="status" className="flex min-h-full flex-col items-center gap-3">
@@ -87,6 +99,24 @@ export function CombatResult({ board, flow, outcome, onMarkPlayed }: CombatResul
         <Casualty op={defender} before={outcome.defenderBefore} board={board} paired={bothHit} />
       </div>
       <TokenOutcome key={outcome.combatId} board={board} outcome={outcome} />
+      {[attacker, defender].map((op) =>
+        soaked[op.id] === undefined ? null : (
+          <p key={op.id} role="status" className="font-sheet text-lg font-bold leading-tight text-[var(--life)]">
+            {splitAgentName(op.customName).name} ignora {soaked[op.id]} de daño.
+          </p>
+        ),
+      )}
+      {soaks.map(({ op, soak, before }) => (
+        <HudButton
+          key={op.id}
+          disabled={board.busy}
+          onClick={() => setSoaked((prev) => ({ ...prev, [op.id]: board.soakDamage(op, soak, before) }))}
+          icon={<Dices aria-hidden="true" className="h-5 w-5 shrink-0" />}
+          className="w-full max-w-xl normal-case!"
+        >
+          Gastar {soak.def.name} de {splitAgentName(op.customName).name}: ignorar 1D6 de daño
+        </HudButton>
+      ))}
       <div className="result-actions combat-cta flex w-[calc(100%+24px)] flex-col gap-2">
         {canNote ? (
           <HudButton

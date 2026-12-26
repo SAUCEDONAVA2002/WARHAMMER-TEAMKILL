@@ -6,6 +6,8 @@ export interface FallRule {
   onlyFor?: readonly string[];
   /** Agente propio que debe seguir en pie para poder usarla. */
   needs?: string;
+  /** Ficha tuya que tenía que llevar quien cae. */
+  token?: string;
   text: string;
   /** Puntos de mando que se ofrecen con un botón. */
   commandPoints?: number;
@@ -42,7 +44,8 @@ export const FALL_RULES: readonly FallRule[] = [
   {
     factionId: "celestian-insidiants",
     fallen: "own",
-    text: "Si era Inspiradora, otra agente visible o a 6\" gana una Bendición.",
+    token: "ci-inspiring",
+    text: "Era Inspiradora: otra agente visible o a 6\" gana una Bendición. Ponle su ficha.",
   },
   {
     factionId: "blooded",
@@ -66,11 +69,6 @@ export const FALL_RULES: readonly FallRule[] = [
     needs: "elucia-vhane",
     text: "Si es la primera baja de Elucia Vhane, ganas 1 PM o un uso extra de Patente de Corso.",
     commandPoints: 1,
-  },
-  {
-    factionId: "goremongers",
-    fallen: "enemy",
-    text: "Si cayó a 2\" de quien lo abatió, sube su Tanque de Sangre.",
   },
   {
     factionId: "goremongers",
@@ -117,7 +115,8 @@ export const FALL_RULES: readonly FallRule[] = [
     factionId: "murderwing",
     fallen: "enemy",
     needs: "murderwing-chaos-champion",
-    text: "Si lo abatió el Campeón del Caos y tenía tu ficha de Desafío, ganas 1 PM.",
+    token: "mw-challenge",
+    text: "Llevaba tu Desafío: si lo abatió el Campeón del Caos, ganas 1 PM.",
     commandPoints: 1,
   },
   {

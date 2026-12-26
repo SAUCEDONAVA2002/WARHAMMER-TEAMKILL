@@ -1,6 +1,6 @@
 import type { CombatRollState, CombatSetup, DamageWard, DiceDieResult, StagePower } from "../types/game";
 import type { CombatSide } from "./fight";
-import { parseWeaponRules, resolveShot } from "./kt24Rules";
+import { parseWeaponRules, resolveShot, seededRollD6 } from "./kt24Rules";
 import { softenBlow, spentWards, sureDamage, wardRoll, type Blow } from "./wards";
 
 /** Reglas que se usan después de tirar. Lo ya usado va en el primer dado de cada lado, y de ahí sale lo que cambia. */
@@ -38,6 +38,12 @@ export const firstStrikeBonus = (combat: Rolled, side: CombatSide): number =>
     (sum, { action }) => sum + (action.kind === "gain" ? (action.firstStrike ?? 0) : 0),
     combatSetup(combat).effects?.[side]?.firstStrike ?? 0,
   );
+
+/** El 1D3 que suma al primer golpe quien gastó algo para eso. */
+export const extraStrikeOf = (combat: Rolled & Pick<PoweredCombat, "seed">, side: CombatSide): number =>
+  usedPowers(combat, side)
+    .filter(({ action }) => action.kind === "gain" && action.extraStrike)
+    .reduce((sum, { id }) => sum + Math.ceil(seededRollD6(`${combat.seed}:strike:${side}:${id}`, 1)[0] / 2), 0);
 
 /** Las defensas contra el daño de un lado, con lo que endureció después de tirar. */
 export function wardsOf(combat: Rolled, side: CombatSide): DamageWard[] {

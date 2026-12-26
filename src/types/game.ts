@@ -151,6 +151,8 @@ export interface DiceDieResult {
   /** Lo que salió antes de repetirlo. Un dado solo se repite una vez. */
   rerolledFrom?: number;
   rerollRule?: RerollRule;
+  /** Poder con el que se repitió. */
+  rerollPower?: string;
   /** Otra regla ya lo cambió o lo descartó: no se repite ni se cambia más. */
   settled?: boolean;
   /** Su dueño ya decidió: no se puede repetir más. */
@@ -182,7 +184,7 @@ export type PowerAction =
   /** Mejora un paso el dado. Con `value`, solo si salió eso. */
   | { kind: "raise"; from: "fail" | "normal" | "either"; limit: number; value?: number }
   /** El arma gana reglas hasta el final de la tirada. */
-  | { kind: "gain"; rules: string[]; firstStrike?: number }
+  | { kind: "gain"; rules: string[]; firstStrike?: number; /** Suma 1D3 a su primer golpe, sin tope. */ extraStrike?: "D3" }
   /** Mejora 1 el Impacto con los dados ya tirados. */
   | { kind: "sharpen" }
   /** Al recibir un disparo, un dado de daño normal no hace nada. */

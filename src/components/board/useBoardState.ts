@@ -49,13 +49,17 @@ import {
   tokenHurtEntry,
   tokensFor,
   type ActivationHurt,
+  type HurtExit,
+  EXIT_ROLL,
 } from "../../lib/tokens";
-import type { TokenDef } from "../../data/tokens";
+import { TOKEN_BY_ID, type TokenDef } from "../../data/tokens";
+import type { Soak } from "../../lib/combatTokens";
 import { passEntry, passesInRow, ployEntry } from "../../lib/strategyPhase";
 import { deriveDeployment } from "../entry/deploymentState";
 import { deriveInitiative } from "../entry/initiativeState";
 import { actionErrorText, clamp, isStanding, MAX_VP_TOTAL, nextToPlay, resolveTemplate, teamOf, turnOrder } from "./boardUtils";
 
+const STUNNED = TOKEN_BY_ID.get("stunned");
 const MAX_CP = 20;
 const MAX_AP_SPENT = 6;
 
@@ -431,11 +435,36 @@ export function useBoardState({
       ),
     );
 
-  const applyActivationHurt = (op: OperativeState, hurt: ActivationHurt) => {
+  const applyActivationHurt = (op: OperativeState, { token, def, ...hurt }: ActivationHurt, exit?: HurtExit) => {
     if (busy || op.playerId !== currentPlayerId) return;
     const damage = rollHurt(hurt);
     setDamage(op, op.damage + damage);
-    void run(() => backend.logAction(room.code, tokenHurtEntry(op, hurt.token, damage)));
+    const falls = op.damage + damage >= op.maxWounds;
+    const die = exit === "roll" && !falls ? 1 + Math.floor(Math.random() * 6) : null;
+    const leaves = !falls && (exit === "apl" || (die !== null && die >= EXIT_ROLL));
+    const after = die === null ? "" : `, saca ${die} y ${leaves ? "la apaga" : "la conserva"}`;
+    const own = { carrier: op, actorId: currentPlayerId, ready: true };
+    const entries = [
+      tokenHurtEntry(op, token, damage, after),
+      ...(leaves ? [tokenEntry({ ...own, def, ownerId: token.playerId, by: -token.count })] : []),
+      ...(leaves && exit === "apl" && STUNNED ? [tokenEntry({ ...own, def: STUNNED, ownerId: currentPlayerId, by: 1 })] : []),
+    ];
+    void run(async () => {
+      let next = snapshot;
+      for (const entry of entries) next = await backend.logAction(room.code, entry);
+      return next;
+    });
+  };
+
+  /** Gasta la ficha y devuelve heridas de lo que acaba de recibir. */
+  const soakDamage = (op: OperativeState, { def, damage, most }: Soak, before: number): number => {
+    const ignored = Math.min(most, 1 + Math.floor(Math.random() * 6));
+    const left = Math.max(0, before - (damage - ignored));
+    writeOperative(op, { damage: op.maxWounds - left, orderState: "engage" });
+    void run(() =>
+      backend.logAction(room.code, tokenEntry({ def, ownerId: op.playerId, carrier: op, actorId: currentPlayerId, by: -1, ready: false })),
+    );
+    return ignored;
   };
 
   const deploying = deriveDeployment(snapshot) !== null;
@@ -554,6 +583,7 @@ export function useBoardState({
     changeToken,
     activationHurtOf: (op: OperativeState) => activationHurt(op, snapshot),
     applyActivationHurt,
+    soakDamage,
     setDamage,
     markPlayed: (op: OperativeState, orderState: OperativeState["orderState"]) => {
       writeOperative(op, { activated: true, orderState });

@@ -1,9 +1,8 @@
-import { addRules, dropRules, hasRule, type EffectContext } from "../../lib/effectDraft";
+import { addRules, dropRules, hasRule, ownTokens, type EffectContext } from "../../lib/effectDraft";
 import { attacks, both, clearSight, damage, fewerAttacks, gain, ignoreWound, worsenFoe } from "./apply";
-import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, SHOOTS, team } from "./build";
+import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, mine, ours, SHOOTS, team, theirs } from "./build";
 import { NEAR, SHADOW, STORM } from "./facts";
 
-const OPTICS = fact("optics", "Hizo Óptica antes de esta activación o en ella");
 const UNMOVED = fact("unmoved", "No se ha movido en esta activación, o está contraactuando");
 
 const critDamage = ({ me }: EffectContext): void => {
@@ -16,10 +15,10 @@ const betterHit = ({ me }: EffectContext): void => {
 /** Reglas de la ficha de un agente que valen para él o para todo su comando. */
 export const SHEET_EFFECTS = [
   ...team("angels-of-death", [
-    { id: "aod-eliminator-optics", name: "Ópticas", onlyFor: ["aod-eliminator"], when: SHOOTS, fact: OPTICS, text: "el objetivo no puede estar oscurecido.", apply: clearSight },
+    { id: "aod-eliminator-optics", name: "Ópticas", onlyFor: ["aod-eliminator"], when: SHOOTS, token: mine("aod-optics"), text: "el objetivo no puede estar oscurecido.", apply: clearSight },
   ]),
   ...team("battleclade", [
-    { id: "bc-omniscanner", name: "Omniescáner", when: ATTACKS, fact: fact("omniscanner", "El enemigo está marcado por tu Omniescáner"), text: "Incesante.", apply: gain("Incesante") },
+    { id: "bc-omniscanner", name: "Omniescáner", when: ATTACKS, token: theirs("bc-omniscanner"), text: "Incesante.", apply: gain("Incesante") },
     {
       id: "bc-achillan-eye",
       name: "Ojo Aquiliano",
@@ -33,7 +32,7 @@ export const SHEET_EFFECTS = [
       id: "bc-omnissiah-gaze",
       name: "Mirada del Omnissiah",
       when: SHOOTS,
-      fact: fact("gaze", "Un Auto-Proxy usó Mirada del Omnissiah sobre el objetivo"),
+      token: theirs("bc-gaze"),
       text: "Buscar ligera, y el objetivo no puede estar oscurecido.",
       apply: both(gain("Buscar ligera"), clearSight),
     },
@@ -63,11 +62,20 @@ export const SHEET_EFFECTS = [
       name: "Ultimátum fanático",
       onlyFor: ["celestian-insidiants-mortisanctus"],
       when: MELEE,
-      fact: fact("ultimatum", "El enemigo aceptó tu Ultimátum", { "1": "Todavía sin bajas", "2": "Ya incapacitó a alguien" }),
-      text: "1 Ataque más, o 2 si ya incapacitó a alguien (máximo 5).",
-      apply: (context) => attacks(Number(context.option), 5)(context),
+      token: theirs("ci-ultimatum"),
+      text: "1 Ataque más contra quien lo aceptó (máximo 5).",
+      apply: attacks(1, 5),
     },
-    { id: "ci-ultimatum-refused", name: "Ultimátum fanático", when: MELEE, fact: fact("refused", "El enemigo rechazó el Ultimátum"), text: "el enemigo tira 1 Ataque menos.", apply: fewerAttacks(1) },
+    {
+      id: "ci-ultimatum-won",
+      name: "Ultimátum cumplido",
+      onlyFor: ["celestian-insidiants-mortisanctus"],
+      when: MELEE,
+      token: mine("ci-ultimatum-won"),
+      text: "1 Ataque más el resto de la batalla (máximo 5).",
+      apply: attacks(1, 5),
+    },
+    { id: "ci-ultimatum-refused", name: "Ultimátum rechazado", when: MELEE, token: theirs("ci-ultimatum-refused"), text: "el enemigo tira 1 Ataque menos.", apply: fewerAttacks(1) },
   ]),
   ...team("chaos-cult", [
     {
@@ -130,7 +138,7 @@ export const SHEET_EFFECTS = [
       id: "mk-balefire",
       name: "Fuego Funesto",
       when: SHOOTS,
-      fact: fact("balefire", "El objetivo tiene tu ficha de Fuego Funesto"),
+      token: theirs("mk-balefire"),
       text: "suma 1 a los dos daños y gana Saturación.",
       apply: both(damage(1), gain("Saturación")),
     },
@@ -138,7 +146,7 @@ export const SHEET_EFFECTS = [
       id: "mk-balefire-shield",
       name: "Fuego Funesto",
       when: ["target"],
-      fact: fact("balefire", "Tu Mandrágora tiene tu ficha de Fuego Funesto"),
+      token: mine("mk-balefire"),
       text: "el tirador resta 1 a los dos daños (mínimo 1).",
       apply: ({ foe }) => {
         foe.weapon.dmgNormal = Math.min(foe.weapon.dmgNormal, Math.max(1, foe.weapon.dmgNormal - 1));
@@ -171,7 +179,7 @@ export const SHEET_EFFECTS = [
     },
   ]),
   ...team("ratlings", [
-    { id: "rt-designated", name: "Designar Objetivo", when: SHOOTS, weapon: /^Rifle /, fact: fact("designated", "Es el enemigo que eligió el Apañador"), text: "Letal 5+.", apply: gain("Letal 5+") },
+    { id: "rt-designated", name: "Designar Objetivo", when: SHOOTS, weapon: /^Rifle /, token: theirs("rt-designated"), text: "Letal 5+.", apply: gain("Letal 5+") },
     {
       id: "rt-hunter",
       name: "Cazador",
@@ -182,14 +190,15 @@ export const SHEET_EFFECTS = [
       text: "1 Ataque más y Brutal.",
       apply: both(attacks(1, Number.POSITIVE_INFINITY), gain("Brutal")),
     },
-    { id: "rt-optics", name: "Óptica", onlyFor: ["ratlings-sneak"], when: SHOOTS, fact: OPTICS, text: "el objetivo no puede estar oscurecido.", apply: clearSight },
-    { id: "rt-optics-static", name: "Óptica", onlyFor: ["ratlings-sneak"], when: SHOOTS, weapon: /\(estático\)$/, fact: OPTICS, text: "Letal 5+.", apply: gain("Letal 5+") },
+    { id: "rt-optics", name: "Óptica", onlyFor: ["ratlings-sneak"], when: SHOOTS, token: mine("rt-optics"), text: "el objetivo no puede estar oscurecido.", apply: clearSight },
+    { id: "rt-optics-static", name: "Óptica", onlyFor: ["ratlings-sneak"], when: SHOOTS, weapon: /\(estático\)$/, token: mine("rt-optics"), text: "Letal 5+.", apply: gain("Letal 5+") },
     {
       id: "rt-spotted",
       name: "Avistar",
       needs: "ratlings-spotter",
       when: SHOOTS,
-      fact: fact("spotted", 'El Observador avistó al objetivo y el tirador está a 3" o menos de él'),
+      token: theirs("rt-spotted"),
+      fact: fact("spotted", 'El tirador está a 3" o menos de tu Observador'),
       text: "Buscar ligera, y el objetivo no puede estar oscurecido.",
       apply: both(gain("Buscar ligera"), clearSight),
     },
@@ -201,7 +210,7 @@ export const SHEET_EFFECTS = [
       onlyFor: ["venomspitter"],
       when: SHOOTS,
       weapon: /^Descarga venenosa/,
-      fact: fact("dorsal-sac", "Hinchó el Saco Dorsal y no ha excavado desde entonces"),
+      token: mine("rav-dorsal-sac"),
       text: '1 Ataque más, Letal 5+ y sin Alcance 8".',
       apply: both(attacks(1, Number.POSITIVE_INFINITY), gain("Letal 5+"), ({ me }) => dropRules(me, /^alcance/i)),
     },
@@ -215,6 +224,27 @@ export const SHEET_EFFECTS = [
       fact: fact("alone", 'Está a más de 6" de tus otros agentes'),
       text: "Severo.",
       apply: gain("Severo"),
+    },
+  ]),
+  ...team("sanctifiers", [
+    {
+      id: "san-doused",
+      name: "Empapado",
+      when: SHOOTS,
+      onlyIf: ({ me }) => me.weapon.rules.some((rule) => /^llamas/i.test(rule)),
+      token: theirs("san-doused"),
+      text: "Buscar.",
+      apply: gain("Buscar"),
+    },
+  ]),
+  ...team("tempestus-aquilons", [
+    {
+      id: "ta-detected-blocks",
+      name: "Detectado",
+      when: MELEE,
+      token: theirs("ta-detected"),
+      text: "cada bloqueo puede parar dos éxitos.",
+      apply: gain("Escudo"),
     },
   ]),
   ...team("scout-squad", [
@@ -238,16 +268,28 @@ export const SHEET_EFFECTS = [
       text: "Letal 3+.",
       apply: gain("Letal 3+"),
     },
-    { id: "sc-sniper-optics", name: "Óptica", onlyFor: ["sniper"], when: SHOOTS, fact: OPTICS, text: "el objetivo no puede estar oscurecido.", apply: clearSight },
+    { id: "sc-sniper-optics", name: "Óptica", onlyFor: ["sniper"], when: SHOOTS, token: mine("sc-optics"), text: "el objetivo no puede estar oscurecido.", apply: clearSight },
     {
       id: "sc-auspex-scan",
       name: "Escaneo Auspex",
-      needs: "tracker",
       when: SHOOTS,
-      fact: fact("auspex-scan", 'El Rastreador hizo Escaneo Auspex y el objetivo está a 8" o menos de él'),
+      token: ours("sc-auspex"),
+      fact: fact("auspex-scan", 'El objetivo está a 8" o menos de tu Rastreador'),
       text: "el objetivo no puede estar oscurecido.",
       apply: clearSight,
     },
+    {
+      id: "sc-auspex-sniper",
+      name: "Escaneo Auspex",
+      onlyFor: ["sniper"],
+      when: SHOOTS,
+      token: ours("sc-auspex"),
+      onlyIf: (context) => ownTokens(context, "me", "sc-optics") > 0,
+      fact: fact("auspex-scan", 'El objetivo está a 8" o menos de tu Rastreador'),
+      text: "Buscar ligera, por usar también Óptica.",
+      apply: gain("Buscar ligera"),
+    },
+    { id: "sc-track", name: "Rastrear Enemigo", when: SHOOTS, token: theirs("sc-track"), text: "Buscar ligera.", apply: gain("Buscar ligera") },
   ]),
   ...team("spectre-squad", [
     {
@@ -279,12 +321,19 @@ export const SHEET_EFFECTS = [
       onlyFor: ["wolf-scouts-ojogelido"],
       when: SHOOTS,
       weapon: /^Carabina/,
-      fact: fact("hunters-senses", "Usó Sentidos de cazador", { severe: "Severo", saturate: "Saturación y no oscurecido" }),
-      text: "su carabina gana lo elegido.",
-      apply: (context) => {
-        addRules(context.me, context.option === "severe" ? "Severo" : "Saturación");
-        if (context.option === "saturate") clearSight(context);
-      },
+      token: mine("ws-senses-severe"),
+      text: "Severo.",
+      apply: gain("Severo"),
+    },
+    {
+      id: "ws-hunters-senses-saturate",
+      name: "Sentidos de cazador",
+      onlyFor: ["wolf-scouts-ojogelido"],
+      when: SHOOTS,
+      weapon: /^Carabina/,
+      token: mine("ws-senses-saturate"),
+      text: "Saturación, y el objetivo no puede estar oscurecido.",
+      apply: both(gain("Saturación"), clearSight),
     },
     {
       id: "ws-tempest-fury",
@@ -302,9 +351,9 @@ export const SHEET_EFFECTS = [
     {
       id: "xv26-focused-markerlight",
       name: "Marcador concentrado",
-      needs: "xv26-designator",
       when: SHOOTS,
       onlyIf: ({ me }) => !me.weapon.grenade,
+      token: theirs("xv-focused-markerlight"),
       limit: { per: "round" },
       text: "mejora 1 el Impacto contra el enemigo que eligió el Designador.",
       apply: betterHit,

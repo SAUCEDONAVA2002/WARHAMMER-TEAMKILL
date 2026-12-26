@@ -9,7 +9,7 @@ import { chapterTactics, resolveEffects, type CombatScene, type Picks, type Reso
 import { keepDice, rerollDice, rerollOffers, stepCost, type CombatContext, type StagedCombat } from "./combatStages";
 import { ANY_TEAM, hitOf, type AutoEffect, type SideScene } from "./effectDraft";
 import { readDie } from "./kt24Rules";
-import { blocksForbidden, DICE_OF, firstStrikeBonus, rulesOf, wardsOf } from "./powers";
+import { blocksForbidden, DICE_OF, extraStrikeOf, firstStrikeBonus, rulesOf, wardsOf } from "./powers";
 
 /** Lo que hay que forzar para que la regla tenga algo que hacer. */
 interface Trial {
@@ -78,7 +78,11 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
   const count = trial.tokens ?? token?.min ?? 1;
   const placed = token && count > 0 ? [{ id: token.id, playerId: "me", count, round, ready: true }] : [];
   const op = operative(template, "me", { ...(token?.on === "me" ? { tokens: placed } : {}), ...trial.me });
-  const mates = [...(effect.needs ? [{ templateId: effect.needs }] : []), ...(trial.mates ?? [])];
+  const mates = [
+    ...(effect.needs ? [{ templateId: effect.needs }] : []),
+    ...(token?.on === "team" ? [{ templateId: TOKEN_BY_ID.get(token.id)?.carriers?.[0] ?? template.id, tokens: placed }] : []),
+    ...(trial.mates ?? []),
+  ];
   const ploy = effect.ploys?.[0];
   const me: SideScene = {
     op,
@@ -212,6 +216,7 @@ function usePower(effect: AutoEffect, trial: Trial = {}): string {
   });
   changes.push(...rulesOf(after, side).map((rule) => `+${rule}`));
   if (offer.power.action.kind === "harden") changes.push(...wardsOf(after, side).map((ward) => `+${wardText(ward)}`));
+  if (extraStrikeOf({ ...after, seed: combat.seed }, side) > 0) changes.push("primer golpe +1D3");
   if (firstStrikeBonus(after, side) > 0) changes.push(`primer golpe +${firstStrikeBonus(after, side)}`);
   if (blocksForbidden(after)) changes.push("sin bloqueos");
   if (offer.power.action.kind === "ignore") changes.push(`${after.attackDice.filter((die) => die.cancelledBy === "ignored").length} dado normal ignorado`);
@@ -308,11 +313,12 @@ const CASES: Record<string, Case | Case[]> = {
   "celestian-insidiants-strat-1": "+Castigador",
   "celestian-insidiants-strat-2": [["", {}], ["+Equilibrado", WOUNDED]],
   "ci-inspired": ["+Severo", { as: "celestian-superior" }],
-  "ci-warrior-inspired": "Crítico 4>5, +Severo",
+  "ci-warrior-inspired": "Crítico 4>5",
   "ci-wrath": "+Incesante",
   "ci-antipsyker": ["+Letal 5+", { as: "celestian-insidiants-warrior", weapon: "Lanzaestacas Condemnor" }],
   "ci-null-field": "rival Impacto 3>4",
   "ci-ultimatum": [["Ataques 4>5", {}], ["Ataques 4>5", { option: "2" }]],
+  "ci-ultimatum-won": "Ataques 4>5",
   "ci-ultimatum-refused": "rival Ataques 4>3",
 
   "chaos-cult-strat-1": ["Impacto 5>4", WOUNDED],
@@ -322,12 +328,12 @@ const CASES: Record<string, Case | Case[]> = {
   "cult-ruinous-icon": "Normal 3>4, Crítico 6>7",
 
   "exodite-dragon-masters-strat-1": "+Equilibrado",
-  "exodite-dragon-masters-strat-2": [["+Equilibrado", {}], ["+Incesante", { option: "7" }]],
+  "exodite-dragon-masters-strat-2": [["+Equilibrado", {}], ["+Incesante", { tokens: 2 }], ["", { tokens: 0 }]],
   "exodite-dragon-masters-fire-6": ["Impacto 4>3", WOUNDED],
   "edm-lileathan-crystal-matrices": "+Penetración 1",
   "edm-darkscale": ["Impacto 4>3", WOUNDED],
 
-  "goremongers-strat-3": [["+Equilibrado", {}], ["+Implacable", { option: "full" }]],
+  "goremongers-strat-3": [["+Equilibrado", {}], ["+Implacable", { tokens: 2 }], ["", { tokens: 0 }]],
   "goremongers-fire-7": "+Severo",
   "gm-chaos-sigil": "Penetración 1 menos",
   "gm-blood-fuel": "+Severo",
@@ -366,7 +372,8 @@ const CASES: Record<string, Case | Case[]> = {
   "murderwing-challenge": [["+Equilibrado", {}], ["+Castigador", { option: "Castigador" }]],
 
   "nc-warrior": [["", {}], ["+Letal 5+", { foe: { damage: 6 } }], ["+Letal 5+", { foe: { maxWounds: 7 } }]],
-  "nc-grisly-trophy": "rival Ataques 4>3",
+  "nc-grisly-trophy": [["rival Ataques 4>3", {}], ["", { tokens: 0 }]],
+  "nc-trophy-bearer": "rival Ataques 4>3",
   "nc-cruelty": [["", {}], ["+Letal 4+", WEAK_FOE]],
 
   "nobz-mob-strat-1": "+Castigador",
@@ -381,7 +388,7 @@ const CASES: Record<string, Case | Case[]> = {
   "rt-designated": "+Letal 5+",
   "rt-hunter": "Ataques 3>4, +Brutal",
   "rt-optics": "no oscurecido",
-  "rt-optics-static": "+Letal 5+, no oscurecido",
+  "rt-optics-static": "+Letal 5+",
   "rt-spotted": "+Buscar ligera, no oscurecido",
 
   "raveners-strat-1": [["+Equilibrado", {}], ["+Incesante", { option: "inside" }]],
@@ -400,7 +407,13 @@ const CASES: Record<string, Case | Case[]> = {
   "sc-bipod": "+Incesante",
   "sc-grapnel-assault": "+Letal 3+",
   "sc-sniper-optics": "no oscurecido",
-  "sc-auspex-scan": "no oscurecido",
+  "sc-auspex-scan": [["no oscurecido", {}], ["", { tokens: 0 }]],
+  "sc-auspex-sniper": [
+    ["+Buscar ligera", { me: { tokens: [{ id: "sc-optics", playerId: "me", count: 1, round: 2, ready: true }] } }],
+    ["no oscurecido", {}],
+  ],
+  "sc-track": "+Buscar ligera",
+  "san-doused": ["+Buscar", { weapon: "Luz sagrada" }],
 
   "spectre-squad-strat-2": "+Equilibrado",
   "spectre-squad-strat-3": "+Devastadora 1",
@@ -411,6 +424,7 @@ const CASES: Record<string, Case | Case[]> = {
   "tempestus-aquilons-strat-1": [["+Equilibrado", {}], ["", { mates: [{ activated: true }] }], ["+Equilibrado", { mates: [{ activated: true }, {}, {}] }]],
   "tempestus-aquilons-strat-2": [["+Severo", {}], ["", SPENT_FOE]],
   "tempestus-aquilons-strat-4": ["Ataques 3>4", { as: "grenadier" }],
+  "ta-detected-blocks": "+Escudo",
   "ta-marksman": [["+Severo", {}], ["", { foe: { orderState: "conceal" } }]],
 
   "vespid-stingwings-strat-3": "+Equilibrado, +Penetración 1",
@@ -425,7 +439,8 @@ const CASES: Record<string, Case | Case[]> = {
   "ws-frost-weapons": "+Letal 5+",
   "wolf-scouts-fire-5": '+Buscar ligera, +Alcance 6", no oscurecido',
   "ws-runic-charms": "Penetración 1 menos",
-  "ws-hunters-senses": [["+Severo", {}], ["+Saturación, no oscurecido", { option: "saturate" }]],
+  "ws-hunters-senses": "+Severo",
+  "ws-hunters-senses-saturate": "+Saturación, no oscurecido",
   "ws-tempest-fury": ["-Sobrecalentamiento, +Castigador", { weapon: "Rifle de plasma (sobrecarga)" }],
   "ws-fierce-temperament": "+Severo",
 
@@ -470,10 +485,10 @@ const CASES: Record<string, Case | Case[]> = {
   "battleclade-strat-2": "3+: -1 con 4+",
   "brood-brothers-strat-3": "cover extra",
   "bb-resilient": "3+ normal: -1",
-  "celestian-insidiants-strat-4": "+Severo, 4+: -1",
+  "celestian-insidiants-strat-4": "4+: -1",
   "cult-invigoration": "4+: -1",
   "cult-regeneration": "3+: -1 con 5+",
-  "edm-mercurial-speed": [["kept normal", {}], ["kept crit", { option: "7" }]],
+  "edm-mercurial-speed": [["kept normal", {}], ["kept crit", { tokens: 2 }]],
   "gm-brutish": "1+: normal",
   "goremongers-strat-1": "1+: half una vez mínimo 2",
   "hernkyn-yaegirs-strat-3": "1+: half una vez mínimo 2",
@@ -533,7 +548,7 @@ const CASES: Record<string, Case | Case[]> = {
   "blades-of-khaine-strat-1": ["repite iguales", ["no se ofrece", { me: { activated: true } }]],
   "bok-wraithbone-talisman": "2>éxito, 2 descartado",
   "bok-rune-of-shielding": "1 dado normal ignorado",
-  "bb-crossfire": "repite los que quieras",
+  "bb-crossfire": [["repite 1", {}], ["repite 1", { tokens: 1 }], ["repite los que quieras", { tokens: 9 }], ["no se ofrece", { tokens: 0 }]],
   "bb-psiren": "repite 1",
   "brood-brothers-fire-7": [
     ["2>éxito, 1 PM", { as: "bb-gunner" }],
@@ -560,7 +575,7 @@ const CASES: Record<string, Case | Case[]> = {
   "exodite-dragon-masters-fire-8": [["repite los que quieras, 1 PM", { foe: { damage: 9 } }], "no se ofrece"],
   "edm-clan-talismans": "2>éxito, 2 descartado",
   "edm-dragonscale-mesh": "3>crítico",
-  "goremongers-strat-4": [["repite 1", { option: "half" }], ["repite los que quieras", { option: "full" }]],
+  "goremongers-strat-4": [["repite 1", {}], ["repite los que quieras", { tokens: 2 }], ["no se ofrece", { tokens: 0 }]],
   "gm-apotheosis": "1 dado normal ignorado",
   "hy-kv-ceramide-undersuit": [["repite 1", { foeRules: ['Área 2"'] }], "no se ofrece"],
   "hy-no-kin": [["2>éxito", { uses: ["hernkyn-yaegirs-fire-7"] }], "no se ofrece"],
@@ -582,6 +597,7 @@ const CASES: Record<string, Case | Case[]> = {
     ["no se ofrece", { against: "kommandos" }],
   ],
   "nc-portent": "1 dado normal ignorado",
+  "nm-riled": [["primer golpe +1D3", {}], ["no se ofrece", { me: { orderState: "conceal" } }], ["no se ofrece", { tokens: 0 }]],
   "nobz-mob-strat-4": "repite 1",
   "nobz-mob-fire-7": "sin bloqueos, 1 PM",
   "rat-purloined-rations": "3>éxito",

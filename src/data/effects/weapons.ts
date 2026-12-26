@@ -1,9 +1,9 @@
 import { addRules, dropRules, hasRule, ownTokens, standing, type EffectContext, type SideDraft } from "../../lib/effectDraft";
 import { parseWeaponRules } from "../../lib/kt24Rules";
-import { aplChange } from "../../lib/tokens";
+import { aplChange, tokensOn } from "../../lib/tokens";
 import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, worsenFoe } from "./apply";
-import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, SHOOTS, SHOT_AT, team } from "./build";
-import { CHARGED, CONTESTS, FAR, INSPIRED, MATRIX, MOVED, NEAR, SERMON, SHADOW, SPEED, STILL, STORM, TANK, TUNNEL } from "./facts";
+import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, mine, SHOOTS, ours, SHOT_AT, team, theirs } from "./build";
+import { CHARGED, CONTESTS, FAR, MATRIX, MOVED, NEAR, SERMON, SHADOW, STILL, STORM, TUNNEL } from "./facts";
 
 const CLOAK = "si guarda cobertura, retiene una salvación más o convierte una en crítica, a elección del defensor.";
 
@@ -34,7 +34,6 @@ const AVENGERS = ["bok-dire-avenger-exarch", "bok-dire-avenger-warrior"];
 const BANSHEES = ["bok-banshee-exarch", "bok-banshee-warrior"];
 const GROTS = ["nobz-mob-bomb-grot", "nobz-mob-knife-grot", "nobz-mob-gun-grot"];
 const DRONES = ["xv26-stealth-battlesuits-gun-drone", "xv26-stealth-battlesuits-marker-drone"];
-const PREY = fact("prey", "Es tu presa de este punto de inflexión");
 const LOW = fact("low", 'El objetivo está al menos 2" más abajo');
 const HIGH = fact("high", 'Está al menos 2" sobre el suelo o usó impulso en esta activación');
 const CONTAGION = 'el rival empeora 1 su Impacto (no se suma a estar Herido) y resta 2" a su Movimiento.';
@@ -221,21 +220,21 @@ export const WEAPON_EFFECTS = [
     { gear: "cc-phase-shifter", onlyFor: ["canoptek-geomancer"], when: SHOT_AT, onlyIf: piercing, limit: ONCE, text: "la Penetración del arma empeora 1.", apply: softenPiercing },
   ]),
   ...team("celestian-insidiants", [
-    { ploys: ["celestian-insidiants-strat-1"], when: ACTS, fact: fact("suspect", "El objetivo tiene tu ficha de Sospecha"), text: "Castigador.", apply: gain("Castigador") },
+    { ploys: ["celestian-insidiants-strat-1"], when: ACTS, token: theirs("ci-suspicion"), text: "Castigador.", apply: gain("Castigador") },
     { ploys: ["celestian-insidiants-strat-2"], when: ATTACKS, onlyIf: ({ me }) => me.wounded, text: "Equilibrado por estar herida.", apply: gain("Equilibrado") },
-    { id: "ci-inspired", name: "Inspiración", when: ATTACKS, fact: INSPIRED, text: "Severo.", apply: gain("Severo") },
+    { id: "ci-inspired", name: "Inspiradora", when: ATTACKS, token: mine("ci-inspiring"), text: "Severo.", apply: gain("Severo") },
     {
       id: "ci-warrior-inspired",
       name: "Guerrera",
       onlyFor: ["celestian-insidiants-warrior"],
       when: ATTACKS,
-      fact: INSPIRED,
+      token: mine("ci-inspiring"),
       text: "suma 1 al daño crítico.",
       apply: ({ me }) => {
         me.weapon.dmgCrit += 1;
       },
     },
-    { id: "ci-wrath", name: "Bendición de Ira", when: ATTACKS, fact: fact("wrath", "Recibió la Bendición de Ira"), text: "Incesante.", apply: gain("Incesante") },
+    { id: "ci-wrath", name: "Bendición de Ira", when: ATTACKS, token: mine("ci-wrath"), text: "Incesante.", apply: gain("Incesante") },
     {
       id: "ci-antipsyker",
       name: "Antipsíquico*",
@@ -253,14 +252,14 @@ export const WEAPON_EFFECTS = [
     { ploys: ["chaos-cult-strat-4"], onlyFor: ABERRANTS, when: MELEE, text: "el rival empeora 1 su Impacto (no se suma a estar Herido).", apply: worsenFoe },
   ]),
   ...team("exodite-dragon-masters", [
-    { ploys: ["exodite-dragon-masters-strat-1"], except: ["drakolithe"], when: SHOOTS, fact: SPEED, text: "Equilibrado con 4+.", apply: gain("Equilibrado") },
+    { ploys: ["exodite-dragon-masters-strat-1"], except: ["drakolithe"], when: SHOOTS, token: mine("edm-speed"), text: "Equilibrado con Velocidad 4+.", apply: gain("Equilibrado") },
     {
       ploys: ["exodite-dragon-masters-strat-2"],
       except: ["drakolithe"],
       when: FIGHTS,
-      fact: SPEED,
-      text: "Equilibrado con 4+, Incesante con 7+.",
-      apply: ({ me, option }) => addRules(me, option === "7" ? "Incesante" : "Equilibrado"),
+      token: mine("edm-speed"),
+      text: "Equilibrado con Velocidad 4+, Incesante con 7+.",
+      apply: (context) => addRules(context.me, ownTokens(context, "me", "edm-speed") > 1 ? "Incesante" : "Equilibrado"),
     },
     {
       limit: { per: "round", ploy: "exodite-dragon-masters-fire-6", cost: 1, lasts: "nextActivation" },
@@ -276,9 +275,9 @@ export const WEAPON_EFFECTS = [
     {
       ploys: ["goremongers-strat-3"],
       when: MELEE,
-      fact: TANK,
+      token: mine("gm-tank"),
       text: "Equilibrado con el tanque a medio, Implacable si está lleno.",
-      apply: ({ me, option }) => addRules(me, option === "full" ? "Implacable" : "Equilibrado"),
+      apply: (context) => addRules(context.me, ownTokens(context, "me", "gm-tank") > 1 ? "Implacable" : "Equilibrado"),
     },
     { limit: { ...ONCE, ploy: "goremongers-fire-7", cost: 1 }, when: FIGHTS, text: "Severo. Solo si cargó en esta activación.", apply: gain("Severo") },
     { gear: "gm-chaos-sigil", when: SHOT_AT, onlyIf: piercing, limit: ONCE, text: "la Penetración del arma empeora 1.", apply: softenPiercing },
@@ -316,7 +315,7 @@ export const WEAPON_EFFECTS = [
     { gear: "hy-firestorm-bolt-shells", when: SHOOTS, weapon: /^Escopeta bólter \(corto alcance\)/, limit: ONCE, text: 'Área 1".', apply: gain('Área 1"') },
   ]),
   ...team("inquisitorial-agents", [
-    { ploys: ["inquisitorial-agents-strat-3"], when: ATTACKS, fact: PREY, text: "Incesante.", apply: gain("Incesante") },
+    { ploys: ["inquisitorial-agents-strat-3"], when: ATTACKS, token: theirs("ia-quarry"), text: "Incesante.", apply: gain("Incesante") },
     { id: "ia-penal-legionnaire", name: "Legionario penal", onlyFor: ["inquisitorial-penal-legionnaire"], when: ATTACKS, onlyIf: ({ foe }) => isHurt(foe), text: "Implacable contra un enemigo que perdió heridas.", apply: gain("Implacable") },
     {
       id: "ia-denunciation",
@@ -393,7 +392,8 @@ export const WEAPON_EFFECTS = [
       name: "Desafío",
       onlyFor: ["murderwing-chaos-champion"],
       when: MELEE,
-      fact: fact("challenge", "Tiene tu ficha de Desafío", {
+      token: theirs("mw-challenge"),
+      fact: fact("challenge", "Desafío: regla del arma del Campeón", {
         Equilibrado: "Equilibrado",
         Brutal: "Brutal",
         Castigador: "Castigador",
@@ -414,9 +414,12 @@ export const WEAPON_EFFECTS = [
       text: "Letal 5+ contra un enemigo herido o de 7 Heridas o menos.",
       apply: gain("Letal 5+"),
     },
+    { id: "nc-trophy-bearer", name: "Trofeo macabro", when: MELEE, token: mine("nc-trophy"), text: "el enemigo tira 1 Ataque menos.", apply: fewerAttacks(1) },
     {
       gear: "nc-grisly-trophy",
       when: HURT,
+      token: ours("nc-trophy"),
+      onlyIf: ({ me, foe }) => foe.weapon.kind === "ranged" || tokensOn(me.op, "nc-trophy", me.op.playerId) === 0,
       fact: fact("trophy", 'El enemigo está visible a 2" o menos de quien lleva el Trofeo macabro'),
       text: "el enemigo tira 1 Ataque menos.",
       apply: fewerAttacks(1),

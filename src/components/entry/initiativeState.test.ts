@@ -47,3 +47,16 @@ test("tras un empate se vuelve a tirar, sin la opción de elegir", () => {
   const again = stateOf(roll(2, "a", 4), roll(3, "b", 4), log(4, "initiative", { tiedRoll: 4 }), roll(5, "a", 6));
   assert.notEqual(rollProgress(again), rollProgress(tied));
 });
+
+test("entre dos, el empate lo decide quien no tenía la iniciativa", () => {
+  const tied = (hadInitiative: string | null) =>
+    deriveInitiative({
+      room: { status: "playing", phase: "strategy", round: 2 },
+      players,
+      operatives: [],
+      logs: [log(1, "round", { round: 2, hadInitiative }), roll(2, "a", 4), roll(3, "b", 4), log(4, "initiative", { tiedRoll: 4 })],
+    } as unknown as RoomSnapshot);
+  assert.deepEqual([tied("a").stage, tied("a").winnerId, tied("b").winnerId], ["choosing", "b", "a"]);
+  assert.deepEqual(Object.keys(tied("a").rolls), ["a", "b"]);
+  assert.equal(tied(null).stage, "rolling");
+});

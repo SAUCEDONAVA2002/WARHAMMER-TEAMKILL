@@ -1557,7 +1557,7 @@ async function handleApiRequest(
           [
             room.id,
             room.round,
-            `Empate de iniciativa en ${maxRoll}. Repitan tirada.`,
+            `Empate de iniciativa en ${maxRoll}.`,
             JSON.stringify({ tiedRoll: maxRoll }),
           ],
         );

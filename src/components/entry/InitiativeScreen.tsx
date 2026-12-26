@@ -73,6 +73,7 @@ export function InitiativeScreen({
   const winner =
     state.winnerId && allLanded ? contenders.find((p) => p.id === state.winnerId) : undefined;
   const tieRevealed = showingTie && allLanded;
+  const brokeTie = winner !== undefined && state.tie?.rolls === state.rolls;
   const pending = contenders.filter((p) => !state.rolls[p.id]);
   const iMustRoll = Boolean(me && !state.rolls[me.id]) && (!showingTie || tieRevealed);
   const starter = contenders.find((p) => p.id === state.starterId);
@@ -133,7 +134,7 @@ export function InitiativeScreen({
       return (
         <span className="en-stamp font-sheet inline-flex items-center gap-1.5 bg-[var(--amber)] px-2 py-1 text-lg font-extrabold uppercase leading-none text-[var(--on-accent)]">
           <Crown aria-hidden="true" className="h-5 w-5" />
-          Gana con {roll?.value}
+          {brokeTie ? `Empate a ${roll?.value}: decide` : `Gana con ${roll?.value}`}
         </span>
       );
     }
@@ -267,7 +268,7 @@ export function InitiativeScreen({
           </HudButton>
         ) : iWon ? (
           <StarterChoice
-            title={`Ganaste. ¿Quién empieza la ronda ${room.round}?`}
+            title={`${brokeTie ? "Empate: decides tú" : "Ganaste"}. ¿Quién empieza la ronda ${room.round}?`}
             players={lineup}
             currentPlayerId={currentPlayerId}
             busy={busy === "choosing"}

@@ -115,6 +115,14 @@ export function deriveInitiative(snapshot: RoomSnapshot): InitiativeState {
   }
 
   const contenders = getActivePlayers(snapshot.players);
+  // Entre dos, el empate no se repite: decide quien no tenía la iniciativa en la ronda anterior.
+  const { hadInitiative } = start.payload;
+  if (state.tie && Object.keys(rolls).length === 0 && contenders.length === 2) {
+    const decider = contenders.find((p) => p.id !== hadInitiative);
+    if (decider && contenders.some((p) => p.id === hadInitiative)) {
+      return { ...state, stage: "choosing", rolls: state.tie.rolls, winnerId: decider.id };
+    }
+  }
   const everyoneRolled = contenders.length > 0 && contenders.every((p) => rolls[p.id] !== undefined);
   if (everyoneRolled) {
     const best = Math.max(...contenders.map((p) => rolls[p.id]?.value ?? 0));

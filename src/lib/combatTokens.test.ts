@@ -212,3 +212,60 @@ describe("fichas que gastan un arma o una defensa", () => {
     assert.deepEqual(gained(shot({ weaponName: "Pistolas automáticas gemelas" }), { me: "goremongers" }), []);
   });
 });
+
+describe("fichas de los equipos desclasificados", () => {
+  test("Frenesí: la gana quien iba a caer, y dura hasta que acabe su activación", () => {
+    const herd = { foe: "fellgor-ravagers", me: "death-korps" };
+    assert.deepEqual(gained(shot({ resolvedDamage: 10 }), herd), ["d fr-frenzy"]);
+    assert.deepEqual(gained(shot({ resolvedDamage: 9 }), herd), []);
+    const change = (d: Partial<OperativeState>) =>
+      combatTokens(shot({ resolvedDamage: 10 }), {
+        players: [{ id: "me", factionId: "death-korps" }, { id: "foe", factionId: "fellgor-ravagers" }] as PlayerRecord[],
+        operatives: [operative("a", "me"), operative("d", "foe", d)],
+        room: { round: 1, activeOperativeId: "d" } as RoomRecord,
+      }).changes[0].ready;
+    assert.deepEqual([change({}), change({ activated: true })], [true, false]);
+  });
+
+  test("Frenesí: la pierde con un crítico o con dos dados; un golpe solo en combate se pregunta", () => {
+    const mad = { foe: "fellgor-ravagers", me: "death-korps", d: { damage: 9, ...held("fr-frenzy", "foe") } };
+    const hits = (...kinds: ("crit" | "normal")[]) => ({ attackDice: kinds.map((kind, i) => die(`atk-${i}`, kind)) });
+    assert.deepEqual(gained(shot(hits("crit")), mad), ["d -fr-frenzy"]);
+    assert.deepEqual(gained(shot(hits("normal", "normal")), mad), ["d -fr-frenzy"]);
+    assert.deepEqual(gained(shot(hits("normal")), mad), []);
+    assert.deepEqual(gained(fray(hits("normal")), mad), ["?d -fr-frenzy"]);
+  });
+
+  test("Dolor: una por herir, una por abatir y dos si tenía 12 heridas; repetir gasta una sola", () => {
+    const archon = { me: "hand-of-the-archon" };
+    assert.deepEqual(gained(shot({ resolvedDamage: 6 }), archon), ["a hota-pain"]);
+    assert.deepEqual(gained(shot({ resolvedDamage: 6 }), { ...archon, d: { damage: 6 } }), ["a hota-pain"]);
+    assert.deepEqual(gained(shot({ resolvedDamage: 1 }), { ...archon, d: { damage: 6 } }), []);
+    assert.deepEqual(gained(shot({ resolvedDamage: 3 }), archon), []);
+    assert.deepEqual(gained(shot({ resolvedDamage: 12 }), { ...archon, d: { maxWounds: 12 } }), ["a hota-pain x2"]);
+    const again = { rerollPower: "hota-pain", rerolledFrom: 1 };
+    const dice = [die("atk-0", "normal", { ...used("hota-pain"), ...again }), die("atk-1", "fail", again)];
+    assert.deepEqual(gained(shot({ attackDice: dice, resolvedDamage: 0 }), { ...archon, a: held("hota-pain", "me", 3) }), ["a -hota-pain"]);
+  });
+
+  test("Rencor: sobre quien abate a uno de los tuyos, también si lo hace replicando", () => {
+    assert.deepEqual(gained(shot({ resolvedDamage: 10 }), { me: "death-korps", foe: "hearthkyn-salvagers" }), ["a hs-grudge"]);
+    assert.deepEqual(gained(shot({}), { me: "death-korps", foe: "hearthkyn-salvagers" }), []);
+  });
+
+  test("Escudo protector se gasta al frenar un dado", () => {
+    const warded = shot({ attackDice: [die("atk-0", "normal", { wards: [{ name: "Escudo protector", by: 3 }] })], resolvedDamage: 0 });
+    assert.deepEqual(gained(warded, { me: "death-korps", foe: "corsair-voidscarred", d: held("cv-warding-shield", "foe") }), ["d -cv-warding-shield"]);
+  });
+
+  test("Crueldad humillante con cualquier daño; Quemamentes con un crítico que hace daño", () => {
+    assert.deepEqual(gained(shot({ weaponRules: ["Crueldad humillante*"] }), { me: "void-dancer-troupe" }), ["d vd-cruelty"]);
+    assert.deepEqual(gained(shot({ weaponRules: ["Quemamentes*"] }), { me: "warpcoven" }), []);
+    assert.deepEqual(gained(shot({ weaponRules: ["Quemamentes*"], attackDice: [die("atk-0", "crit")] }), { me: "warpcoven" }), ["d wc-mindburn"]);
+  });
+
+  test("la Llamarada de las Novicias depende de un ardid: se pregunta", () => {
+    const flamer = { weaponName: "Lanzallamas del Ministorum", attackDice: [die("atk-0", "crit")] };
+    assert.deepEqual(gained(shot(flamer), { me: "novitiates" }), ["?d nov-blaze"]);
+  });
+});

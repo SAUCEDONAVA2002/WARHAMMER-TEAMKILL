@@ -22,11 +22,6 @@ export const FALL_RULES: readonly FallRule[] = [
     commandPoints: 1,
   },
   {
-    factionId: "hearthkyn-salvagers",
-    fallen: "own",
-    text: "Quien lo abatió recibe una de tus fichas de Rencor para toda la batalla.",
-  },
-  {
     factionId: "hierotek-circle",
     fallen: "own",
     text: "Si es su primera caída, pon un marcador de Reanimación. Si vuelve, déjalo con 1 herida: el rival pierde la baja.",
@@ -34,7 +29,7 @@ export const FALL_RULES: readonly FallRule[] = [
   {
     factionId: "fellgor-ravagers",
     fallen: "own",
-    text: "Si no tenía ficha de Frenesí, la gana y sigue en juego. Para el rival ya cuenta como baja.",
+    text: "Si no había tenido Frenesí, ponle esa ficha: sigue en juego, aunque para el rival ya cuenta como baja.",
   },
   {
     factionId: "void-dancer-troupe",
@@ -78,11 +73,6 @@ export const FALL_RULES: readonly FallRule[] = [
     commandPoints: 1,
   },
   {
-    factionId: "hand-of-the-archon",
-    fallen: "enemy",
-    text: "Quien lo abatió gana una ficha de Dolor.",
-  },
-  {
     factionId: "novitiates",
     fallen: "enemy",
     needs: "novitiates-superior",
@@ -97,7 +87,8 @@ export const FALL_RULES: readonly FallRule[] = [
   {
     factionId: "farstalker-kinband",
     fallen: "enemy",
-    text: "Si era tu marca, puedes elegir otra para esta ronda.",
+    token: "fk-mark",
+    text: "Era tu marca: puedes elegir otra para esta ronda.",
   },
   {
     factionId: "chaos-cult",

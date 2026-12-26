@@ -1,7 +1,7 @@
 import { FALL_RULES, type FallRule } from "../data/fallRules";
 import type { OperativeState, PlayerRecord } from "../types/game";
 import { isIncapacitated } from "./kt24Rules";
-import { tokensOn } from "./tokens";
+import { isUndying, tokensOn } from "./tokens";
 
 const MAX_GRADE = 5;
 
@@ -37,7 +37,8 @@ export function killThresholds(enemies: number): number[] {
 
 function tallyOf(enemies: OperativeState[]): KillTally {
   const counted = enemies.filter((op) => !IGNORED_FOR_KILL_OP.has(op.templateId));
-  const down = counted.filter((op) => isIncapacitated(op.maxWounds, op.damage)).length;
+  // Para el rival cuenta como baja desde que gana la ficha que lo mantiene en juego.
+  const down = counted.filter((op) => isIncapacitated(op.maxWounds, op.damage) || isUndying(op)).length;
   const thresholds = counted.length > 0 ? killThresholds(counted.length) : [];
   return {
     down,

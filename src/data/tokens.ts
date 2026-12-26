@@ -4,6 +4,8 @@ export interface TokenStats {
   apl?: number;
   /** Pulgadas de Movimiento, además de lo que quite estar herido. */
   mov?: number;
+  /** Estar herido no le quita Movimiento. */
+  sureFooted?: true;
   /** Salvación que tiene mientras la lleva. */
   save?: number;
   /** Empeora 1 el Impacto; no se suma a estar herido. */
@@ -37,8 +39,10 @@ export interface TokenGain {
 }
 
 export interface TokenLoss {
-  /** Regla que la gasta al usarse después de tirar; quita una ficha por cada dado repetido. */
+  /** Regla que la gasta al usarse después de tirar. */
   power?: string;
+  /** Con ella se va una ficha por cada dado repetido, en vez de una sola. */
+  perDie?: true;
   /** Defensa que la gasta cuando frena un dado. */
   ward?: string;
   /** La gasta el arma de su dueño usada contra quien la lleva. */
@@ -65,9 +69,9 @@ export interface TokenDef {
   single?: true;
   /**
    * Hasta cuándo dura; sin él, toda la batalla. "carrier": acaba la siguiente activación de quien la lleva. "restart":
-   * empieza la siguiente activación de quien la lleva, que se la puso en la suya. "source": empieza la de quien la puso.
+   * empieza la siguiente activación de quien la lleva, que se la puso en la suya. "start": empieza la siguiente activación de quien la lleva. "source": empieza la de quien la puso.
    */
-  ends?: "round" | "carrier" | "restart" | "source";
+  ends?: "round" | "carrier" | "restart" | "start" | "source";
   /** Agentes que la ponen, cuando dura hasta que se activen o caigan. */
   source?: readonly string[];
   stats?: TokenStats;
@@ -76,8 +80,8 @@ export interface TokenDef {
     by: 1 | "D3";
     /** Equipo del dueño que lo sube a 1D3. */
     d3Gear?: string;
-    /** Cómo puede quitársela después: con 3+ en 1D6, o con 1 LPA menos en esa activación. */
-    exits?: readonly ("roll" | "apl")[];
+    /** Lo que elige después quien la lleva: dejarla, quitarla con 3+ en 1D6 o quitarla con 1 LPA menos en esa activación. */
+    exits?: readonly ("stay" | "roll" | "apl")[];
   };
   gain?: TokenGain;
   loss?: TokenLoss;
@@ -97,6 +101,8 @@ const team = (factionId: string, defs: readonly Omit<TokenDef, "factionId">[]): 
 const UNOBSCURED = "Los enemigos no pueden estar oscurecidos cuando dispara, hasta que empiece su siguiente activación.";
 const SPOTTED = "Quien le dispara desde donde pide la regla gana Buscar ligera y no puede estar oscurecido.";
 const D3_ON_ACTIVATION = "Al activarse sufre 1D3 de daño.";
+
+const ONE_ORDER = "Al recibir otra orden, quita esta.";
 
 const GROTS = ["nobz-mob-bomb-grot", "nobz-mob-knife-grot", "nobz-mob-gun-grot"];
 const MOUNTED = ["clanblade", "stonesinger", "leystalker"];
@@ -275,7 +281,7 @@ export const TOKENS: readonly TokenDef[] = [
       on: "enemy",
       max: 9,
       gain: { acting: true, on: "alive" },
-      loss: { power: "bb-crossfire" },
+      loss: { power: "bb-crossfire", perDie: true },
     },
   ]),
   ...team("scout-squad", [
@@ -425,6 +431,233 @@ export const TOKENS: readonly TokenDef[] = [
       single: true,
       ends: "source",
       source: ["wolf-scouts-sacerdote-runico"],
+    },
+  ]),
+  // Equipos desclasificados.
+  ...team("blooded", [
+    { id: "bl-blooded", name: "Sed de Sangre", text: "Sus armas ganan Preciso 1. Las repartes en la fase de estrategia, una por agente.", on: "friend" },
+    {
+      id: "bl-gaze",
+      name: "Mirada de los Dioses",
+      text: "Con Sed de Sangre, un éxito normal de ataque pasa a crítico. Hacen falta cuatro agentes con esa ficha.",
+      on: "friend",
+      single: true,
+      ends: "round",
+    },
+    { id: "bl-glory-kill", name: "Muerte gloriosa", text: "Tus armas ganan Incesante contra él, o Implacable si quien ataca tiene Sed de Sangre.", on: "enemy", ends: "round" },
+    {
+      id: "bl-whispered",
+      name: "Nombre susurrado en sangre",
+      text: "Tu Tirador Certero le dispara como si tuviera Sed de Sangre y la Mirada de los Dioses.",
+      on: "enemy",
+      single: true,
+    },
+    { id: "bl-enraged", name: "Estimulante: Enfurecido", text: "Sus armas de combate ganan Implacable.", on: "friend" },
+    { id: "bl-fortified", name: "Estimulante: Fortificado", text: "Por cada dado que le haga 3 o más tira 1D6: con 5 o más sufre 1 menos.", on: "friend" },
+  ]),
+  ...team("corsair-voidscarred", [
+    {
+      id: "cv-warding-shield",
+      name: "Escudo protector",
+      text: "Ignora el primer dado de daño normal que reciba.",
+      on: "friend",
+      single: true,
+      ends: "source",
+      source: ["corsair-way-seeker"],
+      loss: { ward: "Escudo protector" },
+    },
+  ]),
+  ...team("death-korps", [
+    { id: "dk-take-aim", name: "Orden: Apunten", text: `Sus armas a distancia ganan Incesante, menos el detonador remoto. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-fix-bayonets", name: "Orden: Calen bayonetas", text: `Sus armas de combate ganan Incesante. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-dig-in", name: "Orden: Atrincherarse", text: `En cobertura repite los dados de defensa de un mismo resultado. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-move", name: "Orden: Avancen", text: `Suma 1" a su Movimiento al reposicionarse. ${ONE_ORDER}`, on: "friend", ends: "round" },
+  ]),
+  ...team("exaction-squad", [
+    { id: "es-marked", name: "Marcado por la justicia", text: "Tus armas ganan Castigador contra él.", on: "enemy", single: true, ends: "round" },
+    {
+      id: "es-veriscant",
+      name: "Veriscant",
+      text: "Tus armas ganan Letal 5+ y Severo contra él.",
+      on: "enemy",
+      single: true,
+      ends: "source",
+      source: ["malocator"],
+    },
+  ]),
+  ...team("farstalker-kinband", [
+    { id: "fk-mark", name: "Marca de caza", text: "Tus armas ganan Equilibrado contra él.", on: "enemy", single: true, ends: "round" },
+    { id: "fk-shriek", name: "Chillido de victoria", text: "Sus armas ganan Equilibrado el resto de la batalla.", on: "friend" },
+    { id: "fk-vengeance", name: "Venganza", text: "Las armas de tus demás agentes ganan Implacable contra él el resto de la batalla.", on: "enemy" },
+  ]),
+  ...team("fellgor-ravagers", [
+    {
+      id: "fr-frenzy",
+      name: "Frenesí",
+      text: "Sigue en juego, herido y En guardia. Cae con un crítico, con dos golpes normales o al acabar su activación o reacción.",
+      on: "friend",
+      ends: "carrier",
+      gain: { on: "dying" },
+      undying: true,
+    },
+  ]),
+  ...team("hand-of-the-archon", [
+    {
+      id: "hota-pain",
+      name: "Dolor",
+      text: "Gasta una para repetir los dados de un mismo resultado, sumar 1 a su LPA, recuperar 1D3+1 heridas o esprintar tras abatir.",
+      on: "friend",
+      max: 9,
+      gain: { on: "pain" },
+      loss: { power: "hota-pain" },
+    },
+    { id: "hota-dark-animus", name: "Ánimo oscuro", text: "Suma 1 a su LPA hasta que empiece su siguiente activación.", on: "friend", ends: "restart", stats: { apl: 1 } },
+    { id: "hota-poison", name: "Veneno", text: D3_ON_ACTIVATION, on: "any", hurt: { by: "D3" } },
+    { id: "hota-painbringer", name: "Droga: Portadolor", text: "Por cada dado que le haga 3 o más tira 1D6: con 6 sufre 1 menos.", on: "friend" },
+    { id: "hota-hypex", name: "Droga: Hypex", text: "Estar herido no le quita Movimiento.", on: "friend", stats: { sureFooted: true } },
+  ]),
+  ...team("hearthkyn-salvagers", [
+    {
+      id: "hs-grudge",
+      name: "Rencor",
+      text: "Por cada una, tus agentes convierten un éxito normal en crítico al atacarle o replicarle.",
+      on: "enemy",
+      max: 9,
+      gain: { on: "killer" },
+    },
+    {
+      id: "hs-system-jam",
+      name: "Sistemas bloqueados",
+      text: "No puede activarse mientras le quede por activar a otro de los suyos sin esta ficha. Se quita al activarse.",
+      on: "enemy",
+      ends: "start",
+    },
+  ]),
+  ...team("hierotek-circle", [
+    {
+      id: "hc-madness",
+      name: "Locura",
+      text: "Si va a activarse puedes tirar 1D6: con su LPA o más, no se activa esta vez. Si lo consigue, quítala.",
+      on: "enemy",
+      single: true,
+      ends: "source",
+      source: ["hierotek-psychomancer"],
+    },
+    {
+      id: "hc-reinforce",
+      name: "Metal reforzado",
+      text: "Cada dado de 3 o más de daño le hace 1 menos.",
+      on: "friend",
+      single: true,
+      ends: "source",
+      source: ["hierotek-technomancer"],
+    },
+  ]),
+  ...team("kasrkin", [
+    {
+      id: "ks-auspex",
+      name: "Escaneo Auspex",
+      text: 'Tus Kasrkin no ven oscurecidos a los enemigos a 8" o menos de él.',
+      on: "friend",
+      carriers: ["explorador-kasrkin"],
+      ends: "restart",
+    },
+  ]),
+  ...team("legionaries", [
+    { id: "lg-khorne", name: "Marca de Khorne", text: "Sus armas de combate ganan Severo.", on: "friend", except: ["legionaries-balefire-acolyte"] },
+    { id: "lg-nurgle", name: "Marca de Nurgle", text: "Por cada dado de 3 o más de daño normal tira 1D6: con 5 o más sufre 1 menos.", on: "friend" },
+    { id: "lg-slaanesh", name: "Marca de Slaanesh", text: 'Suma 1" a su Movimiento.', on: "friend", stats: { mov: 1 } },
+    { id: "lg-tzeentch", name: "Marca de Tzeentch", text: "Sus armas a distancia ganan Severo.", on: "friend" },
+    { id: "lg-undivided", name: "Marca Indivisa", text: 'Sus armas ganan Incesante contra enemigos a 6" o menos.', on: "friend" },
+    {
+      id: "lg-daemon",
+      name: "Demonio desatado",
+      text: "Cada dado de 4 o más de daño le hace 1 menos y su garra gana Incesante y Letal 5+. No recoge marcadores ni hace acciones de misión.",
+      on: "friend",
+      carriers: ["legionaries-anointed"],
+    },
+    { id: "lg-warded", name: "Armadura protegida", text: "Su Salvación pasa a 2+.", on: "friend", single: true, ends: "round", stats: { save: 2 } },
+  ]),
+  ...team("novitiates", [
+    {
+      id: "nov-blaze",
+      name: "Llamarada",
+      text: "Al activarse sufre 1D3 de daño; antes de actuar puede apagarla con 1 LPA menos en esa activación.",
+      on: "any",
+      hurt: { by: "D3", exits: ["stay", "apl"] },
+      gain: {
+        weapon: /^Lanzallamas del Ministorum/,
+        on: "crit",
+        ask: { text: "¿Usas el ardid de tiroteo que le pone Llamarada? Descuenta su PM.", when: "always" },
+      },
+      carrierRemoves: true,
+    },
+    {
+      id: "nov-frenzy",
+      name: "Azotada al frenesí",
+      text: 'Suma 1 a su LPA y 1" a su Movimiento y puede hacer 2 combates en su próxima activación.',
+      on: "friend",
+      except: ["novitiates-superior"],
+      ends: "carrier",
+      stats: { apl: 1, mov: 1 },
+    },
+  ]),
+  ...team("pathfinders", [
+    {
+      id: "pf-markerlight",
+      name: "Marcador láser",
+      text: "Mejora a quien le dispara según cuántas lleve. Quita una la primera vez que se mueva en cada activación.",
+      on: "enemy",
+      max: 5,
+    },
+    {
+      id: "pf-photon",
+      name: "Granada de fotones",
+      text: 'Resta 2" a su Movimiento y no puede esprintar hasta el final de su próxima activación.',
+      on: "enemy",
+      ends: "carrier",
+      stats: { mov: -2 },
+    },
+  ]),
+  ...team("void-dancer-troupe", [
+    {
+      id: "vd-cruelty",
+      name: "Crueldad humillante",
+      text: 'Resta 2" a su Movimiento y empeora 1 su Impacto, sin sumarse a estar herido, hasta el final de su próxima activación.',
+      on: "enemy",
+      ends: "carrier",
+      stats: { worsened: true, slowed: true },
+      gain: { rule: /^crueldad humillante/i, on: "damage" },
+    },
+  ]),
+  ...team("warpcoven", [
+    {
+      id: "wc-mindburn",
+      name: "Quemamentes",
+      text: "Empeora 1 su Impacto, sin sumarse a estar herido, hasta el final de su próxima activación.",
+      on: "any",
+      single: true,
+      ends: "carrier",
+      stats: { worsened: true },
+      gain: { rule: /^quemamentes/i, on: "crit" },
+    },
+    {
+      id: "wc-alight",
+      name: "En llamas",
+      text: "Tus armas ganan Incesante contra él.",
+      on: "enemy",
+      single: true,
+      ends: "source",
+      source: ["warpcoven-hechicero"],
+    },
+  ]),
+  ...team("wyrmblade", [
+    {
+      id: "wb-soulsight",
+      name: "Visión de almas",
+      text: "Contra él, el rifle de tu Sanctus gana Saturación y no lo ve oscurecido, y la biodaga gana Brutal y Equilibrado.",
+      on: "enemy",
+      single: true,
     },
   ]),
 ];

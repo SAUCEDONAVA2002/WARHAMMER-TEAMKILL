@@ -24,7 +24,7 @@ export function softenBlow(
   let left = blow;
   const hits: WardHit[] = [];
   for (const ward of wards) {
-    if (left.damage < ward.from || (left.isCrit && !ward.crits) || (ward.once && spent.has(ward.name))) continue;
+    if (left.damage < ward.from || left.damage > (ward.to ?? Infinity) || (left.isCrit && !ward.crits) || (ward.once && spent.has(ward.name))) continue;
     const cut = cutOf(ward, left);
     if (cut === 0) continue;
     if (ward.roll === undefined) hits.push({ name: ward.name, by: cut });

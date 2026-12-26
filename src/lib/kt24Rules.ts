@@ -89,7 +89,7 @@ export function getEffectiveStats(
   const wounded = isWounded(maxWounds, state.damage);
   const incapacitated = isIncapacitated(maxWounds, state.damage);
   const tokens = tokenStats(state);
-  const lost = (wounded || tokens.slowed ? 2 : 0) - tokens.mov;
+  const lost = ((wounded && !tokens.sureFooted) || tokens.slowed ? 2 : 0) - tokens.mov;
   const mov = lost > 0 ? Math.max(2, template.mov - lost) : template.mov - lost;
   const hitModifier = wounded || tokens.worsened ? 1 : 0;
   const apl = Math.min(4, Math.max(1, state.baseApl + aplChange(state)));

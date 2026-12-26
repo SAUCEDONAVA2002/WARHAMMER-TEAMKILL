@@ -1,5 +1,5 @@
 import { addRules, dropRules, hasRule, ownTokens, type EffectContext } from "../../lib/effectDraft";
-import { attacks, both, clearSight, damage, fewerAttacks, gain, ignoreWound, worsenFoe } from "./apply";
+import { attacks, betterHit, both, clearSight, damage, fewerAttacks, gain, ignoreWound, worsenFoe } from "./apply";
 import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, mine, ours, SHOOTS, team, theirs } from "./build";
 import { NEAR, SHADOW, STORM } from "./facts";
 
@@ -8,9 +8,12 @@ const UNMOVED = fact("unmoved", "No se ha movido en esta activación, o está co
 const critDamage = ({ me }: EffectContext): void => {
   me.weapon.dmgCrit += 1;
 };
-const betterHit = ({ me }: EffectContext): void => {
-  me.weapon.hit -= 1;
-};
+const ownWeapon = ({ me }: EffectContext): boolean => !me.weapon.grenade;
+
+/** Tiene Sed de Sangre, o es el Tirador Certero contra quien nombró. */
+const isBlooded = (context: EffectContext): boolean =>
+  ownTokens(context, "me", "bl-blooded") > 0 ||
+  (context.me.op.templateId === "bl-sharpshooter" && context.me.weapon.kind === "ranged" && ownTokens(context, "foe", "bl-whispered") > 0);
 
 /** Reglas de la ficha de un agente que valen para él o para todo su comando. */
 export const SHEET_EFFECTS = [
@@ -356,7 +359,100 @@ export const SHEET_EFFECTS = [
       token: theirs("xv-focused-markerlight"),
       limit: { per: "round" },
       text: "mejora 1 el Impacto contra el enemigo que eligió el Designador.",
-      apply: betterHit,
+      apply: betterHit(2),
+    },
+  ]),
+  // Fichas cotejadas de equipos cuyos ardides todavía no lo están.
+  ...team("blooded", [
+    { id: "bl-blooded", name: "Sed de Sangre", when: ATTACKS, token: mine("bl-blooded"), text: "Preciso 1.", apply: gain("Preciso 1") },
+    {
+      id: "bl-whispered",
+      name: "Nombre susurrado en sangre",
+      onlyFor: ["bl-sharpshooter"],
+      when: SHOOTS,
+      token: theirs("bl-whispered"),
+      onlyIf: (context) => ownTokens(context, "me", "bl-blooded") === 0,
+      text: "Preciso 1, como si tuviera Sed de Sangre.",
+      apply: gain("Preciso 1"),
+    },
+    {
+      id: "bl-glory-kill",
+      name: "Muerte gloriosa",
+      when: ATTACKS,
+      token: theirs("bl-glory-kill"),
+      text: "Incesante, o Implacable con Sed de Sangre.",
+      apply: (context) => addRules(context.me, isBlooded(context) ? "Implacable" : "Incesante"),
+    },
+    { id: "bl-enraged", name: "Enfurecido", when: MELEE, token: mine("bl-enraged"), text: "Implacable.", apply: gain("Implacable") },
+  ]),
+  ...team("death-korps", [
+    { id: "dk-take-aim", name: "Orden: Apunten", when: SHOOTS, weapon: /^(?!Detonador remoto)/, token: mine("dk-take-aim"), text: "Incesante.", apply: gain("Incesante") },
+    { id: "dk-fix-bayonets", name: "Orden: Calen bayonetas", when: MELEE, token: mine("dk-fix-bayonets"), text: "Incesante.", apply: gain("Incesante") },
+  ]),
+  ...team("exaction-squad", [
+    { id: "es-marked", name: "Marcado por la justicia", when: ATTACKS, token: theirs("es-marked"), text: "Castigador.", apply: gain("Castigador") },
+    { id: "es-veriscant", name: "Veriscant", when: ATTACKS, token: theirs("es-veriscant"), text: "Letal 5+ y Severo.", apply: gain("Letal 5+", "Severo") },
+  ]),
+  ...team("farstalker-kinband", [
+    { id: "fk-mark", name: "Marca de caza", when: ATTACKS, token: theirs("fk-mark"), text: "Equilibrado.", apply: gain("Equilibrado") },
+    { id: "fk-shriek", name: "Chillido de victoria", when: ATTACKS, token: mine("fk-shriek"), text: "Equilibrado.", apply: gain("Equilibrado") },
+    { id: "fk-vengeance", name: "Venganza", when: ATTACKS, token: theirs("fk-vengeance"), text: "Implacable.", apply: gain("Implacable") },
+  ]),
+  ...team("kasrkin", [
+    {
+      id: "ks-auspex",
+      name: "Escaneo Auspex",
+      when: SHOOTS,
+      token: ours("ks-auspex"),
+      fact: fact("auspex-scan", 'El objetivo está a 8" o menos de tu Explorador'),
+      text: "el objetivo no puede estar oscurecido.",
+      apply: clearSight,
+    },
+  ]),
+  ...team("legionaries", [
+    { id: "lg-khorne", name: "Marca de Khorne", when: MELEE, token: mine("lg-khorne"), text: "Severo.", apply: gain("Severo") },
+    { id: "lg-tzeentch", name: "Marca de Tzeentch", when: SHOOTS, token: mine("lg-tzeentch"), text: "Severo.", apply: gain("Severo") },
+    { id: "lg-undivided", name: "Marca Indivisa", when: MELEE, token: mine("lg-undivided"), text: "Incesante.", apply: gain("Incesante") },
+    { id: "lg-undivided-near", name: "Marca Indivisa", when: SHOOTS, token: mine("lg-undivided"), fact: NEAR, text: "Incesante.", apply: gain("Incesante") },
+    { id: "lg-daemon-claw", name: "Demonio desatado", when: MELEE, weapon: /^Garra demoniaca/, token: mine("lg-daemon"), text: "Incesante y Letal 5+.", apply: gain("Incesante", "Letal 5+") },
+  ]),
+  ...team("pathfinders", [
+    { id: "pf-mark-1", name: "Marcador láser 1", when: SHOOTS, onlyIf: ownWeapon, token: theirs("pf-markerlight"), text: "Saturación y Equilibrado.", apply: gain("Saturación", "Equilibrado") },
+    { id: "pf-mark-2", name: "Marcador láser 2", when: SHOOTS, onlyIf: ownWeapon, token: theirs("pf-markerlight", 2), text: "mejora 1 el Impacto, hasta 3+.", apply: betterHit(3) },
+    { id: "pf-mark-3", name: "Marcador láser 3", when: SHOOTS, onlyIf: ownWeapon, token: theirs("pf-markerlight", 3), text: "el objetivo no puede estar oscurecido.", apply: clearSight },
+    { id: "pf-mark-4", name: "Marcador láser 4", when: SHOOTS, onlyIf: ownWeapon, token: theirs("pf-markerlight", 4), text: "Buscar ligera.", apply: gain("Buscar ligera") },
+    {
+      id: "pf-mark-5",
+      name: "Marcador láser 5",
+      when: SHOOTS,
+      onlyIf: ownWeapon,
+      token: theirs("pf-markerlight", 5),
+      fact: fact("within-8", 'El objetivo está a 8" o menos'),
+      text: "Buscar.",
+      apply: gain("Buscar"),
+    },
+  ]),
+  ...team("warpcoven", [
+    { id: "wc-alight", name: "En llamas", when: ATTACKS, token: theirs("wc-alight"), text: "Incesante.", apply: gain("Incesante") },
+  ]),
+  ...team("wyrmblade", [
+    {
+      id: "wb-soulsight",
+      name: "Visión de almas",
+      onlyFor: ["wyrmblade-sanctus-francotirador"],
+      when: SHOOTS,
+      token: theirs("wb-soulsight"),
+      text: "Saturación, y el objetivo no puede estar oscurecido.",
+      apply: both(gain("Saturación"), clearSight),
+    },
+    {
+      id: "wb-soulsight-dagger",
+      name: "Visión de almas",
+      onlyFor: ["wyrmblade-sanctus-garra"],
+      when: MELEE,
+      token: theirs("wb-soulsight"),
+      text: "Brutal y Equilibrado.",
+      apply: gain("Brutal", "Equilibrado"),
     },
   ]),
 ];

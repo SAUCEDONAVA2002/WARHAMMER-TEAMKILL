@@ -377,9 +377,36 @@ export const POWER_EFFECTS = [
   ...team("elucidian-starstriders", [
     { id: "es-hardy", name: "Resistente", onlyFor: ["voidmaster"], limit: BATTLE, when: SHOT_AT, text: NO_DAMAGE, power: IGNORE },
   ]),
+  ...team("blooded", [
+    {
+      id: "bl-gaze",
+      name: "Mirada de los Dioses",
+      when: ATTACKS,
+      token: mine("bl-blooded"),
+      onlyIf: (context) => context.me.op.templateId === "bl-chieftain" || ownTokens(context, "me", "bl-gaze") > 0,
+      text: "un éxito normal pasa a crítico.",
+      power: raise("normal"),
+    },
+    {
+      id: "bl-whispered-gaze",
+      name: "Mirada de los Dioses",
+      onlyFor: ["bl-sharpshooter"],
+      when: SHOOTS,
+      token: theirs("bl-whispered"),
+      onlyIf: (context) => ownTokens(context, "me", "bl-blooded") * ownTokens(context, "me", "bl-gaze") === 0,
+      text: "un éxito normal pasa a crítico.",
+      power: raise("normal"),
+    },
+  ]),
+  ...team("death-korps", [
+    { id: "dk-dig-in", name: "Orden: Atrincherarse", when: SHOT_AT, token: mine("dk-dig-in"), onlyIf: ({ shot }) => shot.inCover, text: "repite todos los dados de defensa de un mismo resultado.", power: SAME },
+  ]),
+  ...team("hand-of-the-archon", [
+    { id: "hota-pain", name: "Dolor", when: ALWAYS, token: mine("hota-pain"), text: "gasta una ficha para repetir todos los dados de un mismo resultado.", power: SAME },
+  ]),
   ...team("hearthkyn-salvagers", [
     { id: "hs-weavefield", name: "Cresta de campo tejido", onlyFor: ["hearthkyn-theyn"], limit: BATTLE, when: SHOT_AT, text: NO_DAMAGE, power: IGNORE },
-    { id: "hs-grudge", name: "Rencor", when: ATTACKS, text: "un éxito normal pasa a crítico por cada ficha de Rencor del enemigo.", power: raise("normal", 9) },
+    { id: "hs-grudge", name: "Rencor", when: ATTACKS, token: theirs("hs-grudge"), text: "un éxito normal pasa a crítico por cada ficha de Rencor del enemigo.", power: (context) => raise("normal", ownTokens(context, "foe", "hs-grudge"))(context) },
   ]),
   ...team("novitiates", [
     { id: "nov-guidance", name: "Guía", group: "nov-faith", when: ATTACKS, text: "gasta 1 punto de Fe para repetir un dado.", power: ONE },

@@ -33,7 +33,10 @@ interface Trial {
   tokens?: number;
   /** Usos ya hechos en la partida. */
   uses?: string[];
+  inCover?: boolean;
 }
+
+const both = (...ids: string[]): OperativeState["tokens"] => ids.map((id) => ({ id, playerId: "me", count: 1, round: 2, ready: true }));
 
 const operative = (template: OperativeTemplate, playerId: string, change: Partial<OperativeState> = {}): OperativeState => ({
   id: `${playerId}-${template.id}`,
@@ -121,15 +124,15 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
     canPay: false,
   };
   const mine = situation === "shoot" || situation === "fight";
-  return { kind, attacker: mine ? me : foe, defender: mine ? foe : me, inCover: false, obscured: true, picks: {} };
+  return { kind, attacker: mine ? me : foe, defender: mine ? foe : me, inCover: trial.inCover ?? false, obscured: true, picks: {} };
 }
 
 const keyOf = (effect: AutoEffect): string =>
   `${effect.when[0] === "shoot" || effect.when[0] === "fight" ? "attacker" : "defender"}:${effect.fact?.id ?? effect.id}`;
 
-const wardText = ({ from, crits, by, roll, once, floor }: DamageWard): string =>
+const wardText = ({ from, to, crits, by, roll, once, floor }: DamageWard): string =>
   [
-    `${from}+${crits ? "" : " normal"}: ${typeof by === "number" ? `-${by}` : by}`,
+    `${from}${to ? `-${to}` : "+"}${crits ? "" : " normal"}: ${typeof by === "number" ? `-${by}` : by}`,
     ...(roll ? [`con ${roll}+`] : []),
     ...(once ? ["una vez"] : []),
     ...(floor ? [`mínimo ${floor}`] : []),
@@ -521,7 +524,46 @@ const CASES: Record<string, Case | Case[]> = {
   "nb-emboldened": "3+: -1 con 5+",
   "ks-for-cadia": [["firstStrike 1", { uses: ["for-cadia"] }], ["", {}]],
   "ks-ice-in-your-veins": [["3+ normal: -1 una vez", { uses: ["ice-in-your-veins"] }], ["", { uses: ["for-cadia"] }]],
-  "lg-nurgle": "3+ normal: -1 con 5+",
+  "lg-nurgle": [["3+ normal: -1 con 5+", {}], ["", { tokens: 0 }]],
+  "lg-nurgle-daemon": [["3-3 normal: -1 con 5+", { me: { tokens: both("lg-nurgle", "lg-daemon") } }], ["", {}]],
+  "lg-daemon": "4+: -1",
+  "lg-daemon-claw": "+Incesante, +Letal 5+",
+  "lg-khorne": "+Severo",
+  "lg-tzeentch": "+Severo",
+  "lg-undivided": "+Incesante",
+  "lg-undivided-near": "+Incesante",
+
+  "bl-blooded": "+Preciso 1",
+  "bl-whispered": [["+Preciso 1", {}], ["", { tokens: 0 }]],
+  "bl-glory-kill": "+Incesante",
+  "bl-enraged": "+Implacable",
+  "bl-fortified": "3+: -1 con 5+",
+  "bl-gaze": [["4>crítico", { as: "bl-chieftain" }], ["4>crítico", { as: "bl-gunner", me: { tokens: both("bl-blooded", "bl-gaze") } }], ["no se ofrece", { as: "bl-gunner" }]],
+  "bl-whispered-gaze": [["4>crítico", {}], ["no se ofrece", { me: { tokens: both("bl-blooded", "bl-gaze") } }]],
+
+  "cv-warding-shield": "1+ normal: all una vez",
+  "dk-take-aim": "+Incesante",
+  "dk-fix-bayonets": "+Incesante",
+  "dk-dig-in": [["repite iguales", { inCover: true }], ["no se ofrece", {}]],
+  "es-marked": "+Castigador",
+  "es-veriscant": "+Letal 5+, +Severo",
+  "fk-mark": "+Equilibrado",
+  "fk-shriek": "+Equilibrado",
+  "fk-vengeance": "+Implacable",
+  "fr-frenzy": [["undying", {}], ["", { tokens: 0 }]],
+  "hota-pain": [["repite iguales", {}], ["no se ofrece", { tokens: 0 }]],
+  "hota-painbringer": "3+: -1 con 6+",
+  "hc-reinforce": "3+: -1",
+  "ks-auspex": "no oscurecido",
+  "pf-mark-1": "+Saturación, +Equilibrado",
+  "pf-mark-2": [["Impacto 4>3", { as: "pathfinders-comms-specialist" }], ["", { as: "pathfinders-shasui" }], ["", { as: "pathfinders-comms-specialist", tokens: 1 }]],
+  "pf-mark-3": [["no oscurecido", {}], ["", { tokens: 2 }]],
+  "pf-mark-4": [["+Buscar ligera", {}], ["", { tokens: 3 }]],
+  "pf-mark-5": [["+Buscar", {}], ["", { tokens: 4 }]],
+  "wc-alight": "+Incesante",
+  "wb-soulsight": "+Saturación, no oscurecido",
+  "wb-soulsight-dagger": "+Brutal, +Equilibrado",
+
   "wc-herd-banner": "3+ normal: -1",
   "bl-camo-cloak": "cover extra",
   "wb-cult-agent": "rival -Penetración 1, rival -Saturación, cover choice",
@@ -623,7 +665,7 @@ const CASES: Record<string, Case | Case[]> = {
   "wk-rampage": "2>éxito, 2>éxito",
   "es-hardy": "1 dado normal ignorado",
   "hs-weavefield": "1 dado normal ignorado",
-  "hs-grudge": "4>crítico, 5>crítico",
+  "hs-grudge": [["4>crítico", {}], ["4>crítico, 5>crítico", { tokens: 3 }], ["no se ofrece", { tokens: 0 }]],
   "nov-guidance": "repite 1",
   "nov-blessing": "4>crítico",
   "nov-intervention": "2>éxito",

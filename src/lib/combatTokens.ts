@@ -4,7 +4,7 @@ import { replyDamage } from "./combatStages";
 import type { CombatSide } from "./fight";
 import { getRemainingWounds, isWounded, parseWeaponRules, retainedCrits } from "./kt24Rules";
 import { combatSetup, DICE_OF, rulesOf, usedPowers } from "./powers";
-import { canCarry, isReadyCarrier, isUndying, ownerCanUse, tokenEntry, type TokenChange } from "./tokens";
+import { canCarry, isReadyFor, isUndying, ownerCanUse, tokenEntry, type TokenChange } from "./tokens";
 
 type Table = Pick<RoomSnapshot, "players" | "operatives" | "room" | "loadouts">;
 
@@ -115,7 +115,7 @@ export function combatTokens(combat: CombatRollState, { players, operatives, roo
         carrier: carrier.op,
         actorId: me.owner.id,
         by,
-        ready: def.undying ? !carrier.op.activated : carrier === defender && isReadyCarrier(carrier.op, room),
+        ready: (def.undying || carrier === defender) && isReadyFor(def, carrier.op, room),
         combatId: combat.id,
       };
       if (ask) found.unsure.push({ ...entry, ask });
@@ -191,18 +191,16 @@ export function combatTokens(combat: CombatRollState, { players, operatives, roo
       const { loss, name } = def;
       const holds = (fighter: Fighter) => canCarry(def, me.owner.id, fighter.op) && before(fighter, def) > 0;
       if (def.undying && holds(me) && foe.blows.damage > 0) {
-        const left = melee && combat[DICE_OF[side === "attacker" ? "defender" : "attacker"]].filter((die) => die.isSuccess && !die.cancelledBy).length > foe.blows.strikes;
         const dies = foe.blows.critHurt || foe.blows.strikes > 1;
         if (dies) change(def, me, -1);
-        else if (foe.blows.critHurt === null || left) {
-          change(def, me, -1, `¿${me.op.customName} recibió un crítico, o dos golpes? Entonces pierde ${name} y cae.`);
-        }
+        else if (foe.blows.critHurt === null) change(def, me, -1, `¿${me.op.customName} recibió un crítico, o dos golpes? Entonces pierde ${name} y cae.`);
+        else if (melee) change(def, me, -1, `¿${me.op.customName} ya había recibido otro golpe con ${name}? Entonces la pierde y cae.`);
       }
       if (!loss) return;
       if (loss.power && usedPowers(combat, side).some(({ id }) => id === loss.power)) {
         const carrier = def.on === "friend" ? me : foe;
         const dice = combat[DICE_OF[side]].filter(({ rerollPower }) => rerollPower === loss.power).length;
-        if (holds(carrier)) change(def, carrier, -Math.min(before(carrier, def), Math.max(1, dice)));
+        if (holds(carrier)) change(def, carrier, -(loss.perDie ? Math.min(before(carrier, def), Math.max(1, dice)) : 1));
       }
       if (loss.ward && holds(me) && stops(combat[DICE_OF[side === "attacker" ? "defender" : "attacker"]], combat.meleePairs, loss.ward)) change(def, me, -1);
       const { rule, weapon } = loss;

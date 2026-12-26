@@ -229,6 +229,8 @@ export interface DamageWard {
   name: string;
   /** Daño del dado desde el que cuenta. */
   from: number;
+  /** Y hasta el que cuenta. */
+  to?: number;
   /** También frena críticos. */
   crits?: true;
   /** "normal": el crítico hace el daño Normal del arma. */
@@ -278,6 +280,8 @@ export interface SideEffects {
   opening?: number;
   /** Daño que suma su primer golpe. */
   firstStrike?: number;
+  /** No cae por heridas: cae con un crítico o con dos golpes. */
+  undying?: boolean;
 }
 
 export interface CombatSetup {

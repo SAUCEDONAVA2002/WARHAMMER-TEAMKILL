@@ -265,8 +265,23 @@ export const DEFENCE_EFFECTS = [
     },
     { gear: "xv-advanced-blacksun-filters", when: SHOOTS, onlyIf: ({ shot }) => shot.obscured, text: "no descarta un éxito aunque el objetivo esté oscurecido.", apply: hold({ keepsObscured: true }) },
   ]),
+  ...team("corsair-voidscarred", [
+    {
+      id: "cv-warding-shield",
+      name: "Escudo protector",
+      when: HURT,
+      token: mine("cv-warding-shield"),
+      text: "el primer dado de daño normal no le hace nada.",
+      ward: { from: 1, by: "all", once: true },
+    },
+  ]),
+  ...team("hand-of-the-archon", [{ id: "hota-painbringer", name: "Portadolor", when: HURT, token: mine("hota-painbringer"), ...tough(6) }]),
+  ...team("hierotek-circle", [
+    { id: "hc-reinforce", name: "Metal reforzado", when: HURT, token: mine("hc-reinforce"), text: LESS_FROM_THREE, ward: { ...BOTH, from: 3 } },
+  ]),
   ...team("exaction-squad", [{ id: "es-zealous", name: "Dedicación celosa", onlyFor: ["castigator"], when: HURT, ...tough(5) }]),
   ...team("fellgor-ravagers", [
+    { id: "fr-frenzy", name: "Frenesí", when: HURT, token: mine("fr-frenzy"), text: "solo cae con un crítico o con dos golpes.", apply: hold({ undying: true }) },
     {
       id: "fr-toxhorn",
       name: "Cuerno Tóxico",
@@ -318,10 +333,21 @@ export const DEFENCE_EFFECTS = [
       id: "lg-nurgle",
       name: "Marca de Nurgle",
       when: HURT,
-      fact: fact("nurgle", "Lleva la marca de Nurgle"),
+      token: mine("lg-nurgle"),
+      onlyIf: (context) => ownTokens(context, "me", "lg-daemon") === 0,
       text: "por cada dado de 3 o más de daño normal tira 1D6: con 5 o más resta 1.",
       ward: { ...MINUS_ONE, from: 3, roll: 5 },
     },
+    {
+      id: "lg-nurgle-daemon",
+      name: "Marca de Nurgle",
+      when: HURT,
+      token: mine("lg-nurgle"),
+      onlyIf: (context) => ownTokens(context, "me", "lg-daemon") > 0,
+      text: "por cada dado de 3 de daño normal tira 1D6: con 5 o más resta 1. No se suma al Demonio desatado.",
+      ward: { ...MINUS_ONE, from: 3, to: 3, roll: 5 },
+    },
+    { id: "lg-daemon", name: "Demonio desatado", when: HURT, token: mine("lg-daemon"), text: LESS_FROM_FOUR, ward: { ...BOTH, from: 4 } },
   ]),
   ...team("warpcoven", [
     {
@@ -336,6 +362,7 @@ export const DEFENCE_EFFECTS = [
     },
   ]),
   ...team("blooded", [
+    { id: "bl-fortified", name: "Fortificado", when: HURT, token: mine("bl-fortified"), ...tough(5) },
     { id: "bl-camo-cloak", name: "Capa de camuflaje", onlyFor: ["bl-sharpshooter"], when: SHOT_AT, text: ONE_MORE, apply: cover("extra") },
   ]),
   ...team("wyrmblade", [

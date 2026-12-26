@@ -43,7 +43,7 @@ import {
 import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
 import {
   activationHurt,
-  isReadyCarrier,
+  isReadyFor,
   rollHurt,
   tokenEntry,
   tokenHurtEntry,
@@ -431,7 +431,7 @@ export function useBoardState({
     run(() =>
       backend.logAction(
         room.code,
-        tokenEntry({ def, ownerId, carrier: op, actorId: currentPlayerId, by, ready: isReadyCarrier(op, room) }),
+        tokenEntry({ def, ownerId, carrier: op, actorId: currentPlayerId, by, ready: isReadyFor(def, op, room) }),
       ),
     );
 

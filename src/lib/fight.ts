@@ -23,6 +23,8 @@ export interface FightSide {
   steady?: boolean;
   /** Daño que hace antes de resolver dados. */
   opening?: number;
+  /** No cae por heridas: cae con un crítico o con dos golpes. */
+  undying?: boolean;
 }
 
 /** Los pasos son el registro: turno, dados por resolver y daño salen de repasarlos. */
@@ -75,8 +77,15 @@ export const unresolved = (fight: Fight, side: CombatSide): DiceDieResult[] => p
 export const damageBy = (fight: Pick<Fight, "steps">, side: CombatSide): number =>
   fight.steps.reduce((sum, step) => sum + (step.actor === side ? step.damageDealt : 0), 0);
 
-const woundsLeft = (fight: Fight, side: CombatSide): number =>
-  fight[side].woundsRemaining - damageBy(fight, rivalOf(side));
+/** Daño que aguanta. A quien no cae por heridas le basta el golpe que lo tumba. */
+function woundsLeft(fight: Fight, side: CombatSide): number {
+  const rival = rivalOf(side);
+  if (!fight[side].undying) return fight[side].woundsRemaining - damageBy(fight, rival);
+  const crits = new Set(fight[rival].dice.filter((die) => die.isCrit).map(({ id }) => id));
+  const blows = fight.steps.filter((step) => step.actor === rival && step.action === "strike");
+  if (blows.length > 1 || blows.some(({ dieId }) => crits.has(dieId))) return 0;
+  return blows.length === 1 || unresolved(fight, rival).some((die) => die.isCrit) ? 1 : Infinity;
+}
 
 export function nextActor(fight: Fight): CombatSide | null {
   if (SIDES.some((side) => woundsLeft(fight, side) <= 0)) return null;

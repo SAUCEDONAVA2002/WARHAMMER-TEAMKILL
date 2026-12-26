@@ -5,6 +5,7 @@ import { ORDER_LABEL, OrderIcon, SegmentedBar } from "../../hud";
 import { isHurt, resolvePortrait, splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
 import { Portrait } from "../Portrait";
+import { TokenBadges, tokensText } from "../Tokens";
 
 interface FighterTileProps {
   op: OperativeState;
@@ -19,7 +20,7 @@ export function FighterTile({ op, template, selected, index, isActive = false, o
   const { name, alias } = splitAgentName(op.customName || template.name);
   const hurt = isHurt(op);
   const left = getRemainingWounds(op.maxWounds, op.damage);
-  const notes = [hurt ? "herido" : null, op.activated ? "ya jugó" : null, ORDER_LABEL[op.orderState].toLowerCase()];
+  const notes = [hurt ? "herido" : null, op.activated ? "ya jugó" : null, ORDER_LABEL[op.orderState].toLowerCase(), tokensText(op)];
   return (
     <button
       type="button"
@@ -33,10 +34,13 @@ export function FighterTile({ op, template, selected, index, isActive = false, o
       } as CSSProperties}
     >
       <span className="hud-cut flex h-full flex-col bg-[var(--surface)]">
-        <Portrait
-          src={resolvePortrait(op, template)}
-          className={`h-[clamp(112px,34vw,150px)] w-full [@media(max-height:500px)]:h-28 ${op.activated ? "saturate-50 brightness-75" : ""}`}
-        />
+        <span className="relative block">
+          <Portrait
+            src={resolvePortrait(op, template)}
+            className={`h-[clamp(112px,34vw,150px)] w-full [@media(max-height:500px)]:h-28 ${op.activated ? "saturate-50 brightness-75" : ""}`}
+          />
+          <TokenBadges op={op} className="absolute inset-x-1 bottom-1" />
+        </span>
         <span className="flex flex-1 flex-col justify-between gap-1.5 px-2 pb-2 pt-1.5">
           <span>
             <FitText text={name} max={17} lines={2} className="font-sheet font-bold uppercase" />

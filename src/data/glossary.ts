@@ -229,7 +229,7 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     patternHint: "Veneno",
     shortSummary: "Intoxica al blanco infligiendo desgaste continuo.",
     officialRule:
-      "Cuando un ataque con esta arma inflige daño al blanco, este recibe un marcador de Veneno que causa daño adicional al activarse o sufrir impactos.",
+      "Si el ataque inflige daño, el blanco gana una ficha de Veneno del dueño del arma si no la tenía. Al activarse con ella sufre daño: 1 con los Marines de Plaga, 1D3 con los Mantifex, que solo la ponen con críticos.",
   },
   Abrasadora: {
     key: "Abrasadora",

@@ -41,6 +41,16 @@ import {
   type ActionUse,
 } from "../../lib/operativeActions";
 import { hasSkillAtArms, skillEntry, withSkillAtArms, type SkillAtArmsId } from "../../lib/skillAtArms";
+import {
+  activationHurt,
+  isReadyCarrier,
+  rollHurt,
+  tokenEntry,
+  tokenHurtEntry,
+  tokensFor,
+  type ActivationHurt,
+} from "../../lib/tokens";
+import type { TokenDef } from "../../data/tokens";
 import { passEntry, passesInRow, ployEntry } from "../../lib/strategyPhase";
 import { deriveDeployment } from "../entry/deploymentState";
 import { deriveInitiative } from "../entry/initiativeState";
@@ -413,6 +423,21 @@ export function useBoardState({
   const resolveCombat = (combat: CombatRollState, typed?: TypedDamage) =>
     combatStep(() => backend.resolveCombatRoll(room.code, combat.id, { playerId: currentPlayerId, typed }));
 
+  const changeToken = (op: OperativeState, def: TokenDef, ownerId: string, by: number) =>
+    run(() =>
+      backend.logAction(
+        room.code,
+        tokenEntry({ def, ownerId, carrier: op, actorId: currentPlayerId, by, ready: isReadyCarrier(op, room) }),
+      ),
+    );
+
+  const applyActivationHurt = (op: OperativeState, hurt: ActivationHurt) => {
+    if (busy || op.playerId !== currentPlayerId) return;
+    const damage = rollHurt(hurt);
+    setDamage(op, op.damage + damage);
+    void run(() => backend.logAction(room.code, tokenHurtEntry(op, hurt.token, damage)));
+  };
+
   const deploying = deriveDeployment(snapshot) !== null;
   const initiativePending = deploying || deriveInitiative(snapshot).stage !== "done";
 
@@ -525,6 +550,10 @@ export function useBoardState({
     grenadesOf: grenadesFor,
     enemiesOf,
     opsOf: (playerId: string) => opsByPlayer[playerId] ?? [],
+    tokensFor: (op: OperativeState): TokenDef[] => (current ? tokensFor(current, op) : []),
+    changeToken,
+    activationHurtOf: (op: OperativeState) => activationHurt(op, snapshot),
+    applyActivationHurt,
     setDamage,
     markPlayed: (op: OperativeState, orderState: OperativeState["orderState"]) => {
       writeOperative(op, { activated: true, orderState });

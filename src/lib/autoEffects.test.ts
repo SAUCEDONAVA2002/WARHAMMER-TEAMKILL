@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { AUTO_EFFECTS, PLOY_NEEDS, PLOY_OPTIONS } from "../data/autoEffects";
 import { FACTION_MAP } from "../data/factions";
+import { TOKEN_BY_ID } from "../data/tokens";
 import { FACTION_LOADOUTS, UNIVERSAL_EQUIPMENT } from "../data/loadouts";
 import type { DamageWard, DiceDieResult, OperativeState, SideEffects, OperativeTemplate, WeaponProfile } from "../types/game";
 import { chapterTactics, resolveEffects, type CombatScene, type Picks, type ResolvedEffects } from "./autoEffects";
@@ -28,6 +29,8 @@ interface Trial {
   commandPoints?: number;
   /** Equipo rival. */
   against?: string;
+  /** Fichas de la regla que hay puestas; sin decirlo, las que pide. */
+  tokens?: number;
   /** Usos ya hechos en la partida. */
   uses?: string[];
 }
@@ -71,7 +74,10 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
   );
   if (!template) throw new Error(`Nadie puede llevar ${effect.id}`);
   const round = trial.round ?? 2;
-  const op = operative(template, "me", trial.me);
+  const { token } = effect;
+  const count = trial.tokens ?? token?.min ?? 1;
+  const placed = token && count > 0 ? [{ id: token.id, playerId: "me", count, round, ready: true }] : [];
+  const op = operative(template, "me", { ...(token?.on === "me" ? { tokens: placed } : {}), ...trial.me });
   const mates = [...(effect.needs ? [{ templateId: effect.needs }] : []), ...(trial.mates ?? [])];
   const ploy = effect.ploys?.[0];
   const me: SideScene = {
@@ -94,7 +100,7 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
   };
   const foeFaction = trial.against ?? "death-korps";
   const foeTemplate = FACTION_MAP[foeFaction].operatives[0];
-  const foeOp = operative(foeTemplate, "foe", { maxWounds: 10, ...trial.foe });
+  const foeOp = operative(foeTemplate, "foe", { maxWounds: 10, ...(token?.on === "foe" ? { tokens: placed } : {}), ...trial.foe });
   const foe: SideScene = {
     op: foeOp,
     template: foeTemplate,
@@ -267,12 +273,13 @@ const CASES: Record<string, Case | Case[]> = {
   "dw-demolisher": "+Brutal",
   "dw-demolisher-charge": "+Incesante",
 
-  "plague-marines-strat-1": [["rival Impacto 3>4", {}], ["", { foe: { damage: 6 } }]],
+  "plague-marines-strat-1": [["rival Impacto 3>4", {}], ["", { foe: { damage: 6 } }], ["", { tokens: 0 }]],
+  "pm-contagion-icon": "rival Impacto 3>4",
   "plague-marines-strat-2": "+Incesante",
   "pm-heavy-death-reply": "+Incesante",
   "pm-plague-rounds": "+Veneno*, +Severo",
   "pm-plague-bells": ["Impacto 4>3", WOUNDED],
-  "pm-toxic": ["Normal 3>4, Crítico 4>5", { as: "warrior", weapon: "Bólter" }],
+  "pm-toxic": [["Normal 3>4, Crítico 4>5", { as: "warrior", weapon: "Bólter" }], ["", { as: "warrior", weapon: "Bólter", tokens: 0 }]],
 
   "battleclade-strat-3": "+Preciso 1",
   "battleclade-strat-4": [["", {}], ["Ataques 3>4", { as: "bc-combat-servitor" }]],
@@ -637,7 +644,8 @@ describe("lo que cambia cada regla", () => {
 });
 
 test("cada regla apunta a agentes, ardides, equipo y tácticas que existen", () => {
-  for (const { id, factionId, onlyFor = [], except = [], needs, ploys = [], gear, tactic, limit } of AUTO_EFFECTS) {
+  for (const { id, factionId, onlyFor = [], except = [], needs, ploys = [], gear, tactic, limit, token } of AUTO_EFFECTS) {
+    if (token) assert.equal(TOKEN_BY_ID.get(token.id)?.factionId, factionId, `${id}: ${token.id}`);
     if (factionId === ANY_TEAM) {
       assert.ok(UNIVERSAL_EQUIPMENT.some((item) => item.id === gear), id);
       continue;
@@ -681,6 +689,16 @@ describe("cuándo se ofrece una regla", () => {
     const fallen = (scene: CombatScene) =>
       attacker(scene, { team: scene.attacker.team.map((mate) => (mate.templateId === marked.needs ? { ...mate, damage: 99 } : mate)) });
     assert.equal(without(marked, fallen), false);
+  });
+
+  test("lo que pide una ficha se aplica solo si la lleva, y si es del dueño de la regla", () => {
+    const toxic = effect("pm-toxic");
+    const scene = sceneFor(toxic, { as: "warrior", weapon: "Bólter" });
+    const offered = (foe: Partial<OperativeState>) =>
+      resolveEffects({ ...scene, defender: { ...scene.defender, op: { ...scene.defender.op, ...foe } } }).choices.find((choice) => choice.key === keyOf(toxic));
+    assert.deepEqual([offered({})?.kind, offered({})?.on], ["auto", true]);
+    assert.equal(offered({ tokens: [] }), undefined);
+    assert.equal(offered({ tokens: [{ id: "pm-poison", playerId: "otro", count: 1, round: 2, ready: true }] }), undefined);
   });
 
   test("las condiciones de la mesa empiezan apagadas y lo que siempre vale, puesto", () => {

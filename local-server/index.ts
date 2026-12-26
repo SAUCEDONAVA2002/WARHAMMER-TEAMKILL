@@ -52,6 +52,8 @@ import {
 } from "../src/lib/combatStages";
 import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
 import { armamentFromLogs } from "../src/lib/armament";
+import { combatTokenEntries } from "../src/lib/combatTokens";
+import { withTokens } from "../src/lib/tokens";
 import { deploymentFromLogs } from "../src/lib/deployment";
 import { actionUses } from "../src/lib/operativeActions";
 import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "../src/lib/grenades";
@@ -614,7 +616,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes, armamentRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes, armamentRes, tokensRes] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -689,16 +691,23 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 100`,
         [roomRow.id],
       ),
+      db.query<ActionLogDbRow>(
+        `SELECT * FROM public.action_logs
+         WHERE room_id = $1 AND (payload->'skipVs' IS NOT NULL OR payload->'token' IS NOT NULL)
+         ORDER BY created_at DESC LIMIT 500`,
+        [roomRow.id],
+      ),
     ]);
   const map = mapRes.rows[0]?.map;
   const players = playersRes.rows.map(mapPlayer);
   const setupLogs = deploymentRes.rows.map(mapLog);
   const loadouts = loadoutsFromLogs(setupLogs, players);
+  const room = mapRoom(roomRow);
 
   return {
-    room: mapRoom(roomRow),
+    room,
     players,
-    operatives: opsRes.rows.map(mapOperative),
+    operatives: withTokens(tokensRes.rows.map(mapLog), { players, operatives: opsRes.rows.map(mapOperative), room }),
     logs: hideLoadouts(logsRes.rows.map(mapLog), loadouts),
     activeCombat: combatRes.rows[0] ? mapCombat(combatRes.rows[0]) : null,
     lastUndo: undoRes.rows[0] ? mapUndo(undoRes.rows[0]) : null,
@@ -2050,6 +2059,7 @@ async function handleApiRequest(
     }
     if (combat.status === "resolved") return jsonRes({ snapshot: await loadRoomSnapshot(db, code) });
 
+    const before = await loadRoomSnapshot(db, code);
     const stored = mapCombat(combat);
     let final: CombatPatch = stored;
     if (combatSetup(stored).physical) {
@@ -2078,6 +2088,13 @@ async function handleApiRequest(
         combat.has_critical_banner,
       ],
     );
+    for (const entry of combatTokenEntries({ ...stored, ...final }, before)) {
+      await db.query(
+        `INSERT INTO public.action_logs (room_id, player_id, operative_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)`,
+        [room.id, entry.playerId, entry.operativeId, room.round, entry.kind, entry.summary, JSON.stringify(entry.payload)],
+      );
+    }
 
     const snapshot = await loadRoomSnapshot(db, code);
     broadcastToRoom(code, { type: "snapshot", snapshot });

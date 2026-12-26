@@ -6,6 +6,7 @@ import { ORDER_LABEL, OrderIcon, Pop, SegmentedBar, StatBlock } from "../hud";
 import { AgentArt, WoundFxLayer } from "./AgentArt";
 import { resolvePortrait, splitAgentName, type AgentAction } from "./boardUtils";
 import { FitText } from "./FitText";
+import { TokenBadges, tokensText } from "./Tokens";
 import { useWoundFx } from "./useWoundFx";
 
 export const AGENT_ACTION_TEXT: Record<AgentAction["kind"], { status: string; button: string }> = {
@@ -101,7 +102,7 @@ export function AgentCard({
             <button
               type="button"
               onClick={onOpen}
-              aria-label={`Abrir la ficha de ${name}`}
+              aria-label={`Abrir la ficha de ${name}${tokensText(op) ? `. Lleva: ${tokensText(op)}` : ""}`}
               className="agent-open relative min-h-[clamp(150px,46vw,196px)] min-w-0 flex-1 overflow-hidden sm:min-h-[200px]"
             >
               <span className="absolute inset-0">
@@ -110,6 +111,7 @@ export function AgentCard({
               {action.kind === "react" ? (
                 <span aria-hidden="true" className="fx-ready absolute inset-0 z-[2] bg-gradient-to-t from-[var(--life)] to-transparent" />
               ) : null}
+              <TokenBadges op={op} className="absolute inset-x-1 bottom-1 z-[3]" />
               <WoundFxLayer fx={fx} />
             </button>
             <div className="card-stats flex w-[60px] shrink-0 flex-col gap-px bg-[var(--border-subtle)] pl-px max-[359px]:w-[54px]">

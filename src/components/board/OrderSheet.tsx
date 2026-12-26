@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { OperativeOrder, OperativeState } from "../../types/game";
 import { BottomSheet, ORDER_LABEL, OrderIcon } from "../hud";
 import { splitAgentName } from "./boardUtils";
@@ -12,15 +13,17 @@ interface OrderSheetProps {
   op: OperativeState | null;
   onClose: () => void;
   onPick: (op: OperativeState, order: OperativeOrder) => void;
+  children?: ReactNode;
 }
 
-export function OrderSheet({ op, onClose, onPick }: OrderSheetProps) {
+export function OrderSheet({ op, onClose, onPick, children }: OrderSheetProps) {
   return (
     <BottomSheet
       open={op !== null}
       onClose={onClose}
       title={op ? `${splitAgentName(op.customName).name}: ¿con qué orden?` : ""}
     >
+      {children}
       <div className="grid grid-cols-2 gap-2.5 pb-1">
         {ORDERS.map((order) => {
           const current = op?.orderState === order;

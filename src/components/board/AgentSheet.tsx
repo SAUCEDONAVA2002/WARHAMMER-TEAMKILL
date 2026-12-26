@@ -17,6 +17,7 @@ import { FitText } from "./FitText";
 import { MiniPhotoControls } from "./MiniPhotoControls";
 import { StatIcon, type StatKind } from "./icons";
 import { Portrait } from "./Portrait";
+import { TokenBadges, TokenPanel, TokenSheet } from "./Tokens";
 import type { BoardState } from "./useBoardState";
 import { useWoundFx } from "./useWoundFx";
 
@@ -242,6 +243,7 @@ export function AgentSheet({
   const gesture = useRef<{ x: number; y: number; swiping: boolean } | null>(null);
   const [direction, setDirection] = useState<"fx-next" | "fx-prev" | "fx-hero">("fx-hero");
   const [renaming, setRenaming] = useState(false);
+  const [placing, setPlacing] = useState(false);
 
   const template = board.templateOf(op);
   const fx = useWoundFx(op);
@@ -402,6 +404,7 @@ export function AgentSheet({
               <div ref={artRef} className="art-corners relative min-w-0 flex-1">
                 <div key={op.id} className={`absolute inset-0 ${direction}`}>
                   <AgentArt op={op} src={portrait} stampSize="text-4xl" />
+                  <TokenBadges op={op} className="absolute inset-x-2 bottom-2 z-[3]" />
                 </div>
               </div>
               <WoundFxLayer fx={fx} size="text-7xl" />
@@ -434,6 +437,7 @@ export function AgentSheet({
                 Herido: mueve 2&quot; menos y el Impacto de sus armas empeora en 1.
               </p>
             ) : null}
+            <TokenPanel op={op} board={board} onEdit={() => setPlacing(true)} />
             <OrderSwitch op={op} editable={editable && !down} onChange={(order) => board.setOrder(op, order)} />
             {faction && !board.isSpectator && op.playerId === board.current?.id ? (
               <MiniPhotoControls factionId={faction.id} templateId={op.templateId} />
@@ -521,6 +525,7 @@ export function AgentSheet({
           </div>
         </footer>
       </div>
+      <TokenSheet op={placing ? op : null} board={board} onClose={() => setPlacing(false)} />
     </dialog>
   );
 }

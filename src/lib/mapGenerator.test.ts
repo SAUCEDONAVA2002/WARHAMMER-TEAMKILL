@@ -208,37 +208,39 @@ const isInside = (polygon: Point[], p: Point): boolean =>
 const signedArea = (outline: Point[]): number =>
   edges(outline).reduce((sum, [a, b]) => sum + a.x * b.y - b.x * a.y, 0);
 
-/** Piezas de cada caja: con 2 o 3 jugadores se usa una y con 4, dos. */
+/** Piezas de cada caja: con 2 o 3 jugadores se usa una y con 4, dos. El hexágono deja fuera el Light Rubble I. */
 const VOLKUS_BOX = "ABCDEFGHIJK";
+const VOLKUS_HEXAGON = "ABCDEFGHJK";
 interface VolkusTable {
   players: MapPlayers;
   board?: MapBoard;
   seeds: number;
   boxes: 1 | 2;
+  letters?: string;
   spread: number;
   openLines: number;
 }
-/** La meta es 14 % sin ninguna línea entre zonas. En el hexágono aún no hay mapas que lleguen. */
+/** Ninguna línea entre zonas en ninguna mesa. La meta de 14 % aún no se alcanza en el hexágono. */
 const VOLKUS_TABLES: VolkusTable[] = [
   { players: 2, seeds: 6, boxes: 1, spread: 0.14, openLines: 0 },
-  { players: 3, seeds: 12, boxes: 1, spread: 0.37, openLines: 0.01 },
+  { players: 3, seeds: 12, boxes: 1, letters: VOLKUS_HEXAGON, spread: 0.26, openLines: 0 },
   { players: 3, board: "rectangle", seeds: 4, boxes: 2, spread: 0.14, openLines: 0 },
   { players: 4, seeds: 4, boxes: 2, spread: 0.14, openLines: 0 },
 ];
 
 describe("Killzone: Volkus", () => {
-  for (const { players, board, seeds, boxes: boxCount, ...limits } of VOLKUS_TABLES) {
+  for (const { players, board, seeds, boxes: boxCount, letters: box = VOLKUS_BOX, ...limits } of VOLKUS_TABLES) {
     const table = `${players} jugadores${board === "rectangle" ? " en mesa rectangular" : ""}`;
     test(`${table}: usa piezas de la caja, deja pasos y queda parejo`, SLOW, () => {
       for (let i = 0; i < seeds; i += 1) {
         const map = generateMap({ seed: `T${i}`, players, density: "medium", scenario: "volkus", board });
         const label = `volkus/${table}/T${i}`;
         const letters = map.pieces.map((piece) => piece.kind.slice(-1)).sort();
-        const boxes = [...VOLKUS_BOX].flatMap((letter) => (boxCount === 2 ? [letter, letter] : [letter]));
+        const boxes = [...box].flatMap((letter) => (boxCount === 2 ? [letter, letter] : [letter]));
         assert.deepEqual(letters, boxes, label);
         const ids = map.pieces.map((piece) => piece.id);
         if (boxCount === 2) assert.equal(new Set(ids).size, ids.length, label);
-        else assert.deepEqual(ids, [...VOLKUS_BOX], label);
+        else assert.deepEqual(ids, [...box], label);
 
         for (const piece of map.pieces) {
           for (const p of piece.outline) assert.ok(contains(map.playArea, p), `${label}: ${piece.id} sale de la mesa`);
@@ -295,11 +297,11 @@ describe("Killzone: Volkus", () => {
     });
   }
 
-  test("cada distribución guardada trae una caja completa", () => {
+  test("cada distribución guardada trae una caja, sin el Light Rubble I en el hexágono", () => {
     for (const players of PLAYERS) {
       assert.ok(VOLKUS_LAYOUTS[players].length > 0);
       for (const { pieces } of VOLKUS_LAYOUTS[players]) {
-        assert.deepEqual(pieces.map(([kind]) => kind.slice(-1)).sort(), [...VOLKUS_BOX]);
+        assert.deepEqual(pieces.map(([kind]) => kind.slice(-1)).sort(), [...(players === 3 ? VOLKUS_HEXAGON : VOLKUS_BOX)]);
       }
     }
   });

@@ -990,3 +990,126 @@ Diferencias:
 | Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
 |---|---|---|---|---|
 | Denuncia, Proclama sus hazañas | No pedía visibilidad | Las dos Insidiantes visibles y a 6" o menos | 2 | corregido |
+
+## Chaos Cult (Culto del Caos)
+
+Fuente: `eng_02-12_kt_team_rules_chaos_cult-klbi4z9dd8-w1mltgicbg.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Demagogo del Culto | CULT DEMAGOGUE | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | 1, 1 / 1, 1 | 1 | corregido |
+| Iconarca | ICONARCH | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | 1 / 1 | 1 | igual |
+| Devoto del Caos | CHAOS DEVOTEE | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 2 | corregido |
+| Hoja Bendita | BLESSED BLADE | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 1 de 1 | - / - | 1 | igual |
+| Bruja Mental | MINDWITCH | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Mutante del Caos | CHAOS MUTANT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 2 | igual |
+| Tormento del Caos | CHAOS TORMENT | 2 / 6" / 5+ / 13 | 2 / 6" / 5+ / 13 | 1 de 1 | - / - | 2 | igual |
+
+Composición y topes (pág. 13): Demagogo, 2 Hojas Benditas, 9 Devotos, Iconarca y Bruja Mental; Mutante y Tormento solo entran en partida: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Demagogo, Incitar a la Matanza y a la Prisa | Un amigo (podía ser él mismo) | Otro amigo | 1 | corregido |
+| Devoto, Activación en Grupo | Al quedar activado | Al quedar gastado (terminar su activación) | 2 | corregido |
+| Bruja Mental, Diluvio Atroz | Sin objetivo válido ni restricción | Objetivo válido; no en alcance de control enemigo | 2 | corregido |
+
+## Deathwatch (Vigías de la Muerte)
+
+Fuente: `eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Vigía | DEATHWATCH WATCH SERGEANT | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 1 | igual |
+| Veterano Égida | DEATHWATCH AEGIS VETERAN | 3 / 6" / 2+ / 15 | 3 / 6" / 2+ / 15 | 2 de 2 | - / - | 1 | igual |
+| Veterano Bombardero | DEATHWATCH BOMBARD VETERAN | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 4 de 4 | - / - | 1 | igual |
+| Veterano Disruptor | DEATHWATCH DISRUPTOR VETERAN | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 2 de 2 | - / - | 2 | igual |
+| Veterano Artillero | DEATHWATCH GUNNER VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 4 de 4 | - / - | 2 | igual |
+| Veterano Maestro de la Espada | DEATHWATCH BLADEMASTER VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 1 | igual |
+| Veterano de Brecha | DEATHWATCH BREACHER VETERAN | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 5 de 5 | - / - | 2 | igual |
+| Veterano Demoledor | DEATHWATCH DEMOLISHER VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 2 de 2 | - / - | 2 | igual |
+| Veterano Cazacabezas | DEATHWATCH HEADTAKER VETERAN | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 2 de 2 | - / - | 3 | igual |
+| Veterano Matahordas | DEATHWATCH HORDE-SLAYER VETERAN | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 5 de 5 | - / - | 3 | igual |
+| Veterano Tirador | DEATHWATCH MARKSMAN VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 3 | igual |
+
+Composición y topes (pág. 12): 5 de los 11, sin repetir y con un solo GRAVIS (Bombardero, Brecha o Matahordas): la app coincide.
+
+Sin diferencias.
+
+La errata de noviembre de 2026 (pág. 8) añade Desgarradora al proyectil del cañón de fragmentación: la app ya la tiene.
+
+## Hernkyn Yaegirs (Yaegirs Hernkyn)
+
+Fuente: `eng_02-12_kill_team_team_rules_hernkyn_yaegirs-d0yqfyo42x-eyptbnkebb.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Theyn | YAEGIR THEYN | 2 / 5" / 4+ / 9 | 2 / 5" / 4+ / 9 | 4 de 4 | - / - | 1 | igual |
+| Filokyn | YAEGIR BLADEKYN | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Bombast | YAEGIR BOMBAST | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
+| Rompehierros | YAEGIR IRONBRAEK | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Artillero Yaegir | YAEGIR GUNNER | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 4 de 4 | - / - | 1 | igual |
+| Riflekyn | YAEGIR RIFLEKYN | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 4 de 4 | - / - | 2 | igual |
+| Rastreador | YAEGIR TRACKER | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 3 de 3 | - / - | 2 | igual |
+| Guerrero | YAEGIR WARRIOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 5 de 5 | - / - | 2 | igual |
+
+Composición y topes (pág. 12): Theyn y 9 de la lista; solo se repite el Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Bombast, Asesino Descarado | No decía respecto de quién son las 2" | A 2" o menos del enemigo incapacitado | 1 | corregido |
+
+## Inquisitorial Agents (Agentes Inquisitoriales)
+
+Fuente: `eng_02-12_kt_team_rules_inquisitorial_agents_online_rules-zkyu3ofz96-omof4qhenj.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Interrogador | INTERROGATOR AGENT | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Cráneo-Tomo | TOME-SKULL | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 0 de 0 | - / - | 1 | corregido |
+| Buscador de Verdad | QUESTKEEPER AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | igual |
+| Veterano de Mundo Letal | DEATH WORLD VETERAN AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 2 | igual |
+| Hexorcista | HEXORCIST AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Legionario Penal | PENAL LEGIONNAIRE AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | igual |
+| Pistolero | PISTOLIER AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | 1 / 1 | 3 | igual |
+| Servidor Artillero | REQUISITIONED GUN SERVITOR | 1 / 5" / 4+ / 11 | 1 / 5" / 4+ / 11 | 6 de 6 | - / - | 4 | igual |
+| Autosavant | AUTOSAVANT AGENT | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 1 de 1 | - / - | 1 | igual |
+| Iluminador | ENLIGHTENER AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 2 | igual |
+| Místico | MYSTIC AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2, 3 | corregido |
+
+Composición y topes (pág. 19): Interrogador, Cráneo-Tomo, 5 de la lista y otros 5 de la lista o requisados de un solo grupo; máximo un arma Penetración 2 y tres con Penetración: con los agentes que tiene la app no se pueden superar.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Cráneo-Tomo, Máquina | Añadía Brecha y Accionar escotilla | Solo Cargar, Correr, Retroceder y Reposicionar | 1 | corregido |
+| Hexorcista, Castigar | Una regla (no de arma) | Regla o acción única; no reglas de arma ni las que ignora la eliminación | 2 | corregido |
+| Místico, Escrutar | Un agente | Un agente amigo | 3 | corregido |
+
+El historial de erratas (pág. 15) dice que Tomos Inquisitoriales se usa también "al activarse"; la ficha vigente (pág. 1) solo dice gambito estratégico. Se siguió la ficha.
+
+Pendiente (etapa 14): faltan los agentes requisados (págs. 4 a 6 y los de otros comandos).
+
+## Legion of the Damned (Legión de los Condenados)
+
+Fuente: `eng_09-12_kill_team_team_rules_legion_of_the_damned-wj2pzgsick-ozvjapek9i.pdf` (actualizado 09/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Legionario | LEGIONNAIRE SERGEANT | 2 / 6" / 3+ / 13 | 2 / 6" / 3+ / 13 | 5 de 5 | - / - | 1 | corregido |
+| Artillero Legionario | LEGIONNAIRE GUNNER | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 5 de 5 | - / - | 1 | igual |
+| Ancestral Legionario | LEGIONNAIRE ANCIENT | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 2 de 2 | - / - | 1 | igual |
+| Incinerador Legionario | LEGIONNAIRE INCINERATOR | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 4 de 4 | - / - | 1 | igual |
+| Legionario Espectral | SPECTRAL LEGIONNAIRE | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 9): Sargento y 7 de la lista; solo se repite el Legionario Espectral: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sargento, Asidero en la realidad | Al contraatacar | Al contraactuar (counteract) | 1 | corregido |

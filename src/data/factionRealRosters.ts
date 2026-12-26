@@ -3598,8 +3598,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Incitar a la Matanza", "description": "Un amigo visible a 9\" o menos hace un Combatir gratis. No en alcance de control enemigo." },
-          { "name": "Incitar a la Prisa", "description": "Un amigo visible a 9\" o menos hace una Carga gratis (máx. 3\") o un Correr. No en alcance de control enemigo." }
+          { "name": "Incitar a la Matanza", "description": "Otro amigo visible a 9\" o menos hace un Combatir gratis. No en alcance de control enemigo." },
+          { "name": "Incitar a la Prisa", "description": "Otro amigo visible a 9\" o menos hace una Carga gratis (máx. 3\") o un Correr. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3702,7 +3702,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Activación en Grupo", "description": "Al quedar activado, activa otro Devoto preparado antes que el rival; nunca más de dos seguidos." }
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Devoto preparado antes que el rival; nunca más de dos seguidos." }
         ],
         "keywords": [
           "Culto del Caos",
@@ -3784,7 +3784,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Diluvio Atroz", "description": "Psíquica: un enemigo tiene -1 LPA hasta el final de su próxima activación." },
+          { "name": "Diluvio Atroz", "description": "Psíquica: un enemigo que sea objetivo válido tiene -1 LPA hasta el final de su próxima activación. No en alcance de control enemigo." },
           { "name": "Vórtice Maléfico", "description": "Psíquica: retira tu marcador anterior y coloca el marcador visible para él (o en terreno elevado de una pieza visible). Cada enemigo que tenga el marcador en su alcance de control recibe 1 de daño al colocarlo y otra vez en cada paso de preparación de la fase de Estrategia. No en alcance de control enemigo." }
         ],
         "keywords": [
@@ -9355,7 +9355,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Negociación a Revólver", "description": "Gambito estratégico: hace un Disparar gratis (puede pasar a orden En guardia)." },
-          { "name": "Asesino Descarado", "description": "Tras incapacitar a un enemigo con los revólveres, tira 1D6 por cada otro enemigo visible y a 2\" o menos; si supera su LPA, ese enemigo tiene -1 LPA hasta el final de su próxima activación." }
+          { "name": "Asesino Descarado", "description": "Tras incapacitar a un enemigo con los revólveres, tira 1D6 por cada otro enemigo visible y a 2\" o menos del incapacitado; si supera su LPA, ese enemigo tiene -1 LPA hasta el final de su próxima activación." }
         ],
         "keywords": [
           "Yaegirs Hernkyn",
@@ -11306,7 +11306,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "weapons": [],
         "rules": [
           { "name": "Tomo Consagrado", "description": "Puede llevar una regla de tomo y la conserva aunque el Interrogador caiga." },
-          { "name": "Máquina", "description": "Solo hace Carga, Correr, Retroceder y Reposicionar (y Brecha/Accionar escotilla en Tomb World); no replica ni apoya; su LPA cuenta 1 menos para controlar marcadores; con orden Oculto en cobertura no es objetivo salvo desde 2\"." },
+          { "name": "Máquina", "description": "Solo hace Carga, Correr, Retroceder y Reposicionar; no replica ni apoya; su LPA cuenta 1 menos para controlar marcadores; con orden Oculto en cobertura no es objetivo salvo desde 2\"." },
           { "name": "Prescindible", "description": "No cuenta para operaciones de eliminación rivales, recuento de operativos iniciales ni puntuaciones de escapar, sobrevivir o incapacitar." },
           { "name": "Activación en Grupo", "description": "Se activa encadenado con el Interrogador (uno justo después del otro, si se puede)." }
         ],
@@ -11457,7 +11457,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Hexorcizar", "description": "Mientras un enemigo esté visible y a 6\" o menos, el rival no puede repetir dados de ataque ni de defensa para él." },
-          { "name": "Castigar", "description": "Un enemigo objetivo válido a 6\" o menos pierde una de sus reglas (no de arma) hasta el final de su próxima activación. No en alcance de control enemigo." }
+          { "name": "Castigar", "description": "Un enemigo objetivo válido a 6\" o menos pierde una regla o acción única de su ficha (no reglas de arma ni las que se ignoran para la operación de eliminación) hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Agentes Inquisitoriales",
@@ -11749,7 +11749,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           { "name": "Portaestandarte", "description": "Su LPA cuenta 1 más para controlar marcadores (acumulable)." },
           { "name": "Armado a la Ligera", "description": "Solo usa armas de su ficha." },
-          { "name": "Escrutar", "description": "Psíquica: un agente a 6\" o menos gana Guía (al atacar convierte un fallo en normal o un normal en crítico) o Protección (lo mismo en defensa contra disparos) hasta la siguiente activación del Místico, su caída o repetir la acción. No en alcance de control enemigo.", "apCost": 1 }
+          { "name": "Escrutar", "description": "Psíquica: un agente amigo a 6\" o menos gana Guía (al atacar convierte un fallo en normal o un normal en crítico) o Protección (lo mismo en defensa contra disparos) hasta la siguiente activación del Místico, su caída o repetir la acción. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Vidente psíquico", "Psíquico"]
       }
@@ -12199,7 +12199,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "legion-of-the-damned-sergeant-w5", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
         ],
         "rules": [
-          { "name": "Asidero en la realidad", "description": "Su Pyromortis sube 1. Al contraatacar puede cambiar de orden antes de actuar." },
+          { "name": "Asidero en la realidad", "description": "Su Pyromortis sube 1. Al contraactuar puede cambiar de orden antes de actuar." },
           { "name": "Halo de hierro", "description": "Una vez por batalla ignora un daño normal." }
         ],
         "keywords": ["Legión de los Condenados", "Imperium", "Líder espectral"]

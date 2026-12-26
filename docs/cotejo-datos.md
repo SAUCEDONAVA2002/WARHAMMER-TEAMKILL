@@ -653,3 +653,104 @@ Diferencias:
 | Vigilante, habilidades | Fuego de Contención | Vigilancia en distancias cortas | 4 | corregido |
 
 Pendiente (etapa 14): faltan Maestro de correa, Ciber-mastín, Revelatum y Portavoz de vox (págs. 2 a 4).
+
+## Farstalker Kinband (Banda Kin Acechante)
+
+Fuente: `eng_22-07_kill_team_team_rules_farstalker_kinband-d5j2c72vs0-mulu2ghc6b.pdf` (actualizado 22/07/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Corredor de Bajas | KROOT KILL-BROKER | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 3 de 3 | - / - | 1 | corregido |
+| Cazador con Arco | KROOT BOW-HUNTER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 4 de 4 | 1 / 1 | 1 | corregido |
+| Desollador | KROOT CUT-SKIN | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 1 de 1 | - / - | 1 | corregido |
+| Sabueso Kroot | KROOT HOUND | 2 / 8" / 5+ / 7 | 2 / 8" / 5+ / 7 | 1 de 1 | 1 / 1 | 2 | corregido |
+| Vista Larga | KROOT LONG-SIGHT | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 4 de 4 | 1 / 1 | 2 | corregido |
+| Pistolero | KROOT PISTOLIER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | - / - | 3 | corregido |
+| Artillero Pesado | KROOT HEAVY GUNNER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | - / - | 2 | corregido |
+| Guerrero Kroot | KROOT WARRIOR | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | - / - | 4 | corregido |
+
+Composición y topes (pág. 13): Corredor de Bajas y 11 de la lista; se repiten Sabueso (máximo 2) y Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Corredor de Bajas, habilidades | Llamada a la Caza (repetir tiradas) | Señalar la presa; Chillido de victoria | 1 | corregido |
+| Cazador con Arco, habilidades | Flechas Aceleradoras | Energizar (1 PA) | 1 | corregido |
+| Desollador, habilidades | Frenesí Sangriento | Duelista cruel; Asalto salvaje | 1 | corregido |
+| Sabueso Kroot, habilidades | Rastreador Ágil | Bestia; Mal genio; Recolectar (1 PA) | 2 | corregido |
+| Vista Larga, habilidades | Ojo de Halcón Kroot | Posición oculta; Vista larga (1 PA) | 2 | corregido |
+| Pistolero, habilidades | Desenfunde Rápido (disparaba al entrar en visión) | Desenfunde rápido: solo cuando le disparan | 3 | corregido |
+| Artillero Pesado, habilidades | Arsenal Mercenario | La ficha no tiene habilidades | 2 | corregido |
+| Guerrero Kroot, habilidades | Camuflaje de Selva | Listo para todo | 4 | corregido |
+
+Pendiente (etapa 14): faltan Sangre Fría, Acechador y Rastreador (págs. 1 y 3).
+
+## Fellgor Ravagers (Devastadores Fellgor)
+
+Fuente: `eng_28-10_kill_team_team_rules_fellgor_ravagers-fqibsrozih-vevv8hkwbg.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Cuernohierro | FELLGOR IRONHORN | 2 / 6" / 5+ / 11 | 2 / 6" / 5+ / 11 | 5 de 5 | - / - | 1 | corregido |
+| Tañido Mortal | FELLGOR DEATHKNELL | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Bramido Múltiple | FELLGOR FLUXBRAY | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 1 de 1 | 2 / 2 | 1 | corregido |
+| Cicatriznudosa | FELLGOR GNARLSCAR | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Cuernasangre | FELLGOR GOREHORN | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | - / - | 2 | corregido |
+| Chamán | FELLGOR SHAMAN | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 3 de 3 | 1, 1 / 1, 1 | 2, 3 | corregido |
+| Cuerno Tóxico | FELLGOR TOXHORN | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | - / - | 3 | corregido |
+| Vándalo | FELLGOR VANDAL | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 1 de 1 | 1 / 1 | 3 | corregido |
+
+Composición y topes (pág. 12): Cuernohierro y 9 de la lista; solo el Guerrero se repite. La app no tiene Guerrero, así que no llena las 10 plazas.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Cuernohierro, habilidades | Frenesí del Alfa | Convocar al ataque | 1 | corregido |
+| Tañido Mortal, habilidades | Gong de Guerra (reducía daño de disparos) | Portaicono; Gong de guerra; Tañido del gong (1 PA) | 1 | corregido |
+| Bramido Múltiple, habilidades | Torbellino de Cuchillas | Torbellino de hojas; Ráfaga de cuchillas (2 PA) | 1 | corregido |
+| Cicatriznudosa, habilidades | Impacto Biónico | Sagaz; Ataque implacable (1 PA) | 1 | corregido |
+| Cuernasangre, habilidades | Sed de Sangre | Campeón; Cazacabezas | 2 | corregido |
+| Chamán, habilidades | Ritos del Rebaño | Rejuvenecimiento apoplético; Manto de oscuridad (1 PA) | 2, 3 | corregido |
+| Cuerno Tóxico, habilidades | Nube Pestilente | Bendiciones tóxicas; Bomba de peste | 3 | corregido |
+| Vándalo, habilidades | Golpe Barrido (dañaba a los trabados) | Golpes feroces; Golpe barrido (1 PA, a 2") | 3 | corregido |
+
+Pendiente (etapa 14): faltan Aguijoneador, Destrozador y Guerrero (págs. 2 y 3).
+
+## Hand of the Archon (Mano del Arconte)
+
+Fuente: `eng_28-10_kill_team_team_rules_hand_of_the_archon-1pzipa9jpj-tgfmqz67em.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Archisybarita | sin ficha leída | 2 / 7" / 4+ / 9 | sin verificar | sin verificar | sin verificar | - | sin verificar |
+| Agente | KABALITE AGENT | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
+| Artillero Kabalita | KABALITE GUNNER | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | - / - | 3 | corregido |
+| Elixicante | KABALITE ELIXICANT | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | 1 / 1 | 2 | corregido |
+| Duelista Carmesí | KABALITE CRIMSON DUELLIST | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
+| Artillero Pesado | KABALITE HEAVY GUNNER | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 4 de 4 | - / - | 3 | corregido |
+| Discípula de Yaelindra | KABALITE DISCIPLE OF YAELINDRA | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Asesino Cortacielos | KABALITE SKYSPLINTER ASSASSIN | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | 1 / 1 | 2 | corregido |
+
+Composición y topes (pág. 13): Archisybarita y 8 de la lista; solo el Agente se repite; máximo dos armas de luz oscura: la app coincide (9 agentes).
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Agente, habilidades | Ambición kabalita | Competencia sádica | 1 | corregido |
+| Artillero, habilidades | Arsenal de Commorragh | La ficha no tiene habilidades | 3 | corregido |
+| Elixicante, habilidades | Dosis de combate | Drogas de combate (errata); Administrar droga (1 PA) | 2, 10 | corregido |
+| Duelista Carmesí, habilidades | Maestría de arena | Exhibición brutal; Duelista carmesí | 1 | corregido |
+| Artillero Pesado, habilidades | Fuego de luz oscura | La ficha no tiene habilidades | 3 | corregido |
+| Discípula de Yaelindra, habilidades | Veneno de Yaelindra | Granada de tormento (1 PA) | 1 | corregido |
+| Asesino Cortacielos, habilidades | Ojos del alafilo | Cazador despiadado; Presagio; Marcar (1 PA) | 2 | corregido |
+| Archisybarita, habilidades | Poder del dolor | Astucia (texto de la errata) | 10 | corregido |
+| Archisybarita, estadísticas y armas | 2 / 7" / 4+ / 9 y 7 armas | El PDF vigente no trae su tarjeta | - | sin verificar |
+
+La tarjeta del Archisybarita no está en el PDF (14 páginas, 28/10/2026). Sus estadísticas, armas y la regla Visión torturadora quedan sin verificar.
+
+La tarjeta del Elixicante aún dice que Adrenaluz es gambito estratégico; la app sigue la errata de la pág. 10.
+
+Pendiente (etapa 14): falta el Desollador Kabalita (pág. 3).

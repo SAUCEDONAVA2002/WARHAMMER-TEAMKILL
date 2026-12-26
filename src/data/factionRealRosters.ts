@@ -6366,10 +6366,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Llamada a la Caza",
-            "description": "Designa presas prioritarias al inicio del turno para que todo el comando repita tiradas contra ellas."
-          }
+          { "name": "Señalar la presa", "description": "Gambito estratégico, si está en la zona de combate: elige un enemigo como marca. Las armas de los Farstalker amigos ganan Equilibrado contra ella; si cae, puedes elegir otra en ese punto de inflexión." },
+          { "name": "Chillido de victoria", "description": "Cuando la marca cae, elige un amigo a 6\" o menos: sus armas ganan Equilibrado hasta el final de la batalla. Cada agente, una sola vez." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6437,10 +6435,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Flechas Aceleradoras",
-            "description": "Puede alternar entre flechas energéticas perforantes y proyectiles electrificados que aturden al objetivo."
-          }
+          { "name": "Energizar", "description": "Hasta el final del punto de inflexión o hasta que dispare con el arco acelerador, sus perfiles tienen Letal 5+. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6475,10 +6470,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Frenesí Sangriento",
-            "description": "Puede combatir dos veces seguidas en el mismo asalto si logra incapacitar o herir gravemente a su presa."
-          }
+          { "name": "Duelista cruel", "description": "Al combatir o contraatacar, por cada dado de ataque que el oponente descarte por fallo, inflige 1 de daño al enemigo." },
+          { "name": "Asalto salvaje", "description": "La primera vez que Combate en cada activación, si ninguno de los dos cae, puede Combatir gratis otra vez, solo contra el mismo enemigo." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6512,10 +6505,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Rastreador Ágil",
-            "description": "Puede cargar desde ocultación e interceptar enemigos que intenten avanzar hacia los tiradores aliados."
-          }
+          { "name": "Bestia", "description": "Solo puede hacer Cargar, Correr, Retroceder, Combatir, Recolectar, Guardia, Reposicionar, Recoger marcador y Colocar marcador. Solo usa las armas de su ficha." },
+          { "name": "Mal genio", "description": "Si es un blanco válido para combatir, puede obligar al enemigo que Combate a elegirlo. Cuando un enemigo termine de Cargar en el alcance de control de un amigo a 3\" o menos, puede Cargar gratis hasta el alcance de control de ese enemigo (cambiando a En guardia), si no está ya en alcance de control enemigo." },
+          { "name": "Recolectar", "description": "Correr o Reposicionar gratis; durante ese movimiento puede Recoger o Colocar un marcador gratis y luego seguir con la distancia que le quede." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6585,10 +6577,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ojo de Halcón Kroot",
-            "description": "Puede marcar objetivos visibles para mejorar la precisión de sus propios disparos desde posición oculta."
-          }
+          { "name": "Posición oculta", "description": "Solo puede usar el perfil oculto la primera vez que dispara en la batalla." },
+          { "name": "Vista larga", "description": "Hasta su próxima activación, los perfiles oculto y estático de su rifle de caza Kroot tienen Letal 5+ y, al disparar con él, los enemigos no pueden estar oscurecidos. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6647,10 +6637,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Desenfunde Rápido",
-            "description": "Puede disparar en reacción inmediata cuando un enemigo entra en su línea de visión cercana."
-          }
+          { "name": "Desenfunde rápido", "description": "Una vez por punto de inflexión, si está listo y un enemigo que Dispara lo elige como blanco (o secundario por Área), interrumpe y Dispara gratis contra él con las pistolas Kroot (concentrado), si es blanco válido; puede cambiar a En guardia." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6710,12 +6697,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Arsenal Mercenario",
-            "description": "Porta armamento alienígena capaz de perforar blindajes pesados o desatar ráfagas de proyectiles de energía."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Banda Kin Acechante",
           "Xenos",
@@ -6768,10 +6750,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Camuflaje de Selva",
-            "description": "Aprovecha el terreno y las coberturas con soltura para avanzar sin exponerse al fuego enemigo."
-          }
+          { "name": "Listo para todo", "description": "Una vez por punto de inflexión, en la activación de un Guerrero puede usar para él la regla Carne, Disparo perforante o Disparo tóxico del equipo de facción, sin contar para su límite." }
         ],
         "keywords": [
           "Banda Kin Acechante",
@@ -6905,10 +6884,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Frenesí del Alfa",
-            "description": "Cuando queda incapacitado, entra en frenesí y puede realizar una acción adicional antes de caer."
-          }
+          { "name": "Convocar al ataque", "description": "Gambito estratégico, si no tiene ficha de Frenesí: elige un Fellgor visible a 6\" o menos; él y los Fellgor visibles a 2\" o menos de él pueden Correr gratis." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -6954,10 +6930,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Gong de Guerra",
-            "description": "El tañido de su gong de guerra reduce el daño recibido por los aliados cercanos frente a disparos enemigos."
-          }
+          { "name": "Portaicono", "description": "No le afecta el punto de control de marcadores de Frenesí, y su LPA cuenta como 1 más al determinar el control." },
+          { "name": "Gong de guerra", "description": "Cuando un dado fuera a infligir daño crítico a un Fellgor a 3\" o menos, y este agente no tenga ficha de Frenesí, puede infligir daño normal." },
+          { "name": "Tañido del gong", "description": "Hasta su próxima activación o hasta que caiga, al dispararle su Salvación mejora en 1." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -6991,10 +6966,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Torbellino de Cuchillas",
-            "description": "Sus múltiples brazos armados con cuchillas le permiten lanzar ataques cuerpo a cuerpo implacables."
-          }
+          { "name": "Torbellino de hojas", "description": "Si no tiene ficha de Frenesí: al combatir o contraatacar puede resolver uno de sus éxitos antes del orden normal; ese éxito debe usarse para bloquear." },
+          { "name": "Ráfaga de cuchillas", "description": "2 PA. Reposiciona gratis con 2\" extra, pudiendo entrar en alcance de control enemigo sin empezar ni terminar allí; cada enemigo en cuyo alcance entre sufre 1D3+1. No con orden Oculto." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -7040,10 +7013,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Impacto Biónico",
-            "description": "Su puño biónico puede destruir armaduras pesadas y aturdir a los rivales con golpes demoledores."
-          }
+          { "name": "Sagaz", "description": "Al final de su activación puede cambiar su orden." },
+          { "name": "Ataque implacable", "description": "Combate gratis y Dispara gratis, en cualquier orden, solo con la pistola automática. Puede disparar en alcance de control enemigo, pero entonces el blanco debe estar en su alcance de control." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -7090,10 +7061,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Sed de Sangre",
-            "description": "Al incapacitar a un enemigo en combate cuerpo a cuerpo recupera vitalidad e infunde furia en la manada."
-          }
+          { "name": "Campeón", "description": "Puede Combatir dos veces en su activación." },
+          { "name": "Cazacabezas", "description": "Al incapacitar a un agente con el Hiendecráneos, tira 1D3: recupera esas heridas (si no tiene ficha de Frenesí) y suma el resultado al daño crítico del arma hasta el final de la batalla (máximo 8)." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -7154,10 +7123,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ritos del Rebaño",
-            "description": "Invoca miasmas disformes para proteger a los hombres bestia cercanos o lanzar maldiciones psíquicas."
-          }
+          { "name": "Rejuvenecimiento apoplético", "description": "Un Fellgor sin ficha de Frenesí visible a 6\" o menos recupera hasta 2D3 heridas, o hasta 6 si ha incapacitado a un enemigo combatiendo o contraatacando en la batalla. No en alcance de control enemigo." },
+          { "name": "Manto de oscuridad", "description": "Psíquica. Hasta su próxima activación o hasta que caiga, los Fellgor visibles a 3\" o menos, con orden Oculto y en cobertura, no pueden ser blanco válido (salvo a 2\" o menos). No en alcance de control enemigo." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -7201,10 +7168,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Nube Pestilente",
-            "description": "Sus bombas pestilentes liberan nubes tóxicas que dañan de forma continua a los enemigos en el área."
-          }
+          { "name": "Bendiciones tóxicas", "description": "Puede ignorar los cambios a su LPA y no le afecta Choque. Cuando un dado le inflija 3 o más de daño normal, tira 1D6: con 5+ sufre 1 menos." },
+          { "name": "Bomba de peste", "description": "Puede usar granadas aturdidoras sin gastar usos del equipo. Cuando un enemigo haga la prueba por ellas, con 3+ además sufre la mitad del dado (redondeando arriba) de daño." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -7239,10 +7204,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Golpe Barrido",
-            "description": "Los golpes circulares de su triturahombres infligen daños colaterales a varios enemigos en contacto."
-          }
+          { "name": "Golpes feroces", "description": "Al combatir, su arma tiene Incesante." },
+          { "name": "Golpe barrido", "description": "Inflige 1D3+1 a cada otro agente visible a 2\" o menos (tirada por separado). No con orden Oculto." }
         ],
         "keywords": [
           "Devastadores Fellgor",
@@ -8202,10 +8165,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Poder del dolor",
-            "description": "Dirige la incursión drukhari otorgando fichas de dolor y coordinando golpes letales contra presas debilitadas."
-          }
+          { "name": "Astucia", "description": "En el paso de gambito de cada fase de Estrategia, si está en la zona de combate y pasas en la primera oportunidad, ganas 1 PM (sin contar los gambitos del paquete de misión)." }
         ],
         "keywords": [
           "Mano del Arconte",
@@ -8249,10 +8209,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ambición kabalita",
-            "description": "Asegura objetivos bajo fuego enemigo y aprovecha las bajas rivales para acelerar sus acciones."
-          }
+          { "name": "Competencia sádica", "description": "Una vez por punto de inflexión, cuando un amigo gana una ficha de Dolor, un Agente sin ficha de Dolor también puede ganar una." }
         ],
         "keywords": [
           "Mano del Arconte",
@@ -8308,12 +8265,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Arsenal de Commorragh",
-            "description": "Porta armamento de luz oscura o redes de monofilamento para perforar blindajes o barrer escuadras agrupadas."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Mano del Arconte",
           "Xenos",
@@ -8370,10 +8322,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Dosis de combate",
-            "description": "Inyecta estimulantes tóxicos a sus aliados para incrementar su letalidad o resistencia en momentos críticos."
-          }
+          { "name": "Drogas de combate", "description": "Si se despliega, al seleccionar el comando elige una para tus agentes: Portador del dolor (cuando un dado le inflija 3 o más de daño, con 6 en 1D6 sufre 1 menos), Adrenaluz (en el paso Preparar de cada fase de Estrategia, un agente con ella gana una ficha de Dolor) o Hypex (ignora los cambios de Movimiento por estar herido)." },
+          { "name": "Administrar droga", "description": "Un amigo visible a 3\" o menos recupera hasta 2D3 heridas o cambia su droga de combate por otra. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Mano del Arconte",
@@ -8421,10 +8371,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Maestría de arena",
-            "description": "Parada experta con su látigo afilado que bloquea ataques rivales y castiga con heridas mortales al contraatacar."
-          }
+          { "name": "Exhibición brutal", "description": "Una vez por punto de inflexión, al incapacitar a un enemigo en su alcance de control, elige otro visible a 6\" o menos de él o del caído: hasta el siguiente punto de inflexión no controla marcadores ni puede Recoger marcador o hacer acciones de misión." },
+          { "name": "Duelista carmesí", "description": "Puede Combatir dos veces en su activación." }
         ],
         "keywords": [
           "Mano del Arconte",
@@ -8495,12 +8443,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Fuego de luz oscura",
-            "description": "Despliega fuego supresor de cañón cristalino o lanza oscura antitanque para eliminar las mayores amenazas."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Mano del Arconte",
           "Xenos",
@@ -8545,10 +8488,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Veneno de Yaelindra",
-            "description": "Sus toxinas experimentales propagan daño adicional y debilitan el perfil de salvación de la víctima."
-          }
+          { "name": "Granada de tormento", "description": "Elige un enemigo visible a 6\" o menos: él y los agentes a 1\" o menos hacen prueba de veneno (1D6, +1 con Salvación 4+ o peor; con 3+ sufren 1D3 y ganan una ficha de Veneno, que les inflige 1D3 cada vez que se activan). No en alcance de control enemigo." }
         ],
         "keywords": [
           "Mano del Arconte",
@@ -8607,10 +8547,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ojos del alafilo",
-            "description": "Envía a su alafilo a marcar objetivos ocultos tras cobertura para ignorar sus defensas al disparar."
-          }
+          { "name": "Cazador despiadado", "description": "Si no usa Marcar en la activación, puede Disparar dos veces, una de ellas (solo una) con la Alanavaja." },
+          { "name": "Presagio", "description": "Al seleccionar el equipo, elige un enemigo u otro amigo. Si es enemigo, el oponente debe repetir sus 6 en los dados de ataque o defensa tirados por él; si es amigo, puedes repetir tus 1." },
+          { "name": "Marcar", "description": "Elige un enemigo visible: hasta el final del punto de inflexión, al dispararle, sus armas a distancia tienen Buscar ligera y él no puede estar oscurecido. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Mano del Arconte",

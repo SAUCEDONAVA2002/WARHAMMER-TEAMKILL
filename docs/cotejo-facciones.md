@@ -476,3 +476,16 @@ Versión cotejada: Errata April '26 (eng_29-04). Queda como texto (Kasrkin): Pat
 | Equipo `cv-star-charts` | no estaba | Star Charts: Cartas estelares | 9 |
 
 Queda como texto (Corsair Voidscarred): el equipo no cambia fichas ni se aplica solo.
+
+## Segunda pasada: versiones vigentes
+
+La primera pasada usó para estos equipos una versión anterior del PDF. Vueltos a cotejar con los archivos que
+cita `docs/cotejo-datos.md`.
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Gellerpox, Emanaciones de óxido | Solo los Hulks Pesadilla al combatir | Todos salvo Mutoid Vermin, al combatir o contraatacar (Errata octubre 2026) | PDF del 28/10/2026 |
+| Gellerpox, Moles de pesadilla | Salvo Manejar escotilla | Salvo Brecha y Manejar escotilla | PDF del 28/10/2026 |
+| Hunter Clade, Sobrecarga de código basura | Salvo Manejar escotilla | Salvo Brecha y Manejar escotilla | PDF del 28/10/2026 |
+| Death Korps, En la muerte, expiación | Sin el cambio de orden | Puede cambiar su orden para la acción gratis | PDF del 29/04/2026 |
+| Blooded | sin cambios en regla, ardides ni equipo | PDF del 28/10/2026 | |

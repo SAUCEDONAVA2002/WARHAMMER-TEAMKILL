@@ -184,9 +184,9 @@ export const POWER_EFFECTS = [
     {
       limit: paid("dw-fire-xenos"),
       when: ATTACKS,
-      onlyIf: ({ foe }) => foe.allegiance !== "Imperium",
-      text: "Incesante contra el Caos, Implacable contra Xenos.",
-      power: ({ foe }) => ({ kind: "gain", rules: [foe.allegiance === "Caos" ? "Incesante" : "Implacable"] }),
+      onlyIf: ({ foe }) => foe.allegiance !== "Imperium" && foe.allegiance !== "Caos",
+      text: "puede repetir cualquiera de sus dados de ataque.",
+      power: () => ({ kind: "gain", rules: ["Implacable"] }),
     },
   ]),
   ...team("exodite-dragon-masters", [

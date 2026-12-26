@@ -499,7 +499,7 @@ const DEATHWATCH_PLOYS: FactionPloy[] = [
     kind: "firefight",
     cpCost: 1,
     description:
-      "Después de tirar tus dados de ataque contra un agente sin la palabra clave Imperium, el arma de tu Vigía de la Muerte tiene Incesante. Si el agente tampoco tiene Caos, tiene Implacable.",
+      "Después de tirar los dados de ataque de un Vigía de la Muerte que dispara o combate contra un agente sin la palabra clave Caos ni Imperium: puedes repetir cualesquiera de ellos.",
   },
   {
     id: "dw-fire-rastreo",

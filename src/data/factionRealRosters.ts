@@ -40,7 +40,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       },
       {
         "name": "Tácticas de Capítulo",
-        "description": "Al elegir el comando seleccionas una táctica primaria y una secundaria para todos tus Ángeles de la Muerte durante la batalla. Repetir la misma no se acumula. En campaña o torneo se mantienen las mismas en todas las batallas. Agresivos: sus armas cuerpo a cuerpo tienen Desgarradora. Duelistas: al combatir o replicar, cada éxito normal puede bloquear un crítico sin resolver, salvo que el arma enemiga tenga Brutal. Resueltos: puedes ignorar los cambios a su LPA y no les afecta Choque. Sigilosos: al dispararles, si retienen alguna salvación por cobertura, retienen una más o convierten una en crítica (no se suma a la mejora por terreno elevado). Móviles: Retirarse cuesta 1 PA menos y pueden Cargar estando en contacto con un enemigo y salir de ese contacto. Resistentes: al dispararles, sus dados de defensa de 5+ son críticos. Tiradores: si en la activación no cargaron, se retiraron ni se reposicionaron, sus armas bólter tienen Preciso 1 y Severo al disparar. Especialistas en asedio: sus armas a distancia tienen Saturación y, al combatir o replicar, los enemigos no pueden apoyar."
+        "description": "Al elegir el comando seleccionas una táctica primaria y una secundaria para todos tus Ángeles de la Muerte durante la batalla. Repetir la misma no se acumula. En campaña o torneo se mantienen las mismas en todas las batallas. Agresivos: sus armas cuerpo a cuerpo tienen Desgarradora. Duelistas: al combatir o replicar, cada éxito normal puede bloquear un crítico sin resolver, salvo que el arma enemiga tenga Brutal. Resueltos: puedes ignorar los cambios a su LPA y no les afecta Choque. Sigilosos: al dispararles, si retienen alguna salvación por cobertura, retienen una más o convierten una en crítica (no se suma a la mejora por terreno elevado). Móviles: Retirarse cuesta 1 PA menos y pueden Cargar estando en contacto con un enemigo y salir de ese contacto. Resistentes: al dispararles, sus dados de defensa de 5+ son críticos; al replicar, el primer dado que les haga 3 o más de daño Normal hace 1 menos. Tiradores: si en la activación no cargaron, se retiraron ni se reposicionaron, sus armas bólter tienen Preciso 1 y Severo al disparar. Especialistas en asedio: sus armas a distancia tienen Saturación y, al combatir o replicar, los enemigos no pueden apoyar."
       }
     ],
     "ploys": [
@@ -2878,7 +2878,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "canoptek-circle-fire-5", "name": "Destello de escudo", "kind": "firefight", "cpCost": 1, "description": "Si un dado de ataque iba a infligir daño normal a un operativo del Círculo y la matriz se interpone o está dentro, ignora ese daño." },
       { "id": "canoptek-circle-fire-6", "name": "Respuesta nodal", "kind": "firefight", "cpCost": 1, "description": "Durante una activación del Círculo, cambia un ardid de estrategia usado este punto de inflexión o usa uno ahora a su coste." },
       { "id": "canoptek-circle-fire-7", "name": "Animar nodos obelisco", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraactuar, en lugar de hacerlo, mueve los nodos hasta 6\" en total (redondeando a la pulgada); luego activa el rival." },
-      { "id": "canoptek-circle-fire-8", "name": "Siervo sacrificial", "kind": "firefight", "cpCost": 1, "description": "Si eligen al Geomante como objetivo de Disparar o Combatir, pasa a serlo otro operativo CANOPTEK amigo visible a 3\" o menos." }
+      { "id": "canoptek-circle-fire-8", "name": "Siervo sacrificial", "kind": "firefight", "cpCost": 1, "description": "Si eligen al Geomante como objetivo de Disparar o Combatir, pasa a serlo otro operativo CANOPTEK amigo visible a 3\" o menos; al dispararle solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." }
     ],
     "operatives": [
       {
@@ -3563,8 +3563,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "chaos-cult-strat-1", "name": "Éxtasis en el Dolor", "kind": "strategy", "cpCost": 1, "description": "Los amigos ignoran el empeoramiento de Imp por herida; cuando disparan a un amigo herido, repite un dado de defensa." },
       { "id": "chaos-cult-strat-2", "name": "Embate Ferviente", "kind": "strategy", "cpCost": 1, "description": "Las armas cuerpo a cuerpo amigas ganan Preciso 1 (Preciso 2 para Mutantes y Tormentos)." },
       { "id": "chaos-cult-strat-3", "name": "Criaturas de Pesadilla", "kind": "strategy", "cpCost": 1, "description": "Al disputar un marcador, el LPA enemigo cuenta 1 menos si alguno está a 2\" o menos de un Mutante o Tormento amigo (acumulable)." },
-      { "id": "chaos-cult-strat-4", "name": "Aura Nauseabunda", "kind": "strategy", "cpCost": 1, "description": "Los enemigos dentro del alcance de control de un Mutante o Tormento amigo empeoran 1 el Imp de sus armas (no acumulable con estar herido)." },
-      { "id": "chaos-cult-fire-5", "name": "Seguidor Fiel", "kind": "firefight", "cpCost": 1, "description": "Cuando un amigo COMUNIÓN OSCURA es objetivo de Disparar o Combatir, otro amigo (no COMUNIÓN OSCURA) visible y a 3\" o menos pasa a ser el objetivo." },
+      { "id": "chaos-cult-strat-4", "name": "Aura Nauseabunda", "kind": "strategy", "cpCost": 1, "description": "Los enemigos a 2\" o menos de un Mutante o Tormento amigo empeoran 1 el Imp de sus armas (no acumulable con estar herido)." },
+      { "id": "chaos-cult-fire-5", "name": "Seguidor Fiel", "kind": "firefight", "cpCost": 1, "description": "Cuando un amigo COMUNIÓN OSCURA es objetivo de Disparar o Combatir, otro amigo (no COMUNIÓN OSCURA) visible y a 3\" o menos pasa a ser el objetivo; al dispararle solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." },
       { "id": "chaos-cult-fire-6", "name": "Mutación Aberrante", "kind": "firefight", "cpCost": 1, "description": "Al activarse un amigo que no es COMUNIÓN OSCURA, gana un Don Maldito; cada operativo una vez por batalla." },
       { "id": "chaos-cult-fire-7", "name": "Muerte Frenética", "kind": "firefight", "cpCost": 1, "description": "Si un Mutante o Tormento queda incapacitado, antes de retirarlo inflige D3 de daño (D6 si es Tormento) a un enemigo visible a 2\" o menos." },
       { "id": "chaos-cult-fire-8", "name": "Desatar al Demonio", "kind": "firefight", "cpCost": 1, "description": "Un Mutante o Tormento puede hacer dos acciones de Combatir en su activación, una de ellas gratis." }
@@ -4500,7 +4500,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "name": "En la muerte, expiación",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Cuando un agente tuyo preparado queda incapacitado fuera de la zona de control enemiga, antes de retirarlo hace una acción gratis; cuenta como herido durante ella."
+        "description": "Cuando un agente tuyo preparado queda incapacitado fuera de la zona de control enemiga, antes de retirarlo puede hacer una acción gratis (puedes cambiar su orden para ello); cuenta como herido durante ella."
       },
       {
         "id": "death-korps-fire-7",
@@ -7418,7 +7418,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       },
       {
         "name": "Moles de pesadilla",
-        "description": "Al elegir blancos, los Hulks Pesadilla no pueden usar terreno Ligero para estar a cubierto (conservan la salvación de cobertura si la tienen). No pueden hacer acciones únicas y gastan 1 PA más para recoger marcadores y hacer acciones de misión, salvo Manipular escotilla (Vulgrar no paga ese extra)."
+        "description": "Al elegir blancos, los Hulks Pesadilla no pueden usar terreno Ligero para estar a cubierto (conservan la salvación de cobertura si la tienen). No pueden hacer acciones únicas y gastan 1 PA más para recoger marcadores y hacer acciones de misión, salvo Brecha y Manipular escotilla (Vulgrar no paga ese extra)."
       },
       {
         "name": "Resistencia repugnante",
@@ -7452,7 +7452,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "name": "Emanaciones de óxido",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Cuando un Hulk Pesadilla tuyo combate, el rival no puede retener resultados de 3 como éxitos."
+        "description": "Cuando un agente tuyo (salvo Alimañas mutoides) combate o contraataca, el rival no puede retener resultados de 3 como éxitos."
       },
       {
         "id": "gellerpox-infected-fire-3",
@@ -10397,7 +10397,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "name": "Sobrecarga de código basura",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Al activar un Infiltrador tuyo, o cuando él o un enemigo a 3\" o menos fuese a recoger un marcador o hacer una acción de misión (salvo Manipular escotilla). Hasta su próxima activación, al determinar el control de marcadores el LPA total enemigo cuenta 1 menos si al menos uno de esos enemigos está a 3\" o menos de él (no es un cambio de LPA, se acumula, y puede cambiar el control antes de la acción)."
+        "description": "Al activar un Infiltrador tuyo, o cuando él o un enemigo a 3\" o menos fuese a recoger un marcador o hacer una acción de misión (salvo Brecha y Manipular escotilla). Hasta su próxima activación, al determinar el control de marcadores el LPA total enemigo cuenta 1 menos si al menos uno de esos enemigos está a 3\" o menos de él (no es un cambio de LPA, se acumula, y puede cambiar el control antes de la acción)."
       },
       {
         "id": "hunter-clade-fire-7",

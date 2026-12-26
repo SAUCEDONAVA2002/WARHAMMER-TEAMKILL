@@ -489,3 +489,68 @@ cita `docs/cotejo-datos.md`.
 | Hunter Clade, Sobrecarga de código basura | Salvo Manejar escotilla | Salvo Brecha y Manejar escotilla | PDF del 28/10/2026 |
 | Death Korps, En la muerte, expiación | Sin el cambio de orden | Puede cambiar su orden para la acción gratis | PDF del 29/04/2026 |
 | Blooded | sin cambios en regla, ardides ni equipo | PDF del 28/10/2026 | |
+
+## Equipos clasificados
+
+Archivo de cada uno: el que cita `docs/cotejo-datos.md` (se indica la fecha de su nombre).
+
+| Dato | Antes | Ahora (texto en la app) | Pág. |
+|---|---|---|---|
+| Canoptek, Siervo sacrificial | Sin condición de cobertura ni exclusiones | Solo cobertura u oscurecido si el original lo tenía; no afecta a Área ni Ráfaga | 6 |
+| Chaos Cult, Seguidor Fiel | Sin condición de cobertura ni exclusiones | Solo cobertura u oscurecido si el original lo tenía; no afecta a Área ni Ráfaga | 6 |
+| Deathwatch, Tácticas de misión | Al disparar o combatir | También al replicar (texto y efecto) | 5 |
+| Angels of Death, Resistentes | Efecto automático de réplica | La errata de agosto 2026 lo retiró; se quitó el efecto y su prueba | PDF del 26/08 |
+| Nemesis Claw, Vestidos de Medianoche | Terreno Pesado en su alcance de control | A 1" o menos de terreno Pesado que no sea más bajo que él (errata) | 4, 10 |
+| Murderwing, Descenso asesino | Sin caso de espacios cerrados | En espacios cerrados: a 2" o menos y en otra sala | 8 |
+| Ratlings, Tiradores de Élite | Sin la contraacción | También en una contraacción (texto y etiqueta del efecto) | 6 |
+| Raveners, Túnel | A 5" del anterior | Totalmente a 5" o menos del anterior | 3 |
+| Sanctifiers, Persecución Celosa | Exigía el Sermón | Solo exige haber cargado (tarjeta revisada en imagen; efecto ajustado) | 7 |
+| Sanctifiers, Redimido por el Fuego | A 2" | Visibles y a 2" o menos | 8 |
+| Sanctifiers, Devoción Inquebrantable | Sin visibilidad ni exclusión | El sustituto debe ser visible; sin efecto contra Área ni Ráfaga | 8 |
+| Spectre, Pericia de élite | Sin las condiciones de cada acción | Disparo solo contra ese enemigo; límites de Correr y Reposicionar | 5-6 |
+| Spectre, Desaparecer | Sin la excepción | Puede acercarse si acaba totalmente en tu zona | 7 |
+| Spectre, Defensa preparada | Sin condición | Solo un Espectro con orden Oculto o preparado | 8 |
+| Scout Squad, Trampa explosiva | Sin reglas de colocación | A más de 6" de la zona rival y de 2" de marcadores, accesos y terreno accesible | 3 |
+| Wolf Scouts, Tormenta elemental | Sin la Carga en Oculto | Puede Cargar con orden Oculto si acaba totalmente en la TORMENTA | 4 |
+| Wolf Scouts, Astartes cazadores e Ira tempestuosa | Dentro de la TORMENTA | Totalmente dentro (errata agosto 2026) | 4, 5 |
+| Wrecka Krew, Trabajo de Demolición | Gastan un punto gratis | Pueden gastarlo, aunque no tengan ninguno | 5 |
+| XV26, Lazos de unidad | A 6" de otro | Visible a 6" o menos de otro no dron | 6 |
+| XV26, Preparar emboscada | En tu territorio | Totalmente en tu territorio | 6 |
+| XV26, Retrorreactores vectoriales y Activar retrorreactor | Sin excluir drones | No aplican a drones | 7 |
+| XV26, Protocolos salvadores | Sin condición de cobertura | No aplica a drones como objetivo; cobertura solo si el original la tenía | 7 |
+| Hernkyn Yaegirs, Ningún Kin Atrás | Sin precisar el marcador | Quita el anterior; el alcance de 3" es del marcador | 5 |
+| Nobz Mob, Los orkos nunca pierden | Sin tope | No puede retener más dados de los que recogió | 7 |
+
+| Equipo | PDF | Regla de facción, ardides y equipo |
+|---|---|---|
+| angels-of-death | 26/08 | corregido (filas de arriba) |
+| battleclade | sin fecha en el nombre | sin cambios |
+| blades-of-khaine | 29/04 | sin cambios |
+| brood-brothers | 02/12 | sin cambios |
+| canoptek-circle | 28/10 | corregido (filas de arriba) |
+| celestian-insidiants | 02/12 | sin cambios |
+| chaos-cult | 02/12 | corregido (filas de arriba) |
+| deathwatch | 02/12 | corregido (filas de arriba) |
+| exodite-dragon-masters | 02/12 | sin cambios |
+| goremongers | 28/10 | sin cambios |
+| hernkyn-yaegirs | 02/12 | corregido (filas de arriba) |
+| inquisitorial-agents | 02/12 | sin cambios |
+| legion-of-the-damned | 09/12 | sin cambios |
+| mandrakes | 02/12 | sin cambios |
+| murderwing | 02/12 | corregido (filas de arriba) |
+| nemesis-claw | 28/10 | corregido (filas de arriba) |
+| nobz-mob | 09/12 | corregido (filas de arriba) |
+| plague-marines | 28/10 | sin cambios |
+| ratlings | 02/12 | corregido (filas de arriba) |
+| raveners | 28/10 | corregido (filas de arriba) |
+| sanctifiers | 25/02 | corregido (filas de arriba) |
+| scout-squad | 02/12 | corregido (filas de arriba) |
+| spectre-squad | 28/10 | corregido (filas de arriba) |
+| tempestus-aquilons | sin fecha en el nombre | sin cambios |
+| vespid-stingwings | 28/10 | sin cambios |
+| wolf-scouts | 02/12 | corregido (filas de arriba) |
+| wrecka-krew | 17/06 | corregido (filas de arriba) |
+| xv26-stealth-battlesuits | 28/10 | corregido (filas de arriba) |
+
+Los textos no listados coinciden en sustancia con el PDF. Las habilidades de cada operativo
+son de la etapa 11 y no se volvieron a cotejar aquí.

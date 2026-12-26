@@ -527,7 +527,7 @@ export const WEAPON_EFFECTS = [
       ploys: ["ratlings-strat-4"],
       when: SHOOTS,
       weapon: /^Rifle /,
-      fact: fact("elite-shot", 'El objetivo está a más de 6" y no ha cargado, retrocedido ni se ha reposicionado'),
+      fact: fact("elite-shot", 'El objetivo está a más de 6" y no ha cargado, retrocedido ni se ha reposicionado (o es una contraacción)'),
       text: "Equilibrado.",
       apply: gain("Equilibrado"),
     },
@@ -557,7 +557,7 @@ export const WEAPON_EFFECTS = [
     {
       ploys: ["sanctifiers-strat-3"],
       when: FIGHTS,
-      fact: fact("sermon-charge", "Le beneficia el Sermón y cargó en esta activación"),
+      fact: CHARGED,
       text: "Letal 5+.",
       apply: gain("Letal 5+"),
     },

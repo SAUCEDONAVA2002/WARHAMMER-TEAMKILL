@@ -1,7 +1,7 @@
 import { ownTokens, type SideDraft } from "../../lib/effectDraft";
 import { isWounded } from "../../lib/kt24Rules";
 import type { SideEffects } from "../../types/game";
-import { both, hold, ignorePiercing, ignoreSaturate } from "./apply";
+import { both, hold, ignorePiercing, ignoreSaturate, usesSkill } from "./apply";
 import { fact, FIGHTS, HURT, MELEE, mine, SHOOTS, SHOT_AT, team, type EffectDraft } from "./build";
 import { CHARGED, SERMON, SHADOW, STORM } from "./facts";
 
@@ -46,11 +46,6 @@ export const OPENING_EFFECTS = [
     { gear: "dw-digital-weapons", when: FIGHTS, limit: { per: "round" }, text: "1 de daño al enemigo antes de tirar.", apply: opens(1) },
   ]),
 ];
-
-const usesSkill =
-  (skill: string) =>
-  ({ me }: { me: SideDraft }): boolean =>
-    me.uses.some((use) => use.id === skill && use.round === me.round);
 
 const inMelee = ({ foe }: { foe: SideDraft }): boolean => foe.weapon.kind === "melee";
 const cover = (bonus: NonNullable<SideEffects["cover"]>) => hold({ cover: bonus });

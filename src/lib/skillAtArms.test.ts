@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { buildFight, buildShooting, type Fighter } from "../components/board/combat/buildCombat";
+import { buildFight, type Fighter } from "../components/board/combat/buildCombat";
 import { FACTION_MAP } from "../data/factions";
 import type { OperativeState } from "../types/game";
-import { parseWeaponRules, retainAttack } from "./kt24Rules";
+import { parseWeaponRules } from "./kt24Rules";
 import { effectUses } from "./effectUses";
 import { skillEntry, skillsInRound, withSkillAtArms, type SkillAtArmsId } from "./skillAtArms";
 import { passEntry, passesInRow } from "./strategyPhase";
@@ -47,19 +47,6 @@ function weaponOf({ template }: Fighter, kind: "ranged" | "melee") {
   return weapon;
 }
 
-const severeShot = (skill: SkillAtArmsId | null, physical: boolean): boolean => {
-  const attacker = fighter("a", skill);
-  const shot = buildShooting({
-    attacker,
-    defender: fighter("b", null),
-    weapon: weaponOf(attacker, "ranged"),
-    physical,
-    inCover: false,
-    obscured: false,
-  });
-  return parseWeaponRules(shot.weaponRules).severe;
-};
-
 describe("habilidad con armas", () => {
   test("dura la ronda en que se elige y cada jugador tiene la suya", () => {
     const logs = [at(skillEntry("a", 2, "A", "light-em-up"), 1), at(skillEntry("b", 2, "B", "strike-fast"), 2)];
@@ -89,20 +76,8 @@ describe("habilidad con armas", () => {
     assert.equal(parseWeaponRules(rules).severe, false);
   });
 
-  test("solo Fuego a discreción da Severo al disparar, con dados en la app o físicos", () => {
-    for (const physical of [false, true]) {
-      assert.equal(severeShot("light-em-up", physical), true);
-      for (const skill of [null, "strike-fast", "ice-in-your-veins", "for-cadia"] as const)
-        assert.equal(severeShot(skill, physical), false);
-    }
-  });
-
-  test("el crítico de Severo solo aparece con la habilidad activa", () => {
-    const dice = [5, 4, 1].map((value, i) => ({ id: `d${i}`, value, isSuccess: value >= 3, isCrit: false, cancelledBy: null }));
-    const crits = (skill: SkillAtArmsId | null) =>
-      retainAttack(dice, parseWeaponRules(weaponOf(fighter("a", skill), "ranged").rules), false).filter((die) => die.isCrit).length;
-    assert.equal(crits("light-em-up"), 1);
-    assert.equal(crits(null), 0);
+  test("Fuego a discreción no se pega a la ficha: depende del blanco de cada disparo", () => {
+    assert.equal(parseWeaponRules(weaponOf(fighter("a", "light-em-up"), "ranged").rules).severe, false);
   });
 
   test("Fuego a discreción no toca las armas cuerpo a cuerpo", () => {

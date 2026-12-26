@@ -7,7 +7,7 @@ export const SKILLS_AT_ARMS: ReadonlyArray<{ id: SkillAtArmsId; name: string; en
     id: "light-em-up",
     name: "Fuego a discreción",
     englishName: "Light 'Em Up",
-    text: "Las armas a distancia de tus Kasrkin ganan Severo. La app lo aplica sola.",
+    text: "Las armas a distancia de tus Kasrkin tienen Severo contra un objetivo preparado, sin cobertura o escaneado. La app lo aplica sola.",
   },
   {
     id: "strike-fast",
@@ -30,7 +30,6 @@ export const SKILLS_AT_ARMS: ReadonlyArray<{ id: SkillAtArmsId; name: string; en
 ];
 
 const SKILL_FACTION = "kasrkin";
-const RANGED_RULE = "Severo";
 const MAX_MELEE_ATK = 4;
 
 export const hasSkillAtArms = (factionId: string | undefined): boolean => factionId === SKILL_FACTION;
@@ -60,14 +59,6 @@ export function skillsInRound(
 }
 
 export function withSkillAtArms(template: OperativeTemplate, skill: SkillAtArmsId | null): OperativeTemplate {
-  if (skill === "light-em-up") {
-    return {
-      ...template,
-      weapons: template.weapons.map((weapon) =>
-        weapon.kind === "ranged" ? { ...weapon, rules: [...weapon.rules, RANGED_RULE] } : weapon,
-      ),
-    };
-  }
   if (skill === "for-cadia") {
     return {
       ...template,

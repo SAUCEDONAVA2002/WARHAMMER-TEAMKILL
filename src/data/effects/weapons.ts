@@ -1,7 +1,7 @@
 import { addRules, dropRules, hasRule, ownTokens, standing, type EffectContext, type SideDraft } from "../../lib/effectDraft";
 import { parseWeaponRules } from "../../lib/kt24Rules";
 import { aplChange, tokensOn } from "../../lib/tokens";
-import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, worsenFoe } from "./apply";
+import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, usesSkill, worsenFoe } from "./apply";
 import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, mine, SHOOTS, ours, SHOT_AT, team, theirs } from "./build";
 import { CHARGED, CONTESTS, FAR, MATRIX, MOVED, NEAR, SERMON, SHADOW, STILL, STORM, TUNNEL } from "./facts";
 
@@ -726,6 +726,8 @@ export const WEAPON_EFFECTS = [
   ]),
   // Reglas de ficha ya cotejadas de equipos cuyos ardides todavía no lo están.
   ...team("kasrkin", [
+    { id: "ks-light-em-up", name: "Fuego a discreción", when: SHOOTS, onlyIf: (context) => usesSkill("light-em-up")(context) && (readied(context) || !context.shot.inCover), text: "Severo.", apply: gain("Severo") },
+    { id: "ks-light-em-up-scan", name: "Fuego a discreción (escaneado)", when: SHOOTS, token: ours("ks-auspex"), fact: fact("auspex-scan", 'El objetivo está a 8" o menos de tu Explorador'), onlyIf: (context) => usesSkill("light-em-up")(context) && expended(context) && context.shot.inCover, text: "Severo.", apply: gain("Severo") },
     { id: "ks-sniper-cloak", name: "Capa de camuflaje", onlyFor: ["francotirador-kasrkin"], when: SHOT_AT, text: `se ignora Saturación; ${CLOAK}`, apply: both(ignoreSaturate, hold({ cover: "choice" })) },
   ]),
   ...team("elucidian-starstriders", [

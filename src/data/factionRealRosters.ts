@@ -3866,42 +3866,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
       {
-        "name": "Saqueadores Ágiles",
-        "description": "Cada Corsario puede realizar una acción gratuita de Correr una vez por activación."
+        "name": "Rifles",
+        "description": "Un agente que dispara un rifle shuriken o un rifle largo de explorador en una activación sin Cargar, Retroceder ni Reposicionar tiene Preciso 1 con él (después de disparar sí puede hacer esas acciones)."
       },
       {
-        "name": "Arrogancia Aeldari",
-        "description": "Al combatir o disparar desde terreno elevado, repiten un dado de ataque fallido."
+        "name": "Saqueadores aeldari",
+        "description": "Cada agente tuyo puede hacer un Correr gratis durante su activación."
       }
     ],
     "ploys": [
       {
         "id": "corsair-voidscarred-strat-1",
-        "name": "Asalto relámpago",
+        "name": "Saqueadores",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Durante el primer punto de inflexión, todos los Corsarios suman +1\" a su Movimiento."
+        "description": "Hasta 1D3 agentes tuyos hacen un Correr gratis, con la orden que elijas; esos no pueden Correr durante su activación este punto de inflexión. No se puede usar en el primer punto de inflexión."
       },
       {
         "id": "corsair-voidscarred-strat-2",
-        "name": "Disparo oportunista",
+        "name": "Piratas codiciosos",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus pistolas y rifles shuriken ganan Equilibrado al disparar a 6\" o menos."
+        "description": "Al disparar, combatir o contraatacar, si tu agente o el enemigo disputa un marcador de objetivo o de tu misión, tus armas tienen Equilibrado."
+      },
+      {
+        "id": "corsair-voidscarred-strat-5",
+        "name": "Combate móvil",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que hizo una acción en la que se movió este punto de inflexión, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "corsair-voidscarred-strat-6",
+        "name": "Parias",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas de un agente tuyo a más de 5\" de otros aliados tienen Castigador."
       },
       {
         "id": "corsair-voidscarred-fire-3",
-        "name": "Evasión acrobática",
+        "name": "Combatientes oportunistas",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Retrocede hasta 3\" gratis tras recibir un disparo sin quedar en zona de control enemiga."
+        "description": "Úsalo cuando un enemigo Retrocede: antes de moverse recibe 2D3 de daño por cada agente tuyo en cuya zona de control esté."
       },
       {
         "id": "corsair-voidscarred-fire-4",
-        "name": "Botín reclamado",
+        "name": "Dedos ligeros",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Recoge un marcador o ejecuta una acción de misión sin gastar PA tras eliminar a un defensor."
+        "description": "En la activación de un agente tuyo: tener enemigos en su zona de control no le impide Recoger marcador ni hacer acciones de misión."
+      },
+      {
+        "id": "corsair-voidscarred-fire-7",
+        "name": "Huida caprichosa",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "En la activación de un agente tuyo, antes o después de una acción: en esa activación Retroceder le cuesta 1 PA menos."
+      },
+      {
+        "id": "corsair-voidscarred-fire-8",
+        "name": "Aventurero desdeñoso",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Úsalo al activar tu primer agente del punto de inflexión, si está a más de 5\" de otros aliados: la primera vez que Dispare o Combata en esa activación, sus armas tienen Implacable."
       }
     ],
     "operatives": [
@@ -6902,42 +6930,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Frenesí Bestial",
-        "description": "Cuando un Fellgor va a quedar incapacitado, entra en Frenesí hasta el final de su siguiente activación antes de caer."
-      },
-      {
-        "name": "Furia de la manada",
-        "description": "En combate cuerpo a cuerpo, las armas de los Hombres Bestia ganan Incesante al cargar."
+        "name": "Frenesí",
+        "description": "La primera vez que un agente sin ficha de Frenesí fuera a quedar incapacitado, no lo queda y gana una: se descartan los dados de ataque restantes y, si está Oculto, pasa a En guardia. Con la ficha: no puede estar Oculto, cuenta como herido, no puede Recoger marcador ni hacer acciones únicas (salvo Barrido) ni de misión (salvo Brecha y Manejar escotilla) y para controlar marcadores y zonas su LPA es 1 (por encima de cualquier cambio). Queda incapacitado cuando: acaba su activación o contraactuación; en combate le impactan con un crítico o por segunda vez con un normal (aunque sean dos acciones); al dispararle le hacen daño Crítico o daño Normal con dos o más dados; o acaba la batalla. Para puntuar y para reglas rivales cuenta como incapacitado al ganar la ficha."
       }
     ],
     "ploys": [
       {
         "id": "fellgor-ravagers-strat-1",
-        "name": "Estampida salvaje",
+        "name": "Temperamento violento",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus Fellgor pueden mover +1\" adicional al realizar Cargar o Reposicionar hacia el enemigo."
+        "description": "Cuando un Fellgor tuyo combate o contraataca, tras tirar los dados de ataque puedes repetirlos todos (no solo algunos)."
       },
       {
         "id": "fellgor-ravagers-strat-2",
-        "name": "Piel curtida en la Disformidad",
+        "name": "Emboscada",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Ignora el primer punto de daño sufrido por cada Fellgor en cada secuencia de disparo."
+        "description": "Si al activar un Fellgor tuyo su orden cambia de Oculto a En guardia, está emboscando esa activación: al combatir puedes retener un éxito normal como crítico. Con ficha de Frenesí no puede emboscar."
+      },
+      {
+        "id": "fellgor-ravagers-strat-5",
+        "name": "Fuego a mansalva",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al disparar a un enemigo al que otro Fellgor tuyo ya disparó este punto de inflexión, las armas a distancia tienen Incesante; si le disparó más de uno, tienen Implacable."
+      },
+      {
+        "id": "fellgor-ravagers-strat-6",
+        "name": "Determinación temeraria",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un Fellgor tuyo agotado, si no puedes retener salvaciones de cobertura, puedes retener un dado de defensa como éxito normal sin tirarlo."
       },
       {
         "id": "fellgor-ravagers-fire-3",
-        "name": "Golpe de furia",
+        "name": "Estampida despiadada",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Un Fellgor en Frenesí realiza un ataque gratuito de Combatir antes de ser retirado del tablero."
+        "description": "Úsalo tras un Combatir de un Fellgor tuyo si ya no está en control enemigo: puede hacer una Carga gratis (aunque ya haya cargado) de 3\" como máximo."
       },
       {
         "id": "fellgor-ravagers-fire-4",
-        "name": "Bramido atronador",
+        "name": "Rabia salvaje",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Reduce en 1 el LPA de todos los enemigos dentro de 3\" de tu Cuernohierro o Chamán."
+        "description": "Úsalo al activar un Fellgor tuyo: suma 1\" a su Movimiento hasta el final de la activación."
+      },
+      {
+        "id": "fellgor-ravagers-fire-7",
+        "name": "Furia animal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Úsalo cuando un Fellgor tuyo que combate o contraataca impacta con un crítico: ese golpe inflige 1 de daño adicional."
+      },
+      {
+        "id": "fellgor-ravagers-fire-8",
+        "name": "Olfato de sangre",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Úsalo en la activación de un Fellgor tuyo cuando incapacita a un enemigo en su zona de control: elige otro Fellgor tuyo preparado, visible y a 3\" o menos del incapacitado; cuando el primero se agote puedes activar a ese otro antes de que active el rival."
       }
     ],
     "operatives": [
@@ -8198,42 +8250,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Buscar y destruir",
     "factionRules": [
       {
-        "name": "Delirio del Dolor",
-        "description": "Obtienes marcadores de Dolor cada vez que hieres o incapacitas a un enemigo; gástalos para obtener +1 PA o repetir tiradas."
+        "name": "Poder del dolor",
+        "description": "Tras una acción, un agente tuyo gana una ficha de Dolor si hirió a un enemigo sin incapacitarlo o lo incapacitó (dos fichas si el incapacitado tenía 12 heridas o más). Cada ficha paga una vigorización; máximo una por activación o contraactuación, salvo Sentidos estimulados, que puede usarse además de otra. Ánimo oscuro (antes o después de una acción): +1 LPA hasta su siguiente activación. Rejuvenecimiento acelerado (antes o después de una acción): recupera hasta 1D3+1 heridas. Oleada vital (al incapacitar y retirar un enemigo): Correr gratis aunque haya hecho algo que lo impida. Sentidos estimulados (tras tirar ataque o defensa): repite todos los dados de un mismo resultado."
       },
       {
-        "name": "Crueldad Kabalita",
-        "description": "Las armas envenenadas y lanzas oscuras castigan a objetivos aislados o en campo abierto."
+        "name": "Rifles",
+        "description": "Un agente que dispara un rifle cristalino en una activación sin Cargar, Retroceder ni Reposicionar tiene Preciso 1 con él (después de disparar sí puede hacer esas acciones)."
       }
     ],
     "ploys": [
       {
         "id": "hand-of-the-archon-strat-1",
-        "name": "Deleite en la agonía",
+        "name": "Artistas de la hoja",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Gana 1 marcador de Dolor adicional al inicio del turno si controlas más objetivos o causaste bajas."
+        "description": "Las armas cuerpo a cuerpo de tus agentes tienen Desgarradora."
       },
       {
         "id": "hand-of-the-archon-strat-2",
-        "name": "Crueldad calculada",
+        "name": "Sádicos despiadados",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus disparos de rifle astillado ganan Letal 5+ contra enemigos con heridas perdidas."
+        "description": "Contra un enemigo que estaba herido al empezar la acción, las armas de tus agentes (disparo y combate) tienen Equilibrado."
+      },
+      {
+        "id": "hand-of-the-archon-strat-5",
+        "name": "De la oscuridad, muerte",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al activar un agente tuyo, antes de fijar su orden, elige un enemigo para el que no sea blanco válido: la primera vez en esa activación que le dispare o combata, puede retener un éxito normal como crítico."
+      },
+      {
+        "id": "hand-of-the-archon-strat-6",
+        "name": "Moradores de la noche",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que está a más de 2\" de enemigos, si hay terreno pesado o ligero de por medio o parte de su peana está bajo terreno elevado, puedes repetir un dado de defensa."
       },
       {
         "id": "hand-of-the-archon-fire-3",
-        "name": "Reflejos de Commorragh",
+        "name": "Engaño cruel",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Gasta un marcador de Dolor para ignorar el daño de un golpe crítico en combate."
+        "description": "En la activación de un agente tuyo, antes o después de una acción: en esa activación Retroceder le cuesta 1 PA menos."
       },
       {
         "id": "hand-of-the-archon-fire-4",
-        "name": "Cacería sádica",
+        "name": "Plan retorcido",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Permite a un agente gastar un marcador de Dolor para ejecutar una acción de Disparar gratuita."
+        "description": "Úsalo después de que el rival use un ardid de combate (no de 0 PM): la próxima vez que quiera usar ese ardid gasta 1 PM más, y ahí termina el efecto. No puedes usar este ardid de nuevo mientras siga activo."
+      },
+      {
+        "id": "hand-of-the-archon-fire-7",
+        "name": "Arrogancia atroz",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Úsalo cuando te toca activar un agente: puedes saltarte esa activación."
+      },
+      {
+        "id": "hand-of-the-archon-fire-8",
+        "name": "Cebarse en el herido",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras tirar los dados de ataque de un agente tuyo contra un enemigo que estaba herido al empezar la acción: puedes repetir cualesquiera de ellos."
       }
     ],
     "operatives": [
@@ -8738,42 +8818,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
       {
-        "name": "Fichas de Rencor",
-        "description": "Cuando un enemigo elimina o hiere a un Kin, gana fichas de Rencor que otorgan críticos automáticos a los Hearthkyn."
-      },
-      {
-        "name": "Armadura del Vacío Kin",
-        "description": "Su blindaje compacto ignora modificadores de movimiento en terreno pesado."
+        "name": "Rencor",
+        "description": "El enemigo que incapacita a un agente tuyo gana una ficha de Rencor para toda la batalla. Al disparar, combatir o contraatacar contra él, por cada ficha puedes retener un éxito normal como crítico (incluidos los que da Preciso). Las fichas no se gastan."
       }
     ],
     "ploys": [
       {
         "id": "hearthkyn-salvagers-strat-1",
-        "name": "Los Ancestros observan",
+        "name": "La necesidad guarda",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Asigna una ficha de Rencor adicional a un agente enemigo prioritario al inicio del turno."
+        "description": "Elige un marcador de objetivo o de tu misión. Si al menos un agente tuyo lo disputa, el LPA total de los tuyos en él cuenta como 1 más (acumulable). Un agente tuyo a 3\" o menos de ese marcador tiene +1 Ataque cuerpo a cuerpo (máximo 4); si el arma ya tiene 4, tiene Equilibrado."
       },
       {
         "id": "hearthkyn-salvagers-strat-2",
-        "name": "Firmeza inquebrantable",
+        "name": "El esfuerzo gana",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus Hearthkyn ignoran el penalizador a Impacto por Herido al defender objetivos."
+        "description": "Elige un marcador de objetivo o de tu misión: un enemigo a 3\" o menos de él cuenta como si tuviera una ficha de Rencor más."
+      },
+      {
+        "id": "hearthkyn-salvagers-strat-5",
+        "name": "Defensa forjada",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo, si sacaste un éxito o ninguno (incluidas repeticiones), puedes retener un fallo como éxito normal."
+      },
+      {
+        "id": "hearthkyn-salvagers-strat-6",
+        "name": "Potencia de fuego cercana",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al disparar a un enemigo a 6\" o menos, mejora en 1 el Impacto de las armas a distancia (máximo 3+); puede aplicarse o quitarse durante la acción."
       },
       {
         "id": "hearthkyn-salvagers-fire-3",
-        "name": "Ajuste de cuentas",
+        "name": "Los Ancestros observan",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Convierte un éxito normal en crítico al disparar contra un objetivo con fichas de Rencor."
+        "description": "En la activación de un agente tuyo: hasta el final puede hacer un Disparar o un Combatir gratis y puedes ignorar los cambios de sus armas por estar herido."
       },
       {
         "id": "hearthkyn-salvagers-fire-4",
-        "name": "Protocolo de extracción",
+        "name": "Vale la pena",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Ejecuta una acción de misión por 0 PA tras eliminar al defensor del marcador."
+        "description": "Úsalo cuando un agente tuyo queda incapacitado: puede hacer una acción de misión gratis antes de ser retirado."
+      },
+      {
+        "id": "hearthkyn-salvagers-fire-7",
+        "name": "Recio",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al recoger los dados de defensa de un agente tuyo al que disparan: los críticos retenidos del atacante pasan a normales (las reglas de arma ya resueltas no cambian, por ejemplo Críticos de penetración)."
+      },
+      {
+        "id": "hearthkyn-salvagers-fire-8",
+        "name": "Combatir para adquirir",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras tirar los dados de ataque de un agente tuyo contra un enemigo que controla un marcador de objetivo o de tu misión: puedes repetir cualesquiera de ellos."
       }
     ],
     "operatives": [
@@ -9877,42 +9981,74 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
       {
-        "name": "Protocolos de Reanimación",
-        "description": "Los Necrones incapacitados dejan marcadores de reanimación y pueden regresar al combate con ayuda del Tecnomante y las Plasmacitas."
+        "name": "Protocolos de reanimación",
+        "description": "La primera vez que cada agente tuyo queda incapacitado, coloca un marcador de Reanimación en su zona de control y retíralo (pierde fichas y efectos). En Preparación de cada fase de Estrategia elige un marcador y tira 1D6: con 1-2 se queda y pruebas con otro; con 3+ el agente se reanima (un solo éxito por punto de inflexión y un intento por marcador). Se coloca a 3\" o menos del marcador y fuera del control enemigo (si no se puede, cuenta como 1-2), con 1 herida, la orden que elijas y preparado. Para la operación de eliminación el rival pierde ese avance; lo demás ya puntuado no cambia."
       },
       {
-        "name": "Órdenes del Criptecnólogo",
-        "description": "El líder Criptecnólogo emite protocolos de puntería, movilidad o refuerzo a través del Despotek."
+        "name": "Magnificar",
+        "description": "Algunas armas de Aprendetek y Criptek tienen Magnificar: al disparar, si ves al blanco y ves a otro Aprendetek o Criptek tuyo En guardia y fuera del control enemigo, puedes tratar a ese como agente activo para blanco válido, cobertura y oscurecido; el arma tiene Incesante en esa acción."
+      },
+      {
+        "name": "Metal viviente",
+        "description": "En Preparación de cada fase de Estrategia, antes de las demás reglas de facción, cada agente tuyo recupera hasta 1D3+1 heridas (tirando por separado)."
       }
     ],
     "ploys": [
       {
         "id": "hierotek-circle-strat-1",
-        "name": "Protocolo del Guardián Eterno",
+        "name": "Acometida implacable",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Mejora la probabilidad de reanimación en +1 para todos tus marcadores activos."
+        "description": "Al disparar a un agente a 8\" o menos, las armas a distancia tienen Equilibrado. Con Magnificar, la distancia se mide desde quien dispara."
       },
       {
         "id": "hierotek-circle-strat-2",
-        "name": "Disparo gauss implacable",
+        "name": "Androides imperecederos",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los blásteres y carabinas tesla ganan Penetración 1 o Desgarradora hasta el final del turno."
+        "description": "Cuando disparan a un agente tuyo, si no puedes retener salvaciones de cobertura, puedes retener un dado de defensa como éxito normal sin tirarlo."
+      },
+      {
+        "id": "hierotek-circle-strat-5",
+        "name": "Eliminación metódica",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas cuerpo a cuerpo de tus agentes tienen Preciso 1; al combatir sin haberse movido más que su Movimiento en la activación, o al contraatacar, tienen Preciso 2."
+      },
+      {
+        "id": "hierotek-circle-strat-6",
+        "name": "Mando de subalternos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Elige una: apoyo del Criptek (cada otro agente tuyo visible y a 6\" o menos de un Criptek hace un Correr gratis, con la orden que elijas) o del Aprendetek (igual, visible y a 3\" o menos, excepto Cripteks)."
       },
       {
         "id": "hierotek-circle-fire-3",
-        "name": "Intervención de Plasmacita",
+        "name": "Control cortical",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Activa una Plasmacita de aceleración o reanimación inmediatamente fuera de secuencia."
+        "description": "Cuando un Aprendetek o Criptek tuyo hace una acción única de APOYO, ignora la distancia para elegir al otro agente (basta con verlo)."
       },
       {
         "id": "hierotek-circle-fire-4",
-        "name": "Salto cronométrico",
+        "name": "Función reanimada",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Protege a un Inmortal aliado reduciendo a la mitad el daño de un impacto crítico enemigo."
+        "description": "Al determinar el control de un marcador, elige un marcador de Reanimación: hasta el siguiente punto de inflexión cuenta como un agente tuyo de LPA 1 (sin efecto en la operación táctica Mártires)."
+      },
+      {
+        "id": "hierotek-circle-fire-7",
+        "name": "Relámpago viviente",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un Inmortal tuyo dispara la carabina tesla: en esa acción el arma pierde el 2\" de Devastadora y tiene Área 2\"."
+      },
+      {
+        "id": "hierotek-circle-fire-8",
+        "name": "Emboscada dimensional",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "En la activación de un Matademonios tuyo Oculto: puede hacer Guardia en cualquier zona y estando Oculto, pero al hacer el Disparar o Combatir gratis de la interrupción debe pasar a En guardia."
       }
     ],
     "operatives": [
@@ -10833,42 +10969,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Especialistas de Abordaje",
-        "description": "Actúan en parejas coordinadas (Breach and Clear) para activar dos agentes consecutivos al irrumpir en estancias."
+        "name": "Armadura de vacío",
+        "description": "Cuando disparan a un agente tuyo con un arma de Área o Torrente (no perfiles de barrido), puedes repetir un dado de defensa (hasta dos si es Granadero). Tus agentes no sufren Devastadora con distancia salvo que sean el blanco."
       },
       {
-        "name": "Equipo de casco cerrado",
-        "description": "Resisten explosiones y disparos a quemarropa en pasillos estrechos."
+        "name": "Abrir brecha y despejar",
+        "description": "Una vez por punto de inflexión, al activar un agente tuyo preparado, elige otro preparado visible y a 3\" o menos: cuando el primero se agote puedes activar al otro antes de que active el rival."
       }
     ],
     "ploys": [
       {
         "id": "imperial-navy-breachers-strat-1",
-        "name": "¡Abran brecha!",
+        "name": "Orden de ataque",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Activa a dos Abordadores consecutivamente en tu primera activación si están a 3\" entre sí."
+        "description": "Coloca tu marcador de Orden de ataque: un agente tuyo a 3\" o menos tiene Incesante al disparar, combatir o contraatacar. Se retira en Preparación de la siguiente fase de Estrategia. No se puede usar junto con Orden de defensa."
       },
       {
         "id": "imperial-navy-breachers-strat-2",
-        "name": "Escudos al frente",
+        "name": "Orden de defensa",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Abordadores a 2\" del Resistente o Cortaesclusas mejoran su salvación contra armas de área."
+        "description": "Coloca tu marcador de Orden de defensa: cuando disparan a un agente tuyo a 3\" o menos, puedes repetir los dados de defensa de un mismo resultado. Se retira en Preparación de la siguiente fase de Estrategia. No se puede usar junto con Orden de ataque."
+      },
+      {
+        "id": "imperial-navy-breachers-strat-5",
+        "name": "Asalto cercano",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al combatir o disparar a un agente a 3\" o menos: +1 a ambos daños de las escopetas Navis (normales y pesadas) y, con dos o más fallos, puedes descartar uno para retener otro como éxito normal."
+      },
+      {
+        "id": "imperial-navy-breachers-strat-6",
+        "name": "Listos para el contraataque",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Contra un agente tuyo en tu territorio, o que no haya cargado, retrocedido ni reposicionado este punto de inflexión, el daño de 3 o más inflige 1 menos (disparo y combate)."
       },
       {
         "id": "imperial-navy-breachers-fire-3",
-        "name": "Carga de demolición",
+        "name": "Abrumar al blanco",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Detona una brecha en muro o cobertura para abrir línea de visión y aturdir enemigos cercanos."
+        "description": "Al activar a cualquiera de los dos agentes de Abrir brecha y despejar: +1 LPA hasta el final de su activación."
       },
       {
         "id": "imperial-navy-breachers-fire-4",
-        "name": "Disparo a bocajarro",
+        "name": "Ataque relámpago",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Las escopetas navales ganan Saturación y Equilibrado a 6\" o menos."
+        "description": "Al Disparar o Combatir contra un enemigo a 6\" o menos: si es tu primer agente en hacer una de esas acciones en el punto de inflexión, tiene Preciso 1 en ella; si es tu primer agente activado, además Severo."
+      },
+      {
+        "id": "imperial-navy-breachers-fire-7",
+        "name": "Asegurar la posición",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un agente tuyo, elige un marcador de objetivo: hasta el final de la batalla, o hasta que vuelvas a usar el ardid, su LPA cuenta como 1 más para controlarlo (acumulable)."
+      },
+      {
+        "id": "imperial-navy-breachers-fire-8",
+        "name": "Marinero de cubierta",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "En la activación de un agente tuyo, antes o después de una acción: puede pasar por un terreno Accesible sin la pulgada extra y/o Manejar una escotilla gratis, incluso al Cargar o Retroceder. No sirve en accesos soldados salvo para el Cortaesclusas."
       }
     ],
     "operatives": [

@@ -69,6 +69,14 @@ describe("precio de los ardides", () => {
     assert.equal(ployPrice(reward, payer("blooded", [])).cost, 1);
   });
 
+  test("Adornos de latón deja a 0 PM Rabia salvaje y Furia animal", () => {
+    for (const id of ["fellgor-ravagers-fire-4", "fellgor-ravagers-fire-7"]) {
+      const fury = ploy("fellgor-ravagers", id);
+      assert.equal(ployPrice(fury, payer("fellgor-ravagers", [], gear("fr-brass-adornments"))).cost, 0);
+      assert.equal(ployPrice(fury, payer("fellgor-ravagers", [])).cost, 1);
+    }
+  });
+
   test("Denunciar suma 1 PM por cada uso anterior en la batalla", () => {
     const denounce = ploy("inquisitorial-agents", "inquisitorial-agents-strat-1");
     const cost = (uses: EffectUse[]) => ployPrice(denounce, payer("inquisitorial-agents", [], { uses })).cost;

@@ -13,7 +13,7 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     patternHint: 'Alcance x"',
     shortSummary: 'Solo dispara a blancos situados a x" o menos.',
     officialRule:
-      'El blanco elegido (y cualquier blanco secundario en Área o Ráfaga) debe encontrarse a x" o menos del agente atacante.',
+      'Solo son blancos válidos los agentes a x" o menos del agente activo. También limita a los blancos secundarios de Ráfaga; a los de Área no, porque no se eligen: se miden desde el blanco principal.',
   },
   "Penetración": {
     key: "Penetración",
@@ -75,17 +75,17 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     key: "Ráfaga",
     name: "Ráfaga",
     patternHint: 'Ráfaga x"',
-    shortSummary: 'Impacta también a agentes enemigos visibles a x" o menos del blanco.',
+    shortSummary: 'Dispara también a otros blancos válidos a x" o menos del principal.',
     officialRule:
-      'Tras disparar al blanco principal, realiza ataques sucesivos contra cada otro agente válido visible para el tirador situado a x" o menos del blanco original (ignorando cobertura frente al blanco si aplica).',
+      'Elige un blanco principal y luego cualquier cantidad de otros blancos válidos a x" o menos de él que no estén en la zona de control de tus agentes. Dispara contra todos en el orden que quieras, con una secuencia aparte para cada uno.',
   },
   "Área": {
     key: "Área",
     name: "Área",
     patternHint: 'Área x"',
-    shortSummary: 'Ataca a todos los agentes a x" o menos del blanco principal.',
+    shortSummary: 'Ataca también a todos los agentes visibles a x" o menos del blanco principal.',
     officialRule:
-      'Realiza un ataque separado contra cada agente (amigo o enemigo) situado a x" o menos del blanco principal, usando este mismo perfil y comprobando cobertura desde el blanco principal.',
+      'Tras disparar al blanco principal, dispara con una secuencia aparte contra cada otro agente (amigo o enemigo) visible para él y a x" o menos de él, aunque tenga orden de Ocultarse. Están en cobertura u oscurecidos si el blanco principal lo estaba.',
   },
   "Saturación": {
     key: "Saturación",
@@ -99,17 +99,17 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     key: "Devastadora",
     name: "Devastadora",
     patternHint: "Devastadora x",
-    shortSummary: "Cada crítico inflige x heridas mortales al instante.",
+    shortSummary: "Cada crítico retenido inflige x de daño al instante.",
     officialRule:
-      "Por cada éxito crítico retenido, inflige inmediatamente x puntos de daño adicionales al objetivo antes de la tirada de defensa. Si especifica distancia, afecta también a agentes en ese radio.",
+      "Cada éxito crítico retenido inflige de inmediato x de daño al blanco. Si la regla empieza con una distancia, también a cada otro agente visible para el blanco y a esa distancia o menos de él. El éxito no se descarta: se resuelve después con normalidad.",
   },
   Pesada: {
     key: "Pesada",
     name: "Pesada",
     patternHint: "Pesada",
-    shortSummary: "No puede disparar si reposicionó, cargó o retrocedió en la activación.",
+    shortSummary: "No se puede usar y mover en la misma activación o contraacción.",
     officialRule:
-      "Un agente no puede disparar con esta arma en la misma activación en que realice Reposicionar, Cargar o Retroceder (si indica solo reposicionar, solo puede combinarla con Correr o permanecer inmóvil según variante).",
+      "Un agente no puede usar esta arma en una activación o contraacción en la que se haya movido, ni moverse después de usarla. Si nombra un movimiento, solo permite ese: Pesada (solo Correr) deja Correr y nada más.",
   },
   Silenciosa: {
     key: "Silenciosa",
@@ -133,7 +133,7 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     patternHint: "Preciso x",
     shortSummary: "Retiene x éxitos normales automáticamente antes de tirar.",
     officialRule:
-      "Antes de lanzar tus dados de ataque, puedes apartar x dados directamente como éxitos normales retenidos y tirar solo los restantes.",
+      "Antes de lanzar tus dados de ataque, puedes apartar hasta x dados directamente como éxitos normales retenidos y tirar solo los restantes. Si el arma tiene Preciso más de una vez, puedes tratarlo como un solo Preciso 2.",
   },
   Equilibrado: {
     key: "Equilibrado",
@@ -165,7 +165,7 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     patternHint: "Severo",
     shortSummary: "Si no sacas críticos, asciende un éxito normal a crítico.",
     officialRule:
-      "Si en tu tirada de ataque no retienes ningún éxito crítico, puedes convertir uno de tus éxitos normales retenidos en éxito crítico.",
+      "Si en tu tirada de ataque no retienes ningún éxito crítico, puedes convertir uno de tus éxitos normales retenidos en éxito crítico. Devastadora y Críticos de penetración sí se aplican con él; Castigador y Desgarradora no.",
   },
   Aturdidor: {
     key: "Aturdidor",
@@ -799,6 +799,7 @@ export const CORE_ACTIONS: CoreActionEntry[] = [
     restrictions: [
       "No puede usarse en zona de control enemiga.",
       "No puede usarse con orden de Ocultarse (salvo arma Silenciosa).",
+      "El blanco no puede estar en la zona de control de otro de tus agentes.",
     ],
   },
   {
@@ -901,7 +902,7 @@ export const QUICK_RULES_SECTIONS: QuickRuleSection[] = [
           "En el Punto de Inflexión 1, ambos ganan +1 PM. Desde el Punto de Inflexión 2 en adelante, el jugador con iniciativa gana +1 PM y el otro jugador gana +2 PM.",
         ],
         bullets: [
-          "Los ardides estándar cuestan 1 PM y solo pueden usarse una vez por punto de inflexión.",
+          "Los ardides cuestan 1 PM y cada uno se usa una vez por punto de inflexión, salvo Repetición de mando.",
           "Repetición de mando (1 PM): permite repetir un dado de ataque o defensa tras lanzarlo.",
         ],
       },
@@ -949,7 +950,8 @@ export const QUICK_RULES_SECTIONS: QuickRuleSection[] = [
           "Si todos tus agentes están Usados pero tu oponente aún tiene agentes Apostados, cuando sea tu turno puedes hacer contraactuar a un agente Usado con orden de Trabarse.",
         ],
         bullets: [
-          'Ejecuta gratis una única acción de 1 PA (si mueve, máximo 2").',
+          "Ejecuta gratis una única acción de 1 PA, que no puede ser Guardia.",
+          'No puede moverse más de 2", ni recolocarse a más de 2" si se retira y se vuelve a colocar.',
           "Cada agente solo puede contraactuar una vez por punto de inflexión.",
         ],
       },
@@ -962,10 +964,10 @@ export const QUICK_RULES_SECTIONS: QuickRuleSection[] = [
     blocks: [
       {
         paragraphs: [
-          "Cuando a un agente le quedan menos de la mitad (o mitad o menos según regla de hoja) de sus heridas iniciales, queda Herido:",
+          "Cuando a un agente le quedan menos de la mitad de sus heridas iniciales, queda Herido:",
         ],
         bullets: [
-          'Su atributo Movimiento se reduce en 2" (mínimo 1").',
+          'Su atributo Movimiento se reduce en 2".',
           "El atributo Impacto de todas sus armas (disparo y combate) empeora en 1 (ejemplo: 3+ pasa a 4+).",
         ],
       },
@@ -979,7 +981,7 @@ export const QUICK_RULES_SECTIONS: QuickRuleSection[] = [
       {
         heading: "Cobertura",
         paragraphs: [
-          'Un blanco está en cobertura si hay terreno intermedio a 1" o menos del defensor que bloquea parcialmente líneas de cobertura desde el atacante.',
+          'Un blanco está en cobertura si hay terreno intermedio dentro de su zona de control. A 2" o menos del atacante nunca lo está.',
           "Permite retener 1 dado de defensa automáticamente como éxito normal sin tirarlo (bloqueado por Saturación).",
         ],
       },
@@ -987,7 +989,8 @@ export const QUICK_RULES_SECTIONS: QuickRuleSection[] = [
         heading: "Oscurecido",
         paragraphs: [
           'Un blanco está oscurecido si la línea visual atraviesa terreno pesado situado a más de 1" tanto del atacante como del defensor.',
-          "El atacante debe descartar un éxito crítico retenido y sus críticos restantes pasan a ser éxitos normales (o empeora críticos en KT24).",
+          "El atacante descarta un éxito y sus críticos cuentan como éxitos normales.",
+          "El mismo elemento de terreno no puede dar cobertura y oscurecer a la vez: el defensor elige una de las dos para esa secuencia.",
         ],
       },
     ],

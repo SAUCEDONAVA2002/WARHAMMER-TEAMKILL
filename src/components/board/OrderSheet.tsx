@@ -5,7 +5,7 @@ import { splitAgentName } from "./boardUtils";
 
 const ORDER_EFFECT: Record<OperativeOrder, string> = {
   engage: "Puede disparar, cargar y reaccionar. El rival puede dispararle si lo ve.",
-  conceal: "En cobertura no es objetivo. No dispara, no carga ni reacciona.",
+  conceal: "En cobertura no es objetivo. Solo dispara con armas Silenciosas; no carga ni reacciona.",
 };
 const ORDERS: OperativeOrder[] = ["engage", "conceal"];
 

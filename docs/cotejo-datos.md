@@ -869,3 +869,478 @@ Diferencias:
 | Médico de combate, ¡Sanitario! | Faltaban tres condiciones | No cae en el resto de la acción; la activación termina; límites por blanco y médico caído | 1 | corregido |
 | Demoliciones, Mina de fusión | Sin recogerla ni su límite de colocación | Puede recogerse; no se coloca en control enemigo | 2 | corregido |
 | Artillero, habilidades | Selector de arma especial (nota de composición) | La ficha no tiene habilidades | 2 | corregido |
+
+## Angels of Death (Ángeles de la Muerte)
+
+Fuente: `eng_26-08_killteam_angels_of_death_online_rules-1rwlnicmkz-qjtykwlybg.pdf` (actualizado 26/08/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Capitán Marine Espacial | SPACE MARINE CAPTAIN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 1 | igual |
+| Sargento Intercesor de Asalto | ASSAULT INTERCESSOR SERGEANT | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 8 de 8 | - / - | 1 | igual |
+| Granadero Intercesor de Asalto | ASSAULT INTERCESSOR GRENADIER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Francotirador Eliminador | ELIMINATOR SNIPER | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 5 de 5 | 1 / 1 | 3 | igual |
+| Artillero Intercesor Pesado | HEAVY INTERCESSOR GUNNER | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 4 de 4 | - / - | 2 | igual |
+| Artillero Intercesor | INTERCESSOR GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 7 de 7 | - / - | 3 | igual |
+| Guerrero Intercesor | INTERCESSOR WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 5 de 5 | - / - | 3 | igual |
+| Guerrero Intercesor de Asalto | ASSAULT INTERCESSOR WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Sargento Intercesor | INTERCESSOR SERGEANT | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 9 de 9 | - / - | 1, 2 | igual |
+
+Composición y topes (pág. 12): Un líder (Sargento de Asalto, Sargento Intercesor o Capitán) y 5 de la lista; solo se repiten los Guerreros: la app coincide.
+
+Sin diferencias.
+
+## Battleclade (Clado de Batalla)
+
+Fuente: `eng_battleclade_online_rules-crotgv4bz2-4lvylnxlku.pdf` (actualizado 26/08/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Tecnoarqueólogo | BATTLECLADE TECHNOARCHEOLOGIST | 3 / 6" / 3+ / 9 | 3 / 6" / 3+ / 9 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Subcapataz Servidor | BATTLECLADE SERVITOR UNDERSEER | 3 / 6" / 3+ / 9 | 3 / 6" / 3+ / 9 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Servidor Auto-Proxy | BATTLECLADE AUTO-PROXY SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 1 de 1 | 1 / 1 | 1 | igual |
+| Servidor Breacher | BATTLECLADE BREACHER SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 3 de 3 | 1 / 1 | 1 | corregido |
+| Servidor Tecnomédico | BATTLECLADE TECHNOMEDIC SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 1 de 1 | 1 / 1 | 2, 3 | corregido |
+| Servidor de Combate | BATTLECLADE COMBAT SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 4 de 4 | - / - | 1 | igual |
+| Servidor Artillero | BATTLECLADE GUN SERVITOR | 2 / 5" / 4+ / 11 | 2 / 5" / 4+ / 11 | 4 de 4 | - / - | 2 | igual |
+
+Composición y topes (pág. 14): Tecnoarqueólogo, Subcapataz y 8 de la lista; solo se repite el Servidor de Combate (máximo 1 con meltagun y 3 con incendine igniter); un Servidor Artillero de cada arma: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Tecnoarqueólogo, Buscador de Arcanos Divinos | Condición de destino sin la excepción del marcador; texto en inglés (Place) | Solo si Retrocede o Reposiciona sin llevar marcador | 1 | corregido |
+| Subcapataz, Acumulador Datacoronal | Sin restricción | No en alcance de control enemigo | 2 | corregido |
+| Servidor Breacher, Brecha | Sin restricción | No en alcance de control enemigo ni sin terreno en su alcance | 1 | corregido |
+| Servidor Tecnomédico, Matriz de Mecanosutura | No decía que termina la activación | Si ocurre durante la activación del salvado, esta termina | 2 | corregido |
+
+## Blades of Khaine (Filos de Khaine)
+
+Fuente: `eng_29-04_killl_team_team_rules_blades_of_khaine-p7jsqt6jno-y4kh2lus1f.pdf` (actualizado 29/04/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Exarca Vengador Implacable | DIRE AVENGER EXARCH | 3 / 7" / 3+ / 9 | 3 / 7" / 3+ / 9 | 7 de 7 | - / - | 1 | igual |
+| Guerrero Vengador Implacable | DIRE AVENGER WARRIOR | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Exarca Banshee Aullante | HOWLING BANSHEE EXARCH | 3 / 7" / 3+ / 9 | 3 / 7" / 3+ / 9 | 6 de 6 | - / - | 1 | igual |
+| Guerrera Banshee Aullante | HOWLING BANSHEE WARRIOR | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Exarca Escorpión Asesino | STRIKING SCORPION EXARCH | 3 / 7" / 3+ / 9 | 3 / 7" / 3+ / 9 | 5 de 5 | - / - | 2 | igual |
+| Guerrero Escorpión Asesino | STRIKING SCORPION WARRIOR | 3 / 7" / 3+ / 8 | 3 / 7" / 3+ / 8 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 15): Un Exarca y 7 Guerreros, repetibles: la app coincide.
+
+Sin diferencias.
+
+El arma Shriek-that-kills (pág. 4) la concede una técnica de Aspecto, regla de facción: se revisa en la etapa 13.
+
+## Brood Brothers (Hermanos de Progenie)
+
+Fuente: `eng_02-12_kill_team_team_rules_brood_brothers-zwwvkzz8wq-qhbgw1izoi.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Comandante del Culto | BROOD BROTHER COMMANDER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 6 de 6 | - / - | 1 | igual |
+| Patriarca | PATRIARCH | 4 / 6" / 4+ / 21 | 4 / 6" / 4+ / 21 | 1 de 1 | 1, 2 / 1, 2 | 5 | igual |
+| Primus | PRIMUS | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 3 de 3 | 1 / 1 | 5 | igual |
+| Magus | MAGUS | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 3 de 3 | 1, 1 / 1, 1 | 4 | igual |
+| Artillero de Progenie | BROOD BROTHER GUNNER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 7 de 7 | - / - | 1 | igual |
+| Zapador | BROOD BROTHER SAPPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2, 3 | igual |
+| Francotirador | BROOD BROTHER SNIPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | - / - | 3 | igual |
+| Luchador con Cuchillos | BROOD BROTHER KNIFE FIGHTER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 2 | igual |
+| Agitador | BROOD BROTHER AGITATOR | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 1 | igual |
+| Portaicono | BROOD BROTHER ICONWARD | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 1 | igual |
+| Médico | BROOD BROTHER MEDIC | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | 1 / 1 | 2 | igual |
+| Soldado | BROOD BROTHER TROOPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | corregido |
+| Veterano | BROOD BROTHER VETERAN | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 3 | igual |
+| Operador de vox | BROOD BROTHER VOX-OPERATOR | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1, 1 / 1, 1 | 4 | corregido |
+| Familiar Psíquico | PSYCHIC FAMILIAR | 2 / 6" / 5+ / 3 | 2 / 6" / 5+ / 3 | 1 de 1 | - / - | 5 | corregido |
+
+Composición y topes (pág. 16): Comandante, 3 elecciones de la lista de Broodcoven y 9 de la segunda; máximo 3 entre Artilleros y Francotirador: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Soldado, Activación en Grupo | Al quedar activado | Al quedar gastado (terminar su activación) | 3 | corregido |
+| Familiar Psíquico, Activación en Grupo | Al quedar activado | Al quedar gastado (terminar su activación) | 5 | corregido |
+| Operador de vox, Señal | Un Broodguard amigo (podía ser él mismo) | Otro Broodguard amigo | 4 | corregido |
+
+La opción de cambiar una de las 3 elecciones por un ardid a 0 PM (nota 3, pág. 16) se revisa en la etapa 13.
+
+## Celestian Insidiants (Celestianas Insidiantes)
+
+Fuente: `eng_02-12_kt_team_rules_celestian_insidiants-u9semoghkr-rkv7lkdmaf.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Superiora Celestiana | INSIDIANT SUPERIOR | 3 / 6" / 3+ / 10 | 3 / 6" / 3+ / 10 | 4 de 4 | 1 / 1 | 1 | igual |
+| Relicario | INSIDIANT RELIQUARIUS | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 3 | igual |
+| Censor | INSIDIANT CENSOR | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 1 de 1 | 1 / 1 | 2 | igual |
+| Abjuradora | INSIDIANT ABJUROR | 2 / 6" / 2+ / 11 | 2 / 6" / 2+ / 11 | 2 de 2 | - / - | 1 | igual |
+| Denuncia | INSIDIANT DENUNCIA | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Crematora | INSIDIANT CREMATOR | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 2 | igual |
+| Mortisanctus | INSIDIANT MORTISANCTUS | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 1 de 1 | - / - | 3 | igual |
+| Guerrera | INSIDIANT WARRIOR | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 3 | igual |
+
+Composición y topes (pág. 12): Superiora y 8 de la lista; solo se repiten Crematora (máximo 2) y Guerrera: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Denuncia, Proclama sus hazañas | No pedía visibilidad | Las dos Insidiantes visibles y a 6" o menos | 2 | corregido |
+
+## Chaos Cult (Culto del Caos)
+
+Fuente: `eng_02-12_kt_team_rules_chaos_cult-klbi4z9dd8-w1mltgicbg.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Demagogo del Culto | CULT DEMAGOGUE | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | 1, 1 / 1, 1 | 1 | corregido |
+| Iconarca | ICONARCH | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 3 de 3 | 1 / 1 | 1 | igual |
+| Devoto del Caos | CHAOS DEVOTEE | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 2 | corregido |
+| Hoja Bendita | BLESSED BLADE | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 1 de 1 | - / - | 1 | igual |
+| Bruja Mental | MINDWITCH | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Mutante del Caos | CHAOS MUTANT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 2 | igual |
+| Tormento del Caos | CHAOS TORMENT | 2 / 6" / 5+ / 13 | 2 / 6" / 5+ / 13 | 1 de 1 | - / - | 2 | igual |
+
+Composición y topes (pág. 13): Demagogo, 2 Hojas Benditas, 9 Devotos, Iconarca y Bruja Mental; Mutante y Tormento solo entran en partida: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Demagogo, Incitar a la Matanza y a la Prisa | Un amigo (podía ser él mismo) | Otro amigo | 1 | corregido |
+| Devoto, Activación en Grupo | Al quedar activado | Al quedar gastado (terminar su activación) | 2 | corregido |
+| Bruja Mental, Diluvio Atroz | Sin objetivo válido ni restricción | Objetivo válido; no en alcance de control enemigo | 2 | corregido |
+
+## Deathwatch (Vigías de la Muerte)
+
+Fuente: `eng_02-12_kt_team_rules_deathwatch-qxpeepdfhx-ztib6txakz.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Vigía | DEATHWATCH WATCH SERGEANT | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 1 | igual |
+| Veterano Égida | DEATHWATCH AEGIS VETERAN | 3 / 6" / 2+ / 15 | 3 / 6" / 2+ / 15 | 2 de 2 | - / - | 1 | igual |
+| Veterano Bombardero | DEATHWATCH BOMBARD VETERAN | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 4 de 4 | - / - | 1 | igual |
+| Veterano Disruptor | DEATHWATCH DISRUPTOR VETERAN | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 2 de 2 | - / - | 2 | igual |
+| Veterano Artillero | DEATHWATCH GUNNER VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 4 de 4 | - / - | 2 | igual |
+| Veterano Maestro de la Espada | DEATHWATCH BLADEMASTER VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 1 | igual |
+| Veterano de Brecha | DEATHWATCH BREACHER VETERAN | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 5 de 5 | - / - | 2 | igual |
+| Veterano Demoledor | DEATHWATCH DEMOLISHER VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 2 de 2 | - / - | 2 | igual |
+| Veterano Cazacabezas | DEATHWATCH HEADTAKER VETERAN | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 2 de 2 | - / - | 3 | igual |
+| Veterano Matahordas | DEATHWATCH HORDE-SLAYER VETERAN | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 5 de 5 | - / - | 3 | igual |
+| Veterano Tirador | DEATHWATCH MARKSMAN VETERAN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 3 | igual |
+
+Composición y topes (pág. 12): 5 de los 11, sin repetir y con un solo GRAVIS (Bombardero, Brecha o Matahordas): la app coincide.
+
+Sin diferencias.
+
+La errata de noviembre de 2026 (pág. 8) añade Desgarradora al proyectil del cañón de fragmentación: la app ya la tiene.
+
+## Hernkyn Yaegirs (Yaegirs Hernkyn)
+
+Fuente: `eng_02-12_kill_team_team_rules_hernkyn_yaegirs-d0yqfyo42x-eyptbnkebb.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Theyn | YAEGIR THEYN | 2 / 5" / 4+ / 9 | 2 / 5" / 4+ / 9 | 4 de 4 | - / - | 1 | igual |
+| Filokyn | YAEGIR BLADEKYN | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Bombast | YAEGIR BOMBAST | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
+| Rompehierros | YAEGIR IRONBRAEK | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Artillero Yaegir | YAEGIR GUNNER | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 4 de 4 | - / - | 1 | igual |
+| Riflekyn | YAEGIR RIFLEKYN | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 4 de 4 | - / - | 2 | igual |
+| Rastreador | YAEGIR TRACKER | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 3 de 3 | - / - | 2 | igual |
+| Guerrero | YAEGIR WARRIOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 5 de 5 | - / - | 2 | igual |
+
+Composición y topes (pág. 12): Theyn y 9 de la lista; solo se repite el Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Bombast, Asesino Descarado | No decía respecto de quién son las 2" | A 2" o menos del enemigo incapacitado | 1 | corregido |
+
+## Inquisitorial Agents (Agentes Inquisitoriales)
+
+Fuente: `eng_02-12_kt_team_rules_inquisitorial_agents_online_rules-zkyu3ofz96-omof4qhenj.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Interrogador | INTERROGATOR AGENT | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Cráneo-Tomo | TOME-SKULL | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 0 de 0 | - / - | 1 | corregido |
+| Buscador de Verdad | QUESTKEEPER AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | igual |
+| Veterano de Mundo Letal | DEATH WORLD VETERAN AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 2 | igual |
+| Hexorcista | HEXORCIST AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Legionario Penal | PENAL LEGIONNAIRE AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | igual |
+| Pistolero | PISTOLIER AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | 1 / 1 | 3 | igual |
+| Servidor Artillero | REQUISITIONED GUN SERVITOR | 1 / 5" / 4+ / 11 | 1 / 5" / 4+ / 11 | 6 de 6 | - / - | 4 | igual |
+| Autosavant | AUTOSAVANT AGENT | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 1 de 1 | - / - | 1 | igual |
+| Iluminador | ENLIGHTENER AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 2 | igual |
+| Místico | MYSTIC AGENT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2, 3 | corregido |
+
+Composición y topes (pág. 19): Interrogador, Cráneo-Tomo, 5 de la lista y otros 5 de la lista o requisados de un solo grupo; máximo un arma Penetración 2 y tres con Penetración: con los agentes que tiene la app no se pueden superar.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Cráneo-Tomo, Máquina | Añadía Brecha y Accionar escotilla | Solo Cargar, Correr, Retroceder y Reposicionar | 1 | corregido |
+| Hexorcista, Castigar | Una regla (no de arma) | Regla o acción única; no reglas de arma ni las que ignora la eliminación | 2 | corregido |
+| Místico, Escrutar | Un agente | Un agente amigo | 3 | corregido |
+
+El historial de erratas (pág. 15) dice que Tomos Inquisitoriales se usa también "al activarse"; la ficha vigente (pág. 1) solo dice gambito estratégico. Se siguió la ficha.
+
+Pendiente (etapa 14): faltan los agentes requisados (págs. 4 a 6 y los de otros comandos).
+
+## Legion of the Damned (Legión de los Condenados)
+
+Fuente: `eng_09-12_kill_team_team_rules_legion_of_the_damned-wj2pzgsick-ozvjapek9i.pdf` (actualizado 09/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Legionario | LEGIONNAIRE SERGEANT | 2 / 6" / 3+ / 13 | 2 / 6" / 3+ / 13 | 5 de 5 | - / - | 1 | corregido |
+| Artillero Legionario | LEGIONNAIRE GUNNER | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 5 de 5 | - / - | 1 | igual |
+| Ancestral Legionario | LEGIONNAIRE ANCIENT | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 2 de 2 | - / - | 1 | igual |
+| Incinerador Legionario | LEGIONNAIRE INCINERATOR | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 4 de 4 | - / - | 1 | igual |
+| Legionario Espectral | SPECTRAL LEGIONNAIRE | 2 / 6" / 3+ / 12 | 2 / 6" / 3+ / 12 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 9): Sargento y 7 de la lista; solo se repite el Legionario Espectral: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sargento, Asidero en la realidad | Al contraatacar | Al contraactuar (counteract) | 1 | corregido |
+
+## Mandrakes (Mandrágoras)
+
+Fuente: `eng_02-12_kill_team_team_rules_mandrakes-4r3ce9lvn0-2y6g3camgx.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Acechante Nocturno | MANDRAKE NIGHTFIEND | 2 / 7" / 5+ / 9 | 2 / 7" / 5+ / 9 | 2 de 2 | - / - | 1 | igual |
+| Abisal | MANDRAKE ABYSSAL | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 3 de 3 | 1 / 1 | 1 | igual |
+| Selector de la Carne | MANDRAKE CHOOSER OF THE FLESH | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Fauces del Lamento | MANDRAKE DIRGEMAW | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 3 de 3 | 1 / 1 | 2 | igual |
+| Tejesombras | MANDRAKE SHADEWEAVER | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 2 de 2 | 1 / 1 | 2 | igual |
+| Guerrero Mandrako | MANDRAKE WARRIOR | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 2 de 2 | - / - | 3 | igual |
+
+Composición y topes (pág. 14): Acechante Nocturno y 8 de la lista; solo se repite el Guerrero: la app coincide.
+
+Sin diferencias.
+
+## Murderwing (Ala Asesina)
+
+Fuente: `eng_02-12_kill_team_team_rules_murderwing-zxllmaqp3f-lgnyy66vvq.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Señor del Caos | MURDERWING CHAOS LORD | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 7 de 7 | - / - | 1 | igual |
+| Campeón del Caos | MURDERWING CHAMPION | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 5 de 5 | - / - | 1 | igual |
+| Garra Maldita | MURDERWING CURSECLAW | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 2 | igual |
+| Depredador | MURDERWING DEPREDATOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Maestro Cazador | MURDERWING HUNTMASTER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 3 | igual |
+| Raptor | MURDERWING RAPTOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | - / - | 3 | igual |
+| Chillón | MURDERWING SHRIEKER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 3 | igual |
+| Abrasacielos | MURDERWING SKYSEAR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 4 | igual |
+| Garra Disforme | MURDERWING WARP TALON | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 1 de 1 | - / - | 4 | igual |
+
+Composición y topes (pág. 15): Señor del Caos y 5 de la lista; solo se repite el Raptor; máximo dos agentes con pistola de plasma, meltagun o plasma gun (pág. 15, asterisco): la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Depredador, Tajo | Decía que cuenta como Combatir | La ficha no lo dice; la errata anterior que lo decía está tachada | 2 (errata pág. 12) | corregido |
+
+La ficha de Garra Disforme conserva la frase de oscurecido que el historial de erratas muestra tachada; se siguió la ficha.
+
+## Nemesis Claw (Garra Némesis)
+
+Fuente: `eng_28-10_kill_team_team_rules_nemesis_claw-ybccnd9qcw-2c6utdqxa5.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Visionario | NIGHT LORD VISIONARY | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 7 de 7 | 1 / 1 | 1 | igual |
+| Sembrador del Miedo | NIGHT LORD FEARMONGER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | 1 / 1 | 1 | corregido |
+| Ventrilokar | NIGHT LORD VENTRILOKAR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 3 | igual |
+| Ladrón de Pieles | NIGHT LORD SKINTHIEF | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Artillero Garra Némesis | NIGHT LORD GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 2 | igual |
+| Artillero Pesado | NIGHT LORD HEAVY GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 2 | igual |
+| Aullador | NIGHT LORD SCREECHER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 1 de 1 | - / - | 2 | igual |
+| Guerrero Garra Némesis | NIGHT LORD WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | - / - | 3 | igual |
+
+Composición y topes (pág. 13): Visionario y 5 de la lista; solo se repite el Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sembrador del Miedo, Envenenar Objetivo | Sin condición sobre el marcador | No en control de un enemigo ni con ficha previa | 1 | corregido |
+
+## Nobz Mob (Mob de Nobz)
+
+Fuente: `eng_09-12_kill_team_team_rules_nobz_mob-vlroswi1qu-kypyw8wxyg.pdf` (actualizado 09/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Jefe Matón | KILLA BOSS | 3 / 6" / 5+ / 16 | 3 / 6" / 5+ / 16 | 8 de 8 | - / - | 1 | corregido |
+| Jefe Noble | BOSS NOB | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 5 de 5 | - / - | 1 | igual |
+| Jefe Dakka | DAKKA BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 4 de 4 | - / - | 1 | igual |
+| Jefe Hacka | HACKA BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 2 de 2 | 1 / 1 | 2 | igual |
+| Jefe Garra | KLAW BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 1 de 1 | - / - | 2 | igual |
+| Jefe Porrazo | KLOBBER BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 4 de 4 | 1 / 1 | 2, 3 | igual |
+| Jefe Quemador | SKORCHA BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 6 de 6 | - / - | 3 | igual |
+| Grot Bomba | BOMB GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 3 de 3 | - / - | 3 | igual |
+| Grot Cuchillo | KNIFE GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 2 de 2 | - / - | 4 | igual |
+| Grot Pistolero | GUN GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 3 de 3 | - / - | 4 | corregido |
+
+Composición y topes (pág. 12): Jefe Matón, los tres Grots y 4 de la lista; solo se repite el Jefe Noble: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Jefe Matón, Amenaza verde | Solo prohibía repetir los dados extra | En esa secuencia no se repiten dados ni cuentan como éxito los que no lo son | 1 | corregido |
+| Grot Pistolero, ¡Eh, eso es mío! | No pedía visibilidad | Visible y a 6" o menos | 4 | corregido |
+
+## Plague Marines (Marines de Plaga)
+
+Fuente: `eng_28-10_kill_team_team_rules_plague_marines-g24es2y2sf-w099ltpkoa.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Campeón Marine de Plaga | PLAGUE MARINE CHAMPION | 3 / 5" / 3+ / 15 | 3 / 5" / 3+ / 15 | 3 de 3 | - / - | 1 | corregido |
+| Granadero Marine de Plaga | PLAGUE MARINE BOMBARDIER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | - / - | 1 | igual |
+| Guerrero Marine de Plaga | PLAGUE MARINE WARRIOR | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Luchador de Plaga | PLAGUE MARINE FIGHTER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | 1 / 1 | 1 | igual |
+| Artillero Pesado | PLAGUE MARINE HEAVY GUNNER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 3 de 3 | - / - | 1 | igual |
+| Lanzaplagas Maligno | MALIGNANT PLAGUECASTER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 3 de 3 | 1, 1 / 1, 1 | 2 | igual |
+| Portador del Icono | PLAGUE MARINE ICON BEARER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 10): Campeón y 5 de la lista, sin repetir: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Campeón, Bendición del Abuelo | Título repetido en el texto; sin la excepción de incapacitado | No si está incapacitado | 1 | corregido |
+
+## Ratlings (Ratlings)
+
+Fuente: `eng_02-12_kill_team_team_rules_ratlings-mcwb10vhdu-5taehpo65u.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Reparador | RATLING FIXER | 2 / 5" / 5+ / 7 | 2 / 5" / 5+ / 7 | 4 de 4 | - / - | 1 | igual |
+| Perro de Combate | RATLING BATTLEMUTT | 2 / 6" / 5+ / 4 | 2 / 6" / 5+ / 4 | 1 de 1 | - / - | 1 | igual |
+| Bombardero | RATLING BOMBER | 2 / 5" / 4+ / 6 | 2 / 5" / 4+ / 6 | 4 de 4 | - / - | 2 | igual |
+| Bullgryn | BULLGRYN | 2 / 6" / 4+ / 16 | 2 / 6" / 4+ / 16 | 4 de 4 | - / - | 1 | igual |
+| Ogryn | OGRYN | 2 / 6" / 5+ / 16 | 2 / 6" / 5+ / 16 | 2 de 2 | - / - | 1 | igual |
+| Pez Gordo | RATLING BIG SHOT | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | - / - | 2 | igual |
+| Duro de Roer | RATLING HARDBIT | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 2 de 2 | - / - | 2 | igual |
+| Asaltante | RATLING RAIDER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 3 | corregido |
+| Sigiloso | RATLING SNEAK | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 3 | igual |
+| Francotirador | RATLING SNIPER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | - / - | 3 | igual |
+| Observador | RATLING SPOTTER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 4 | igual |
+| Alijero | RATLING STASHMASTER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | - / - | 4 | igual |
+| Ladrón de Vox | RATLING VOX-THIEF | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 4 | igual |
+
+Composición y topes (pág. 14): Reparador y 10 de la lista; solo se repiten Bullgryn, Ogryn y Francotirador, con máximo 3 entre Bullgryn y Ogryn: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Asaltante, Tirachinas | Sin exigir que el punto se vea desde el destino ni prohibirlo en control enemigo | Punto visible; no en alcance de control enemigo | 3 | corregido |
+
+Cambiar hasta tres de esas elecciones por un ardid a 0 PM (pág. 14) se revisa en la etapa 13.
+
+## Raveners (Mantifex)
+
+Fuente: `eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Ravener Prime | RAVENER PRIME | 3 / 7" / 5+ / 19 | 3 / 7" / 5+ / 19 | 2 de 2 | - / - | 1 | igual |
+| Tremorscythe | RAVENER TREMORSCYTHE | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 2 de 2 | - / - | 1 | corregido |
+| Escupeveneno | RAVENER VENOMSPITTER | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 4 de 4 | 1 / 1 | 2 | igual |
+| Demoledor | RAVENER WRECKER | 3 / 7" / 4+ / 18 | 3 / 7" / 4+ / 18 | 2 de 2 | - / - | 2 | igual |
+| Guerrero Ravener | RAVENER WARRIOR | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 2 de 2 | - / - | 2 | igual |
+| Garramaldita | RAVENER FELLTALON | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 3 de 3 | 1 / 1 | 1 | igual |
+
+Composición y topes (pág. 13): Ravener Prime y 4 de la lista; solo se repite el Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Tremorscythe, Emboscada Subterránea y Cazador Hipersensorial | Contraatacar (se confundía con replicar) | Contraactuar (counteract) | 1 | corregido |
+
+## Scout Squad (Escuadra de Exploradores)
+
+Fuente: `eng_02-12_kill_team_team_rules_scout_squad-ypsc7zp9g9-laxgtgda9k.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento | SCOUT SERGEANT | 3 / 6" / 4+ / 11 | 3 / 6" / 4+ / 11 | 5 de 5 | - / - | 1 | igual |
+| Artillero Pesado | SCOUT HEAVY GUNNER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 6 de 6 | - / - | 1 | corregido |
+| Cazador | SCOUT HUNTER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 2 de 2 | - / - | 1 | igual |
+| Francotirador | SCOUT SNIPER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 4 de 4 | 1 / 1 | 1 | igual |
+| Rastreador | SCOUT TRACKER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Guerrero | SCOUT WARRIOR | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 5 de 5 | - / - | 2 | igual |
+
+Composición y topes (pág. 13): Sargento y 8 de la lista; solo se repite el Guerrero; un Artillero Pesado de cada arma: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Artillero Pesado, Bípode de arma pesada | Contraataque | Contraacción (counteract) | 1 | corregido |
+| Rastreador, Rastrear Enemigo | Solo un enemigo ya activado | Cualquier enemigo a 8" o menos | 2 | corregido |
+
+## Tempestus Aquilons (Tempestus Aquilons)
+
+Fuente: `eng_tempestus_aquilons_online_rules-ulwuv6xiox-urjoo7nn95.pdf` (actualizado 26/08/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Tempestor | AQUILON TEMPESTOR | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 6 de 6 | 1 / 1 | 1 | igual |
+| Granadero | AQUILON GRENADIER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 1 | igual |
+| Artillero con Carabina de Fusión | AQUILON GUNNER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Artillero con Carabina de Plasma | AQUILON GUNNER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 2 | igual |
+| Precursor | AQUILON PRECURSOR | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Pistolero | AQUILON GUNFIGHTER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 1 | igual |
+| Tirador | AQUILON MARKSMAN | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 4 de 4 | - / - | 2 | igual |
+| Servotorreta | AQUILON SERVO‑SENTRY | 2 / 4" / 3+ / 10 | 2 / 4" / 3+ / 10 | 5 de 5 | - / - | 2 | igual |
+| Soldado | AQUILON TROOPER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 3 | corregido |
+
+Composición y topes (pág. 13): Tempestor, Servotorreta y 9 de la lista; solo se repite el Soldado: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Soldado, Inserción Rápida | Recolocarse gratis | Acción Reposicionar gratis | 3 | corregido |
+
+La ficha del Artillero es una sola para las dos carabinas; la app la separa en dos agentes.
+
+## Vespid Stingwings (Alas Aguijón Véspid)
+
+Fuente: `eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Líder de Cepa | VESPID STRAIN LEADER | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | - / - | 1 | igual |
+| Guardaenjambre | VESPID SWARMGUARD | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 3 de 3 | 2 / 2 | 2 | igual |
+| Velo Sombrío | VESPID SHADESTRAIN | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 2 | igual |
+| Dron de Supervisión | OVERSIGHT DRONE | 2 / 8" / 2+ / 5 | 2 / 8" / 2+ / 5 | 1 de 1 | 1 / 1 | 1 | igual |
+| Guerrero | VESPID WARRIOR | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 2 de 2 | - / - | 3 | igual |
+| Aguijón Largo | VESPID LONGSTING | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 3 de 3 | - / - | 1 | igual |
+| Estallido Celeste | VESPID SKYBLAST | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 14): Líder de Cepa, Dron de Supervisión y 9 de la lista; solo se repite el Guerrero: la app coincide.
+
+Sin diferencias.

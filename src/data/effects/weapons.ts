@@ -59,7 +59,7 @@ export const WEAPON_EFFECTS = [
   ...team("deathwatch", [
     {
       ploys: ["dw-strat-tacticas-mision"],
-      when: ACTS,
+      when: ATTACKS,
       onlyIf: ({ me, foe }) =>
         me.uses.some((use) => use.id === "dw-strat-tacticas-mision" && use.round === me.round && use.choice === foe.op.orderState),
       text: "Equilibrado contra la orden elegida.",

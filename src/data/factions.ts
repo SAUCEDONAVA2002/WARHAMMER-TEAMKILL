@@ -451,7 +451,7 @@ const DEATHWATCH_PLOYS: FactionPloy[] = [
     kind: "strategy",
     cpCost: 1,
     description:
-      "Elige Oculto o En guardia. Al disparar o combatir contra un enemigo con esa orden, las armas de tus Vigías de la Muerte tienen Equilibrado.",
+      "Elige Oculto o En guardia. Al disparar, combatir o replicar contra un enemigo con esa orden, las armas de tus Vigías de la Muerte tienen Equilibrado.",
   },
   {
     id: "dw-strat-escudo-que-mata",
@@ -499,7 +499,7 @@ const DEATHWATCH_PLOYS: FactionPloy[] = [
     kind: "firefight",
     cpCost: 1,
     description:
-      "Después de tirar los dados de ataque de un Vigía de la Muerte que dispara o combate contra un agente sin la palabra clave Caos ni Imperium: puedes repetir cualesquiera de ellos.",
+      "Después de tirar tus dados de ataque contra un agente sin la palabra clave Imperium, el arma de tu Vigía de la Muerte tiene Incesante. Si el agente tampoco tiene Caos, tiene Implacable.",
   },
   {
     id: "dw-fire-rastreo",

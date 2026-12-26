@@ -483,7 +483,6 @@ const CASES: Record<string, Case | Case[]> = {
   dueller: "duels",
   resolute: "steady",
   hardy: "critSave 5",
-  "aod-hardy-reply": "3+ normal: -1 una vez",
   stealthy: "cover choice",
   "aod-eliminator-stealth": "cover choice",
   "aod-eliminator-double-stealth": "cover both",
@@ -618,7 +617,7 @@ const CASES: Record<string, Case | Case[]> = {
   "dw-fire-transhumana": [["2>crítico, 1 PM", { as: "egida" }], ["2>crítico", { as: "egida", mates: [{ templateId: "sargento-vigia" }] }]],
   "dw-fire-xenos": [
     ["+Implacable, 1 PM", { as: "egida", against: "kommandos" }],
-    ["no se ofrece", { as: "egida", against: "plague-marines" }],
+    ["+Incesante, 1 PM", { as: "egida", against: "plague-marines" }],
     "no se ofrece",
     ["+Implacable", { as: "egida", against: "kommandos", commandPoints: 0, uses: ["dw-fire-xenos"] }],
   ],

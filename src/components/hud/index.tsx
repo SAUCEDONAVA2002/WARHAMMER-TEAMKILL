@@ -101,7 +101,7 @@ export function SegmentedBar({
   label: string;
   className?: string;
 }) {
-  const color = value * 2 <= max ? "var(--danger-text)" : "var(--life)";
+  const color = value * 2 < max ? "var(--danger-text)" : "var(--life)";
   return (
     <div
       role="meter"

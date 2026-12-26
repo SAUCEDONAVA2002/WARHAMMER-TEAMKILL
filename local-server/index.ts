@@ -50,7 +50,7 @@ import {
   type CombatPatch,
   type CombatSide,
 } from "../src/lib/combatStages";
-import { createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
+import { becomesWounded, createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
 import { armamentFromLogs } from "../src/lib/armament";
 import { combatTokenEntries } from "../src/lib/combatTokens";
 import { withTokens } from "../src/lib/tokens";
@@ -1684,12 +1684,8 @@ async function handleApiRequest(
     const dmgDiff = nextDamage - op.damage;
     if (dmgDiff > 0) {
       const incapacitated = nextDamage >= op.max_wounds;
-      const remainingBefore = op.max_wounds - op.damage;
       const remainingAfter = op.max_wounds - nextDamage;
-      const becameWounded =
-        !incapacitated &&
-        remainingBefore > op.max_wounds / 2 &&
-        remainingAfter <= op.max_wounds / 2;
+      const becameWounded = becomesWounded(op.max_wounds, op.damage, nextDamage);
 
       await db.query(
         `INSERT INTO public.action_logs (room_id, player_id, operative_id, round, kind, summary, payload)
@@ -1760,7 +1756,7 @@ async function handleApiRequest(
           op.player_id,
           op.id,
           room.round,
-          `${nextCustomName} usó Contraacción (1 LPA).`,
+          `${nextCustomName} usó Contraacción (una acción de 1 PA gratis).`,
         ],
       );
     }

@@ -25,6 +25,8 @@ import { PLOY_NEEDS, PLOY_OPTIONS } from "../../data/autoEffects";
 import { diceModeEntry } from "../../lib/diceMode";
 import { effectEntry, usedInRound, type EffectUse } from "../../lib/effectUses";
 import { armedTemplate } from "../../lib/armament";
+import { withGear } from "../../lib/gear";
+import { ployPrice, ployQuestions, type PloyPayer, type PloyPrice } from "../../lib/ployCost";
 import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import type { Loadout } from "../../lib/loadout";
@@ -175,12 +177,16 @@ export function useBoardState({
 
   const grenadesFor = (op: OperativeState): GrenadeState[] => grenadesOf({ ...snapshot, players, operatives }, op.id);
 
+  const loadoutOf = (playerId: string): Loadout | null => snapshot.loadouts?.revealed?.[playerId] ?? null;
+
   const templateOf = (op: OperativeState): OperativeTemplate => {
     const owner = playersById[op.playerId];
     const sheet = resolveTemplate(op, owner ? factionsById[owner.factionId] : undefined);
     const template = owner ? armedTemplate(sheet, owner.factionId, op, snapshot.armament?.[owner.id]) : sheet;
-    const armed = owner ? withGrenades(template, owner.factionId, grenadesFor(op)) : template;
-    return withSkillAtArms(armed, skillOf(op.playerId));
+    if (!owner) return withSkillAtArms(template, skillOf(op.playerId));
+    const used = usedInRound(snapshot.effectUses ?? [], owner.id, room.round);
+    const geared = withGear(template, loadoutOf(owner.id)?.equipment ?? [], used);
+    return withSkillAtArms(withGrenades(geared, owner.factionId, grenadesFor(op)), skillOf(op.playerId));
   };
 
   const enemiesOf = (playerId: string): OperativeState[] => {
@@ -351,8 +357,9 @@ export function useBoardState({
         const { ploys } = factionsById[playersById[use.playerId]?.factionId ?? ""] ?? {};
         const ploy = ploys?.find((item) => item.id === use.ploy);
         if (ploy && current) {
-          adjustCp(-ploy.cpCost);
-          const entry = ployEntry(current.id, room.round, current.displayName, ploy, { operativeId: use.operativeId });
+          const { operativeId, cost, free } = use;
+          adjustCp(-cost);
+          const entry = ployEntry(current.id, room.round, current.displayName, ploy, { operativeId, cost, free });
           next = await backend.logAction(room.code, entry);
         } else {
           const owner = playersById[use.playerId]?.displayName ?? "";
@@ -406,20 +413,37 @@ export function useBoardState({
   const effectUses: readonly EffectUse[] = snapshot.effectUses ?? [];
   const usedPloys = usedInRound(effectUses, currentPlayerId, room.round);
 
-  const canUsePloy = (ploy: FactionPloy): boolean => {
+  const payer: PloyPayer = {
+    factionId: current?.factionId ?? "",
+    loadout: loadoutOf(currentPlayerId),
+    team: opsByPlayer[currentPlayerId] ?? [],
+    uses: effectUses.filter((use) => use.playerId === currentPlayerId),
+    round: room.round,
+  };
+  const ployPriceOf = (ploy: FactionPloy, choice?: string): PloyPrice => ployPrice(ploy, payer, { choice });
+  const ployQuestionsOf = (ploy: FactionPloy) => ployQuestions(ploy, payer);
+
+  const isPloyOpen = (ploy: FactionPloy): boolean => {
     const needed = PLOY_NEEDS[ploy.id];
-    return (current?.commandPoints ?? 0) >= ploy.cpCost && !usedPloys.has(ploy.id) && (!needed || usedPloys.has(needed));
+    return !usedPloys.has(ploy.id) && (!needed || usedPloys.has(needed));
+  };
+
+  /** Le llegan los PM con alguna de sus opciones. */
+  const canUsePloy = (ploy: FactionPloy): boolean => {
+    const prices = [undefined, ...(PLOY_OPTIONS[ploy.id] ?? []).map(({ id }) => id)].map((choice) => ployPriceOf(ploy, choice).cost);
+    return isPloyOpen(ploy) && (current?.commandPoints ?? 0) >= Math.min(...prices);
   };
 
   // Un segundo toque antes de que llegue el registro no debe cobrar el ardid otra vez.
   const inPloy = useRef(false);
-  const usePloy = async (ploy: FactionPloy, choiceId?: string) => {
-    if (!current || !canUsePloy(ploy) || inPloy.current) return;
+  const usePloy = async (ploy: FactionPloy, choiceId?: string, waived?: PloyPrice["free"]) => {
+    const { cost, free } = waived ? { cost: 0, free: waived } : ployPriceOf(ploy, choiceId);
+    if (!current || !isPloyOpen(ploy) || current.commandPoints < cost || inPloy.current) return;
     inPloy.current = true;
     const choice = PLOY_OPTIONS[ploy.id]?.find((option) => option.id === choiceId);
-    adjustCp(-ploy.cpCost);
+    adjustCp(-cost);
     const done = await run(() =>
-      backend.logAction(room.code, ployEntry(current.id, room.round, current.displayName, ploy, { choice })),
+      backend.logAction(room.code, ployEntry(current.id, room.round, current.displayName, ploy, { choice, cost, free })),
     );
     inPloy.current = false;
     if (done && ploy.kind === "strategy" && room.phase === "strategy" && isMyTurn && nextPlayer) {
@@ -464,10 +488,13 @@ export function useBoardState({
 
   return {
     ...derived,
-    loadoutOf: (playerId: string): Loadout | null => snapshot.loadouts?.revealed?.[playerId] ?? null,
+    loadoutOf,
     initiativePending,
     deploying,
     usedPloys,
+    ployPriceOf,
+    ployQuestionsOf,
+    isPloyOpen,
     canUsePloy,
     usePloy,
     effectUsesOf: (playerId: string) => effectUses.filter((use) => use.playerId === playerId),

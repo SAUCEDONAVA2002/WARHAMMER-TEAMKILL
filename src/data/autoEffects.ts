@@ -32,6 +32,14 @@ export const PLOY_OPTIONS: Readonly<Record<string, readonly EffectOption[]>> = {
     { id: "conceal", label: "Oculto" },
     { id: "engage", label: "En guardia" },
   ],
+  "inquisitorial-agents-fire-5": [
+    { id: "firefight", label: "Cancela uno de tiroteo" },
+    { id: "strategy", label: "Cancela uno de estrategia" },
+  ],
+  "nemesis-claw-fire-5": [
+    { id: "held", label: "El D6 supera su LPA" },
+    { id: "failed", label: "No lo supera" },
+  ],
 };
 
 /** Ardides que solo tienen sentido si antes se usó otro en el mismo punto de inflexión. */

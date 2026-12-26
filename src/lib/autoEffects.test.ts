@@ -513,8 +513,12 @@ const CASES: Record<string, Case | Case[]> = {
   // Después de tirar, con los dados 2, 2, 1, 3, 4 y 5.
   "ue-ammo-cache": "repite 1",
   "angels-of-death-strat-2": "2>éxito, 2 descartado",
-  "angels-of-death-fire-7": ["3>crítico, 1 PM", ["no se ofrece", { commandPoints: 0 }]],
-  "angels-of-death-fire-8": "+Choque, primer golpe +1, 1 PM",
+  "angels-of-death-fire-7": [
+    ["3>crítico, 1 PM", { as: "aod-grenadier" }],
+    ["no se ofrece", { as: "aod-grenadier", commandPoints: 0 }],
+    ["3>crítico", { as: "aod-captain", commandPoints: 0 }],
+  ],
+  "angels-of-death-fire-8": [["+Choque, primer golpe +1, 1 PM", { as: "aod-grenadier" }]],
   "aod-purity-seals": ["2>éxito, 2 descartado", ["no se ofrece", { uses: ["aod-purity-seals"] }]],
   "aod-iron-halo": "1 dado normal ignorado",
   "battleclade-strat-1": "repite 1",
@@ -539,12 +543,12 @@ const CASES: Record<string, Case | Case[]> = {
   "cult-unholy-talisman": "5>crítico",
   "cult-vile-blessing": "1 dado normal ignorado",
   "dw-strat-larga-vigilia": "repite 1",
-  "dw-fire-transhumana": "3>crítico, 1 PM",
+  "dw-fire-transhumana": [["2>crítico, 1 PM", { as: "egida" }], ["2>crítico", { as: "egida", mates: [{ templateId: "sargento-vigia" }] }]],
   "dw-fire-xenos": [
-    ["+Implacable, 1 PM", { against: "kommandos" }],
-    ["+Incesante, 1 PM", { against: "plague-marines" }],
+    ["+Implacable, 1 PM", { as: "egida", against: "kommandos" }],
+    ["+Incesante, 1 PM", { as: "egida", against: "plague-marines" }],
     "no se ofrece",
-    ["+Implacable", { against: "kommandos", commandPoints: 0, uses: ["dw-fire-xenos"] }],
+    ["+Implacable", { as: "egida", against: "kommandos", commandPoints: 0, uses: ["dw-fire-xenos"] }],
   ],
   "exodite-dragon-masters-fire-8": [["repite los que quieras, 1 PM", { foe: { damage: 9 } }], "no se ofrece"],
   "edm-clan-talismans": "2>éxito, 2 descartado",
@@ -585,7 +589,7 @@ const CASES: Record<string, Case | Case[]> = {
   "sc-target": "repite 1",
   "sp-weapon-assist": "repite 1",
   "tempestus-aquilons-strat-3": "repite 1",
-  "tempestus-aquilons-fire-5": "repite los que quieras, 1 PM",
+  "tempestus-aquilons-fire-5": [["repite los que quieras, 1 PM", { as: "precursor" }], ["repite los que quieras", { as: "tempestor" }]],
   "vs-communion": "repite 1",
   "wolf-scouts-strat-1": "repite 1",
   "wolf-scouts-fire-6": "repite los que quieras, 1 PM",
@@ -698,7 +702,7 @@ describe("cuándo se ofrece una regla", () => {
 describe("usos y PM", () => {
   const run = (id: string, change: Partial<SideScene> = {}, scene: Partial<CombatScene> = {}) => {
     const item = effect(id);
-    const start = sceneFor(item);
+    const start = sceneFor(item, id === "dw-fire-auspex" ? { as: "egida" } : {});
     const full = { ...start, attacker: { ...start.attacker, ...change }, picks: { [keyOf(item)]: true }, ...scene };
     const resolved = resolveEffects(full);
     return { resolved, choice: resolved.choices.find((entry) => entry.key === keyOf(item)), op: full.attacker.op };
@@ -715,6 +719,25 @@ describe("usos y PM", () => {
   test("sin PM, o si quien lanza no es su dueño, no se ofrece", () => {
     assert.equal(run("dw-fire-auspex", { commandPoints: 0 }).choice, undefined);
     assert.equal(run("dw-fire-auspex", { canPay: false }).choice, undefined);
+  });
+
+  test("gratis por su Sargento: 0 PM, apunta la regla y sigue siendo cosa de su dueño", () => {
+    const { op } = run("dw-fire-auspex");
+    const team = [op, { ...op, id: "sargento", templateId: "sargento-vigia" }];
+    const { resolved, choice } = run("dw-fire-auspex", { team, commandPoints: 0 });
+    assert.equal(choice?.cost, 0);
+    assert.deepEqual(resolved.uses.map(({ cost, free }) => [cost, free?.id]), [[0, "dw-sergeant-firefight"]]);
+    assert.equal(run("dw-fire-auspex", { team, canPay: false }).choice, undefined);
+  });
+
+  test("el arma compartida del equipo gasta su uso, una vez aunque alcance a más blancos", () => {
+    const start = sceneFor(effect("sp-tvid-feed-triangulation"));
+    const { weapon } = start.attacker;
+    assert.ok(weapon);
+    const scene = { ...start, attacker: { ...start.attacker, weapon: { ...weapon, sharedGear: "sp-sniper-overwatch" } } };
+    const spent = (change: Partial<CombatScene> = {}) => resolveEffects({ ...scene, ...change }).uses.map(({ id }) => id);
+    assert.deepEqual(spent(), ["sp-sniper-overwatch"]);
+    assert.deepEqual(spent({ spread: { primaryId: "a", doneIds: ["a", "b"] } }), []);
   });
 
   test("si el ardid se pagó en la hoja de ardides, se ofrece apagado y no se cobra otra vez", () => {

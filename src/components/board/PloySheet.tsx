@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PLOY_NEEDS, PLOY_OPTIONS } from "../../data/autoEffects";
+import type { PloyPrice } from "../../lib/ployCost";
 import type { FactionPloy } from "../../types/game";
 import { hasSkillAtArms, SKILLS_AT_ARMS } from "../../lib/skillAtArms";
 import { BottomSheet, HudButton, HudChip } from "../hud";
@@ -21,16 +22,19 @@ export function PloyList({
   readOnly?: boolean;
   onUsed?: () => void;
 }) {
-  const [choosing, setChoosing] = useState<string | null>(null);
+  const [choosing, setChoosing] = useState<{ ploy: string; free: PloyPrice["free"] } | null>(null);
   const groups = [...GROUPS].sort((a) => (a.kind === board.room.phase ? -1 : 1));
 
-  const spend = (ploy: FactionPloy, choice?: string) => {
+  const canPick = board.canEdit && !readOnly;
+  const costOf = (ploy: FactionPloy) => (readOnly ? ploy.cpCost : board.ployPriceOf(ploy).cost);
+
+  const spend = (ploy: FactionPloy, choice?: string, free?: PloyPrice["free"]) => {
     if (PLOY_OPTIONS[ploy.id] && !choice) {
-      setChoosing(choosing === ploy.id ? null : ploy.id);
+      setChoosing(choosing?.ploy === ploy.id && choosing.free?.id === free?.id ? null : { ploy: ploy.id, free });
       return;
     }
     setChoosing(null);
-    void board.usePloy(ploy, choice);
+    void board.usePloy(ploy, choice, free);
     onUsed?.();
   };
 
@@ -47,27 +51,48 @@ export function PloyList({
                 <li key={ploy.id} className="py-3">
                   <div className="flex items-center justify-between gap-3">
                     <h4 className="min-w-0 text-xl font-bold uppercase leading-tight">{ploy.name}</h4>
-                    {board.canEdit && !readOnly ? (
+                    {canPick ? (
                       <HudButton
                         disabled={!board.canUsePloy(ploy)}
                         onClick={() => spend(ploy)}
-                        aria-label={`Usar ${ploy.name} por ${ploy.cpCost} PM`}
+                        aria-label={`Usar ${ploy.name} por ${costOf(ploy)} PM`}
                         className="shrink-0 whitespace-nowrap"
                       >
-                        {board.usedPloys.has(ploy.id) ? "Ya usado" : `Usar, ${ploy.cpCost} PM`}
+                        {board.usedPloys.has(ploy.id) ? "Ya usado" : `Usar, ${costOf(ploy)} PM`}
                       </HudButton>
                     ) : (
-                      <span className="shrink-0 text-sm font-bold text-[var(--dim)]">{ploy.cpCost} PM</span>
+                      <span className="shrink-0 text-sm font-bold text-[var(--dim)]">{costOf(ploy)} PM</span>
                     )}
                   </div>
                   <p className="mt-1 text-[15px] leading-snug text-[var(--dim)]">{ploy.description}</p>
-                  {choosing === ploy.id ? (
-                    <div role="group" aria-label={`Qué eliges con ${ploy.name}`} className="mt-2 flex flex-wrap gap-1.5">
-                      {PLOY_OPTIONS[ploy.id]?.map(({ id, label }) => (
-                        <HudChip key={id} selected={false} onClick={() => spend(ploy, id)}>
-                          {label}
+                  {canPick && board.isPloyOpen(ploy)
+                    ? board.ployQuestionsOf(ploy).map(({ waiver, ask }) => (
+                        <HudChip
+                          key={waiver.id}
+                          selected={choosing?.ploy === ploy.id && choosing.free?.id === waiver.id}
+                          onClick={() => spend(ploy, undefined, waiver)}
+                          className="mt-2 whitespace-normal! py-2 text-left leading-snug"
+                        >
+                          {ask}: 0 PM ({waiver.name})
                         </HudChip>
-                      ))}
+                      ))
+                    : null}
+                  {choosing?.ploy === ploy.id ? (
+                    <div role="group" aria-label={`Qué eliges con ${ploy.name}`} className="mt-2 flex flex-wrap gap-1.5">
+                      {PLOY_OPTIONS[ploy.id]?.map(({ id, label }) => {
+                        const price = choosing.free ? 0 : board.ployPriceOf(ploy, id).cost;
+                        return (
+                          <HudChip
+                            key={id}
+                            selected={false}
+                            disabled={price > (board.current?.commandPoints ?? 0)}
+                            onClick={() => spend(ploy, id, choosing.free)}
+                            className="disabled:opacity-45"
+                          >
+                            {price === costOf(ploy) ? label : `${label} (${price} PM)`}
+                          </HudChip>
+                        );
+                      })}
                     </div>
                   ) : null}
                   <PloyNote board={board} ploy={ploy} ploys={ploys} />
@@ -81,18 +106,21 @@ export function PloyList({
   );
 }
 
-/** Lo elegido con ese ardid en este punto de inflexión, o por qué no se puede usar todavía. */
+/** Lo elegido con ese ardid en este punto de inflexión, por qué no se puede usar todavía o por qué sale gratis. */
 function PloyNote({ board, ploy, ploys }: { board: BoardState; ploy: FactionPloy; ploys: readonly FactionPloy[] }) {
   const needed = ploys.find(({ id }) => id === PLOY_NEEDS[ploy.id]);
   const use = board.current
     ? board.effectUsesOf(board.current.id).filter(({ id, round }) => id === ploy.id && round === board.room.round).at(-1)
     : undefined;
+  const { free } = board.ployPriceOf(ploy);
   const chosen = PLOY_OPTIONS[ploy.id]?.find(({ id }) => id === use?.choice);
   const text = chosen
     ? `Elegido: ${chosen.label}`
     : needed && !board.usedPloys.has(needed.id)
       ? `Antes tienes que usar ${needed.name} en este punto de inflexión.`
-      : null;
+      : free && !board.usedPloys.has(ploy.id)
+        ? `Gratis por ${free.name}.`
+        : null;
   return text ? <p className="mt-1 text-[15px] font-bold leading-snug text-[var(--accent-text)]">{text}</p> : null;
 }
 

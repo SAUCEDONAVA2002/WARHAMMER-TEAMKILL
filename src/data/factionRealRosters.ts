@@ -12563,10 +12563,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "En el Nombre de los Dioses",
-            "description": "Al activar este agente tras incapacitar a un enemigo o controlar un objetivo, genera un punto de mando adicional una vez por batalla."
-          }
+          { "name": "En los ojos de los dioses", "description": "Una vez por activación, si incapacita a un enemigo, suma 1 a su LPA hasta el final de esa activación." }
         ],
         "keywords": [
           "Legionarios",
@@ -12641,10 +12638,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Favor Oscuro",
-            "description": "Al combatir cuerpo a cuerpo, recupera hasta 2 heridas cuando inflige daño crítico con su hoja demoniaca."
-          }
+          { "name": "Aura demoníaca", "description": "Cuando un enemigo en su alcance de control quiera Retroceder, puedes tirar 1D6: con 3+ no puede hacerlo en esa activación o contraacción (recupera el PA)." },
+          { "name": "Devorar almas", "description": "Tras combatir o contraatacar, si sigue en pie e incapacitó a un enemigo en esa secuencia, recupera hasta 1D3+1 heridas." }
         ],
         "keywords": [
           "Legionarios",
@@ -12721,10 +12716,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Hechiceria Disforme",
-            "description": "Puede lanzar ritos psíquicos para potenciar aliados con proteccion disforme o calcinar grupos enemigos a media distancia."
-          }
+          { "name": "Sifón de vida", "description": "Al elegir un arma con esta regla, una vez por punto de inflexión, elige un Legionario amigo visible a 6\" o menos: por cada dado que inflija daño recupera 1 herida, o 1D3 si es un éxito crítico." }
         ],
         "keywords": [
           "Legionarios",
@@ -12770,10 +12762,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Desatar al Demonio",
-            "description": "Puede desatar al demonio interior para ganar ataque implacable y mitigacion de heridas hasta el final de la batalla."
-          }
+          { "name": "Desatar al demonio", "description": "Una vez por batalla, al activarse. Hasta el final de la batalla: no puede Recoger marcadores ni hacer acciones de misión, salvo Brecha y accionar escotillas (si lleva uno, lo coloca por 0 PA); el daño normal o crítico de 4 o más le inflige 1 menos, sin acumularse con la Marca de Nurgle; y su garra demoníaca gana Incesante y Letal 5+." }
         ],
         "keywords": [
           "Legionarios",
@@ -12819,10 +12808,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Trofeo Horrible",
-            "description": "Si vence en combate cuerpo a cuerpo o coloca un marcador macabro, reduce el limite de acciones de los enemigos cercanos."
-          }
+          { "name": "Reflejos crueles", "description": "Al contraatacar, resuelve su dado primero." },
+          { "name": "Desmembramiento horripilante", "description": "Al incapacitar a un enemigo combatiendo o contraatacando, elige otro enemigo visible a 3\" o menos de él o del caído: resta 1 a su LPA hasta el final de su próxima activación." },
+          { "name": "Marca macabra", "description": "2 PA, una vez por batalla: coloca tu marcador en su alcance de control. Los enemigos a 3\" o menos de él gastan 1 PA más para Recoger marcador y hacer acciones de misión y, al determinar el control, su LPA total cuenta como 1 menos. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Legionarios",
@@ -12868,10 +12856,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Frenesi Sanguinario",
-            "description": "Sus impactos críticos con el hacha sierra a dos manos desmoralizan a los enemigos cercanos y los obligan a retroceder."
-          }
+          { "name": "Embestida devastadora", "description": "Al combatir o contraatacar, los enemigos no pueden apoyar. Al final de cada activación o contraacción enemiga, puede Cargar gratis hasta 2\" (cambiando a En guardia si hace falta) para terminar en el alcance de control de un enemigo que esté a 2\" o menos." }
         ],
         "keywords": [
           "Legionarios",
@@ -12968,12 +12953,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Arsenal de Asalto",
-            "description": "Equipa armamento especial de asalto para limpiar cobertura enemiga o perforar blindajes pesados."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Legionarios",
           "Caos",
@@ -13036,10 +13016,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Veterano de la Larga Guerra",
-            "description": "Aumenta su control de objetivos y repite un dado de ataque al disparar o combatir cerca de un marcador de misión."
-          }
+          { "name": "Pacto infernal", "description": "Una vez por batalla, al activarse un Guerrero Legionario amigo, puedes cambiar su Marca del Caos." }
         ],
         "keywords": [
           "Legionarios",
@@ -14574,10 +14551,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Guía de la Fe",
-            "description": "Genera puntos de Fe adicionales y ordena a las novicias cercanas avanzar o combatir con fervor renovado."
-          }
+          { "name": "Ejemplo inspirador", "description": "Al incapacitar a un enemigo ganas 1 punto de Fe, o 2 si tenía 12 heridas o más. Sin efecto al usar el ardid Martirio glorioso." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14641,10 +14615,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Fervor Militante",
-            "description": "Gasta puntos de Fe para mejorar tiradas de ataque o salvación al disputar objetivos sagrados."
-          }
+          { "name": "Fe militante", "description": "Si usas un Acto de Fe al disparar, combatir o contraatacar y un enemigo cae en esa secuencia, recuperas los puntos de Fe gastados (con el Icono de Fe, solo los de uno de los actos)." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14690,10 +14661,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Oratoria Sagrada",
-            "description": "Recita himnos sagrados para generar puntos de Fe extra y otorgar más acciones a una hermana cercana."
-          }
+          { "name": "Retórica enardecedora", "description": "Apoyo. Otra Novicia visible a 6\" o menos de ella, o a 6\" o menos de tu marcador de Altavoz, suma 1 a su LPA (máximo 3) hasta el final de su próxima activación. No en alcance de control enemigo." },
+          { "name": "Altavoz automático", "description": "0 PA. Coloca tu marcador a 8\" o menos en horizontal, o muévelo hasta 8\". Los enemigos a 3\" o menos de él no pueden repetir sus dados de ataque. Se retira si la Dialoga sale de la zona de combate. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14740,10 +14709,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Parada Maestra",
-            "description": "Bloquea golpes enemigos con precisión letal y contraataca inmediatamente en combate cuerpo a cuerpo."
-          }
+          { "name": "Contraataque", "description": "Al bloquear con un éxito crítico, también puede infligir al enemigo el daño crítico del arma." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14790,10 +14756,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Cuidados de Campo",
-            "description": "Restaura heridas de las novicias aliadas cercanas y puede evitar la primera incapacitación cercana por ronda."
-          }
+          { "name": "¡Médico!", "description": "La primera vez en cada punto de inflexión que otra Novicia visible a 3\" o menos fuera a caer, queda con 1 herida y no puede caer en el resto de la acción; después puede Correr gratis terminando en el alcance de control de la Hospitalaria. Ambas restan 1 LPA hasta el final de su próxima activación y, si fue en la activación de la herida, esta termina. No si alguna está en alcance de control enemigo, si la Hospitalaria cae o si también es blanco de ese disparo." },
+          { "name": "Herramientas de cirujano", "description": "Una Novicia en su alcance de control que no recibió ¡Médico! en este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14840,10 +14804,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Voto de Redencion",
-            "description": "Su fanatismo le permite ignorar heridas graves y cargar contra él enemigo con su eviscerador sierra."
-          }
+          { "name": "Ira fanática", "description": "Al combatir con el eviscerador, este tiene Incesante." },
+          { "name": "Absolución mediante la destrucción", "description": "Tras Combatir, si sigue en pie, puede Combatir gratis otra vez (máximo dos seguidos). Con Azotada al frenesí se aplica a cada uno de esos combates." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14889,10 +14851,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Llama Purificadora",
-            "description": "Purifica posiciones fortificadas con promethium sagrado que ignora la cobertura enemiga."
-          }
+          { "name": "Purgar con llamas", "description": "Una vez por punto de inflexión puedes usar el ardid Infierno (Inferno) por 0 PM si la Novicia indicada es ella." }
         ],
         "keywords": [
           "Noviciadas",
@@ -14942,10 +14901,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vara Anuladora",
-            "description": "Sus virotes bendecidos y su vara anuladora castigan severamente a hechiceros y líderes enemigos."
-          }
+          { "name": "Vara anuladora", "description": "Las armas a distancia psíquicas no le dañan y las acciones psíquicas no pueden elegirla ni alcanzarla. Los agentes a 6\" o menos no usan acciones, reglas ni armas a distancia psíquicas, y sus armas de combate psíquicas pierden sus reglas y no superan 3/4 de daño." }
         ],
         "keywords": [
           "Noviciadas",
@@ -15034,10 +14990,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Arte de la Guerra",
-            "description": "Coordina el fuego marcado del comando y concede un punto de acción adicional a un rastreador cercano."
-          }
+          { "name": "Arte de la guerra", "description": "Gambito estratégico, si está en la zona de combate: hasta el final del punto de inflexión elige Mont'ka (los Pathfinder amigos suman 1\" de Movimiento) o Kauyon (los que tengan orden Oculto pueden usar Marcador láser gratis en su activación). Cada opción, una vez por batalla." },
+          { "name": "Marcador láser", "description": "Elige un enemigo visible: gana una de tus fichas de Marcador láser (máximo 5). No en alcance de control enemigo; si en la misma activación dispara, solo puede marcar a ese blanco." }
         ],
         "keywords": [
           "Rastreadores",
@@ -15079,10 +15033,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Señal de Mando",
-            "description": "Transmite ordenes a larga distancia para otorgar más acciones a rastreadores aliados y coordinar designadores láser."
-          }
+          { "name": "Marcador láser", "description": "Elige un enemigo visible: gana una de tus fichas de Marcador láser (máximo 5). No en alcance de control enemigo; si en la misma activación dispara, solo puede marcar a ese blanco." },
+          { "name": "Señal", "description": "Apoyo. Otro Pathfinder visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Rastreadores",
@@ -15124,10 +15076,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Enlace de Drones",
-            "description": "Enlaza su consola táctica con los drones del comando para mejorar su puntería y permitir acciones de misión."
-          }
+          { "name": "Controlador de drones", "description": "Mientras está en la zona de combate, los drones Pathfinder amigos suman 2\" de Movimiento y el ardid Protocolos salvadores (Saviour Protocols) te cuesta 0 PM." },
+          { "name": "Marcador láser", "description": "Elige un enemigo visible: gana una de tus fichas de Marcador láser (máximo 5). No en alcance de control enemigo; si en la misma activación dispara, solo puede marcar a ese blanco." },
+          { "name": "Pilotaje remoto", "description": "Un dron Pathfinder amigo hace de inmediato una acción gratis, moviéndose 2\" como máximo, aunque su regla de Dron la restrinja. Puede repetirse en la misma activación, pero un dron no repite la misma acción gratis. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Rastreadores",
@@ -15186,10 +15137,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Óptica de Francotirador",
-            "description": "Emplea ópticas de precisión para abatir objetivos ocultos y mejorar la letalidad de su rifle acelerador."
-          }
+          { "name": "Amortiguador inercial", "description": "Puedes ignorar cualquier cambio al Impacto de su rifle de riel de precisión." }
         ],
         "keywords": [
           "Rastreadores",
@@ -15260,12 +15208,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Armamento Experimental",
-            "description": "Equipa rifles de iones sobrecargados o rifles aceleradores capaces de perforar las armaduras más pesadas."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Rastreadores",
           "Xenos",

@@ -409,3 +409,95 @@ Diferencias:
 | Chiko Lanzakohotez, habilidades | ¡Gran bum! | La ficha no tiene habilidades | 3 | corregido |
 
 Pendiente (etapa 14): faltan Garrapato Bomba, Chiko, Chiko Rajador y Chiko Tirador (págs. 1 y 3). Sin el Chiko la app solo llena 6,5 de las 10 plazas.
+
+## Legionaries (Legionarios)
+
+Fuente: `eng_28-10_kill_team_team_rules_legionaries-6yndlnh6ss-sj6tq9mwfg.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Campeón Aspirante | LEGIONARY ASPIRING CHAMPION | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 7 de 7 | - / - | 1 | corregido |
+| Elegido | LEGIONARY CHOSEN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 4 de 4 | - / - | 1 | corregido |
+| Acolito del Fuego Funesto | LEGIONARY BALEFIRE ACOLYTE | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | - / - | 1 | corregido |
+| Ungido | LEGIONARY ANOINTED | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 1 | corregido |
+| Desollador | LEGIONARY SHRIVETALON | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 2 / 2 | 3 | corregido |
+| Carnicero | LEGIONARY BUTCHER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | corregido |
+| Legionario Artillero | LEGIONARY GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 2 | corregido |
+| Guerrero Legionario | LEGIONARY WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | - / - | 3 | corregido |
+
+Composición y topes (pág. 14): Campeón Aspirante o Elegido y 5 de la lista; solo el Guerrero se repite (6 agentes): la app coincide, igual que las armas elegibles.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Campeón Aspirante, habilidades | En el Nombre de los Dioses (daba PM) | En los ojos de los dioses (+1 LPA) | 1 | corregido |
+| Elegido, habilidades | Favor Oscuro | Aura demoníaca; Devorar almas | 1 | corregido |
+| Acólito del Fuego Funesto, habilidades | Hechicería Disforme (ritos sin nombre) | Sifón de vida | 1 | corregido |
+| Ungido, habilidades | Desatar al Demonio (ataque implacable) | Desatar al demonio, con sus efectos de la ficha | 1 | corregido |
+| Desollador, habilidades | Trofeo Horrible | Reflejos crueles; Desmembramiento horripilante; Marca macabra (2 PA) | 3 | corregido |
+| Carnicero, habilidades | Frenesí Sanguinario | Embestida devastadora | 2 | corregido |
+| Artillero, habilidades | Arsenal de Asalto | La ficha no tiene habilidades | 2 | corregido |
+| Guerrero, habilidades | Veterano de la Larga Guerra | Pacto infernal | 3 | corregido |
+
+Pendiente (etapa 14): faltan Artillero Pesado y Portaicono (pág. 2).
+
+## Novitiates (Noviciadas)
+
+Fuente: `eng_28-10_kill_team_team_rules_novitiates-fbgjxsr6jr-n9u67y9fqg.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Novicia Superior | NOVITIATE SUPERIOR | 3 / 6" / 3+ / 9 | 3 / 6" / 3+ / 9 | 6 de 6 | - / - | 1 | corregido |
+| Novicia Militante | NOVITIATE MILITANT | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 4 de 4 | - / - | 3 | corregido |
+| Dialoga | NOVITIATE DIALOGUS | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | 1, 0 / 1, 0 | 1 | corregido |
+| Duelista | NOVITIATE DUELLIST | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | - / - | 2 | corregido |
+| Hospitalaria | NOVITIATE HOSPITALLER | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Penitente | NOVITIATE PENITENT | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | - / - | 3 | corregido |
+| Purgatus | NOVITIATE PURGATUS | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | - / - | 4 | corregido |
+| Condenadora | NOVITIATE CONDEMNOR | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | - / - | 1 | corregido |
+
+Composición y topes (pág. 13): Novicia Superior y 9 de la lista; solo se repiten Militante y Purgatus (máximo 2): los topes de la app coinciden.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Novicia Superior, habilidades | Guía de la Fe (daba órdenes) | Ejemplo inspirador | 1 | corregido |
+| Novicia Militante, habilidades | Fervor Militante | Fe militante | 3 | corregido |
+| Dialoga, habilidades | Oratoria Sagrada (puntos de Fe extra) | Retórica enardecedora (1 PA); Altavoz automático (0 PA) | 1 | corregido |
+| Duelista, habilidades | Parada Maestra | Contraataque (regla del arma) | 2 | corregido |
+| Hospitalaria, habilidades | Cuidados de Campo | ¡Médico!; Herramientas de cirujano (1 PA) | 2 | corregido |
+| Penitente, habilidades | Voto de Redención (ignoraba heridas) | Ira fanática; Absolución mediante la destrucción | 3 | corregido |
+| Purgatus, habilidades | Llama Purificadora (ignoraba cobertura) | Purgar con llamas | 4 | corregido |
+| Condenadora, habilidades | Vara Anuladora (castigaba líderes) | Vara anuladora, solo contra lo psíquico | 1 | corregido |
+
+Pendiente (etapa 14): faltan Exactora, Preceptora, Pronatus y Reliquiaria (págs. 2 a 4).
+
+## Pathfinders (Rastreadores)
+
+Fuente: `eng_02-12_kill_team_team_rules_pathfinders-ug3fvofagp-lttqfgjtmo.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Shas'ui Rastreador | SHAS’UI PATHFINDER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Especialista en Comunicaciones | COMMS SPECIALIST PATHFINDER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1, 1 / 1, 1 | 1 | corregido |
+| Controlador de Drones | DRONE CONTROLLER PATHFINDER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Tirador Selecto | MARKSMAN PATHFINDER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 2 | corregido |
+| Experto en Armas | WEAPONS EXPERT PATHFINDER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | - / - | 3 | corregido |
+
+Composición y topes (pág. 15): Shas'ui y 11 de la lista; se repiten Shas'la y Experto en Armas (máximo 2). Los topes de la app coinciden, pero con 5 fichas no se puede llenar el comando de 12.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Shas'ui, habilidades | Arte de la Guerra (+1 PA a un aliado) | Arte de la guerra (Mont'ka o Kauyon); Marcador láser (1 PA) | 1 | corregido |
+| Especialista en Comunicaciones, habilidades | Señal de Mando | Marcador láser (1 PA); Señal (1 PA) | 1 | corregido |
+| Controlador de Drones, habilidades | Enlace de Drones | Controlador de drones; Marcador láser (1 PA); Pilotaje remoto (1 PA) | 2 | corregido |
+| Tirador Selecto, habilidades | Óptica de Francotirador | Amortiguador inercial | 2 | corregido |
+| Experto en Armas, habilidades | Armamento Experimental | La ficha no tiene habilidades | 3 | corregido |
+| Tirador Selecto, acciones | Marcador láser (1 PA) | La ficha no lo tiene | 2 | corregido |
+| Experto en Armas, acciones | Marcador láser (1 PA) | La ficha no lo tiene | 3 | corregido |
+
+Pendiente (etapa 14): faltan 11 fichas, entre ellas el Shas'la y todos los drones (págs. 1 a 5).

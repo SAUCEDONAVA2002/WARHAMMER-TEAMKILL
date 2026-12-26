@@ -182,8 +182,6 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "pathfinders-shasui": [MARKERLIGHT],
     "pathfinders-comms-specialist": [MARKERLIGHT, act("Señal")],
     "pathfinders-drone-controller": [MARKERLIGHT, act("Pilotaje remoto", 1, { perActivation: undefined })],
-    "pathfinders-marksman": [MARKERLIGHT],
-    "pathfinders-weapons-expert": [MARKERLIGHT],
   },
   "phobos-strike-team": { "infiltrator-helix-adept": [act("Guantelete Helix")] },
   "plague-marines": {

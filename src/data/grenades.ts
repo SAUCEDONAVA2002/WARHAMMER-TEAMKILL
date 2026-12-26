@@ -90,6 +90,7 @@ export const GRENADIERS: Readonly<Record<string, Readonly<Record<string, Grenadi
       notice: "Bomba de viruela: si el enemigo saca 3+ en la prueba, además sufre daño igual a la mitad del dado, redondeando arriba.",
     },
   },
+  blooded: { "bl-brimstone-grenadier": EXPLOSIVE },
   "hearthkyn-salvagers": { "hearthkyn-grenadier": ALL_UNIVERSAL },
   "imperial-navy-breachers": { "breachers-grenadier": { free: ["frag", "krak", "stun"], betterHit: true } },
   "nobz-mob": {
@@ -107,6 +108,7 @@ export const GRENADIERS: Readonly<Record<string, Readonly<Record<string, Grenadi
 /** Ficha que, una vez por punto de inflexión cada una, lanza humo y aturdidora sin gastar usos. */
 export const ONCE_PER_ROUND_THROWERS: Readonly<Record<string, string>> = {
   kasrkin: "soldado-kasrkin",
+  kommandos: "kommandos-boy",
   "scout-squad": "warrior",
 };
 
@@ -119,6 +121,7 @@ export const GRENADE_BANS: Readonly<Record<string, Readonly<Record<string, "weap
   "farstalker-kinband": { hound: "all" },
   "gellerpox-infected": { "gellerpox-glitchling": "all" },
   "inquisitorial-agents": { "inquisitorial-agents-autosavant": "all", "inquisitorial-agents-mystic": "weapons" },
+  kommandos: { "kommandos-bomb-squig": "all" },
   "nobz-mob": { "nobz-mob-klaw-boss": "all" },
   ratlings: { battlemutt: "all" },
   sanctifiers: { cherub: "all" },

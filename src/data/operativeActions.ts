@@ -44,6 +44,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "bc-technomedic": [act("Reparación Expeditiva")],
   },
   blooded: {
+    "bl-commsman": [act("Señal"), act("Actuación sacrílega")],
     "bl-corpseman": [act("Estimulantes")],
     "bl-enforcer": [act("Hacer cumplir")],
   },
@@ -71,9 +72,14 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   },
   "corsair-voidscarred": {
     "corsair-soul-weaver": [act("Canal de almas"), act("Curación de almas")],
+    "corsair-starstorm-duellist": [act("Ráfaga de pistolas")],
     "corsair-way-seeker": [act("Pliegue disforme"), act("Escudo protector")],
   },
-  "death-korps": { "death-korps-medic": [act("Botiquín")] },
+  "death-korps": {
+    "death-korps-medic": [act("Botiquín")],
+    "death-korps-spotter": [act("Señalar")],
+    "death-korps-vox-operator": [act("Señal")],
+  },
   "elucidian-starstriders": {
     canid: [act("Recoger")],
     "death-cult-executioner": [act("Asesino entrenado")],
@@ -104,6 +110,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     deathknell: [act("Tañido del gong")],
     fluxbray: [act("Ráfaga de cuchillas", 2)],
     gnarlscar: [act("Ataque implacable")],
+    "herd-goad": [act("Azuzar la furia")],
     shaman: [act("Rejuvenecimiento apoplético"), act("Manto de oscuridad")],
     vandal: [act("Golpe barrido")],
   },

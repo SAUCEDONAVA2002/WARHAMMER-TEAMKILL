@@ -43,6 +43,8 @@ export interface OperativeTemplate {
   baseOval?: [long: number, wide: number];
   /** Otra peana según el arma que lleve la figura. */
   baseNote?: string;
+  /** Peana ovalada que sustituye a la redonda cuando se lleva una de estas armas. */
+  baseByWeapon?: { weapons: number[]; baseOval: [long: number, wide: number] };
   portraitUrl: string;
   model3dHint?: string;
   weapons: WeaponProfile[];

@@ -45,7 +45,11 @@ const RULES: Record<string, RosterRule> = {
     leaders: ["bl-chieftain"],
     max: { "bl-gunner": 3 },
     weight: { "bl-enforcer": 2, "bl-ogryn": 2 },
-    shared: [{ ids: ["bl-gunner", "bl-sharpshooter"], max: 3 }],
+    repeatable: ["bl-trooper"],
+    shared: [
+      { ids: ["bl-gunner", "bl-sharpshooter"], max: 3 },
+      { ids: ["bl-brimstone-grenadier", "bl-butcher", "bl-commsman", "bl-corpseman", "bl-flenser", "bl-gunner", "bl-sharpshooter", "bl-thug", "bl-trench-sweeper"], max: 9 },
+    ],
   },
   "brood-brothers": {
     leaders: ["bb-commander"],
@@ -83,7 +87,7 @@ const RULES: Record<string, RosterRule> = {
     max: { "chaos-cult-blessed-blade": 2, "chaos-cult-devotee": 9 },
     inPlayOnly: ["chaos-cult-mutant", "chaos-cult-torment"],
   },
-  "corsair-voidscarred": { leaders: ["corsair-felarch"] },
+  "corsair-voidscarred": { leaders: ["corsair-felarch"], repeatable: ["corsair-warrior"] },
   "death-korps": { leaders: ["death-korps-watchmaster"], repeatable: ["death-korps-trooper"], max: { "death-korps-gunner": 4 } },
   deathwatch: {
     leaders: ["sargento-vigia"],
@@ -93,7 +97,7 @@ const RULES: Record<string, RosterRule> = {
   "exaction-squad": { leaders: ["proctor-exactant"], repeatable: ["vigilant"], max: { gunner: 2, subductor: 4 } },
   "exodite-dragon-masters": { leaders: ["clanblade"], max: { drakolithe: 2 } },
   "farstalker-kinband": { leaders: ["kill-broker"], repeatable: ["warrior"], max: { hound: 2 } },
-  "fellgor-ravagers": { leaders: ["ironhorn"] },
+  "fellgor-ravagers": { leaders: ["ironhorn"], repeatable: ["warrior"] },
   "gellerpox-infected": {
     leaders: ["gellerpox-vulgrar"],
     max: { "gellerpox-glitchling": 4, "gellerpox-mutant": 3, "gellerpox-cursemite": 4, "gellerpox-sludge-grub": 4 },
@@ -134,7 +138,7 @@ const RULES: Record<string, RosterRule> = {
     shared: [{ ids: ["artillero-kasrkin", "francotirador-kasrkin"], max: 4 }],
     start: { "artillero-kasrkin": 3 },
   },
-  kommandos: { leaders: ["kommandos-boss-nob"], weight: { "kommandos-grot": 0.5 } },
+  kommandos: { leaders: ["kommandos-boss-nob"], repeatable: ["kommandos-boy"], weight: { "kommandos-grot": 0.5, "kommandos-bomb-squig": 0.5 } },
   "legion-of-the-damned": { leaders: ["legion-of-the-damned-sergeant"], repeatable: ["legion-of-the-damned-spectral-legionnaire"] },
   legionaries: { leaders: ["legionaries-aspiring-champion", "legionaries-chosen"], repeatable: ["legionaries-warrior"] },
   mandrakes: { leaders: ["mandrakes-nightfiend"], repeatable: ["mandrakes-warrior"] },

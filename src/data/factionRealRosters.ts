@@ -2173,6 +2173,246 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Médico de combate profano"
         ]
+      },
+      {
+        "id": "bl-brimstone-grenadier",
+        "name": "Granadero de Azufre",
+        "codename": "",
+        "role": "Demoledor traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-16.jpg",
+        "weapons": [
+          {
+            "id": "bl-brimstone-grenadier-w1",
+            "name": "Bomba diabólica",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Devastadora 2",
+              "Limitada 1",
+              "Pesada (solo Reposición)",
+              "Penetración 1",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "bl-brimstone-grenadier-w2",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-brimstone-grenadier-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Granadero",
+            "description": "Usa granadas frag y krak sin gastar los usos limitados del equipo, y mejora en 1 su Impacto."
+          },
+          {
+            "name": "Muerte explosiva",
+            "description": "Al quedar incapacitado, antes de retirarlo: tira 2D6 (1D6 si tiene un enemigo en su zona de control). Con algún 4+, cada agente visible a 2\" o menos sufre D3+2 de daño; si no había usado la bomba diabólica, D6+2."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Demoledor traidor"
+        ]
+      },
+      {
+        "id": "bl-commsman",
+        "name": "Operador de Comunicaciones",
+        "codename": "",
+        "role": "Operador de vox traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-17.jpg",
+        "weapons": [
+          {
+            "id": "bl-commsman-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-commsman-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal",
+            "description": "APOYO. 1 PA: otro Sangriento (no Ogrete) visible y a 6\" o menos suma 1 a su LPA hasta el final de su siguiente activación. No en control de enemigos."
+          },
+          {
+            "name": "Actuación sacrílega",
+            "description": "1 PA: ganas una ficha de Sangriento. Solo si ya tiene una tuya y no está en control de enemigos."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Operador de vox traidor"
+        ]
+      },
+      {
+        "id": "bl-flenser",
+        "name": "Desollador",
+        "codename": "",
+        "role": "Asesino cuerpo a cuerpo traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-18.jpg",
+        "weapons": [
+          {
+            "id": "bl-flenser-w1",
+            "name": "Cuchillas de desollar",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Acecho*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Acecho",
+            "description": "Al combatir o replicar, si tiene terreno Ligero o Pesado en su zona de control, las cuchillas tienen Letal 5+."
+          },
+          {
+            "name": "Desdichado",
+            "description": "Puede Cargar con orden Oculto. Si queda incapacitado durante un Combatir, golpea con uno de sus éxitos sin resolver antes de retirarlo."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Asesino cuerpo a cuerpo traidor"
+        ]
+      },
+      {
+        "id": "bl-thug",
+        "name": "Matón",
+        "codename": "",
+        "role": "Matón traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-19.jpg",
+        "weapons": [
+          {
+            "id": "bl-thug-w1",
+            "name": "Garrote pesado",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Duro",
+            "description": "Al combatir, replicar o ser disparado, el daño normal de 3 o más le inflige 1 menos. No se acumula con el estimulante Fortificado."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Matón traidor"
+        ]
+      },
+      {
+        "id": "bl-trooper",
+        "name": "Soldado Traidor",
+        "codename": "",
+        "role": "Soldado traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-20.jpg",
+        "weapons": [
+          {
+            "id": "bl-trooper-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-trooper-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación en grupo",
+            "description": "Al agotarse, activa a continuación otro Soldado Traidor listo antes que el rival (como mucho dos seguidos)."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Soldado traidor"
+        ]
       }
     ]
   },
@@ -4442,6 +4682,228 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Psíquico navegante del vacío"
         ]
+      },
+      {
+        "id": "corsair-heavy-gunner",
+        "name": "Artillero Pesado Corsario",
+        "codename": "",
+        "role": "Artillero pesado corsario",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-15.jpg",
+        "weapons": [
+          {
+            "id": "corsair-heavy-gunner-w1",
+            "name": "Cañón shuriken (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w2",
+            "name": "Cañón shuriken (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Desgarradora",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w3",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w4",
+            "name": "Cañón espectral",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 4",
+              "Pesada (solo Carrera)",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w5",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [],
+        "keywords": [
+          "Corsarios Marcados por el Vacío",
+          "Aeldari",
+          "Artillero pesado corsario"
+        ]
+      },
+      {
+        "id": "corsair-starstorm-duellist",
+        "name": "Duelista Tormenta Estelar",
+        "codename": "",
+        "role": "Pistolero corsario",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-16.jpg",
+        "weapons": [
+          {
+            "id": "corsair-starstorm-duellist-w1",
+            "name": "Pistola de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Devastadora 3",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "corsair-starstorm-duellist-w2",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-starstorm-duellist-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Gatillo fácil",
+            "description": "Puede Disparar estando en control de enemigos; entonces solo elige como blanco a un enemigo en su zona de control, aunque haya amigos en la de él."
+          },
+          {
+            "name": "Ráfaga de pistolas",
+            "description": "1 PA: dos acciones de Disparar gratis, una con la pistola de fusión y otra con la shuriken, en cualquier orden. No con orden Oculto ni en una activación en la que haya Disparado (ni al revés)."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcados por el Vacío",
+          "Aeldari",
+          "Pistolero corsario"
+        ]
+      },
+      {
+        "id": "corsair-warrior",
+        "name": "Guerrero Corsario",
+        "codename": "",
+        "role": "Guerrero corsario",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-17.jpg",
+        "weapons": [
+          {
+            "id": "corsair-warrior-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-warrior-w2",
+            "name": "Rifle shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-warrior-w3",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "corsair-warrior-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saqueadores al acecho",
+            "description": "Los ardides de tiroteo Vuelo caprichoso y Dedos ligeros cuestan 0 PM si el agente elegido es un Guerrero."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcados por el Vacío",
+          "Aeldari",
+          "Guerrero corsario"
+        ]
       }
     ]
   },
@@ -5088,6 +5550,212 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Korps de la Muerte de Krieg",
           "Imperium",
           "Infantería de línea disciplinada de Krieg"
+        ]
+      },
+      {
+        "id": "death-korps-spotter",
+        "name": "Observador",
+        "codename": "",
+        "role": "Observador de artillería",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-19.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-spotter-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-spotter-w2",
+            "name": "Barrera de mortero",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada (solo Carrera)",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "death-korps-spotter-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señalar",
+            "description": "1 PA, Apoyo: elige un enemigo visible. Hasta el final del punto de inflexión, cuando un Death Korps a 3\" o menos de este agente le dispare, sus armas a distancia tienen Buscar (Ligero) y ese enemigo no puede quedar oscurecido. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Observador de artillería"
+        ]
+      },
+      {
+        "id": "death-korps-veteran",
+        "name": "Veterano",
+        "codename": "",
+        "role": "Guardia veterano",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-20.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-veteran-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-veteran-w2",
+            "name": "Brazo biónico",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Guardia veterano",
+            "description": "Al activarse puede recibir una Orden de la Guardia."
+          },
+          {
+            "name": "Biónica",
+            "description": "El daño Normal de 3 o más le inflige 1 menos."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Guardia veterano"
+        ]
+      },
+      {
+        "id": "death-korps-vox-operator",
+        "name": "Operador de Vox",
+        "codename": "",
+        "role": "Operador de comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-21.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-vox-operator-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-vox-operator-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Retransmitir órdenes",
+            "description": "Una vez por punto de inflexión, al recibir una Orden de la Guardia fuera de zona de control enemiga, puede retransmitirla: la reciben todos los Death Korps de la zona y este agente resta 1 a su LPA hasta el final de su próxima activación."
+          },
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro Death Korps visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Operador de comunicaciones"
+        ]
+      },
+      {
+        "id": "death-korps-zealot",
+        "name": "Fanático",
+        "codename": "",
+        "role": "Predicador del Emperador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-22.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-zealot-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-zealot-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "El Emperador protege",
+            "description": "Cuando le disparan puede repetir cualquiera de sus dados de defensa."
+          },
+          {
+            "name": "Cartilla inspiradora",
+            "description": "Apoyo: las armas de los Death Korps a 3\" o menos de este agente tienen Severo."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Predicador del Emperador"
         ]
       }
     ]
@@ -7399,6 +8067,179 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Devastadores Fellgor",
           "Caos",
           "Aplastador de choque armado con maza pesada a dos manos"
+        ]
+      },
+      {
+        "id": "herd-goad",
+        "name": "Arreador",
+        "codename": "",
+        "role": "Azuzador de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-12.jpg",
+        "weapons": [
+          {
+            "id": "herd-goad-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "herd-goad-w2",
+            "name": "Látigo de espino (distancia)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Letal 4+",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "herd-goad-w3",
+            "name": "Látigo de espino (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Letal 4+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Control del látigo",
+            "description": "Un enemigo visible a 3\" o menos, si este agente no está en zona de control de otros enemigos, resta 1 al Atq de sus armas cuerpo a cuerpo (mínimo 1) y paga 1 PA más por Retirarse."
+          },
+          {
+            "name": "Azuzar la furia",
+            "description": "1 PA: otro Fellgor (no Chamán ni Cuernohierro) visible a 3\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Azuzador de la manada"
+        ]
+      },
+      {
+        "id": "mangler",
+        "name": "Destrozador",
+        "codename": "",
+        "role": "Bersérker de garras",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-13.jpg",
+        "weapons": [
+          {
+            "id": "mangler-w1",
+            "name": "Garras crueles",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Incesante",
+              "Cazador táctil*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cazador táctil",
+            "description": "Al combatir con las garras contra un agente agotado, tras tu primer golpe crítico de la secuencia puedes resolver de inmediato otro éxito como golpe."
+          },
+          {
+            "name": "Bersérker",
+            "description": "No puede Disparar (salvo En guardia, sin disparo gratis en la interrupción). Recoger marcador y las acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)."
+          },
+          {
+            "name": "Salvaje",
+            "description": "La primera vez que Combate en cada activación, si no queda incapacitado, puede Combatir gratis a continuación. No puede usar Desenfreno despiadado entre ambos combates."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Bersérker de garras"
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Guerrero de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "warrior-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "warrior-w2",
+            "name": "Garrote",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          },
+          {
+            "id": "warrior-w3",
+            "name": "Hendedora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frenesí del guerrero",
+            "description": "Con ficha de Frenesí no puede contar como herido."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Guerrero de la manada"
         ]
       }
     ]
@@ -10826,6 +11667,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "wounds": 7,
         "baseMm": 25,
         "baseNote": "60 × 35 mm, ovalada, con arcabuz transuránico",
+        "baseByWeapon": { "weapons": [4, 5], "baseOval": [60, 35] },
         "portraitUrl": "/operatives/hunter-clade/op-07.jpg",
         "weapons": [
           {
@@ -12542,6 +13384,241 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Kommandos",
           "Xenos",
           "Antitanque Pesado"
+        ]
+      },
+      {
+        "id": "kommandos-bomb-squig",
+        "name": "Garrapato Bomba",
+        "codename": "",
+        "role": "Bomba viviente",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/kommandos/op-08.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-bomb-squig-w1",
+            "name": "Explosivos",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\"",
+              "Limitada 1",
+              "Explosivo*"
+            ]
+          },
+          {
+            "id": "kommandos-bomb-squig-w2",
+            "name": "Mordisco",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Explosivo",
+            "description": "Regla de arma: puede disparar en alcance de control enemigo sin elegir objetivo; él mismo es el objetivo principal y no puede tener cobertura ni oscurecimiento."
+          },
+          {
+            "name": "Tonto",
+            "description": "No puede tener orden Oculto; solo Carga, Correr, Combatir, Reposición y Disparar, con armas de su ficha."
+          },
+          {
+            "name": "¡Bum!",
+            "description": "Si queda incapacitado sin haber usado sus explosivos, tira dados: con algún 4+ dispara gratis los explosivos antes de retirarse."
+          },
+          {
+            "name": "Prescindible",
+            "description": "No cuenta para ciertas condiciones de victoria y PV de matar, escapar o sobrevivir del rival."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Bomba viviente"
+        ]
+      },
+      {
+        "id": "kommandos-boy",
+        "name": "Chiko Komando",
+        "codename": "",
+        "role": "Tropa de Asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-09.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-boy-w1",
+            "name": "Piztola",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "kommandos-boy-w2",
+            "name": "Rebanadora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Trukoz táktikoz",
+            "description": "Una vez por punto de inflexión cada una, un Chiko Komando lanza Granada de humo y otro Granada aturdidora sin gastar usos del equipo."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Tropa de Asalto"
+        ]
+      },
+      {
+        "id": "kommandos-slasha-boy",
+        "name": "Chiko Rajador",
+        "codename": "",
+        "role": "Duelista",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-10.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-slasha-boy-w1",
+            "name": "Cuchillos arrojadizos",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 6\"",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "kommandos-slasha-boy-w2",
+            "name": "Rebanadoras gemelas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "¿Eso es to'?",
+            "description": "Tras Combatir o contraatacar, si no queda incapacitado, puede infligir 1D3 de daño al enemigo de esa secuencia."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Duelista"
+        ]
+      },
+      {
+        "id": "kommandos-snipa-boy",
+        "name": "Chiko Franko",
+        "codename": "",
+        "role": "Francotirador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-11.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-snipa-boy-w1",
+            "name": "Gran akribillador con mira (oculto)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada",
+              "Silenciosa",
+              "Posición oculta*"
+            ]
+          },
+          {
+            "id": "kommandos-snipa-boy-w2",
+            "name": "Gran akribillador con mira (inmóvil)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "kommandos-snipa-boy-w3",
+            "name": "Gran akribillador con mira (barrido)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "kommandos-snipa-boy-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Posición oculta",
+            "description": "Solo puede usar el perfil oculto la primera vez que dispara en la batalla."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Francotirador"
         ]
       }
     ]

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
+import { armedTemplate } from "../lib/armament";
 import { baseLabel } from "../lib/baseSize";
 import { FACTIONS } from "./factions";
 
@@ -52,6 +53,22 @@ describe("peanas según docs/peanas-cotejo.csv", () => {
     for (const { key, state: mark, source: origin } of rows) {
       assert.equal(mark, origin === "comunidad" ? "SIN CONFIRMAR" : "CORRECTA", key);
     }
+  });
+
+  test("el artillero Ranger cambia de peana según el arma elegida", () => {
+    const sheet = roster.get("hunter-clade/hunter-ranger-gunner");
+    assert.ok(sheet);
+    const armed = (weapons: number[]) =>
+      baseLabel(
+        armedTemplate(
+          sheet,
+          "hunter-clade",
+          { templateId: sheet.id, sortOrder: 0 },
+          { factionId: "hunter-clade", picks: { "0": { templateId: sheet.id, weapons } } },
+        ),
+      );
+    assert.equal(armed([4, 5, 6]), "60 × 35 mm, ovalada");
+    assert.equal(armed([1, 6]), "25 mm");
   });
 
   test("el texto distingue redondas, ovaladas y las que dependen del arma", () => {

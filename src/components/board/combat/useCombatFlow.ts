@@ -4,7 +4,7 @@ import { resolveEffects, type Picks, type ResolvedEffects } from "../../../lib/a
 import { combatSetup, isDiscarded, replyDamage } from "../../../lib/combatStages";
 import type { SideScene } from "../../../lib/effectDraft";
 import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
-import { isHiddenInCover, withVantage, type VantageDrop } from "../../../lib/vantage";
+import { isHiddenInCover, needsCoverTerrain, withVantage, type CoverTerrain, type VantageDrop } from "../../../lib/vantage";
 import type { CombatMode, CombatRollState, CombatSpread, OperativeState, WeaponProfile } from "../../../types/game";
 import { actionErrorText, isStanding } from "../boardUtils";
 import type { BoardState } from "../useBoardState";
@@ -45,10 +45,11 @@ export interface SpreadShot extends CombatSpread {
   limit: number | null;
   inCover: boolean;
   obscured: boolean;
+  vantageCover: boolean;
 }
 
 function spreadOf(combat: CombatRollState): SpreadShot | null {
-  const { spread } = combatSetup(combat);
+  const { spread, vantageCover } = combatSetup(combat);
   if (!spread) return null;
   const { blast, torrent, torrentTargets } = parseWeaponRules(combat.weaponRules);
   return {
@@ -58,6 +59,7 @@ function spreadOf(combat: CombatRollState): SpreadShot | null {
     limit: blast > 0 ? null : torrentTargets,
     inCover: combat.inCover,
     obscured: combat.obscured,
+    vantageCover: Boolean(vantageCover),
   };
 }
 
@@ -81,6 +83,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   const [vantage, setVantage] = useState<VantageDrop>(0);
   const [coverExempt, setCoverExempt] = useState(false);
   const [picks, setPicks] = useState<Picks>({});
+  const [coverTerrain, setCoverTerrain] = useState<CoverTerrain | null>(null);
   const [step, setStep] = useState<CombatStep>("attacker");
   const [direction, setDirection] = useState<"fx-next" | "fx-prev">("fx-next");
   const [dismissedId, setDismissedId] = useState<string | null>(null);
@@ -143,12 +146,23 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   /** Disparar obliga a activarse En guardia: al lanzar se corrige la orden que quedó de antes. */
   const engagesOnLaunch = concealed === "pending" && attacker?.op.playerId === board.current?.id;
   const ownRules = resolved?.attacker.weapon.rules ?? selected?.weapon.rules ?? [];
+  const asksCoverTerrain =
+    selected?.mode === "shoot" &&
+    !!target &&
+    needsCoverTerrain(target.op.orderState, inCover, ownRules, vantage);
   const hiddenInCover =
-    selected?.mode === "shoot" && !!target && isHiddenInCover(target.op.orderState, inCover, ownRules, vantage);
+    selected?.mode === "shoot" &&
+    !!target &&
+    isHiddenInCover(target.op.orderState, inCover, ownRules, vantage, coverTerrain);
   const attackRules =
     selected?.mode === "shoot" && target ? withVantage(ownRules, vantage, target.op.orderState) : ownRules;
   const canLaunch =
-    !launching && !board.busy && concealed !== "blocked" && (!hiddenInCover || coverExempt) && !grenade?.blocked;
+    !launching &&
+    !board.busy &&
+    concealed !== "blocked" &&
+    !(asksCoverTerrain && !coverTerrain) &&
+    (!hiddenInCover || coverExempt) &&
+    !grenade?.blocked;
 
   const firstGap: CombatStep = !attacker ? "attacker" : !selected ? "weapon" : !target ? "target" : "dice";
   const shownStep = STEP_ORDER.indexOf(step) > STEP_ORDER.indexOf(firstGap) ? firstGap : step;
@@ -187,6 +201,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
       setVantage(0);
       setCoverExempt(false);
       setPicks({});
+      setCoverTerrain(null);
     }
     goTo("dice");
   };
@@ -215,7 +230,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     try {
       await board.createCombat(
         selected.mode === "shoot"
-          ? buildShooting({ ...base, inCover, obscured, vantage, spread })
+          ? buildShooting({ ...base, inCover, obscured, vantage, coverTerrain, spread })
           : buildFight({ ...base, defenderWeapon }),
         resolved.uses,
       );
@@ -246,7 +261,16 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   };
 
   /** El mismo disparo contra otro blanco: no gasta otra activación. */
-  const spreadTo = async (op: OperativeState, against: { inCover: boolean; obscured: boolean; vantage: VantageDrop }) => {
+  const spreadTo = async (
+    op: OperativeState,
+    against: {
+      inCover: boolean;
+      obscured: boolean;
+      vantage: VantageDrop;
+      coverTerrain?: CoverTerrain | null;
+      vantageCover?: boolean;
+    },
+  ) => {
     const next = nextInSpread(op, against);
     if (!next) return;
     setLaunching(true);
@@ -317,6 +341,7 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     setVantage(0);
     setCoverExempt(false);
     setPicks({});
+    setCoverTerrain(null);
     setStep("attacker");
     setAttackerId(null);
     setChoice(null);
@@ -345,9 +370,14 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
     /** Lo contestado sobre un blanco no vale para el siguiente. */
     clearTargetPicks: () =>
       setPicks((prev) => Object.fromEntries(Object.entries(prev).filter(([key]) => key.startsWith("attacker:")))),
+    rulesInSpread: (op: OperativeState, against: Pick<SpreadShot, "inCover" | "obscured">) =>
+      nextInSpread(op, against)?.effects.attacker.weapon.rules ?? [],
     effectsInSpread: (op: OperativeState, against: Pick<SpreadShot, "inCover" | "obscured">) =>
       nextInSpread(op, against)?.effects.choices ?? [],
     hiddenInCover,
+    asksCoverTerrain,
+    coverTerrain,
+    setCoverTerrain,
     coverExempt,
     setCoverExempt,
     obscured,

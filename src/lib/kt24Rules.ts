@@ -431,13 +431,22 @@ export function retainAttack(dice: DiceDieResult[], parsed: ParsedWeaponRules, o
   return kept;
 }
 
-const retainedCrits = (dice: DiceDieResult[]): number =>
+export const retainedCrits = (dice: DiceDieResult[]): number =>
   dice.filter((die) => die.isCrit && die.cancelledBy !== "obscured").length;
 
 /** Dados de defensa que quedan tras Penetración, contando el que la cobertura guarda. */
 export function defenseCount(parsed: ParsedWeaponRules, hasCrit: boolean, stormShield: boolean): number {
   const piercing = Math.max(parsed.piercing, hasCrit ? parsed.piercingCrits : 0);
   return Math.max(0, 3 - Math.max(0, piercing - (stormShield ? 1 : 0)));
+}
+
+/** Contra Vantage el defensor guarda su cobertura como un crítico, o guarda una más. */
+export type VantageCover = "crit" | "extra";
+
+export function coverDice(save: number, improved?: VantageCover): DiceDieResult[] {
+  const die = { value: save, isSuccess: true, isCrit: false, cancelledBy: null, autoRetained: true };
+  if (improved === "crit") return [{ ...die, id: "def-0", value: 6, isCrit: true }];
+  return (improved === "extra" ? ["def-0", "def-1"] : ["def-0"]).map((id) => ({ ...die, id }));
 }
 
 export function rollDefensePool(options: {
@@ -447,13 +456,11 @@ export function rollDefensePool(options: {
   save: number;
   inCover: boolean;
   stormShield: boolean;
+  improved?: VantageCover;
 }): DiceDieResult[] {
-  const { seed, attackDice, parsed, save, inCover, stormShield } = options;
+  const { seed, attackDice, parsed, save, inCover, stormShield, improved } = options;
   const count = defenseCount(parsed, retainedCrits(attackDice) > 0, stormShield);
-  const cover: DiceDieResult[] =
-    inCover && !parsed.saturate && count > 0
-      ? [{ id: "def-0", value: save, isSuccess: true, isCrit: false, cancelledBy: null, autoRetained: true }]
-      : [];
+  const cover = inCover && !parsed.saturate ? coverDice(save, improved).slice(0, count) : [];
   const rolled: DiceDieResult[] = seededRollD6(seed, count - cover.length).map((value, i) => ({
     id: `def-${cover.length + i}`,
     value,

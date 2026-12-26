@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Dices, Eye, ShieldHalf } from "lucide-react";
 import { getRemainingWounds } from "../../../lib/kt24Rules";
-import type { VantageDrop } from "../../../lib/vantage";
+import { isHiddenInCover, needsCoverTerrain, type CoverTerrain, type VantageDrop } from "../../../lib/vantage";
 import type { OperativeState } from "../../../types/game";
 import { HudButton } from "../../hud";
 import { isStanding, splitAgentName } from "../boardUtils";
@@ -10,7 +10,7 @@ import { Toggle } from "./CombatSetup";
 import { EffectChoices } from "./EffectChoices";
 import { FighterTile } from "./FighterTile";
 import type { CombatFlow, CombatOutcome, SpreadShot } from "./useCombatFlow";
-import { VantagePicker } from "./VantagePicker";
+import { CoverTerrainPicker, VantagePicker } from "./VantagePicker";
 
 interface SpreadPromptProps {
   board: BoardState;
@@ -26,6 +26,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
   const [inCover, setInCover] = useState(false);
   const [obscured, setObscured] = useState(false);
   const [vantage, setVantage] = useState<VantageDrop>(0);
+  const [coverTerrain, setCoverTerrain] = useState<CoverTerrain | null>(null);
 
   const isBlast = spread.kind === "blast";
   const nameOf = (id: string) => splitAgentName(board.operatives.find((op) => op.id === id)?.customName ?? "").name;
@@ -49,7 +50,18 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
   const burned = lossOf(outcome.attackerId, outcome.attackerBefore);
 
   const against = isBlast ? { inCover: spread.inCover, obscured: spread.obscured } : { inCover, obscured };
-  const shoot = (op: OperativeState) => void flow.spreadTo(op, { ...against, vantage });
+  const weaponRules = picked ? flow.rulesInSpread(picked, against) : [];
+  /** Los secundarios de Área son válidos aunque estén Ocultos; los de Ráfaga tienen que ser blanco válido. */
+  const asksTerrain = !isBlast && !!picked && needsCoverTerrain(picked.orderState, inCover, weaponRules, vantage);
+  const hidden =
+    asksTerrain && isHiddenInCover(picked.orderState, inCover, weaponRules, vantage, coverTerrain);
+
+  const shoot = (op: OperativeState) =>
+    void flow.spreadTo(op, {
+      ...against,
+      ...(isBlast ? { vantageCover: spread.vantageCover } : { coverTerrain }),
+      vantage,
+    });
 
   return (
     <div className="flex min-h-full flex-col gap-3">
@@ -97,6 +109,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
                     setObscured(false);
                     setVantage(0);
                     flow.clearTargetPicks();
+                    setCoverTerrain(null);
                   }}
                 />
               ))}
@@ -125,6 +138,12 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
           </div>
         ) : null}
         {picked ? <VantagePicker value={vantage} onChange={setVantage} /> : null}
+        {asksTerrain ? <CoverTerrainPicker value={coverTerrain} onChange={setCoverTerrain} /> : null}
+        {hidden && coverTerrain ? (
+          <p className="text-sm leading-snug text-[var(--conceal)]">
+            Oculto tras terreno pesado: no es blanco válido para la ráfaga.
+          </p>
+        ) : null}
         {picked ? (
           <EffectChoices
             choices={flow.effectsInSpread(picked, against)}
@@ -136,7 +155,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
           <HudButton
             tone="primary"
             size="lg"
-            disabled={flow.launching || board.busy}
+            disabled={flow.launching || board.busy || hidden}
             onClick={() => shoot(picked)}
             icon={<Dices aria-hidden="true" className="h-6 w-6" />}
             className="w-full"

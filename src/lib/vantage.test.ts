@@ -4,7 +4,14 @@ import { buildShooting, type Fighter } from "../components/board/combat/buildCom
 import type { OperativeState, OperativeTemplate, WeaponProfile } from "../types/game";
 import { startCombat, type SideContext } from "./combatStages";
 import { parseWeaponRules } from "./kt24Rules";
-import { isHiddenInCover, withVantage, type VantageDrop } from "./vantage";
+import {
+  bestVantageCover,
+  hasVantageCover,
+  isHiddenInCover,
+  needsCoverTerrain,
+  withVantage,
+  type VantageDrop,
+} from "./vantage";
 
 const rifle = (rules: string[]): WeaponProfile => ({
   id: "rifle",
@@ -112,8 +119,8 @@ describe("disparar desde Vantage", () => {
 describe("objetivo Oculto en cobertura", () => {
   test("solo Vantage o Buscador permiten elegirlo", () => {
     assert.equal(isHiddenInCover("conceal", true, [], 0), true);
-    assert.equal(isHiddenInCover("conceal", true, [], 2), false);
-    assert.equal(isHiddenInCover("conceal", true, [], 4), false);
+    assert.equal(isHiddenInCover("conceal", true, [], 2, "light"), false);
+    assert.equal(isHiddenInCover("conceal", true, [], 4, "light"), false);
     assert.equal(isHiddenInCover("conceal", true, ["Buscar"], 0), false);
   });
 
@@ -133,5 +140,75 @@ describe("objetivo Oculto en cobertura", () => {
       vantage: 4,
     });
     assert.equal(input.inCover, true);
+  });
+});
+
+describe("salvación mejorada contra Vantage", () => {
+  test("pregunta el terreno y sin respuesta o con pesado sigue oculto", () => {
+    assert.equal(needsCoverTerrain("conceal", true, [], 2), true);
+    assert.equal(needsCoverTerrain("conceal", true, [], 0), false);
+    assert.equal(needsCoverTerrain("engage", true, [], 4), false);
+    assert.equal(needsCoverTerrain("conceal", true, ["Buscar"], 4), false);
+    assert.equal(isHiddenInCover("conceal", true, [], 2), true);
+    assert.equal(isHiddenInCover("conceal", true, [], 2, "heavy"), true);
+    assert.equal(isHiddenInCover("conceal", true, ["Buscar ligera"], 2, "heavy"), true);
+    assert.equal(isHiddenInCover("conceal", true, ["Buscar"], 2), false);
+  });
+
+  test("solo la da el terreno ligero, sin Buscar ni Saturación", () => {
+    assert.equal(hasVantageCover("conceal", true, [], 2, "light"), true);
+    assert.equal(hasVantageCover("conceal", true, [], 2, "heavy"), false);
+    assert.equal(hasVantageCover("conceal", true, [], 0, "light"), false);
+    assert.equal(hasVantageCover("engage", true, [], 2, "light"), false);
+    assert.equal(hasVantageCover("conceal", false, [], 2, "light"), false);
+    assert.equal(hasVantageCover("conceal", true, ["Buscar ligera"], 2, "light"), false);
+    assert.equal(hasVantageCover("conceal", true, ["Saturación"], 2, "light"), false);
+  });
+
+  const hit = (id: string, isCrit: boolean) => ({ id, value: isCrit ? 6 : 4, isSuccess: true, isCrit });
+  const best = (crits: boolean[], rules: string[] = []) =>
+    bestVantageCover({
+      attackDice: crits.map((isCrit, i) => hit(`atk-${i}`, isCrit)),
+      parsed: parseWeaponRules(rules),
+      save: 4,
+      stormShield: false,
+      dmgNormal: 3,
+      dmgCrit: 4,
+      woundsRemaining: 20,
+    });
+
+  test("elige la que más protege según los dados de ataque", () => {
+    assert.equal(best([false, false, false, false]), "extra");
+    assert.equal(best([true]), "crit");
+    assert.equal(best([false, false], ["Penetración 2"]), "crit");
+  });
+
+  const attack = (rules: string[], physical = false) =>
+    startCombat(
+      buildShooting({
+        attacker: fighter("a", "engage"),
+        defender: fighter("b", "conceal"),
+        weapon: rifle(rules),
+        physical,
+        inCover: true,
+        obscured: false,
+        vantage: 2,
+        coverTerrain: "light",
+      }),
+      "x",
+      context,
+    );
+
+  test("los dados de la app guardan un crítico o dos normales sin tirar", () => {
+    const { defenseDice, attackDice } = attack([]);
+    const kept = defenseDice.filter((die) => die.autoRetained);
+    assert.equal(defenseDice.length, 3);
+    assert.ok(kept.length === 2 || (kept.length === 1 && kept[0].isCrit));
+    assert.equal(attackDice[0].setup?.vantageCover, true);
+  });
+
+  test("con dados físicos queda anotada en la tirada", () => {
+    assert.equal(attack([], true).attackDice[0].setup?.vantageCover, true);
+    assert.equal(attack(["Saturación"], true).attackDice[0].setup?.vantageCover, undefined);
   });
 });

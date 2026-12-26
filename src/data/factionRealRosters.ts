@@ -8165,7 +8165,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Astucia", "description": "En el paso de gambito de cada fase de Estrategia, si está en la zona de combate y pasas en la primera oportunidad, ganas 1 PM (sin contar los gambitos del paquete de misión)." }
+          { "name": "Astucia", "description": "En el paso de gambito de cada fase de Estrategia, si está en la zona de combate y pasas en la primera oportunidad, ganas 1 PM (sin contar los gambitos del paquete de misión)." },
+          { "name": "Visión torturadora", "description": "Una vez en cada activación suya, si no tiene ninguna de tus fichas de Dolor al Disparar o Combatir, puede ganar una al elegir un blanco válido o un enemigo con el que combatir." }
         ],
         "keywords": [
           "Mano del Arconte",

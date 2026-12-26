@@ -726,7 +726,7 @@ Fuente: `eng_28-10_kill_team_team_rules_hand_of_the_archon-1pzipa9jpj-tgfmqz67em
 
 | Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
 |---|---|---|---|---|---|---|---|
-| Archisybarita | sin ficha leída | 2 / 7" / 4+ / 9 | sin verificar | sin verificar | sin verificar | - | sin verificar |
+| Archisybarita | KABALITE ARCHSYBARITE | 2 / 7" / 4+ / 9 | 2 / 7" / 4+ / 9 | 7 de 7 | - / - | 1 | corregido |
 | Agente | KABALITE AGENT | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
 | Artillero Kabalita | KABALITE GUNNER | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | - / - | 3 | corregido |
 | Elixicante | KABALITE ELIXICANT | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | 1 / 1 | 2 | corregido |
@@ -749,9 +749,9 @@ Diferencias:
 | Discípula de Yaelindra, habilidades | Veneno de Yaelindra | Granada de tormento (1 PA) | 1 | corregido |
 | Asesino Cortacielos, habilidades | Ojos del alafilo | Cazador despiadado; Presagio; Marcar (1 PA) | 2 | corregido |
 | Archisybarita, habilidades | Poder del dolor | Astucia (texto de la errata) | 10 | corregido |
-| Archisybarita, estadísticas y armas | 2 / 7" / 4+ / 9 y 7 armas | El PDF vigente no trae su tarjeta | - | sin verificar |
+| Archisybarita, Visión torturadora | Faltaba | Regla añadida por errata | 1 (anterior), 10 | corregido |
 
-La tarjeta del Archisybarita no está en el PDF (14 páginas, 28/10/2026). Sus estadísticas, armas y la regla Visión torturadora quedan sin verificar.
+La tarjeta del Archisybarita no está en el PDF vigente (14 páginas, 28/10/2026). Se leyó en el PDF anterior de Warhammer Community, `eng_28-01_kill_team_team_rules_hand_of_the_archon-ijq4ui6dxc-qnz6k5jaxl.pdf` (errata de enero de 2026), pág. 1: estadísticas, las 7 armas y Astucia coinciden. La errata vigente no cambia su perfil.
 
 La tarjeta del Elixicante aún dice que Adrenaluz es gambito estratégico; la app sigue la errata de la pág. 10.
 

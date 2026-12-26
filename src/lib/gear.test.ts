@@ -29,6 +29,8 @@ describe("equipo que cambia la ficha", () => {
       ["death-korps", "death-korps-medic", "dk-hand-axes", "Hacha de mano", ["3 4+ 3/4"]],
       ["kommandos", "kommandos-comms-boy", "km-choppas", "Choppa", ["3 3+ 4/5"]],
       ["legionaries", "legionaries-gunner", "lg-malefic-blades", "Hoja maléfica", ["5 3+ 3/4"]],
+      ["phobos-strike-team", "incursor-marksman", "ps-combat-blades", "Cuchilla de combate", ["5 3+ 3/4"]],
+      ["wyrmblade", "wyrmblade-neofito-artillero", "wy-cult-knives", "Cuchillo del culto", ["3 4+ 3/4"]],
       ["brood-brothers", "bb-gunner", "bb-cult-knives", "Cuchillo del culto", ["3 4+ 3/4"]],
       ["hernkyn-yaegirs", "yaegir-gunner", "hy-plasma-knives", "Cuchillo de plasma", ["3 4+ 3/5", "Letal 5+"]],
       ["inquisitorial-agents", "inquisitorial-pistolier", "ia-combat-daggers", "Daga de combate", ["3 4+ 3/4"]],
@@ -64,6 +66,7 @@ describe("equipo que cambia la ficha", () => {
   test("las de un uso por punto de inflexión desaparecen al gastarlas", () => {
     for (const [factionId, id, item, name] of [
       ["kommandos", "kommandos-comms-boy", "km-harpoon", "Arpón"],
+      ["wyrmblade", "wyrmblade-neofito-artillero", "wy-blasting-charges", "Carga de demolición"],
       ["mandrakes", "mandrakes-warrior", "mk-bone-darts", "Dardo de hueso"],
       ["spectre-squad", "trooper", "sp-sniper-overwatch", "Vigilancia de francotirador"],
     ] as const) {

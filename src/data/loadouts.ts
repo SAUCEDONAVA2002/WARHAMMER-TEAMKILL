@@ -1400,4 +1400,347 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "phobos-strike-team": {
+    equipment: [
+      {
+        id: "ps-purity-seals",
+        name: "Sellos de pureza",
+        englishName: "Purity Seals",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispara, combate o replica y sacas dos o más fallos: descarta uno para retener otro como éxito normal.",
+      },
+      {
+        id: "ps-additional-utility-grenades",
+        name: "Granadas utilitarias adicionales",
+        englishName: "Additional Utility Grenades",
+        text: "Eliges cuatro granadas utilitarias (humo o aturdidoras). No puedes elegir además las del equipo universal.",
+      },
+      {
+        id: "ps-combat-blades",
+        name: "Cuchillas de combate",
+        englishName: "Combat Blades",
+        text: "Tus agentes tienen la cuchilla de combate, arma cuerpo a cuerpo: 5 ataques, Impacto 3+, daño 3/4.",
+      },
+      {
+        id: "ps-special-issue-ammunition",
+        name: "Munición especial",
+        englishName: "Special Issue Ammunition",
+        text: "Una vez por punto de inflexión, al Disparar con carabina bólter, carabina de tirador u occulus: el arma tiene Penetración 1 hasta el final del punto de inflexión.",
+      },
+    ],
+  },
+  "void-dancer-troupe": {
+    equipment: [
+      {
+        id: "vd-wraithbone-talisman",
+        name: "Talismán de hueso espectral",
+        englishName: "Wraithbone Talisman",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispara, combate o replica y sacas dos o más fallos: descarta uno para retener otro como éxito normal.",
+      },
+      {
+        id: "vd-shrieker-toxin-rounds",
+        name: "Munición tóxica chillona",
+        englishName: "Shrieker Toxin Rounds",
+        text: "Una vez por punto de inflexión, al Disparar con pistola shuriken o cañón chillón (concentrado): el arma tiene Devastadora 1 hasta el final de la acción.",
+      },
+      {
+        id: "vd-death-mask",
+        name: "Máscara mortuoria",
+        englishName: "Death Mask",
+        text: "Lleva una cuenta de Tragedia: suma 1 cuando cae un agente tuyo con galardón. Al llegar a 3 ganas 1 PM y se deja de contar.",
+      },
+      {
+        id: "vd-understudys-mask",
+        name: "Máscara del suplente",
+        englishName: "Understudy's Mask",
+        text: "Una vez por batalla, al activar un agente tuyo, si el del Papel protagonista ha caído, ese agente pasa a tener el Papel para la batalla.",
+      },
+    ],
+  },
+  "warpcoven": {
+    choices: [
+      {
+        id: "boon-destiny",
+        title: "Don de Tzeentch: Hechicero del Destino",
+        hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        options: [
+          {
+            id: "wc-destiny-sight",
+            name: "Visión incorpórea",
+            englishName: "Incorporeal Sight",
+            text: "Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos.",
+          },
+          {
+            id: "wc-destiny-time",
+            name: "Caminar en el tiempo",
+            englishName: "Time-Walk",
+            text: "Suma 1\" a su Movimiento.",
+          },
+          {
+            id: "wc-destiny-echoes",
+            name: "Ecos de la disformidad",
+            englishName: "Echoes from the Warp",
+            text: "Al contraactuar puede cambiar antes su orden.",
+          },
+          {
+            id: "wc-destiny-swell",
+            name: "Oleada disforme",
+            englishName: "Warp Swell",
+            text: "Suma 1 al daño Normal de sus armas cuerpo a cuerpo.",
+          },
+          {
+            id: "wc-destiny-appendage",
+            name: "Apéndice mutante",
+            englishName: "Mutant Appendage",
+            text: "Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos.",
+          },
+          {
+            id: "wc-destiny-flight",
+            name: "Vuelo inmaterial",
+            englishName: "Immaterial Flight",
+            text: "Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga.",
+          },
+          {
+            id: "wc-destiny-fate",
+            name: "Giro del destino",
+            englishName: "Twist of Fate",
+            text: "Sus armas psíquicas a distancia tienen Críticos de penetración 1.",
+          },
+          {
+            id: "wc-destiny-astral",
+            name: "Bombardeo astral",
+            englishName: "Astral Bombardment",
+            text: "Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1.",
+          },
+          {
+            id: "wc-destiny-master",
+            name: "Maestro del inmaterium",
+            englishName: "Master of the Immaterium",
+            text: "Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto).",
+          },
+          {
+            id: "wc-destiny-none",
+            name: "No lo llevo",
+            englishName: "Not selected",
+            text: "Este hechicero no está en el comando.",
+          },
+        ],
+      },
+      {
+        id: "boon-tempyrion",
+        title: "Don de Tzeentch: Hechicero de Tempyrion",
+        hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        options: [
+          {
+            id: "wc-tempyrion-sight",
+            name: "Visión incorpórea",
+            englishName: "Incorporeal Sight",
+            text: "Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos.",
+          },
+          {
+            id: "wc-tempyrion-time",
+            name: "Caminar en el tiempo",
+            englishName: "Time-Walk",
+            text: "Suma 1\" a su Movimiento.",
+          },
+          {
+            id: "wc-tempyrion-echoes",
+            name: "Ecos de la disformidad",
+            englishName: "Echoes from the Warp",
+            text: "Al contraactuar puede cambiar antes su orden.",
+          },
+          {
+            id: "wc-tempyrion-swell",
+            name: "Oleada disforme",
+            englishName: "Warp Swell",
+            text: "Suma 1 al daño Normal de sus armas cuerpo a cuerpo.",
+          },
+          {
+            id: "wc-tempyrion-appendage",
+            name: "Apéndice mutante",
+            englishName: "Mutant Appendage",
+            text: "Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos.",
+          },
+          {
+            id: "wc-tempyrion-flight",
+            name: "Vuelo inmaterial",
+            englishName: "Immaterial Flight",
+            text: "Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga.",
+          },
+          {
+            id: "wc-tempyrion-fate",
+            name: "Giro del destino",
+            englishName: "Twist of Fate",
+            text: "Sus armas psíquicas a distancia tienen Críticos de penetración 1.",
+          },
+          {
+            id: "wc-tempyrion-astral",
+            name: "Bombardeo astral",
+            englishName: "Astral Bombardment",
+            text: "Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1.",
+          },
+          {
+            id: "wc-tempyrion-master",
+            name: "Maestro del inmaterium",
+            englishName: "Master of the Immaterium",
+            text: "Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto).",
+          },
+          {
+            id: "wc-tempyrion-none",
+            name: "No lo llevo",
+            englishName: "Not selected",
+            text: "Este hechicero no está en el comando.",
+          },
+        ],
+      },
+      {
+        id: "boon-warpfire",
+        title: "Don de Tzeentch: Hechicero de Fuego Disforme",
+        hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        options: [
+          {
+            id: "wc-warpfire-sight",
+            name: "Visión incorpórea",
+            englishName: "Incorporeal Sight",
+            text: "Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos.",
+          },
+          {
+            id: "wc-warpfire-time",
+            name: "Caminar en el tiempo",
+            englishName: "Time-Walk",
+            text: "Suma 1\" a su Movimiento.",
+          },
+          {
+            id: "wc-warpfire-echoes",
+            name: "Ecos de la disformidad",
+            englishName: "Echoes from the Warp",
+            text: "Al contraactuar puede cambiar antes su orden.",
+          },
+          {
+            id: "wc-warpfire-swell",
+            name: "Oleada disforme",
+            englishName: "Warp Swell",
+            text: "Suma 1 al daño Normal de sus armas cuerpo a cuerpo.",
+          },
+          {
+            id: "wc-warpfire-appendage",
+            name: "Apéndice mutante",
+            englishName: "Mutant Appendage",
+            text: "Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos.",
+          },
+          {
+            id: "wc-warpfire-flight",
+            name: "Vuelo inmaterial",
+            englishName: "Immaterial Flight",
+            text: "Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga.",
+          },
+          {
+            id: "wc-warpfire-fate",
+            name: "Giro del destino",
+            englishName: "Twist of Fate",
+            text: "Sus armas psíquicas a distancia tienen Críticos de penetración 1.",
+          },
+          {
+            id: "wc-warpfire-astral",
+            name: "Bombardeo astral",
+            englishName: "Astral Bombardment",
+            text: "Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1.",
+          },
+          {
+            id: "wc-warpfire-master",
+            name: "Maestro del inmaterium",
+            englishName: "Master of the Immaterium",
+            text: "Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto).",
+          },
+          {
+            id: "wc-warpfire-none",
+            name: "No lo llevo",
+            englishName: "Not selected",
+            text: "Este hechicero no está en el comando.",
+          },
+        ],
+      },
+    ],
+    equipment: [
+      {
+        id: "wc-ensorcelled-rounds",
+        name: "Munición hechizada",
+        englishName: "Ensorcelled Rounds",
+        text: "Bólteres infernales, pistolas bólter infernales y pistolas automáticas de tus agentes tienen Devastadora 1.",
+      },
+      {
+        id: "wc-daemonmaw-weapons",
+        name: "Armas fauces demoníacas",
+        englishName: "Daemonmaw Weapons",
+        text: "Suma 1 ataque a las armas cuerpo a cuerpo de tus Marines Rúbrica; al replicar tienen Preciso 1.",
+      },
+      {
+        id: "wc-arcane-robes",
+        name: "Túnicas arcanas",
+        englishName: "Arcane Robes",
+        text: "Una vez por punto de inflexión, cuando un dado fuese a infligir daño Crítico a un Hechicero tuyo, inflige daño Normal.",
+      },
+      {
+        id: "wc-sorcerous-scrolls",
+        name: "Pergaminos hechiceros",
+        englishName: "Sorcerous Scrolls",
+        text: "Una vez por batalla, al activar o contraactuar un Hechicero tuyo, elige otro Don para él hasta el final (pierde el anterior; no puede tenerlo otro). Si eliges Ecos al contraactuar, puedes usarlo en el momento.",
+      },
+    ],
+  },
+  "wyrmblade": {
+    equipment: [
+      {
+        id: "wy-blasting-charges",
+        name: "Cargas de demolición",
+        englishName: "Blasting Charges",
+        text: "Una vez por punto de inflexión, un Neófito tuyo usa: 4 ataques, Impacto 4+, daño 3/5, Alcance 4\", Área 1\", Saturación.",
+      },
+      {
+        id: "wy-cult-knives",
+        name: "Cuchillos del culto",
+        englishName: "Cult Knives",
+        text: "Tus Neófitos tienen el cuchillo del culto, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4.",
+      },
+      {
+        id: "wy-explosive-traps",
+        name: "Trampas explosivas",
+        englishName: "Explosive Traps",
+        text: "Eliges dos minas del equipo universal (no puedes elegirlas además aparte) y tus agentes las ignoran.",
+      },
+      {
+        id: "wy-spotlights",
+        name: "Focos",
+        englishName: "Spotlights",
+        text: "Cuando un agente tuyo dispara, el blanco no puede estar oscurecido si es visible y está a 6\" o menos de un Neófito tuyo fuera de la zona de control enemiga.",
+      },
+    ],
+  },
+  "farstalker-kinband": {
+    equipment: [
+      {
+        id: "fk-piercing-shot",
+        name: "Disparo perforante",
+        englishName: "Piercing Shot",
+        text: "Una vez por punto de inflexión, al Disparar con rifle kroot, escopeta kroot o pistolas kroot dobles (concentrado): Penetración 1 hasta el final de la acción. No junto con Disparo tóxico.",
+      },
+      {
+        id: "fk-toxin-shot",
+        name: "Disparo tóxico",
+        englishName: "Toxin Shot",
+        text: "Una vez por punto de inflexión, al Disparar con rifle kroot, escopeta kroot o pistolas kroot dobles (concentrado): Letal 5+ y Aturdidor hasta el final de la acción. No junto con Disparo perforante.",
+      },
+      {
+        id: "fk-meat",
+        name: "Carne",
+        englishName: "Meat",
+        text: "Una vez por punto de inflexión, al activar un agente tuyo (salvo Sabueso) fuera de control enemigo, recupera hasta D3+1 heridas.",
+      },
+      {
+        id: "fk-trophy",
+        name: "Trofeo",
+        englishName: "Trophy",
+        text: "Una vez por batalla, en la activación de un agente tuyo (salvo Sabueso) fuera de control enemigo, suma 1 a su LPA hasta que termine.",
+      },
+    ],
+  },
 };

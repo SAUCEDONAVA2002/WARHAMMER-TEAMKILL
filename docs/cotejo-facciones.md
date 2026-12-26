@@ -46,7 +46,7 @@ Queda como texto: apoyos de la nave (no son armas seleccionables), Patente de co
 | Ardid de tiroteo `fire-4` | Nube de esporas: Considera Oscurecido a un Hulk aliado hasta el final de la secuencia de disparo enemiga. | Barge: Embestida | 7 |
 | Ardid de tiroteo `fire-7` | no estaba | Putrescent Demise: Muerte putrescente | 7 |
 | Ardid de tiroteo `fire-8` | no estaba | Frightening Onslaught: Acometida aterradora | 7 |
-| Equipo `gp-mutoid-vermin` | no estaba | Mutoid Vermin: Alimañas mutoides | 5 |
+| Equipo `gp-mutoid-vermin` | no estaba | Mutoid Vermin: Alimañas mutoides | 8 |
 | Equipo `gp-polluted-stockpile` | no estaba | Polluted Stockpile: Arsenal contaminado | 8 |
 | Equipo `gp-mutated-symptoms` | no estaba | Mutated Symptoms: Síntomas mutados | 8 |
 | Equipo `gp-plague-bellows` | no estaba | Plague Bellows: Fuelles de plaga | 8 |
@@ -187,7 +187,7 @@ Pendiente: la selección oficial de Death Korps es de 14 agentes (pág. 5) y la 
 | Ardid de tiroteo `fire-8` | no estaba | Guided by Faith: Guiada por la fe | 7 |
 | Equipo `nv-icon-of-faith` | no estaba | Icon of Faith: Icono de fe | 8 |
 | Equipo `nv-sanctified-rounds` | no estaba | Sanctified Rounds: Munición santificada | 8 |
-| Equipo `nv-auto-chastisers` | no estaba | Auto-Chastisers: Autocastigadores | 5 |
+| Equipo `nv-auto-chastisers` | no estaba | Auto-Chastisers: Autocastigadores | 8 |
 | Equipo `nv-holy-embrocations` | no estaba | Holy Embrocations: Ungüentos sagrados | 8 |
 
 ## Pathfinders
@@ -210,3 +210,129 @@ Pendiente: la selección oficial de Death Korps es de 14 agentes (pág. 5) y la 
 | Equipo `pf-orbital-survey-uplink` | no estaba | Orbital Survey Uplink: Enlace de reconocimiento orbital | 10 |
 
 Queda como texto: dinamita (un uso por batalla) y culatas plegables de Kommandos; Marcas del Caos de Legionaries (se eligen por agente y no hay selector); actos de fe y fichas de Marcador láser (sin contador automático).
+
+## Phobos Strike Team
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Guerra de Guerrilla, Especialistas Phobos | Omni-scrambler: Inhibidor omnidireccional | 5 |
+| Regla de facción | no estaba | Terror: Terror | 5 |
+| Regla de facción | no estaba | Astartes: Astartes | 6 |
+| Regla de facción | no estaba | Multi-spectrum Array: Matriz multiespectro | 6 |
+| Ardid de estrategia `strat-6` | no estaba | Guerrilla Warfare: Guerra de guerrillas | 6 |
+| Ardid de estrategia `strat-1` | Vanguardia: Tus agentes Phobos ignoran terreno ligero al mover y suman +1" a Reposicionar. | And They Shall Know No Fear: Y no conocerán el miedo | 7 |
+| Ardid de estrategia `strat-2` | Doctrina de sigilo: Los Phobos con orden de Ocultarse retienen un éxito de defensa adicional en cobertura. | Deadly Shots: Disparos mortales | 7 |
+| Ardid de estrategia `strat-5` | no estaba | Lethal Assaults: Asaltos letales | 7 |
+| Ardid de tiroteo `fire-8` | no estaba | Patient Ambush: Emboscada paciente | 7 |
+| Ardid de tiroteo `fire-3` | Fuego de supresión táctico: Un agente en Guardia dispara inmediatamente aunque tenga orden de Ocultarse. | Critical Shot: Disparo crítico | 8 |
+| Ardid de tiroteo `fire-4` | Desenganche táctico: Retrocede hasta 3" tras combatir cuerpo a cuerpo para evitar quedar expuesto. | Transhuman Physiology: Fisiología transhumana | 8 |
+| Ardid de tiroteo `fire-7` | no estaba | Stealth Assault: Asalto sigiloso | 8 |
+| Equipo `ps-purity-seals` | no estaba | Purity Seals: Sellos de pureza | 8 |
+| Equipo `ps-additional-utility-grenades` | no estaba | Additional Utility Grenades: Granadas utilitarias adicionales | 9 |
+| Equipo `ps-combat-blades` | no estaba | Combat Blades: Cuchillas de combate | 9 |
+| Equipo `ps-special-issue-ammunition` | no estaba | Special Issue Ammunition: Munición especial | 9 |
+
+## Void-Dancer Troupe
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Saedath Teatral, Cinturones Flip-Belt | Saedath: Saedath | 3 |
+| Regla de facción | no estaba | Harlequin's Panoply: Panoplia arlequín | 4 |
+| Ardid de estrategia `strat-1` | Crescendo de Cegorach: Todos los Arlequines ganan +1" de Movimiento y Equilibrado en combate este turno. | Darting Salvo: Salva fugaz | 4 |
+| Ardid de estrategia `strat-2` | Ilusión prismática: Los disparos realizados a más de 6" contra tus Arlequines sufren Oscurecimiento. | Rising Crescendo: Crescendo creciente | 4 |
+| Ardid de estrategia `strat-5` | no estaba | Prismatic Blur: Borrón prismático | 4 |
+| Ardid de estrategia `strat-6` | no estaba | Cegorach's Jest: La broma de Cegorach | 5 |
+| Ardid de tiroteo `fire-3` | Acto culminante: Completa inmediatamente el Saedath realizando una segunda carga o golpe crítico. | Murderous Entrance: Entrada asesina | 5 |
+| Ardid de tiroteo `fire-4` | Cortina de sombras: El Vidente de Sombras anula la línea visual hacia un Arlequín aliado hasta la próxima activación. | The Curtain Falls: Cae el telón | 5 |
+| Ardid de tiroteo `fire-7` | no estaba | Elusive Target: Blanco esquivo | 5 |
+| Ardid de tiroteo `fire-8` | no estaba | Domino Field: Campo dominó | 6 |
+| Equipo `vd-wraithbone-talisman` | no estaba | Wraithbone Talisman: Talismán de hueso espectral | 6 |
+| Equipo `vd-shrieker-toxin-rounds` | no estaba | Shrieker Toxin Rounds: Munición tóxica chillona | 6 |
+| Equipo `vd-death-mask` | no estaba | Death Mask: Máscara mortuoria | 6 |
+| Equipo `vd-understudys-mask` | no estaba | Understudy's Mask: Máscara del suplente | 7 |
+
+## Warpcoven
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Hechicería de Tzeentch, Todo es Polvo | Boons of Tzeentch: Dones de Tzeentch | 5 |
+| Regla de facción | no estaba | Astartes: Astartes | 6 |
+| Ardid de estrategia `strat-1` | Bendición del Arquitecto: Lanza un poder psíquico adicional sin coste de PA durante la activación de un Hechicero. | Aetherial Warding: Protección etérea | 6 |
+| Ardid de estrategia `strat-2` | Salva infernal: Los bólteres infernales de los Marines Rúbrica ganan Incesante. | Fate Itself Is My Weapon: El destino es mi arma | 7 |
+| Ardid de estrategia `strat-5` | no estaba | Brotherhood of Sorcerers: Hermandad de hechiceros | 7 |
+| Ardid de estrategia `strat-6` | no estaba | Savage Herd: Manada salvaje | 7 |
+| Ardid de tiroteo `fire-3` | Reflejo temporal: Repite todos los dados de defensa de un Hechicero frente a un ataque enemigo. | All Is Dust: Todo es polvo | 7 |
+| Ardid de tiroteo `fire-4` | Furia Tzaangor: Un Tzaangor gana Letal 5+ y +1 daño crítico al cargar junto a un Hechicero. | Capricious Plan: Plan caprichoso | 8 |
+| Ardid de tiroteo `fire-7` | no estaba | Psychic Cabal: Cábala psíquica | 8 |
+| Ardid de tiroteo `fire-8` | no estaba | Mutant Herd: Manada mutante | 8 |
+| Equipo `wc-ensorcelled-rounds` | no estaba | Ensorcelled Rounds: Munición hechizada | 8 |
+| Equipo `wc-daemonmaw-weapons` | no estaba | Daemonmaw Weapons: Armas fauces demoníacas | 9 |
+| Equipo `wc-arcane-robes` | no estaba | Arcane Robes: Túnicas arcanas | 9 |
+| Equipo `wc-sorcerous-scrolls` | no estaba | Sorcerous Scrolls: Pergaminos hechiceros | 9 |
+| Elección previa `wc-destiny-sight` | no estaba | Incorporeal Sight: Visión incorpórea | 5 |
+| Elección previa `wc-destiny-time` | no estaba | Time-Walk: Caminar en el tiempo | 5 |
+| Elección previa `wc-destiny-echoes` | no estaba | Echoes from the Warp: Ecos de la disformidad | 5 |
+| Elección previa `wc-destiny-swell` | no estaba | Warp Swell: Oleada disforme | 5 |
+| Elección previa `wc-destiny-appendage` | no estaba | Mutant Appendage: Apéndice mutante | 5 |
+| Elección previa `wc-destiny-flight` | no estaba | Immaterial Flight: Vuelo inmaterial | 6 |
+| Elección previa `wc-destiny-fate` | no estaba | Twist of Fate: Giro del destino | 6 |
+| Elección previa `wc-destiny-astral` | no estaba | Astral Bombardment: Bombardeo astral | 6 |
+| Elección previa `wc-destiny-master` | no estaba | Master of the Immaterium: Maestro del inmaterium | 6 |
+| Elección previa `wc-tempyrion-sight` | no estaba | Incorporeal Sight: Visión incorpórea | 5 |
+| Elección previa `wc-tempyrion-time` | no estaba | Time-Walk: Caminar en el tiempo | 5 |
+| Elección previa `wc-tempyrion-echoes` | no estaba | Echoes from the Warp: Ecos de la disformidad | 5 |
+| Elección previa `wc-tempyrion-swell` | no estaba | Warp Swell: Oleada disforme | 5 |
+| Elección previa `wc-tempyrion-appendage` | no estaba | Mutant Appendage: Apéndice mutante | 5 |
+| Elección previa `wc-tempyrion-flight` | no estaba | Immaterial Flight: Vuelo inmaterial | 6 |
+| Elección previa `wc-tempyrion-fate` | no estaba | Twist of Fate: Giro del destino | 6 |
+| Elección previa `wc-tempyrion-astral` | no estaba | Astral Bombardment: Bombardeo astral | 6 |
+| Elección previa `wc-tempyrion-master` | no estaba | Master of the Immaterium: Maestro del inmaterium | 6 |
+| Elección previa `wc-warpfire-sight` | no estaba | Incorporeal Sight: Visión incorpórea | 5 |
+| Elección previa `wc-warpfire-time` | no estaba | Time-Walk: Caminar en el tiempo | 5 |
+| Elección previa `wc-warpfire-echoes` | no estaba | Echoes from the Warp: Ecos de la disformidad | 5 |
+| Elección previa `wc-warpfire-swell` | no estaba | Warp Swell: Oleada disforme | 5 |
+| Elección previa `wc-warpfire-appendage` | no estaba | Mutant Appendage: Apéndice mutante | 5 |
+| Elección previa `wc-warpfire-flight` | no estaba | Immaterial Flight: Vuelo inmaterial | 6 |
+| Elección previa `wc-warpfire-fate` | no estaba | Twist of Fate: Giro del destino | 6 |
+| Elección previa `wc-warpfire-astral` | no estaba | Astral Bombardment: Bombardeo astral | 6 |
+| Elección previa `wc-warpfire-master` | no estaba | Master of the Immaterium: Maestro del inmaterium | 6 |
+
+## Wyrmblade
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Sombra del Culto, Agentes Asesinos | Familiar Territory: Territorio conocido | 5 |
+| Regla de facción | no estaba | Cult Agent: Agente del culto | 6 |
+| Regla de facción | no estaba | Cult Ambush: Emboscada del culto | 6 |
+| Ardid de estrategia `strat-1` | Desde las alcantarillas: Despliega hasta dos Neófitos desde los bordes laterales durante el punto de inflexión 1. | The Day Is at Hand: El día está cerca | 6 |
+| Ardid de estrategia `strat-2` | Fuego de emboscada: Tus Neófitos ganan Equilibrado al disparar contra enemigos que ya movieron este turno. | Crossfire: Fuego cruzado | 6 |
+| Ardid de estrategia `strat-5` | no estaba | One with the Shadows: Uno con las sombras | 7 |
+| Ardid de estrategia `strat-6` | no estaba | Divert and Disappear: Desviar y desaparecer | 7 |
+| Ardid de tiroteo `fire-3` | Duelo del Kelermorph: Dispara gratuitamente con todas las pistolas del Kelermorph cuando un enemigo se acerque a 6". | A Plan Generations in the Making: Un plan de generaciones | 8 |
+| Ardid de tiroteo `fire-4` | Guardia del Locus: El Locus intercepta un combate cercano dirigido a un especialista amigo adyacente. | Slink Into Darkness: Deslizarse en la oscuridad | 7 |
+| Ardid de tiroteo `fire-7` | no estaba | Coiled Serpent: Serpiente enroscada | 7 |
+| Ardid de tiroteo `fire-8` | no estaba | Unquestioning Loyalty: Lealtad incuestionable | 8 |
+| Equipo `wy-blasting-charges` | no estaba | Blasting Charges: Cargas de demolición | 8 |
+| Equipo `wy-cult-knives` | no estaba | Cult Knives: Cuchillos del culto | 8 |
+| Equipo `wy-explosive-traps` | no estaba | Explosive Traps: Trampas explosivas | 9 |
+| Equipo `wy-spotlights` | no estaba | Spotlights: Focos | 9 |
+
+## Farstalker Kinband
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Bribones y Mercenarios, Contrato de Caza | Farstalker: Acechante lejano | 5 |
+| Ardid de estrategia `strat-1` | Paso furtivo: Todos los agentes Kroot pueden realizar una acción de Reposicionar gratuita de hasta 3" al inicio del turno. | Cut-Throats: Degolladores | 6 |
+| Ardid de estrategia `strat-2` | Frenesí carroñero: Al incapacitar a un enemigo en combate, el Kroot recupera 1D3 heridas y gana Equilibrado. | Rogue: Canallas | 6 |
+| Ardid de estrategia `strat-5` | no estaba | Prey: Presa | 6 |
+| Ardid de estrategia `strat-6` | no estaba | Bound: Saltarines | 6 |
+| Ardid de tiroteo `fire-3` | Trampa de caza: Detén el movimiento de carga de un rival a 3" mediante disparo defensivo o bola de caza. | Savage Ambush: Emboscada salvaje | 7 |
+| Ardid de tiroteo `fire-4` | Cazador en las sombras: Conserva automáticamente un crítico en defensa cuando disparan contra un Kroot en cobertura. | Slip Away: Escurrirse | 7 |
+| Ardid de tiroteo `fire-7` | no estaba | Poach: Caza furtiva | 7 |
+| Ardid de tiroteo `fire-8` | no estaba | Vengeance for the Kinband: Venganza de la banda | 7 |
+| Equipo `fk-piercing-shot` | no estaba | Piercing Shot: Disparo perforante | 8 |
+| Equipo `fk-toxin-shot` | no estaba | Toxin Shot: Disparo tóxico | 8 |
+| Equipo `fk-meat` | no estaba | Meat: Carne | 8 |
+| Equipo `fk-trophy` | no estaba | Trophy: Trofeo | 8 |
+
+Queda como texto: Alegoría y Papel protagonista de la Void-Dancer Troupe (se eligen como gambito), Dones de Warpcoven (la app no impide repetirlos entre hechiceros ni aplica sus cambios de arma), Fauces demoníacas, Disparo perforante y tóxico de Farstalker, Territorio conocido y Trampas explosivas de Wyrmblade.

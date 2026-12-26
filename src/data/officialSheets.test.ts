@@ -467,6 +467,11 @@ const EQUIPMENT: Record<string, string[]> = {
   "legionaries": ["Warded Armour", "Tainted Rounds", "Chaos Talismans", "Malefic Blades"],
   "novitiates": ["Icon of Faith", "Sanctified Rounds", "Auto-Chastisers", "Holy Embrocations"],
   "pathfinders": ["Target Analysis Optic", "High-Intensity Markerlight", "Photon Grenade", "Orbital Survey Uplink"],
+  "phobos-strike-team": ["Purity Seals", "Additional Utility Grenades", "Combat Blades", "Special Issue Ammunition"],
+  "void-dancer-troupe": ["Wraithbone Talisman", "Shrieker Toxin Rounds", "Death Mask", "Understudy's Mask"],
+  "warpcoven": ["Ensorcelled Rounds", "Daemonmaw Weapons", "Arcane Robes", "Sorcerous Scrolls"],
+  "wyrmblade": ["Blasting Charges", "Cult Knives", "Explosive Traps", "Spotlights"],
+  "farstalker-kinband": ["Piercing Shot", "Toxin Shot", "Meat", "Trophy"],
 };
 
 test("cada equipo cotejado tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {

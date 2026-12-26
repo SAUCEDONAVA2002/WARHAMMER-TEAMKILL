@@ -103,5 +103,11 @@ export function armedTemplate(
   const isLegal = weaponOptionsOf(factionId, templateId).some(
     (option) => option.length === pick.weapons.length && option.every((weapon) => pick.weapons.includes(weapon)),
   );
-  return isLegal ? { ...template, weapons: pickWeapons(template, pick.weapons) } : template;
+  if (!isLegal) return template;
+  const weapons = pickWeapons(template, pick.weapons);
+  const { baseByWeapon, baseNote, ...sheet } = template;
+  if (!baseByWeapon) return { ...template, weapons };
+  const { baseOval } = baseByWeapon;
+  const isOval = baseByWeapon.weapons.some((weapon) => pick.weapons.includes(weapon));
+  return { ...sheet, weapons, ...(isOval ? { baseMm: baseOval[0], baseOval } : {}) };
 }

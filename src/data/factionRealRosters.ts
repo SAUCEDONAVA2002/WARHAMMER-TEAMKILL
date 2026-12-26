@@ -11667,6 +11667,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "wounds": 7,
         "baseMm": 25,
         "baseNote": "60 × 35 mm, ovalada, con arcabuz transuránico",
+        "baseByWeapon": { "weapons": [4, 5], "baseOval": [60, 35] },
         "portraitUrl": "/operatives/hunter-clade/op-07.jpg",
         "weapons": [
           {

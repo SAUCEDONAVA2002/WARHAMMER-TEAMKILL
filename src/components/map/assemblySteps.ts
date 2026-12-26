@@ -114,7 +114,7 @@ function cornersStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
   };
 }
 
-function rectangleZoneLines({ zones, width, height }: GeneratedMap, seats: Seat[]): string[] {
+function rectangleZoneLines({ zones, width, height, scenario }: GeneratedMap, seats: Seat[]): string[] {
   const [short, long] = zones;
   if (!short || !long) return [];
   const free = height / 2 - Math.max(...long.outline.map((p) => p.y));
@@ -122,6 +122,7 @@ function rectangleZoneLines({ zones, width, height }: GeneratedMap, seats: Seat[
     `Cada zona ocupa ${inches(short.width)} de su borde y entra ${inches(short.depth)}.`,
     `${seats[0]?.name}: al centro del borde corto, a ${inches((width - short.width) / 2)} de cada esquina.`,
     `${seats[1]?.name} y ${seats[2]?.name}: en los bordes largos, a ${inches(free)} del otro borde corto.`,
+    ...(scenario === "volkus" ? [] : [`Marca la línea media de tu zona, a ${inches(short.width / 2)} de cada lado: desde ahí se miden las piezas.`]),
   ];
 }
 

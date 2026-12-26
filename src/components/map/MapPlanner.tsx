@@ -67,7 +67,7 @@ const newRecord = (
   players,
   scenario,
   density,
-  ...(hasRectangleBoard({ players, scenario, board }) ? { board } : {}),
+  ...(hasRectangleBoard({ players, board }) ? { board } : {}),
   generatorVersion: GENERATOR_VERSION,
 });
 
@@ -210,7 +210,7 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
               value={scenarioOf(record)}
               onChange={(scenario) => propose({ scenario })}
             />
-            {record.players === 3 && scenarioOf(record) === "volkus" ? (
+            {record.players === 3 ? (
               <Segments
                 legend="Mesa"
                 options={BOARD_OPTIONS}

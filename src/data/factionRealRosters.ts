@@ -16632,6 +16632,532 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Artillero antiblindaje de precisión"
         ]
+      },
+      {
+        "id": "pathfinders-shasla",
+        "name": "Shas'la Rastreador",
+        "codename": "",
+        "role": "Explorador de línea",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-08.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-shasla-w1",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-shasla-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación grupal",
+            "description": "Al agotarse, debes activar a otro Shas'la Rastreador tuyo listo, si lo hay, antes de que active el rival. No más de dos seguidos."
+          },
+          {
+            "name": "Sin miedo en primera línea",
+            "description": "Puede usar Marcador láser en zona de control enemiga, y Retirarse le cuesta 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Explorador de línea"
+        ]
+      },
+      {
+        "id": "pathfinders-blooded",
+        "name": "Rastreador Iniciado en Sangre",
+        "codename": "",
+        "role": "Veterano biónico",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-09.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-blooded-w1",
+            "name": "Carabina de pulso silenciada",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "pathfinders-blooded-w2",
+            "name": "Brazo biónico",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Veterano",
+            "description": "En un punto de inflexión en que el Shas'ui eligió Mont'ka con Arte de la guerra, este agente puede usar Kauyon en su activación (y al revés)."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Veterano biónico"
+        ]
+      },
+      {
+        "id": "pathfinders-transpectral",
+        "name": "Rastreador de Interferencia Transpectral",
+        "codename": "",
+        "role": "Guerra electrónica",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-10.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-transpectral-w1",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-transpectral-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Visión multidimensional",
+            "description": "Cuando dispara, los enemigos no pueden quedar oscurecidos."
+          },
+          {
+            "name": "Interferencia de sistemas",
+            "description": "1 PA: un enemigo visible resta 1 a su LPA hasta el final de su próxima activación. No con orden Oculto ni en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Guerra electrónica"
+        ]
+      },
+      {
+        "id": "pathfinders-assault-grenadier",
+        "name": "Rastreador Granadero de Asalto",
+        "codename": "",
+        "role": "Granadero",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-11.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-assault-grenadier-w1",
+            "name": "Granada de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Devastadora 2",
+              "Limitada 1",
+              "Penetración 2",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "pathfinders-assault-grenadier-w2",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-assault-grenadier-w3",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Especialista en granadas",
+            "description": "Usa granadas frag y krak sin gastar usos del equipo, con el Impacto mejorado en 1."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Granadero"
+        ]
+      },
+      {
+        "id": "pathfinders-medical-technician",
+        "name": "Rastreador Técnico Médico",
+        "codename": "",
+        "role": "Médico de campaña",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/pathfinders/op-12.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-medical-technician-w1",
+            "name": "Carabina de pulso",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "pathfinders-medical-technician-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Médico!",
+            "description": "Una vez por punto de inflexión, si otro Pathfinder (no dron) visible a 3\" o menos fuera a quedar incapacitado y ninguno está en zona de control enemiga, queda con 1 herida, no puede ser incapacitado en esa acción y puede Correr gratis hasta la zona de control de este agente. Ambos restan 1 a su LPA hasta el final de su próxima activación. No vale si es blanco del mismo disparo."
+          },
+          {
+            "name": "Botiquín",
+            "description": "1 PA: un Pathfinder (no dron) en su zona de control recupera hasta 2D3 heridas; no el salvado por ¡Médico! en este punto de inflexión. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Médico de campaña"
+        ]
+      },
+      {
+        "id": "pathfinders-mb3-recon-drone",
+        "name": "Dron de Reconocimiento MB3",
+        "codename": "",
+        "role": "Dron de reconocimiento",
+        "apl": 3,
+        "mov": 6,
+        "save": 4,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/pathfinders/op-13.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-mb3-recon-drone-w1",
+            "name": "Cañón de ráfagas (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Pesada (solo Reposición)",
+              "Castigador"
+            ]
+          },
+          {
+            "id": "pathfinders-mb3-recon-drone-w2",
+            "name": "Cañón de ráfagas (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Pesada (solo Reposición)",
+              "Castigador",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "pathfinders-mb3-recon-drone-w3",
+            "name": "Embestida",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Analizar",
+            "description": "Con Marcador láser, los demás enemigos visibles para este agente y a 3\" o menos del elegido también ganan una ficha."
+          },
+          {
+            "name": "Dron",
+            "description": "Solo puede hacer Carga, Correr, Retirarse, Combatir, Marcador láser, Reposición y Disparar; no usa armas ajenas a su ficha. Para controlar marcadores su LPA cuenta 1 menos. Su cabeza es el disco superior."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Dron de reconocimiento"
+        ]
+      },
+      {
+        "id": "pathfinders-mv1-gun-drone",
+        "name": "Dron de Armas MV1",
+        "codename": "",
+        "role": "Dron de armas",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/pathfinders/op-14.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-mv1-gun-drone-w1",
+            "name": "Carabina de pulso gemela",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante"
+            ]
+          },
+          {
+            "id": "pathfinders-mv1-gun-drone-w2",
+            "name": "Embestida",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Dron",
+            "description": "Solo puede hacer Carga, Correr, Retirarse, Combatir, Reposición y Disparar; no usa armas ajenas a su ficha. Para controlar marcadores su LPA cuenta 1 menos. Su cabeza es el disco superior."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Dron de armas"
+        ]
+      },
+      {
+        "id": "pathfinders-mv4-shield-drone",
+        "name": "Dron Escudo MV4",
+        "codename": "",
+        "role": "Dron escudo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/pathfinders/op-15.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-mv4-shield-drone-w1",
+            "name": "Embestida",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Dron",
+            "description": "Solo puede hacer Carga, Correr, Retirarse, Combatir y Reposición; no usa armas ajenas a su ficha. Para controlar marcadores su LPA cuenta 1 menos. Su cabeza es el disco superior."
+          },
+          {
+            "name": "Generador de escudo",
+            "description": "Ignora la regla Penetración. Una vez por punto de inflexión puede ignorar el daño de un dado de ataque Normal. Protocolos de salvación le cuesta 0 PM si es el dron elegido."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Dron escudo"
+        ]
+      },
+      {
+        "id": "pathfinders-mv7-marker-drone",
+        "name": "Dron Marcador MV7",
+        "codename": "",
+        "role": "Dron marcador",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/pathfinders/op-16.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-mv7-marker-drone-w1",
+            "name": "Embestida",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcador láser de alta intensidad",
+            "description": "Con Marcador láser, el enemigo elegido gana dos fichas en lugar de una."
+          },
+          {
+            "name": "Dron",
+            "description": "Solo puede hacer Carga, Correr, Retirarse, Combatir, Marcador láser y Reposición; no usa armas ajenas a su ficha. Para controlar marcadores su LPA cuenta 1 menos. Su cabeza es el disco superior."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Dron marcador"
+        ]
+      },
+      {
+        "id": "pathfinders-mv31-pulse-accelerator-drone",
+        "name": "Dron Acelerador de Pulsos MV31",
+        "codename": "",
+        "role": "Dron de apoyo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/pathfinders/op-17.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-mv31-pulse-accelerator-drone-w1",
+            "name": "Embestida",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Acelerador de pulsos",
+            "description": "1 PA: hasta su próxima activación o hasta quedar incapacitado, las armas de pulso de otros Pathfinder a 3\" o menos tienen Letal 5+ y Severo."
+          },
+          {
+            "name": "Dron",
+            "description": "Solo puede hacer Carga, Correr, Retirarse, Combatir, Acelerador de pulsos y Reposición; no usa armas ajenas a su ficha. Para controlar marcadores su LPA cuenta 1 menos. Su cabeza es el disco superior."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Dron de apoyo"
+        ]
+      },
+      {
+        "id": "pathfinders-mv33-grav-inhibitor-drone",
+        "name": "Dron Inhibidor Gravitatorio MV33",
+        "codename": "",
+        "role": "Dron inhibidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/pathfinders/op-18.jpg",
+        "weapons": [
+          {
+            "id": "pathfinders-mv33-grav-inhibitor-drone-w1",
+            "name": "Embestida",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Dron",
+            "description": "Solo puede hacer Carga, Correr, Retirarse, Combatir y Reposición; no usa armas ajenas a su ficha. Para controlar marcadores su LPA cuenta 1 menos. Su cabeza es el disco superior."
+          },
+          {
+            "name": "Inhibidor gravitatorio",
+            "description": "Un enemigo que se mueva (salvo al Correr) visible y a 6\" o menos cuenta 2\" más de distancia, sin las distancias extra de terreno Obstructivo y Accesible. Al combatir visible a 6\" o menos, empeora 1 el Impacto cuerpo a cuerpo (acumulable con estar herido)."
+          }
+        ],
+        "keywords": [
+          "Rastreadores",
+          "Xenos",
+          "Dron inhibidor"
+        ]
       }
     ]
   },

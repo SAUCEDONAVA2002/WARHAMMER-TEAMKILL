@@ -150,7 +150,12 @@ const RULES: Record<string, RosterRule> = {
     fixed: { "nobz-mob-bomb-grot": 1, "nobz-mob-knife-grot": 1, "nobz-mob-gun-grot": 1 },
   },
   novitiates: { leaders: ["novitiates-superior"], repeatable: ["novitiates-militant"], max: { "novitiates-purgatus": 2 } },
-  pathfinders: { leaders: ["pathfinders-shasui"], max: { "pathfinders-weapons-expert": 2 } },
+  pathfinders: {
+    leaders: ["pathfinders-shasui"],
+    repeatable: ["pathfinders-shasla"],
+    max: { "pathfinders-weapons-expert": 2 },
+    weight: { "pathfinders-mb3-recon-drone": 2 },
+  },
   "phobos-strike-team": { leaders: ["infiltrator-sergeant", "incursor-sergeant", "reiver-sergeant"] },
   "plague-marines": { leaders: ["champion"] },
   ratlings: {

@@ -13345,7 +13345,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Desmembramiento horrible", "description": "Al incapacitar a un enemigo combatiendo o replicando, otro enemigo visible y a 3\" de él o del caído resta 1 a su LPA hasta el final de su siguiente activación." },
-          { "name": "Tajo", "description": "Inflige 2D3 de daño a cada otro operativo visible a 2\" (tirada por separado). Cuenta como Combatir; no con orden Oculto ni en la misma activación que Corte desde arriba, Carga con garras o dos Combatir.", "apCost": 1 }
+          { "name": "Tajo", "description": "Inflige 2D3 de daño a cada otro operativo visible a 2\" (tirada por separado). No con orden Oculto ni en la misma activación que Corte desde arriba, Carga con garras o dos Combatir.", "apCost": 1 }
         ],
         "keywords": ["Ala Asesina", "Caos", "Carnicero con hacha sierra"]
       },
@@ -13653,7 +13653,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Terroquímica", "description": "Regla de arma: un crítico que causa daño da al objetivo una ficha de Terroquímica; al activarse un operativo con esa ficha sufre D3 de daño." },
-          { "name": "Envenenar Objetivo", "description": "Pon tu ficha de Terroquímica en un marcador de objetivo que controle; el primer enemigo sin ficha que lo dispute sufre 2D3 de daño y recibe la ficha. No en alcance de control enemigo." }
+          { "name": "Envenenar Objetivo", "description": "Pon tu ficha de Terroquímica en un marcador de objetivo que controle; el primer enemigo sin ficha que lo dispute sufre 2D3 de daño y recibe la ficha. No un marcador en el alcance de control de un enemigo ni uno que ya tenga ficha; no en alcance de control enemigo." }
         ],
         "keywords": [
           "Garra Némesis",
@@ -14088,7 +14088,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "¡Dejad de hacer el tonto!", "description": "Gambito estratégico de apoyo (si está en la zona): un no-Grot amigo visible a 6\" gana una ficha de Cabreo si no tenía." },
-          { "name": "Amenaza verde", "description": "Una vez por batalla: al combatir, tras resolver tu primer dado resuelve otro de inmediato (sin quitar fichas de Cabreo en ninguno); o al disparar con arma akribilladora, antes de repetir, tira un dado extra por cada éxito retenido de la primera tirada (no se pueden repetir)." }
+          { "name": "Amenaza verde", "description": "Una vez por batalla: al combatir, tras resolver tu primer dado resuelve otro de inmediato (sin quitar fichas de Cabreo en ninguno); o al disparar con arma akribilladora, antes de repetir, tira un dado extra por cada éxito retenido de la primera tirada (en esa secuencia no puedes repetir dados ni conservar como éxito uno que no lo sea)." }
         ],
         "keywords": ["Mob de Nobz", "Xenos", "Líder orko"]
       },
@@ -14286,7 +14286,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "nobz-mob-gun-grot-w3", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
         "rules": [
-          { "name": "¡Eh, eso es mío!", "description": "Si dispara con un arma de su ficha a 6\" de un no-Grot amigo, después sufre 2D3 de daño." },
+          { "name": "¡Eh, eso es mío!", "description": "Si dispara con un arma de su ficha visible y a 6\" o menos de un no-Grot amigo, después sufre 2D3 de daño." },
           { "name": "¡Déjame probar esa!", "description": "Una vez por punto de inflexión, si un no-Grot amigo visible y a 3\" dispara sin hacer daño, repite la secuencia con el kombi-kohete (akribillador) de un Jefe Noble; no cuenta como otro Disparar." }
         ],
         "keywords": ["Mob de Nobz", "Xenos", "Grot tirador"]
@@ -15623,7 +15623,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Bendición del Abuelo",
-            "description": "Bendición del Abuelo: si un enemigo con tu ficha de Veneno pierde heridas a 7″ o menos de él, recupera hasta esa cantidad (máx. 3 por punto de inflexión)."
+            "description": "Si un enemigo con tu ficha de Veneno pierde heridas a 7″ o menos de él, recupera hasta esa cantidad (máx. 3 por punto de inflexión; no si está incapacitado)."
           }
         ],
         "keywords": [

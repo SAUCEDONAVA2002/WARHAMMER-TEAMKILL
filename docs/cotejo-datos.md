@@ -1113,3 +1113,117 @@ Diferencias:
 | Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
 |---|---|---|---|---|
 | Sargento, Asidero en la realidad | Al contraatacar | Al contraactuar (counteract) | 1 | corregido |
+
+## Mandrakes (Mandrágoras)
+
+Fuente: `eng_02-12_kill_team_team_rules_mandrakes-4r3ce9lvn0-2y6g3camgx.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Acechante Nocturno | MANDRAKE NIGHTFIEND | 2 / 7" / 5+ / 9 | 2 / 7" / 5+ / 9 | 2 de 2 | - / - | 1 | igual |
+| Abisal | MANDRAKE ABYSSAL | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 3 de 3 | 1 / 1 | 1 | igual |
+| Selector de la Carne | MANDRAKE CHOOSER OF THE FLESH | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Fauces del Lamento | MANDRAKE DIRGEMAW | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 3 de 3 | 1 / 1 | 2 | igual |
+| Tejesombras | MANDRAKE SHADEWEAVER | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 2 de 2 | 1 / 1 | 2 | igual |
+| Guerrero Mandrako | MANDRAKE WARRIOR | 2 / 7" / 5+ / 8 | 2 / 7" / 5+ / 8 | 2 de 2 | - / - | 3 | igual |
+
+Composición y topes (pág. 14): Acechante Nocturno y 8 de la lista; solo se repite el Guerrero: la app coincide.
+
+Sin diferencias.
+
+## Murderwing (Ala Asesina)
+
+Fuente: `eng_02-12_kill_team_team_rules_murderwing-zxllmaqp3f-lgnyy66vvq.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Señor del Caos | MURDERWING CHAOS LORD | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 7 de 7 | - / - | 1 | igual |
+| Campeón del Caos | MURDERWING CHAMPION | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 5 de 5 | - / - | 1 | igual |
+| Garra Maldita | MURDERWING CURSECLAW | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 2 | igual |
+| Depredador | MURDERWING DEPREDATOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Maestro Cazador | MURDERWING HUNTMASTER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 3 | igual |
+| Raptor | MURDERWING RAPTOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | - / - | 3 | igual |
+| Chillón | MURDERWING SHRIEKER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 3 | igual |
+| Abrasacielos | MURDERWING SKYSEAR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 4 | igual |
+| Garra Disforme | MURDERWING WARP TALON | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 1 de 1 | - / - | 4 | igual |
+
+Composición y topes (pág. 15): Señor del Caos y 5 de la lista; solo se repite el Raptor; máximo dos agentes con pistola de plasma, meltagun o plasma gun (pág. 15, asterisco): la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Depredador, Tajo | Decía que cuenta como Combatir | La ficha no lo dice; la errata anterior que lo decía está tachada | 2 (errata pág. 12) | corregido |
+
+La ficha de Garra Disforme conserva la frase de oscurecido que el historial de erratas muestra tachada; se siguió la ficha.
+
+## Nemesis Claw (Garra Némesis)
+
+Fuente: `eng_28-10_kill_team_team_rules_nemesis_claw-ybccnd9qcw-2c6utdqxa5.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Visionario | NIGHT LORD VISIONARY | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 7 de 7 | 1 / 1 | 1 | igual |
+| Sembrador del Miedo | NIGHT LORD FEARMONGER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | 1 / 1 | 1 | corregido |
+| Ventrilokar | NIGHT LORD VENTRILOKAR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1 / 1 | 3 | igual |
+| Ladrón de Pieles | NIGHT LORD SKINTHIEF | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Artillero Garra Némesis | NIGHT LORD GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 2 | igual |
+| Artillero Pesado | NIGHT LORD HEAVY GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 6 de 6 | - / - | 2 | igual |
+| Aullador | NIGHT LORD SCREECHER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 1 de 1 | - / - | 2 | igual |
+| Guerrero Garra Némesis | NIGHT LORD WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | - / - | 3 | igual |
+
+Composición y topes (pág. 13): Visionario y 5 de la lista; solo se repite el Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sembrador del Miedo, Envenenar Objetivo | Sin condición sobre el marcador | No en control de un enemigo ni con ficha previa | 1 | corregido |
+
+## Nobz Mob (Mob de Nobz)
+
+Fuente: `eng_09-12_kill_team_team_rules_nobz_mob-vlroswi1qu-kypyw8wxyg.pdf` (actualizado 09/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Jefe Matón | KILLA BOSS | 3 / 6" / 5+ / 16 | 3 / 6" / 5+ / 16 | 8 de 8 | - / - | 1 | corregido |
+| Jefe Noble | BOSS NOB | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 5 de 5 | - / - | 1 | igual |
+| Jefe Dakka | DAKKA BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 4 de 4 | - / - | 1 | igual |
+| Jefe Hacka | HACKA BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 2 de 2 | 1 / 1 | 2 | igual |
+| Jefe Garra | KLAW BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 1 de 1 | - / - | 2 | igual |
+| Jefe Porrazo | KLOBBER BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 4 de 4 | 1 / 1 | 2, 3 | igual |
+| Jefe Quemador | SKORCHA BOSS | 3 / 6" / 5+ / 15 | 3 / 6" / 5+ / 15 | 6 de 6 | - / - | 3 | igual |
+| Grot Bomba | BOMB GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 3 de 3 | - / - | 3 | igual |
+| Grot Cuchillo | KNIFE GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 2 de 2 | - / - | 4 | igual |
+| Grot Pistolero | GUN GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 3 de 3 | - / - | 4 | corregido |
+
+Composición y topes (pág. 12): Jefe Matón, los tres Grots y 4 de la lista; solo se repite el Jefe Noble: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Jefe Matón, Amenaza verde | Solo prohibía repetir los dados extra | En esa secuencia no se repiten dados ni cuentan como éxito los que no lo son | 1 | corregido |
+| Grot Pistolero, ¡Eh, eso es mío! | No pedía visibilidad | Visible y a 6" o menos | 4 | corregido |
+
+## Plague Marines (Marines de Plaga)
+
+Fuente: `eng_28-10_kill_team_team_rules_plague_marines-g24es2y2sf-w099ltpkoa.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Campeón Marine de Plaga | PLAGUE MARINE CHAMPION | 3 / 5" / 3+ / 15 | 3 / 5" / 3+ / 15 | 3 de 3 | - / - | 1 | corregido |
+| Granadero Marine de Plaga | PLAGUE MARINE BOMBARDIER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | - / - | 1 | igual |
+| Guerrero Marine de Plaga | PLAGUE MARINE WARRIOR | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Luchador de Plaga | PLAGUE MARINE FIGHTER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | 1 / 1 | 1 | igual |
+| Artillero Pesado | PLAGUE MARINE HEAVY GUNNER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 3 de 3 | - / - | 1 | igual |
+| Lanzaplagas Maligno | MALIGNANT PLAGUECASTER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 3 de 3 | 1, 1 / 1, 1 | 2 | igual |
+| Portador del Icono | PLAGUE MARINE ICON BEARER | 3 / 5" / 3+ / 14 | 3 / 5" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 10): Campeón y 5 de la lista, sin repetir: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Campeón, Bendición del Abuelo | Título repetido en el texto; sin la excepción de incapacitado | No si está incapacitado | 1 | corregido |

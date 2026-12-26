@@ -2,10 +2,16 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { buildShooting, type Fighter } from "../components/board/combat/buildCombat";
 import type { OperativeState, OperativeTemplate, WeaponProfile } from "../types/game";
-import { startCombat, type SideContext } from "./combatStages";
+import {
+  awaitingCover,
+  chooseCover,
+  decidingSides,
+  keepDice,
+  startCombat,
+  type SideContext,
+} from "./combatStages";
 import { parseWeaponRules } from "./kt24Rules";
 import {
-  bestVantageCover,
   hasVantageCover,
   isHiddenInCover,
   needsCoverTerrain,
@@ -165,24 +171,6 @@ describe("salvación mejorada contra Vantage", () => {
     assert.equal(hasVantageCover("conceal", true, ["Saturación"], 2, "light"), false);
   });
 
-  const hit = (id: string, isCrit: boolean) => ({ id, value: isCrit ? 6 : 4, isSuccess: true, isCrit });
-  const best = (crits: boolean[], rules: string[] = []) =>
-    bestVantageCover({
-      attackDice: crits.map((isCrit, i) => hit(`atk-${i}`, isCrit)),
-      parsed: parseWeaponRules(rules),
-      save: 4,
-      stormShield: false,
-      dmgNormal: 3,
-      dmgCrit: 4,
-      woundsRemaining: 20,
-    });
-
-  test("elige la que más protege según los dados de ataque", () => {
-    assert.equal(best([false, false, false, false]), "extra");
-    assert.equal(best([true]), "crit");
-    assert.equal(best([false, false], ["Penetración 2"]), "crit");
-  });
-
   const attack = (rules: string[], physical = false) =>
     startCombat(
       buildShooting({
@@ -199,12 +187,52 @@ describe("salvación mejorada contra Vantage", () => {
       context,
     );
 
-  test("los dados de la app guardan un crítico o dos normales sin tirar", () => {
-    const { defenseDice, attackDice } = attack([]);
-    const kept = defenseDice.filter((die) => die.autoRetained);
-    assert.equal(defenseDice.length, 3);
-    assert.ok(kept.length === 2 || (kept.length === 1 && kept[0].isCrit));
-    assert.equal(attackDice[0].setup?.vantageCover, true);
+  /** La primera semilla con la que el ataque deja algún éxito que parar. */
+  const asked = (rules: string[] = []) => {
+    const input = buildShooting({
+      attacker: fighter("a", "engage"),
+      defender: fighter("b", "conceal"),
+      weapon: rifle(rules),
+      physical: false,
+      inCover: true,
+      obscured: false,
+      vantage: 2,
+      coverTerrain: "light",
+    });
+    const combat = Array.from({ length: 50 }, (_, i) => startCombat(input, `s${i}`, context)).find((rolled) =>
+      rolled.attackDice.some((die) => die.isSuccess),
+    );
+    assert.ok(combat);
+    return combat;
+  };
+
+  test("la defensa espera a que el defensor conteste", () => {
+    const combat = asked();
+    assert.equal(awaitingCover(combat), true);
+    assert.equal(combat.status, "rolling");
+    assert.equal(combat.defenseDice.length, 0);
+    assert.deepEqual(decidingSides(combat), ["defender"]);
+    for (const side of ["attacker", "defender"] as const) assert.throws(() => keepDice(combat, side, context));
+  });
+
+  test("guarda lo que eligió: un crítico o dos normales", () => {
+    const kept = (cover: "crit" | "extra") => {
+      const done = chooseCover(asked(), cover, context);
+      assert.equal(done.defenseDice.length, 3);
+      assert.throws(() => chooseCover(done, cover, context));
+      return done.defenseDice.filter((die) => die.autoRetained).map((die) => die.isCrit);
+    };
+    assert.deepEqual(kept("crit"), [true]);
+    assert.deepEqual(kept("extra"), [false, false]);
+  });
+
+  test("con un solo dado de defensa no pregunta y guarda el crítico", () => {
+    const combat = asked(["Penetración 2"]);
+    assert.equal(awaitingCover(combat), false);
+    assert.deepEqual(
+      combat.defenseDice.map((die) => die.isCrit),
+      [true],
+    );
   });
 
   test("con dados físicos queda anotada en la tirada", () => {

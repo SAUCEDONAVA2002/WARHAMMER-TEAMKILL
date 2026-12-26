@@ -441,7 +441,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                       ? "Vantage: el terreno ligero no lo oculta. Saturación anula su cobertura."
                       : rules.seek
                         ? "Buscar: es objetivo válido y guarda su cobertura normal, sin la mejora de Vantage."
-                        : "Vantage: es objetivo válido y su cobertura mejora. Guarda 1 éxito como crítico, o 2 normales."}
+                        : "Vantage: es objetivo válido y su cobertura mejora. El defensor elige guardar 1 crítico o 2 normales."}
               </p>
             ) : null}
 

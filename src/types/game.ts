@@ -212,6 +212,8 @@ export interface CombatSetup {
   effects?: Partial<Record<"attacker" | "defender", SideEffects>>;
   stormShield?: boolean;
   vantageCover?: boolean;
+  /** "pending": el ataque ya se cerró y el defensor aún no ha contestado. */
+  coverChoice?: "pending" | "crit" | "extra";
   reply?: ReplyWeapon;
   spread?: CombatSpread;
   /** Se tira con dados de verdad: la app dice qué tirar y el daño se escribe a mano. */

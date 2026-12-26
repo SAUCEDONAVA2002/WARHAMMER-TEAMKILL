@@ -32,6 +32,7 @@ import {
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
+  chooseCover,
   keepDice,
   rerollDice,
   rerollEntry,
@@ -52,6 +53,7 @@ import {
 } from "./combatStages";
 import { armamentFromLogs } from "./armament";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
+import type { VantageCover } from "./kt24Rules";
 import { deploymentFromLogs } from "./deployment";
 import type { GrenadeKind } from "../data/grenades";
 import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "./grenades";
@@ -180,6 +182,8 @@ export interface KeepCombatDiceInput {
   playerId: string;
   /** De quién se cierra la decisión: la propia, o la del rival si dejó de responder. */
   side: CombatSide;
+  /** Solo el defensor: cómo guarda la cobertura mejorada de Vantage. */
+  cover?: VantageCover;
 }
 
 export interface ChooseMeleeDieInput {
@@ -1965,9 +1969,11 @@ async function saveCombatStep(
   next: CombatPatch,
 ): Promise<boolean> {
   const sb = getSupabaseClient();
-  const column = side === "attacker" ? "attack_dice" : "defense_dice";
-  const dice = side === "attacker" ? combat.attackDice : combat.defenseDice;
-  const nextDice = side === "attacker" ? next.attackDice : next.defenseDice;
+  // Sin tirada de defensa todavía (cobertura por elegir), la versión está en los dados de ataque.
+  const onAttack = side === "attacker" || (combat.mode === "shoot" && combat.defenseDice.length === 0);
+  const column = onAttack ? "attack_dice" : "defense_dice";
+  const dice = onAttack ? combat.attackDice : combat.defenseDice;
+  const nextDice = onAttack ? next.attackDice : next.defenseDice;
   const { data, error } = await sb
     .from("combat_rolls")
     .update(combat.mode === "fight" ? { [column]: nextDice } : combatPatchRow(next))
@@ -2099,9 +2105,13 @@ export async function keepCombatDice(
 
   const before = await fetchSnapshot(code);
   const combat = activeCombatOf(before, combatRollId, input.playerId);
+  if (input.cover && input.playerId !== combat.defenderPlayerId) {
+    throw new BackendError("La cobertura la elige el defensor.", "FORBIDDEN_COMBAT", 403);
+  }
   let next: CombatPatch;
   try {
-    next = keepDice(combat, input.side, combatContext(before, combat));
+    const context = combatContext(before, combat);
+    next = input.cover ? chooseCover(combat, input.cover, context) : keepDice(combat, input.side, context);
   } catch (err: unknown) {
     throw stageError(err);
   }

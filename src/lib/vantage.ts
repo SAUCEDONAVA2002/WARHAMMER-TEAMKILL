@@ -1,14 +1,5 @@
-import type { DiceDieResult, OperativeState } from "../types/game";
-import {
-  coverDice,
-  defenseCount,
-  parseWeaponRules,
-  readDie,
-  resolveShot,
-  retainedCrits,
-  type ParsedWeaponRules,
-  type VantageCover,
-} from "./kt24Rules";
+import type { OperativeState } from "../types/game";
+import { parseWeaponRules } from "./kt24Rules";
 import { validTarget } from "./officialRules";
 
 /**
@@ -62,38 +53,4 @@ export function hasVantageCover(
 ): boolean {
   const { seek, saturate } = parseWeaponRules(rules);
   return !validTarget(order, inCover) && drop > 0 && terrain === "light" && !seek && !saturate;
-}
-
-/**
- * La mejora que más protege al defensor con los dados de ataque ya retenidos: la de menor daño
- * esperado, sin contar más heridas de las que le quedan.
- */
-export function bestVantageCover(options: {
-  attackDice: DiceDieResult[];
-  parsed: ParsedWeaponRules;
-  save: number;
-  stormShield: boolean;
-  dmgNormal: number;
-  dmgCrit: number;
-  woundsRemaining: number;
-}): VantageCover {
-  const { attackDice, parsed, save, stormShield, dmgNormal, dmgCrit, woundsRemaining } = options;
-  const count = defenseCount(parsed, retainedCrits(attackDice) > 0, stormShield);
-  const expected = (improved: VantageCover): number => {
-    let pools = [coverDice(save, improved).slice(0, count)];
-    for (let i = pools[0].length; i < count; i++) {
-      pools = pools.flatMap((pool) =>
-        [1, 2, 3, 4, 5, 6].map((value) => [
-          ...pool,
-          { id: `def-${i}`, value, ...readDie(value, save, 6), cancelledBy: null },
-        ]),
-      );
-    }
-    const total = pools.reduce((sum, defenseDice) => {
-      const shot = resolveShot({ attackDice, defenseDice, parsed, dmgNormal, dmgCrit });
-      return sum + Math.min(shot.resolvedDamage, woundsRemaining);
-    }, 0);
-    return total / pools.length;
-  };
-  return expected("extra") < expected("crit") ? "extra" : "crit";
 }

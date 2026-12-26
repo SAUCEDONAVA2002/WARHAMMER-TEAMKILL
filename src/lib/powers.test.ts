@@ -4,6 +4,7 @@ import type { DiceDieResult, PowerAction, SideEffects, StagePower } from "../typ
 import { effectUses } from "./effectUses";
 import { applyChoice, legalBlocks, strikeDamage } from "./fight";
 import {
+  chooseCover,
   CombatStageError,
   keepDice,
   meleeFight,
@@ -137,18 +138,20 @@ describe("poderes después de tirar", () => {
 });
 
 describe("cobertura mejorada de Vantage", () => {
-  const defended = (attack: number[], powers: StagePower[]): StagedCombat => {
+  const defended = (attack: number[], powers: StagePower[], cover: "crit" | "extra"): StagedCombat => {
     const combat = roll("shoot", pool("atk", attack), [], { defender: { powers } });
     const [first, ...rest] = combat.attackDice;
     const attackDice = [{ ...first, setup: { ...first.setup, vantageCover: true } }, ...rest];
-    const next = keepDice({ ...combat, attackDice, inCover: true }, "attacker", { ...NOBODY, defender: side(1) });
+    const context = { ...NOBODY, defender: side(1) };
+    const asked = keepDice({ ...combat, attackDice, inCover: true }, "attacker", context);
+    const next = chooseCover(asked, cover, context);
     assert.equal(next.status, "rolling");
     return next;
   };
   const kept = ({ defenseDice }: StagedCombat) => defenseDice.filter((die) => die.autoRetained).map((die) => [die.id, die.isCrit]);
 
   test("el crítico que guarda no se repite y sigue ahí al repetir otro dado", () => {
-    const combat = defended([6], []);
+    const combat = defended([6], [], "crit");
     assert.deepEqual(kept(combat), [["def-0", true]]);
     assert.throws(() => rerollDice(combat, "defender", "command", ["def-0"], { ...NOBODY, defender: side(1) }), CombatStageError);
     const again = rerollDice(combat, "defender", "command", ["def-1"], { ...NOBODY, defender: side(1) });
@@ -157,7 +160,7 @@ describe("cobertura mejorada de Vantage", () => {
   });
 
   test("con dos éxitos guardados, mejorar uno a crítico conserva el otro", () => {
-    const combat = defended([5, 5, 5, 6], [power({ kind: "raise", from: "normal", limit: 1 })]);
+    const combat = defended([5, 5, 5, 6], [power({ kind: "raise", from: "normal", limit: 1 })], "extra");
     assert.deepEqual(kept(combat), [["def-0", false], ["def-1", false]]);
     assert.throws(() => rerollDice(combat, "defender", "command", ["def-0"], { ...NOBODY, defender: side(1) }), CombatStageError);
     const raised = rerollDice(combat, "defender", "power", ["def-0"], NOBODY, "poder");

@@ -14,11 +14,12 @@ export const ALWAYS: readonly Situation[] = ["shoot", "fight", "reply", "target"
 /** Sin `id` ni `name` se toman del ardid, del equipo o de la táctica de la que sale la regla. */
 export type EffectDraft = Omit<AutoEffect, "id" | "name" | "factionId"> & Partial<Pick<AutoEffect, "id" | "name">>;
 
-function sourceName(factionId: string, { ploys, gear, tactic, limit }: EffectDraft): string | undefined {
+function sourceName(factionId: string, { ploys, gear, upgrade, tactic, limit }: EffectDraft): string | undefined {
   const ploy = ploys?.[0] ?? limit?.ploy;
   if (ploy) return FACTION_MAP[factionId]?.ploys.find((item) => item.id === ploy)?.name;
   const loadout = FACTION_LOADOUTS[factionId];
   if (gear) return loadout?.equipment.find((item) => item.id === gear)?.name;
+  if (upgrade) return loadout?.upgrades?.flatMap((group) => group.options).find((option) => option.id === upgrade)?.name;
   return loadout?.choices?.flatMap((choice) => choice.options).find((option) => option.id === tactic)?.name;
 }
 
@@ -29,7 +30,7 @@ export const ours = (id: string): AutoEffect["token"] => ({ on: "team", id });
 
 export const team = (factionId: string, drafts: readonly EffectDraft[]): AutoEffect[] =>
   drafts.map((draft) => {
-    const id = draft.id ?? draft.ploys?.[0] ?? draft.limit?.ploy ?? draft.gear ?? draft.tactic;
+    const id = draft.id ?? draft.ploys?.[0] ?? draft.limit?.ploy ?? draft.gear ?? draft.upgrade ?? draft.tactic;
     const name = draft.name ?? sourceName(factionId, draft);
     if (!id || !name) throw new Error(`Regla automática sin origen en ${factionId}: ${draft.text}`);
     return { ...draft, id, name, factionId };

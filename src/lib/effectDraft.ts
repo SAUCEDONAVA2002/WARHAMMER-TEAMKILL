@@ -94,6 +94,8 @@ export interface AutoEffect {
   /** Opción que se eligió al usar ese ardid. */
   chosen?: string;
   gear?: string;
+  /** Mejora de ficha elegida antes de la partida. */
+  upgrade?: string;
   /** Táctica de Capítulo del comando. */
   tactic?: string;
   /** Ficha propia que tiene que llevar encima quien aplica la regla, su rival o alguno de su comando en pie. */

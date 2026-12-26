@@ -179,11 +179,13 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     "lead-player": cross(any(3, 1, 2), any(4, 5, 6, 7, 8)),
     "player-kiss": cross(any(3, 1, 2), [[4]]),
     "player-caress": cross(any(3, 1, 2), [[4]]),
-    "player-neuro": cross([[1]], any(2, 3)),
+    "player-neuro": cross(any(1, 4, 5), any(2, 3)),
     shadowseer: cross([[1]], any(3, 2), [[4]]),
   },
   warpcoven: {
-    "warpcoven-hechicero": cross([[1], [4], [5, 6]], [[2, 7], [7, 8], [3, 7]]),
+    "warpcoven-hechicero": cross([[1]], [[2, 7], [7, 8], [3, 7]]),
+    "warpcoven-hechicero-tempyrion": cross([[4]], [[2, 7], [7, 8], [3, 7]]),
+    "warpcoven-hechicero-fuego": cross([[5, 6]], [[2, 7], [7, 8], [3, 7]]),
     "warpcoven-rubrica-artillero": cross([[1, 2], [3]], [[4]]),
     "warpcoven-tzaangor-campeon": any(1, 2),
     "warpcoven-tzaangor-guerrero": [[1, 2], [3], [4]],
@@ -265,7 +267,7 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
   ],
   "scout-squad": onceEach("heavy-gunner", 2, 4),
   "void-dancer-troupe": [
-    { max: 1, picks: { "lead-player": [1], "player-kiss": [1], "player-caress": [1] } },
+    { max: 1, picks: { "lead-player": [1], "player-kiss": [1], "player-caress": [1], "player-neuro": [4] } },
     { max: 1, picks: { "lead-player": [2], "player-kiss": [2], "player-caress": [2], "player-neuro": [1], shadowseer: [2] } },
   ],
   warpcoven: [

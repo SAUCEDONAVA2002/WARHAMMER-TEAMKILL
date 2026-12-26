@@ -7,6 +7,8 @@ import type { FactionData } from "../types/game";
 interface RosterRule {
   /** Solo uno de ellos puede ir en el comando. */
   leaders: string[];
+  /** Al menos una de estas fichas va en el comando: su lugar no lo puede ocupar nadie más. */
+  required?: string[];
   /** Sin tope propio: completan el comando. */
   repeatable?: string[];
   max?: Record<string, number>;
@@ -167,11 +169,12 @@ const RULES: Record<string, RosterRule> = {
     fixed: { "tempestus-aquilons-servo-sentry": 1 },
   },
   "vespid-stingwings": { leaders: ["strain-leader"], repeatable: ["warrior"], fixed: { "oversight-drone": 1 } },
-  "void-dancer-troupe": { leaders: ["lead-player"], repeatable: ["player-kiss", "player-caress"] },
+  "void-dancer-troupe": { leaders: ["lead-player"], repeatable: ["player-kiss", "player-caress", "player-neuro"] },
   warpcoven: {
     leaders: [],
     repeatable: ["warpcoven-rubrica-guerrero", "warpcoven-tzaangor-guerrero"],
-    max: { "warpcoven-hechicero": 3 },
+    required: ["warpcoven-hechicero", "warpcoven-hechicero-tempyrion", "warpcoven-hechicero-fuego"],
+    start: { "warpcoven-hechicero-tempyrion": 0, "warpcoven-hechicero-fuego": 0 },
     weight: { "warpcoven-tzaangor-campeon": 0.5, "warpcoven-tzaangor-guerrero": 0.5, "warpcoven-tzaangor-portaicono": 0.5 },
   },
   "wolf-scouts": {
@@ -209,6 +212,12 @@ export const absentOperatives = (faction: FactionData): number => ruleOf(faction
 
 export const squadCapacity = (faction: FactionData): number => faction.teamSize - absentOperatives(faction);
 
+/** Fichas entre las que el comando debe llevar una, si no lleva ninguna. */
+export function missingRequired(faction: FactionData, squad: Squad): string[] {
+  const required = ruleOf(faction).required ?? [];
+  return required.some((id) => squad[id]) ? [] : required;
+}
+
 export const squadCount = (squad: Squad): number => Object.values(squad).reduce((sum, count) => sum + count, 0);
 
 /** Selecciones ocupadas: no siempre coincide con el número de miniaturas. */
@@ -227,9 +236,12 @@ export function operativeMax(faction: FactionData, id: string): number {
 
 /** Lugares que esperan a las fichas obligatorias que faltan en la escuadra. */
 function reservedSelections(faction: FactionData, squad: Squad): number {
-  return Object.entries(ruleOf(faction).fixed ?? {}).reduce(
+  const { fixed = {} } = ruleOf(faction);
+  const [first] = missingRequired(faction, squad);
+  const missing = first ? selectionWeight(faction, first) : 0;
+  return Object.entries(fixed).reduce(
     (sum, [id, count]) => sum + Math.max(0, count - (squad[id] ?? 0)) * selectionWeight(faction, id),
-    0,
+    missing,
   );
 }
 

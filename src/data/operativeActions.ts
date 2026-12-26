@@ -9,6 +9,8 @@ export interface SheetAction {
   /** Coste con orden Oculto, si es otro. */
   concealedApCost?: number;
   perActivation?: number;
+  /** Solo si se eligió la mejora del mismo nombre: la ficha en partida la conserva como regla. */
+  upgrade?: true;
   perRound?: number;
   perBattle?: number;
   fromRound?: number;
@@ -88,9 +90,9 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   "exodite-dragon-masters": {
     stonesinger: [
       act("Canto de renovación", 1, ONCE_PER_ROUND),
-      act("Lamentos del mundo", 1, ONCE_PER_ROUND),
-      act("Gracia del viento", 1, ONCE_PER_ROUND),
-      act("Purificación de la luna pálida"),
+      act("Lamentos del mundo", 1, { ...ONCE_PER_ROUND, upgrade: true }),
+      act("Gracia del viento", 1, { ...ONCE_PER_ROUND, upgrade: true }),
+      act("Purificación de la luna pálida", 1, { upgrade: true }),
     ],
   },
   "farstalker-kinband": {
@@ -218,10 +220,12 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "warpcoven-hechicero": [
       act("Destino: Protegido por el hado"),
       act("Destino: Asolar el destino"),
+    ],
+    "warpcoven-hechicero-tempyrion": [
       act("Tempyrion: Ritual de reconstitución", 1, ONCE_PER_ROUND),
       act("Tempyrion: Flujo temporal"),
-      act("Fuego Disforme: Inflamar"),
     ],
+    "warpcoven-hechicero-fuego": [act("Fuego Disforme: Inflamar")],
   },
   "wolf-scouts": {
     "wolf-scouts-portacolmillos": [act("Bálsamos curativos", 1, ONCE_PER_ROUND)],

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { buildOperativeSeedsForFaction } from "../components/entry/operativeSeeds";
-import { armamentEntry, armamentFromLogs, armedTemplate, copyKey, optionLabel, squadCopies } from "../lib/armament";
+import { armamentEntry, armamentFromLogs, armedTemplate, copyKey, currentTemplates, optionLabel, squadCopies } from "../lib/armament";
 import { getFactionById } from "./factions";
 import { defaultSquad, operativeMax } from "./rosterLimits";
 import { canChoose, resolveArmament, WEAPON_OPTIONS, weaponNumber, weaponOptionsOf } from "./weaponOptions";
@@ -74,14 +74,35 @@ describe("opciones de armas", () => {
     assert.equal(canChoose("murderwing", copies, raptor, 0), true);
   });
 
-  test("una elección que ya no cabe cede ante quien no tiene alternativa", () => {
+  test("dos elecciones que rompen un tope: una cede", () => {
     const faction = team("void-dancer-troupe");
     const disruptor = weaponOptionsOf("void-dancer-troupe", "player-kiss").findIndex((option) => option.includes(2));
-    const copies = squadCopies(faction, { "player-kiss": 1, "player-neuro": 1 }, { [copyKey("player-kiss", 0)]: disruptor });
+    const choices = { [copyKey("player-kiss", 0)]: disruptor, [copyKey("player-caress", 0)]: disruptor };
+    const copies = squadCopies(faction, { "player-kiss": 1, "player-caress": 1 }, choices);
     const armed = resolveArmament("void-dancer-troupe", copies);
+    const withDisruptor = copies.filter(({ templateId }, at) => weaponOptionsOf("void-dancer-troupe", templateId)[armed[at] ?? 0]?.includes(2));
+    assert.equal(withDisruptor.length, 1);
+  });
+
+  test("los Intérpretes llevan fusión o shuriken con Hoja o Abrazo, sin mover las opciones guardadas", () => {
+    const options = weaponOptionsOf("void-dancer-troupe", "player-neuro");
+    assert.deepEqual(options.slice(0, 2), [[1, 2], [1, 3]]);
+    assert.deepEqual(options.slice(2), [[4, 2], [4, 3], [5, 2], [5, 3]]);
+    const template = sheet("void-dancer-troupe", "player-neuro");
+    for (const weapons of options) {
+      const record = { factionId: "void-dancer-troupe", picks: { "0": { templateId: "player-neuro", weapons: [...weapons] } } };
+      const armed = armedTemplate(template, "void-dancer-troupe", { templateId: "player-neuro", sortOrder: 0 }, record);
+      assert.deepEqual(armed.weapons.map((weapon) => weaponNumber(weapon.id)).sort(), [...weapons].sort());
+    }
+  });
+
+  test("solo una pistola de fusión aunque haya varios Intérpretes", () => {
+    const faction = team("void-dancer-troupe");
+    const fusion = weaponOptionsOf("void-dancer-troupe", "player-neuro").findIndex((option) => option.includes(4));
+    const copies = squadCopies(faction, { "player-kiss": 1, "player-neuro": 1 }, { [copyKey("player-neuro", 0)]: fusion });
     const kiss = copies.findIndex((copy) => copy.templateId === "player-kiss");
-    assert.ok(!weaponOptionsOf("void-dancer-troupe", "player-kiss")[armed[kiss] ?? 0]?.includes(2));
-    assert.equal(canChoose("void-dancer-troupe", copies, kiss, 0), true);
+    const kissFusion = weaponOptionsOf("void-dancer-troupe", "player-kiss").findIndex((option) => option.includes(1));
+    assert.equal(canChoose("void-dancer-troupe", copies, kiss, kissFusion), false);
   });
 
   test("la ficha en partida solo lleva las armas guardadas", () => {
@@ -97,6 +118,45 @@ describe("opciones de armas", () => {
     );
     assert.equal(armedTemplate(template, "murderwing", operative, undefined), template);
     assert.equal(armedTemplate(template, "murderwing", { ...operative, sortOrder: 5 }, records.p1), template);
+  });
+
+  test("los hechiceros guardados con la ficha única cargan cada uno con la suya y sus armas", () => {
+    const saved = [
+      { weapons: [1, 2, 7], templateId: "warpcoven-hechicero" },
+      { weapons: [4, 7, 8], templateId: "warpcoven-hechicero-tempyrion" },
+      { weapons: [5, 6, 3, 7], templateId: "warpcoven-hechicero-fuego" },
+    ];
+    const picks = Object.fromEntries(
+      saved.map(({ weapons }, sortOrder) => [sortOrder, { templateId: "warpcoven-hechicero", weapons }]),
+    );
+    const records = armamentFromLogs([
+      { playerId: "p1", payload: { weaponPicks: { factionId: "warpcoven", picks } }, createdAt: "2026-12-24T10:00:00Z" },
+    ]);
+    const stored = saved.map((_, sortOrder) => ({
+      id: `op-${sortOrder}`,
+      playerId: "p1",
+      templateId: "warpcoven-hechicero",
+      customName: "Hechicero",
+      role: "Líder psíquico",
+      currentWounds: 15,
+      maxWounds: 15,
+      baseApl: 3,
+      apSpent: 0,
+      order: "conceal" as const,
+      activated: false,
+      isDead: false,
+      portraitUrl: "",
+      sortOrder,
+    }));
+    const loaded = currentTemplates(stored, records);
+    for (const [sortOrder, { weapons, templateId }] of saved.entries()) {
+      const operative = loaded[sortOrder];
+      assert.ok(operative);
+      assert.equal(operative.templateId, templateId);
+      const armed = armedTemplate(sheet("warpcoven", templateId), "warpcoven", operative, records.p1);
+      assert.deepEqual(armed.weapons.map((weapon) => weaponNumber(weapon.id)).sort(), [...weapons].sort());
+    }
+    assert.deepEqual(currentTemplates(stored, {}), stored);
   });
 
   test("sin nada que elegir no se guarda registro", () => {

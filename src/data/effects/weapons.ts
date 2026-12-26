@@ -270,6 +270,65 @@ export const WEAPON_EFFECTS = [
       apply: ignoreWound,
     },
     { gear: "edm-lileathan-crystal-matrices", when: SHOOTS, weapon: /^(Carabina solar|Rifle largo)/, limit: ONCE_THIS_ACTIVATION, text: "Penetración 1.", apply: gain("Penetración 1") },
+    { id: "edm-earthen-wrath", name: "Ira de la tierra", when: SHOOTS, weapon: /^Ira de la tierra$/, onlyIf: ({ shot }) => shot.inCover, text: "Letal 5+ contra un objetivo a cubierto.", apply: gain("Letal 5+") },
+    {
+      upgrade: "edm-up-speartip",
+      onlyFor: ["clanblade"],
+      when: FIGHTS,
+      token: mine("edm-speed", 2),
+      text: "con Velocidad 7+, +1 al daño normal cuerpo a cuerpo.",
+      apply: ({ me }) => {
+        me.weapon.dmgNormal += 1;
+      },
+    },
+    {
+      upgrade: "edm-up-speartip",
+      id: "edm-up-speartip-first",
+      name: "Punta de lanza del clan",
+      onlyFor: ["clanblade"],
+      when: FIGHTS,
+      token: mine("edm-speed"),
+      onlyIf: (context) => ownTokens(context, "me", "edm-speed") === 1,
+      text: "con Velocidad 4+, tu primer golpe con un éxito normal hace 1 de daño más. Súmalo a mano.",
+    },
+    { upgrade: "edm-up-spectral-nimbus", onlyFor: ["clanblade"], when: MELEE, limit: ONCE, text: "el rival solo saca críticos con 6 (sin Letal, Desgarradora ni Severo).", apply: onlySixes },
+    { upgrade: "edm-up-bladed-stance", onlyFor: ["clanblade"], when: MELEE, weapon: /^Espadas lunares/, text: "puedes resolver un éxito antes del orden normal, solo para bloquear." },
+    {
+      upgrade: "edm-up-focused-reflection",
+      onlyFor: ["clanblade"],
+      when: SHOT_AT,
+      fact: fact("reflection", 'Le disparan desde 6" o menos'),
+      text: "tras la acción, inflige 1 de daño al tirador por cada crítico que usaste para bloquear. Aplícalo a mano.",
+    },
+    {
+      upgrade: "edm-up-fated-shot",
+      onlyFor: ["leystalker"],
+      when: SHOOTS,
+      weapon: /^Rifle largo/,
+      limit: {
+        ...ONCE_THIS_ACTIVATION,
+        options: [
+          { id: "clear", label: "El objetivo no puede estar oscurecido" },
+          { id: "allies", label: "Amigos en su zona de control no impiden elegirlo" },
+        ],
+      },
+      text: "Disparo predestinado.",
+      apply: ({ shot, option }) => {
+        if (option === "clear") shot.obscured = false;
+      },
+    },
+    {
+      upgrade: "edm-up-gloaming-mantle",
+      onlyFor: ["leystalker"],
+      when: SHOT_AT,
+      last: true,
+      fact: fact("gloaming", 'Le disparan desde más de 8"'),
+      text: "retiene un éxito sin tirarlo, o la cobertura como crítico.",
+      apply: ({ me, foe, shot }) => {
+        if (shot.inCover && !hasRule(foe, "saturate")) me.effects.cover ??= "crits";
+        else me.effects.kept ??= "normal";
+      },
+    },
   ]),
   ...team("goremongers", [
     {

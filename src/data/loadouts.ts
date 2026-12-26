@@ -13,12 +13,22 @@ export interface LoadoutChoice {
   options: readonly LoadoutOption[];
 }
 
+/** Mejoras propias de una ficha: hasta `MAX_UPGRADES` distintas por batalla. */
+export interface UpgradeGroup {
+  templateId: string;
+  title: string;
+  /** El `name` de cada una es el de su regla (y de su arma, si da una) en la ficha. */
+  options: readonly LoadoutOption[];
+}
+
 export interface FactionLoadout {
   choices?: readonly LoadoutChoice[];
+  upgrades?: readonly UpgradeGroup[];
   equipment: readonly LoadoutOption[];
 }
 
 export const MAX_EQUIPMENT = 4;
+export const MAX_UPGRADES = 2;
 
 export const UNIVERSAL_EQUIPMENT: readonly LoadoutOption[] = [
   {
@@ -409,6 +419,116 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
     ],
   },
   "exodite-dragon-masters": {
+    upgrades: [
+      {
+        templateId: "clanblade",
+        title: "Mejoras: Espada del Clan",
+        options: [
+          {
+            id: "edm-up-moonsong-cull",
+            name: "Cosecha del canto lunar",
+            englishName: "Moonsong Cull",
+            text: "Una vez por activación, tras un Sprint hacia delante e incapacitar en un Combatir, si no quedan enemigos en su zona de control, Sprint gratis hacia delante (sin giro) con la distancia sobrante; suma para la VELOCIDAD.",
+          },
+          {
+            id: "edm-up-spectral-nimbus",
+            name: "Nimbo espectral",
+            englishName: "Spectral Nimbus",
+            text: "Una vez por punto de inflexión, al combatir o replicar, el rival no puede retener como crítico resultados menores de 6.",
+          },
+          {
+            id: "edm-up-focused-reflection",
+            name: "Reflejo concentrado",
+            englishName: "Focused Reflection",
+            text: "Si le disparan a 6\" o menos y bloquea con críticos, tras la acción inflige 1 daño por crítico usado.",
+          },
+          {
+            id: "edm-up-speartip",
+            name: "Punta de lanza del clan",
+            englishName: "Speartip of the Clan",
+            text: "Al combatir: con VELOCIDAD 4+ el primer éxito normal hace +1 daño; con 7+, +1 al daño normal cuerpo a cuerpo.",
+          },
+          {
+            id: "edm-up-bladed-stance",
+            name: "Guardia de filo",
+            englishName: "Bladed Stance",
+            text: "Al combatir o replicar con las hojas lunares, resuelve un éxito antes del orden normal; debe usarse para bloquear.",
+          },
+        ],
+      },
+      {
+        templateId: "leystalker",
+        title: "Mejoras: Acechador de Líneas Ley",
+        options: [
+          {
+            id: "edm-up-nomad-executioner",
+            name: "Verdugo nómada",
+            englishName: "Nomad Executioner",
+            text: "Durante un Sprint puede hacer Disparar en un punto legal; usa la VELOCIDAD que tenía antes del Sprint.",
+          },
+          {
+            id: "edm-up-elusive-phantasm",
+            name: "Fantasma esquivo",
+            englishName: "Elusive Phantasm",
+            text: "Al final de cada fase de tiroteo, si no está en control de enemigos, Sprint o Giro gratis de 3\" o menos; no cambia la VELOCIDAD.",
+          },
+          {
+            id: "edm-up-fated-shot",
+            name: "Disparo predestinado",
+            englishName: "Fated Shot",
+            text: "Una vez por punto de inflexión, con el rifle largo: o el objetivo no puede estar oscurecido, o los amigos en control del enemigo no impiden elegirlo.",
+          },
+          {
+            id: "edm-up-nexus-sentinel",
+            name: "Centinela del nexo",
+            englishName: "Nexus Sentinel",
+            text: "Una vez por punto de inflexión puede hacer Guardia en cualquier killzone si tiene VELOCIDAD 3-; sus disparos a quemarropa desde Guardia no empeoran el Impacto.",
+          },
+          {
+            id: "edm-up-gloaming-mantle",
+            name: "Manto del ocaso",
+            englishName: "Gloaming Mantle",
+            text: "Si le disparan desde más de 8\": sin salvación por cobertura retiene un dado de defensa como normal; con cobertura, como crítico.",
+          },
+        ],
+      },
+      {
+        templateId: "stonesinger",
+        title: "Mejoras: Cantor de Piedras",
+        options: [
+          {
+            id: "edm-up-wails",
+            name: "Lamentos del mundo",
+            englishName: "Wails of the World",
+            text: "PSÍQUICA. Enemigo visible y enemigos a 2\" de él: -2\" de Mov hasta el final de su siguiente activación; luego 2D3 a cada uno, daño igual al resultado menos su nuevo Mov. No afecta a MONTADOS. No en control de enemigos; una vez por punto de inflexión.",
+          },
+          {
+            id: "edm-up-sow-the-seeds",
+            name: "Sembrar las semillas",
+            englishName: "Sow the Seeds",
+            text: "Una vez por punto de inflexión, antes o después de una acción, elige un objetivo que controle: lo disputa y controla con LPA 1 hasta que caiga, repita la mejora o un enemigo lo controle.",
+          },
+          {
+            id: "edm-up-pale-moon",
+            name: "Purificación de la luna pálida",
+            englishName: "Cleansing of the Pale Moon",
+            text: "PSÍQUICA. Quita un efecto o cambio de atributo de un Maestro Dragón amigo visible (no devuelve heridas). No en control de enemigos; puede repetirse en el mismo punto de inflexión.",
+          },
+          {
+            id: "edm-up-winds-grace",
+            name: "Gracia del viento",
+            englishName: "Wind's Grace",
+            text: "PSÍQUICA. Un Maestro Dragón amigo visible sube un nivel de VELOCIDAD hasta la primera activación de este operativo en el siguiente punto de inflexión (o hasta que caiga o se repita la acción). Mismas restricciones.",
+          },
+          {
+            id: "edm-up-earthen-wrath",
+            name: "Ira de la tierra",
+            englishName: "Earthen Wrath",
+            text: "Arma a distancia Ira de la tierra (4 ataques, 3+, daño 4/3, Devastadora 2, Saturación). Gana Letal 5+ si el objetivo está a cubierto.",
+          },
+        ],
+      },
+    ],
     equipment: [
       {
         id: "edm-dragonscale-mesh",

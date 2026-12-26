@@ -8165,7 +8165,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Astucia", "description": "En el paso de gambito de cada fase de Estrategia, si está en la zona de combate y pasas en la primera oportunidad, ganas 1 PM (sin contar los gambitos del paquete de misión)." }
+          { "name": "Astucia", "description": "En el paso de gambito de cada fase de Estrategia, si está en la zona de combate y pasas en la primera oportunidad, ganas 1 PM (sin contar los gambitos del paquete de misión)." },
+          { "name": "Visión torturadora", "description": "Una vez en cada activación suya, si no tiene ninguna de tus fichas de Dolor al Disparar o Combatir, puede ganar una al elegir un blanco válido o un enemigo con el que combatir." }
         ],
         "keywords": [
           "Mano del Arconte",
@@ -19352,9 +19353,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       },
       {
         "id": "player-neuro",
-        "name": "Intérprete con Disruptor",
+        "name": "Intérprete con Hoja o Abrazo",
         "codename": "",
-        "role": "Hostigador arlequín con disruptor neuronal",
+        "role": "Hostigador arlequín con hoja o abrazo",
         "apl": 3,
         "mov": 7,
         "save": 4,
@@ -19397,6 +19398,33 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": [
               "Brutal"
             ]
+          },
+          {
+            "id": "player-neuro-w4",
+            "name": "Pistola de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Devastadora 3",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "player-neuro-w5",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
           }
         ],
         "rules": [
@@ -19405,7 +19433,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "keywords": [
           "Compañía Danzarina del Vacío",
           "Xenos",
-          "Hostigador arlequín con disruptor neuronal"
+          "Hostigador arlequín con hoja o abrazo"
         ]
       },
       {
@@ -19536,7 +19564,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "operatives": [
       {
         "id": "warpcoven-hechicero",
-        "name": "Hechicero",
+        "name": "Hechicero del Destino",
         "codename": "",
         "role": "Líder psíquico",
         "apl": 3,
@@ -19588,6 +19616,87 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             ]
           },
           {
+            "id": "warpcoven-hechicero-w7",
+            "name": "Báculo de fuerza",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Psíquica",
+              "Choque"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w8",
+            "name": "Khopesh prosperino",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Destino: Protegido por el hado",
+            "description": "Psíquica. Elige un Warpcoven amigo visible: hasta tu próxima activación con este Hechicero, al dispararle puedes repetir tus dados de defensa. No en alcance de control enemigo."
+          },
+          {
+            "name": "Destino: Asolar el destino",
+            "description": "Psíquica. Elige un enemigo visible a 9\" o menos: hasta tu próxima activación con este Hechicero, al disparar, combatir o contraatacar el oponente debe repetir sus 6 de ataque, y al determinar el control su LPA cuenta como 1 menos. No en alcance de control enemigo."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Líder psíquico"
+        ]
+      },
+      {
+        "id": "warpcoven-hechicero-tempyrion",
+        "name": "Hechicero Tempyrion",
+        "codename": "",
+        "role": "Líder psíquico",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-01.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-hechicero-w2",
+            "name": "Pistola bólter infernal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w3",
+            "name": "Pistola de llama disforme",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 1",
+              "Ráfaga 1\""
+            ]
+          },
+          {
             "id": "warpcoven-hechicero-w4",
             "name": "Estallido de flujo",
             "kind": "ranged",
@@ -19599,6 +19708,87 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
               "Psíquica",
               "Área 2\"",
               "Desgarradora"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w7",
+            "name": "Báculo de fuerza",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Psíquica",
+              "Choque"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w8",
+            "name": "Khopesh prosperino",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Tempyrion: Ritual de reconstitución",
+            "description": "Psíquica. Un Warpcoven amigo visible a 6\" o menos recupera hasta 2D3 heridas. Tu comando solo puede usarla una vez por punto de inflexión. No en alcance de control enemigo."
+          },
+          {
+            "name": "Tempyrion: Flujo temporal",
+            "description": "Psíquica. Coloca tu marcador en el alcance de control de un amigo visible a 6\" o menos. Al final de su próxima activación, si sigue en pie y por completo a 6\" o menos del marcador, se vuelve a colocar junto a él. El marcador se retira. No en alcance de control enemigo ni con el marcador ya en juego."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Líder psíquico"
+        ]
+      },
+      {
+        "id": "warpcoven-hechicero-fuego",
+        "name": "Hechicero del Fuego Disforme",
+        "codename": "",
+        "role": "Líder psíquico",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 15,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-01.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-hechicero-w2",
+            "name": "Pistola bólter infernal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "warpcoven-hechicero-w3",
+            "name": "Pistola de llama disforme",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Penetración 1",
+              "Ráfaga 1\""
             ]
           },
           {
@@ -19659,11 +19849,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Destino: Protegido por el hado", "description": "Psíquica. Elige un Warpcoven amigo visible: hasta tu próxima activación con este Hechicero, al dispararle puedes repetir tus dados de defensa. No en alcance de control enemigo." },
-          { "name": "Destino: Asolar el destino", "description": "Psíquica. Elige un enemigo visible a 9\" o menos: hasta tu próxima activación con este Hechicero, al disparar, combatir o contraatacar el oponente debe repetir sus 6 de ataque, y al determinar el control su LPA cuenta como 1 menos. No en alcance de control enemigo." },
-          { "name": "Tempyrion: Ritual de reconstitución", "description": "Psíquica. Un Warpcoven amigo visible a 6\" o menos recupera hasta 2D3 heridas. Tu comando solo puede usarla una vez por punto de inflexión. No en alcance de control enemigo." },
-          { "name": "Tempyrion: Flujo temporal", "description": "Psíquica. Coloca tu marcador en el alcance de control de un amigo visible a 6\" o menos. Al final de su próxima activación, si sigue en pie y por completo a 6\" o menos del marcador, se vuelve a colocar junto a él. El marcador se retira. No en alcance de control enemigo ni con el marcador ya en juego." },
-          { "name": "Fuego Disforme: Inflamar", "description": "Psíquica. Elige un enemigo visible: hasta tu próxima activación con este Hechicero, las armas de los Warpcoven amigos ganan Incesante contra él. No en alcance de control enemigo." }
+          {
+            "name": "Fuego Disforme: Inflamar",
+            "description": "Psíquica. Elige un enemigo visible: hasta tu próxima activación con este Hechicero, las armas de los Warpcoven amigos ganan Incesante contra él. No en alcance de control enemigo."
+          }
         ],
         "keywords": [
           "Aquelarre Disforme",

@@ -51,7 +51,7 @@ import {
   type MeleeOrder,
   type TypedDamage,
 } from "./combatStages";
-import { armamentFromLogs } from "./armament";
+import { armamentFromLogs, currentTemplates } from "./armament";
 import { combatTokenEntries } from "./combatTokens";
 import { withTokens } from "./tokens";
 import { becomesWounded, createSeed, parseWeaponRules } from "./kt24Rules";
@@ -1201,13 +1201,14 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   const setupLogs = deploymentRes.data.map(mapActionLogRow);
   const loadouts = loadoutsFromLogs(setupLogs, players);
   const room = mapRoomRow(roomRow);
+  const armament = armamentFromLogs(armamentRes.data.map(mapActionLogRow));
 
   return {
     room,
     players,
     operatives: withTokens(tokensRes.data.map(mapActionLogRow), {
       players,
-      operatives: operativesRes.data.map(mapOperativeRow),
+      operatives: currentTemplates(operativesRes.data.map(mapOperativeRow), armament),
       room,
     }),
     logs: hideLoadouts(logsRes.data.map(mapActionLogRow), loadouts),
@@ -1226,7 +1227,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     grenadeUses: grenadeUses(grenadesRes.data.map(mapActionLogRow)),
     deployment: deploymentFromLogs(setupLogs),
     loadouts,
-    armament: armamentFromLogs(armamentRes.data.map(mapActionLogRow)),
+    armament,
   };
 }
 

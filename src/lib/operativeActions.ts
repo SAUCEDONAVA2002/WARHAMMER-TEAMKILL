@@ -31,7 +31,10 @@ export function actionsOf(factionId: string | undefined, template: OperativeTemp
   const fromRules = template.rules.flatMap(({ name, apCost, perActivation = 1 }) =>
     apCost === undefined ? [] : [{ id: name, name, apCost, perActivation }],
   );
-  return [...common, ...fromRules, ...(OPERATIVE_ACTIONS[factionId ?? ""]?.[template.id] ?? [])];
+  const own = (OPERATIVE_ACTIONS[factionId ?? ""]?.[template.id] ?? []).filter(
+    (action) => !action.upgrade || template.rules.some(({ name }) => name === action.name),
+  );
+  return [...common, ...fromRules, ...own];
 }
 
 export const actionCost = (action: SheetAction, op: OperativeState): number =>

@@ -542,9 +542,9 @@ Fuente: `eng_28-10_kill_team_team_rules_void-dancer_troupe-ssx3dictyj-wqetugnbsb
 |---|---|---|---|---|---|---|---|
 | Intérprete Principal | LEAD PLAYER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 8 de 8 | - / - | 1 | corregido |
 | Bufón de la Muerte | DEATH JESTER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 3 de 3 | - / - | 1 | corregido |
-| Intérprete con Beso | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 7 | - / - | 1 | con diferencia pendiente |
-| Intérprete con Caricia | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 7 | - / - | 1 | con diferencia pendiente |
-| Intérprete con Disruptor | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 3 de 7 | - / - | 1 | con diferencia pendiente |
+| Intérprete con Beso | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 4 | - / - | 1 | corregido |
+| Intérprete con Caricia | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 4 | - / - | 1 | corregido |
+| Intérprete con Hoja o Abrazo | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 5 de 5 | - / - | 1 | corregido |
 | Vidente de Sombras | SHADOWSEER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 4 de 4 | 1, 1 / 1, 1 | 2 | corregido |
 
 Composición y topes (pág. 11): Intérprete Principal y 7 de la lista; solo el Intérprete se repite; un arma de fusión y un disruptor: los topes de la app coinciden (8 agentes).
@@ -559,7 +559,9 @@ Diferencias:
 | Intérprete con Caricia, habilidades | Danza de la muerte | Suerte del Dios que Ríe | 1 | corregido |
 | Intérprete con Disruptor, habilidades | Disrupción psíquica | Suerte del Dios que Ríe | 1 | corregido |
 | Vidente de Sombras, habilidades | Velo de lágrimas | Espejo de mentes (1 PA); Niebla de sueños (1 PA) | 2 | corregido |
-| Intérpretes, armas | Tres fichas con combinaciones fijas | Cualquier pistola con Hoja, Caricia, Abrazo o Beso; faltan fusión o shuriken con Hoja o Abrazo | 1 | pendiente: decidir si se unen en una sola ficha |
+| Intérpretes, armas | Sin fusión ni shuriken con Hoja o Abrazo | Cualquier pistola con Hoja, Caricia, Abrazo o Beso | 1 | corregido |
+
+La ficha del Intérprete es una sola; la app la reparte en tres agentes (Beso, Caricia y Hoja o Abrazo), los tres repetibles.
 
 ## Warpcoven (Aquelarre Disforme)
 
@@ -567,7 +569,9 @@ Fuente: `eng_02-12_kill_team_team_rules_warpcoven-i14kodeunw-u2jzvy7oef.pdf` (ac
 
 | Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
 |---|---|---|---|---|---|---|---|
-| Hechicero | SORCERER OF DESTINY | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 8 de 8 | 1, 1, 1, 1, 1 / 1, 1, 1, 1, 1 | 1 | corregido |
+| Hechicero del Destino | SORCERER OF DESTINY | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 5 de 5 | 1, 1 / 1, 1 | 1 | corregido |
+| Hechicero Tempyrion | SORCERER OF TEMPYRION | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 5 de 5 | 1, 1 / 1, 1 | 1 | igual |
+| Hechicero del Fuego Disforme | SORCERER OF WARPFIRE | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 6 de 6 | 1 / 1 | 2 | igual |
 | Marine Rúbrica Artillero | RUBRIC MARINE GUNNER | 3 / 5" / 2+ / 14 | 3 / 5" / 2+ / 14 | 4 de 4 | - / - | 2 | corregido |
 | Marine Rúbrica Portaestandarte | RUBRIC MARINE ICON BEARER | 3 / 5" / 2+ / 14 | 3 / 5" / 2+ / 14 | 2 de 2 | - / - | 2 | corregido |
 | Marine Rúbrica Guerrero | RUBRIC MARINE WARRIOR | 3 / 5" / 2+ / 14 | 3 / 5" / 2+ / 14 | 2 de 2 | - / - | 3 | corregido |
@@ -575,22 +579,20 @@ Fuente: `eng_02-12_kill_team_team_rules_warpcoven-i14kodeunw-u2jzvy7oef.pdf` (ac
 | Guerrero Tzaangor | TZAANGOR WARRIOR | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 4 de 4 | - / - | 4 | corregido |
 | Portaestandarte Tzaangor | TZAANGOR ICON BEARER | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 1 de 1 | - / - | 3 | corregido |
 
-Composición y topes (pág. 15): 5 selecciones; Tzaangors valen media; solo los Guerreros se repiten; una pistola de llama disforme y un cañón segador: la app coincide, pero no exige al menos un Hechicero.
+Composición y topes (pág. 15): 5 selecciones; Tzaangors valen media; solo los Guerreros se repiten; una pistola de llama disforme y un cañón segador; al menos un Hechicero: la app coincide.
 
 Diferencias:
 
 | Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
 |---|---|---|---|---|
-| Hechicero, habilidades | Disciplina del Cambio (salvación invulnerable 5+) | Sin habilidad; acciones de cada hechicero | 1, 2 | corregido |
+| Hechiceros, habilidades | Una ficha con Disciplina del Cambio (salvación invulnerable 5+) | Tres fichas sin habilidad: Destino, Tempyrion y Fuego Disforme | 1, 2 | corregido |
 | Rúbrica Artillero, habilidades | Salvación 3+ en la ficha y 2+ en la habilidad | Salvación 2+; Autómata del Hechicero | 2 | corregido |
 | Rúbrica Portaicono, habilidades | Salvación 3+; Icono de Llamas (ampliaba acciones psíquicas) | Salvación 2+; Autómata del Hechicero; Portaicono | 2 | corregido |
 | Rúbrica Guerrero, habilidades | Salvación 3+; Todo es polvo | Salvación 2+; Autómata del Hechicero; Lentos pero implacables | 3 | corregido |
 | Campeón Tzaangor, habilidades | Salvajismo mutante (bonificación tras cargar) | Brutalidad salvaje | 3 | corregido |
 | Guerrero Tzaangor, habilidades | Manada implacable | Cazadores de reliquias; Escudo | 4 | corregido |
 | Portaestandarte Tzaangor, habilidades | Estandarte de mutación | Estandarte de la manada; Portaicono | 3 | corregido |
-| Hechicero, acciones | Ninguna | Protegido por el hado, Asolar el destino, Ritual de reconstitución, Flujo temporal e Inflamar (1 PA) | 1, 2 | corregido |
-
-La app une los tres Hechiceros en una ficha: las armas psíquicas van por opción, pero las cinco acciones se ofrecen juntas, con el nombre de su Hechicero delante.
+| Hechiceros, acciones | Ninguna | Destino: Protegido por el hado y Asolar el destino; Tempyrion: Ritual de reconstitución y Flujo temporal; Fuego Disforme: Inflamar (1 PA) | 1, 2 | corregido |
 
 Pendiente (etapa 14): falta el Portacuerno Tzaangor (pág. 3).
 
@@ -724,7 +726,7 @@ Fuente: `eng_28-10_kill_team_team_rules_hand_of_the_archon-1pzipa9jpj-tgfmqz67em
 
 | Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
 |---|---|---|---|---|---|---|---|
-| Archisybarita | sin ficha leída | 2 / 7" / 4+ / 9 | sin verificar | sin verificar | sin verificar | - | sin verificar |
+| Archisybarita | KABALITE ARCHSYBARITE | 2 / 7" / 4+ / 9 | 2 / 7" / 4+ / 9 | 7 de 7 | - / - | 1 | corregido |
 | Agente | KABALITE AGENT | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
 | Artillero Kabalita | KABALITE GUNNER | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | - / - | 3 | corregido |
 | Elixicante | KABALITE ELIXICANT | 2 / 7" / 4+ / 8 | 2 / 7" / 4+ / 8 | 3 de 3 | 1 / 1 | 2 | corregido |
@@ -747,9 +749,9 @@ Diferencias:
 | Discípula de Yaelindra, habilidades | Veneno de Yaelindra | Granada de tormento (1 PA) | 1 | corregido |
 | Asesino Cortacielos, habilidades | Ojos del alafilo | Cazador despiadado; Presagio; Marcar (1 PA) | 2 | corregido |
 | Archisybarita, habilidades | Poder del dolor | Astucia (texto de la errata) | 10 | corregido |
-| Archisybarita, estadísticas y armas | 2 / 7" / 4+ / 9 y 7 armas | El PDF vigente no trae su tarjeta | - | sin verificar |
+| Archisybarita, Visión torturadora | Faltaba | Regla añadida por errata | 1 (anterior), 10 | corregido |
 
-La tarjeta del Archisybarita no está en el PDF (14 páginas, 28/10/2026). Sus estadísticas, armas y la regla Visión torturadora quedan sin verificar.
+La tarjeta del Archisybarita no está en el PDF vigente (14 páginas, 28/10/2026). Se leyó en el PDF anterior de Warhammer Community, `eng_28-01_kill_team_team_rules_hand_of_the_archon-ijq4ui6dxc-qnz6k5jaxl.pdf` (errata de enero de 2026), pág. 1: estadísticas, las 7 armas y Astucia coinciden. La errata vigente no cambia su perfil.
 
 La tarjeta del Elixicante aún dice que Adrenaluz es gambito estratégico; la app sigue la errata de la pág. 10.
 

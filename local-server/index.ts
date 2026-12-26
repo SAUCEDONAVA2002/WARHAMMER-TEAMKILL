@@ -51,7 +51,7 @@ import {
   type CombatSide,
 } from "../src/lib/combatStages";
 import { becomesWounded, createSeed, parseWeaponRules } from "../src/lib/kt24Rules";
-import { armamentFromLogs } from "../src/lib/armament";
+import { armamentFromLogs, currentTemplates } from "../src/lib/armament";
 import { combatTokenEntries } from "../src/lib/combatTokens";
 import { withTokens } from "../src/lib/tokens";
 import { deploymentFromLogs } from "../src/lib/deployment";
@@ -703,11 +703,16 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
   const setupLogs = deploymentRes.rows.map(mapLog);
   const loadouts = loadoutsFromLogs(setupLogs, players);
   const room = mapRoom(roomRow);
+  const armament = armamentFromLogs(armamentRes.rows.map(mapLog));
 
   return {
     room,
     players,
-    operatives: withTokens(tokensRes.rows.map(mapLog), { players, operatives: opsRes.rows.map(mapOperative), room }),
+    operatives: withTokens(tokensRes.rows.map(mapLog), {
+      players,
+      operatives: currentTemplates(opsRes.rows.map(mapOperative), armament),
+      room,
+    }),
     logs: hideLoadouts(logsRes.rows.map(mapLog), loadouts),
     activeCombat: combatRes.rows[0] ? mapCombat(combatRes.rows[0]) : null,
     lastUndo: undoRes.rows[0] ? mapUndo(undoRes.rows[0]) : null,
@@ -720,7 +725,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     grenadeUses: grenadeUses(grenadesRes.rows.map(mapLog)),
     deployment: deploymentFromLogs(setupLogs),
     loadouts,
-    armament: armamentFromLogs(armamentRes.rows.map(mapLog)),
+    armament,
   };
 }
 

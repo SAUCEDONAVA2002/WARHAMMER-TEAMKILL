@@ -28,6 +28,9 @@ import {
   parseWeaponRules,
   readDie,
   retainAttack,
+  defenseCount,
+  retainedCrits,
+  type VantageCover,
   rollAttackPool,
   rollDefensePool,
   rollHot,
@@ -48,7 +51,6 @@ import {
   spendPower,
   usedPowers,
 } from "./powers";
-import { bestVantageCover } from "./vantage";
 
 /**
  * Una tirada pasa por ataque, repeticiones, defensa, repeticiones y daño; en cuerpo a cuerpo los dos
@@ -198,12 +200,18 @@ export function combatPhase(combat: Decision): "reroll" | "melee" | "done" {
   return combat.mode === "fight" && isLocked(combat.attackDice) && isLocked(combat.defenseDice) ? "melee" : "reroll";
 }
 
+/** El defensor tiene que decir cómo guarda la cobertura de Vantage antes de tirar su defensa. */
+export const awaitingCover = (combat: Decision): boolean =>
+  combat.status === "rolling" && combatSetup(combat).coverChoice === "pending";
+
 /** Quién tiene que decidir ahora. Vacío: la tirada ya terminó. */
 export function decidingSides(combat: Decision): CombatSide[] {
   const phase = combatPhase(combat);
   if (phase === "done") return [];
   if (phase === "melee") return [turnOf(combat.attackDice, combat.defenseDice, combat.meleePairs ?? []) ?? "attacker"];
-  if (combat.mode === "shoot") return combat.defenseDice.length === 0 ? ["attacker"] : ["defender"];
+  if (combat.mode === "shoot") {
+    return combat.defenseDice.length === 0 && !awaitingCover(combat) ? ["attacker"] : ["defender"];
+  }
   return (["attacker", "defender"] as const).filter((side) => !isLocked(combat[DICE_OF[side]]));
 }
 
@@ -264,33 +272,49 @@ function hasDecision(combat: StagedCombat, side: CombatSide, context: SideContex
   );
 }
 
-function rollDefense(combat: StagedCombat, woundsRemaining: number): StagedCombat {
+/** Cierra el ataque y aplica sus reglas de retención, una sola vez. */
+function closeAttack(combat: StagedCombat): StagedCombat {
+  if (combatSetup(combat).coverChoice) return combat;
   const parsed = parseWeaponRules(rulesOf(combat, "attacker"));
-  const attackDice = lock(retainAttack(combat.attackDice, parsed, combat.obscured));
-  const { stormShield, vantageCover } = combatSetup(combat);
-  const improved = vantageCover
-    ? bestVantageCover({
-        attackDice,
-        parsed,
-        save: combat.saveThreshold,
-        stormShield: Boolean(stormShield),
-        dmgNormal: combat.dmgNormal,
-        dmgCrit: combat.dmgCrit,
-        woundsRemaining,
-      })
-    : undefined;
+  return { ...combat, attackDice: lock(retainAttack(combat.attackDice, parsed, combat.obscured)) };
+}
+
+const withCoverChoice = (combat: StagedCombat, coverChoice: CombatSetup["coverChoice"]): StagedCombat => ({
+  ...combat,
+  attackDice: touch(
+    combat.attackDice.map((die, i) => (i === 0 ? { ...die, setup: { ...die.setup, coverChoice } } : die)),
+  ),
+});
+
+/** Con un solo dado de defensa el crítico es siempre lo mejor, y sin éxitos que parar da igual. */
+function offersCoverChoice(closed: StagedCombat): boolean {
+  const parsed = parseWeaponRules(rulesOf(closed, "attacker"));
+  const { stormShield, vantageCover, coverChoice } = combatSetup(closed);
+  return (
+    Boolean(vantageCover) &&
+    !coverChoice &&
+    closed.inCover &&
+    !parsed.saturate &&
+    defenseCount(parsed, retainedCrits(closed.attackDice) > 0, Boolean(stormShield)) > 1 &&
+    closed.attackDice.some((die) => die.isSuccess && !die.cancelledBy)
+  );
+}
+
+function rollDefense(combat: StagedCombat): StagedCombat {
+  const parsed = parseWeaponRules(rulesOf(combat, "attacker"));
+  const closed = closeAttack(combat);
+  const { stormShield, vantageCover, coverChoice } = combatSetup(closed);
   return {
-    ...combat,
-    attackDice,
+    ...closed,
     defenseDice: touch(
       rollDefensePool({
         seed: `${combat.seed}:def`,
-        attackDice,
+        attackDice: closed.attackDice,
         parsed,
         save: combat.saveThreshold,
         inCover: combat.inCover,
         stormShield: Boolean(stormShield),
-        improved,
+        improved: vantageCover ? (coverChoice === "extra" ? "extra" : "crit") : undefined,
       }),
     ),
   };
@@ -358,7 +382,9 @@ function advance(combat: StagedCombat, side: CombatSide, context: CombatContext)
   let next = combat;
   if (next.defenseDice.length === 0) {
     if (!isLocked(next.attackDice) && hasDecision(next, "attacker", context.attacker)) return next;
-    next = rollDefense(next, context.defender.woundsRemaining);
+    const closed = closeAttack(next);
+    if (offersCoverChoice(closed)) return withCoverChoice(closed, "pending");
+    next = rollDefense(next);
   }
   if (!isLocked(next.defenseDice) && hasDecision(next, "defender", context.defender)) return next;
   return withHot(finishShot(next));
@@ -535,7 +561,21 @@ export function startCombat(input: CombatStart, seed: string, context: CombatCon
   return settleFight(both, context) ?? both;
 }
 
+/** La respuesta del defensor: con ella sale su tirada. */
+export function chooseCover(combat: StagedCombat, cover: VantageCover, context: CombatContext): StagedCombat {
+  if (!awaitingCover(combat)) {
+    throw new CombatStageError("La cobertura de esta tirada ya se eligió.", "STAGE_CLOSED");
+  }
+  if (cover !== "crit" && cover !== "extra") {
+    throw new CombatStageError("Elige un crítico o dos éxitos normales.", "INVALID_CHOICE");
+  }
+  return advance(withCoverChoice(combat, cover), "defender", context);
+}
+
 function assertDeciding(combat: StagedCombat, side: CombatSide): void {
+  if (awaitingCover(combat)) {
+    throw new CombatStageError("Falta que el defensor elija su cobertura.", "STAGE_CLOSED");
+  }
   if (combatPhase(combat) !== "reroll" || !decidingSides(combat).includes(side)) {
     throw new CombatStageError("Esa parte de la tirada ya se cerró.", "STAGE_CLOSED");
   }

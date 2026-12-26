@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Flame, RotateCcw, Zap } from "lucide-react";
 import {
+  awaitingCover,
   combatPhase,
   combatRev,
   combatSetup,
@@ -11,7 +12,7 @@ import {
   type CombatSide,
 } from "../../../lib/combatStages";
 import { damageBy, type MeleeStep } from "../../../lib/fight";
-import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
+import { getRemainingWounds, parseWeaponRules, type VantageCover } from "../../../lib/kt24Rules";
 import type { CombatRollState, DiceDieResult, OperativeState } from "../../../types/game";
 import { HudButton, IconButton } from "../../hud";
 import { resolvePortrait, splitAgentName } from "../boardUtils";
@@ -36,6 +37,32 @@ const CRIT_MS = 1400;
 /** Pasado este rato sin respuesta, el otro combatiente puede seguir por los dos. */
 const PATIENCE_MS = 20000;
 const FRAME_HEIGHT = "h-[clamp(88px,17dvh,170px)]";
+
+function CoverChoice({
+  busy,
+  onPick,
+  discard,
+}: {
+  busy: boolean;
+  onPick: (cover: VantageCover) => void;
+  discard: ReactNode;
+}) {
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="font-sheet mb-1 text-xl font-bold uppercase leading-tight">¿Cómo guardas tu cobertura?</legend>
+      <p className="text-sm leading-snug text-[var(--dim)]">Te disparan desde Vantage: elige antes de tirar la defensa.</p>
+      <div className="flex gap-2">
+        {discard}
+        <HudButton size="lg" disabled={busy} onClick={() => onPick("crit")} className="flex-1">
+          1 crítico
+        </HudButton>
+        <HudButton size="lg" disabled={busy} onClick={() => onPick("extra")} className="flex-1">
+          2 normales
+        </HudButton>
+      </div>
+    </fieldset>
+  );
+}
 
 export function Corner({
   op,
@@ -189,7 +216,8 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
           defender: { woundsRemaining: getRemainingWounds(defender.maxWounds, defender.damage) },
         })
       : null;
-  const reroll = useReroll(board, combat, myTurn && !choosing ? mySide : null);
+  const pickingCover = !tray.rolling && awaitingCover(combat);
+  const reroll = useReroll(board, combat, myTurn && !choosing && !pickingCover ? mySide : null);
   // Con varias reglas para elegir, los botones necesitan el sitio de los retratos.
   const tight = choosing || reroll.offers.length > 2;
   const melee = useMelee(fight, myTurn ? mySide : null);
@@ -345,7 +373,18 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
       </div>
 
       <div className={`combat-cta mt-auto ${tight ? "border-t border-[var(--border)] bg-[var(--bg)]!" : ""}`}>
-        {melee ? (
+        {pickingCover ? (
+          me === combat.defenderPlayerId ? (
+            <CoverChoice busy={board.busy} onPick={(cover) => void board.chooseCover(combat, cover)} discard={discard} />
+          ) : (
+            <div className="flex items-center gap-2">
+              {discard}
+              <p role="status" className="flex-1 py-3 text-center text-[15px] text-[var(--dim)]">
+                {defenderPlayer?.displayName ?? "El defensor"} elige cómo guarda su cobertura.
+              </p>
+            </div>
+          )
+        ) : melee ? (
           <MeleePanel melee={melee} busy={board.busy} onOrder={(order) => board.chooseMelee(combat, order)} discard={discard} />
         ) : myTurn && mySide ? (
           <RerollPanel board={board} reroll={reroll} onKeep={() => void board.keepCombat(combat, mySide)} />

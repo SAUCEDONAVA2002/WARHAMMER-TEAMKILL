@@ -19,6 +19,7 @@ import type {
 } from "../../types/game";
 import type { SheetAction } from "../../data/operativeActions";
 import { combatRev, type CombatSide, type MeleeOrder, type TypedDamage } from "../../lib/combatStages";
+import type { VantageCover } from "../../lib/kt24Rules";
 import type { PendingUse } from "../../lib/autoEffects";
 import { PLOY_NEEDS, PLOY_OPTIONS } from "../../data/autoEffects";
 import { diceModeEntry } from "../../lib/diceMode";
@@ -380,6 +381,11 @@ export function useBoardState({
   const keepCombat = (combat: CombatRollState, side: CombatSide) =>
     combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));
 
+  const chooseCover = (combat: CombatRollState, cover: VantageCover) =>
+    combatStep(() =>
+      backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side: "defender", cover }),
+    );
+
   const chooseMelee = (combat: CombatRollState, order: MeleeOrder) =>
     combatStep(() =>
       backend.chooseMeleeDie(room.code, combat.id, { playerId: currentPlayerId, rev: combatRev(combat), order }),
@@ -552,6 +558,7 @@ export function useBoardState({
     createCombat,
     rerollCombat,
     keepCombat,
+    chooseCover,
     chooseMelee,
     rollInApp,
     discardCombat,

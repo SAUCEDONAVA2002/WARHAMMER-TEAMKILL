@@ -34,6 +34,7 @@ import {
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
+  chooseCover,
   keepDice,
   rerollDice,
   rerollEntry,
@@ -1903,9 +1904,15 @@ async function handleApiRequest(
       const context = await loadCombatContext(tx, room.id, combat);
       const own: CombatSide = sideOf(combat, actor.id) ?? "defender";
       const rule = combatStepMatch[2] === "reroll" ? body.rule : undefined;
+      const cover = rule ? undefined : body.cover;
+      if (cover && actor.id !== combat.defenderPlayerId) {
+        throw new HttpError(403, "FORBIDDEN_COMBAT", "La cobertura la elige el defensor.");
+      }
       const next = rule
         ? rerollDice(combat, own, rule, body.dieIds ?? [], context, body.power)
-        : keepDice(combat, body.side ?? own, context);
+        : cover
+          ? chooseCover(combat, cover, context)
+          : keepDice(combat, body.side ?? own, context);
       await saveCombat(tx, combat.id, settleFight(next, context) ?? next);
       if (!rule) return;
 

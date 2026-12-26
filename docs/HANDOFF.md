@@ -2,11 +2,11 @@
 
 ## Estado (26 dic, 14:30)
 
-En main: fichas en todos los equipos; mapas de 2, 3 y 4 jugadores (3: hexágono al 25 % sin líneas abiertas y mesa rectangular, también en Otro terreno); etapas 11, 12 y 13 (`docs/cotejo-datos.md`, `docs/cotejo-reglas-basicas.md`, `docs/cotejo-facciones.md`); 19 operativos de la etapa 14.
+En main: fichas en todos los equipos; mapas de 2, 3 y 4 jugadores (3: hexágono al 25 % sin líneas abiertas y mesa rectangular, también en Otro terreno); etapas 11, 12 y 13 (`docs/cotejo-datos.md`, `docs/cotejo-reglas-basicas.md`, `docs/cotejo-facciones.md`); 30 operativos de la etapa 14.
 
 Siguiente:
 
-1. Terminar la etapa 14: 58 operativos "AUSENTE EN LA APP" (Pathfinders 11, Inquisitorial Agents 7, Hunter Clade 6, Phobos 5, Exaction, Hierotek y Novitiates 4, Farstalker, Hearthkyn, Navy Breachers y Wyrmblade 3, Legionaries 2, Gellerpox, Hand of the Archon y Warpcoven 1).
+1. Terminar la etapa 14: 47 operativos "AUSENTE EN LA APP" (Inquisitorial Agents 7, Hunter Clade 6, Phobos 5, Exaction, Hierotek y Novitiates 4, Farstalker, Hearthkyn, Navy Breachers y Wyrmblade 3, Legionaries 2, Gellerpox, Hand of the Archon y Warpcoven 1).
 2. Etapa 10 (e2e), que sirve como guion de la prueba en teléfonos (9). Las pantallas nuevas no se han visto en navegador salvo las fichas del lote 1 a 3.
 
 Pendiente de Emil:

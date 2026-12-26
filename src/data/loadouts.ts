@@ -1227,4 +1227,177 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "hunter-clade": {
+    choices: [
+      {
+        id: "primary-mode",
+        title: "Modo primario",
+        hint: "El Imperativo al que una vez por batalla puedes quitar la penalización.",
+        options: [
+          {
+            id: "hc-protector",
+            name: "Protector",
+            englishName: "Protector Imperative",
+            text: "A distancia Incesante; cuerpo a cuerpo, 1 peor de Impacto.",
+          },
+          {
+            id: "hc-conqueror",
+            name: "Conquistador",
+            englishName: "Conqueror Imperative",
+            text: "Cuerpo a cuerpo Incesante; a distancia, 1 peor de Impacto.",
+          },
+          {
+            id: "hc-bulwark",
+            name: "Baluarte",
+            englishName: "Bulwark Imperative",
+            text: "Daño Normal de 3 o más, 1 menor; 1\" menos de Movimiento.",
+          },
+          {
+            id: "hc-aggressor",
+            name: "Agresor",
+            englishName: "Aggressor Imperative",
+            text: "1\" más de Movimiento; 1 peor de Salvación.",
+          },
+        ],
+      },
+    ],
+    equipment: [
+      {
+        id: "hc-rad-bombardment",
+        name: "Bombardeo radiactivo",
+        englishName: "Rad Bombardment",
+        text: "Una vez por batalla, gambito de estrategia a partir del segundo punto de inflexión: elige un marcador de objetivo o la zona de despliegue rival. Por cada enemigo en la zona de control del objetivo o dentro de la zona, tira 1D6 (resta 1 si alguna parte de su peana está bajo terreno Vantage): con 4+, resta 1 a su LPA hasta el final de su próxima activación; con 6, además sufre 1D3 de daño.",
+      },
+      {
+        id: "hc-redundancy-systems",
+        name: "Sistemas redundantes",
+        englishName: "Redundancy Systems",
+        text: "Una vez por punto de inflexión, al activar un agente tuyo fuera de la zona de control enemiga, recupera hasta D3+2 heridas.",
+      },
+      {
+        id: "hc-refractor-field",
+        name: "Campo refractor",
+        englishName: "Refractor Field",
+        text: "Una vez por punto de inflexión, cuando disparan a un agente tuyo, al empezar a tirar la defensa: la Penetración del arma empeora 1 hasta el final de la secuencia (Penetración 1 se ignora).",
+      },
+      {
+        id: "hc-extremis-mind-link",
+        name: "Vínculo mental extremis",
+        englishName: "Extremis Mind-Link",
+        text: "Una vez por batalla, usas Edicto de control por 0 PM y activas a los dos agentes a la vez, completando sus acciones en cualquier orden.",
+      },
+    ],
+  },
+  "kommandos": {
+    equipment: [
+      {
+        id: "km-choppas",
+        name: "Choppas",
+        englishName: "Choppas",
+        text: "Tus agentes (salvo Bomb Squig y Grot) tienen la choppa, arma cuerpo a cuerpo: 3 ataques, Impacto 3+, daño 4/5. Quien ya tenga una mejor usa la suya.",
+      },
+      {
+        id: "km-dynamite",
+        name: "Dinamita",
+        englishName: "Dynamite",
+        text: "Una vez por batalla, un agente tuyo (salvo Bomb Squig y Grot) usa: 5 ataques, Impacto 4+, daño 4/5, Alcance 4\", Área 1\", Pesada (solo Reposicionar), Saturación.",
+      },
+      {
+        id: "km-harpoon",
+        name: "Arpón",
+        englishName: "Harpoon",
+        text: "Una vez por punto de inflexión, un agente tuyo (salvo Bomb Squig y Grot) usa: 4 ataques, Impacto 4+, daño 4/5, Alcance 8\", Letal 5+, Aturdidor.",
+      },
+      {
+        id: "km-collapsible-stocks",
+        name: "Culatas plegables",
+        englishName: "Collapsible Stocks",
+        text: "Quita la regla Alcance a las pistolas shokka y sluggas de tus agentes.",
+      },
+    ],
+  },
+  "legionaries": {
+    equipment: [
+      {
+        id: "lg-warded-armour",
+        name: "Armadura protegida",
+        englishName: "Warded Armour",
+        text: "Gambito de estrategia: elige un agente tuyo; su Salvación es 2+ hasta el paso de Preparación de la siguiente fase de Estrategia.",
+      },
+      {
+        id: "lg-tainted-rounds",
+        name: "Munición mancillada",
+        englishName: "Tainted Rounds",
+        text: "Una vez por punto de inflexión, al Disparar con pistola bólter o bólter, el arma tiene Desgarradora hasta el final de la acción.",
+      },
+      {
+        id: "lg-chaos-talismans",
+        name: "Talismanes del Caos",
+        englishName: "Chaos Talismans",
+        text: "Gambito de estrategia: elige una marca. Una vez en cada activación, cuando un agente tuyo con esa marca dispara, combate o replica y saca dos o más fallos, puede sufrir 1D3 de daño para descartar uno y retener otro como éxito normal. Si al disparar ese daño lo incapacita, la acción sigue con sus éxitos.",
+      },
+      {
+        id: "lg-malefic-blades",
+        name: "Hojas maléficas",
+        englishName: "Malefic Blades",
+        text: "Tus agentes tienen la hoja maléfica, arma cuerpo a cuerpo: 5 ataques, Impacto 3+, daño 3/4.",
+      },
+    ],
+  },
+  "novitiates": {
+    equipment: [
+      {
+        id: "nv-icon-of-faith",
+        name: "Icono de fe",
+        englishName: "Icon of Faith",
+        text: "Una vez por punto de inflexión, puedes usar hasta dos Actos de fe distintos en una misma secuencia.",
+      },
+      {
+        id: "nv-sanctified-rounds",
+        name: "Munición santificada",
+        englishName: "Sanctified Rounds",
+        text: "Al disparar con rifle automático, pistola automática, pistola bólter reliquia o bólter reliquia, si gastas un punto de Fe el arma tiene Críticos de penetración 1 hasta el final de la secuencia.",
+      },
+      {
+        id: "nv-auto-chastisers",
+        name: "Autocastigadores",
+        englishName: "Auto-Chastisers",
+        text: "Una vez por punto de inflexión, al tirar los dados de ataque de un agente tuyo, puedes infligirle 1 a 3 de daño (sin incapacitarlo) y usar gratis un Acto de fe que cueste como mucho ese daño.",
+      },
+      {
+        id: "nv-holy-embrocations",
+        name: "Ungüentos sagrados",
+        englishName: "Holy Embrocations",
+        text: "Puedes ignorar los cambios al Movimiento de tus agentes por estar heridos.",
+      },
+    ],
+  },
+  "pathfinders": {
+    equipment: [
+      {
+        id: "pf-target-analysis-optic",
+        name: "Óptica de análisis de blancos",
+        englishName: "Target Analysis Optic",
+        text: "Una vez por punto de inflexión, al Disparar (salvo Drones): si el blanco tiene alguna ficha de Marcador láser, cuenta con una más hasta el final de la acción (solo el blanco principal).",
+      },
+      {
+        id: "pf-high-intensity-markerlight",
+        name: "Marcador láser de alta intensidad",
+        englishName: "High-Intensity Markerlight",
+        text: "Hasta dos veces por punto de inflexión, al hacer la acción Marcador láser (salvo el MV7), el enemigo gana dos fichas en vez de una.",
+      },
+      {
+        id: "pf-photon-grenade",
+        name: "Granada de fotones",
+        englishName: "Photon Grenade",
+        text: "Una vez por punto de inflexión, un agente con la acción Marcador láser (salvo Drones) puede, por 1 PA y fuera de zona de control enemiga, elegir un enemigo visible y tirar 1D6: con 3+, resta 2\" a su Movimiento hasta el final de su próxima activación.",
+      },
+      {
+        id: "pf-orbital-survey-uplink",
+        name: "Enlace de reconocimiento orbital",
+        englishName: "Orbital Survey Uplink",
+        text: "Una vez por punto de inflexión, al hacer la acción Marcador láser puedes dar la ficha a cualquier enemigo de la zona, aunque no sea visible. No se suma al marcador de alta intensidad ni a la regla Analizar.",
+      },
+    ],
+  },
 };

@@ -462,6 +462,11 @@ const EQUIPMENT: Record<string, string[]> = {
   "blooded": ["Chaos Sigil", "Sinister Trophies", "Symbols of Bloody Worship", "Wicked Blades"],
   "exaction-squad": ["Reinforced Mirror-Visor", "Manacles", "Strobing Phosphor-Lumen", "Special Issue Shells"],
   "death-korps": ["Chronometer", "Comm-Beads", "Hand Axes", "Gas Bombardment"],
+  "hunter-clade": ["Rad Bombardment", "Redundancy Systems", "Refractor Field", "Extremis Mind-Link"],
+  "kommandos": ["Choppas", "Dynamite", "Harpoon", "Collapsible Stocks"],
+  "legionaries": ["Warded Armour", "Tainted Rounds", "Chaos Talismans", "Malefic Blades"],
+  "novitiates": ["Icon of Faith", "Sanctified Rounds", "Auto-Chastisers", "Holy Embrocations"],
+  "pathfinders": ["Target Analysis Optic", "High-Intensity Markerlight", "Photon Grenade", "Orbital Survey Uplink"],
 };
 
 test("cada equipo cotejado tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {

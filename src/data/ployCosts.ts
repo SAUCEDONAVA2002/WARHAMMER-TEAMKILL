@@ -72,6 +72,15 @@ export const PLOY_WAIVERS: readonly PloyWaiver[] = [
     gear: "bl-chaos-sigil",
   },
   {
+    id: "hc-extremis-mind-link",
+    factionId: "hunter-clade",
+    name: "Vínculo mental extremis",
+    ploys: ["hunter-clade-fire-3"],
+    gear: "hc-extremis-mind-link",
+    ask: "Si activas a los dos a la vez",
+    limit: { per: "battle" },
+  },
+  {
     id: "aod-chapter-reliquaries",
     factionId: "angels-of-death",
     name: "Relicarios del Capítulo",

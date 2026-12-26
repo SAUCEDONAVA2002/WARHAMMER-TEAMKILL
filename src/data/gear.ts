@@ -54,4 +54,7 @@ export const GEAR_CHANGES: Readonly<Record<string, GearChange>> = {
   "nm-eavy-armour": { except: ["nobz-mob-bomb-grot", "nobz-mob-knife-grot", "nobz-mob-gun-grot"], save: 1, mov: -1 },
   "wk-extra-armour": { except: ["wrecka-krew-garrapato-bomba"], save: 1, mov: -1 },
   "dk-hand-axes": { weapon: melee("Hacha de mano", 3, 4, 3, 4) },
+  "km-choppas": { except: ["kommandos-grot"], weapon: melee("Choppa", 3, 3, 4, 5) },
+  "km-harpoon": { except: ["kommandos-grot"], weapon: { name: "Arpón", kind: "ranged", atk: 4, hit: 4, dmgNormal: 4, dmgCrit: 5, rules: ['Alcance 8"', "Letal 5+", "Aturdidor"] }, shared: true },
+  "lg-malefic-blades": { weapon: melee("Hoja maléfica", 5, 3, 3, 4) },
 };

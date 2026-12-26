@@ -697,7 +697,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 15,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/angels-of-death/op-of-01.jpg",
         "weapons": [
           { "id": "angels-of-death-intercessor-sergeant-w1", "name": "Rifle bólter automático", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Ráfaga 1\""] },
           { "id": "angels-of-death-intercessor-sergeant-w2", "name": "Rifle bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Críticos de penetración 1"] },
@@ -2718,7 +2718,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-01.jpg",
         "weapons": [
           { "id": "brood-brothers-agitator-w1", "name": "Porra de choque", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Choque"] }
         ],
@@ -2738,7 +2738,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-02.jpg",
         "weapons": [
           { "id": "brood-brothers-iconward-w1", "name": "Cuchillo grande", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 5, "rules": [] }
         ],
@@ -2758,7 +2758,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-03.jpg",
         "weapons": [
           { "id": "brood-brothers-medic-w1", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
           { "id": "brood-brothers-medic-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
@@ -2780,7 +2780,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-04.jpg",
         "weapons": [
           { "id": "brood-brothers-trooper-w1", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
           { "id": "brood-brothers-trooper-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -2800,7 +2800,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-05.jpg",
         "weapons": [
           { "id": "brood-brothers-veteran-w1", "name": "Escopeta de combate (a quemarropa)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Alcance 6\""] },
           { "id": "brood-brothers-veteran-w2", "name": "Escopeta de combate (largo alcance)", "kind": "ranged", "atk": 4, "hit": 5, "dmgNormal": 2, "dmgCrit": 2, "rules": [] },
@@ -2822,7 +2822,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-06.jpg",
         "weapons": [
           { "id": "brood-brothers-vox-operator-w1", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] },
           { "id": "brood-brothers-vox-operator-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -2843,7 +2843,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 3,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/brood-brothers/op-of-07.jpg",
         "weapons": [
           { "id": "brood-brothers-psychic-familiar-w1", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] }
         ],
@@ -3483,7 +3483,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/celestian-insidiants/op-of-01.jpg",
         "weapons": [
           { "id": "celestian-insidiants-cremator-w1", "name": "Lanzallamas de mano (normal)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 1\""] },
           { "id": "celestian-insidiants-cremator-w2", "name": "Lanzallamas de mano (diluvio)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 4\"", "Saturación", "Buscar ligera", "Ráfaga 0\""] },
@@ -3505,7 +3505,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/celestian-insidiants/op-of-02.jpg",
         "weapons": [
           { "id": "celestian-insidiants-mortisanctus-w1", "name": "Mandoble bendito", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+", "Brutal"] }
         ],
@@ -3525,7 +3525,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 9,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/celestian-insidiants/op-of-03.jpg",
         "weapons": [
           { "id": "celestian-insidiants-warrior-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "celestian-insidiants-warrior-w2", "name": "Lanzaestacas Condemnor", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 2, "rules": ["Devastadora 1", "Críticos de penetración 1", "Silenciosa", "Antipsíquico*"] },
@@ -3820,7 +3820,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/chaos-cult/op-of-01.jpg",
         "weapons": [
           { "id": "chaos-cult-mutant-w1", "name": "Apéndices blasfemos", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Incesante", "Desgarradora"] }
         ],
@@ -3840,7 +3840,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 13,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/chaos-cult/op-of-02.jpg",
         "weapons": [
           { "id": "chaos-cult-torment-w1", "name": "Mutaciones horrendas", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Desgarradora"] }
         ],
@@ -11911,7 +11911,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-of-01.jpg",
         "weapons": [
           { "id": "inquisitorial-agents-autosavant-w1", "name": "Apéndices mecánicos", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 2, "rules": [] }
         ],
@@ -11932,7 +11932,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-of-02.jpg",
         "weapons": [
           { "id": "inquisitorial-agents-enlightener-w1", "name": "Pistola automática", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Alcance 8\""] },
           { "id": "inquisitorial-agents-enlightener-w2", "name": "Hojas gemelas", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado", "Desgarradora"] }
@@ -11953,7 +11953,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/inquisitorial-agents/op-of-03.jpg",
         "weapons": [
           { "id": "inquisitorial-agents-mystic-w1", "name": "Pistola automática", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Alcance 8\"", "Buscar"] },
           { "id": "inquisitorial-agents-mystic-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -12422,7 +12422,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 13,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/legion-of-the-damned/op-of-01.jpg",
         "weapons": [
           { "id": "legion-of-the-damned-sergeant-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "legion-of-the-damned-sergeant-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
@@ -12446,7 +12446,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/legion-of-the-damned/op-of-02.jpg",
         "weapons": [
           { "id": "legion-of-the-damned-gunner-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "legion-of-the-damned-gunner-w2", "name": "Rifle de fusión", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 6, "dmgCrit": 3, "rules": ["Alcance 6\"", "Devastadora 4", "Penetración 2"] },
@@ -12467,7 +12467,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/legion-of-the-damned/op-of-03.jpg",
         "weapons": [
           { "id": "legion-of-the-damned-ancient-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "legion-of-the-damned-ancient-w2", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
@@ -12488,7 +12488,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/legion-of-the-damned/op-of-04.jpg",
         "weapons": [
           { "id": "legion-of-the-damned-incinerator-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "legion-of-the-damned-incinerator-w2", "name": "Lanzallamas pesado (normal)", "kind": "ranged", "atk": 5, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 8\"", "Pesada (solo Reposición)", "Saturación", "Ráfaga 2\""] },
@@ -12511,7 +12511,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 12,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/legion-of-the-damned/op-of-05.jpg",
         "weapons": [
           { "id": "legion-of-the-damned-spectral-legionnaire-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "legion-of-the-damned-spectral-legionnaire-w2", "name": "Armas espectrales", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Brutal"] }
@@ -13523,7 +13523,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-01.jpg",
         "weapons": [
           { "id": "murderwing-chaos-lord-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-chaos-lord-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
@@ -13548,7 +13548,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-02.jpg",
         "weapons": [
           { "id": "murderwing-chaos-champion-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-chaos-champion-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
@@ -13572,7 +13572,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-03.jpg",
         "weapons": [
           { "id": "murderwing-curseclaw-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-curseclaw-w2", "name": "Garras mutadas", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Desgarradora"] }
@@ -13593,7 +13593,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-04.jpg",
         "weapons": [
           { "id": "murderwing-depredator-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-depredator-w2", "name": "Gran hacha sierra", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal"] }
@@ -13614,7 +13614,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-05.jpg",
         "weapons": [
           { "id": "murderwing-huntmaster-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-huntmaster-w2", "name": "Arma de energía", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 6, "rules": ["Letal 5+"] }
@@ -13635,7 +13635,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-06.jpg",
         "weapons": [
           { "id": "murderwing-raptor-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-raptor-w2", "name": "Pistola de plasma (normal)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Alcance 8\"", "Penetración 1"] },
@@ -13657,7 +13657,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-07.jpg",
         "weapons": [
           { "id": "murderwing-shrieker-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-shrieker-w2", "name": "Espada sierra", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
@@ -13678,7 +13678,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-08.jpg",
         "weapons": [
           { "id": "murderwing-skysear-w1", "name": "Pistola bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "murderwing-skysear-w2", "name": "Lanzallamas", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 8\"", "Saturación", "Ráfaga 2\""] },
@@ -13700,7 +13700,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/murderwing/op-of-09.jpg",
         "weapons": [
           { "id": "murderwing-warp-talon-w1", "name": "Garras relámpago", "kind": "melee", "atk": 5, "hit": 3, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante", "Letal 5+", "Desgarradora"] }
         ],
@@ -14357,7 +14357,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-07.jpg",
         "weapons": [
           { "id": "nobz-mob-boss-nob-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 5, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
           { "id": "nobz-mob-boss-nob-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Equilibrado"] },
@@ -14380,7 +14380,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-01.jpg",
         "weapons": [
           { "id": "nobz-mob-dakka-boss-w1", "name": "Akribilladores kustom (concentrado)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Implacable"] },
           { "id": "nobz-mob-dakka-boss-w2", "name": "Akribilladores kustom (salva)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Salva*"] },
@@ -14423,7 +14423,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-02.jpg",
         "weapons": [
           { "id": "nobz-mob-klaw-boss-w1", "name": "Garras de kombate", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 5, "dmgCrit": 7, "rules": ["Brutal", "Incesante", "Choque", "Estrujar*"] }
         ],
@@ -14467,7 +14467,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-03.jpg",
         "weapons": [
           { "id": "nobz-mob-skorcha-boss-w1", "name": "Gran kemador (quemar)", "kind": "ranged", "atk": 5, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Pesada (solo Carrera)", "Saturación", "Ráfaga 0\"", "Quemar*"] },
           { "id": "nobz-mob-skorcha-boss-w2", "name": "Gran kemador (concentrado)", "kind": "ranged", "atk": 5, "hit": 2, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Alcance 8\"", "Pesada (solo Reposición)", "Saturación", "Ráfaga 0\""] },
@@ -14491,7 +14491,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 5,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-04.jpg",
         "weapons": [
           { "id": "nobz-mob-bomb-grot-w1", "name": "Bolsa de bombas", "kind": "ranged", "atk": 6, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 2\"", "Área 2\"", "Limitada 1", "Saturación"] },
           { "id": "nobz-mob-bomb-grot-w2", "name": "Piztola", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
@@ -14513,7 +14513,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 5,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-05.jpg",
         "weapons": [
           { "id": "nobz-mob-knife-grot-w1", "name": "Cuchillo (tajo)", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 1, "dmgCrit": 4, "rules": [] },
           { "id": "nobz-mob-knife-grot-w2", "name": "Cuchillo (puñalada)", "kind": "melee", "atk": 1, "hit": 2, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Letal 4+"] }
@@ -14534,7 +14534,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 5,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-06.jpg",
         "weapons": [
           { "id": "nobz-mob-gun-grot-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
           { "id": "nobz-mob-gun-grot-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
@@ -15951,7 +15951,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/plague-marines/op-of-01.jpg",
         "weapons": [
           { "id": "bombardier-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "bombardier-w2", "name": "Puños", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
@@ -15971,7 +15971,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 14,
         "baseMm": 32,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/plague-marines/op-of-02.jpg",
         "weapons": [
           { "id": "warrior-w1", "name": "Bólter", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Tóxica*"] },
           { "id": "warrior-w2", "name": "Cuchillo de plaga", "kind": "melee", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Severo", "Veneno*"] }
@@ -16540,7 +16540,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-01.jpg",
         "weapons": [
           { "id": "ratlings-big-shot-w1", "name": "Rifle rompetanques (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 1", "Pesada (solo Carrera)", "Penetración 1"] },
           { "id": "ratlings-big-shot-w2", "name": "Rifle rompetanques (estático)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 4, "dmgCrit": 2, "rules": ["Devastadora 4", "Pesada", "Penetración 1", "Severo"] },
@@ -16559,7 +16559,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-02.jpg",
         "weapons": [
           { "id": "ratlings-hardbit-w1", "name": "Rifle de batalla", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "ratlings-hardbit-w2", "name": "Cuchillo de combate", "kind": "melee", "atk": 3, "hit": 3, "dmgNormal": 3, "dmgCrit": 5, "rules": ["Equilibrado"] }
@@ -16580,7 +16580,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-03.jpg",
         "weapons": [
           { "id": "ratlings-raider-w1", "name": "Rifle de francotirador silenciado (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Silenciosa"] },
           { "id": "ratlings-raider-w2", "name": "Rifle de francotirador silenciado (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 2", "Pesada", "Silenciosa"] },
@@ -16602,7 +16602,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-04.jpg",
         "weapons": [
           { "id": "ratlings-sneak-w1", "name": "Rifle de francotirador silenciado (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Silenciosa"] },
           { "id": "ratlings-sneak-w2", "name": "Rifle de francotirador silenciado (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 2", "Pesada", "Silenciosa"] },
@@ -16624,7 +16624,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-05.jpg",
         "weapons": [
           { "id": "ratlings-sniper-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "ratlings-sniper-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
@@ -16643,7 +16643,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-06.jpg",
         "weapons": [
           { "id": "ratlings-spotter-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "ratlings-spotter-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
@@ -16664,7 +16664,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-07.jpg",
         "weapons": [
           { "id": "ratlings-stashmaster-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "ratlings-stashmaster-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
@@ -16686,7 +16686,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 6,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/ratlings/op-of-08.jpg",
         "weapons": [
           { "id": "ratlings-vox-thief-w1", "name": "Rifle de francotirador (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "ratlings-vox-thief-w2", "name": "Rifle de francotirador (estático)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada"] },
@@ -16994,7 +16994,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 18,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/raveners/op-of-01.jpg",
         "weapons": [
           { "id": "raveners-felltalon-w1", "name": "Cola tenaza", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 3\"", "Silenciosa"] },
           { "id": "raveners-felltalon-w2", "name": "Glándulas tóxicas", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 6\"", "Silenciosa", "Veneno*"] },
@@ -17479,7 +17479,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/sanctifiers/op-of-01.jpg",
         "weapons": [
           { "id": "sanctifiers-conflagrator-w1", "name": "Lanzallamas de mano gemelos (concentrado)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 2\"", "Llamas*"] },
           { "id": "sanctifiers-conflagrator-w2", "name": "Lanzallamas de mano gemelos (ráfaga gemela)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 0\"", "Ráfaga gemela* 1\"", "Llamas*"] },
@@ -17501,7 +17501,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/sanctifiers/op-of-02.jpg",
         "weapons": [
           { "id": "sanctifiers-preacher-w1", "name": "Lanzallamas de mano", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 1\"", "Llamas*"] },
           { "id": "sanctifiers-preacher-w2", "name": "Espada sierra", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": [] }
@@ -17521,7 +17521,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 7,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/sanctifiers/op-of-03.jpg",
         "weapons": [
           { "id": "sanctifiers-reliquant-w1", "name": "Lanzallamas de mano", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 1\"", "Llamas*"] },
           { "id": "sanctifiers-reliquant-w2", "name": "Culata", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -18492,7 +18492,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 3,
         "baseMm": 25,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/spectre-squad/op-of-01.jpg",
         "weapons": [],
         "rules": [
           { "name": "Predespliegue", "description": "Puede desplegarse fuera de tu zona de despliegue, totalmente en tu territorio, a más de 2\" de marcadores y equipo." },
@@ -18511,7 +18511,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/spectre-squad/op-of-02.jpg",
         "weapons": [
           { "id": "spectre-squad-guide-w1", "name": "Carabina láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] },
           { "id": "spectre-squad-guide-w2", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Pesada (solo Reposición)", "Letal 5+"] },
@@ -18533,7 +18533,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/spectre-squad/op-of-03.jpg",
         "weapons": [
           { "id": "spectre-squad-loader-w1", "name": "Pistola láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Alcance 8\""] },
           { "id": "spectre-squad-loader-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -18554,7 +18554,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/spectre-squad/op-of-04.jpg",
         "weapons": [
           { "id": "spectre-squad-vox-operator-w1", "name": "Carabina láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Desgarradora"] },
           { "id": "spectre-squad-vox-operator-w2", "name": "Rifle láser", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 2, "dmgCrit": 3, "rules": ["Pesada (solo Reposición)", "Letal 5+"] },
@@ -18894,7 +18894,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/tempestus-aquilons/op-of-01.jpg",
         "weapons": [
           { "id": "tempestus-aquilons-gunfighter-w1", "name": "Pistolas láser potenciadas (concentrado)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\"", "Incesante", "Desgarradora"] },
           { "id": "tempestus-aquilons-gunfighter-w2", "name": "Pistolas láser potenciadas (salva)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\"", "Salva*"] },
@@ -18916,7 +18916,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/tempestus-aquilons/op-of-02.jpg",
         "weapons": [
           { "id": "tempestus-aquilons-marksman-w1", "name": "Rifle láser largo potenciado (oculto)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Devastadora 3", "Pesada", "Silenciosa", "Posición oculta*"] },
           { "id": "tempestus-aquilons-marksman-w2", "name": "Rifle láser largo potenciado (en movimiento)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
@@ -18939,7 +18939,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 3,
         "wounds": 10,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/tempestus-aquilons/op-of-03.jpg",
         "weapons": [
           { "id": "tempestus-aquilons-servo-sentry-w1", "name": "Lanzallamas", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 8\"", "Saturación", "Ráfaga 2\""] },
           { "id": "tempestus-aquilons-servo-sentry-w2", "name": "Lanzagranadas (fragmentación)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 4, "rules": ["Área 2\""] },
@@ -18963,7 +18963,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 8,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/tempestus-aquilons/op-of-04.jpg",
         "weapons": [
           { "id": "tempestus-aquilons-trooper-w1", "name": "Carabina láser potenciada", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 3, "dmgCrit": 4, "rules": [] },
           { "id": "tempestus-aquilons-trooper-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -19251,7 +19251,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 9,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/vespid-stingwings/op-of-01.jpg",
         "weapons": [
           { "id": "vespid-stingwings-longsting-w1", "name": "Rifle de riel de neutrones (normal)", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 2", "Fragmento de neutrones*"] },
           { "id": "vespid-stingwings-longsting-w2", "name": "Rifle de riel de neutrones (apuntado)", "kind": "ranged", "atk": 4, "hit": 3, "dmgNormal": 4, "dmgCrit": 4, "rules": ["Devastadora 2", "Pesada (solo Carrera)", "Letal 5+", "Fragmento de neutrones*"] },
@@ -19272,7 +19272,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 9,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/vespid-stingwings/op-of-02.jpg",
         "weapons": [
           { "id": "vespid-stingwings-skyblast-w1", "name": "Lanzagranadas de neutrones", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Área 2\"", "Devastadora 2", "Bombardeo de neutrones*"] },
           { "id": "vespid-stingwings-skyblast-w2", "name": "Garras", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 3, "dmgCrit": 4, "rules": [] }
@@ -22185,7 +22185,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-of-01.jpg",
         "weapons": [
           { "id": "xv26-stealth-battlesuits-gun-drone-w1", "name": "Carabina de pulso gemela", "kind": "ranged", "atk": 4, "hit": 4, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Incesante"] },
           { "id": "xv26-stealth-battlesuits-gun-drone-w2", "name": "Embestida", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
@@ -22206,7 +22206,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 4,
         "wounds": 7,
         "baseMm": 28,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/xv26-stealth-battlesuits/op-of-02.jpg",
         "weapons": [
           { "id": "xv26-stealth-battlesuits-marker-drone-w1", "name": "Embestida", "kind": "melee", "atk": 3, "hit": 5, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],

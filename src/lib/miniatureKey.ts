@@ -1,9 +1,10 @@
 import type { OperativeTemplate } from "../types/game";
 
-/** El comando y el número de foto salen de la ruta del retrato, que es única por operativo. */
+/** El comando y el número de foto salen de la ruta del retrato. Las fotos «op-of-» no tienen figura 3D propia. */
 function portraitKey(portraitUrl: string): { command: string; photo: string } | null {
   const match = /^\/(?:operatives\/([^/]+)|(deathwatch))\/([^/.]+)\.\w+$/.exec(portraitUrl);
-  return match ? { command: match[1] ?? match[2], photo: match[3] } : null;
+  if (!match || match[3].startsWith("op-of-")) return null;
+  return { command: match[1] ?? match[2], photo: match[3] };
 }
 
 /** Operativos sin foto que sí tienen miniatura: el comando no se puede deducir de la ruta del retrato. */

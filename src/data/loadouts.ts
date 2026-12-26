@@ -1883,4 +1883,32 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "kasrkin": {
+    equipment: [
+      {
+        id: "ks-foregrip",
+        name: "Empuñadura delantera",
+        englishName: "Foregrip",
+        text: "Al disparar a un enemigo a 3\" o menos, las armas a distancia de su ficha (no las pistolas) tienen Preciso 1.",
+      },
+      {
+        id: "ks-long-range-scope",
+        name: "Mira de largo alcance",
+        englishName: "Long-range Scope",
+        text: "Al disparar a un enemigo a más de 6\", las armas potenciadas tienen Saturación.",
+      },
+      {
+        id: "ks-relics-of-cadia",
+        name: "Reliquias de Cadia",
+        englishName: "Relics of Cadia",
+        text: "Una vez por punto de inflexión, cuando un Kasrkin tuyo dispara, combate o contraataca y saca dos o más fallos, puedes descartar uno para retener otro como éxito normal.",
+      },
+      {
+        id: "ks-combat-daggers",
+        name: "Dagas de combate",
+        englishName: "Combat Daggers",
+        text: "Tus Kasrkin tienen una daga de combate cuerpo a cuerpo (Ataques 3, Impacto 4+, Daño 3/4).",
+      },
+    ],
+  },
 };

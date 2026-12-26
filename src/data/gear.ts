@@ -61,4 +61,5 @@ export const GEAR_CHANGES: Readonly<Record<string, GearChange>> = {
   "wy-cult-knives": { except: ["wyrmblade-kelermorph", "wyrmblade-locus", "wyrmblade-sanctus-francotirador", "wyrmblade-sanctus-garra"], weapon: melee("Cuchillo del culto", 3, 4, 3, 4) },
   "wy-blasting-charges": { except: ["wyrmblade-kelermorph", "wyrmblade-locus", "wyrmblade-sanctus-francotirador", "wyrmblade-sanctus-garra"], weapon: { name: "Carga de demolición", kind: "ranged", atk: 4, hit: 4, dmgNormal: 3, dmgCrit: 5, rules: ['Alcance 4"', 'Área 1"', "Saturación"] }, shared: true },
   "hs-plasma-knives": { weapon: melee("Cuchillo de plasma", 3, 4, 3, 5, ["Letal 5+"]) },
+  "ks-combat-daggers": { weapon: melee("Daga de combate", 3, 4, 3, 4) },
 };

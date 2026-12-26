@@ -1051,39 +1051,63 @@ const KASRKIN_PLOYS: FactionPloy[] = [
     kind: "strategy",
     cpCost: 1,
     description:
-      "Al inicio de la fase de estrategia, elige un agente Kasrkin amigo para reposicionarlo inmediatamente (0 PM si es el Explorador).",
+      "Elige un Kasrkin tuyo a más de 3\" de enemigos: él y cada otro Kasrkin tuyo a 3\" o menos de él y a más de 3\" de enemigos pueden hacer un Correr gratis, con la orden que elijas. No se puede usar en el primer punto de inflexión.",
   },
   {
     id: "ks-strat-fuego-cobertura",
-    name: "Fuego de cobertura",
+    name: "Patrón de eliminación",
     kind: "strategy",
     cpCost: 1,
     description:
-      "Cuando un Kasrkin amigo dispara contra un objetivo al que ya disparó otro aliado en este turno, sus armas ganan Saturación.",
+      "Al disparar un arma potenciada contra un agente sin cobertura (o escaneado), el arma tiene Críticos de penetración 1, o Penetración 1 si es el fusil repetidor potenciado.",
+  },
+  {
+    id: "ks-strat-combatir-cubierto",
+    name: "Combatir desde cobertura",
+    kind: "strategy",
+    cpCost: 1,
+    description:
+      "Cuando disparan a un Kasrkin tuyo que está a cubierto, puedes repetir un dado de defensa.",
+  },
+  {
+    id: "ks-strat-barrido",
+    name: "Barrido de la zona",
+    kind: "strategy",
+    cpCost: 1,
+    description:
+      "Coloca tu marcador de Barrido: un Kasrkin tuyo a 5\" en horizontal o menos que dispara a un agente también a 5\" en horizontal o menos del marcador tiene Incesante. Se retira en Preparación de la siguiente fase de Estrategia.",
   },
   {
     id: "ks-fire-por-cadia",
-    name: "¡Por Cadia!",
+    name: "Tomar la iniciativa",
     kind: "firefight",
     cpCost: 1,
     description:
-      "Al combatir o disparar contra un enemigo en disputa de marcador, puedes repetir los 1 al impactar o convertir un éxito normal en crítico.",
+      "Úsalo al empezar la fase de Tiroteo: un Kasrkin tuyo hace gratis una acción de 1 PA en la que no se mueva. No puedes usarlo si tienes la iniciativa.",
   },
   {
     id: "ks-fire-cubierto",
-    name: "¡A cubierto!",
+    name: "Cubrir la retirada",
     kind: "firefight",
     cpCost: 1,
     description:
-      "Cuando disparan contra un Kasrkin amigo en cobertura, puede retener automáticamente un dado de defensa adicional.",
+      "Úsalo cuando un Kasrkin tuyo Retrocede siendo visible para otro Kasrkin tuyo a 6\" o menos que no está en control enemigo: tras moverse y antes de acabar la acción, ese otro puede hacer un Disparar gratis (puede pasar a En guardia para ello).",
   },
   {
     id: "ks-fire-quemarropa",
-    name: "Disparo a quemarropa",
+    name: "Neutralizar el blanco",
     kind: "firefight",
     cpCost: 1,
     description:
-      'Al disparar a 6" o menos con un arma potenciada, gana Equilibrado y Penetración 1 para esa secuencia.',
+      "Tras tirar los dados de ataque de un Kasrkin tuyo contra un agente sin cobertura o escaneado: puedes repetir cualesquiera de ellos.",
+  },
+  {
+    id: "ks-fire-ni-un-paso",
+    name: "Ni un paso atrás",
+    kind: "firefight",
+    cpCost: 1,
+    description:
+      "En la activación de un Kasrkin tuyo, o al final de la fase de Tiroteo, elige un marcador de tu misión o de objetivo: hasta el fin de la activación (o hasta el siguiente punto de inflexión), si el LPA total de tus Kasrkin en él es 2 y el enemigo tiene el mismo, lo controlas tú.",
   },
 ];
 

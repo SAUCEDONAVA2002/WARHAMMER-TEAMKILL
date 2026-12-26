@@ -214,6 +214,15 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   "void-dancer-troupe": {
     shadowseer: [act("Niebla de sueños", 1, ONCE_PER_ROUND), act("Espejo de mentes")],
   },
+  warpcoven: {
+    "warpcoven-hechicero": [
+      act("Destino: Protegido por el hado"),
+      act("Destino: Asolar el destino"),
+      act("Tempyrion: Ritual de reconstitución", 1, ONCE_PER_ROUND),
+      act("Tempyrion: Flujo temporal"),
+      act("Fuego Disforme: Inflamar"),
+    ],
+  },
   "wolf-scouts": {
     "wolf-scouts-portacolmillos": [act("Bálsamos curativos", 1, ONCE_PER_ROUND)],
     "wolf-scouts-ojogelido": [act("Sentidos de cazador")],

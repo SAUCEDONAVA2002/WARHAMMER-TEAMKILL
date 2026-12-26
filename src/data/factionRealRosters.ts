@@ -5549,10 +5549,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Dictamen de la Lex Imperialis",
-            "description": "Puede emitir órdenes de arresto prioritario que otorgan bonificaciones de impacto contra un objetivo marcado."
-          }
+          { "name": "Escudo de asalto", "description": "Con la maza dominator y el escudo de asalto tiene Salvación 3+." },
+          { "name": "Nuncio-aquila", "description": "Los enemigos a 3\" o menos de tu marcador (o de él, si el marcador no está en la zona de combate) gastan 1 PA más para Recoger marcador y hacer acciones de misión y, al determinar el control, su LPA total cuenta como 1 menos." },
+          { "name": "Desplegar Nuncio-aquila", "description": "0 PA. Coloca tu marcador a 6\" o menos en horizontal, o muévelo hasta 6\". Se retira si el Proctor sale de la zona de combate. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -5609,10 +5608,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Sentencia Implorable",
-            "description": "Puede impedir que los enemigos trabados en combate cuerpo a cuerpo se retiren fácilmente de su alcance."
-          }
+          { "name": "Concentración inculcada", "description": "Puede ignorar cualquier cambio a sus estadísticas y las de sus armas, salvo la Salvación." },
+          { "name": "Dedicación fanática", "description": "Cuando un dado le inflija 3 o más de daño, tira 1D6: con 5+ sufre 1 menos." },
+          { "name": "Arresto del Castigador", "description": "Si solo hay un enemigo en su alcance de control, ese enemigo no puede Retroceder." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -5666,10 +5664,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Narthecium de Campo",
-            "description": "Puede restaurar heridas a agentes aliados cercanos y estabilizar a operadores caídos en combate."
-          }
+          { "name": "¡Médico!", "description": "La primera vez en cada punto de inflexión que otro Exaction Squad visible a 3\" o menos fuera a caer, queda con 1 herida y no puede caer en el resto de la acción; después puede Correr gratis terminando en el alcance de control del Cirujante. Ambos restan 1 LPA hasta el final de su próxima activación y, si fue en la activación del herido, esta termina. No si alguno está en alcance de control enemigo, si el Cirujante cae o si también es blanco de ese disparo." },
+          { "name": "Botiquín", "description": "Un Exaction Squad en su alcance de control que no recibió ¡Médico! en este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -5723,10 +5719,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Auspex Veriscant",
-            "description": "Puede escanear agentes enemigos visibles para eliminar sus beneficios de cobertura ante los disparos aliados."
-          }
+          { "name": "Concentración aguda", "description": "Una vez por activación puede Recoger o Colocar un marcador, usar Veriscant o hacer una acción de misión por 1 PA menos." },
+          { "name": "Veriscant", "description": "Elige un enemigo visible: hasta su próxima activación, las armas de los Exaction Squad amigos ganan Letal 5+ y Severo contra él. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -5796,10 +5790,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disparo de Ejecución",
-            "description": "Si no se ha movido durante su activación, sus disparos ignoran cobertura ligera y ganan precisión letal."
-          }
+          { "name": "Posición oculta", "description": "Solo puede usar el perfil oculto la primera vez que dispara en la batalla." },
+          { "name": "Óptica", "description": "Hasta su próxima activación, los perfiles oculto y estático de su escopeta ejecutora tienen Letal 5+ y, al disparar con ella, los enemigos no pueden estar oscurecidos. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -5881,12 +5873,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Supresión de Disturbios",
-            "description": "Puede saturar posiciones enemigas con granadas, redes inmovilizadoras o fuego pesado sostenido."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Escuadra de Exacción",
           "Imperium",
@@ -5932,10 +5919,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Muro de Escudos",
-            "description": "Su escudo de asalto mejora la salvación y permite absorber impactos críticos en combate cuerpo a cuerpo."
-          }
+          { "name": "Sometedor obstinado", "description": "Puede ignorar cualquier cambio al Impacto de sus armas de combate." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -5989,10 +5973,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Fuego de Contención",
-            "description": "Puede disparar a quemarropa incluso cuando los enemigos intentan acercarse a posiciones defendidas."
-          }
+          { "name": "Vigilancia en distancias cortas", "description": "Puede Disparar (salvo en Guardia) dentro de un alcance de control enemigo si no ha Cargado en la activación o es una contraacción. Puede Cargar después." }
         ],
         "keywords": [
           "Escuadra de Exacción",
@@ -15298,10 +15279,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ventaja táctica",
-            "description": "Una vez por batalla puede repetir una tirada de iniciativa si está en la zona de combate, o usar un ardid de tiroteo por 0 PM."
-          }
+          { "name": "Ventaja táctica", "description": "Una vez por batalla cada cosa: tras tirar por la iniciativa, si está en la zona de combate, puedes repetir tus dados; y puedes usar por 0 PM un ardid de tiroteo si él es el Phobos indicado (incluida Repetición de mando si el dado se tiró por él), o Emboscada paciente (Patient Ambush) si está listo y fuera de alcance de control enemigo." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15345,10 +15323,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Visor Occulus",
-            "description": "Ignora los modificadores de cobertura ligera al disparar y permite coordinar el avance inicial del comando."
-          }
+          { "name": "Ventaja táctica", "description": "Una vez por batalla cada cosa: tras tirar por la iniciativa, si está en la zona de combate, puedes repetir tus dados; y puedes usar por 0 PM un ardid de tiroteo si él es el Phobos indicado (incluida Repetición de mando si el dado se tiró por él), o Emboscada paciente (Patient Ambush) si está listo y fuera de alcance de control enemigo." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15415,10 +15390,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tropas del terror",
-            "description": "Los enemigos a 3 pulgadas o menos reducen en 1 su control de objetivos y sus tiradas de combate sufren penalización."
-          }
+          { "name": "Paracaídas gravítico y lanzagarfios", "description": "Al trepar, la distancia vertical cuenta como 2\". Al dejarse caer, se ignora la distancia vertical." },
+          { "name": "Ventaja táctica", "description": "Una vez por batalla cada cosa: tras tirar por la iniciativa, si está en la zona de combate, puedes repetir tus dados; y puedes usar por 0 PM un ardid de tiroteo si él es el Phobos indicado (incluida Repetición de mando si el dado se tiró por él), o Emboscada paciente (Patient Ambush) si está listo y fuera de alcance de control enemigo." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15462,10 +15435,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Guantelete Helix",
-            "description": "Una vez por punto de inflexión evita que un aliado Phobos a 3 pulgadas quede incapacitado, dejandolo con 1D3 heridas."
-          }
+          { "name": "¡Médico!", "description": "La primera vez en cada punto de inflexión que otro Phobos visible a 3\" o menos fuera a caer, queda con 1D3 heridas y no puede caer en el resto de la acción; después puede Correr gratis terminando en el alcance de control del Adepto. Ambos restan 1 LPA hasta el final de su próxima activación y, si fue en la activación del herido, esta termina. No si alguno está en alcance de control enemigo, si el Adepto cae o si también es blanco de ese disparo." },
+          { "name": "Guantelete Helix", "description": "Un Phobos en su alcance de control que no recibió ¡Médico! en este punto de inflexión recupera hasta 1D3+3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15525,10 +15496,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Carga de demolición",
-            "description": "Coloca un marcador de explosivos en el terreno que puede detonar a distancia mediante su detonador remoto."
-          }
+          { "name": "Plantar explosivos", "description": "Lleva tu marcador de Explosivos. Puede Recogerlo y, al colocarlo, puede Correr gratis de inmediato." },
+          { "name": "Detonador remoto", "description": "No se elige blanco: dispara contra cada agente a 2\" o menos de tus Explosivos (salvo que haya terreno pesado entero en medio), sin cobertura ni oscurecido. No se puede elegir sin el marcador en la zona de combate; al terminar la acción se retira. Gana Letal 5+ con las reglas de combate cercano (p. ej. Tomb World)." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15572,10 +15541,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Equipo personalizado",
-            "description": "Selecciona dos mejoras permanentes de arma al inicio de la batalla para su carabina bólter personalizada y su cuchillo."
-          }
+          { "name": "Personalizada", "description": "Si se despliega, al seleccionar el comando elige para esa arma hasta dos: Equilibrado, Letal 5+, Penetración críticos 1, Desgarradora o Saturación." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15620,10 +15586,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Rastrear objetivo",
-            "description": "Puede realizar la acción de Guardia incluso con orden de Ocultarse para interceptar enemigos en movimiento."
-          }
+          { "name": "Rastrear objetivo", "description": "Puede usar Guardia en su activación en cualquier zona de combate, incluso con orden Oculto; al hacer el Disparo o Combate gratis de la interrupción debe cambiar a En guardia." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -15667,10 +15630,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Despliegue de mina Haywire",
-            "description": "Coloca una mina de proximidad que estalla automaticamente cuando un operativo enemigo entra en su radio."
-          }
+          { "name": "Mina Haywire", "description": "Lleva tu marcador de Mina Haywire. Puede Recogerlo, pero no colocarlo en alcance de control enemigo." },
+          { "name": "Mina de proximidad", "description": "La primera vez que la mina quede en alcance de control de otro agente: se retira, resta 1 a su LPA hasta el final de su próxima activación y le inflige 2D3+3; si no cae, su acción termina. El Minador no la activa." }
         ],
         "keywords": [
           "Equipo de Asalto Phobos",
@@ -19275,10 +19236,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Cinturón gravitatorio y alegoría",
-            "description": "Atraviesa escenografía e ignora terrenos verticales gracias a su cinturón gravitatorio y su campo holográfico de 4+."
-          }
+          { "name": "Dirigir la función", "description": "Una vez por batalla, gambito estratégico: si está en la zona de combate, cambia la Alegoría de tu comando (cambia también la regla de Galardón)." }
         ],
         "keywords": [
           "Compañía Danzarina del Vacío",
@@ -19341,10 +19299,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Muerte cruel y campo holográfico",
-            "description": "Sus disparos de cañón aullador causan detonaciones bioquímicas que castigan a los enemigos agrupados."
-          }
+          { "name": "Crueldad humillante", "description": "Si el blanco no cae pero recibe daño, gana tu ficha: resta 2\" a su Movimiento y empeora en 1 el Impacto de sus armas (no se acumula con estar herido). Se retira al final de su próxima activación." }
         ],
         "keywords": [
           "Compañía Danzarina del Vacío",
@@ -19417,10 +19372,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Campo holográfico",
-            "description": "Cuenta con salvación invulnerable de 4+ por campo holográfico y puede saltar obstáculos sin penalización de movimiento."
-          }
+          { "name": "Suerte del Dios que Ríe", "description": "Una vez por punto de inflexión puedes usar un ardid de tiroteo por 0 PM si este es el Intérprete indicado (incluida Repetición de mando si el dado se tiró por él). No repitas el mismo ardid con esta regla en la batalla." }
         ],
         "keywords": [
           "Compañía Danzarina del Vacío",
@@ -19495,10 +19447,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Danza de la muerte",
-            "description": "Atraviesa muros y barreras con su cinturón gravitatorio para atacar por sorpresa con su caricia del arlequín."
-          }
+          { "name": "Suerte del Dios que Ríe", "description": "Una vez por punto de inflexión puedes usar un ardid de tiroteo por 0 PM si este es el Intérprete indicado (incluida Repetición de mando si el dado se tiró por él). No repitas el mismo ardid con esta regla en la batalla." }
         ],
         "keywords": [
           "Compañía Danzarina del Vacío",
@@ -19556,10 +19505,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disrupción psíquica",
-            "description": "Incapacita sistemas nerviosos con su disruptor neuronal antes de rematar en combate con su hoja arlequín."
-          }
+          { "name": "Suerte del Dios que Ríe", "description": "Una vez por punto de inflexión puedes usar un ardid de tiroteo por 0 PM si este es el Intérprete indicado (incluida Repetición de mando si el dado se tiró por él). No repitas el mismo ardid con esta regla en la batalla." }
         ],
         "keywords": [
           "Compañía Danzarina del Vacío",
@@ -19637,10 +19583,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Velo de lágrimas",
-            "description": "Proyecta un velo de lágrimas psíquico que reduce la visibilidad enemiga sobre los arlequines aliados cercanos."
-          }
+          { "name": "Espejo de mentes", "description": "Psíquica. Elige un enemigo que sea blanco válido a 8\" o menos. Ambos tiran 5D6 y emparejan resultados iguales: inflige 1D3 por cada pareja (máximo 8 de daño). No en alcance de control enemigo." },
+          { "name": "Niebla de sueños", "description": "Psíquica. Elige un enemigo listo visible y tira 1D6: hasta el final del punto de inflexión no puede activarse ni actuar hasta que sea el último por activar o el oponente haya completado tantas activaciones como el dado. Una vez por punto de inflexión. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Compañía Danzarina del Vacío",
@@ -19820,10 +19764,11 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disciplina del Cambio",
-            "description": "Posee salvación invulnerable de 5+ y elige una disciplina psíquica (Destino, Tempyrion o Fuego Disforme) al desplegar, desbloqueando poderes psíquicos adicionales y bendiciones de Tzeentch."
-          }
+          { "name": "Destino: Protegido por el hado", "description": "Psíquica. Elige un Warpcoven amigo visible: hasta tu próxima activación con este Hechicero, al dispararle puedes repetir tus dados de defensa. No en alcance de control enemigo." },
+          { "name": "Destino: Asolar el destino", "description": "Psíquica. Elige un enemigo visible a 9\" o menos: hasta tu próxima activación con este Hechicero, al disparar, combatir o contraatacar el oponente debe repetir sus 6 de ataque, y al determinar el control su LPA cuenta como 1 menos. No en alcance de control enemigo." },
+          { "name": "Tempyrion: Ritual de reconstitución", "description": "Psíquica. Un Warpcoven amigo visible a 6\" o menos recupera hasta 2D3 heridas. Tu comando solo puede usarla una vez por punto de inflexión. No en alcance de control enemigo." },
+          { "name": "Tempyrion: Flujo temporal", "description": "Psíquica. Coloca tu marcador en el alcance de control de un amigo visible a 6\" o menos. Al final de su próxima activación, si sigue en pie y por completo a 6\" o menos del marcador, se vuelve a colocar junto a él. El marcador se retira. No en alcance de control enemigo ni con el marcador ya en juego." },
+          { "name": "Fuego Disforme: Inflamar", "description": "Psíquica. Elige un enemigo visible: hasta tu próxima activación con este Hechicero, las armas de los Warpcoven amigos ganan Incesante contra él. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -19838,7 +19783,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "role": "Artillero pesado",
         "apl": 3,
         "mov": 5,
-        "save": 3,
+        "save": 2,
         "wounds": 14,
         "baseMm": 32,
         "portraitUrl": "/operatives/warpcoven/op-02.jpg",
@@ -19895,10 +19840,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Autómata del Hechicero",
-            "description": "Armadura rúbrica con salvación 2+ que reduce el daño normal recibido a distancia. Sufre menos 1 LPA si no hay un Hechicero aliado a 9 pulgadas o menos."
-          }
+          { "name": "Autómata del Hechicero", "description": "Al activarse resta 1 a su LPA hasta el final de la activación, salvo que tenga un Hechicero amigo a 9\" o menos." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -19913,7 +19855,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "role": "Portaestandarte arcano",
         "apl": 3,
         "mov": 5,
-        "save": 3,
+        "save": 2,
         "wounds": 14,
         "baseMm": 32,
         "portraitUrl": "/operatives/warpcoven/op-03.jpg",
@@ -19942,10 +19884,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Icono de Llamas",
-            "description": "Suma 1 a su LPA al determinar el control de marcadores de objetivo y amplifica el alcance de las acciones psíquicas de los Hechiceros aliados cercanos."
-          }
+          { "name": "Autómata del Hechicero", "description": "Al activarse resta 1 a su LPA hasta el final de la activación, salvo que tenga un Hechicero amigo a 9\" o menos." },
+          { "name": "Portaicono", "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más (se acumula con otros cambios)." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -19960,7 +19900,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "role": "Infantería blindada",
         "apl": 3,
         "mov": 5,
-        "save": 3,
+        "save": 2,
         "wounds": 14,
         "baseMm": 32,
         "portraitUrl": "/operatives/warpcoven/op-04.jpg",
@@ -19989,10 +19929,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Todo es polvo",
-            "description": "Su armadura rúbrica resiste impactos a distancia de armas sin penetración, aunque resta 1 a su LPA mientras no tenga un Hechicero amigo a 9 pulgadas o menos."
-          }
+          { "name": "Autómata del Hechicero", "description": "Al activarse resta 1 a su LPA hasta el final de la activación, salvo que tenga un Hechicero amigo a 9\" o menos." },
+          { "name": "Lentos pero implacables", "description": "Si no ha Cargado ni Reposicionado en la activación, o es una contraacción, sus armas a distancia tienen Incesante. Puede hacerlo después de disparar." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -20040,10 +19978,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Salvajismo mutante",
-            "description": "Cuenta como media selección al formar el comando (puedes elegir dos Tzaangors por un espacio) y obtiene bonificación al combatir inmediatamente después de cargar."
-          }
+          { "name": "Brutalidad salvaje", "description": "La primera vez que Combate en cada activación, si sigue en pie, puede Combatir gratis otra vez, contra el mismo enemigo u otro." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -20111,10 +20046,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Manada implacable",
-            "description": "Cuenta como media selección al reclutar el comando y permite desplegar incursiones numerosas para capturar marcadores tempranos."
-          }
+          { "name": "Cazadores de reliquias", "description": "Una vez por batalla, un Guerrero Tzaangor en territorio del oponente puede Recoger o Colocar un marcador, o hacer una acción de misión, por 1 PA menos." },
+          { "name": "Escudo", "description": "Con la hoja y escudo tiene Salvación 4+ y cada bloqueo anula dos éxitos sin resolver." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -20146,10 +20079,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Estandarte de mutación",
-            "description": "Cuenta como media selección al reclutar el comando y suma 1 a su LPA al calcular el control de marcadores de objetivo en la zona de aniquilación."
-          }
+          { "name": "Estandarte de la manada", "description": "Cuando un dado de daño normal 3 o más alcance a un Tzaangor amigo visible a 3\" o menos, resta 1 a ese daño." },
+          { "name": "Portaicono", "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más (se acumula con otros cambios)." }
         ],
         "keywords": [
           "Aquelarre Disforme",
@@ -21147,10 +21078,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Pistolero experto",
-            "description": "Puede realizar dos acciones de Disparar durante su activación y, con su perfil hipersensorial a corta distancia, ignora cobertura leve y oscurecimiento."
-          }
+          { "name": "Pistolero experto", "description": "Puede Disparar dos veces en su activación." },
+          { "name": "Inspiración heroica", "description": "Si ha incapacitado a un enemigo en este punto de inflexión, las armas de los Neophyte amigos visibles a 3\" o menos ganan Severo al disparar, combatir o contraatacar." }
         ],
         "keywords": [
           "Filo de Sierpe",
@@ -21197,10 +21126,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Espadachín experto",
-            "description": "Puede ejecutar dos acciones de Combatir en su activación e intervenir rápidamente para interceptar enemigos que carguen contra aliados próximos."
-          }
+          { "name": "Espadachín experto", "description": "Puede Combatir dos veces en su activación. Al terminar de Combatir sin enemigos en su alcance de control, puede Cargar gratis hasta 3\" (aunque ya haya cargado) y después Correr." },
+          { "name": "Golpe de azogue", "description": "Una vez por punto de inflexión, tras una acción en la que un enemigo se mueva o se coloque, interrumpe: Carga gratis hasta 3\" (puede cambiar de orden) terminando en su alcance de control." },
+          { "name": "Postura de hojas", "description": "Al combatir o contraatacar puede resolver uno de sus éxitos antes del orden normal; ese éxito debe usarse para bloquear." }
         ],
         "keywords": [
           "Filo de Sierpe",
@@ -21283,12 +21211,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Emboscada de neófito",
-            "description": "Combina fuego especial de emboscada desde cobertura y aprovecha los ardides del Culto Genestealer para ocultarse tras disparar."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Filo de Sierpe",
           "Xenos",
@@ -21341,10 +21264,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Icono del Culto",
-            "description": "Aumenta en 1 su atributo de LPA al determinar el control de marcadores de objetivo e inspira a los Neófitos cercanos en la fase de tiroteo."
-          }
+          { "name": "Portaicono", "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más (se acumula con otros cambios)." },
+          { "name": "Derrocar a los opresores", "description": "Una vez por punto de inflexión, si un Neophyte listo cae visible a 6\" o menos, antes de retirarlo puede Disparar gratis (cambiando de orden) o puedes usar por 0 PM el ardid Un plan de generaciones (A Plan Generations in the Making) si es el Neophyte indicado." }
         ],
         "keywords": [
           "Filo de Sierpe",
@@ -21400,10 +21321,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Visión de almas del familiar",
-            "description": "Por 1 PA marca a un enemigo visible con Visión de almas del familiar: su rifle ignora oscurecimiento y gana Saturación contra ese objetivo."
-          }
+          { "name": "Vulnerabilidad del objetivo", "description": "Hasta el final de su activación, el perfil estático de su rifle Sanctus tiene Letal 5+. No en alcance de control enemigo." },
+          { "name": "Visión de almas del familiar", "description": "Elige un enemigo visible: gana tu ficha de Visión de almas hasta el final de la batalla o hasta que un amigo repita la acción. Contra él, todos los perfiles de su rifle ganan Saturación y no puede estar oscurecido. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Filo de Sierpe",
@@ -21438,10 +21357,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Sombra reptante y Asesinar",
-            "description": "Puede Cargar con orden de Ocultarse y realizar un Impulso o Destrabarse gratis tras combatir. Por 2 PA ejecuta Asesinar contra enemigos fuera de línea de visión."
-          }
+          { "name": "Sombra reptante", "description": "Puede Cargar con orden Oculto. Tras Combatir puede Correr o Retroceder (3\" como máximo) gratis, aunque haya hecho acciones que lo impidan." },
+          { "name": "Asesinar", "description": "2 PA. Elige un enemigo que no le sea visible: Carga gratis, sin superar su Movimiento, hasta su alcance de control y Combate gratis contra él; tras el primer golpe puede resolver otro éxito como golpe antes que el oponente. No con orden En guardia ni en alcance de control enemigo." },
+          { "name": "Visión de almas del familiar", "description": "Elige un enemigo visible: gana tu ficha de Visión de almas hasta el final de la batalla o hasta que un amigo repita la acción. Contra él, su biodaga gana Brutal y Equilibrado. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Filo de Sierpe",

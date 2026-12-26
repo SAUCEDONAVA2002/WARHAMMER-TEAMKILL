@@ -269,7 +269,7 @@ Fuente: `eng_29-04_kill_team_team_rules_death_korps-t7f9rdqq5a-uzoyjhayvf.pdf` (
 | Artillero de Krieg | DEATH KORPS GUNNER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 7 de 7 | - / - | 2 | corregido |
 | Soldado | DEATH KORPS TROOPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | corregido |
 
-Composición y topes (pág. 14): Sargento Vigía, 4 Soldados y 9 de la lista; solo el Soldado se repite (14 agentes). Armas elegibles: coinciden. La app no obliga a llevar 4 Soldados y permite dos Artilleros con la misma arma.
+Composición y topes (pág. 14): Sargento Vigía, 4 Soldados y 9 de la lista; solo el Soldado se repite (14 agentes). Armas elegibles y un Artillero por arma: coinciden. La app no exige el mínimo de 4 Soldados.
 
 Diferencias:
 
@@ -300,7 +300,7 @@ Fuente: `eng_02-12_kt_team_rules_elucidian_starstriders-3u1zcpujoa-gepamoltkb.pd
 | Maestro del Vacío | VOIDMASTER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 4 de 4 | 1 / 1 | 2, 3 | corregido |
 | Navegante del Vacío | VOIDSMAN | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | - / - | 3 | corregido |
 
-Composición y topes (pág. 13): Lista cerrada de 10: la app coincide en número; permite armar más de un Navegante con cañón rotor y la ficha fija uno.
+Composición y topes (pág. 13): Lista cerrada de 10, con un solo Navegante con cañón rotor: la app coincide.
 
 Diferencias:
 
@@ -501,3 +501,155 @@ Diferencias:
 | Experto en Armas, acciones | Marcador láser (1 PA) | La ficha no lo tiene | 3 | corregido |
 
 Pendiente (etapa 14): faltan 11 fichas, entre ellas el Shas'la y todos los drones (págs. 1 a 5).
+
+## Phobos Strike Team (Equipo de Asalto Phobos)
+
+Fuente: `eng_28-10_kill_team_team_rules_phobos_strike_team-znmntb2b4z-ggsfs2pgba.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Infiltrador | INFILTRATOR SERGEANT | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 2 de 2 | - / - | 1 | corregido |
+| Sargento Incursor | INCURSOR SERGEANT | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 2 de 2 | - / - | 3 | corregido |
+| Sargento Reiver | REIVER SERGEANT | 3 / 7" / 3+ / 13 | 3 / 7" / 3+ / 13 | 4 de 4 | - / - | 4 | corregido |
+| Adepto Helix Infiltrador | INFILTRATOR HELIX ADEPT | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Saboteador Infiltrador | INFILTRATOR SABOTEUR | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 3 de 3 | - / - | 2 | corregido |
+| Veterano Infiltrador | INFILTRATOR VETERAN | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 2 de 2 | - / - | 2 | corregido |
+| Tirador Incursor | INCURSOR MARKSMAN | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 2 de 2 | - / - | 3 | corregido |
+| Minador Incursor | INCURSOR MINELAYER | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 2 de 2 | - / - | 3 | corregido |
+
+Composición y topes (pág. 13): 1 Sargento y 5 de la lista; solo los Guerreros se repiten (6 agentes): la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sargento Infiltrador, habilidades | Ventaja táctica incompleta, con "estratagema de tiroteo" | Ventaja táctica (ardid de tiroteo por 0 PM) | 1 | corregido |
+| Sargento Incursor, habilidades | Visor Occulus | Ventaja táctica | 3 | corregido |
+| Sargento Reiver, habilidades | Tropas del terror | Paracaídas gravítico y lanzagarfios; Ventaja táctica | 4 | corregido |
+| Adepto Helix, habilidades | Guantelete Helix (evitaba la incapacitación) | ¡Médico!; Guantelete Helix (1 PA, cura 1D3+3) | 1 | corregido |
+| Saboteador, habilidades | Carga de demolición | Plantar explosivos; Detonar | 2 | corregido |
+| Veterano, habilidades | Equipo personalizado | Personalizada | 2 | corregido |
+| Tirador Incursor, habilidades | Rastrear objetivo (incompleto) | Rastrear objetivo | 3 | corregido |
+| Minador, habilidades | Mina Haywire sin daño ni efectos | Mina Haywire; Mina de proximidad | 3 | corregido |
+
+Pendiente (etapa 14): faltan Operador de comunicaciones, Rompevoces y los tres Guerreros (págs. 1 a 4).
+
+## Void-Dancer Troupe (Compañía Danzarina del Vacío)
+
+Fuente: `eng_28-10_kill_team_team_rules_void-dancer_troupe-ssx3dictyj-wqetugnbsb.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Intérprete Principal | LEAD PLAYER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 8 de 8 | - / - | 1 | corregido |
+| Bufón de la Muerte | DEATH JESTER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 3 de 3 | - / - | 1 | corregido |
+| Intérprete con Beso | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 7 | - / - | 1 | con diferencia pendiente |
+| Intérprete con Caricia | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 7 | - / - | 1 | con diferencia pendiente |
+| Intérprete con Disruptor | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 3 de 7 | - / - | 1 | con diferencia pendiente |
+| Vidente de Sombras | SHADOWSEER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 4 de 4 | 1, 1 / 1, 1 | 2 | corregido |
+
+Composición y topes (pág. 11): Intérprete Principal y 7 de la lista; solo el Intérprete se repite; un arma de fusión y un disruptor: los topes de la app coinciden (8 agentes).
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Intérprete Principal, habilidades | Cinturón gravitatorio y alegoría | Dirigir la función | 1 | corregido |
+| Bufón de la Muerte, habilidades | Muerte cruel y campo holográfico | Crueldad humillante | 1 | corregido |
+| Intérprete con Beso, habilidades | Campo holográfico (salvación invulnerable) | Suerte del Dios que Ríe | 1 | corregido |
+| Intérprete con Caricia, habilidades | Danza de la muerte | Suerte del Dios que Ríe | 1 | corregido |
+| Intérprete con Disruptor, habilidades | Disrupción psíquica | Suerte del Dios que Ríe | 1 | corregido |
+| Vidente de Sombras, habilidades | Velo de lágrimas | Espejo de mentes (1 PA); Niebla de sueños (1 PA) | 2 | corregido |
+| Intérpretes, armas | Tres fichas con combinaciones fijas | Cualquier pistola con Hoja, Caricia, Abrazo o Beso; faltan fusión o shuriken con Hoja o Abrazo | 1 | pendiente: decidir si se unen en una sola ficha |
+
+## Warpcoven (Aquelarre Disforme)
+
+Fuente: `eng_02-12_kill_team_team_rules_warpcoven-i14kodeunw-u2jzvy7oef.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Hechicero | SORCERER OF DESTINY | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 8 de 8 | 1, 1, 1, 1, 1 / 1, 1, 1, 1, 1 | 1 | corregido |
+| Marine Rúbrica Artillero | RUBRIC MARINE GUNNER | 3 / 5" / 2+ / 14 | 3 / 5" / 2+ / 14 | 4 de 4 | - / - | 2 | corregido |
+| Marine Rúbrica Portaestandarte | RUBRIC MARINE ICON BEARER | 3 / 5" / 2+ / 14 | 3 / 5" / 2+ / 14 | 2 de 2 | - / - | 2 | corregido |
+| Marine Rúbrica Guerrero | RUBRIC MARINE WARRIOR | 3 / 5" / 2+ / 14 | 3 / 5" / 2+ / 14 | 2 de 2 | - / - | 3 | corregido |
+| Campeón Tzaangor | TZAANGOR CHAMPION | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | - / - | 3 | corregido |
+| Guerrero Tzaangor | TZAANGOR WARRIOR | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 4 de 4 | - / - | 4 | corregido |
+| Portaestandarte Tzaangor | TZAANGOR ICON BEARER | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 1 de 1 | - / - | 3 | corregido |
+
+Composición y topes (pág. 15): 5 selecciones; Tzaangors valen media; solo los Guerreros se repiten; una pistola de llama disforme y un cañón segador: la app coincide, pero no exige al menos un Hechicero.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Hechicero, habilidades | Disciplina del Cambio (salvación invulnerable 5+) | Sin habilidad; acciones de cada hechicero | 1, 2 | corregido |
+| Rúbrica Artillero, habilidades | Salvación 3+ en la ficha y 2+ en la habilidad | Salvación 2+; Autómata del Hechicero | 2 | corregido |
+| Rúbrica Portaicono, habilidades | Salvación 3+; Icono de Llamas (ampliaba acciones psíquicas) | Salvación 2+; Autómata del Hechicero; Portaicono | 2 | corregido |
+| Rúbrica Guerrero, habilidades | Salvación 3+; Todo es polvo | Salvación 2+; Autómata del Hechicero; Lentos pero implacables | 3 | corregido |
+| Campeón Tzaangor, habilidades | Salvajismo mutante (bonificación tras cargar) | Brutalidad salvaje | 3 | corregido |
+| Guerrero Tzaangor, habilidades | Manada implacable | Cazadores de reliquias; Escudo | 4 | corregido |
+| Portaestandarte Tzaangor, habilidades | Estandarte de mutación | Estandarte de la manada; Portaicono | 3 | corregido |
+| Hechicero, acciones | Ninguna | Protegido por el hado, Asolar el destino, Ritual de reconstitución, Flujo temporal e Inflamar (1 PA) | 1, 2 | corregido |
+
+La app une los tres Hechiceros en una ficha: las armas psíquicas van por opción, pero las cinco acciones se ofrecen juntas, con el nombre de su Hechicero delante.
+
+Pendiente (etapa 14): falta el Portacuerno Tzaangor (pág. 3).
+
+## Wyrmblade (Filo de Sierpe)
+
+Fuente: `eng_17-12_killteam_wyrmblade_online_rules-nzx8yswdj0-9lcmzodiqo.pdf` (actualizado 17/12/2025).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Kelermorph | KELERMORPH | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 4 de 4 | - / - | 1 | corregido |
+| Locus | LOCUS | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 2 de 2 | - / - | 1, 2 | corregido |
+| Neófito Artillero | NEOPHYTE GUNNER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 5 de 5 | - / - | 2 | corregido |
+| Neófito Portaestandarte | NEOPHYTE ICON BEARER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 3 | corregido |
+| Sanctus Francotirador | SANCTUS SNIPER | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 3 de 3 | 1, 1 / 1, 1 | 3 | corregido |
+| Garra Sanctus | SANCTUS TALON | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 1 de 1 | 1, 2 / 2, 1 | 3, 4 | corregido |
+
+Composición y topes (pág. 12): Líder Neófito y 13 de la lista; máximo 2 Artilleros y 2 agentes del culto, que valen dos plazas: los topes de la app coinciden.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Kelermorph, habilidades | Pistolero experto (ignoraba cobertura) | Pistolero experto; Inspiración heroica | 1 | corregido |
+| Locus, habilidades | Espadachín experto (incompleto) | Espadachín experto; Golpe de azogue; Postura de hojas | 1, 2 | corregido |
+| Neófito Artillero, habilidades | Emboscada de neófito | La ficha no tiene habilidades | 2 | corregido |
+| Neófito Portaestandarte, habilidades | Icono del Culto | Portaicono; Derrocar a los opresores | 3 | corregido |
+| Sanctus Francotirador, habilidades | Visión de almas del familiar (sin Vulnerabilidad) | Vulnerabilidad del objetivo; Visión de almas del familiar | 3 | corregido |
+| Sanctus Garra, habilidades | Sombra reptante y Asesinar (Impulso tras combatir) | Sombra reptante; Asesinar (2 PA); Visión de almas del familiar | 3, 4 | corregido |
+
+Pendiente (etapa 14): faltan Líder Neófito, Artillero Pesado y Guerrero Neófito (págs. 1, 2 y 4).
+
+## Exaction Squad (Escuadra de Exacción)
+
+Fuente: `eng_28-10_kill_team_team_rules_exaction_squad-k74wxsnlnw-zyou5llnox.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Proctor-Exactante | ARBITES PROCTOR-EXACTANT | 2 / 6" / 4+ / 9 | 2 / 6" / 4+ / 9 | 5 de 5 | 0 / 0 | 1 | corregido |
+| Castigador | ARBITES CASTIGATOR | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 2 | corregido |
+| Cirujante | ARBITES CHIRURGANT | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | 1 / 1 | 1 | corregido |
+| Malocator | ARBITES MALOCATOR | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | 1 / 1 | 3 | corregido |
+| Tirador | ARBITES MARKSMAN | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 4 de 4 | 1 / 1 | 3 | corregido |
+| Artillero de Exacción | ARBITES GUNNER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 5 de 5 | - / - | 3 | corregido |
+| Subductor | ARBITES SUBDUCTOR | 2 / 6" / 3+ / 8 | 2 / 6" / 3+ / 8 | 2 de 2 | - / - | 4 | corregido |
+| Vigilante | ARBITES VIGILANT | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 4 | corregido |
+
+Composición y topes (pág. 15): Proctor y 10 de la lista; se repiten Artillero (máximo 2, armas distintas), Subductor (máximo 4) y Vigilante: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Proctor-Exactante, habilidades | Dictamen de la Lex Imperialis | Escudo de asalto; Nuncio-aquila; Desplegar Nuncio-aquila (0 PA) | 1 | corregido |
+| Castigador, habilidades | Sentencia Implorable | Concentración inculcada; Dedicación fanática; Arresto del Castigador | 2 | corregido |
+| Cirujante, habilidades | Narthecium de Campo | ¡Médico!; Botiquín (1 PA) | 1 | corregido |
+| Malocator, habilidades | Auspex Veriscant (quitaba cobertura) | Concentración aguda; Veriscant (Letal 5+ y Severo) | 3 | corregido |
+| Tirador, habilidades | Disparo de Ejecución | Posición oculta; Óptica (1 PA) | 3 | corregido |
+| Artillero, habilidades | Supresión de Disturbios | La ficha no tiene habilidades | 3 | corregido |
+| Subductor, habilidades | Muro de Escudos | Sometedor obstinado | 4 | corregido |
+| Vigilante, habilidades | Fuego de Contención | Vigilancia en distancias cortas | 4 | corregido |
+
+Pendiente (etapa 14): faltan Maestro de correa, Ciber-mastín, Revelatum y Portavoz de vox (págs. 2 a 4).

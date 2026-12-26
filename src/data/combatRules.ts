@@ -127,7 +127,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "phobos-strike-team", needs: "infiltrator-helix-adept", othersOnly: true, role: "defend", text: medic("1D3 heridas") },
 
   { factionId: "plague-marines", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter, bólter o arma psíquica.` },
-  { factionId: "plague-marines", role: "any", text: "Si inflige daño con Veneno*, el objetivo gana tu ficha de Veneno; al activarse con ella sufre 1 de daño." },
+  { factionId: "plague-marines", role: "any", text: "Si inflige daño con Veneno*, la app le pone tu ficha de Veneno; al activarse con ella sufre 1 de daño." },
   { factionId: "plague-marines", onlyFor: ["bombardier"], role: "attack", kind: "shoot", text: "Granadero: granadas de plaga y krak sin gastar usos limitados, Impacto mejorado en 1 (3+) y granada de plaga con Tóxica*." },
   { factionId: "plague-marines", onlyFor: ["champion"], role: "any", text: 'Bendición del Abuelo: si un envenenado pierde heridas a 7" o menos, el Campeón recupera hasta esa cantidad (máx. 3 por punto de inflexión).' },
   { factionId: "plague-marines", onlyFor: ["icon-bearer"], role: "any", text: "Su LPA cuenta +1 para controlar marcadores; en territorio enemigo, Contagio cuesta 0 PM." },

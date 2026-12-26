@@ -1,8 +1,10 @@
 import { AUTO_EFFECTS } from "../data/autoEffects";
 import { FACTION_MAP } from "../data/factions";
+import { TOKEN_BY_ID } from "../data/tokens";
 import type { CombatSpread, WeaponProfile } from "../types/game";
 import {
   ANY_TEAM,
+  ownTokens,
   standing,
   type AutoEffect,
   type EffectContext,
@@ -16,6 +18,7 @@ import type { EffectUse } from "./effectUses";
 import type { CombatSide } from "./fight";
 import { isWounded } from "./kt24Rules";
 import { ployPrice, type PloyPrice } from "./ployCost";
+import { tokenStats } from "./tokens";
 
 /** Respuestas de quien lanza, por clave de elección. */
 export type Picks = Readonly<Record<string, boolean | string>>;
@@ -64,15 +67,22 @@ export interface ResolvedEffects extends ShotDraft {
 
 const NO_WEAPON: WeaponProfile = { id: "none", name: "", kind: "melee", atk: 0, hit: 6, dmgNormal: 0, dmgCrit: 0, rules: [] };
 
+/** Las fichas que ya cambian su Impacto se cuentan aquí, y se dice cuáles son. */
+const tokenLines = ({ op }: SideScene): string[] =>
+  (op.tokens ?? []).flatMap(({ id }) => {
+    const def = TOKEN_BY_ID.get(id);
+    return def?.stats?.worsened ? [`${def.name}: empeora 1 su Impacto (no se suma a estar Herido).`] : [];
+  });
+
 const draftOf = (side: SideScene): SideDraft => ({
   ...side,
   weapon: side.weapon ? { ...side.weapon, rules: [...side.weapon.rules] } : { ...NO_WEAPON },
   allegiance: FACTION_MAP[side.factionId]?.allegiance,
   wounded: isWounded(side.op.maxWounds, side.op.damage),
-  worsened: false,
+  worsened: tokenStats(side.op).worsened,
   hitCap: 6,
   save: side.template.save,
-  effects: {},
+  effects: side.weapon && tokenLines(side).length > 0 ? { lines: tokenLines(side) } : {},
 });
 
 const lastPloy = (side: SideDraft, ploys: readonly string[]): EffectUse | undefined =>
@@ -99,6 +109,7 @@ function applies(effect: AutoEffect, situation: Situation, context: EffectContex
     (!effect.gear || Boolean(me.loadout?.equipment.includes(effect.gear))) &&
     (!effect.tactic || chapterTactics(me).includes(effect.tactic)) &&
     (!effect.ploys || hasPloy(effect, me)) &&
+    (!effect.token || ownTokens(context, effect.token.on, effect.token.id) >= (effect.token.min ?? 1)) &&
     (!effect.onlyIf || effect.onlyIf(context))
   );
 }

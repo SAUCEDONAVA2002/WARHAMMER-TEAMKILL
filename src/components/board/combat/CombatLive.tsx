@@ -22,6 +22,7 @@ import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
 import { DiceRow } from "./DiceRow";
 import { AppliedRules } from "./EffectChoices";
+import { comingTokens } from "./FighterTokens";
 import { MeleePanel, useMelee } from "./MeleePanel";
 import { RerollPanel, useReroll } from "./RerollPanel";
 import { TeamRules } from "./TeamRules";
@@ -112,12 +113,11 @@ export function Corner({
   );
 }
 
-/** Aturdidor y el alcance de Devastadora se anotan a mano: la app solo los recuerda. */
+/** El alcance de Devastadora se anota a mano: la app solo lo recuerda. */
 function reminders(dice: DiceDieResult[], rules: string[], target: string): string[] {
   const parsed = parseWeaponRules(rules);
   if (!dice.some((die) => die.isCrit && die.cancelledBy !== "obscured")) return [];
   return [
-    ...(parsed.stun ? [`Aturdidor: resta 1 LPA a ${target} hasta que acabe su próxima activación.`] : []),
     ...(parsed.devastating > 0 && parsed.devastatingRange > 0
       ? [
           `Devastadora: anota ${parsed.devastating} de daño por crítico a los demás agentes a ${parsed.devastatingRange}" o menos de ${target}.`,
@@ -248,6 +248,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
   const notes = [
     ...reminders(attackDice, combat.weaponRules, defenderName),
     ...reminders(defenseDice, combatSetup(combat).reply?.rules ?? [], attackerName),
+    ...comingTokens(combat, board),
   ];
   const waitingFor = deciding[0];
   // Hasta que cae todo no se enseña qué dado para a cuál.

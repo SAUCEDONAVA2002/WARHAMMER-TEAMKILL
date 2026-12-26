@@ -4,6 +4,7 @@ import type {
   OperativeState,
   OperativeTemplate,
 } from "../types/game";
+import { aplChange, tokenStats } from "./tokens";
 
 export interface EffectiveOperativeStats {
   mov: number;
@@ -87,9 +88,11 @@ export function getEffectiveStats(
   const remainingWounds = getRemainingWounds(maxWounds, state.damage);
   const wounded = isWounded(maxWounds, state.damage);
   const incapacitated = isIncapacitated(maxWounds, state.damage);
-  const mov = wounded ? Math.max(2, template.mov - 2) : template.mov;
-  const hitModifier = wounded ? 1 : 0;
-  const apl = Math.min(4, Math.max(1, state.baseApl + state.aplModifier));
+  const tokens = tokenStats(state);
+  const lost = (wounded || tokens.slowed ? 2 : 0) - tokens.mov;
+  const mov = lost > 0 ? Math.max(2, template.mov - lost) : template.mov - lost;
+  const hitModifier = wounded || tokens.worsened ? 1 : 0;
+  const apl = Math.min(4, Math.max(1, state.baseApl + aplChange(state)));
 
   return {
     mov,

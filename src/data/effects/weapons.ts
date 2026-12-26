@@ -1,8 +1,9 @@
-import { addRules, dropRules, hasRule, standing, type EffectContext, type SideDraft } from "../../lib/effectDraft";
+import { addRules, dropRules, hasRule, ownTokens, standing, type EffectContext, type SideDraft } from "../../lib/effectDraft";
 import { parseWeaponRules } from "../../lib/kt24Rules";
+import { aplChange } from "../../lib/tokens";
 import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, worsenFoe } from "./apply";
 import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, SHOOTS, SHOT_AT, team } from "./build";
-import { CHARGED, CONTESTS, FAR, INSPIRED, MATRIX, MOVED, NEAR, POISONED, SERMON, SHADOW, SPEED, STILL, STORM, TANK, TUNNEL } from "./facts";
+import { CHARGED, CONTESTS, FAR, INSPIRED, MATRIX, MOVED, NEAR, SERMON, SHADOW, SPEED, STILL, STORM, TANK, TUNNEL } from "./facts";
 
 const CLOAK = "si guarda cobertura, retiene una salvación más o convierte una en crítica, a elección del defensor.";
 
@@ -14,7 +15,7 @@ const piercing = ({ foe }: EffectContext): boolean => {
 const readied = ({ foe }: EffectContext): boolean => !foe.op.activated;
 const expended = ({ foe }: EffectContext): boolean => foe.op.activated;
 const lethalOver = ({ foe }: EffectContext): boolean => foe.wounded || foe.op.maxWounds <= 7;
-const apl = ({ op }: SideDraft): number => Math.min(4, Math.max(1, op.baseApl + op.aplModifier));
+const apl = ({ op }: SideDraft): number => Math.min(4, Math.max(1, op.baseApl + aplChange(op)));
 
 /** Los primeros en activarse del punto de inflexión, hasta la mitad de los que siguen en juego. */
 const inFirstHalf = ({ me }: EffectContext): boolean =>
@@ -36,10 +37,7 @@ const DRONES = ["xv26-stealth-battlesuits-gun-drone", "xv26-stealth-battlesuits-
 const PREY = fact("prey", "Es tu presa de este punto de inflexión");
 const LOW = fact("low", 'El objetivo está al menos 2" más abajo');
 const HIGH = fact("high", 'Está al menos 2" sobre el suelo o usó impulso en esta activación');
-const POISON_NEAR = fact(
-  "contagion",
-  'El rival tiene tu ficha de Veneno y está visible a 3" o menos de uno de tus Marines de Plaga o del Portador del Icono',
-);
+const CONTAGION = 'el rival empeora 1 su Impacto (no se suma a estar Herido) y resta 2" a su Movimiento.';
 
 const IGNORES_WOUND = "ignora el penalizador a Impacto por estar Herido.";
 const BLADEWORK = "1 Ataque más (máximo 4) y Equilibrado, o Incesante si ya lo tenía.";
@@ -101,7 +99,25 @@ export const WEAPON_EFFECTS = [
     },
   ]),
   ...team("plague-marines", [
-    { ploys: ["plague-marines-strat-1"], when: HURT, fact: POISON_NEAR, text: "el rival empeora 1 su Impacto (no se suma a estar Herido).", apply: worsenFoe },
+    {
+      ploys: ["plague-marines-strat-1"],
+      when: HURT,
+      token: { on: "foe", id: "pm-poison" },
+      fact: fact("contagion", 'El rival envenenado está visible a 3" o menos de un Marine de Plaga'),
+      text: CONTAGION,
+      apply: worsenFoe,
+    },
+    {
+      id: "pm-contagion-icon",
+      name: "Contagio",
+      ploys: ["plague-marines-strat-1"],
+      needs: "icon-bearer",
+      when: HURT,
+      onlyIf: (context) => ownTokens(context, "foe", "pm-poison") === 0,
+      fact: fact("contagion", 'El rival está visible a 3" o menos del Portador del Icono'),
+      text: CONTAGION,
+      apply: worsenFoe,
+    },
     {
       ploys: ["plague-marines-strat-2"],
       when: ACTS,
@@ -117,8 +133,8 @@ export const WEAPON_EFFECTS = [
       name: "Tóxica*",
       when: ATTACKS,
       onlyIf: ({ me }) => me.weapon.rules.some((rule) => /tóxica/i.test(rule)),
-      fact: POISONED,
-      text: "suma 1 a los dos daños.",
+      token: { on: "foe", id: "pm-poison" },
+      text: "suma 1 a los dos daños contra quien ya tenía tu ficha de Veneno.",
       apply: damage(1),
     },
   ]),
@@ -357,7 +373,7 @@ export const WEAPON_EFFECTS = [
     {
       ploys: ["murderwing-strat-1"],
       when: ACTS,
-      onlyIf: ({ foe }) => isHurt(foe) || foe.op.aplModifier < 0,
+      onlyIf: ({ foe }) => isHurt(foe) || aplChange(foe.op) < 0,
       text: "Castigador contra quien perdió heridas o tiene menos LPA.",
       apply: gain("Castigador"),
     },
@@ -366,7 +382,7 @@ export const WEAPON_EFFECTS = [
       name: "Sacrificar al débil",
       ploys: ["murderwing-strat-1"],
       when: ACTS,
-      onlyIf: ({ foe }) => !isHurt(foe) && foe.op.aplModifier >= 0,
+      onlyIf: ({ foe }) => !isHurt(foe) && aplChange(foe.op) >= 0,
       fact: LOW,
       text: "Castigador.",
       apply: gain("Castigador"),

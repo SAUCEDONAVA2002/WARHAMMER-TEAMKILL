@@ -6,6 +6,7 @@ import { isStanding, resolvePortrait, splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
 import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
+import { TokenOutcome } from "./FighterTokens";
 import { SpreadPrompt } from "./SpreadPrompt";
 import type { CombatFlow, CombatOutcome } from "./useCombatFlow";
 
@@ -85,6 +86,7 @@ export function CombatResult({ board, flow, outcome, onMarkPlayed }: CombatResul
         ) : null}
         <Casualty op={defender} before={outcome.defenderBefore} board={board} paired={bothHit} />
       </div>
+      <TokenOutcome key={outcome.combatId} board={board} outcome={outcome} />
       <div className="result-actions combat-cta flex w-[calc(100%+24px)] flex-col gap-2">
         {canNote ? (
           <HudButton

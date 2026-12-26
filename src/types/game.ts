@@ -121,6 +121,22 @@ export interface OperativeState {
   portraitUrl: string;
   sortOrder: number;
   updatedAt: string;
+  /** Fichas que lleva encima. Salen del registro, no de su fila. */
+  tokens?: OperativeToken[];
+}
+
+export interface OperativeToken {
+  id: string;
+  /** Dueño de la ficha, no quien la lleva. */
+  playerId: string;
+  count: number;
+  round: number;
+  /** Quien la lleva aún no se había activado cuando la recibió. */
+  ready: boolean;
+  /** Ronda en que ya hizo su daño de activación. */
+  hurtRound?: number;
+  /** Tirada que la puso. */
+  combatId?: string;
 }
 
 export interface DiceDieResult {

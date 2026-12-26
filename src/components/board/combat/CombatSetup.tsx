@@ -15,6 +15,7 @@ import type { BoardState } from "../useBoardState";
 import { loadDice } from "./CombatLive";
 import { EffectChoices } from "./EffectChoices";
 import { FighterTile } from "./FighterTile";
+import { FighterTokens } from "./FighterTokens";
 import { TeamRules } from "./TeamRules";
 import { CoverTerrainPicker, VantagePicker } from "./VantagePicker";
 import { weaponNotices } from "./weaponNotices";
@@ -454,6 +455,7 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 {notice}
               </p>
             ))}
+            <FighterTokens board={board} fighters={[attacker.op, target.op]} />
             <EffectChoices
               choices={flow.resolved?.choices ?? []}
               names={{

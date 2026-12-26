@@ -1,0 +1,154 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { FACTION_MAP } from "../data/factions";
+import { ANY_OWNER, TOKEN_BY_ID, TOKENS, type TokenDef } from "../data/tokens";
+import { FACTION_LOADOUTS } from "../data/loadouts";
+import type { OperativeState } from "../types/game";
+import { getEffectiveStats } from "./kt24Rules";
+import { activationHurt, canRemoveToken, rollHurt, tokenEntry, tokenHurtEntry, tokensFor, tokensOn, tokenStats, withTokens } from "./tokens";
+
+const operative = (id: string, playerId: string, change: Partial<OperativeState> = {}): OperativeState => ({
+  id, roomId: "r", playerId, templateId: id, customName: id, role: "", maxWounds: 10, damage: 0, baseApl: 2, aplModifier: 0, apSpent: 0,
+  orderState: "engage", activated: false, reacted: false, medicSavedThisRound: false, portraitUrl: "", sortOrder: 0, updatedAt: "", ...change,
+});
+
+const players = [
+  { id: "pm", factionId: "plague-marines" },
+  { id: "dk", factionId: "death-korps" },
+];
+
+const def = (id: string): TokenDef => {
+  const found = TOKEN_BY_ID.get(id);
+  assert.ok(found, id);
+  return found;
+};
+
+const POISON = def("pm-poison");
+const STUNNED = def("stunned");
+const victim = operative("victim", "dk");
+const other = operative("other", "dk");
+
+interface Step {
+  payload: Record<string, unknown>;
+  playerId: string | null;
+  operativeId?: string | null;
+  round?: number;
+}
+
+/** Repasa los pasos en orden y devuelve las fichas de cada agente. */
+function table(steps: Step[], { round = 1, active = null, operatives = [victim, other] }: { round?: number; active?: string | null; operatives?: OperativeState[] } = {}) {
+  const logs = steps.map((step, i) => ({ round: 1, operativeId: null, ...step, createdAt: `2026-01-01T00:00:${String(i).padStart(2, "0")}Z` }));
+  return withTokens(logs.reverse(), { players, operatives, room: { round, activeOperativeId: active } });
+}
+
+const put = (token: TokenDef, change: Partial<Parameters<typeof tokenEntry>[0]> = {}) =>
+  tokenEntry({ def: token, ownerId: "pm", actorId: "pm", carrier: victim, by: 1, ready: true, ...change });
+const heldBy = (ops: OperativeState[], id = "victim") => ops.find((op) => op.id === id)?.tokens?.map((token) => `${token.id} ${token.count}`) ?? [];
+
+describe("poner y quitar fichas", () => {
+  test("se guarda en el registro, solo una por agente, y dura toda la batalla", () => {
+    assert.deepEqual(heldBy(table([put(POISON), put(POISON)], { round: 4 })), ["pm-poison 1"]);
+    assert.equal(tokensOn(table([put(POISON)])[0], "pm-poison", "pm"), 1);
+    assert.equal(tokensOn(table([put(POISON)])[0], "pm-poison", "dk"), 0);
+  });
+
+  test("la quita su dueño; quien la lleva, solo si la regla lo deja", () => {
+    assert.deepEqual(heldBy(table([put(POISON), put(POISON, { by: -1 })])), []);
+    assert.deepEqual(heldBy(table([put(POISON), put(POISON, { by: -1, actorId: "dk" })])), ["pm-poison 1"]);
+    assert.deepEqual(heldBy(table([put(STUNNED), put(STUNNED, { by: -1, actorId: "dk" })])), []);
+    const [{ tokens = [] }] = table([put(POISON)]);
+    assert.deepEqual([canRemoveToken(tokens[0], victim, "pm"), canRemoveToken(tokens[0], victim, "dk")], [true, false]);
+  });
+
+  test("no vale una ficha de otra facción, sobre un aliado, ni puesta en nombre de otro", () => {
+    assert.deepEqual(heldBy(table([put(POISON, { ownerId: "dk", actorId: "dk" })])), []);
+    assert.deepEqual(heldBy(table([put(POISON, { actorId: "dk" })])), []);
+    const own = operative("own", "pm");
+    assert.deepEqual(heldBy(table([put(POISON, { carrier: own })], { operatives: [own] }), "own"), []);
+    assert.deepEqual(heldBy(table([{ playerId: "pm", operativeId: "victim", payload: { token: "nada", tokenBy: "pm", tokenAdd: 1 } }])), []);
+  });
+
+  test("la misma tirada cerrada por dos teléfonos la pone una vez", () => {
+    const twice = [put(STUNNED, { combatId: "c" }), put(STUNNED, { by: -1 }), put(STUNNED, { combatId: "c" })];
+    assert.deepEqual(heldBy(table(twice)), []);
+  });
+
+  test("una revancha empieza sin fichas", () => {
+    assert.deepEqual(heldBy(table([put(POISON), { playerId: "pm", payload: { skipVs: true } }])), []);
+  });
+
+  test("cada jugador ve solo las que puede poner", () => {
+    const ids = (index: number, op: OperativeState) => tokensFor(players[index], op).map(({ id }) => id);
+    assert.deepEqual(ids(0, victim), ["stunned", "pm-poison"]);
+    assert.deepEqual(ids(0, operative("own", "pm")), ["stunned"]);
+    assert.deepEqual(ids(1, victim), ["stunned"]);
+  });
+});
+
+describe("hasta cuándo dura", () => {
+  const at = (ready: boolean, round: number, activated: boolean) =>
+    heldBy(table([put(STUNNED, { ready })], { round, operatives: [{ ...victim, activated }] })).length > 0;
+
+  test("si aún no se había activado, acaba con la activación de esta ronda", () => {
+    assert.deepEqual([at(true, 1, false), at(true, 1, true), at(true, 2, false)], [true, false, false]);
+  });
+
+  test("si ya se había activado, aguanta hasta que acaba la de la ronda siguiente", () => {
+    assert.deepEqual([at(false, 1, true), at(false, 2, false), at(false, 2, true), at(false, 3, false)], [true, true, false, false]);
+  });
+});
+
+describe("lo que cambia en la ficha", () => {
+  const template = FACTION_MAP["death-korps"].operatives[0];
+  const stats = (change: Partial<OperativeState>) => getEffectiveStats(template, operative("x", "dk", { baseApl: 2, ...change }));
+
+  test("Aturdido resta 1 al LPA, y entre todo no baja más de 1", () => {
+    const [stunned] = table([put(STUNNED)]);
+    assert.equal(tokenStats(stunned).apl, -1);
+    assert.equal(stats({ tokens: stunned.tokens }).apl, 1);
+    assert.equal(stats({ tokens: stunned.tokens, baseApl: 3, aplModifier: -1 }).apl, 2);
+    assert.equal(stats({ tokens: stunned.tokens, aplModifier: 1 }).apl, 2);
+  });
+});
+
+describe("daño al activarse", () => {
+  const loadouts = { confirmed: [], revealed: { pm: { choices: {}, equipment: ["pm-poison-vents"] } } };
+  const room = { round: 1 } as Parameters<typeof activationHurt>[1]["room"];
+
+  test("Veneno hace 1, o 1D3 con Respiraderos venenosos", () => {
+    const [poisoned] = table([put(POISON)]);
+    assert.deepEqual(activationHurt(poisoned, { room }).map(({ count, roll }) => [count, roll]), [[1, false]]);
+    assert.deepEqual(activationHurt(poisoned, { room, loadouts }).map(({ count, roll }) => [count, roll]), [[1, true]]);
+  });
+
+  test("se aplica una vez por ronda y solo lo apunta quien la lleva", () => {
+    const [{ tokens = [] }] = table([put(POISON)]);
+    const hurt = tokenHurtEntry(victim, tokens[0], 1);
+    const [done] = table([put(POISON), hurt]);
+    assert.equal(activationHurt(done, { room }).length, 0);
+    assert.equal(activationHurt(done, { room: { ...room, round: 2 } }).length, 1);
+    assert.equal(activationHurt(table([put(POISON), { ...hurt, playerId: "pm" }])[0], { room }).length, 1);
+  });
+
+  test("1D3 por ficha da entre 1 y 3 cada una", () => {
+    assert.equal(rollHurt({ count: 2, roll: false }), 2);
+    for (let i = 0; i < 50; i += 1) {
+      const damage = rollHurt({ count: 2, roll: true });
+      assert.ok(damage >= 2 && damage <= 6);
+    }
+  });
+});
+
+test("cada ficha apunta a facciones, agentes y equipo que existen", () => {
+  assert.equal(TOKEN_BY_ID.size, TOKENS.length);
+  for (const { id, factionId, source = [], gain, hurt } of TOKENS) {
+    if (factionId === ANY_OWNER) continue;
+    const faction = FACTION_MAP[factionId];
+    assert.ok(faction, id);
+    const agents = faction.operatives.map((item) => item.id);
+    for (const agent of [...source, ...(gain?.onlyFor ?? [])]) assert.ok(agents.includes(agent), `${id}: ${agent}`);
+    if (hurt?.d3Gear) assert.ok(FACTION_LOADOUTS[factionId]?.equipment.some((item) => item.id === hurt.d3Gear), id);
+    const { rule } = gain ?? {};
+    if (rule) assert.ok(faction.operatives.some(({ weapons }) => weapons.some(({ rules }) => rules.some((item) => rule.test(item)))), `${id}: ${rule}`);
+  }
+});

@@ -52,6 +52,8 @@ import {
   type TypedDamage,
 } from "./combatStages";
 import { armamentFromLogs } from "./armament";
+import { combatTokenEntries } from "./combatTokens";
+import { withTokens } from "./tokens";
 import { createSeed, parseWeaponRules } from "./kt24Rules";
 import type { VantageCover } from "./kt24Rules";
 import { deploymentFromLogs } from "./deployment";
@@ -1029,6 +1031,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
     deploymentRes,
     grenadesRes,
     armamentRes,
+    tokensRes,
   ] = await Promise.all([
     firstRead ?? readRoom(),
     sb
@@ -1137,6 +1140,13 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .not("payload->weaponPicks", "is", null)
       .order("created_at", { ascending: false })
       .limit(100),
+    sb
+      .from("action_logs")
+      .select("*")
+      .eq("room_id", roomId)
+      .or("payload->skipVs.not.is.null,payload->token.not.is.null")
+      .order("created_at", { ascending: false })
+      .limit(500),
   ]);
 
   knownRooms.set(code, { id: roomRow.id, round: roomRow.round });
@@ -1168,6 +1178,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   if (deploymentRes.error) throw mapSupabaseError(deploymentRes.error);
   if (grenadesRes.error) throw mapSupabaseError(grenadesRes.error);
   if (armamentRes.error) throw mapSupabaseError(armamentRes.error);
+  if (tokensRes.error) throw mapSupabaseError(tokensRes.error);
 
   const map = mapRes.data[0]?.payload.map;
   const activeRule = rulesRes.data[0];
@@ -1189,11 +1200,16 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   const players = playersRes.data.map(mapPlayerRow);
   const setupLogs = deploymentRes.data.map(mapActionLogRow);
   const loadouts = loadoutsFromLogs(setupLogs, players);
+  const room = mapRoomRow(roomRow);
 
   return {
-    room: mapRoomRow(roomRow),
+    room,
     players,
-    operatives: operativesRes.data.map(mapOperativeRow),
+    operatives: withTokens(tokensRes.data.map(mapActionLogRow), {
+      players,
+      operatives: operativesRes.data.map(mapOperativeRow),
+      room,
+    }),
     logs: hideLoadouts(logsRes.data.map(mapActionLogRow), loadouts),
     activeCombat: combatRes.data[0]
       ? mapCombatRollRow(combatRes.data[0])
@@ -2296,6 +2312,20 @@ export async function resolveCombatRoll(
     p_status: "resolved",
   });
   if (error) throw mapSupabaseError(error);
+
+  const tokens = combatTokenEntries({ ...combat, ...final }, before);
+  if (tokens.length > 0) {
+    const { error: tokenError } = await sb.from("action_logs").insert(
+      tokens.map(({ playerId, operativeId, ...entry }) => ({
+        ...entry,
+        room_id: before.room.id,
+        player_id: playerId,
+        operative_id: operativeId,
+        round: before.room.round,
+      })),
+    );
+    if (tokenError) throw mapSupabaseError(tokenError);
+  }
 
   const snapshot = await fetchSnapshot(code);
   if (finalDamage > 0) {

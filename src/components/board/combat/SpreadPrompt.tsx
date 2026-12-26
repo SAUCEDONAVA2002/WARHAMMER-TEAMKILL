@@ -9,6 +9,7 @@ import type { BoardState } from "../useBoardState";
 import { Toggle } from "./CombatSetup";
 import { EffectChoices } from "./EffectChoices";
 import { FighterTile } from "./FighterTile";
+import { TokenOutcome } from "./FighterTokens";
 import type { CombatFlow, CombatOutcome, SpreadShot } from "./useCombatFlow";
 import { CoverTerrainPicker, VantagePicker } from "./VantagePicker";
 
@@ -73,6 +74,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
           </span>
         ) : null}
       </p>
+      <TokenOutcome key={outcome.combatId} board={board} outcome={outcome} />
       <div>
         <h2 className="text-[26px] font-bold uppercase leading-none">
           {reachable.length === 0 ? "Disparo completo" : isBlast ? "Es de área" : "Es ráfaga"}

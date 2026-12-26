@@ -1,6 +1,10 @@
 import { lookupWeaponRule } from "../../../data/glossary";
 import { parseWeaponRules } from "../../../lib/kt24Rules";
+import { TOKENS } from "../../../data/tokens";
 import type { WeaponProfile } from "../../../types/game";
+
+/** Reglas propias que la app ya resuelve con fichas. */
+const isAutomatic = (rule: string): boolean => /^tóxica/i.test(rule) || TOKENS.some(({ gain }) => gain?.rule?.test(rule));
 
 function heavyNotice(rules: string[]): string {
   const only = rules.map((rule) => rule.match(/^Pesada \(solo ([^)]+)\)/)?.[1]).find(Boolean);
@@ -13,7 +17,7 @@ function heavyNotice(rules: string[]): string {
 export function weaponNotices(weapon: WeaponProfile): string[] {
   const rules = parseWeaponRules(weapon.rules);
   const manual = weapon.rules
-    .filter((rule) => rule.endsWith("*"))
+    .filter((rule) => rule.endsWith("*") && !isAutomatic(rule))
     .map((rule) => {
       const known = lookupWeaponRule(rule);
       return known ? `${rule.replace("*", "")}: ${known.entry.shortSummary} Se aplica a mano.` : null;
@@ -26,7 +30,7 @@ export function weaponNotices(weapon: WeaponProfile): string[] {
       : null,
     rules.seek === "full" ? "Buscar: el objetivo no puede usar la cobertura para no ser elegido." : null,
     rules.seek === "light" ? "Buscar ligera: la cobertura ligera no evita que lo elijas." : null,
-    rules.stun ? "Aturdidor: con algún crítico, el objetivo pierde 1 LPA hasta el final de su próxima activación." : null,
+    rules.stun ? "Aturdidor: con algún crítico, el objetivo gana la ficha de Aturdido (1 LPA menos)." : null,
     ...manual,
   ].filter((notice): notice is string => notice !== null);
 }

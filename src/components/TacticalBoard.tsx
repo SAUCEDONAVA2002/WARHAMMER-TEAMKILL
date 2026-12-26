@@ -36,6 +36,7 @@ import { RoomInvite } from "./board/RoomInvite";
 import { Scorebug } from "./board/Scorebug";
 import { ScoreSheet } from "./board/ScoreSheet";
 import { SquadTab } from "./board/SquadTab";
+import { ActivationHurt } from "./board/Tokens";
 import { useBoardMoments } from "./board/useBoardMoments";
 import { useBoardState } from "./board/useBoardState";
 import { useFallNotices } from "./board/useFallNotices";
@@ -469,7 +470,9 @@ export function TacticalBoard({
             onClose={() => setAgentId(null)}
           />
         ) : null}
-        <OrderSheet op={orderOp} onClose={() => setOrderFor(null)} onPick={pickOrder} />
+        <OrderSheet op={orderOp} onClose={() => setOrderFor(null)} onPick={pickOrder}>
+          {orderOp ? <ActivationHurt op={orderOp} board={board} /> : null}
+        </OrderSheet>
       </div>
 
       {flow.stageOpen && !showResult ? (

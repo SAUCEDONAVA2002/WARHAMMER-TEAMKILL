@@ -2,6 +2,7 @@ import type { DamageWard, OperativeState, OperativeTemplate, PowerAction, SideEf
 import type { EffectUse } from "./effectUses";
 import { parseWeaponRules } from "./kt24Rules";
 import type { Loadout } from "./loadout";
+import { tokensOn } from "./tokens";
 
 /** Lo que está haciendo el agente que lleva la regla. */
 export type Situation = "shoot" | "fight" | "reply" | "target";
@@ -95,6 +96,8 @@ export interface AutoEffect {
   gear?: string;
   /** Táctica de Capítulo del comando. */
   tactic?: string;
+  /** Ficha propia que tiene que llevar encima quien aplica la regla o su rival. */
+  token?: { on: "me" | "foe"; id: string; min?: number };
   /** Condición que la app sí conoce. */
   onlyIf?: (context: EffectContext) => boolean;
   fact?: TableFact;
@@ -117,6 +120,10 @@ export const ANY_TEAM = "*";
 /** Impacto con el que tira: las reglas del rival no se suman a estar herido. */
 export const hitOf = ({ weapon, wounded, worsened, hitCap }: SideDraft): number =>
   Math.min(hitCap, weapon.hit + (wounded || worsened ? 1 : 0));
+
+/** Fichas de quien aplica la regla que lleva uno de los dos. */
+export const ownTokens = ({ me, foe }: Pick<EffectContext, "me" | "foe">, on: "me" | "foe", id: string): number =>
+  tokensOn((on === "me" ? me : foe).op, id, me.op.playerId);
 
 export const standing = ({ team }: Pick<SideDraft, "team">): OperativeState[] =>
   team.filter((mate) => mate.damage < mate.maxWounds);

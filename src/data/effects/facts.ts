@@ -9,7 +9,6 @@ export const STORM = fact("storm", "Tu agente está por completo en tu TORMENTA"
 export const SHADOW = fact("shadow", "Está en sombra");
 export const SERMON = fact("sermon", "Le beneficia el Sermón");
 export const INSPIRED = fact("inspired", "Está INSPIRANDO");
-export const POISONED = fact("poisoned", "El objetivo ya tenía tu ficha de Veneno al empezar la acción");
 export const TUNNEL = fact("tunnel", "Túnel", { dug: "Excavó en esta activación", inside: "Está en tu túnel" });
 export const SPEED = fact("speed", "Velocidad", { "4": "4+", "7": "7+" });
 export const TANK = fact("tank", "Tanque de Sangre", { half: "Medio", full: "Lleno" });

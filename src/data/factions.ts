@@ -617,7 +617,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
       {
         name: "Liderazgo veterano",
         description:
-          "Siempre que este agente esté en la zona de aniquilación y uses el Gambito estratégico Habilidad con armas, puedes elegir una Habilidad con armas adicional.",
+          "Siempre que este agente esté en la zona de aniquilación y uses el Gambito estratégico Habilidad con armas, puedes elegir una Habilidad con armas adicional distinta.",
       },
       {
         name: "Orden táctica",
@@ -1059,7 +1059,7 @@ const KASRKIN_PLOYS: FactionPloy[] = [
     kind: "strategy",
     cpCost: 1,
     description:
-      "Al disparar un arma potenciada contra un agente sin cobertura (o escaneado), el arma tiene Críticos de penetración 1, o Penetración 1 si es el fusil repetidor potenciado.",
+      "Al disparar un arma potenciada contra un agente que no puede retener salvaciones de cobertura (o escaneado), el arma tiene Críticos de penetración 1, o Penetración 1 si es el fusil repetidor potenciado.",
   },
   {
     id: "ks-strat-combatir-cubierto",
@@ -1099,7 +1099,7 @@ const KASRKIN_PLOYS: FactionPloy[] = [
     kind: "firefight",
     cpCost: 1,
     description:
-      "Tras tirar los dados de ataque de un Kasrkin tuyo contra un agente sin cobertura o escaneado: puedes repetir cualesquiera de ellos.",
+      "Tras tirar los dados de ataque de un Kasrkin tuyo contra un agente que no puede retener salvaciones de cobertura o escaneado: puedes repetir cualesquiera de ellos.",
   },
   {
     id: "ks-fire-ni-un-paso",
@@ -1654,6 +1654,11 @@ const CORE_FACTIONS: FactionData[] = [
       {
         name: "Habilidad con armas",
         description: `Gambito de estrategia, sin coste de PM: en cada fase de estrategia eliges una para tus Kasrkin hasta la siguiente. ${SKILLS_AT_ARMS.map((skill) => `${skill.name} (${skill.englishName}): ${skill.text}`).join(" ")}`,
+      },
+      {
+        name: "Fuego rápido",
+        description:
+          "Un Kasrkin tuyo que no haga ninguna acción en la que se mueva durante su activación puede hacer dos Disparar (sin contar Guardia), y en las dos debe usar pistola bólter, rifle láser potenciado o pistola láser potenciada.",
       },
       {
         name: "Composición del comando (10 agentes)",

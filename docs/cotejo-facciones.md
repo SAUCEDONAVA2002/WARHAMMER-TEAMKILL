@@ -438,22 +438,23 @@ Queda como texto (tanda 4): Poder del dolor, Frenesí y Reanimación no llevan c
 | Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
 |---|---|---|---|
 | Regla de facción | Armas potenciadas y Habilidad con armas | Skill at Arms y nota de hot-shot weapon: sin cambios | 4 |
-| Habilidad `light-em-up` | Severo en toda arma a distancia | Light 'Em Up: Severo solo contra objetivo preparado, sin cobertura o escaneado | 4 |
+| Regla de facción | no estaba en la hoja (solo al disparar) | Rapid Fire: Fuego rápido | 5 |
+| Habilidad `light-em-up` | Severo en toda arma a distancia | Light 'Em Up: correcto (Errata April '26) | 4 |
 | Habilidades `strike-fast`, `ice-in-your-veins`, `for-cadia` | correctas | sin cambios | 5 |
-| Ardid de estrategia `strat-reubicarse` | Reubicarse: Al inicio de la fase de estrategia, elige un agente Kasrkin amigo para reposicionarlo inmediatamente (0 PM si es el Explorador). | Relocate: Reubicarse | 6 |
+| Ardid de estrategia `strat-reubicarse` | Reubicarse: Al inicio de la fase de estrategia, elige un agente Kasrkin amigo para reposicionarlo inmediatamente (0 PM si es el Explorador). | Relocate: Reubicarse | 7 |
 | Ardid de estrategia `strat-fuego-cobertura` | Fuego de cobertura: Cuando un Kasrkin amigo dispara contra un objetivo al que ya disparó otro aliado en este turno, sus armas ganan Saturación. | Elimination Pattern: Patrón de eliminación | 6 |
 | Ardid de estrategia `strat-combatir-cubierto` | no estaba | Engage From Cover: Combatir desde cobertura | 6 |
 | Ardid de estrategia `strat-barrido` | no estaba | Clearance Sweep: Barrido de la zona | 6 |
 | Ardid de tiroteo `fire-por-cadia` | ¡Por Cadia!: Al combatir o disparar contra un enemigo en disputa de marcador, puedes repetir los 1 al impactar o convertir un éxito normal en crítico. | Seize the Initiative: Tomar la iniciativa | 7 |
 | Ardid de tiroteo `fire-cubierto` | ¡A cubierto!: Cuando disparan contra un Kasrkin amigo en cobertura, puede retener automáticamente un dado de defensa adicional. | Cover Retreat: Cubrir la retirada | 7 |
 | Ardid de tiroteo `fire-quemarropa` | Disparo a quemarropa: Al disparar a 6" o menos con un arma potenciada, gana Equilibrado y Penetración 1 para esa secuencia. | Neutralise Target: Neutralizar el blanco | 7 |
-| Ardid de tiroteo `fire-ni-un-paso` | no estaba | Give No Ground: Ni un paso atrás | 7 |
+| Ardid de tiroteo `fire-ni-un-paso` | no estaba | Give No Ground: Ni un paso atrás | 8 |
 | Equipo `ks-foregrip` | no estaba | Foregrip: Empuñadura delantera | 8 |
 | Equipo `ks-long-range-scope` | no estaba | Long-range Scope: Mira de largo alcance | 8 |
 | Equipo `ks-relics-of-cadia` | no estaba | Relics of Cadia: Reliquias de Cadia | 8 |
-| Equipo `ks-combat-daggers` | no estaba | Combat Daggers: Dagas de combate | 8 |
+| Equipo `ks-combat-daggers` | no estaba | Combat Daggers: Dagas de combate | 9 |
 
-Queda como texto (Kasrkin): Patrón de eliminación, Empuñadura delantera, Mira de largo alcance y Reliquias de Cadia no se aplican solos. Las Dagas de combate sí aparecen como arma.
+Versión cotejada: Errata April '26 (eng_29-04). Queda como texto (Kasrkin): Patrón de eliminación, Empuñadura delantera, Mira de largo alcance y Reliquias de Cadia no se aplican solos. Las Dagas de combate sí aparecen como arma.
 
 ## Corsair Voidscarred
 

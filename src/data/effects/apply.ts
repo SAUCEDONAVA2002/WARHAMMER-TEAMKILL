@@ -1,13 +1,8 @@
-import { addRules, dropRules, hasRule, type EffectContext, type SideDraft } from "../../lib/effectDraft";
+import { addRules, dropRules, hasRule, type EffectContext } from "../../lib/effectDraft";
 
 import type { SideEffects } from "../../types/game";
 
 type Apply = (context: EffectContext) => void;
-
-export const usesSkill =
-  (skill: string) =>
-  ({ me }: { me: SideDraft }): boolean =>
-    me.uses.some((use) => use.id === skill && use.round === me.round);
 
 export const gain =
   (...rules: string[]): Apply =>

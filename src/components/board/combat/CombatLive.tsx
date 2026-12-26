@@ -331,7 +331,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
 
       <div aria-live="polite" className="live-rows flex flex-col gap-1.5">
         <DiceRow title="Ataque" dice={shownDice(attackDice)} revealed={tray.hasLanded} keptWord="certero" pick={rowPick("attacker")} used={used} />
-        {combat.mode === "fight" || combat.defenseDice.length > 0 || combat.status !== "rolling" ? (
+        {combat.defenseDice.length > 0 || (combat.mode === "shoot" && combat.status !== "rolling") ? (
           <DiceRow
             title={combat.mode === "shoot" ? "Defensa" : "Réplica"}
             dice={shownDice(defenseDice)}

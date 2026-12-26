@@ -80,7 +80,7 @@ function WoundDial({
 }) {
   const [draft, setDraft] = useState<number | null>(null);
   const remaining = draft ?? Math.max(0, op.maxWounds - op.damage);
-  const low = remaining * 2 <= op.maxWounds;
+  const low = remaining * 2 < op.maxWounds;
   const drag = useRef<{ x: number; y: number; lastX: number; base: number; timer: number } | null>(null);
   const [armed, setArmed] = useState(false);
   const commit = () => {

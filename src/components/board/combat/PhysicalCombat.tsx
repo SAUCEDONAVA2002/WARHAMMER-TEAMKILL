@@ -248,7 +248,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
             brief={attackBrief(physical.replyAttacks, combat.saveThreshold, reply)}
             rerolls={rerollNotes(parseWeaponRules(reply.rules), teamRerolls(combat.defenderPlayerId, "attack"), effects?.defender)}
           />
-        ) : (
+        ) : isFight ? null : (
           <BriefPanel
             title={`Se defiende ${defenderName}`}
             brief={defenseBrief(combat)}

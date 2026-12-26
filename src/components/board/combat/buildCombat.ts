@@ -19,17 +19,6 @@ interface Attack {
   resolved?: ResolvedEffects;
 }
 
-export const FALLBACK_MELEE_WEAPON: WeaponProfile = {
-  id: "fallback-unarmed",
-  name: "Combate improvisado",
-  kind: "melee",
-  atk: 3,
-  hit: 4,
-  dmgNormal: 2,
-  dmgCrit: 3,
-  rules: [],
-};
-
 const sheetHit = ({ op, template }: Fighter, weapon: WeaponProfile): number =>
   weapon.hit + getEffectiveStats(template, op).hitModifier;
 
@@ -102,7 +91,11 @@ export function buildShooting({
 export function buildFight({
   defenderWeapon: sheet,
   ...attack
-}: Attack & { defenderWeapon: WeaponProfile }): CreateCombatRollInput {
+}: Attack & {
+  /** Sin arma cuerpo a cuerpo, el defensor no replica. */
+  defenderWeapon: WeaponProfile | null;
+}): CreateCombatRollInput {
+  if (!sheet) return { ...base(attack), mode: "fight", saveThreshold: 6 };
   const { resolved } = attack;
   const defenderWeapon = resolved?.defender.weapon ?? sheet;
   return {

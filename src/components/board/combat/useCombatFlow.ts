@@ -9,7 +9,7 @@ import { isHiddenInCover, needsCoverTerrain, withVantage, type CoverTerrain, typ
 import type { CombatMode, CombatRollState, CombatSpread, OperativeState, WeaponProfile } from "../../../types/game";
 import { actionErrorText, isStanding } from "../boardUtils";
 import type { BoardState } from "../useBoardState";
-import { buildFight, buildShooting, FALLBACK_MELEE_WEAPON, type Fighter } from "./buildCombat";
+import { buildFight, buildShooting, type Fighter } from "./buildCombat";
 
 export type CombatStep = "attacker" | "weapon" | "target" | "dice";
 export const STEP_ORDER: readonly CombatStep[] = ["attacker", "weapon", "target", "dice"];
@@ -66,13 +66,11 @@ function spreadOf(combat: CombatRollState): SpreadShot | null {
   };
 }
 
-/** Quien no lleva arma cuerpo a cuerpo pelea con el perfil de la que tiene. */
+/** Con un arma a distancia no se combate: quien no lleva otra solo dispara. */
 export function weaponChoices(weapons: WeaponProfile[]): WeaponChoice[] {
-  const ranged = weapons.filter((w) => w.kind === "ranged");
-  const melee = weapons.filter((w) => w.kind === "melee");
   return [
-    ...ranged.map((weapon) => ({ weapon, mode: "shoot" as const })),
-    ...(melee.length > 0 ? melee : ranged.filter((w) => !w.grenade)).map((weapon) => ({ weapon, mode: "fight" as const })),
+    ...weapons.filter((w) => w.kind === "ranged").map((weapon) => ({ weapon, mode: "shoot" as const })),
+    ...weapons.filter((w) => w.kind === "melee").map((weapon) => ({ weapon, mode: "fight" as const })),
   ];
 }
 
@@ -109,10 +107,8 @@ export function useCombatFlow(board: BoardState, onError: (message: string) => v
   const selected =
     choices.find((c) => c.weapon.id === choice?.weaponId && c.mode === choice.mode) ?? null;
 
-  const defenderMelee = target?.template.weapons.filter((w) => w.kind === "melee") ?? [];
-  const defenderWeapons = defenderMelee.length > 0 ? defenderMelee : [FALLBACK_MELEE_WEAPON];
-  const defenderWeapon =
-    defenderWeapons.find((w) => w.id === defenderWeaponId) ?? defenderWeapons[0] ?? FALLBACK_MELEE_WEAPON;
+  const defenderWeapons = target?.template.weapons.filter((w) => w.kind === "melee") ?? [];
+  const defenderWeapon = defenderWeapons.find((w) => w.id === defenderWeaponId) ?? defenderWeapons[0] ?? null;
 
   const sceneOf = ({ op, template }: Fighter, weapon: WeaponProfile | null): SideScene => ({
     op,

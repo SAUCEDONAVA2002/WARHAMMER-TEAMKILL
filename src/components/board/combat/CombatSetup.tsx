@@ -356,8 +356,9 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
               <fieldset className="hud-cut bg-[var(--surface)] px-4 pb-3 pt-2">
                 <legend className="font-sheet float-left mb-1 w-full text-xl font-bold uppercase">Se defiende con</legend>
                 <div className="clear-both flex flex-col gap-1.5">
+                  {flow.defenderWeapon ? null : <p className="text-[15px] leading-snug">No lleva arma cuerpo a cuerpo: no replica.</p>}
                   {flow.defenderWeapons.map((weapon) => {
-                    const on = weapon.id === flow.defenderWeapon.id;
+                    const on = weapon.id === flow.defenderWeapon?.id;
                     return (
                       <button
                         key={weapon.id}

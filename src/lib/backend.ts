@@ -54,7 +54,7 @@ import {
 import { armamentFromLogs } from "./armament";
 import { combatTokenEntries } from "./combatTokens";
 import { withTokens } from "./tokens";
-import { createSeed, parseWeaponRules } from "./kt24Rules";
+import { becomesWounded, createSeed, parseWeaponRules } from "./kt24Rules";
 import type { VantageCover } from "./kt24Rules";
 import { deploymentFromLogs } from "./deployment";
 import type { GrenadeKind } from "../data/grenades";
@@ -1600,12 +1600,8 @@ export async function updateOperative(
   const dmgDiff = nextDamage - op.damage;
   if (dmgDiff > 0) {
     const incapacitated = nextDamage >= op.maxWounds;
-    const remainingBefore = op.maxWounds - op.damage;
     const remainingAfter = op.maxWounds - nextDamage;
-    const becameWounded =
-      !incapacitated &&
-      remainingBefore > op.maxWounds / 2 &&
-      remainingAfter <= op.maxWounds / 2;
+    const becameWounded = becomesWounded(op.maxWounds, op.damage, nextDamage);
 
     await sb.from("action_logs").insert({
       room_id: room.id,
@@ -1664,7 +1660,7 @@ export async function updateOperative(
       operative_id: op.id,
       round: room.round,
       kind: "reaction",
-      summary: `${nextCustomName} usó Contraacción (1 LPA).`,
+      summary: `${nextCustomName} usó Contraacción (una acción de 1 PA gratis).`,
       payload: {},
     });
   }

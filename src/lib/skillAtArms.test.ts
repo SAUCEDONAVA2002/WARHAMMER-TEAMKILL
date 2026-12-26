@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { buildFight, buildShooting, FALLBACK_MELEE_WEAPON, type Fighter } from "../components/board/combat/buildCombat";
+import { buildFight, buildShooting, type Fighter } from "../components/board/combat/buildCombat";
 import { FACTION_MAP } from "../data/factions";
 import type { OperativeState } from "../types/game";
 import { parseWeaponRules, retainAttack } from "./kt24Rules";
@@ -107,11 +107,12 @@ describe("habilidad con armas", () => {
 
   test("Fuego a discreción no toca las armas cuerpo a cuerpo", () => {
     const attacker = fighter("a", "light-em-up");
+    const defender = fighter("b", null);
     const fight = buildFight({
       attacker,
-      defender: fighter("b", null),
+      defender,
       weapon: weaponOf(attacker, "melee"),
-      defenderWeapon: FALLBACK_MELEE_WEAPON,
+      defenderWeapon: weaponOf(defender, "melee"),
       physical: false,
     });
     assert.equal(parseWeaponRules(fight.weaponRules).severe, false);

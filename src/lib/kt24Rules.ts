@@ -72,6 +72,10 @@ export function isWounded(maxWounds: number, damage: number): boolean {
   return remaining > 0 && remaining * 2 < maxWounds;
 }
 
+export function becomesWounded(maxWounds: number, damageBefore: number, damageAfter: number): boolean {
+  return !isWounded(maxWounds, damageBefore) && isWounded(maxWounds, damageAfter);
+}
+
 export function isIncapacitated(maxWounds: number, damage: number): boolean {
   return maxWounds - damage <= 0;
 }

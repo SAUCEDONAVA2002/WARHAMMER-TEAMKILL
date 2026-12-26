@@ -1,50 +1,98 @@
-# Handoff de TeamKill (23 dic 2026)
+# Handoff de TeamKill (25 dic 2026)
 
 ## Estado
 
-En main: reglas y fallos del 22 dic, fase de estrategia, melee dado por dado, despliegue con iniciativa, fichas de los equipos Classified, peanas, barra de heridas (mantener y arrastrar), mapas Volkus con líneas de tiro, y ardides, habilidades y reglas oficiales de Ángeles de la Muerte, Vigías de la Muerte y Marines de Plaga.
+En main:
 
-Sin probar: partida real con dos teléfonos, y el despliegue de Vercel tras estos cambios.
+- Reglas y fallos del 22 dic, estrategia, melee dado por dado, despliegue con iniciativa, peanas, barra de heridas (mantener y arrastrar).
+- Fichas, ardides, habilidades y reglas oficiales de los equipos Classified, equipo de facción y universal, granadas, opciones de armas legales.
+- Efectos automáticos (309 con prueba propia), precio real de ardides, cobertura en altura con elección del defensor.
+- Puntos de acción y guardado más rápidos.
+- Mapas Volkus: 19 distribuciones de 2 jugadores y 18 de 4, sin líneas de tiro entre zonas y con 14 % de diferencia o menos.
+
+En curso: mapas de 3 jugadores (hexágono y mesa rectangular, con selector).
+
+Sin probar: nada de lo anterior contra el Supabase real ni en teléfonos.
 
 ## Cómo trabajar
 
-- PC de 8 GB: máximo dos agentes a la vez, y un solo `bun test` o `vite build` al mismo tiempo.
+- PC de 8 GB: máximo dos agentes locales pesados a la vez, y un solo `bun test` o `vite build` al mismo tiempo.
 - Cada agente en su worktree. Un commit por bloque verificado.
 - Verificación: `./node_modules/.bin/tsc --noEmit -p .`, `bun test src --timeout 300000`, `./node_modules/.bin/vite build`.
 - `git push` y `gh` con `env -u GITHUB_TOKEN -u GH_TOKEN` (el token del entorno es de otra cuenta y da 403).
-- Reglas: fichas en la rama `origin/docs/reglas-oficiales`, carpeta `docs/reglas/equipos/`. Si una ficha contradice el PDF oficial de GW, manda el PDF. Pasó con el Capitán de los Ángeles.
-- No subir `supabase/.temp/`.
+- Reglas: fichas en la rama `origin/docs/reglas-oficiales`, carpeta `docs/reglas/equipos/`. Si una ficha contradice el PDF oficial de GW, manda el PDF.
+- No subir `supabase/.temp/` ni `graphify-out/`.
 
-## Etapas
+## Etapas hechas
+
+| # | Etapa |
+|---|---|
+| 1, 2b | Equipo de facción y selección antes de la partida |
+| 2a | Ardides, habilidades y reglas oficiales de Classified |
+| 3 | Granadas |
+| 4 | Armas legales |
+| 5 | Efectos automáticos |
+| 7 | Velocidad |
+| 8 | Cobertura en altura |
+
+## Etapas pendientes
 
 | # | Etapa | Agente | Modelo | Esfuerzo | Listo cuando |
 |---|---|---|---|---|---|
-| 1 | Equipo de facción (4 piezas) y selección antes de la partida: táctica primaria y secundaria de Ángeles, hasta 4 opciones de equipo | general-purpose | Opus 5.6 | alto | Las tres facciones eligen y se ve en la partida, sin migración |
-| 2a | Ardides, habilidades y reglas oficiales del resto de equipos Classified, por tandas | general-purpose | Sonnet 5.6 | medio | Cada tanda coincide con su ficha y sin nombres inventados |
-| 2b | Equipo de facción y selección para esos equipos (depende de 1) | general-purpose | Sonnet 5.6 | medio | Cada equipo tiene sus 4 piezas |
-| 3 | Granadas como equipo universal con usos limitados (depende de 1) | general-purpose | Sonnet 5.6 | alto | Cualquier operativo las usa y se descuentan |
-| 4 | Solo combinaciones de armas legales (`opciones_armas`, `seleccion`) | general-purpose | Sonnet 5.6 | alto | No se puede armar una ficha ilegal |
-| 5 | Efectos automáticos de ardides y reglas de facción (depende de 2a) | general-purpose | Opus 5.6 | alto | Con pruebas; lo no automático queda listado |
-| 6 | Mapas de 3 jugadores: hoy menos de 1 % de líneas abiertas y hasta 37 % de diferencia | general-purpose | Opus 5.6 | alto | 0 líneas y 20 % o menos (meta 15 %) |
-| 7 | Puntos de acción y tiempo real más rápidos: medir antes de cambiar | general-purpose | Opus 5.6 | medio | Medición antes y después |
-| 8 | Cobertura mejorada en terreno elevado (Vantage) | general-purpose | Sonnet 5.6 | medio | Se aplica sola o queda explicado por qué no |
+| 6 | Mapas de 3 jugadores, hexágono y rectangular | general-purpose | Opus 5.6 | alto | 0 líneas entre zonas y 14 % o menos |
+| 10 | Prueba e2e de todas las funciones | general-purpose | Opus 5.6 | alto | Cada fila de la lista e2e probada, con resultado |
+| 11 | Cotejo de datos de las 50 facciones y sus 393 operativos | general-purpose, una tanda por 5 facciones | Sonnet 5.6 | alto | Cada ficha igual al PDF vigente, diferencias corregidas o listadas |
+| 12 | Cotejo de reglas básicas | general-purpose | Opus 5.6 | alto | Cada regla del Core Rules y sus erratas marcada: bien, mal, ausente o manual |
+| 13 | Cotejo de reglas de facción, ardides y equipo | general-purpose, por tandas | Sonnet 5.6 | alto | Todo lo del PDF está en la app, con su texto y efecto |
+| 14 | Peanas, retratos y operativos ausentes | general-purpose | Sonnet 5.6 | medio | Nada falta, o queda listado con su motivo |
 | 9 | Prueba en dos teléfonos y revisión final | Emil y `/code-review high` | Opus 5.6 | alto | Una partida completa sin fallos |
 
-Orden sugerido en parejas: 1 + 2a, 3 + 6, 2b + 4, 5 + 7, 8, 9.
+Orden: 6, 11 + 12, 13 + 14, 10, 9. La e2e va después de los cotejos para probar datos ya corregidos.
 
-## Antes de la etapa 2
+## Etapa 10: lista e2e
 
-- Las otras dos facciones quedaron revisadas solo contra `docs/reglas-oficiales`, no contra un PDF nuevo. Dudas abiertas en el campo `dudas` de cada JSON (por ejemplo, Saturate o Rending en la munición especial de los Vigías).
+Con `bun run dev`, dos o más sesiones de navegador (una por jugador) y capturas de cada paso. El repo no trae Playwright: pedir permiso antes de instalarlo. Repetir al final la parte de partida contra Supabase real.
+
+| Bloque | Qué probar |
+|---|---|
+| Entrada | Crear sala, unirse, reconectar, 1v1, 3 y 4 jugadores |
+| Comando | Cada facción se puede armar; topes y armas ilegales bloqueados; equipo, tácticas y elecciones previas; el rival no las ve antes de tiempo |
+| Mapas | Volkus con 2, 3 y 4; Otro terreno con sus tres cantidades; hexágono o rectangular solo con 3; el mismo mapa en todos los teléfonos |
+| Despliegue e iniciativa | Orden, zonas y turnos |
+| Estrategia | PM, ardides de estrategia y sus costes variables |
+| Activación | PA, mover, correr, cargar, retroceder, puertas, objetivos, órdenes, barra de heridas |
+| Disparo | Dados en la app y físicos; cobertura, Vantage, oscurecido; repeticiones; reducción de daño; Área, Ráfaga y el resto de reglas de arma |
+| Melee | Golpear y bloquear dado por dado, caída y reacciones |
+| Granadas | Usos y descuento |
+| Fin de partida | Puntos de inflexión, puntuación, operaciones y victoria |
+| Visibilidad | Las acciones solo las ve y ejecuta su dueño |
+| Interfaz | 320, 390 y 844 px de ancho, vertical y horizontal; sin errores de consola |
+
+## Etapas 11 a 14: cómo cotejar
+
+- Fuente: el PDF vigente de Warhammer Community de cada equipo, su errata y el Core Rules Update Log. Wahapedia solo si no hay oficial, y marcado como tal.
+- Entregar una tabla por facción: dato, valor en la app, valor oficial, página. Sin fuente leída, se marca "sin verificar", nunca "correcto".
+- 11: nombre, APL, movimiento, salvación, heridas, armas (ataques, impacto, daño, reglas), habilidades, acciones únicas, composición del equipo y topes.
+- 13: regla de facción, ardides de estrategia y de combate, 4 piezas de equipo, tácticas y elecciones previas.
+- Nueve equipos cuyo PDF vigente no se releyó en el cotejo anterior, y 22 facciones con ardides sin cotejar contra PDF: empezar por ellos.
+- 14: `docs/peanas-cotejo.csv` marca correctas las peanas de los 393 operativos de la app con fuente oficial; revisarlo, no rehacerlo. El CSV lista 79 operativos ausentes en la app (72 declassified, 7 de requisición): decidir cuáles se agregan.
+
+## Pendientes conocidos
+
+- Mecánicas sin selector: elección de glifo de Wrecka, mejora de montura de Exoditas, ardid a 0 PM elegido en Ratlings y Véspid, opciones de reconocimiento de Exploradores, kustom choppas de Nobz, tercera táctica de Veterano del Capítulo.
+- Siguen como texto: movimiento y acciones gratis, fichas y curas fuera del ataque, decisiones del rival a mitad de la tirada, cambios en el orden de resolución del combate.
+- Munición especial de Vigías: comprobar la contradicción del PDF entre Saturate y Rending.
+- La regla de la almena al disparar hacia arriba no está en la app.
+- El secreto de la selección previa solo lo aplica la app; la base se puede leer (requiere migración).
+- Visto una vez y sin reproducir: aviso "El combate ya se resolvió."
 
 ## Falta material o decisión de Emil
 
 - Retratos: 1 de Ángeles, 6 de Vigías, 2 de Marines de Plaga.
-- 13 peanas sin confirmación oficial (`docs/peanas-cotejo.csv`).
-- Operativos no competitivos y de requisición de Inquisición: fuera de las etapas.
 - No implementar sin su sí: un crítico bloquea 2 normales, Guardia para todos, ardid fijo antes de los dados, turno de reacción general, +1 PV por matar a mano.
 - PR #6 (reglas oficiales) sigue sin fusionar.
 - Opcional: secretos `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` y `SUPABASE_PROJECT_REF` en GitHub.
 
 ## Limpieza pendiente
 
-- Worktrees `.claude/worktrees/rel` y `.claude/worktrees/agent-a8470f8f3758b8760` (`git worktree remove`).
+- Worktrees terminados en `.claude/worktrees/` (`git worktree remove`), después de cerrar los mapas.

@@ -4682,6 +4682,228 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Psíquico navegante del vacío"
         ]
+      },
+      {
+        "id": "corsair-heavy-gunner",
+        "name": "Artillero Pesado Corsario",
+        "codename": "",
+        "role": "Artillero pesado corsario",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-15.jpg",
+        "weapons": [
+          {
+            "id": "corsair-heavy-gunner-w1",
+            "name": "Cañón shuriken (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w2",
+            "name": "Cañón shuriken (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Desgarradora",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w3",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w4",
+            "name": "Cañón espectral",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 4",
+              "Pesada (solo Carrera)",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "corsair-heavy-gunner-w5",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [],
+        "keywords": [
+          "Corsarios Marcados por el Vacío",
+          "Aeldari",
+          "Artillero pesado corsario"
+        ]
+      },
+      {
+        "id": "corsair-starstorm-duellist",
+        "name": "Duelista Tormenta Estelar",
+        "codename": "",
+        "role": "Pistolero corsario",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-16.jpg",
+        "weapons": [
+          {
+            "id": "corsair-starstorm-duellist-w1",
+            "name": "Pistola de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Devastadora 3",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "corsair-starstorm-duellist-w2",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-starstorm-duellist-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Gatillo fácil",
+            "description": "Puede Disparar estando en control de enemigos; entonces solo elige como blanco a un enemigo en su zona de control, aunque haya amigos en la de él."
+          },
+          {
+            "name": "Ráfaga de pistolas",
+            "description": "1 PA: dos acciones de Disparar gratis, una con la pistola de fusión y otra con la shuriken, en cualquier orden. No con orden Oculto ni en una activación en la que haya Disparado (ni al revés)."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcados por el Vacío",
+          "Aeldari",
+          "Pistolero corsario"
+        ]
+      },
+      {
+        "id": "corsair-warrior",
+        "name": "Guerrero Corsario",
+        "codename": "",
+        "role": "Guerrero corsario",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/corsair-voidscarred/op-17.jpg",
+        "weapons": [
+          {
+            "id": "corsair-warrior-w1",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-warrior-w2",
+            "name": "Rifle shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "corsair-warrior-w3",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "corsair-warrior-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saqueadores al acecho",
+            "description": "Los ardides de tiroteo Vuelo caprichoso y Dedos ligeros cuestan 0 PM si el agente elegido es un Guerrero."
+          }
+        ],
+        "keywords": [
+          "Corsarios Marcados por el Vacío",
+          "Aeldari",
+          "Guerrero corsario"
+        ]
       }
     ]
   },

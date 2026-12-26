@@ -47,6 +47,8 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   "corsair-voidscarred": {
     "corsair-felarch": [[3, 2, 4], [1, 4]],
     "corsair-gunner": cross(any(1, 2), [[3, 4]]),
+    "corsair-heavy-gunner": cross([[1, 2], [4]], [[3, 5]]),
+    "corsair-warrior": [[1, 3], [2, 4]],
   },
   "death-korps": {
     "death-korps-watchmaster": [[2, 6], ...cross([[1], [3, 4], [5]], any(7, 8))],
@@ -233,6 +235,7 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
   blooded: [...onceEach("bl-gunner", 1, 2, 4), { max: 1, picks: { "bl-gunner": [5], "bl-chieftain": [5] } }],
   "brood-brothers": onceEach("bb-gunner", 1, 2, 4, 5),
   "canoptek-circle": onceEach("canoptek-tomb-crawler", 1),
+  "corsair-voidscarred": [{ max: 1, picks: { "corsair-gunner": [1], "corsair-heavy-gunner": [4] } }],
   "death-korps": onceEach("death-korps-gunner", 1, 2, 4, 5),
   "elucidian-starstriders": [
     { max: 3, picks: { voidsman: [1] } },

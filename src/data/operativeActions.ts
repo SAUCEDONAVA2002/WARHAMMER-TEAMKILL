@@ -72,6 +72,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   },
   "corsair-voidscarred": {
     "corsair-soul-weaver": [act("Canal de almas"), act("Curación de almas")],
+    "corsair-starstorm-duellist": [act("Ráfaga de pistolas")],
     "corsair-way-seeker": [act("Pliegue disforme"), act("Escudo protector")],
   },
   "death-korps": { "death-korps-medic": [act("Botiquín")] },

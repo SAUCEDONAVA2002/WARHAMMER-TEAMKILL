@@ -87,7 +87,7 @@ const RULES: Record<string, RosterRule> = {
     max: { "chaos-cult-blessed-blade": 2, "chaos-cult-devotee": 9 },
     inPlayOnly: ["chaos-cult-mutant", "chaos-cult-torment"],
   },
-  "corsair-voidscarred": { leaders: ["corsair-felarch"] },
+  "corsair-voidscarred": { leaders: ["corsair-felarch"], repeatable: ["corsair-warrior"] },
   "death-korps": { leaders: ["death-korps-watchmaster"], repeatable: ["death-korps-trooper"], max: { "death-korps-gunner": 4 } },
   deathwatch: {
     leaders: ["sargento-vigia"],

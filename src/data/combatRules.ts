@@ -36,7 +36,6 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "blades-of-khaine", role: "attack", text: "Puedes usar una Técnica de Aspecto por activación, cada una una vez por ronda." },
   { factionId: "blades-of-khaine", onlyFor: ["bok-dire-avenger-exarch", "bok-banshee-exarch", "bok-scorpion-exarch"], role: "attack", text: TWO_ACTIONS },
 
-  { factionId: "blooded", role: "any", text: "Con una ficha de Ensangrentado, sus armas ganan Preciso 1." },
   { factionId: "blooded", onlyFor: ["bl-trench-sweeper"], role: "defend", kind: "shoot", text: "Puede repetir los dados de defensa que quiera." },
 
   { factionId: "brood-brothers", onlyFor: ["bb-primus"], role: "attack", text: TWO_ACTIONS },
@@ -53,7 +52,6 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "corsair-voidscarred", role: "attack", kind: "shoot", text: "Con rifle shuriken o rifle largo, si no ha cargado, retrocedido ni reposicionado, gana Preciso 1." },
   { factionId: "corsair-voidscarred", onlyFor: ["corsair-kurnite-hunter"], role: "defend", kind: "fight", text: "La primera vez que replica en la ronda, si está preparado, resuelve su dado primero." },
 
-  { factionId: "death-korps", role: "any", text: "Si recibió una orden, aplícala: Incesante al disparar o combatir, o repetir defensa en cobertura." },
   { factionId: "death-korps", onlyFor: ["death-korps-bruiser"], role: "any", kind: "fight", text: IGNORE_FIGHT },
   { factionId: "death-korps", needs: "death-korps-medic", othersOnly: true, role: "defend", text: medic("1 herida") },
 
@@ -65,7 +63,6 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "elucidian-starstriders", needs: "lectro-maester", role: "defend", kind: "shoot", text: 'A 4" o menos del Lectro-Maester puede repetir un dado de defensa.' },
   { factionId: "elucidian-starstriders", needs: "rejuvenat-adept", othersOnly: true, role: "defend", text: medic("3 heridas") },
 
-  { factionId: "exaction-squad", role: "any", text: "Contra tu marcado, sus armas ganan Castigador." },
   { factionId: "exaction-squad", needs: "chirurgant", othersOnly: true, role: "defend", text: medic("1 herida") },
 
 
@@ -74,12 +71,10 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "fellgor-ravagers", onlyFor: ["gorehorn"], role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "fellgor-ravagers", needs: "deathknell", role: "defend", text: 'A 3" o menos del Campanero sin Frenesí, puede hacer que un crítico recibido haga daño Normal.' },
-  { factionId: "fellgor-ravagers", role: "defend", text: "Si recibe un crítico, o dos o más dados de daño Normal al dispararle, revisa si gana Frenesí." },
 
 
   { factionId: "goremongers", onlyFor: ["goremonger-blood-herald"], role: "any", kind: "fight", text: IGNORE_ONCE },
 
-  { factionId: "hand-of-the-archon", role: "any", text: "Puedes gastar 1 ficha de Dolor para repetir todos los dados de un mismo resultado." },
   { factionId: "hand-of-the-archon", role: "attack", kind: "shoot", text: "Con rifle de esquirlas, si no ha cargado, retrocedido ni reposicionado, gana Preciso 1." },
   { factionId: "hand-of-the-archon", onlyFor: ["hota-crimson-duellist"], role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "hand-of-the-archon", onlyFor: ["hota-skysplinter-assassin"], role: "attack", kind: "shoot", text: "Si no marca, puede disparar 2 veces, y una de ellas (solo una) debe ser con el alanavaja." },
@@ -111,7 +106,6 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "nobz-mob", onlyFor: NOBS, role: "any", text: "Al tirar o recibir daño puede pasar de Oculto a En guardia. Solo En guardia gasta su Cabreo." },
 
   { factionId: "legionaries", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter o bólter.` },
-  { factionId: "legionaries", role: "attack", text: "Marca. Khorne: Severo en combate. Tzeentch: Severo a distancia. Indiviso: Incesante a 6\" o menos." },
   { factionId: "legionaries", onlyFor: ["legionaries-shrivetalon"], role: "defend", kind: "fight", text: "Cuando replica, resuelve su dado primero." },
 
 
@@ -121,7 +115,6 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "novitiates", onlyFor: ["novitiates-penitent"], role: "attack", kind: "fight", text: "Tras combatir, si sigue en pie, puede hacer otro combate gratis (2 seguidos como máximo)." },
   { factionId: "novitiates", needs: "novitiates-hospitaller", othersOnly: true, role: "defend", text: medic("1 herida") },
 
-  { factionId: "pathfinders", role: "attack", kind: "shoot", text: "Fichas de marcador del objetivo: 1 Saturación y Equilibrado, 2 mejora el acierto, 3 no oscurecido, 4 Buscar ligera, 5 Buscar." },
 
   { factionId: "phobos-strike-team", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con arma bólter.` },
   { factionId: "phobos-strike-team", needs: "infiltrator-helix-adept", othersOnly: true, role: "defend", text: medic("1D3 heridas") },

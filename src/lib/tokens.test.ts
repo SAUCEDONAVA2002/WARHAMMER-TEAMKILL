@@ -82,7 +82,8 @@ describe("poner y quitar fichas", () => {
     const ids = (index: number, op: OperativeState) => tokensFor(players[index], op).map(({ id }) => id);
     assert.deepEqual(ids(0, victim), ["stunned", "pm-poison"]);
     assert.deepEqual(ids(0, operative("own", "pm")), ["stunned", "boosted"]);
-    assert.deepEqual(ids(1, victim), ["stunned", "boosted"]);
+    assert.deepEqual(ids(1, victim), ["stunned", "boosted", "dk-take-aim", "dk-fix-bayonets", "dk-dig-in", "dk-move"]);
+    assert.deepEqual(ids(1, operative("rival", "pm")), ["stunned"]);
   });
 });
 
@@ -134,6 +135,32 @@ describe("otras duraciones", () => {
   });
 });
 
+describe("Frenesí", () => {
+  const herd = [{ id: "fr", factionId: "fellgor-ravagers" }];
+  const beast = operative("beast", "fr", { damage: 10 });
+  const mad = (change: Partial<OperativeState>, round = 1) =>
+    withTokens([{ ...tokenEntry({ def: def("fr-frenzy"), ownerId: "fr", actorId: "fr", carrier: beast, by: 1, ready: true }), round: 1, createdAt: "1" }], {
+      players: herd,
+      operatives: [{ ...beast, ...change }],
+      room: { round, activeOperativeId: null },
+    })[0];
+
+  test("sin heridas sigue en pie hasta que acaba su activación", () => {
+    assert.deepEqual([mad({}).damage, mad({ activated: true }).damage, mad({}, 2).damage], [9, 10, 10]);
+  });
+});
+
+test("Sistemas bloqueados se quita al empezar la activación de quien la lleva", () => {
+  const jammed = (change: Partial<OperativeState>, ready: boolean, round = 1) =>
+    withTokens([{ ...tokenEntry({ def: def("hs-system-jam"), ownerId: "hs", actorId: "hs", carrier: victim, by: 1, ready }), round: 1, createdAt: "1" }], {
+      players: [{ id: "hs", factionId: "hearthkyn-salvagers" }, players[1]],
+      operatives: [{ ...victim, ...change }],
+      room: { round, activeOperativeId: null },
+    })[0].tokens?.length === 1;
+  const held = [jammed({}, true), jammed({ activated: true }, true), jammed({ activated: true }, false), jammed({}, false, 2), jammed({ activated: true }, false, 2)];
+  assert.deepEqual(held, [true, false, true, true, false]);
+});
+
 describe("lo que cambia en la ficha", () => {
   const template = FACTION_MAP["death-korps"].operatives[0];
   const stats = (change: Partial<OperativeState>) => getEffectiveStats(template, operative("x", "dk", { baseApl: 2, ...change }));
@@ -144,6 +171,19 @@ describe("lo que cambia en la ficha", () => {
     assert.equal(stats({ tokens: stunned.tokens }).apl, 1);
     assert.equal(stats({ tokens: stunned.tokens, baseApl: 3, aplModifier: -1 }).apl, 2);
     assert.equal(stats({ tokens: stunned.tokens, aplModifier: 1 }).apl, 2);
+  });
+
+  test("las que cambian Movimiento, Impacto y Salvación, sin sumarse a estar herido", () => {
+    const own = stats({});
+    const wearing = (id: string, change: Partial<OperativeState> = {}) =>
+      stats({ tokens: [{ id, playerId: "pm", count: 1, round: 1, ready: true }], ...change });
+    assert.equal(wearing("lg-slaanesh").mov, own.mov + 1);
+    assert.equal(wearing("pf-photon").mov, own.mov - 2);
+    assert.equal(wearing("vd-cruelty").mov, own.mov - 2);
+    assert.equal(wearing("vd-cruelty", { damage: 9 }).mov, stats({ damage: 9 }).mov);
+    assert.equal(wearing("hota-hypex", { damage: 9 }).mov, own.mov);
+    assert.equal(wearing("lg-warded").save, 2);
+    assert.equal(wearing("wc-mindburn").mov, own.mov);
   });
 });
 

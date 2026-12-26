@@ -40,7 +40,7 @@ export const isUndying = ({ tokens = [] }: Pick<OperativeState, "tokens">): bool
 /** Lo que cambian en la ficha todas las que lleva. */
 export function tokenStats(
   op: Pick<OperativeState, "tokens">,
-): Required<Pick<TokenStats, "apl" | "mov">> & Pick<TokenStats, "save"> & { worsened: boolean; slowed: boolean } {
+): Required<Pick<TokenStats, "apl" | "mov">> & Pick<TokenStats, "save"> & { worsened: boolean; slowed: boolean; sureFooted: boolean } {
   const all = (op.tokens ?? []).flatMap(({ id }) => TOKEN_BY_ID.get(id)?.stats ?? []);
   return {
     apl: all.reduce((sum, { apl = 0 }) => sum + apl, 0),
@@ -48,6 +48,7 @@ export function tokenStats(
     save: all.find(({ save }) => save !== undefined)?.save,
     worsened: all.some((stats) => stats.worsened),
     slowed: all.some((stats) => stats.slowed),
+    sureFooted: all.some((stats) => stats.sureFooted),
   };
 }
 
@@ -67,13 +68,15 @@ function hasEnded(def: TokenDef, token: OperativeToken, carrier: OperativeState,
       return age > 0;
     case "carrier":
       return token.ready ? age > 0 || carrier.activated : age > 1 || (age === 1 && carrier.activated);
+    case "start":
+      return age > 1 || ((token.ready || age === 1) && hasStarted(carrier, room));
     case "restart":
       return age > 1 || (age === 1 && hasStarted(carrier, room));
     case "source": {
       const sources = operatives.filter(
         (op) => op.playerId === token.playerId && !isDown(op) && (!def.source || def.source.includes(op.templateId)),
       );
-      return sources.length === 0 || age > 1 || (age === 1 && sources.some((op) => hasStarted(op, room)));
+      return sources.length === 0 || age > 1 || (age === 1 && sources.every((op) => hasStarted(op, room)));
     }
   }
 }
@@ -175,7 +178,11 @@ export const tokenHurtEntry = (carrier: Pick<OperativeState, "id" | "playerId" |
 export const isReadyCarrier = (op: Pick<OperativeState, "id" | "activated">, room: Pick<RoomRecord, "activeOperativeId">): boolean =>
   !hasStarted(op, room);
 
-export type HurtExit = "roll" | "apl";
+/** Si la activación que la acaba es la primera que termine desde ahora. Al Frenesí lo acaba también la que está haciendo. */
+export const isReadyFor = (def: TokenDef, op: Pick<OperativeState, "id" | "activated">, room: Pick<RoomRecord, "activeOperativeId">): boolean =>
+  def.undying ? !op.activated : isReadyCarrier(op, room);
+
+export type HurtExit = "stay" | "roll" | "apl";
 
 /** Con esto o más en 1D6 se apaga. */
 export const EXIT_ROLL = 3;

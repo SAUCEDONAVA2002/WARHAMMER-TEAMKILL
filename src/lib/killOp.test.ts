@@ -149,6 +149,14 @@ describe("reglas de facción al caer un agente", () => {
     assert.equal(fallRulesFor(vhane, { op: rider, side: "enemy" }, squad("a", 1, 1, "elucia-vhane")).length, 0);
   });
 
+  test("quien sigue en juego por Frenesí ya cuenta como baja para el rival", () => {
+    const [beast] = squad("b", 1, 0, "gorehorn");
+    assert.ok(beast);
+    const mad = { ...beast, tokens: [{ id: "fr-frenzy", playerId: "b", count: 1, round: 1, ready: true }] };
+    const down = (op: typeof beast) => killTallies([player("a", 1), player("b", 2)], [op], { sideOf: ({ id }) => id, finished: false }).a.down;
+    assert.deepEqual([down(beast), down(mad)], [0, 1]);
+  });
+
   test("la del Desafío solo sale si quien cae llevaba tu ficha", () => {
     const wing = player("a", 1, { factionId: "murderwing" });
     const [fallen] = squad("b", 1, 1, "clanblade");

@@ -15,6 +15,12 @@ export const attacks =
     me.weapon.atk = Math.max(me.weapon.atk, Math.min(max, me.weapon.atk + by));
   };
 
+export const betterHit =
+  (best: number): Apply =>
+  ({ me }) => {
+    me.weapon.hit = Math.min(me.weapon.hit, Math.max(best, me.weapon.hit - 1));
+  };
+
 export const damage =
   (by: number): Apply =>
   ({ me }) => {

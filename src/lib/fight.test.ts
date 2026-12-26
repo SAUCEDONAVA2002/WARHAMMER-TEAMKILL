@@ -72,6 +72,15 @@ describe("turnos", () => {
     assert.equal(applyChoice(fight, strike("d0")), null);
   });
 
+  test("quien no cae por heridas aguanta un golpe normal y cae con el segundo o con un crítico", () => {
+    const mad = (values: number[]) => openFight(pool("a", values), pool("d", [5, 5], { woundsRemaining: 1, undying: true }));
+    const once = play(mad([5, 5, 5]), strike("a0"));
+    assert.equal(nextActor(once), "defender");
+    assert.equal(nextActor(play(once, strike("d0"), strike("a1"))), null);
+    assert.equal(nextActor(play(mad([6, 5]), strike("a0"))), null);
+    assert.equal(suggestChoice(mad([5, 5]))?.action, "strike");
+  });
+
   test("no se usa un dado gastado, fallado o del rival", () => {
     const fight = play(openFight(pool("a", [5, 1, 5]), pool("d", [5, 5])), strike("a0"), strike("d0"));
     for (const id of ["a0", "a1", "d1", "no-existe"]) assert.equal(applyChoice(fight, strike(id)), null);

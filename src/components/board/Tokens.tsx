@@ -68,7 +68,7 @@ function Stepper({ op, def, ownerId, board }: { op: OperativeState; def: TokenDe
         </IconButton>
       ) : null}
       {canAdd ? (
-        <IconButton label={`Poner ${def.name}`} disabled={board.busy || !isStanding(op)} onClick={() => board.changeToken(op, def, ownerId, 1)}>
+        <IconButton label={`Poner ${def.name}`} disabled={board.busy || (!isStanding(op) && !def.undying)} onClick={() => board.changeToken(op, def, ownerId, 1)}>
           <Plus aria-hidden="true" className="h-5 w-5" strokeWidth={3} />
         </IconButton>
       ) : null}
@@ -123,6 +123,7 @@ export function TokenSheet({ op, board, onClose }: { op: OperativeState | null; 
 }
 
 const EXIT_LABELS: Record<HurtExit, string> = {
+  stay: "y dejarla puesta",
   roll: `y 1D6 para apagarla (${EXIT_ROLL}+)`,
   apl: "y apagarla con 1 LPA menos",
 };
@@ -150,7 +151,7 @@ export function ActivationHurt({ op, board }: { op: OperativeState; board: Board
 
 export function TokenPanel({ op, board, onEdit }: { op: OperativeState; board: BoardState; onEdit: () => void }) {
   const held = op.tokens ?? [];
-  const canPlace = board.canEdit && board.tokensFor(op).length > 0 && isStanding(op);
+  const canPlace = board.canEdit && board.tokensFor(op).some((def) => def.undying || isStanding(op));
   if (!canPlace && held.length === 0) return null;
   return (
     <section aria-label="Fichas" className="flex flex-col gap-1.5">

@@ -352,7 +352,7 @@ export function meleeFight(
   wounds: Record<CombatSide, Pick<SideContext, "woundsRemaining">>,
 ): Fight {
   const { reply, effects } = combatSetup(combat);
-  const defences = ({ duels, steady, opening }: SideEffects = {}) => ({ duels, steady, opening });
+  const defences = ({ duels, steady, opening, undying }: SideEffects = {}) => ({ duels, steady, opening, undying });
   const attacker = {
     dice: combat.attackDice,
     rules: rulesOf(combat, "attacker"),
@@ -484,8 +484,10 @@ export interface TypedDamage {
 
 /** Daño escrito a mano tras tirar dados de verdad, sin pasar de las heridas de cada uno. */
 export function settlePhysical(combat: StagedCombat, typed: TypedDamage, context: CombatContext): CombatPatch {
-  const dealt = Math.min(amount(typed.dealt), context.defender.woundsRemaining);
-  const taken = Math.min(amount(typed.taken), context.attacker.woundsRemaining);
+  const upTo = (side: CombatSide, damage: number) =>
+    combatSetup(combat).effects?.[side]?.undying ? damage : Math.min(damage, context[side].woundsRemaining);
+  const dealt = upTo("defender", amount(typed.dealt));
+  const taken = upTo("attacker", amount(typed.taken));
   if (combat.mode === "fight") {
     return {
       ...combat,

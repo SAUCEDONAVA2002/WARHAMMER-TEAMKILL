@@ -4,7 +4,9 @@ import { FACTION_MAP } from "../../../data/factions";
 import { resolveEffects } from "../../../lib/autoEffects";
 import type { SideScene } from "../../../lib/effectDraft";
 import type { OperativeState, WeaponProfile } from "../../../types/game";
+import { settleFight, startCombat } from "../../../lib/combatStages";
 import { buildFight, buildShooting, type Fighter } from "./buildCombat";
+import { weaponChoices } from "./useCombatFlow";
 
 function fighter(factionId: string, templateId: string, change: Partial<OperativeState> = {}): Fighter {
   const template = FACTION_MAP[factionId].operatives.find((item) => item.id === templateId);
@@ -64,4 +66,19 @@ test("en cuerpo a cuerpo cambian los dos lados", () => {
   const fight = buildFight({ attacker, defender, weapon, defenderWeapon, physical: false, resolved });
   assert.equal(fight.saveThreshold, defenderWeapon.hit + 1);
   assert.equal(fight.reply?.dmgNormal, defenderWeapon.dmgNormal + 1);
+});
+
+test("con un arma a distancia no se combate y quien no lleva otra no replica", () => {
+  const sentry = fighter("tempestus-aquilons", "tempestus-aquilons-servo-sentry");
+  assert.deepEqual([...new Set(weaponChoices(sentry.template.weapons).map(({ mode }) => mode))], ["shoot"]);
+
+  const attacker = fighter("blades-of-khaine", "bok-banshee-warrior");
+  const input = buildFight({ attacker, defender: sentry, weapon: weaponOf(attacker, "melee"), defenderWeapon: null, physical: false });
+  assert.equal(input.reply, undefined);
+
+  const nobody = { commandPoints: 0, teamAttackReroll: null, teamDefenseReroll: null, woundsRemaining: 10 };
+  const context = { attacker: nobody, defender: nobody };
+  const combat = startCombat({ ...input, weaponRules: [] }, "sin-replica", context);
+  assert.deepEqual(combat.defenseDice, []);
+  assert.ok(combat.meleePairs ?? settleFight(combat, context)?.meleePairs);
 });

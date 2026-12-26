@@ -141,6 +141,8 @@ export interface DiceDieResult {
   rev?: number;
   /** Solo en el primer dado de cada lado: los poderes que su dueño ya usó en esta tirada. */
   powers?: string[];
+  /** Al disparar: qué defensas frenaron el daño de este dado. */
+  wards?: WardHit[];
   /** Solo en el primer dado de ataque: lo que la tirada necesita y no tiene columna propia. */
   setup?: CombatSetup;
 }
@@ -167,6 +169,8 @@ export type PowerAction =
   | { kind: "sharpen" }
   /** Al recibir un disparo, un dado de daño normal no hace nada. */
   | { kind: "ignore" }
+  /** Esa defensa resta sin tirar, y deja como poco ese daño. */
+  | { kind: "harden"; ward: string; floor: number }
   | { kind: "noBlocks" };
 
 export interface StagePower {
@@ -198,6 +202,34 @@ export interface CombatSpread {
   doneIds: string[];
 }
 
+/** Defensa que rebaja el daño de un dado al golpear a quien la lleva. */
+export interface DamageWard {
+  name: string;
+  /** Daño del dado desde el que cuenta. */
+  from: number;
+  /** También frena críticos. */
+  crits?: true;
+  /** "normal": el crítico hace el daño Normal del arma. */
+  by: number | "half" | "all" | "normal";
+  /** Tira 1D6 y funciona desde este resultado. */
+  roll?: number;
+  /** Frena un solo dado por secuencia. */
+  once?: true;
+  /** Daño que deja como poco. */
+  floor?: number;
+}
+
+/** Lo que hizo una defensa con un dado. */
+export interface WardHit {
+  name: string;
+  /** Daño que quitó; 0 si tiró y no salió. */
+  by: number;
+  roll?: number;
+}
+
+/** Qué gana la salvación por cobertura: una más o una crítica, a elección del defensor; una más; las dos cosas; o todas críticas. */
+export type CoverBonus = "choice" | "extra" | "both" | "crits";
+
 /** Reglas de un lado que la app ya aplicó o que tiene que aplicar durante la tirada. */
 export interface SideEffects {
   /** Lo aplicado, con palabras: lo ve toda la sala. */
@@ -206,6 +238,24 @@ export interface SideEffects {
   powers?: StagePower[];
   /** El rival le impide repetir dados. */
   noRerolls?: boolean;
+  wards?: DamageWard[];
+  /** Sus dados de defensa son críticos desde este resultado. */
+  critSave?: number;
+  cover?: CoverBonus;
+  /** Dado de defensa que retiene sin tirar aunque no tenga cobertura. */
+  kept?: "normal" | "crit";
+  /** Quien le dispara descarta un éxito, sin estar oscurecido. */
+  blurred?: boolean;
+  /** No descarta un éxito al disparar a un oscurecido. */
+  keepsObscured?: boolean;
+  /** Sus éxitos normales pueden bloquear críticos. */
+  duels?: boolean;
+  /** No le afecta Choque. */
+  steady?: boolean;
+  /** Daño que hace al empezar el combate, antes de resolver dados. */
+  opening?: number;
+  /** Daño que suma su primer golpe. */
+  firstStrike?: number;
 }
 
 export interface CombatSetup {
@@ -251,10 +301,11 @@ export interface CombatRollState {
   } | null;
   meleePairs?: Array<{
     actor: "attacker" | "defender";
-    action: "strike" | "block" | "devastate";
+    action: "strike" | "block" | "devastate" | "opening";
     dieId: string;
     targetDieId?: string;
     damageDealt: number;
+    wards?: WardHit[];
   }>;
   resolvedDamage: number;
   hasCriticalBanner: "attack" | "defense" | null;

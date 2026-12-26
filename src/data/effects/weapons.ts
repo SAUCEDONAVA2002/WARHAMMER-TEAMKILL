@@ -1,8 +1,10 @@
 import { addRules, dropRules, hasRule, standing, type EffectContext, type SideDraft } from "../../lib/effectDraft";
 import { parseWeaponRules } from "../../lib/kt24Rules";
-import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, worsenFoe } from "./apply";
+import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, worsenFoe } from "./apply";
 import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, SHOOTS, SHOT_AT, team } from "./build";
 import { CHARGED, CONTESTS, FAR, INSPIRED, MATRIX, MOVED, NEAR, POISONED, SERMON, SHADOW, SPEED, STILL, STORM, TANK, TUNNEL } from "./facts";
+
+const CLOAK = "si guarda cobertura, retiene una salvación más o convierte una en crítica, a elección del defensor.";
 
 const isHurt = ({ op }: SideDraft): boolean => op.damage > 0;
 const piercing = ({ foe }: EffectContext): boolean => {
@@ -284,7 +286,7 @@ export const WEAPON_EFFECTS = [
       text: BLADEWORK,
       apply: both(attacks(1, 4), balancedOrCeaseless),
     },
-    { id: "hy-riflekyn-cloak", name: "Capa de camuflaje", onlyFor: ["yaegir-riflekyn"], when: SHOT_AT, text: "se ignora Saturación.", apply: ignoreSaturate },
+    { id: "hy-riflekyn-cloak", name: "Capa de camuflaje", onlyFor: ["yaegir-riflekyn"], when: SHOT_AT, text: `se ignora Saturación; ${CLOAK}`, apply: both(ignoreSaturate, hold({ cover: "choice" })) },
     {
       gear: "hy-stabilised-bolt-shells",
       when: SHOOTS,
@@ -498,7 +500,7 @@ export const WEAPON_EFFECTS = [
       apply: ignoreWound,
     },
     { gear: "sc-targeting-oculars", when: SHOOTS, limit: { ...ONCE, times: 2 }, text: "Letal 5+ y Saturación.", apply: gain("Letal 5+", "Saturación") },
-    { id: "sc-sniper-cloak", name: "Capa de camuflaje", onlyFor: ["sniper"], when: SHOT_AT, text: "se ignora Saturación.", apply: ignoreSaturate },
+    { id: "sc-sniper-cloak", name: "Capa de camuflaje", onlyFor: ["sniper"], when: SHOT_AT, text: `se ignora Saturación; ${CLOAK}`, apply: both(ignoreSaturate, hold({ cover: "choice" })) },
   ]),
   ...team("spectre-squad", [
     {
@@ -646,14 +648,14 @@ export const WEAPON_EFFECTS = [
   ]),
   // Reglas de ficha ya cotejadas de equipos cuyos ardides todavía no lo están.
   ...team("kasrkin", [
-    { id: "ks-sniper-cloak", name: "Capa de camuflaje", onlyFor: ["francotirador-kasrkin"], when: SHOT_AT, text: "se ignora Saturación.", apply: ignoreSaturate },
+    { id: "ks-sniper-cloak", name: "Capa de camuflaje", onlyFor: ["francotirador-kasrkin"], when: SHOT_AT, text: `se ignora Saturación; ${CLOAK}`, apply: both(ignoreSaturate, hold({ cover: "choice" })) },
   ]),
   ...team("elucidian-starstriders", [
     { id: "es-piercing", name: "Difícil de perforar", onlyFor: ["elucia-vhane", "death-cult-executioner"], when: SHOT_AT, onlyIf: piercing, text: "se ignora Penetración.", apply: ignorePiercing },
     { id: "es-vhane", name: "Elucia Vhane", onlyFor: ["elucia-vhane"], when: ACTS, onlyIf: ({ foe }) => isHurt(foe), text: "Equilibrado contra un enemigo ya herido, o Incesante si el arma ya lo tenía.", last: true, apply: balancedOrCeaseless },
   ]),
   ...team("corsair-voidscarred", [
-    { id: "cv-fate-dealer", name: "Traficante del Destino", onlyFor: ["corsair-fate-dealer"], when: SHOT_AT, text: "se ignora Saturación.", apply: ignoreSaturate },
+    { id: "cv-fate-dealer", name: "Traficante del Destino", onlyFor: ["corsair-fate-dealer"], when: SHOT_AT, text: `se ignora Saturación; ${CLOAK}`, apply: both(ignoreSaturate, hold({ cover: "choice" })) },
   ]),
   ...team("gellerpox-infected", [
     { id: "gp-glitchling", name: "Glitchling", onlyFor: ["gellerpox-glitchling"], when: SHOT_AT, onlyIf: piercing, text: "se ignora Penetración.", apply: ignorePiercing },

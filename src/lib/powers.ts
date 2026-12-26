@@ -1,6 +1,7 @@
-import type { CombatRollState, CombatSetup, DiceDieResult, StagePower } from "../types/game";
+import type { CombatRollState, CombatSetup, DamageWard, DiceDieResult, StagePower } from "../types/game";
 import type { CombatSide } from "./fight";
 import { parseWeaponRules, resolveShot } from "./kt24Rules";
+import { softenBlow, spentWards, sureDamage, wardRoll, type Blow } from "./wards";
 
 /** Reglas que se usan después de tirar. Lo ya usado va en el primer dado de cada lado, y de ahí sale lo que cambia. */
 
@@ -10,7 +11,7 @@ export const combatSetup = (combat: Pick<CombatRollState, "attackDice">): Combat
 
 export type PoweredCombat = Pick<
   CombatRollState,
-  "mode" | "attackDice" | "defenseDice" | "weaponRules" | "hitThreshold" | "saveThreshold" | "dmgNormal" | "dmgCrit" | "obscured"
+  "mode" | "seed" | "attackDice" | "defenseDice" | "weaponRules" | "hitThreshold" | "saveThreshold" | "dmgNormal" | "dmgCrit" | "obscured"
 >;
 
 type Rolled = Pick<PoweredCombat, "attackDice" | "defenseDice">;
@@ -33,7 +34,19 @@ export function hitOn(combat: Pick<PoweredCombat, "attackDice" | "defenseDice" |
 }
 
 export const firstStrikeBonus = (combat: Rolled, side: CombatSide): number =>
-  usedPowers(combat, side).reduce((sum, { action }) => sum + (action.kind === "gain" ? (action.firstStrike ?? 0) : 0), 0);
+  usedPowers(combat, side).reduce(
+    (sum, { action }) => sum + (action.kind === "gain" ? (action.firstStrike ?? 0) : 0),
+    combatSetup(combat).effects?.[side]?.firstStrike ?? 0,
+  );
+
+/** Las defensas contra el daño de un lado, con lo que endureció después de tirar. */
+export function wardsOf(combat: Rolled, side: CombatSide): DamageWard[] {
+  const hardened = usedPowers(combat, side).flatMap(({ action }) => (action.kind === "harden" ? [action] : []));
+  return (combatSetup(combat).effects?.[side]?.wards ?? []).map((ward) => {
+    const hard = hardened.find((action) => action.ward === ward.name);
+    return hard ? { ...ward, roll: undefined, floor: hard.floor } : ward;
+  });
+}
 
 export const blocksForbidden = (combat: Rolled): boolean =>
   (["attacker", "defender"] as const).some((side) => usedPowers(combat, side).some(({ action }) => action.kind === "noBlocks"));
@@ -54,16 +67,32 @@ export function canRaise(combat: PoweredCombat, side: CombatSide, power: StagePo
     (action.value === undefined || die.value === action.value);
 }
 
-/** El daño del disparo. Con `ignoring`, un dado de daño normal no hace nada y las defensas se reparten entre los demás. */
+/**
+ * El daño del disparo. Con `ignoring`, un dado de daño normal no hace nada y las defensas se reparten entre los
+ * demás. Los éxitos que pasan hacen daño de menor a mayor: así quien dispara gasta primero lo que frena un solo dado.
+ */
 export function resolvePoweredShot(combat: PoweredCombat, ignoring: boolean) {
   const target = ignoring ? combat.attackDice.find((die) => die.isSuccess && !die.isCrit && !die.cancelledBy) : undefined;
-  return resolveShot({
+  const blow = (isCrit: boolean): Blow => ({ damage: isCrit ? combat.dmgCrit : combat.dmgNormal, isCrit, normal: combat.dmgNormal });
+  const wards = wardsOf(combat, "defender");
+  const always = wards.filter(({ once }) => !once);
+  const shot = resolveShot({
     attackDice: combat.attackDice.map((die) => (die === target ? { ...die, cancelledBy: "ignored" } : die)),
     defenseDice: combat.defenseDice,
     parsed: parseWeaponRules(rulesOf(combat, "attacker")),
-    dmgNormal: combat.dmgNormal,
-    dmgCrit: combat.dmgCrit,
+    dmgNormal: sureDamage(blow(false), always),
+    dmgCrit: sureDamage(blow(true), always),
   });
+  let strikeDamage = 0;
+  let spent = new Set<string>();
+  const strikes = shot.attackDice.filter((die) => die.isSuccess && !die.cancelledBy);
+  for (const die of strikes.sort((a, b) => Number(a.isCrit) - Number(b.isCrit))) {
+    const { damage, hits } = softenBlow(blow(die.isCrit), wards, spent, (ward) => wardRoll(combat.seed, die.id, ward));
+    strikeDamage += damage;
+    spent = new Set([...spent, ...spentWards(hits)]);
+    if (hits.length > 0) die.wards = hits;
+  }
+  return { ...shot, strikeDamage, resolvedDamage: shot.devastatingDamage + strikeDamage };
 }
 
 /** Cuántos dados admite; sin tope, null. Cero: no se elige ninguno. */
@@ -108,6 +137,14 @@ export function powerHelps(combat: PoweredCombat, side: CombatSide, power: Stage
     }
     case "ignore":
       return resolvePoweredShot(combat, true).resolvedDamage < resolvePoweredShot(combat, false).resolvedDamage;
+    case "harden": {
+      const ward = wardsOf(combat, side).find(({ name }) => name === action.ward);
+      if (ward?.roll === undefined) return false;
+      if (combat.mode === "fight") return combat[side === "attacker" ? "defenseDice" : "attackDice"].some((die) => die.isSuccess);
+      return resolvePoweredShot(combat, false).attackDice.some(
+        (die) => die.isSuccess && !die.cancelledBy && (die.isCrit ? combat.dmgCrit : combat.dmgNormal) >= ward.from,
+      );
+    }
     case "noBlocks":
       return dice.some((die) => die.isSuccess);
   }

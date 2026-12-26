@@ -20,7 +20,6 @@ export function TeamRules({ board, attacker, defender, mode }: TeamRulesProps) {
       role,
       kind: mode,
       standing: board.opsOf(op.playerId).filter(isStanding).map((mate) => mate.templateId),
-      skill: board.skillOf(op.playerId),
     }),
   }));
   if (groups.every((group) => group.texts.length === 0)) return null;

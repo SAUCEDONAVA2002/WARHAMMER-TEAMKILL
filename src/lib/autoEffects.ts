@@ -199,6 +199,7 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
     if (!on) return;
     if (power) return offer(effect, { ...context, option: picked });
     effect.apply?.({ ...context, option: picked });
+    if (effect.ward) (me.effects.wards ??= []).push({ name: effect.name, ...effect.ward });
     const chosen = options.find(({ id }) => id === picked)?.label;
     (me.effects.lines ??= []).push(chosen ? `${effect.name} (${chosen}): ${effect.text}` : text);
     if (limit && !settled) {

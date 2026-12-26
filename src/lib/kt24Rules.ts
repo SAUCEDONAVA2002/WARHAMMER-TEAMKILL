@@ -405,16 +405,29 @@ export function rollAttackPool(options: {
 
 /**
  * Cierra la tirada de ataque. Oscurecido manda sobre cualquier otra regla: los críticos cuentan como
- * éxitos normales y se descarta uno. El crítico que da Severo no activa Desgarradora ni Castigadora.
+ * éxitos normales y se descarta uno. Sin estarlo, `discards` quita uno al final, normal si lo hay. El crítico que da Severo no activa Desgarradora ni Castigadora.
  */
-export function retainAttack(dice: DiceDieResult[], parsed: ParsedWeaponRules, obscured: boolean): DiceDieResult[] {
-  const kept = dice.map((die) => ({ ...die }));
-  const normal = () => kept.find((die) => die.isSuccess && !die.isCrit && !die.cancelledBy);
-  if (obscured) {
-    const discarded = normal();
+export function retainAttack(
+  dice: DiceDieResult[],
+  parsed: ParsedWeaponRules,
+  obscured: boolean,
+  discards = obscured,
+): DiceDieResult[] {
+  if (!obscured) {
+    const kept = keepAttack(dice, parsed);
+    const discarded = discards && (kept.find((die) => die.isSuccess && !die.isCrit) ?? kept.find((die) => die.isCrit));
     if (discarded) discarded.cancelledBy = "obscured";
     return kept;
   }
+  const kept = dice.map((die) => ({ ...die }));
+  const discarded = discards && kept.find((die) => die.isSuccess && !die.isCrit && !die.cancelledBy);
+  if (discarded) discarded.cancelledBy = "obscured";
+  return kept;
+}
+
+function keepAttack(dice: DiceDieResult[], parsed: ParsedWeaponRules): DiceDieResult[] {
+  const kept = dice.map((die) => ({ ...die }));
+  const normal = () => kept.find((die) => die.isSuccess && !die.isCrit && !die.cancelledBy);
   const upgrade = (rule: RetentionRule) => {
     const die = normal();
     if (die) Object.assign(die, { isCrit: true, retainedBy: rule });
@@ -443,10 +456,35 @@ export function defenseCount(parsed: ParsedWeaponRules, hasCrit: boolean, stormS
 /** Contra Vantage el defensor guarda su cobertura como un crítico, o guarda una más. */
 export type VantageCover = "crit" | "extra";
 
-export function coverDice(save: number, improved?: VantageCover): DiceDieResult[] {
-  const die = { value: save, isSuccess: true, isCrit: false, cancelledBy: null, autoRetained: true };
-  if (improved === "crit") return [{ ...die, id: "def-0", value: 6, isCrit: true }];
-  return (improved === "extra" ? ["def-0", "def-1"] : ["def-0"]).map((id) => ({ ...die, id }));
+/** Lo que guarda la cobertura: uno normal, o la mejora. "both", un crítico y un normal; "crits", dos críticos. */
+export type CoverGuard = VantageCover | "both" | "crits";
+
+const GUARD_CRITS: Record<CoverGuard | "plain", boolean[]> = {
+  plain: [false],
+  crit: [true],
+  extra: [false, false],
+  both: [true, false],
+  crits: [true, true],
+};
+
+/** Los dados de defensa que no se tiran: los de cobertura y el que da otra regla, sin pasar de los que hay. */
+export function keptDefense(
+  options: { save: number; inCover: boolean; saturate: boolean; improved?: CoverGuard; kept?: "normal" | "crit" },
+  count: number,
+): DiceDieResult[] {
+  const { save, inCover, saturate, improved, kept } = options;
+  const crits = [...(inCover && !saturate ? GUARD_CRITS[improved ?? "plain"] : []), ...(kept ? [kept === "crit"] : [])];
+  return crits
+    .sort((a, b) => Number(b) - Number(a))
+    .slice(0, count)
+    .map((isCrit, i) => ({
+      id: `def-${i}`,
+      value: isCrit ? 6 : save,
+      isSuccess: true,
+      isCrit,
+      cancelledBy: null,
+      autoRetained: true,
+    }));
 }
 
 export function rollDefensePool(options: {
@@ -456,15 +494,17 @@ export function rollDefensePool(options: {
   save: number;
   inCover: boolean;
   stormShield: boolean;
-  improved?: VantageCover;
+  improved?: CoverGuard;
+  kept?: "normal" | "crit";
+  critSave?: number;
 }): DiceDieResult[] {
-  const { seed, attackDice, parsed, save, inCover, stormShield, improved } = options;
+  const { seed, attackDice, parsed, save, stormShield, critSave = 6 } = options;
   const count = defenseCount(parsed, retainedCrits(attackDice) > 0, stormShield);
-  const cover = inCover && !parsed.saturate ? coverDice(save, improved).slice(0, count) : [];
+  const cover = keptDefense({ ...options, saturate: parsed.saturate }, count);
   const rolled: DiceDieResult[] = seededRollD6(seed, count - cover.length).map((value, i) => ({
     id: `def-${cover.length + i}`,
     value,
-    ...readDie(value, save, 6),
+    ...readDie(value, save, critSave),
     cancelledBy: null,
   }));
   return [...cover, ...rolled];

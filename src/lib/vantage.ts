@@ -1,5 +1,5 @@
-import type { OperativeState } from "../types/game";
-import { parseWeaponRules } from "./kt24Rules";
+import type { CoverBonus, OperativeState } from "../types/game";
+import { parseWeaponRules, type CoverGuard, type VantageCover } from "./kt24Rules";
 import { validTarget } from "./officialRules";
 
 /**
@@ -53,4 +53,19 @@ export function hasVantageCover(
 ): boolean {
   const { seek, saturate } = parseWeaponRules(rules);
   return !validTarget(order, inCover) && drop > 0 && terrain === "light" && !seek && !saturate;
+}
+
+/** Si el defensor elige entre guardar un crítico o un éxito más. La de Vantage no se suma a la de sus capas. */
+export const choosesCover = (vantage: boolean, bonus: CoverBonus | undefined): boolean =>
+  bonus === "choice" || (vantage && bonus !== "both" && bonus !== "crits");
+
+/** Cómo queda la cobertura con las reglas de quien se defiende y lo que eligió. Sin preguntar, el crítico. */
+export function coverGuard(
+  vantage: boolean,
+  bonus: CoverBonus | undefined,
+  choice: VantageCover = "crit",
+): CoverGuard | undefined {
+  if (bonus === "both") return "both";
+  if (bonus === "crits") return vantage ? "crits" : "crit";
+  return vantage || bonus === "choice" ? choice : bonus;
 }

@@ -15,10 +15,10 @@ test("toda regla apunta a una facción y a agentes que existen", () => {
 test("separa atacante de defensor y disparo de combate", () => {
   const plague = { factionId: "plague-marines", templateId: "fighter", standing: ["fighter"] };
   assert.match(combatRulesFor({ ...plague, role: "attack", kind: "shoot" }).join(), /2 disparos/);
-  assert.match(combatRulesFor({ ...plague, role: "defend", kind: "fight" }).join(), /con 4\+ resta 1/);
-  const kelermorph = { factionId: "wyrmblade", templateId: "wyrmblade-kelermorph", standing: [] };
-  assert.match(combatRulesFor({ ...kelermorph, role: "defend", kind: "shoot" }).join(), /Penetración/);
-  assert.doesNotMatch(combatRulesFor({ ...kelermorph, role: "defend", kind: "fight" }).join(), /Penetración/);
+  assert.doesNotMatch(combatRulesFor({ ...plague, role: "defend", kind: "fight" }).join(), /2 disparos/);
+  const dancer = { factionId: "void-dancer-troupe", templateId: "", standing: [] };
+  assert.match(combatRulesFor({ ...dancer, role: "defend", kind: "shoot" }).join(), /Penetración/);
+  assert.doesNotMatch(combatRulesFor({ ...dancer, role: "defend", kind: "fight" }).join(), /Penetración/);
 });
 
 test("el médico solo se recuerda mientras sigue en pie", () => {

@@ -459,7 +459,7 @@ const DEATHWATCH_PLOYS: FactionPloy[] = [
     kind: "strategy",
     cpCost: 1,
     description:
-      "Cada daño normal de 4 o más hace 1 menos a tus Vigías de la Muerte que estén por completo en territorio enemigo.",
+      "Cada daño normal o crítico de 4 o más hace 1 menos a tus Vigías de la Muerte que estén por completo en territorio enemigo.",
   },
   {
     id: "dw-strat-larga-vigilia",

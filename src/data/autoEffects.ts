@@ -1,11 +1,19 @@
 import type { AutoEffect, EffectOption } from "../lib/effectDraft";
+import { DEFENCE_EFFECTS, OPENING_EFFECTS } from "./effects/defences";
 import { POWER_EFFECTS, REROLL_BANS } from "./effects/powers";
 import { SHEET_EFFECTS } from "./effects/sheets";
 import { WEAPON_EFFECTS } from "./effects/weapons";
 import { FACTION_LOADOUTS } from "./loadouts";
 
 /** Reglas que la app aplica sola en un ataque. Solo están las cotejadas con su ficha oficial. */
-export const AUTO_EFFECTS: readonly AutoEffect[] = [...WEAPON_EFFECTS, ...SHEET_EFFECTS, ...REROLL_BANS, ...POWER_EFFECTS];
+export const AUTO_EFFECTS: readonly AutoEffect[] = [
+  ...OPENING_EFFECTS,
+  ...WEAPON_EFFECTS,
+  ...SHEET_EFFECTS,
+  ...DEFENCE_EFFECTS,
+  ...REROLL_BANS,
+  ...POWER_EFFECTS,
+];
 
 const DOCTRINES: readonly EffectOption[] = [
   { id: "devastator", label: 'Devastadora: disparar a más de 6"' },

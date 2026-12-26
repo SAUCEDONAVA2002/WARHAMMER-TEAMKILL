@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fallRulesFor } from "../../lib/killOp";
+import type { OperativeState } from "../../types/game";
 import { isStanding, splitAgentName } from "./boardUtils";
 import type { BoardState } from "./useBoardState";
 
@@ -18,14 +19,13 @@ const MAX_NOTICES = 3;
 export function useFallNotices(board: BoardState) {
   const { room, operatives, current, canEdit } = board;
   const [notices, setNotices] = useState<FallNotice[]>([]);
-  const standingBefore = useRef<Set<string> | null>(null);
+  const standingBefore = useRef<Map<string, OperativeState> | null>(null);
   const fallenKey = operatives.filter((op) => !isStanding(op)).map((op) => op.id).sort().join();
 
   const dismiss = (id: string) => setNotices((prev) => prev.filter((n) => n.id !== id));
 
   useEffect(() => {
     const before = standingBefore.current;
-    standingBefore.current = new Set(operatives.filter(isStanding).map((op) => op.id));
     if (!before || !current || !canEdit) return;
 
     const enemies = new Set(board.enemiesOf(current.id).map((op) => op.id));
@@ -34,7 +34,7 @@ export function useFallNotices(board: BoardState) {
       if (isStanding(op) || !before.has(op.id)) return [];
       const enemy = enemies.has(op.id);
       if (!enemy && op.playerId !== current.id) return [];
-      const rules = fallRulesFor(current, { op, side: enemy ? "enemy" : "own" }, board.opsOf(current.id));
+      const rules = fallRulesFor(current, { op, side: enemy ? "enemy" : "own", before: before.get(op.id) }, board.opsOf(current.id));
       if (!enemy && rules.length === 0) return [];
       const count = enemy && tally && tally.total > 0 ? `Bajas: ${tally.down} de ${tally.total}.` : "";
       const commandPoints = rules.reduce((sum, r) => sum + (r.commandPoints ?? 0), 0);
@@ -53,6 +53,10 @@ export function useFallNotices(board: BoardState) {
     // Solo reacciona a quién ha caído; el resto se lee en ese instante.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallenKey]);
+
+  useEffect(() => {
+    standingBefore.current = new Map(operatives.filter(isStanding).map((op) => [op.id, op]));
+  }, [operatives]);
 
   useEffect(() => setNotices([]), [room.status, room.round]);
 

@@ -15465,7 +15465,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           {
             "name": "Ventaja táctica",
-            "description": "Una vez por batalla puede repetir una tirada de iniciativa si está en la zona de combate, o usar una estratagema de tiroteo por 0 PM."
+            "description": "Una vez por batalla puede repetir una tirada de iniciativa si está en la zona de combate, o usar un ardid de tiroteo por 0 PM."
           }
         ],
         "keywords": [

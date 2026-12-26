@@ -39,7 +39,7 @@ export function FighterTile({ op, template, selected, index, isActive = false, o
             src={resolvePortrait(op, template)}
             className={`h-[clamp(112px,34vw,150px)] w-full [@media(max-height:500px)]:h-28 ${op.activated ? "saturate-50 brightness-75" : ""}`}
           />
-          <TokenBadges op={op} className="absolute inset-x-1 bottom-1" />
+          <TokenBadges op={op} max={3} className="absolute inset-x-1 bottom-1" />
         </span>
         <span className="flex flex-1 flex-col justify-between gap-1.5 px-2 pb-2 pt-1.5">
           <span>

@@ -9,10 +9,11 @@ import type { BoardState } from "./useBoardState";
 interface Badge {
   key: string;
   label: string;
+  short: string;
   harms: boolean;
 }
 
-const countLabel = ({ name, levels }: TokenDef, count: number): string => {
+const withCount = (name: string, { levels }: TokenDef, count: number): string => {
   if (levels && count > 0) return `${name} ${levels[count - 1]}`;
   return count > 1 ? `${name} ${count}` : name;
 };
@@ -20,35 +21,40 @@ const countLabel = ({ name, levels }: TokenDef, count: number): string => {
 function badgesOf(op: OperativeState): Badge[] {
   if (!isStanding(op)) return [];
   const { aplModifier } = op;
+  const aplText = `LPA ${aplModifier > 0 ? "+" : ""}${aplModifier}`;
   return [
     ...(op.tokens ?? []).flatMap((token) => {
       const def = TOKEN_BY_ID.get(token.id);
-      return def ? [{ key: `${token.id}-${token.playerId}`, label: countLabel(def, token.count), harms: def.on !== "friend" }] : [];
+      return def ? [{ key: `${token.id}-${token.playerId}`, label: withCount(def.name, def, token.count), short: withCount(def.badge ?? def.name, def, token.count), harms: def.on !== "friend" }] : [];
     }),
-    ...(aplModifier !== 0 ? [{ key: "apl", label: `LPA ${aplModifier > 0 ? "+" : ""}${aplModifier}`, harms: aplModifier < 0 }] : []),
+    ...(aplModifier !== 0 ? [{ key: "apl", label: aplText, short: aplText, harms: aplModifier < 0 }] : []),
   ];
 }
 
 /** Lo que lleva encima, para leerlo en voz alta. */
 export const tokensText = (op: OperativeState): string => badgesOf(op).map(({ label }) => label).join(", ");
 
-/** Las fichas sobre el retrato. No se tocan: el retrato abre la ficha del agente, y ahí se cambian. */
-export function TokenBadges({ op, className = "" }: { op: OperativeState; className?: string }) {
-  const badges = badgesOf(op);
+const BADGE = "font-sheet flex max-w-full items-center gap-0.5 border bg-[var(--bg)] px-1 py-1 text-[13px] font-bold leading-none";
+
+/** Las fichas sobre el retrato. No se tocan: el retrato abre la ficha del agente, y ahí se cambian. `max`: las que caben. */
+export function TokenBadges({ op, max = Infinity, className = "" }: { op: OperativeState; max?: number; className?: string }) {
+  const all = badgesOf(op);
+  const badges = all.length > max ? all.slice(0, max - 1) : all;
   if (badges.length === 0) return null;
   return (
     <span aria-hidden="true" className={`pointer-events-none flex flex-wrap content-end gap-1 ${className}`}>
-      {badges.map(({ key, label, harms }) => (
+      {badges.map(({ key, short, harms }) => (
         <span
           key={key}
-          className={`fx-pill-in font-sheet flex max-w-full items-center gap-1 border bg-[var(--bg)] px-1.5 py-1 text-[13px] font-bold leading-none ${
+          className={`fx-pill-in ${BADGE} ${
             harms ? "border-[var(--danger)] text-[var(--danger-text)]" : "border-[var(--accent)] text-[var(--accent-text)]"
           }`}
         >
           <CircleDot className="h-3 w-3 shrink-0" strokeWidth={3} />
-          <span className="truncate">{label}</span>
+          <span className="truncate">{short}</span>
         </span>
       ))}
+      {all.length > badges.length ? <span className={`${BADGE} border-[var(--border)]`}>+{all.length - badges.length}</span> : null}
     </span>
   );
 }
@@ -83,7 +89,7 @@ function TokenRow({ op, def, token, ownerId, board }: { op: OperativeState; def:
     <li className={`flex items-center gap-3 px-3 py-2 ${token ? "bg-[var(--accent-deep)]" : "bg-[var(--surface-2)]"}`}>
       <span className="min-w-0 flex-1">
         <span className="font-sheet block text-lg font-bold leading-tight">
-          {countLabel(def, token?.count ?? 0)}
+          {withCount(def.name, def, token?.count ?? 0)}
           {own || !owner ? null : <span className="ml-2 text-sm text-[var(--dim)]">de {owner.displayName}</span>}
         </span>
         <span className="block text-sm leading-snug text-[var(--dim)]">{def.text}</span>

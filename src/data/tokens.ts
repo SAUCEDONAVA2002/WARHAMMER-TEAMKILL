@@ -55,6 +55,8 @@ export interface TokenDef {
   id: string;
   factionId: string;
   name: string;
+  /** Nombre corto para el retrato, si el completo no cabe o se confunde con otro. */
+  badge?: string;
   /** Qué hace mientras está puesta, en una línea. */
   text: string;
   /** Sobre quién va, visto por el dueño de la ficha. */
@@ -143,6 +145,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "rav-dorsal-sac",
       name: "Saco dorsal",
+      badge: "Saco",
       text: "Su descarga venenosa gana 1 Ataque y Letal 5+ y pierde el Alcance hasta que la dispare. Quítala si usa Excavar.",
       on: "friend",
       carriers: ["venomspitter"],
@@ -150,10 +153,11 @@ export const TOKENS: readonly TokenDef[] = [
     },
   ]),
   ...team("nemesis-claw", [
-    { id: "nc-terrorchem", name: "Terrorquímica", text: D3_ON_ACTIVATION, on: "any", hurt: { by: "D3" }, gain: { rule: /^terrorquímica/i, on: "crit" } },
+    { id: "nc-terrorchem", name: "Terrorquímica", badge: "Terror", text: D3_ON_ACTIVATION, on: "any", hurt: { by: "D3" }, gain: { rule: /^terrorquímica/i, on: "crit" } },
     {
       id: "nc-trophy",
       name: "Trofeo macabro",
+      badge: "Trofeo",
       text: 'Los enemigos visibles a 2" o menos de él tiran 1 Ataque menos.',
       on: "friend",
       single: true,
@@ -168,6 +172,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "vs-fragment",
       name: "Fragmento de neutrones",
+      badge: "Fragmento",
       text: "Al activarse sufre 1D3 de daño por cada una.",
       on: "enemy",
       max: 9,
@@ -188,6 +193,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "mk-balefire",
       name: "Fuego Funesto",
+      badge: "Funesto",
       text: "Sobre un enemigo: 1 más a los dos daños y Saturación al dispararle. Sobre una Mandrágora: quien le dispara hace 1 menos.",
       on: "any",
       single: true,
@@ -197,6 +203,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "mk-oubliex-off",
       name: "Oubliex apagado",
+      badge: "Oubliex",
       text: "Ya ignoró un golpe. Se enciende al prepararse o si incapacita a alguien con la hoja espectral: entonces quítala.",
       on: "friend",
       carriers: ["mandrakes-nightfiend"],
@@ -206,6 +213,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "mk-haunting-focus",
       name: "Foco Obsesivo",
+      badge: "Foco",
       text: "Si va a activarse y tu Fauces del Lamento está preparado, puede activarse antes.",
       on: "enemy",
       single: true,
@@ -251,6 +259,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ci-ultimatum",
       name: "Ultimátum aceptado",
+      badge: "Aceptado",
       text: "El mandoble de tu Mortisanctus tira 1 Ataque más contra él (máximo 5).",
       on: "enemy",
       single: true,
@@ -258,6 +267,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ci-ultimatum-refused",
       name: "Ultimátum rechazado",
+      badge: "Rechazado",
       text: "En combate contra tus Insidiantes tira 1 Ataque menos.",
       on: "enemy",
       single: true,
@@ -265,18 +275,20 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ci-ultimatum-won",
       name: "Ultimátum cumplido",
+      badge: "Cumplido",
       text: "Su mandoble tira 1 Ataque más el resto de la batalla (máximo 5).",
       on: "friend",
       carriers: ["celestian-insidiants-mortisanctus"],
       gain: { on: "kill", victim: "ci-ultimatum" },
     },
-    { id: "ci-ardour", name: "Bendición de Ardor", text: "Suma 1 a su LPA el resto de la batalla.", on: "friend", except: ["celestian-superior"], stats: { apl: 1 } },
-    { id: "ci-wrath", name: "Bendición de Ira", text: "Sus armas ganan Incesante el resto de la batalla.", on: "friend" },
+    { id: "ci-ardour", name: "Bendición de Ardor", badge: "Ardor", text: "Suma 1 a su LPA el resto de la batalla.", on: "friend", except: ["celestian-superior"], stats: { apl: 1 } },
+    { id: "ci-wrath", name: "Bendición de Ira", badge: "Ira", text: "Sus armas ganan Incesante el resto de la batalla.", on: "friend" },
   ]),
   ...team("brood-brothers", [
     {
       id: "bb-crossfire",
       name: "Fuego Cruzado",
+      badge: "Cruzado",
       text: "Al atacarle o replicarle, quita las que quieras: cada una repite un dado de ataque.",
       on: "enemy",
       max: 9,
@@ -290,6 +302,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "sc-auspex",
       name: "Escaneo Auspex",
+      badge: "Auspex",
       text: 'Tus Exploradores no ven oscurecidos a los enemigos a 8" o menos de él.',
       on: "friend",
       carriers: ["tracker"],
@@ -302,6 +315,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "gm-tank",
       name: "Tanque de Sangre",
+      badge: "Tanque",
       text: "Sube cuando incapacita a alguien en su alcance de control o visible a 2\" o menos, y baja al usar una regla de Sanguavitae.",
       on: "friend",
       max: 2,
@@ -329,10 +343,11 @@ export const TOKENS: readonly TokenDef[] = [
     },
   ]),
   ...team("battleclade", [
-    { id: "bc-omniscanner", name: "Omniescáner", text: "Tus armas ganan Incesante contra él.", on: "enemy" },
+    { id: "bc-omniscanner", name: "Omniescáner", badge: "Escaneado", text: "Tus armas ganan Incesante contra él.", on: "enemy" },
     {
       id: "bc-gaze",
       name: "Mirada del Omnissiah",
+      badge: "Mirada",
       text: "Tus armas ganan Buscar ligera al dispararle y no puede estar oscurecido.",
       on: "enemy",
       ends: "round",
@@ -385,7 +400,7 @@ export const TOKENS: readonly TokenDef[] = [
     },
   ]),
   ...team("ratlings", [
-    { id: "rt-designated", name: "Objetivo designado", text: "Los rifles de tus Ratlings ganan Letal 5+ al dispararle.", on: "enemy", single: true, ends: "round" },
+    { id: "rt-designated", name: "Objetivo designado", badge: "Designado", text: "Los rifles de tus Ratlings ganan Letal 5+ al dispararle.", on: "enemy", single: true, ends: "round" },
     { id: "rt-spotted", name: "Avistado", text: SPOTTED, on: "enemy", ends: "round" },
     { id: "rt-optics", name: "Óptica", text: `${UNOBSCURED} Su rifle estático gana Letal 5+.`, on: "friend", carriers: ["ratlings-sneak"], ends: "restart" },
   ]),
@@ -393,6 +408,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "xv-focused-markerlight",
       name: "Marcador concentrado",
+      badge: "Marcador",
       text: "Una vez en este punto de inflexión, uno de los tuyos mejora 1 el Impacto al dispararle.",
       on: "enemy",
       ends: "round",
@@ -400,6 +416,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "xv-photon",
       name: "Granada de fotones",
+      badge: "Fotones",
       text: 'Resta 2" a su Movimiento hasta el final de su próxima activación.',
       on: "enemy",
       ends: "carrier",
@@ -410,6 +427,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ws-senses-severe",
       name: "Sentidos: Severo",
+      badge: "Severo",
       text: "Su carabina gana Severo hasta que empiece su siguiente activación.",
       on: "friend",
       carriers: ["wolf-scouts-ojogelido"],
@@ -418,6 +436,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ws-senses-saturate",
       name: "Sentidos: Saturación",
+      badge: "Saturación",
       text: "Su carabina gana Saturación y no ve oscurecidos hasta que empiece su siguiente activación.",
       on: "friend",
       carriers: ["wolf-scouts-ojogelido"],
@@ -426,6 +445,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ws-call-storm",
       name: "Llamar a la Tormenta",
+      badge: "Tormenta",
       text: 'Está oscurecido mientras siga por completo en tu TORMENTA y a más de 3" de quien actúa.',
       on: "friend",
       single: true,
@@ -435,30 +455,33 @@ export const TOKENS: readonly TokenDef[] = [
   ]),
   // Equipos desclasificados.
   ...team("blooded", [
-    { id: "bl-blooded", name: "Sed de Sangre", text: "Sus armas ganan Preciso 1. Las repartes en la fase de estrategia, una por agente.", on: "friend" },
+    { id: "bl-blooded", name: "Sed de Sangre", badge: "Sangre", text: "Sus armas ganan Preciso 1. Las repartes en la fase de estrategia, una por agente.", on: "friend" },
     {
       id: "bl-gaze",
       name: "Mirada de los Dioses",
+      badge: "Mirada",
       text: "Con Sed de Sangre, un éxito normal de ataque pasa a crítico. Hacen falta cuatro agentes con esa ficha.",
       on: "friend",
       single: true,
       ends: "round",
     },
-    { id: "bl-glory-kill", name: "Muerte gloriosa", text: "Tus armas ganan Incesante contra él, o Implacable si quien ataca tiene Sed de Sangre.", on: "enemy", ends: "round" },
+    { id: "bl-glory-kill", name: "Muerte gloriosa", badge: "Gloriosa", text: "Tus armas ganan Incesante contra él, o Implacable si quien ataca tiene Sed de Sangre.", on: "enemy", ends: "round" },
     {
       id: "bl-whispered",
       name: "Nombre susurrado en sangre",
+      badge: "Nombrado",
       text: "Tu Tirador Certero le dispara como si tuviera Sed de Sangre y la Mirada de los Dioses.",
       on: "enemy",
       single: true,
     },
-    { id: "bl-enraged", name: "Estimulante: Enfurecido", text: "Sus armas de combate ganan Implacable.", on: "friend" },
-    { id: "bl-fortified", name: "Estimulante: Fortificado", text: "Por cada dado que le haga 3 o más tira 1D6: con 5 o más sufre 1 menos.", on: "friend" },
+    { id: "bl-enraged", name: "Estimulante: Enfurecido", badge: "Enfurecido", text: "Sus armas de combate ganan Implacable.", on: "friend" },
+    { id: "bl-fortified", name: "Estimulante: Fortificado", badge: "Fortificado", text: "Por cada dado que le haga 3 o más tira 1D6: con 5 o más sufre 1 menos.", on: "friend" },
   ]),
   ...team("corsair-voidscarred", [
     {
       id: "cv-warding-shield",
       name: "Escudo protector",
+      badge: "Escudo",
       text: "Ignora el primer dado de daño normal que reciba.",
       on: "friend",
       single: true,
@@ -468,13 +491,13 @@ export const TOKENS: readonly TokenDef[] = [
     },
   ]),
   ...team("death-korps", [
-    { id: "dk-take-aim", name: "Orden: Apunten", text: `Sus armas a distancia ganan Incesante, menos el detonador remoto. ${ONE_ORDER}`, on: "friend", ends: "round" },
-    { id: "dk-fix-bayonets", name: "Orden: Calen bayonetas", text: `Sus armas de combate ganan Incesante. ${ONE_ORDER}`, on: "friend", ends: "round" },
-    { id: "dk-dig-in", name: "Orden: Atrincherarse", text: `En cobertura repite los dados de defensa de un mismo resultado. ${ONE_ORDER}`, on: "friend", ends: "round" },
-    { id: "dk-move", name: "Orden: Avancen", text: `Suma 1" a su Movimiento al reposicionarse. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-take-aim", name: "Orden: Apunten", badge: "Apunten", text: `Sus armas a distancia ganan Incesante, menos el detonador remoto. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-fix-bayonets", name: "Orden: Calen bayonetas", badge: "Bayoneta", text: `Sus armas de combate ganan Incesante. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-dig-in", name: "Orden: Atrincherarse", badge: "Trinchera", text: `En cobertura repite los dados de defensa de un mismo resultado. ${ONE_ORDER}`, on: "friend", ends: "round" },
+    { id: "dk-move", name: "Orden: Avancen", badge: "Avancen", text: `Suma 1" a su Movimiento al reposicionarse. ${ONE_ORDER}`, on: "friend", ends: "round" },
   ]),
   ...team("exaction-squad", [
-    { id: "es-marked", name: "Marcado por la justicia", text: "Tus armas ganan Castigador contra él.", on: "enemy", single: true, ends: "round" },
+    { id: "es-marked", name: "Marcado por la justicia", badge: "Marcado", text: "Tus armas ganan Castigador contra él.", on: "enemy", single: true, ends: "round" },
     {
       id: "es-veriscant",
       name: "Veriscant",
@@ -486,8 +509,8 @@ export const TOKENS: readonly TokenDef[] = [
     },
   ]),
   ...team("farstalker-kinband", [
-    { id: "fk-mark", name: "Marca de caza", text: "Tus armas ganan Equilibrado contra él.", on: "enemy", single: true, ends: "round" },
-    { id: "fk-shriek", name: "Chillido de victoria", text: "Sus armas ganan Equilibrado el resto de la batalla.", on: "friend" },
+    { id: "fk-mark", name: "Marca de caza", badge: "Marca", text: "Tus armas ganan Equilibrado contra él.", on: "enemy", single: true, ends: "round" },
+    { id: "fk-shriek", name: "Chillido de victoria", badge: "Chillido", text: "Sus armas ganan Equilibrado el resto de la batalla.", on: "friend" },
     { id: "fk-vengeance", name: "Venganza", text: "Las armas de tus demás agentes ganan Implacable contra él el resto de la batalla.", on: "enemy" },
   ]),
   ...team("fellgor-ravagers", [
@@ -511,10 +534,10 @@ export const TOKENS: readonly TokenDef[] = [
       gain: { on: "pain" },
       loss: { power: "hota-pain" },
     },
-    { id: "hota-dark-animus", name: "Ánimo oscuro", text: "Suma 1 a su LPA hasta que empiece su siguiente activación.", on: "friend", ends: "restart", stats: { apl: 1 } },
+    { id: "hota-dark-animus", name: "Ánimo oscuro", badge: "Ánimo", text: "Suma 1 a su LPA hasta que empiece su siguiente activación.", on: "friend", ends: "restart", stats: { apl: 1 } },
     { id: "hota-poison", name: "Veneno", text: D3_ON_ACTIVATION, on: "any", hurt: { by: "D3" } },
-    { id: "hota-painbringer", name: "Droga: Portadolor", text: "Por cada dado que le haga 3 o más tira 1D6: con 6 sufre 1 menos.", on: "friend" },
-    { id: "hota-hypex", name: "Droga: Hypex", text: "Estar herido no le quita Movimiento.", on: "friend", stats: { sureFooted: true } },
+    { id: "hota-painbringer", name: "Droga: Portadolor", badge: "Portadolor", text: "Por cada dado que le haga 3 o más tira 1D6: con 6 sufre 1 menos.", on: "friend" },
+    { id: "hota-hypex", name: "Droga: Hypex", badge: "Hypex", text: "Estar herido no le quita Movimiento.", on: "friend", stats: { sureFooted: true } },
   ]),
   ...team("hearthkyn-salvagers", [
     {
@@ -528,6 +551,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "hs-system-jam",
       name: "Sistemas bloqueados",
+      badge: "Bloqueado",
       text: "No puede activarse mientras le quede por activar a otro de los suyos sin esta ficha. Se quita al activarse.",
       on: "enemy",
       ends: "start",
@@ -546,6 +570,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "hc-reinforce",
       name: "Metal reforzado",
+      badge: "Reforzado",
       text: "Cada dado de 3 o más de daño le hace 1 menos.",
       on: "friend",
       single: true,
@@ -557,6 +582,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "ks-auspex",
       name: "Escaneo Auspex",
+      badge: "Auspex",
       text: 'Tus Kasrkin no ven oscurecidos a los enemigos a 8" o menos de él.',
       on: "friend",
       carriers: ["explorador-kasrkin"],
@@ -564,19 +590,20 @@ export const TOKENS: readonly TokenDef[] = [
     },
   ]),
   ...team("legionaries", [
-    { id: "lg-khorne", name: "Marca de Khorne", text: "Sus armas de combate ganan Severo.", on: "friend", except: ["legionaries-balefire-acolyte"] },
-    { id: "lg-nurgle", name: "Marca de Nurgle", text: "Por cada dado de 3 o más de daño normal tira 1D6: con 5 o más sufre 1 menos.", on: "friend" },
-    { id: "lg-slaanesh", name: "Marca de Slaanesh", text: 'Suma 1" a su Movimiento.', on: "friend", stats: { mov: 1 } },
-    { id: "lg-tzeentch", name: "Marca de Tzeentch", text: "Sus armas a distancia ganan Severo.", on: "friend" },
-    { id: "lg-undivided", name: "Marca Indivisa", text: 'Sus armas ganan Incesante contra enemigos a 6" o menos.', on: "friend" },
+    { id: "lg-khorne", name: "Marca de Khorne", badge: "Khorne", text: "Sus armas de combate ganan Severo.", on: "friend", except: ["legionaries-balefire-acolyte"] },
+    { id: "lg-nurgle", name: "Marca de Nurgle", badge: "Nurgle", text: "Por cada dado de 3 o más de daño normal tira 1D6: con 5 o más sufre 1 menos.", on: "friend" },
+    { id: "lg-slaanesh", name: "Marca de Slaanesh", badge: "Slaanesh", text: 'Suma 1" a su Movimiento.', on: "friend", stats: { mov: 1 } },
+    { id: "lg-tzeentch", name: "Marca de Tzeentch", badge: "Tzeentch", text: "Sus armas a distancia ganan Severo.", on: "friend" },
+    { id: "lg-undivided", name: "Marca Indivisa", badge: "Indivisa", text: 'Sus armas ganan Incesante contra enemigos a 6" o menos.', on: "friend" },
     {
       id: "lg-daemon",
       name: "Demonio desatado",
+      badge: "Demonio",
       text: "Cada dado de 4 o más de daño le hace 1 menos y su garra gana Incesante y Letal 5+. No recoge marcadores ni hace acciones de misión.",
       on: "friend",
       carriers: ["legionaries-anointed"],
     },
-    { id: "lg-warded", name: "Armadura protegida", text: "Su Salvación pasa a 2+.", on: "friend", single: true, ends: "round", stats: { save: 2 } },
+    { id: "lg-warded", name: "Armadura protegida", badge: "Salva 2+", text: "Su Salvación pasa a 2+.", on: "friend", single: true, ends: "round", stats: { save: 2 } },
   ]),
   ...team("novitiates", [
     {
@@ -595,6 +622,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "nov-frenzy",
       name: "Azotada al frenesí",
+      badge: "Frenesí",
       text: 'Suma 1 a su LPA y 1" a su Movimiento y puede hacer 2 combates en su próxima activación.',
       on: "friend",
       except: ["novitiates-superior"],
@@ -606,6 +634,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "pf-markerlight",
       name: "Marcador láser",
+      badge: "Marcador",
       text: "Mejora a quien le dispara según cuántas lleve. Quita una la primera vez que se mueva en cada activación.",
       on: "enemy",
       max: 5,
@@ -613,6 +642,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "pf-photon",
       name: "Granada de fotones",
+      badge: "Fotones",
       text: 'Resta 2" a su Movimiento y no puede esprintar hasta el final de su próxima activación.',
       on: "enemy",
       ends: "carrier",
@@ -623,6 +653,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "vd-cruelty",
       name: "Crueldad humillante",
+      badge: "Crueldad",
       text: 'Resta 2" a su Movimiento y empeora 1 su Impacto, sin sumarse a estar herido, hasta el final de su próxima activación.',
       on: "enemy",
       ends: "carrier",
@@ -655,6 +686,7 @@ export const TOKENS: readonly TokenDef[] = [
     {
       id: "wb-soulsight",
       name: "Visión de almas",
+      badge: "Visión",
       text: "Contra él, el rifle de tu Sanctus gana Saturación y no lo ve oscurecido, y la biodaga gana Brutal y Equilibrado.",
       on: "enemy",
       single: true,

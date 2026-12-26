@@ -133,7 +133,7 @@ describe("reglas de facción al caer un agente", () => {
       assert.ok(faction, rule.factionId);
       const ids = new Set(faction.operatives.map((o) => o.id));
       for (const id of [...(rule.onlyFor ?? []), ...(rule.needs ? [rule.needs] : [])]) assert.ok(ids.has(id), id);
-      if (rule.token) assert.equal(TOKEN_BY_ID.get(rule.token)?.factionId, rule.factionId, rule.token);
+      for (const id of [rule.token, rule.unlessHad]) if (id) assert.equal(TOKEN_BY_ID.get(id)?.factionId, rule.factionId, id);
     }
   });
 
@@ -155,6 +155,14 @@ describe("reglas de facción al caer un agente", () => {
     const mad = { ...beast, tokens: [{ id: "fr-frenzy", playerId: "b", count: 1, round: 1, ready: true }] };
     const down = (op: typeof beast) => killTallies([player("a", 1), player("b", 2)], [op], { sideOf: ({ id }) => id, finished: false }).a.down;
     assert.deepEqual([down(beast), down(mad)], [0, 1]);
+  });
+
+  test("la de Frenesí no sale si cae quien ya la tenía", () => {
+    const [beast] = squad("a", 1, 1, "gorehorn");
+    assert.ok(beast);
+    const mad = { ...beast, tokens: [{ id: "fr-frenzy", playerId: "a", count: 1, round: 1, ready: true }] };
+    const rules = (before: typeof beast) => fallRulesFor(player("a", 1, { factionId: "fellgor-ravagers" }), { op: beast, side: "own", before }, []).length;
+    assert.deepEqual([rules(beast), rules(mad)], [1, 0]);
   });
 
   test("la del Desafío solo sale si quien cae llevaba tu ficha", () => {

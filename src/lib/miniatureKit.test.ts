@@ -51,7 +51,7 @@ describe("kit de miniaturas", () => {
     assert.equal(FACTIONS.length, 50);
     assert.equal(roster.length, 323);
     assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => !op.portraitUrl || op.portraitUrl.includes("/op-of-") || hasMiniature(op))));
-    assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => op.portraitUrl || ["killa-boss", "hacka-boss", "klobber-boss"].some((id) => op.id === `nobz-mob-${id}`))));
+    assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => op.portraitUrl)));
     for (const { faction, operative, label } of roster) {
       assert.equal(miniatureKey(operative)?.command, faction.id, label);
     }

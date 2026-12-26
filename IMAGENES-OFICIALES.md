@@ -1,9 +1,7 @@
 # Imágenes oficiales por facción
 744 páginas renderizadas de los 47 PDF oficiales gratuitos (100 dpi), guardadas localmente en el workspace de Muse por facción (105 MB, demasiado para subir en base64 de una vez; se suben por facción conforme se arme cada tablero).
-Sin PDF: Legion of the Damned, Nobz Mob. Sus retratos salen de Warhammer Community:
-https://www.warhammer-community.com/en-gb/articles/kj2ljibq/sunday-preview-the-legion-of-the-damned-materialise-for-kill-team/ (fotos de grupo)
-https://www.warhammer-community.com/en-gb/articles/afnjkr7i/ork-nobz-prove-might-makes-right-in-kill-team/ (carta de Boss Nob)
-Faltan foto: nobz-mob-killa-boss, nobz-mob-hacka-boss, nobz-mob-klobber-boss.
+legion-of-the-damned https://assets.warhammer-community.com/eng_09-12_kill_team_team_rules_legion_of_the_damned-wj2pzgsick-ozvjapek9i.pdf
+nobz-mob https://assets.warhammer-community.com/eng_09-12_kill_team_team_rules_nobz_mob-vlroswi1qu-kypyw8wxyg.pdf
 murderwing https://assets.warhammer-community.com/eng_17-06_kill_team_team_rules_murderwing_online_rules-7uaakrg3yp-aeteefwypm.pdf
 imperial-navy-breachers https://assets.warhammer-community.com/eng_17-12_kt_imperial_navy_breachers_online_rules-navlcz3vtt-8xayr1z7mg.pdf
 vespid-stingwings https://assets.warhammer-community.com/killteam_teamrules_vespidstingwings_eng_20-a59gihder8.pdf

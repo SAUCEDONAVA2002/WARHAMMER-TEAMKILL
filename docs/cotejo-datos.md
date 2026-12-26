@@ -542,9 +542,9 @@ Fuente: `eng_28-10_kill_team_team_rules_void-dancer_troupe-ssx3dictyj-wqetugnbsb
 |---|---|---|---|---|---|---|---|
 | Intérprete Principal | LEAD PLAYER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 8 de 8 | - / - | 1 | corregido |
 | Bufón de la Muerte | DEATH JESTER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 3 de 3 | - / - | 1 | corregido |
-| Intérprete con Beso | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 7 | - / - | 1 | con diferencia pendiente |
-| Intérprete con Caricia | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 7 | - / - | 1 | con diferencia pendiente |
-| Intérprete con Disruptor | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 3 de 7 | - / - | 1 | con diferencia pendiente |
+| Intérprete con Beso | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 4 | - / - | 1 | corregido |
+| Intérprete con Caricia | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 4 de 4 | - / - | 1 | corregido |
+| Intérprete con Hoja o Abrazo | PLAYER | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 5 de 5 | - / - | 1 | corregido |
 | Vidente de Sombras | SHADOWSEER | 3 / 7" / 4+ / 9 | 3 / 7" / 4+ / 9 | 4 de 4 | 1, 1 / 1, 1 | 2 | corregido |
 
 Composición y topes (pág. 11): Intérprete Principal y 7 de la lista; solo el Intérprete se repite; un arma de fusión y un disruptor: los topes de la app coinciden (8 agentes).
@@ -559,7 +559,9 @@ Diferencias:
 | Intérprete con Caricia, habilidades | Danza de la muerte | Suerte del Dios que Ríe | 1 | corregido |
 | Intérprete con Disruptor, habilidades | Disrupción psíquica | Suerte del Dios que Ríe | 1 | corregido |
 | Vidente de Sombras, habilidades | Velo de lágrimas | Espejo de mentes (1 PA); Niebla de sueños (1 PA) | 2 | corregido |
-| Intérpretes, armas | Tres fichas con combinaciones fijas | Cualquier pistola con Hoja, Caricia, Abrazo o Beso; faltan fusión o shuriken con Hoja o Abrazo | 1 | pendiente: decidir si se unen en una sola ficha |
+| Intérpretes, armas | Sin fusión ni shuriken con Hoja o Abrazo | Cualquier pistola con Hoja, Caricia, Abrazo o Beso | 1 | corregido |
+
+La ficha del Intérprete es una sola; la app la reparte en tres agentes (Beso, Caricia y Hoja o Abrazo), los tres repetibles.
 
 ## Warpcoven (Aquelarre Disforme)
 

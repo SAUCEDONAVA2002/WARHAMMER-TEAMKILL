@@ -19352,9 +19352,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       },
       {
         "id": "player-neuro",
-        "name": "Intérprete con Disruptor",
+        "name": "Intérprete con Hoja o Abrazo",
         "codename": "",
-        "role": "Hostigador arlequín con disruptor neuronal",
+        "role": "Hostigador arlequín con hoja o abrazo",
         "apl": 3,
         "mov": 7,
         "save": 4,
@@ -19397,6 +19397,33 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": [
               "Brutal"
             ]
+          },
+          {
+            "id": "player-neuro-w4",
+            "name": "Pistola de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Devastadora 3",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "player-neuro-w5",
+            "name": "Pistola shuriken",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Desgarradora"
+            ]
           }
         ],
         "rules": [
@@ -19405,7 +19432,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "keywords": [
           "Compañía Danzarina del Vacío",
           "Xenos",
-          "Hostigador arlequín con disruptor neuronal"
+          "Hostigador arlequín con hoja o abrazo"
         ]
       },
       {

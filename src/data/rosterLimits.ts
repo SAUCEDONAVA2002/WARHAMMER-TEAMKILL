@@ -167,7 +167,7 @@ const RULES: Record<string, RosterRule> = {
     fixed: { "tempestus-aquilons-servo-sentry": 1 },
   },
   "vespid-stingwings": { leaders: ["strain-leader"], repeatable: ["warrior"], fixed: { "oversight-drone": 1 } },
-  "void-dancer-troupe": { leaders: ["lead-player"], repeatable: ["player-kiss", "player-caress"] },
+  "void-dancer-troupe": { leaders: ["lead-player"], repeatable: ["player-kiss", "player-caress", "player-neuro"] },
   warpcoven: {
     leaders: [],
     repeatable: ["warpcoven-rubrica-guerrero", "warpcoven-tzaangor-guerrero"],

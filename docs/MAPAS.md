@@ -79,7 +79,7 @@ Con 3 todavía no hay una distribución que cumpla las dos cosas. La hoja del ma
 
 ### Cómo se equilibra sin simetría
 
-Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. Las distribuciones se buscaron fuera de la app y se guardaron. Cada semilla elige una, la gira y mueve piezas y objetivos hasta 40 veces. Un cambio solo se acepta si no abre líneas entre zonas, si la diferencia sigue en 14 % o en la de la distribución guardada, y si cumple las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
+Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. Las distribuciones se buscaron fuera de la app y se guardaron. Cada semilla elige una, la gira y mueve piezas y objetivos hasta 20 veces. Un cambio solo se acepta si no abre líneas entre zonas, si la diferencia sigue en 14 % o en la de la distribución guardada, y si cumple las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
 
 ## Por qué 3 jugadores es el caso difícil
 

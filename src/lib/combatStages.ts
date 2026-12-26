@@ -8,6 +8,7 @@ import type {
   PlayerRecord,
   ReplyWeapon,
   RerollRule,
+  SideEffects,
   StagePower,
 } from "../types/game";
 import { teamReroll, teamRerollFits, teamRerollText, type TeamReroll } from "../data/teamRerolls";
@@ -50,7 +51,9 @@ import {
   rulesOf,
   spendPower,
   usedPowers,
+  wardsOf,
 } from "./powers";
+import { choosesCover, coverGuard } from "./vantage";
 
 /**
  * Una tirada pasa por ataque, repeticiones, defensa, repeticiones y daño; en cuerpo a cuerpo los dos
@@ -276,7 +279,9 @@ function hasDecision(combat: StagedCombat, side: CombatSide, context: SideContex
 function closeAttack(combat: StagedCombat): StagedCombat {
   if (combatSetup(combat).coverChoice) return combat;
   const parsed = parseWeaponRules(rulesOf(combat, "attacker"));
-  return { ...combat, attackDice: lock(retainAttack(combat.attackDice, parsed, combat.obscured)) };
+  const { attacker, defender } = combatSetup(combat).effects ?? {};
+  const discards = combat.obscured ? !attacker?.keepsObscured : Boolean(defender?.blurred);
+  return { ...combat, attackDice: lock(retainAttack(combat.attackDice, parsed, combat.obscured, discards)) };
 }
 
 const withCoverChoice = (combat: StagedCombat, coverChoice: CombatSetup["coverChoice"]): StagedCombat => ({
@@ -286,16 +291,17 @@ const withCoverChoice = (combat: StagedCombat, coverChoice: CombatSetup["coverCh
   ),
 });
 
-/** Con un solo dado de defensa el crítico es siempre lo mejor, y sin éxitos que parar da igual. */
+/** Con sitio para un solo dado de cobertura el crítico es siempre lo mejor, y sin éxitos que parar da igual. */
 function offersCoverChoice(closed: StagedCombat): boolean {
   const parsed = parseWeaponRules(rulesOf(closed, "attacker"));
-  const { stormShield, vantageCover, coverChoice } = combatSetup(closed);
+  const { stormShield, vantageCover, coverChoice, effects } = combatSetup(closed);
+  const { cover, kept } = effects?.defender ?? {};
   return (
-    Boolean(vantageCover) &&
+    choosesCover(Boolean(vantageCover), cover) &&
     !coverChoice &&
     closed.inCover &&
     !parsed.saturate &&
-    defenseCount(parsed, retainedCrits(closed.attackDice) > 0, Boolean(stormShield)) > 1 &&
+    defenseCount(parsed, retainedCrits(closed.attackDice) > 0, Boolean(stormShield)) > (kept ? 2 : 1) &&
     closed.attackDice.some((die) => die.isSuccess && !die.cancelledBy)
   );
 }
@@ -303,7 +309,8 @@ function offersCoverChoice(closed: StagedCombat): boolean {
 function rollDefense(combat: StagedCombat): StagedCombat {
   const parsed = parseWeaponRules(rulesOf(combat, "attacker"));
   const closed = closeAttack(combat);
-  const { stormShield, vantageCover, coverChoice } = combatSetup(closed);
+  const { stormShield, vantageCover, coverChoice, effects } = combatSetup(closed);
+  const { cover, kept, critSave } = effects?.defender ?? {};
   return {
     ...closed,
     defenseDice: touch(
@@ -314,7 +321,9 @@ function rollDefense(combat: StagedCombat): StagedCombat {
         save: combat.saveThreshold,
         inCover: combat.inCover,
         stormShield: Boolean(stormShield),
-        improved: vantageCover ? (coverChoice === "extra" ? "extra" : "crit") : undefined,
+        improved: coverGuard(Boolean(vantageCover), cover, coverChoice === "extra" ? "extra" : "crit"),
+        kept,
+        critSave,
       }),
     ),
   };
@@ -338,28 +347,33 @@ const withHot = (done: StagedCombat): StagedCombat =>
 
 /** El cuerpo a cuerpo con lo elegido hasta ahora. Si aún no se abrió, retiene los dados aquí. */
 export function meleeFight(
-  combat: Pick<StagedCombat, "attackDice" | "defenseDice" | "meleePairs" | "weaponRules" | "dmgNormal" | "dmgCrit">,
+  combat: Pick<StagedCombat, "attackDice" | "defenseDice" | "meleePairs" | "weaponRules" | "dmgNormal" | "dmgCrit" | "seed">,
   wounds: Record<CombatSide, Pick<SideContext, "woundsRemaining">>,
 ): Fight {
-  const { reply } = combatSetup(combat);
+  const { reply, effects } = combatSetup(combat);
+  const defences = ({ duels, steady, opening }: SideEffects = {}) => ({ duels, steady, opening });
   const attacker = {
     dice: combat.attackDice,
     rules: rulesOf(combat, "attacker"),
     dmgNormal: combat.dmgNormal,
     dmgCrit: combat.dmgCrit,
+    wards: wardsOf(combat, "attacker"),
     woundsRemaining: wounds.attacker.woundsRemaining,
     firstStrike: firstStrikeBonus(combat, "attacker"),
+    ...defences(effects?.attacker),
   };
   const defender = {
     dice: combat.defenseDice,
     rules: rulesOf(combat, "defender"),
     dmgNormal: reply?.dmgNormal ?? 0,
     dmgCrit: reply?.dmgCrit ?? 0,
+    wards: wardsOf(combat, "defender"),
     woundsRemaining: wounds.defender.woundsRemaining,
     firstStrike: firstStrikeBonus(combat, "defender"),
+    ...defences(effects?.defender),
   };
   const fight = combat.meleePairs ? { attacker, defender, steps: combat.meleePairs } : openFight(attacker, defender);
-  return { ...fight, noBlocks: blocksForbidden(combat) };
+  return { ...fight, noBlocks: blocksForbidden(combat), seed: combat.seed };
 }
 
 /** Guarda lo elegido y, si ya no queda nada por decidir, el daño. */
@@ -623,8 +637,10 @@ export function rerollDice(
   }
 
   const hit = hitOn(combat, side);
-  const crit =
-    side === "attacker" ? combat.critThreshold : parseWeaponRules(combatSetup(combat).reply?.rules ?? []).lethal;
+  const { reply, effects } = combatSetup(combat);
+  const ownCrit = effects?.defender?.critSave ?? 6;
+  const defenseCrit = combat.mode === "shoot" ? ownCrit : parseWeaponRules(reply?.rules ?? []).lethal;
+  const crit = side === "attacker" ? combat.critThreshold : defenseCrit;
   const obscured = combat.mode === "shoot" && side === "attacker" && combat.obscured;
   const dice = (offer.power ? spendPower(combat, side, offer.power, dieIds) : combat[key]).map((die) => {
     if (!dieIds.includes(die.id)) return die;

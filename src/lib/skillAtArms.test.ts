@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { buildFight, buildShooting, FALLBACK_MELEE_WEAPON, type Fighter } from "../components/board/combat/buildCombat";
-import { combatRulesFor } from "../data/combatRules";
 import { FACTION_MAP } from "../data/factions";
 import type { OperativeState } from "../types/game";
 import { parseWeaponRules, retainAttack } from "./kt24Rules";
+import { effectUses } from "./effectUses";
 import { skillEntry, skillsInRound, withSkillAtArms, type SkillAtArmsId } from "./skillAtArms";
 import { passEntry, passesInRow } from "./strategyPhase";
 
@@ -125,9 +125,8 @@ describe("habilidad con armas", () => {
       });
   });
 
-  test("los recordatorios manuales siguen a la habilidad elegida", () => {
-    const base = { factionId: "kasrkin", templateId: "soldado-kasrkin", role: "defend", kind: "shoot", standing: [] } as const;
-    assert.match(combatRulesFor({ ...base, skill: "ice-in-your-veins" }).join(), /3 o más/);
-    assert.doesNotMatch(combatRulesFor({ ...base, skill: "light-em-up" }).join(), /3 o más/);
+  test("la habilidad elegida llega a las reglas que aplica la app, solo en su punto de inflexión", () => {
+    const log = { ...at(skillEntry("a", 2, "A", "ice-in-your-veins"), 1), operativeId: null };
+    assert.deepEqual(effectUses([log]).map(({ id, round }) => [id, round]), [["ice-in-your-veins", 2]]);
   });
 });

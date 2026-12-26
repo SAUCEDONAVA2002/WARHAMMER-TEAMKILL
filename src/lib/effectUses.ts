@@ -1,7 +1,7 @@
 import type { ActionLogEntry } from "../types/game";
 import { sinceRematch } from "./strategyPhase";
 
-/** Un ardid, un equipo o una regla con límite de usos que alguien ya usó en esta partida. */
+/** Un ardid, un equipo, una habilidad con armas o una regla con límite de usos que alguien ya usó en esta partida. */
 export interface EffectUse {
   id: string;
   playerId: string;
@@ -31,7 +31,7 @@ export function effectUses(logs: readonly UseLog[]): EffectUse[] {
   const discarded = new Set(current.flatMap(({ payload }) => (payload.combatDiscarded === true ? [payload.combatId] : [])));
   return current.flatMap(({ playerId, operativeId, round, payload }) => {
     const ploy = typeof payload.ploy === "string";
-    const id = ploy ? payload.ploy : payload.effect;
+    const id = ploy ? payload.ploy : (payload.effect ?? payload.skillAtArms);
     if (!playerId || typeof id !== "string" || (payload.combatId !== undefined && discarded.has(payload.combatId))) return [];
     const choice = ploy ? payload.ployChoice : payload.effectChoice;
     return [

@@ -19,13 +19,13 @@ export const SKILLS_AT_ARMS: ReadonlyArray<{ id: SkillAtArmsId; name: string; en
     id: "ice-in-your-veins",
     name: "Hielo en las venas",
     englishName: "Ice In Your Veins",
-    text: "Cuando un Kasrkin combate o le disparan, el primer dado que le haga 3 o más de daño Normal hace 1 menos. Se aplica a mano.",
+    text: "Cuando un Kasrkin combate o le disparan, el primer dado que le haga 3 o más de daño Normal hace 1 menos. La app lo aplica sola.",
   },
   {
     id: "for-cadia",
     name: "Por Cadia",
     englishName: "For Cadia!",
-    text: "Sus armas cuerpo a cuerpo tiran 1 dado más (máximo 4). Cuando un Kasrkin combate, su primer golpe hace 1 de daño más, y eso se aplica a mano.",
+    text: "Sus armas cuerpo a cuerpo tiran 1 dado más (máximo 4). Cuando un Kasrkin combate, su primer golpe hace 1 de daño más. La app lo aplica sola.",
   },
 ];
 

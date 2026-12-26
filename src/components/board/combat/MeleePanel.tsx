@@ -11,7 +11,6 @@ import {
   unresolved,
   type CombatSide,
   type Fight,
-  type FightSide,
 } from "../../../lib/fight";
 import type { DiceDieResult } from "../../../types/game";
 import { HudButton, HudChip } from "../../hud";
@@ -25,8 +24,8 @@ function targetText(targets: DiceDieResult[]): string {
   return [...count(crits, "crítico", "críticos"), ...count(targets.length - crits, "normal", "normales")].join(" y ");
 }
 
-const damageOf = (targets: DiceDieResult[], owner: FightSide): number =>
-  targets.reduce((sum, die) => sum + dieDamage(owner, die), 0);
+const damageOf = (fight: Fight, owner: CombatSide, targets: DiceDieResult[]): number =>
+  targets.reduce((sum, die) => sum + dieDamage(fight, owner, die), 0);
 
 /** Dado y bloqueo elegidos por quien tiene el turno. Vive aquí para que las filas y los botones los compartan. */
 export function useMelee(fight: Fight | null, side: CombatSide | null) {
@@ -61,8 +60,8 @@ interface MeleePanelProps {
 
 export function MeleePanel({ melee, busy, onOrder, discard }: MeleePanelProps) {
   const { fight, side, open, die, blocks, block, chooseBlock } = melee;
-  const rival = fight[rivalOf(side)];
-  const rivalOpen = unresolved(fight, rivalOf(side));
+  const rival = rivalOf(side);
+  const rivalOpen = unresolved(fight, rival);
 
   if (!die || !nextActor(fight)) {
     return (
@@ -84,7 +83,7 @@ export function MeleePanel({ melee, busy, onOrder, discard }: MeleePanelProps) {
     : block.length === 0
       ? "Al rival no le quedan éxitos: bloquear solo gasta el dado."
       : blocks.length === 1
-        ? `Bloquear anula ${targetText(block)} y evita ${damageOf(block, rival)} de daño.`
+        ? `Bloquear anula ${targetText(block)} y evita ${damageOf(fight, rival, block)} de daño.`
         : null;
 
   return (
@@ -98,7 +97,7 @@ export function MeleePanel({ melee, busy, onOrder, discard }: MeleePanelProps) {
       {blockNote ? <p className="text-sm leading-snug text-[var(--dim)]">{blockNote}</p> : null}
       {blocks.length > 1 ? (
         <div role="group" aria-label="Qué bloqueas" className="flex flex-wrap items-center gap-1.5">
-          <span className="text-sm text-[var(--dim)]">Bloquear evita {damageOf(block, rival)} de daño</span>
+          <span className="text-sm text-[var(--dim)]">Bloquear evita {damageOf(fight, rival, block)} de daño</span>
           {blocks.map((targets, index) => (
             <HudChip key={targets.map((own) => own.id).join()} selected={targets === block} onClick={() => chooseBlock(index)}>
               {targetText(targets)}

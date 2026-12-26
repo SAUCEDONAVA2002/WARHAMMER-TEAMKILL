@@ -4,7 +4,7 @@ import { lookupWeaponRule } from "../../../data/glossary";
 import { teamReroll, teamRerollText, type TeamReroll } from "../../../data/teamRerolls";
 import { COMMAND_REROLL_COST, combatSetup, rollsHot, sideOf } from "../../../lib/combatStages";
 import { defenseCount, getRemainingWounds, parseWeaponRules, type ParsedWeaponRules } from "../../../lib/kt24Rules";
-import type { CombatRollState, SideEffects } from "../../../types/game";
+import type { CombatRollState, CombatSetup, SideEffects } from "../../../types/game";
 import { HudButton, HudChip, IconButton } from "../../hud";
 import { splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
@@ -34,7 +34,8 @@ function attackBrief(
   attacks: number,
   hit: number,
   weapon: { dmgNormal: number; dmgCrit: number; rules: string[] },
-  obscured: boolean,
+  obscured = false,
+  effects: CombatSetup["effects"] = {},
 ): Brief {
   const { accurate, lethal } = parseWeaponRules(weapon.rules);
   const kept = Math.min(attacks, accurate);
@@ -47,24 +48,45 @@ function attackBrief(
     ],
     notes: [
       ...(kept > 0 ? [`Preciso: suma ${kept} ${kept === 1 ? "éxito normal" : "éxitos normales"} sin tirar.`] : []),
-      ...(obscured ? ["Oscurecido: los críticos cuentan como éxitos normales y se descarta 1 éxito."] : []),
+      ...(obscured
+        ? [`Oscurecido: los críticos cuentan como éxitos normales${effects.attacker?.keepsObscured ? "" : " y se descarta 1 éxito"}.`]
+        : []),
     ],
   };
 }
 
+/** Los dados que la cobertura guarda sin tirar, con palabras. */
+function coverNote(pool: number, vantage: boolean, bonus: SideEffects["cover"]): { kept: number; note: string } {
+  const improved = `Cobertura mejorada${vantage ? " por Vantage" : ""}`;
+  const pair = pool > 1;
+  if (bonus === "both" && pair) return { kept: 2, note: `${improved}: guarda 1 crítico y 1 éxito normal sin tirar.` };
+  if (bonus === "crits" && vantage && pair) return { kept: 2, note: `${improved}: guarda 2 críticos sin tirar.` };
+  if (bonus === "both" || bonus === "crits") return { kept: 1, note: `${improved}: guarda 1 crítico sin tirar.` };
+  if (vantage || bonus === "choice") {
+    const choice = `, elige: guarda 1 crítico sin tirar y tira ${pool - 1}, o guarda 2 normales y tira ${pool - 2}.`;
+    return { kept: 1, note: pair ? improved + choice : `${improved}: guarda 1 crítico sin tirar.` };
+  }
+  return bonus === "extra" && pair
+    ? { kept: 2, note: `${improved}: guarda 2 éxitos normales sin tirar.` }
+    : { kept: 1, note: "Cobertura: guarda 1 éxito normal sin tirar." };
+}
+
 function defenseBrief(combat: CombatRollState): Brief {
   const parsed = parseWeaponRules(combat.weaponRules);
-  const stormShield = Boolean(combatSetup(combat).stormShield);
+  const setup = combatSetup(combat);
+  const { kept, critSave, cover: bonus } = setup.effects?.defender ?? {};
+  const stormShield = Boolean(setup.stormShield);
   const pool = defenseCount(parsed, false, stormShield);
   const onCrit = combat.obscured ? pool : defenseCount(parsed, true, stormShield);
-  const cover = combat.inCover && !parsed.saturate && pool > 0;
-  const improved = cover && Boolean(combatSetup(combat).vantageCover);
+  const cover = combat.inCover && !parsed.saturate && pool > 0 ? coverNote(pool, Boolean(setup.vantageCover), bonus) : null;
+  const guarded = cover?.kept ?? 0;
+  const extra = kept !== undefined && guarded < pool;
   const shield = stormShield ? " y escudo de tormenta" : "";
   return {
-    dice: pool - (cover ? 1 : 0),
+    dice: pool - guarded - (extra ? 1 : 0),
     facts: [
       ["Salva", `${combat.saveThreshold}+`],
-      ["Crítico", "6"],
+      ["Crítico", critSave ? `${critSave}+` : "6"],
     ],
     notes: [
       ...(parsed.piercing > 0
@@ -75,14 +97,8 @@ function defenseBrief(combat: CombatRollState): Brief {
           ]
         : []),
       ...(onCrit < pool ? [`Si el ataque retiene un crítico, ${pool - onCrit} menos por Penetración crítica.`] : []),
-      ...(cover && !improved ? ["Cobertura: guarda 1 éxito normal sin tirar."] : []),
-      ...(improved
-        ? [
-            pool > 1
-              ? `Cobertura mejorada por Vantage, elige: guarda 1 crítico sin tirar y tira ${pool - 1}, o guarda 2 normales y tira ${pool - 2}.`
-              : "Cobertura mejorada por Vantage: guarda 1 crítico sin tirar.",
-          ]
-        : []),
+      ...(cover ? [cover.note] : []),
+      ...(extra ? [`Guarda ${kept === "crit" ? "1 crítico" : "1 éxito normal"} más sin tirar.`] : []),
       ...(combat.inCover && parsed.saturate ? ["Saturación anula la cobertura."] : []),
     ],
   };
@@ -222,13 +238,14 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
             combat.hitThreshold,
             { dmgNormal: combat.dmgNormal, dmgCrit: combat.dmgCrit, rules: combat.weaponRules },
             combat.obscured,
+            effects,
           )}
           rerolls={rerollNotes(parsed, teamRerolls(combat.attackerPlayerId, "attack"), effects?.attacker)}
         />
         {isFight && reply ? (
           <BriefPanel
             title={`${defenderName} con ${reply.name}`}
-            brief={attackBrief(physical.replyAttacks, combat.saveThreshold, reply, false)}
+            brief={attackBrief(physical.replyAttacks, combat.saveThreshold, reply)}
             rerolls={rerollNotes(parseWeaponRules(reply.rules), teamRerolls(combat.defenderPlayerId, "attack"), effects?.defender)}
           />
         ) : (

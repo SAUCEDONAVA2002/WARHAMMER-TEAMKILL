@@ -1,4 +1,4 @@
-import type { OperativeState, OperativeTemplate, PowerAction, SideEffects, WeaponProfile } from "../types/game";
+import type { DamageWard, OperativeState, OperativeTemplate, PowerAction, SideEffects, WeaponProfile } from "../types/game";
 import type { EffectUse } from "./effectUses";
 import { parseWeaponRules } from "./kt24Rules";
 import type { Loadout } from "./loadout";
@@ -103,6 +103,8 @@ export interface AutoEffect {
   last?: true;
   /** Cambia la tirada antes de lanzarla. */
   apply?: (context: EffectContext) => void;
+  /** Rebaja el daño que recibe. */
+  ward?: Omit<DamageWard, "name">;
   /** Se ofrece a su dueño después de tirar, con su límite y su precio. */
   power?: (context: EffectContext) => PowerAction;
   /** De los poderes del mismo grupo solo se usa uno por tirada. */

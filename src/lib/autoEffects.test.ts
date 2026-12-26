@@ -3,12 +3,12 @@ import { describe, test } from "node:test";
 import { AUTO_EFFECTS, PLOY_NEEDS, PLOY_OPTIONS } from "../data/autoEffects";
 import { FACTION_MAP } from "../data/factions";
 import { FACTION_LOADOUTS, UNIVERSAL_EQUIPMENT } from "../data/loadouts";
-import type { DiceDieResult, OperativeState, OperativeTemplate, WeaponProfile } from "../types/game";
+import type { DamageWard, DiceDieResult, OperativeState, SideEffects, OperativeTemplate, WeaponProfile } from "../types/game";
 import { chapterTactics, resolveEffects, type CombatScene, type Picks, type ResolvedEffects } from "./autoEffects";
 import { keepDice, rerollDice, rerollOffers, stepCost, type CombatContext, type StagedCombat } from "./combatStages";
 import { ANY_TEAM, hitOf, type AutoEffect, type SideScene } from "./effectDraft";
 import { readDie } from "./kt24Rules";
-import { blocksForbidden, DICE_OF, firstStrikeBonus, rulesOf } from "./powers";
+import { blocksForbidden, DICE_OF, firstStrikeBonus, rulesOf, wardsOf } from "./powers";
 
 /** Lo que hay que forzar para que la regla tenga algo que hacer. */
 interface Trial {
@@ -17,6 +17,8 @@ interface Trial {
   weapon?: string;
   option?: string;
   round?: number;
+  /** Táctica de Capítulo. */
+  tactic?: string;
   me?: Partial<OperativeState>;
   foe?: Partial<OperativeState>;
   /** Los demás de su comando. */
@@ -77,7 +79,7 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
     template,
     factionId,
     weapon: situation === "target" ? null : (template.weapons.find(usable) ?? null),
-    loadout: { choices: effect.tactic ? { primary: effect.tactic } : {}, equipment: effect.gear ? [effect.gear] : [] },
+    loadout: { choices: effect.tactic ? { primary: effect.tactic } : trial.tactic ? { primary: trial.tactic } : {}, equipment: effect.gear ? [effect.gear] : [] },
     team: [op, ...mates.map((mate, i) => operative(template, "me", { id: `mate-${i}`, ...mate }))],
     uses: [...(ploy ? [ploy] : []), ...(trial.uses ?? [])].map((id) => ({
       id,
@@ -115,11 +117,25 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
 const keyOf = (effect: AutoEffect): string =>
   `${effect.when[0] === "shoot" || effect.when[0] === "fight" ? "attacker" : "defender"}:${effect.fact?.id ?? effect.id}`;
 
+const wardText = ({ from, crits, by, roll, once, floor }: DamageWard): string =>
+  [
+    `${from}+${crits ? "" : " normal"}: ${typeof by === "number" ? `-${by}` : by}`,
+    ...(roll ? [`con ${roll}+`] : []),
+    ...(once ? ["una vez"] : []),
+    ...(floor ? [`mínimo ${floor}`] : []),
+  ].join(" ");
+
+/** Lo que el agente mantiene durante la tirada, en palabras cortas. */
+const heldBy = ({ lines: _lines, powers: _powers, noRerolls: _banned, wards = [], ...held }: SideEffects): string[] => [
+  ...wards.map(wardText),
+  ...Object.entries(held).map(([name, value]) => (value === true ? name : `${name} ${value}`)),
+];
+
 const facts = (effect: AutoEffect, { attacker, defender, obscured, softerPiercing }: ResolvedEffects) => {
   const mine = keyOf(effect).startsWith("attacker");
   const [me, foe] = mine ? [attacker, defender] : [defender, attacker];
   const of = (side: typeof me) => ({ Ataques: side.weapon.atk, Impacto: hitOf(side), Normal: side.weapon.dmgNormal, Crítico: side.weapon.dmgCrit });
-  return { bans: Boolean(foe.effects.noRerolls), me: { ...of(me), Salva: me.save }, foe: of(foe), rules: { me: me.weapon.rules, foe: foe.weapon.rules }, obscured, softerPiercing };
+  return { held: heldBy(me.effects), hurt: me.wounded, foeHurt: foe.wounded, bans: Boolean(foe.effects.noRerolls), me: { ...of(me), Salva: me.save }, foe: of(foe), rules: { me: me.weapon.rules, foe: foe.weapon.rules }, obscured, softerPiercing };
 };
 
 const pool = (prefix: string, values: number[], hit: number): DiceDieResult[] =>
@@ -189,6 +205,7 @@ function usePower(effect: AutoEffect, trial: Trial = {}): string {
     return die.settled ? [`${die.value} descartado`] : [];
   });
   changes.push(...rulesOf(after, side).map((rule) => `+${rule}`));
+  if (offer.power.action.kind === "harden") changes.push(...wardsOf(after, side).map((ward) => `+${wardText(ward)}`));
   if (firstStrikeBonus(after, side) > 0) changes.push(`primer golpe +${firstStrikeBonus(after, side)}`);
   if (blocksForbidden(after)) changes.push("sin bloqueos");
   if (offer.power.action.kind === "ignore") changes.push(`${after.attackDice.filter((die) => die.cancelledBy === "ignored").length} dado normal ignorado`);
@@ -212,6 +229,8 @@ function changeOf(effect: AutoEffect, trial: Trial = {}): string {
     changes.push(...before.rules[side].filter((rule) => !after.rules[side].includes(rule)).map((rule) => `${label}-${rule}`));
     changes.push(...after.rules[side].filter((rule) => !before.rules[side].includes(rule)).map((rule) => `${label}+${rule}`));
   }
+  changes.push(...after.held.filter((held) => !before.held.includes(held)));
+  if (before.foeHurt !== after.foeHurt) changes.push("rival herido");
   if (before.obscured !== after.obscured) changes.push("no oscurecido");
   if (before.bans !== after.bans) changes.push("el rival no repite");
   if (before.softerPiercing !== after.softerPiercing) changes.push("Penetración 1 menos");
@@ -310,7 +329,7 @@ const CASES: Record<string, Case | Case[]> = {
   "hernkyn-yaegirs-strat-1": "+Incesante",
   "hernkyn-yaegirs-strat-2": ["Ataques 3>4, +Equilibrado", { as: "yaegir-gunner" }],
   "hy-bladework-reply": [["", {}], ["Ataques 3>4, +Equilibrado", { as: "yaegir-gunner", me: { orderState: "conceal" } }]],
-  "hy-riflekyn-cloak": "rival -Saturación",
+  "hy-riflekyn-cloak": "rival -Saturación, cover choice",
   "hy-stabilised-bolt-shells": "Impacto 5>4, Normal 2>3, Crítico 3>4, +Preciso 1",
   "hy-firestorm-bolt-shells": '+Área 1"',
   "hy-bipod": "+Incesante",
@@ -363,14 +382,14 @@ const CASES: Record<string, Case | Case[]> = {
   "rav-warrior-retreat": [["+Letal 5+", {}], ["", WEAK_FOE]],
   "rav-dorsal-sac": 'Ataques 4>5, -Alcance 8", +Letal 5+',
 
-  "sanctifiers-strat-2": "+Incesante",
+  "sanctifiers-strat-2": "+Incesante, 4+: -1",
   "sanctifiers-strat-3": "+Letal 5+",
   "sa-spread-the-word": "+Severo",
 
   "scout-squad-strat-2": [["+Equilibrado", {}], ["+Incesante", SPENT_FOE]],
   "scout-squad-fire-6": ["Impacto 3>2", WOUNDED],
   "sc-targeting-oculars": "+Letal 5+, +Saturación",
-  "sc-sniper-cloak": "rival -Saturación",
+  "sc-sniper-cloak": "rival -Saturación, cover choice",
   "sc-bipod": "+Incesante",
   "sc-grapnel-assault": "+Letal 3+",
   "sc-sniper-optics": "no oscurecido",
@@ -418,12 +437,72 @@ const CASES: Record<string, Case | Case[]> = {
   "xv-multitrackers": '-Ráfaga 1", +Ráfaga 2"',
   "xv26-focused-markerlight": "Impacto 4>3",
 
-  "ks-sniper-cloak": "rival -Saturación",
+  "ks-sniper-cloak": "rival -Saturación, cover choice",
   "es-piercing": "rival -Penetración 1",
   "es-vhane": [["", {}], ["+Equilibrado", WEAK_FOE]],
-  "cv-fate-dealer": "rival -Saturación",
+  "cv-fate-dealer": "rival -Saturación, cover choice",
   "gp-glitchling": "rival -Penetración 1",
   "ph-incursor": "no oscurecido",
+  // Daño de antes de tirar.
+  "bok-mandiblasters": [["opening 2", {}], ["rival Impacto 3>4, opening 2, rival herido", { foe: { damage: 4 } }]],
+  "dw-digital-weapons": ["opening 1", ["rival Impacto 3>4, opening 1, rival herido", { foe: { damage: 5 } }]],
+  // Defensas, bloqueos y daño que se rebaja.
+  dueller: "duels",
+  resolute: "steady",
+  hardy: "critSave 5",
+  "aod-hardy-reply": "3+ normal: -1 una vez",
+  stealthy: "cover choice",
+  "aod-eliminator-stealth": "cover choice",
+  "aod-eliminator-double-stealth": "cover both",
+  "dw-strat-escudo-que-mata": "4+: -1",
+  "dw-aggressive-force": "3+: -1",
+  "pm-resilient": "3+: -1 con 4+",
+  "pm-sickening-resilience": "+3+: -1 mínimo 2, 1 PM",
+  "pm-still-resilient": "3+: -1 mínimo 2",
+  "pm-repulsive-fortitude": "critSave 5",
+  "battleclade-strat-2": "3+: -1 con 4+",
+  "brood-brothers-strat-3": "cover extra",
+  "bb-resilient": "3+ normal: -1",
+  "celestian-insidiants-strat-4": "+Severo, 4+: -1",
+  "cult-invigoration": "4+: -1",
+  "cult-regeneration": "3+: -1 con 5+",
+  "edm-mercurial-speed": [["kept normal", {}], ["kept crit", { option: "7" }]],
+  "gm-brutish": "1+: normal",
+  "goremongers-strat-1": "1+: half una vez mínimo 2",
+  "hernkyn-yaegirs-strat-3": "1+: half una vez mínimo 2",
+  "ia-zealot": "3+: -1 con 5+",
+  "mandrakes-strat-2": "Salva 5>4, kept normal",
+  "mk-oubliex": "1+: all con 5+ una vez",
+  "murderwing-strat-4": "3+ normal: -1",
+  "nc-skinning-pits": "3+: -1",
+  "nm-ard-git": "3+: -1",
+  "rat-improvised-armour": "critSave 5",
+  "rav-chromatospore-camouflage": "cover extra",
+  "rav-carapace": "4+: -1",
+  "san-sermon": "4+: -1",
+  "sc-camo-cloak": "cover extra",
+  "sp-camo-cloaks": "cover choice",
+  "vespid-stingwings-strat-1": "4+ normal: -1",
+  "vespid-stingwings-strat-2": "1+ normal: all con 5+ una vez",
+  "vs-camouflaged": "cover crits",
+  "ws-talismanic-trophies": "1+ normal: -1 una vez",
+  "wk-reckless": [["", {}], ["4+ normal: -1", { me: { orderState: "conceal" } }]],
+  "wk-reckless-engaged": [["4+: -1", {}], ["", { me: { orderState: "conceal" } }]],
+  "xv26-stealth-battlesuits-strat-4": "blurred",
+  "xv-advanced-blacksun-filters": "keepsObscured",
+  "es-zealous": "3+: -1 con 5+",
+  "fr-toxhorn": "3+ normal: -1 con 5+",
+  "gp-mutant": "1+: normal",
+  "gp-hulks": "3+: -1 con 4+",
+  "hs-brawler": "4+ normal: -1",
+  "hc-bulwark": "3+ normal: -1",
+  "nb-emboldened": "3+: -1 con 5+",
+  "ks-for-cadia": [["firstStrike 1", { uses: ["for-cadia"] }], ["", {}]],
+  "ks-ice-in-your-veins": [["3+ normal: -1 una vez", { uses: ["ice-in-your-veins"] }], ["", { uses: ["for-cadia"] }]],
+  "lg-nurgle": "3+ normal: -1 con 5+",
+  "wc-herd-banner": "3+ normal: -1",
+  "bl-camo-cloak": "cover extra",
+  "wb-cult-agent": "rival -Penetración 1, rival -Saturación, cover choice",
   // Lo que impide repetir al rival.
   "blades-of-khaine-fire-8": "el rival no repite",
   "exodite-dragon-masters-strat-3": "el rival no repite",

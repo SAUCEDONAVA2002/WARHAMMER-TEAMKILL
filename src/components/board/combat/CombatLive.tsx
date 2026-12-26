@@ -16,6 +16,7 @@ import { getRemainingWounds, parseWeaponRules, type VantageCover } from "../../.
 import type { CombatRollState, DiceDieResult, OperativeState } from "../../../types/game";
 import { HudButton, IconButton } from "../../hud";
 import { resolvePortrait, splitAgentName } from "../boardUtils";
+import { wardText } from "../../../lib/wards";
 import { FitText } from "../FitText";
 import { Portrait } from "../Portrait";
 import type { BoardState } from "../useBoardState";
@@ -39,10 +40,12 @@ const PATIENCE_MS = 20000;
 const FRAME_HEIGHT = "h-[clamp(88px,17dvh,170px)]";
 
 function CoverChoice({
+  vantage,
   busy,
   onPick,
   discard,
 }: {
+  vantage: boolean;
   busy: boolean;
   onPick: (cover: VantageCover) => void;
   discard: ReactNode;
@@ -50,7 +53,9 @@ function CoverChoice({
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="font-sheet mb-1 text-xl font-bold uppercase leading-tight">¿Cómo guardas tu cobertura?</legend>
-      <p className="text-sm leading-snug text-[var(--dim)]">Te disparan desde Vantage: elige antes de tirar la defensa.</p>
+      <p className="text-sm leading-snug text-[var(--dim)]">
+        {vantage ? "Te disparan desde Vantage" : "Una regla tuya mejora la cobertura"}: elige antes de tirar la defensa.
+      </p>
       <div className="flex gap-2">
         {discard}
         <HudButton size="lg" disabled={busy} onClick={() => onPick("crit")} className="flex-1">
@@ -121,12 +126,17 @@ function reminders(dice: DiceDieResult[], rules: string[], target: string): stri
   ];
 }
 
-const STRIKE_WORD = { strike: "golpea", block: "bloquea", devastate: "hiere con Devastadora" } as const;
+const STRIKE_WORD = {
+  strike: "golpea",
+  block: "bloquea",
+  devastate: "hiere con Devastadora",
+  opening: "hiere antes de tirar",
+} as const;
 
 const USED_WORD = { strike: "golpeó", block: "bloqueó" } as const;
 
 const usedDice = (steps: MeleeStep[]): ReadonlyMap<string, string> =>
-  new Map(steps.flatMap((step) => (step.action === "devastate" ? [] : [[step.dieId, USED_WORD[step.action]] as const])));
+  new Map(steps.flatMap((step) => (step.action === "strike" || step.action === "block" ? [[step.dieId, USED_WORD[step.action]] as const] : [])));
 
 interface WaitingProps {
   name: string;
@@ -247,6 +257,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
   const strikeText = (step: MeleeStep) =>
     `${step.actor === "attacker" ? attackerName : defenderName} ${STRIKE_WORD[step.action]}`;
   const strikeDamageText = (step: MeleeStep) => (step.action === "block" ? "" : `${step.damageDealt} de daño`);
+  const wardLines = (fight ? (lastStrike?.wards ?? []) : [...strikes, ...attackDice].flatMap(({ wards }) => wards ?? [])).map(wardText);
   const discard =
     me === combat.attackerPlayerId ? (
       <IconButton
@@ -324,7 +335,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
             title={combat.mode === "shoot" ? "Defensa" : "Réplica"}
             dice={shownDice(defenseDice)}
             revealed={tray.hasLanded}
-            keptWord={combat.mode === "shoot" ? "cobert." : "certero"}
+            keptWord={combat.mode === "fight" ? "certero" : combat.inCover ? "cobert." : "guard."}
             pick={rowPick("defender")}
             used={used}
           />
@@ -342,6 +353,13 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
                   ? `Sobrecalentamiento: sale ${combat.hotRoll.dieValue} y el arma hace ${combat.hotRoll.selfDamage} de daño a quien dispara.`
                   : `Sobrecalentamiento: sale ${combat.hotRoll.dieValue}, sin daño propio.`}
               </p>
+            ) : null}
+            {wardLines.length > 0 ? (
+              <ul className="flex flex-col gap-0.5 text-[15px] leading-snug text-[var(--life)]">
+                {wardLines.map((line, i) => (
+                  <li key={`${line}-${i}`}>{line}</li>
+                ))}
+              </ul>
             ) : null}
             {notes.map((note) => (
               <p key={note} className="flex items-start gap-2 text-[15px] leading-snug text-[var(--amber)]">
@@ -375,7 +393,12 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
       <div className={`combat-cta mt-auto ${tight ? "border-t border-[var(--border)] bg-[var(--bg)]!" : ""}`}>
         {pickingCover ? (
           me === combat.defenderPlayerId ? (
-            <CoverChoice busy={board.busy} onPick={(cover) => void board.chooseCover(combat, cover)} discard={discard} />
+            <CoverChoice
+              vantage={Boolean(combatSetup(combat).vantageCover)}
+              busy={board.busy}
+              onPick={(cover) => void board.chooseCover(combat, cover)}
+              discard={discard}
+            />
           ) : (
             <div className="flex items-center gap-2">
               {discard}

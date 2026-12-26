@@ -1,5 +1,7 @@
 import { addRules, dropRules, hasRule, type EffectContext } from "../../lib/effectDraft";
 
+import type { SideEffects } from "../../types/game";
+
 type Apply = (context: EffectContext) => void;
 
 export const gain =
@@ -40,6 +42,12 @@ export const worsenFoe: Apply = ({ foe }) => {
 export const noRerolls: Apply = ({ foe }) => {
   foe.effects.noRerolls = true;
 };
+/** Lo que el agente mantiene durante toda la tirada. */
+export const hold =
+  (effects: SideEffects): Apply =>
+  ({ me }) => {
+    Object.assign(me.effects, effects);
+  };
 export const clearSight: Apply = ({ shot }) => {
   shot.obscured = false;
 };

@@ -97,7 +97,7 @@ const RULES: Record<string, RosterRule> = {
   "exaction-squad": { leaders: ["proctor-exactant"], repeatable: ["vigilant"], max: { gunner: 2, subductor: 4 } },
   "exodite-dragon-masters": { leaders: ["clanblade"], max: { drakolithe: 2 } },
   "farstalker-kinband": { leaders: ["kill-broker"], repeatable: ["warrior"], max: { hound: 2 } },
-  "fellgor-ravagers": { leaders: ["ironhorn"] },
+  "fellgor-ravagers": { leaders: ["ironhorn"], repeatable: ["warrior"] },
   "gellerpox-infected": {
     leaders: ["gellerpox-vulgrar"],
     max: { "gellerpox-glitchling": 4, "gellerpox-mutant": 3, "gellerpox-cursemite": 4, "gellerpox-sludge-grub": 4 },

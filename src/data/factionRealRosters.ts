@@ -7862,6 +7862,179 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Aplastador de choque armado con maza pesada a dos manos"
         ]
+      },
+      {
+        "id": "herd-goad",
+        "name": "Arreador",
+        "codename": "",
+        "role": "Azuzador de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-12.jpg",
+        "weapons": [
+          {
+            "id": "herd-goad-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "herd-goad-w2",
+            "name": "Látigo de espino (distancia)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Letal 4+",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "herd-goad-w3",
+            "name": "Látigo de espino (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Letal 4+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Control del látigo",
+            "description": "Un enemigo visible a 3\" o menos, si este agente no está en zona de control de otros enemigos, resta 1 al Atq de sus armas cuerpo a cuerpo (mínimo 1) y paga 1 PA más por Retirarse."
+          },
+          {
+            "name": "Azuzar la furia",
+            "description": "1 PA: otro Fellgor (no Chamán ni Cuernohierro) visible a 3\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Azuzador de la manada"
+        ]
+      },
+      {
+        "id": "mangler",
+        "name": "Destrozador",
+        "codename": "",
+        "role": "Bersérker de garras",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-13.jpg",
+        "weapons": [
+          {
+            "id": "mangler-w1",
+            "name": "Garras crueles",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Incesante",
+              "Cazador táctil*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cazador táctil",
+            "description": "Al combatir con las garras contra un agente agotado, tras tu primer golpe crítico de la secuencia puedes resolver de inmediato otro éxito como golpe."
+          },
+          {
+            "name": "Bersérker",
+            "description": "No puede Disparar (salvo En guardia, sin disparo gratis en la interrupción). Recoger marcador y las acciones de misión le cuestan 1 PA más (salvo Brecha y Accionar escotilla)."
+          },
+          {
+            "name": "Salvaje",
+            "description": "La primera vez que Combate en cada activación, si no queda incapacitado, puede Combatir gratis a continuación. No puede usar Desenfreno despiadado entre ambos combates."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Bersérker de garras"
+        ]
+      },
+      {
+        "id": "warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Guerrero de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/fellgor-ravagers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "warrior-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "warrior-w2",
+            "name": "Garrote",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          },
+          {
+            "id": "warrior-w3",
+            "name": "Hendedora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Frenesí del guerrero",
+            "description": "Con ficha de Frenesí no puede contar como herido."
+          }
+        ],
+        "keywords": [
+          "Devastadores Fellgor",
+          "Caos",
+          "Guerrero de la manada"
+        ]
       }
     ]
   },

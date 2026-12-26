@@ -106,6 +106,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     deathknell: [act("Tañido del gong")],
     fluxbray: [act("Ráfaga de cuchillas", 2)],
     gnarlscar: [act("Ataque implacable")],
+    "herd-goad": [act("Azuzar la furia")],
     shaman: [act("Rejuvenecimiento apoplético"), act("Manto de oscuridad")],
     vandal: [act("Golpe barrido")],
   },

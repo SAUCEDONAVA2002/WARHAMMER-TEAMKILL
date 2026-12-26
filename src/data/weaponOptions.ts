@@ -72,6 +72,7 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   },
   "fellgor-ravagers": {
     ironhorn: [[1, 5], [2, 3, 4]],
+    warrior: [[1, 2], [1, 3]],
   },
   "gellerpox-infected": {
     "gellerpox-mutant": [[1, 2], [1, 3]],

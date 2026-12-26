@@ -255,6 +255,14 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Cuando golpeas con un éxito usando esta arma en combate, puedes empujar al agente rival fuera de tu zona de control según la regla de la unidad.",
   },
+  "Cazador táctil*": {
+    key: "Cazador táctil*",
+    name: "Cazador táctil*",
+    patternHint: "Cazador táctil*",
+    shortSummary: "Golpe extra contra agentes agotados.",
+    officialRule:
+      "Al combatir con esta arma contra un agente agotado, la primera vez que golpees con un éxito crítico en la secuencia puedes resolver de inmediato otro de tus éxitos como golpe, antes que tu rival.",
+  },
   "Explosivo*": {
     key: "Explosivo*",
     name: "Explosivo*",
@@ -687,6 +695,7 @@ const RULE_PREFIX_ORDER = [
   "Impetuosa",
   "Abrasadora",
   "Explosivo*",
+  "Cazador táctil*",
   "Limitada",
   "Psíquica",
   "Empujón*",

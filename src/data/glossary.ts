@@ -574,6 +574,14 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Si resolviste algún dado de ataque y el blanco no queda incapacitado, gana una de tus fichas de Fragmento de neutrones. Al activarse sufre D3 de daño por cada una que tenga, con tiradas separadas.",
   },
+  "Acecho*": {
+    key: "Acecho*",
+    name: "Acecho*",
+    patternHint: "Acecho*",
+    shortSummary: "Letal 5+ con terreno en su zona de control.",
+    officialRule:
+      "Cuando este agente combate o contraataca con esta arma, si tiene terreno Ligero o Pesado en su zona de control, el arma tiene Letal 5+.",
+  },
   "Bombardeo de neutrones*": {
     key: "Bombardeo de neutrones*",
     name: "Bombardeo de neutrones*",
@@ -657,6 +665,7 @@ const RULE_PREFIX_ORDER = [
   "Barrido de fase*",
   "Fragmento de neutrones*",
   "Bombardeo de neutrones*",
+  "Acecho*",
   "Estrujar*",
   "Rociada*",
   "Quemar*",

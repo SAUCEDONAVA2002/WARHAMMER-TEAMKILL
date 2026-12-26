@@ -2173,6 +2173,246 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Médico de combate profano"
         ]
+      },
+      {
+        "id": "bl-brimstone-grenadier",
+        "name": "Granadero de Azufre",
+        "codename": "",
+        "role": "Demoledor traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-16.jpg",
+        "weapons": [
+          {
+            "id": "bl-brimstone-grenadier-w1",
+            "name": "Bomba diabólica",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Área 2\"",
+              "Devastadora 2",
+              "Limitada 1",
+              "Pesada (solo Reposición)",
+              "Penetración 1",
+              "Saturación"
+            ]
+          },
+          {
+            "id": "bl-brimstone-grenadier-w2",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-brimstone-grenadier-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Granadero",
+            "description": "Usa granadas frag y krak sin gastar los usos limitados del equipo, y mejora en 1 su Impacto."
+          },
+          {
+            "name": "Muerte explosiva",
+            "description": "Al quedar incapacitado, antes de retirarlo: tira 2D6 (1D6 si tiene un enemigo en su zona de control). Con algún 4+, cada agente visible a 2\" o menos sufre D3+2 de daño; si no había usado la bomba diabólica, D6+2."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Demoledor traidor"
+        ]
+      },
+      {
+        "id": "bl-commsman",
+        "name": "Operador de Comunicaciones",
+        "codename": "",
+        "role": "Operador de vox traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-17.jpg",
+        "weapons": [
+          {
+            "id": "bl-commsman-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-commsman-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal",
+            "description": "APOYO. 1 PA: otro Sangriento (no Ogrete) visible y a 6\" o menos suma 1 a su LPA hasta el final de su siguiente activación. No en control de enemigos."
+          },
+          {
+            "name": "Actuación sacrílega",
+            "description": "1 PA: ganas una ficha de Sangriento. Solo si ya tiene una tuya y no está en control de enemigos."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Operador de vox traidor"
+        ]
+      },
+      {
+        "id": "bl-flenser",
+        "name": "Desollador",
+        "codename": "",
+        "role": "Asesino cuerpo a cuerpo traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-18.jpg",
+        "weapons": [
+          {
+            "id": "bl-flenser-w1",
+            "name": "Cuchillas de desollar",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Acecho*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Acecho",
+            "description": "Al combatir o replicar, si tiene terreno Ligero o Pesado en su zona de control, las cuchillas tienen Letal 5+."
+          },
+          {
+            "name": "Desdichado",
+            "description": "Puede Cargar con orden Oculto. Si queda incapacitado durante un Combatir, golpea con uno de sus éxitos sin resolver antes de retirarlo."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Asesino cuerpo a cuerpo traidor"
+        ]
+      },
+      {
+        "id": "bl-thug",
+        "name": "Matón",
+        "codename": "",
+        "role": "Matón traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-19.jpg",
+        "weapons": [
+          {
+            "id": "bl-thug-w1",
+            "name": "Garrote pesado",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Brutal"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Duro",
+            "description": "Al combatir, replicar o ser disparado, el daño normal de 3 o más le inflige 1 menos. No se acumula con el estimulante Fortificado."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Matón traidor"
+        ]
+      },
+      {
+        "id": "bl-trooper",
+        "name": "Soldado Traidor",
+        "codename": "",
+        "role": "Soldado traidor",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/blooded/op-20.jpg",
+        "weapons": [
+          {
+            "id": "bl-trooper-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "bl-trooper-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación en grupo",
+            "description": "Al agotarse, activa a continuación otro Soldado Traidor listo antes que el rival (como mucho dos seguidos)."
+          }
+        ],
+        "keywords": [
+          "Sangrientos",
+          "Caos",
+          "Soldado traidor"
+        ]
       }
     ]
   },

@@ -45,7 +45,11 @@ const RULES: Record<string, RosterRule> = {
     leaders: ["bl-chieftain"],
     max: { "bl-gunner": 3 },
     weight: { "bl-enforcer": 2, "bl-ogryn": 2 },
-    shared: [{ ids: ["bl-gunner", "bl-sharpshooter"], max: 3 }],
+    repeatable: ["bl-trooper"],
+    shared: [
+      { ids: ["bl-gunner", "bl-sharpshooter"], max: 3 },
+      { ids: ["bl-brimstone-grenadier", "bl-butcher", "bl-commsman", "bl-corpseman", "bl-flenser", "bl-gunner", "bl-sharpshooter", "bl-thug", "bl-trench-sweeper"], max: 9 },
+    ],
   },
   "brood-brothers": {
     leaders: ["bb-commander"],

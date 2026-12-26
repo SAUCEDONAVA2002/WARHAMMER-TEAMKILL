@@ -90,6 +90,7 @@ export const GRENADIERS: Readonly<Record<string, Readonly<Record<string, Grenadi
       notice: "Bomba de viruela: si el enemigo saca 3+ en la prueba, además sufre daño igual a la mitad del dado, redondeando arriba.",
     },
   },
+  blooded: { "bl-brimstone-grenadier": EXPLOSIVE },
   "hearthkyn-salvagers": { "hearthkyn-grenadier": ALL_UNIVERSAL },
   "imperial-navy-breachers": { "breachers-grenadier": { free: ["frag", "krak", "stun"], betterHit: true } },
   "nobz-mob": {

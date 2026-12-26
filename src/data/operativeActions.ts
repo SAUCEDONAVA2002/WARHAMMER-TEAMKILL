@@ -44,6 +44,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "bc-technomedic": [act("Reparación Expeditiva")],
   },
   blooded: {
+    "bl-commsman": [act("Señal"), act("Actuación sacrílega")],
     "bl-corpseman": [act("Estimulantes")],
     "bl-enforcer": [act("Hacer cumplir")],
   },

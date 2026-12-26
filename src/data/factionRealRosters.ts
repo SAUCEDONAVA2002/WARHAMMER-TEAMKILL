@@ -16278,7 +16278,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "ratlings-raider-w3", "name": "Daga", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Tirachinas", "description": "Elige un punto de terreno visible a 6\"; se coloca a 6\" en horizontal de ese punto, fuera de alcance de control enemigo. Cuenta como Reposición; no si cargó, retrocedió o disparó." },
+          { "name": "Tirachinas", "description": "Elige un punto de terreno visible a 6\"; se coloca a 6\" en horizontal de ese punto, fuera de alcance de control enemigo y con ese punto visible. Cuenta como Reposición; no en alcance de control enemigo ni si cargó, retrocedió o disparó." },
           { "name": "Garfio", "description": "Al trepar, la distancia vertical cuenta como 2\"." }
         ],
         "keywords": ["Ratlings", "Imperium", "Escalador con garfio"]
@@ -16499,8 +16499,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Emboscada Subterránea", "description": "Una vez por punto de inflexión, cuando un enemigo acaba un movimiento de más de 2\" a 2\" de tu túnel, si está bajo tierra y preparado (o sin contraatacar) interrumpe: se activa o contraataca y debe disparar o combatir primero a ese enemigo." },
-          { "name": "Cazador Hipersensorial", "description": "Puede Cargar con orden Oculto si excavó en la misma activación o contraataque." }
+          { "name": "Emboscada Subterránea", "description": "Una vez por punto de inflexión, cuando un enemigo acaba un movimiento de más de 2\" a 2\" de tu túnel, si está bajo tierra y preparado (o sin haber contraactuado) interrumpe: se activa o contraactúa y debe disparar o combatir primero a ese enemigo." },
+          { "name": "Cazador Hipersensorial", "description": "Puede Cargar con orden Oculto si excavó en la misma activación o contraacción." }
         ],
         "keywords": [
           "Mantifex",
@@ -17409,7 +17409,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Bípode de arma pesada", "description": "Al disparar con un arma de su ficha, si no se ha movido en la activación o es un contraataque, esa arma gana Incesante; si ya la tenía, gana Implacable. Puede moverse después de disparar." }
+          { "name": "Bípode de arma pesada", "description": "Al disparar con un arma de su ficha, si no se ha movido en la activación o es una contraacción, esa arma gana Incesante; si ya la tenía, gana Implacable. Puede moverse después de disparar." }
         ],
         "keywords": [
           "Escuadra de Exploradores",
@@ -17565,7 +17565,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Rastrear Enemigo", "description": "Elige un enemigo ya activado a 8\" o menos: hasta el final del punto de inflexión las armas a distancia amigas ganan Buscar ligera contra él. No en alcance de control enemigo." },
+          { "name": "Rastrear Enemigo", "description": "Elige un enemigo a 8\" o menos: hasta el final del punto de inflexión las armas a distancia amigas ganan Buscar ligera contra él. No en alcance de control enemigo." },
           { "name": "Escaneo Auspex", "description": "Hasta su siguiente activación o su caída, los enemigos a 8\" o menos de él no pueden estar oscurecidos ante disparos amigos (el Francotirador con Óptica gana además Buscar ligera). No en alcance de control enemigo." }
         ],
         "keywords": [
@@ -18660,7 +18660,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "tempestus-aquilons-trooper-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Inserción Rápida", "description": "Gambito del primer punto de inflexión: cada Trooper totalmente en tu zona de despliegue puede recolocarse gratis acabando totalmente a 3\" o menos de ella." },
+          { "name": "Inserción Rápida", "description": "Gambito del primer punto de inflexión: cada Trooper totalmente en tu zona de despliegue puede hacer un Reposicionar gratis que acabe totalmente a 3\" o menos de ella." },
           { "name": "Aterrizaje Veloz", "description": "Al aterrizar puede colocarse a 4\" en horizontal de un marcador de Descenso." }
         ],
         "keywords": ["Tempestus Aquilons", "Imperium", "Infantería de salto"]

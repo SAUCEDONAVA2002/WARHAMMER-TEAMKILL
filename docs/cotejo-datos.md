@@ -1227,3 +1227,120 @@ Diferencias:
 | Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
 |---|---|---|---|---|
 | Campeón, Bendición del Abuelo | Título repetido en el texto; sin la excepción de incapacitado | No si está incapacitado | 1 | corregido |
+
+## Ratlings (Ratlings)
+
+Fuente: `eng_02-12_kill_team_team_rules_ratlings-mcwb10vhdu-5taehpo65u.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Reparador | RATLING FIXER | 2 / 5" / 5+ / 7 | 2 / 5" / 5+ / 7 | 4 de 4 | - / - | 1 | igual |
+| Perro de Combate | RATLING BATTLEMUTT | 2 / 6" / 5+ / 4 | 2 / 6" / 5+ / 4 | 1 de 1 | - / - | 1 | igual |
+| Bombardero | RATLING BOMBER | 2 / 5" / 4+ / 6 | 2 / 5" / 4+ / 6 | 4 de 4 | - / - | 2 | igual |
+| Bullgryn | BULLGRYN | 2 / 6" / 4+ / 16 | 2 / 6" / 4+ / 16 | 4 de 4 | - / - | 1 | igual |
+| Ogryn | OGRYN | 2 / 6" / 5+ / 16 | 2 / 6" / 5+ / 16 | 2 de 2 | - / - | 1 | igual |
+| Pez Gordo | RATLING BIG SHOT | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | - / - | 2 | igual |
+| Duro de Roer | RATLING HARDBIT | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 2 de 2 | - / - | 2 | igual |
+| Asaltante | RATLING RAIDER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 3 | corregido |
+| Sigiloso | RATLING SNEAK | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 3 | igual |
+| Francotirador | RATLING SNIPER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | - / - | 3 | igual |
+| Observador | RATLING SPOTTER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 4 | igual |
+| Alijero | RATLING STASHMASTER | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | - / - | 4 | igual |
+| Ladrón de Vox | RATLING VOX-THIEF | 2 / 5" / 5+ / 6 | 2 / 5" / 5+ / 6 | 3 de 3 | 1 / 1 | 4 | igual |
+
+Composición y topes (pág. 14): Reparador y 10 de la lista; solo se repiten Bullgryn, Ogryn y Francotirador, con máximo 3 entre Bullgryn y Ogryn: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Asaltante, Tirachinas | Sin exigir que el punto se vea desde el destino ni prohibirlo en control enemigo | Punto visible; no en alcance de control enemigo | 3 | corregido |
+
+Cambiar hasta tres de esas elecciones por un ardid a 0 PM (pág. 14) se revisa en la etapa 13.
+
+## Raveners (Mantifex)
+
+Fuente: `eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Ravener Prime | RAVENER PRIME | 3 / 7" / 5+ / 19 | 3 / 7" / 5+ / 19 | 2 de 2 | - / - | 1 | igual |
+| Tremorscythe | RAVENER TREMORSCYTHE | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 2 de 2 | - / - | 1 | corregido |
+| Escupeveneno | RAVENER VENOMSPITTER | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 4 de 4 | 1 / 1 | 2 | igual |
+| Demoledor | RAVENER WRECKER | 3 / 7" / 4+ / 18 | 3 / 7" / 4+ / 18 | 2 de 2 | - / - | 2 | igual |
+| Guerrero Ravener | RAVENER WARRIOR | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 2 de 2 | - / - | 2 | igual |
+| Garramaldita | RAVENER FELLTALON | 3 / 7" / 5+ / 18 | 3 / 7" / 5+ / 18 | 3 de 3 | 1 / 1 | 1 | igual |
+
+Composición y topes (pág. 13): Ravener Prime y 4 de la lista; solo se repite el Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Tremorscythe, Emboscada Subterránea y Cazador Hipersensorial | Contraatacar (se confundía con replicar) | Contraactuar (counteract) | 1 | corregido |
+
+## Scout Squad (Escuadra de Exploradores)
+
+Fuente: `eng_02-12_kill_team_team_rules_scout_squad-ypsc7zp9g9-laxgtgda9k.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento | SCOUT SERGEANT | 3 / 6" / 4+ / 11 | 3 / 6" / 4+ / 11 | 5 de 5 | - / - | 1 | igual |
+| Artillero Pesado | SCOUT HEAVY GUNNER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 6 de 6 | - / - | 1 | corregido |
+| Cazador | SCOUT HUNTER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 2 de 2 | - / - | 1 | igual |
+| Francotirador | SCOUT SNIPER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 4 de 4 | 1 / 1 | 1 | igual |
+| Rastreador | SCOUT TRACKER | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Guerrero | SCOUT WARRIOR | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 5 de 5 | - / - | 2 | igual |
+
+Composición y topes (pág. 13): Sargento y 8 de la lista; solo se repite el Guerrero; un Artillero Pesado de cada arma: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Artillero Pesado, Bípode de arma pesada | Contraataque | Contraacción (counteract) | 1 | corregido |
+| Rastreador, Rastrear Enemigo | Solo un enemigo ya activado | Cualquier enemigo a 8" o menos | 2 | corregido |
+
+## Tempestus Aquilons (Tempestus Aquilons)
+
+Fuente: `eng_tempestus_aquilons_online_rules-ulwuv6xiox-urjoo7nn95.pdf` (actualizado 26/08/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Tempestor | AQUILON TEMPESTOR | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 6 de 6 | 1 / 1 | 1 | igual |
+| Granadero | AQUILON GRENADIER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 1 | igual |
+| Artillero con Carabina de Fusión | AQUILON GUNNER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Artillero con Carabina de Plasma | AQUILON GUNNER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 2 | igual |
+| Precursor | AQUILON PRECURSOR | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Pistolero | AQUILON GUNFIGHTER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 1 | igual |
+| Tirador | AQUILON MARKSMAN | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 4 de 4 | - / - | 2 | igual |
+| Servotorreta | AQUILON SERVO‑SENTRY | 2 / 4" / 3+ / 10 | 2 / 4" / 3+ / 10 | 5 de 5 | - / - | 2 | igual |
+| Soldado | AQUILON TROOPER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 3 | corregido |
+
+Composición y topes (pág. 13): Tempestor, Servotorreta y 9 de la lista; solo se repite el Soldado: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Soldado, Inserción Rápida | Recolocarse gratis | Acción Reposicionar gratis | 3 | corregido |
+
+La ficha del Artillero es una sola para las dos carabinas; la app la separa en dos agentes.
+
+## Vespid Stingwings (Alas Aguijón Véspid)
+
+Fuente: `eng_28-10_kill_team_team_rules_vespid_stingwings-nlzpwv7uek-hi7rw05vox.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Líder de Cepa | VESPID STRAIN LEADER | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | - / - | 1 | igual |
+| Guardaenjambre | VESPID SWARMGUARD | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 3 de 3 | 2 / 2 | 2 | igual |
+| Velo Sombrío | VESPID SHADESTRAIN | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 2 | igual |
+| Dron de Supervisión | OVERSIGHT DRONE | 2 / 8" / 2+ / 5 | 2 / 8" / 2+ / 5 | 1 de 1 | 1 / 1 | 1 | igual |
+| Guerrero | VESPID WARRIOR | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 2 de 2 | - / - | 3 | igual |
+| Aguijón Largo | VESPID LONGSTING | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 3 de 3 | - / - | 1 | igual |
+| Estallido Celeste | VESPID SKYBLAST | 2 / 6" / 5+ / 9 | 2 / 6" / 5+ / 9 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 14): Líder de Cepa, Dron de Supervisión y 9 de la lista; solo se repite el Guerrero: la app coincide.
+
+Sin diferencias.

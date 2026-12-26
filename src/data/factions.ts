@@ -709,7 +709,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
       {
         name: "¡Sanitario!",
         description:
-          'La primera vez por punto de inflexión que otro agente Kasrkin amigo visible a 3" o menos vaya a resultar incapacitado (sin ninguno en zona de control enemiga), queda con 1 herida, realiza Correr gratis hasta tu zona de control y ambos restan 1 a su LPA hasta el final de sus próximas activaciones.',
+          'La primera vez por punto de inflexión que otro agente Kasrkin amigo visible a 3" o menos vaya a resultar incapacitado (sin ninguno en zona de control enemiga), queda con 1 herida y no puede caer en el resto de la acción; después puede Correr gratis hasta tu zona de control. Ambos restan 1 a su LPA hasta el final de sus próximas activaciones y, si fue en la activación del herido, esta termina. No si el médico cae o si también es blanco de ese disparo.',
       },
       {
         name: "Botiquín",
@@ -758,7 +758,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
       {
         name: "Mina de fusión",
         description:
-          "Lleva tu marcador de Mina de fusión; al realizar Colocar marcador con él puede ejecutar inmediatamente una acción libre de Correr.",
+          "Lleva tu marcador de Mina de fusión; puede Recogerlo y, al realizar Colocar marcador con él, ejecutar inmediatamente una acción libre de Correr. No puede colocarse en zona de control enemiga.",
       },
       {
         name: "Mina de proximidad",
@@ -877,13 +877,7 @@ const KASRKIN_OPERATIVES: OperativeTemplate[] = [
         rules: [],
       },
     ],
-    rules: [
-      {
-        name: "Selector de arma especial",
-        description:
-          "Hasta 4 Artilleros en el comando Kasrkin, eligiendo cada uno entre lanzallamas, lanzagranadas, fusil repetidor potenciado, rifle de fusión o rifle de plasma.",
-      },
-    ],
+    rules: [],
     keywords: ["Kasrkin", "Imperium", "Astra Militarum", "Tirador", "Artillero"],
   },
   {

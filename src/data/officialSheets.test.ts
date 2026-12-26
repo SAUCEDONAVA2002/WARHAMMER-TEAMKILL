@@ -113,7 +113,7 @@ const SHEETS: Record<string, Sheet> = {
     firefight: ["Maestría de jinete", "Espíritu superviviente", "Salto", "Hambre feral"],
     operatives: {
       "clanblade": { "Escudo de escamas": null, "Reflejo concentrado": null, "Punta de lanza del clan": null, "Cosecha del canto lunar": null, "Nimbo espectral": null, "Guardia de filo": null },
-      "stonesinger": { "Canto de renovación": 1, "Lamentos del mundo": null, "Gracia del viento": null, "Purificación de la luna pálida": null, "Ira de la tierra": null, "Sembrar las semillas": null },
+      "stonesinger": { "Canto de renovación": 1, "Lamentos del mundo": 1, "Gracia del viento": 1, "Purificación de la luna pálida": 1, "Ira de la tierra": null, "Sembrar las semillas": null },
       "leystalker": { "Apuntado": null, "Escamaoscura implacable": null, "Fantasma esquivo": null, "Disparo predestinado": null, "Verdugo nómada": null, "Centinela del nexo": null, "Manto del ocaso": null },
       "drakolithe": { "Evasión preternatural": null, "Bestia": null },
     },

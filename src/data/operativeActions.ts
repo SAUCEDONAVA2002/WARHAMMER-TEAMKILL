@@ -85,7 +85,14 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     malocator: [act("Veriscant")],
     marksman: [act("Óptica")],
   },
-  "exodite-dragon-masters": { stonesinger: [act("Canto de renovación", 1, ONCE_PER_ROUND)] },
+  "exodite-dragon-masters": {
+    stonesinger: [
+      act("Canto de renovación", 1, ONCE_PER_ROUND),
+      act("Lamentos del mundo", 1, ONCE_PER_ROUND),
+      act("Gracia del viento", 1, ONCE_PER_ROUND),
+      act("Purificación de la luna pálida"),
+    ],
+  },
   "farstalker-kinband": {
     "bow-hunter": [act("Energizar")],
     hound: [act("Recolectar")],
@@ -175,8 +182,6 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "pathfinders-shasui": [MARKERLIGHT],
     "pathfinders-comms-specialist": [MARKERLIGHT, act("Señal")],
     "pathfinders-drone-controller": [MARKERLIGHT, act("Pilotaje remoto", 1, { perActivation: undefined })],
-    "pathfinders-marksman": [MARKERLIGHT],
-    "pathfinders-weapons-expert": [MARKERLIGHT],
   },
   "phobos-strike-team": { "infiltrator-helix-adept": [act("Guantelete Helix")] },
   "plague-marines": {
@@ -208,6 +213,15 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   },
   "void-dancer-troupe": {
     shadowseer: [act("Niebla de sueños", 1, ONCE_PER_ROUND), act("Espejo de mentes")],
+  },
+  warpcoven: {
+    "warpcoven-hechicero": [
+      act("Destino: Protegido por el hado"),
+      act("Destino: Asolar el destino"),
+      act("Tempyrion: Ritual de reconstitución", 1, ONCE_PER_ROUND),
+      act("Tempyrion: Flujo temporal"),
+      act("Fuego Disforme: Inflamar"),
+    ],
   },
   "wolf-scouts": {
     "wolf-scouts-portacolmillos": [act("Bálsamos curativos", 1, ONCE_PER_ROUND)],

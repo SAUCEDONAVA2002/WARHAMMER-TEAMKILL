@@ -385,7 +385,9 @@ export function CombatSetup({ board, flow, factionsById, onPreviewClash }: Comba
                 {rules.blast > 0
                   ? `Área ${rules.blast}": después de este blanco disparas también a todos los agentes que vea a ${rules.blast}" o menos, los tuyos incluidos.`
                   : rules.torrentTargets
-                    ? `Ráfaga gemela ${rules.torrent}": después de este blanco puedes disparar a otro rival a ${rules.torrent}" o menos de él.`
+                    ? selected.weapon.rules.includes('Ráfaga 0"')
+                      ? "Ráfaga gemela: después de este blanco puedes disparar a otro blanco válido, fuera de la zona de control de tus agentes."
+                      : `Ráfaga gemela ${rules.torrent}": después de este blanco puedes disparar a otro rival a ${rules.torrent}" o menos de él.`
                     : `Ráfaga ${rules.torrent}": después de este blanco puedes disparar a otros rivales a ${rules.torrent}" o menos de él.`}
               </p>
             ) : null}

@@ -65,6 +65,9 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     "heavy-gunner": cross(any(1, 2), [[3]]),
     warrior: cross(any(1, 2), [[3]]),
   },
+  "exodite-dragon-masters": {
+    stonesinger: [[1, 2, 3, 4], [1, 2, 3, 4, 5]],
+  },
   "fellgor-ravagers": {
     ironhorn: [[1, 5], [2, 3, 4]],
   },

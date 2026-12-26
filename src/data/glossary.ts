@@ -519,6 +519,13 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Puede dispararse en la zona de control de un enemigo. No elijas un blanco válido: este agente es siempre el blanco principal, pero solo disparas contra los blancos secundarios.",
   },
+  "Ira de la tierra*": {
+    key: "Ira de la tierra*",
+    name: "Ira de la tierra*",
+    patternHint: "Ira de la tierra*",
+    shortSummary: "Letal 5+ contra blancos en cobertura.",
+    officialRule: "Si el blanco está en cobertura, esta arma tiene Letal 5+.",
+  },
   "Ráfaga gemela*": {
     key: "Ráfaga gemela*",
     name: "Ráfaga gemela*",
@@ -643,6 +650,7 @@ const RULE_PREFIX_ORDER = [
   "Llamas*",
   "Envuelto en llamas*",
   "Ráfaga gemela*",
+  "Ira de la tierra*",
   "Ritual*",
   "Arrastrar*",
   "Bípode*",

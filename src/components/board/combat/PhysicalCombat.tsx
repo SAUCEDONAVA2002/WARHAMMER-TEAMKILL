@@ -4,7 +4,7 @@ import { lookupWeaponRule } from "../../../data/glossary";
 import { teamReroll, teamRerollText, type TeamReroll } from "../../../data/teamRerolls";
 import { COMMAND_REROLL_COST, combatSetup, rollsHot, sideOf } from "../../../lib/combatStages";
 import { defenseCount, getRemainingWounds, parseWeaponRules, type ParsedWeaponRules } from "../../../lib/kt24Rules";
-import type { CombatRollState } from "../../../types/game";
+import type { CombatRollState, SideEffects } from "../../../types/game";
 import { HudButton, HudChip, IconButton } from "../../hud";
 import { splitAgentName } from "../boardUtils";
 import { FitText } from "../FitText";
@@ -20,12 +20,13 @@ interface Brief {
   notes: string[];
 }
 
-function rerollNotes(parsed: ParsedWeaponRules | null, team: TeamReroll | null): string[] {
+function rerollNotes(parsed: ParsedWeaponRules | null, team: TeamReroll | null, effects: SideEffects | undefined): string[] {
   return [
     ...(parsed?.balanced ? ["Equilibrado: repite 1 dado."] : []),
     ...(parsed?.ceaseless ? ["Incesante: repite todos los que quieras de un mismo resultado."] : []),
     ...(parsed?.relentless ? ["Implacable: repite todos los que quieras."] : []),
     ...(team ? [teamRerollText(team)] : []),
+    ...(effects?.powers ?? []).map(({ name, cost, text }) => `${name}${cost > 0 ? ` (${cost} PM)` : ""}: ${text}`),
   ];
 }
 
@@ -183,7 +184,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
   const [hotDie, setHotDie] = useState(0);
   const attacker = board.operatives.find((op) => op.id === combat.attackerOperativeId);
   const defender = board.operatives.find((op) => op.id === combat.defenderOperativeId);
-  const { physical, reply, spread } = combatSetup(combat);
+  const { physical, reply, spread, effects } = combatSetup(combat);
   if (!attacker || !defender || !physical) return null;
 
   const isFight = combat.mode === "fight";
@@ -198,8 +199,7 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
   const received = hot ? hotDamage(hotDie, combat.hitThreshold) : taken;
   const teamRerolls = (playerId: string, dice: "attack" | "defense") => {
     const player = board.playersById[playerId];
-    const rival = board.playersById[playerId === combat.attackerPlayerId ? combat.defenderPlayerId : combat.attackerPlayerId];
-    return player ? teamReroll(player.factionId, dice, rival?.factionId) : null;
+    return player ? teamReroll(player.factionId, dice) : null;
   };
 
   const apply = () => board.resolveCombat(combat, { dealt, taken: hot ? hotDamage(hotDie, combat.hitThreshold) : taken });
@@ -223,19 +223,19 @@ export function PhysicalCombat({ board, combat }: { board: BoardState; combat: C
             { dmgNormal: combat.dmgNormal, dmgCrit: combat.dmgCrit, rules: combat.weaponRules },
             combat.obscured,
           )}
-          rerolls={rerollNotes(parsed, teamRerolls(combat.attackerPlayerId, "attack"))}
+          rerolls={rerollNotes(parsed, teamRerolls(combat.attackerPlayerId, "attack"), effects?.attacker)}
         />
         {isFight && reply ? (
           <BriefPanel
             title={`${defenderName} con ${reply.name}`}
             brief={attackBrief(physical.replyAttacks, combat.saveThreshold, reply, false)}
-            rerolls={rerollNotes(parseWeaponRules(reply.rules), teamRerolls(combat.defenderPlayerId, "attack"))}
+            rerolls={rerollNotes(parseWeaponRules(reply.rules), teamRerolls(combat.defenderPlayerId, "attack"), effects?.defender)}
           />
         ) : (
           <BriefPanel
             title={`Se defiende ${defenderName}`}
             brief={defenseBrief(combat)}
-            rerolls={rerollNotes(null, teamRerolls(combat.defenderPlayerId, "defense"))}
+            rerolls={rerollNotes(null, teamRerolls(combat.defenderPlayerId, "defense"), effects?.defender)}
           />
         )}
       </div>

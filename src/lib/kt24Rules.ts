@@ -424,7 +424,7 @@ export function retainAttack(dice: DiceDieResult[], parsed: ParsedWeaponRules, o
     return kept;
   }
   if (parsed.punishing) {
-    const fail = kept.find((die) => !die.isSuccess);
+    const fail = kept.find((die) => !die.isSuccess && !die.settled);
     if (fail) Object.assign(fail, { isSuccess: true, retainedBy: "punishing" });
   }
   if (parsed.rending) upgrade("rending");

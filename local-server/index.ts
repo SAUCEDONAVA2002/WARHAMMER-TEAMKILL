@@ -30,14 +30,13 @@ import type {
 } from "../src/lib/backend";
 import {
   chooseMelee,
-  COMMAND_REROLL_COST,
   combatRev,
   combatSetup,
   CombatStageError,
   DISCARDED_COMBAT,
   keepDice,
   rerollDice,
-  rerollSummary,
+  rerollEntry,
   rollInApp,
   rollInAppSummary,
   settleFight,
@@ -45,6 +44,7 @@ import {
   sideContext,
   sideOf,
   startCombat,
+  stepCost,
   type CombatContext,
   type CombatPatch,
   type CombatSide,
@@ -796,25 +796,23 @@ type CombatPlayers = Pick<
 type Queryable = Pick<PGlite, "query">;
 
 async function loadCombatContext(db: Queryable, roomId: string, combat: CombatPlayers): Promise<CombatContext> {
-  const side = async (playerId: string, operativeId: string, rivalId: string) => {
-    const res = await db.query<PlayerDbRow & { max_wounds: number; damage: number; rival_faction: string | null }>(
-      `SELECT p.*, o.max_wounds, o.damage,
-              (SELECT r.faction_id FROM public.players r WHERE r.id = $4 AND r.room_id = $3) AS rival_faction
+  const side = async (playerId: string, operativeId: string) => {
+    const res = await db.query<PlayerDbRow & { max_wounds: number; damage: number }>(
+      `SELECT p.*, o.max_wounds, o.damage
        FROM public.players p JOIN public.operatives o ON o.player_id = p.id
        WHERE p.id = $1 AND o.id = $2 AND p.room_id = $3`,
-      [playerId, operativeId, roomId, rivalId],
+      [playerId, operativeId, roomId],
     );
     const row = res.rows[0];
     if (!row) throw new HttpError(404, "INVALID_COMBAT", "Falta un agente de esta tirada.");
     return sideContext(
       { commandPoints: row.command_points, factionId: row.faction_id },
       { maxWounds: row.max_wounds, damage: row.damage },
-      row.rival_faction ?? undefined,
     );
   };
   return {
-    attacker: await side(combat.attackerPlayerId, combat.attackerOperativeId, combat.defenderPlayerId),
-    defender: await side(combat.defenderPlayerId, combat.defenderOperativeId, combat.attackerPlayerId),
+    attacker: await side(combat.attackerPlayerId, combat.attackerOperativeId),
+    defender: await side(combat.defenderPlayerId, combat.defenderOperativeId),
   };
 }
 
@@ -1906,17 +1904,16 @@ async function handleApiRequest(
       const own: CombatSide = sideOf(combat, actor.id) ?? "defender";
       const rule = combatStepMatch[2] === "reroll" ? body.rule : undefined;
       const next = rule
-        ? rerollDice(combat, own, rule, body.dieIds ?? [], context)
+        ? rerollDice(combat, own, rule, body.dieIds ?? [], context, body.power)
         : keepDice(combat, body.side ?? own, context);
       await saveCombat(tx, combat.id, settleFight(next, context) ?? next);
       if (!rule) return;
 
-      const spends = rule === "command";
-      const left = actor.command_points - COMMAND_REROLL_COST;
-      if (spends) {
+      const cost = stepCost(combat, own, rule, body.power);
+      if (cost > 0) {
         const paid = await tx.query(
           `UPDATE public.players SET command_points = $1 WHERE id = $2 AND command_points = $3 RETURNING id`,
-          [left, actor.id, actor.command_points],
+          [actor.command_points - cost, actor.id, actor.command_points],
         );
         if (paid.rows.length === 0) {
           throw new HttpError(409, "CP_CHANGED", "Tus PM cambiaron mientras decidías. Revísalos y repite.");
@@ -1936,21 +1933,17 @@ async function handleApiRequest(
           ],
         );
       }
+      const entry = rerollEntry(
+        combat,
+        own,
+        { rule, dieIds: body.dieIds ?? [], power: body.power },
+        { displayName: actor.display_name, commandPoints: actor.command_points },
+        room.round,
+      );
       await tx.query(
-        `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
-         VALUES ($1, $2, $3, $4, $5, $6::jsonb)`,
-        [
-          room.id,
-          actor.id,
-          room.round,
-          spends ? "cp" : "combat",
-          rerollSummary(actor.display_name, rule, body.dieIds?.length ?? 0),
-          JSON.stringify({
-            combatId: combat.id,
-            rule,
-            ...(spends ? { delta: -COMMAND_REROLL_COST, total: left } : {}),
-          }),
-        ],
+        `INSERT INTO public.action_logs (room_id, player_id, operative_id, round, kind, summary, payload)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)`,
+        [room.id, actor.id, entry.operativeId, room.round, entry.kind, entry.summary, JSON.stringify(entry.payload)],
       );
     });
 

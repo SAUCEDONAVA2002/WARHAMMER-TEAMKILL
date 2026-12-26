@@ -8,6 +8,7 @@ import type {
   PlayerRecord,
   ReplyWeapon,
   RerollRule,
+  StagePower,
 } from "../types/game";
 import { teamReroll, teamRerollFits, teamRerollText, type TeamReroll } from "../data/teamRerolls";
 import {
@@ -26,13 +27,27 @@ import {
   getRemainingWounds,
   parseWeaponRules,
   readDie,
-  resolveShot,
   retainAttack,
   rollAttackPool,
   rollDefensePool,
   rollHot,
   seededRollD6,
 } from "./kt24Rules";
+import {
+  blocksForbidden,
+  canRaise,
+  canRerollDie,
+  combatSetup,
+  DICE_OF,
+  firstStrikeBonus,
+  hitOn,
+  powerHelps,
+  powerLimit,
+  resolvePoweredShot,
+  rulesOf,
+  spendPower,
+  usedPowers,
+} from "./powers";
 import { bestVantageCover } from "./vantage";
 
 /**
@@ -41,6 +56,7 @@ import { bestVantageCover } from "./vantage";
  * igual Supabase y el servidor local.
  */
 export type { CombatSide } from "./fight";
+export { combatSetup } from "./powers";
 
 export interface SideContext {
   commandPoints: number;
@@ -55,11 +71,10 @@ export type CombatContext = Record<CombatSide, SideContext>;
 export function sideContext(
   player: Pick<PlayerRecord, "commandPoints" | "factionId">,
   operative: Pick<OperativeState, "maxWounds" | "damage">,
-  rivalFactionId?: string,
 ): SideContext {
   return {
     commandPoints: player.commandPoints,
-    teamAttackReroll: teamReroll(player.factionId, "attack", rivalFactionId),
+    teamAttackReroll: teamReroll(player.factionId, "attack"),
     teamDefenseReroll: teamReroll(player.factionId, "defense"),
     woundsRemaining: getRemainingWounds(operative.maxWounds, operative.damage),
   };
@@ -110,36 +125,47 @@ export interface RerollOffer {
   /** Cuántos dados admite de una vez; sin tope, cualquiera. */
   limit: number | null;
   sameValue: boolean;
+  /** Qué dados se pueden elegir. */
+  fits: (die: DiceDieResult) => boolean;
   /** Solo en la regla del equipo: su tope cuenta también lo ya repetido en esta tirada. */
   team?: TeamReroll;
+  /** La regla de facción, el ardid o el equipo que se usa. */
+  power?: StagePower;
 }
 
 export const COMMAND_REROLL_COST = 1;
 
-const OFFERS: Record<Exclude<RerollRule, "team">, RerollOffer> = {
-  balanced: { rule: "balanced", limit: 1, sameValue: false },
-  ceaseless: { rule: "ceaseless", limit: null, sameValue: true },
-  relentless: { rule: "relentless", limit: null, sameValue: false },
-  command: { rule: "command", limit: 1, sameValue: false },
+const OFFERS: Record<Exclude<RerollRule, "team" | "power">, RerollOffer> = {
+  balanced: { rule: "balanced", limit: 1, sameValue: false, fits: canRerollDie },
+  ceaseless: { rule: "ceaseless", limit: null, sameValue: true, fits: canRerollDie },
+  relentless: { rule: "relentless", limit: null, sameValue: false, fits: canRerollDie },
+  command: { rule: "command", limit: 1, sameValue: false, fits: canRerollDie },
 };
+
+/** Se usa sin elegir dados. */
+export const isInstant = ({ power }: RerollOffer): boolean =>
+  power !== undefined && power.action.kind !== "reroll" && power.action.kind !== "raise";
+
+const isReroll = ({ power }: RerollOffer): boolean => !power || power.action.kind === "reroll";
 
 /** Lo que había salido en los dados que un lado ya repitió con reglas de su equipo. */
 const teamResults = (dice: DiceDieResult[]): number[] =>
   dice.flatMap((die) => (die.rerollRule === "team" && die.rerolledFrom !== undefined ? [die.rerolledFrom] : []));
 
-/** Si esos dados se pueden repetir juntos con esa regla. */
+/** Si esos dados se pueden elegir juntos con esa regla. */
 export function offerFits(offer: RerollOffer, dice: DiceDieResult[], chosen: DiceDieResult[]): boolean {
-  if (!chosen.every(canRerollDie)) return false;
+  if (!chosen.every(offer.fits)) return false;
   if (offer.team) return teamRerollFits(offer.team, [...teamResults(dice), ...chosen.map((die) => die.value)]);
   if (offer.limit !== null && chosen.length > offer.limit) return false;
   return !offer.sameValue || new Set(chosen.map((die) => die.value)).size <= 1;
 }
 
 function teamOffer(team: TeamReroll, dice: DiceDieResult[]): RerollOffer {
-  if (team === "any") return { rule: "team", limit: null, sameValue: false, team };
+  const offer = { rule: "team", fits: canRerollDie, team } as const;
+  if (team === "any") return { ...offer, limit: null, sameValue: false };
   return team.sameResult > 0
-    ? { rule: "team", limit: null, sameValue: true, team }
-    : { rule: "team", limit: team.single - teamResults(dice).length, sameValue: false, team };
+    ? { ...offer, limit: null, sameValue: true }
+    : { ...offer, limit: team.single - teamResults(dice).length, sameValue: false };
 }
 
 export class CombatStageError extends Error {
@@ -152,11 +178,6 @@ export class CombatStageError extends Error {
   }
 }
 
-const DICE_OF = { attacker: "attackDice", defender: "defenseDice" } as const;
-
-export const combatSetup = (combat: Pick<CombatRollState, "attackDice">): CombatSetup =>
-  combat.attackDice[0]?.setup ?? {};
-
 /** Un disparo contra varios blancos tira Sobrecalentamiento una sola vez, con el primero. */
 export const rollsHot = (combat: Pick<CombatRollState, "attackDice" | "weaponRules">): boolean =>
   parseWeaponRules(combat.weaponRules).hot && (combatSetup(combat).spread?.doneIds.length ?? 1) <= 1;
@@ -168,9 +189,6 @@ const touch = (dice: DiceDieResult[]): DiceDieResult[] =>
   dice.map((die, i) => (i === 0 ? { ...die, rev: (die.rev ?? 0) + 1 } : die));
 
 const lock = (dice: DiceDieResult[]): DiceDieResult[] => dice.map((die) => ({ ...die, locked: true }));
-
-export const canRerollDie = (die: DiceDieResult): boolean =>
-  !die.autoRetained && !die.locked && die.rerolledFrom === undefined;
 
 type Decision = Pick<CombatRollState, "mode" | "status" | "attackDice" | "defenseDice" | "meleePairs">;
 
@@ -192,16 +210,33 @@ export function decidingSides(combat: Decision): CombatSide[] {
 /** Cambia con cada decisión del ataque y con cada dado gastado en cuerpo a cuerpo. */
 export const combatRev = (combat: Pick<CombatRollState, "attackDice">): number => combat.attackDice[0]?.rev ?? 0;
 
-/** Reglas con las que un lado puede repetir ahora mismo. El PM va aparte: se ofrece aunque falte. */
+/** Lo que un lado puede usar ahora y le sirve de algo. Un ardid o una regla no se usa dos veces en la misma tirada. */
+function powerOffers(combat: StagedCombat, side: CombatSide, { commandPoints }: SideContext): RerollOffer[] {
+  if (isLocked(combat[DICE_OF[side]])) return [];
+  const used = usedPowers(combat, side);
+  const repeated = (power: StagePower) =>
+    used.some(({ id, group }) => id === power.id || (group !== undefined && group === power.group));
+  return (combatSetup(combat).effects?.[side]?.powers ?? [])
+    .filter((power) => power.cost <= commandPoints && !repeated(power) && powerHelps(combat, side, power))
+    .map((power) => ({
+      rule: "power",
+      limit: powerLimit(combat, power),
+      sameValue: power.action.kind === "reroll" && Boolean(power.action.sameValue),
+      fits: power.action.kind === "reroll" ? canRerollDie : canRaise(combat, side, power),
+      power,
+    }));
+}
+
+/** Reglas con las que un lado puede repetir o cambiar dados ahora mismo. */
 export function rerollOffers(combat: StagedCombat, side: CombatSide, context: SideContext): RerollOffer[] {
   const dice = combat[DICE_OF[side]];
   const open = dice.filter(canRerollDie);
-  if (open.length === 0) return [];
+  const powers = powerOffers(combat, side, context);
+  if (combatSetup(combat).effects?.[side]?.noRerolls) return powers.filter((offer) => !isReroll(offer));
+  if (open.length === 0) return powers;
   const attacks = combat.mode === "fight" || side === "attacker";
   const used = new Set(dice.map((die) => die.rerollRule));
-  const parsed = attacks
-    ? parseWeaponRules(side === "attacker" ? combat.weaponRules : (combatSetup(combat).reply?.rules ?? []))
-    : null;
+  const parsed = attacks ? parseWeaponRules(rulesOf(combat, side)) : null;
   const rules: (keyof typeof OFFERS)[] = [];
   if (parsed) {
     for (const rule of ["balanced", "ceaseless", "relentless"] as const) {
@@ -215,20 +250,22 @@ export function rerollOffers(combat: StagedCombat, side: CombatSide, context: Si
     const offer = teamOffer(team, dice);
     if (open.some((die) => offerFits(offer, dice, [die]))) offers.push(offer);
   }
-  return offers;
+  return [...powers, ...offers];
 }
 
 /** Sin nada que ganar no hay pregunta: todo críticos, o una defensa sin éxitos que parar. */
 function hasDecision(combat: StagedCombat, side: CombatSide, context: SideContext): boolean {
-  if (combat[DICE_OF[side]].filter(canRerollDie).every((die) => die.value === 6)) return false;
   if (combat.mode === "shoot" && side === "defender") {
     if (!combat.attackDice.some((die) => die.isSuccess && !die.cancelledBy)) return false;
   }
-  return rerollOffers(combat, side, context).length > 0;
+  const dice = combat[DICE_OF[side]];
+  return rerollOffers(combat, side, context).some(
+    (offer) => isInstant(offer) || dice.some((die) => offer.fits(die) && (!isReroll(offer) || die.value !== 6)),
+  );
 }
 
 function rollDefense(combat: StagedCombat, woundsRemaining: number): StagedCombat {
-  const parsed = parseWeaponRules(combat.weaponRules);
+  const parsed = parseWeaponRules(rulesOf(combat, "attacker"));
   const attackDice = lock(retainAttack(combat.attackDice, parsed, combat.obscured));
   const { stormShield, vantageCover } = combatSetup(combat);
   const improved = vantageCover
@@ -260,13 +297,8 @@ function rollDefense(combat: StagedCombat, woundsRemaining: number): StagedComba
 }
 
 function finishShot(combat: StagedCombat): StagedCombat {
-  const shot = resolveShot({
-    attackDice: combat.attackDice,
-    defenseDice: combat.defenseDice,
-    parsed: parseWeaponRules(combat.weaponRules),
-    dmgNormal: combat.dmgNormal,
-    dmgCrit: combat.dmgCrit,
-  });
+  const ignoring = usedPowers(combat, "defender").some(({ action }) => action.kind === "ignore");
+  const shot = resolvePoweredShot(combat, ignoring);
   return {
     ...combat,
     attackDice: shot.attackDice,
@@ -278,7 +310,7 @@ function finishShot(combat: StagedCombat): StagedCombat {
 }
 
 const withHot = (done: StagedCombat): StagedCombat =>
-  rollsHot(done) ? { ...done, hotRoll: rollHot(`${done.seed}:hot`, done.hitThreshold) } : done;
+  rollsHot(done) ? { ...done, hotRoll: rollHot(`${done.seed}:hot`, hitOn(done, "attacker")) } : done;
 
 /** El cuerpo a cuerpo con lo elegido hasta ahora. Si aún no se abrió, retiene los dados aquí. */
 export function meleeFight(
@@ -288,19 +320,22 @@ export function meleeFight(
   const { reply } = combatSetup(combat);
   const attacker = {
     dice: combat.attackDice,
-    rules: combat.weaponRules,
+    rules: rulesOf(combat, "attacker"),
     dmgNormal: combat.dmgNormal,
     dmgCrit: combat.dmgCrit,
     woundsRemaining: wounds.attacker.woundsRemaining,
+    firstStrike: firstStrikeBonus(combat, "attacker"),
   };
   const defender = {
     dice: combat.defenseDice,
-    rules: reply?.rules ?? [],
+    rules: rulesOf(combat, "defender"),
     dmgNormal: reply?.dmgNormal ?? 0,
     dmgCrit: reply?.dmgCrit ?? 0,
     woundsRemaining: wounds.defender.woundsRemaining,
+    firstStrike: firstStrikeBonus(combat, "defender"),
   };
-  return combat.meleePairs ? { attacker, defender, steps: combat.meleePairs } : openFight(attacker, defender);
+  const fight = combat.meleePairs ? { attacker, defender, steps: combat.meleePairs } : openFight(attacker, defender);
+  return { ...fight, noBlocks: blocksForbidden(combat) };
 }
 
 /** Guarda lo elegido y, si ya no queda nada por decidir, el daño. */
@@ -506,25 +541,31 @@ function assertDeciding(combat: StagedCombat, side: CombatSide): void {
   }
 }
 
-/** Repite los dados elegidos con la regla dada. El PM lo cobra quien llama. */
+/** Usa una regla: repite los dados elegidos o hace lo que diga su poder. Los PM los cobra quien llama. */
 export function rerollDice(
   combat: StagedCombat,
   side: CombatSide,
   rule: RerollRule,
   dieIds: string[],
   context: CombatContext,
+  powerId?: string,
 ): StagedCombat {
   assertDeciding(combat, side);
   const key = DICE_OF[side];
   const chosen = combat[key].filter((die) => dieIds.includes(die.id));
-  const offer = rerollOffers(combat, side, context[side]).find((o) => o.rule === rule);
+  const offer = rerollOffers(combat, side, context[side]).find((o) => o.rule === rule && o.power?.id === powerId);
   if (!offer) {
     throw rule === "command"
       ? new CombatStageError("No te quedan PM para repetir.", "NO_CP")
       : new CombatStageError("Esa regla ya no está disponible en esta tirada.", "INVALID_REROLL");
   }
-  if (chosen.length === 0 || chosen.length !== new Set(dieIds).size || !chosen.every(canRerollDie)) {
-    throw new CombatStageError("Elige dados que todavía se puedan repetir.", "INVALID_REROLL");
+  const left = context[side].commandPoints - stepCost(combat, side, rule, powerId);
+  const after = { ...context, [side]: { ...context[side], commandPoints: left } };
+  if (offer.power && isInstant(offer)) {
+    return advance({ ...combat, [key]: touch(spendPower(combat, side, offer.power, [])) }, side, after);
+  }
+  if (chosen.length === 0 || chosen.length !== new Set(dieIds).size || !chosen.every(offer.fits)) {
+    throw new CombatStageError("Elige dados que todavía se puedan cambiar.", "INVALID_REROLL");
   }
   if (!offerFits(offer, combat[key], chosen)) {
     throw new CombatStageError(
@@ -532,26 +573,25 @@ export function rerollDice(
         ? teamRerollText(offer.team)
         : offer.sameValue
           ? "Con esa regla los dados tienen que haber sacado lo mismo."
-          : `Con esa regla se repite ${offer.limit} dado.`,
+          : `Con esa regla ${offer.limit === 1 ? "se elige 1 dado" : `se eligen ${offer.limit} dados como mucho`}.`,
       "INVALID_REROLL",
     );
   }
 
-  const hit = side === "attacker" ? combat.hitThreshold : combat.saveThreshold;
+  if (offer.power && !isReroll(offer)) {
+    return advance({ ...combat, [key]: touch(spendPower(combat, side, offer.power, dieIds)) }, side, after);
+  }
+
+  const hit = hitOn(combat, side);
   const crit =
     side === "attacker" ? combat.critThreshold : parseWeaponRules(combatSetup(combat).reply?.rules ?? []).lethal;
   const obscured = combat.mode === "shoot" && side === "attacker" && combat.obscured;
-  const dice = combat[key].map((die) => {
+  const dice = (offer.power ? spendPower(combat, side, offer.power, dieIds) : combat[key]).map((die) => {
     if (!dieIds.includes(die.id)) return die;
     const [value] = seededRollD6(`${combat.seed}:reroll:${die.id}`, 1);
     return { ...die, value, ...readDie(value, hit, crit, obscured), rerolledFrom: die.value, rerollRule: rule };
   });
-  const spent = rule === "command" ? COMMAND_REROLL_COST : 0;
-  return advance(
-    { ...combat, [key]: touch(dice) },
-    side,
-    { ...context, [side]: { ...context[side], commandPoints: context[side].commandPoints - spent } },
-  );
+  return advance({ ...combat, [key]: touch(dice) }, side, after);
 }
 
 /** "Dejar así": cierra la decisión de un lado y sigue. */
@@ -603,12 +643,39 @@ export const REROLL_NAME: Record<RerollRule, string> = {
   relentless: "Implacable",
   command: "Repetición de mando",
   team: "una regla de su equipo",
+  power: "una regla de su equipo",
 };
 
-export const rerollSummary = (playerName: string, rule: RerollRule, count: number): string =>
-  `${playerName} repitió ${count} ${count === 1 ? "dado" : "dados"} con ${REROLL_NAME[rule]}${
-    rule === "command" ? ` (${COMMAND_REROLL_COST} PM)` : ""
-  }.`;
+const powerOf = (combat: Pick<CombatRollState, "attackDice">, side: CombatSide, powerId?: string): StagePower | undefined =>
+  combatSetup(combat).effects?.[side]?.powers?.find(({ id }) => id === powerId);
+
+/** Los PM que cuesta usar esa regla. */
+export const stepCost = (combat: Pick<CombatRollState, "attackDice">, side: CombatSide, rule: RerollRule, powerId?: string): number =>
+  rule === "command" ? COMMAND_REROLL_COST : (powerOf(combat, side, powerId)?.cost ?? 0);
+
+/** Cómo queda en el registro. Un ardid o un uso limitado se apunta para no poder repetirlo antes de tiempo. */
+export function rerollEntry(
+  combat: Pick<CombatRollState, "id" | "attackDice" | "attackerOperativeId" | "defenderOperativeId">,
+  side: CombatSide,
+  { rule, dieIds, power: powerId }: { rule: RerollRule; dieIds: readonly string[]; power?: string },
+  player: Pick<PlayerRecord, "displayName" | "commandPoints">,
+  round: number,
+) {
+  const cost = stepCost(combat, side, rule, powerId);
+  const power = rule === "power" ? powerOf(combat, side, powerId) : undefined;
+  const count = dieIds.length;
+  const repeats = `repitió ${count} ${count === 1 ? "dado" : "dados"} con ${power?.name ?? REROLL_NAME[rule]}`;
+  const did = power && power.action.kind !== "reroll" ? `usó ${power.name}` : repeats;
+  const use = power?.ploy
+    ? { ploy: power.ploy, ployRound: round, ployKind: "firefight" }
+    : { combatId: combat.id, ...(power ? { [power.tracked ? "effect" : "power"]: power.id } : {}) };
+  return {
+    operativeId: power ? (side === "attacker" ? combat.attackerOperativeId : combat.defenderOperativeId) : null,
+    kind: cost > 0 ? ("cp" as const) : ("combat" as const),
+    summary: `${player.displayName} ${did}${cost > 0 ? ` (${cost} PM)` : ""}.`,
+    payload: { ...use, rule, ...(cost > 0 ? { delta: -cost, total: player.commandPoints - cost } : {}) },
+  };
+}
 
 /** Lo que la réplica hizo a quien atacó. La sala no lo aplica sola. */
 export function replyDamage(combat: Pick<CombatRollState, "mode" | "meleePairs">): number {

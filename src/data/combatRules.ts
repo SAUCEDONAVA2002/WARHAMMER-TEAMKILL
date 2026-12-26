@@ -24,7 +24,7 @@ export interface CombatRule {
 const TWO_ACTIONS = "Puede hacer 2 disparos o 2 combates en esta activación.";
 const EXTRA_COVER =
   "Si retiene alguna salvación por cobertura, puede retener una más o convertir una en crítica.";
-const IGNORE_ONCE = "Una vez por batalla puede ignorar el daño Normal de un dado.";
+const IGNORE_ONCE = "Una vez por batalla, si no lo gastó al recibir un disparo, puede ignorar el daño Normal de un dado.";
 const IGNORE_FIGHT = "Una vez por ronda, en combate, puede ignorar el daño de un éxito normal.";
 const CRIT_AS_NORMAL = "Puede hacer que un crítico recibido haga daño Normal.";
 const LESS_FROM_THREE = "En combate, cada daño Normal o Crítico de 3 o más le hace 1 menos.";
@@ -39,7 +39,7 @@ const NOBS = ["killa-boss", "boss-nob", "dakka-boss", "hacka-boss", "klaw-boss",
 export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "angels-of-death", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con arma bólter; si los dos son con rifle bólter de francotirador o bólter pesado, el segundo cuesta 1 PA más.` },
   { factionId: "angels-of-death", role: "any", text: "Aplica tus Tácticas de Capítulo, primaria y secundaria." },
-  { factionId: "angels-of-death", onlyFor: ["aod-captain"], role: "defend", text: IGNORE_ONCE },
+  { factionId: "angels-of-death", onlyFor: ["aod-captain"], role: "any", kind: "fight", text: IGNORE_ONCE },
   { factionId: "angels-of-death", onlyFor: ["aod-eliminator"], role: "defend", kind: "shoot", text: EXTRA_COVER },
   { factionId: "angels-of-death", onlyFor: ["aod-grenadier"], role: "attack", kind: "shoot", text: "Granadero: granadas de fragmentación y krak sin gastar usos limitados, con el Impacto mejorado en 1." },
 
@@ -51,11 +51,9 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "blooded", onlyFor: ["bl-sharpshooter"], role: "defend", kind: "shoot", text: "Si retiene alguna salvación por cobertura, puede retener una más." },
   { factionId: "blooded", onlyFor: ["bl-trench-sweeper"], role: "defend", kind: "shoot", text: "Puede repetir los dados de defensa que quiera." },
 
-  { factionId: "brood-brothers", role: "any", text: "Fuego cruzado: puedes retirar fichas del enemigo para repetir un dado de ataque por cada una." },
   { factionId: "brood-brothers", onlyFor: ["bb-primus"], role: "attack", text: TWO_ACTIONS },
   { factionId: "brood-brothers", onlyFor: ["brood-brothers-agitator"], role: "any", kind: "fight", text: IGNORE_FIGHT },
   { factionId: "brood-brothers", onlyFor: ["brood-brothers-veteran"], role: "defend", text: "El daño Normal de 3 o más le hace 1 menos." },
-  { factionId: "brood-brothers", needs: "brood-brothers-agitator", role: "any", text: 'Si el enemigo está a 6" o menos del Agitador, puede repetir un dado de ataque.' },
   { factionId: "brood-brothers", needs: "brood-brothers-medic", othersOnly: true, role: "defend", text: medic("1 herida (no vale para el Patriarca)") },
 
   { factionId: "canoptek-circle", needs: "canoptek-reanimator", othersOnly: true, role: "defend", text: 'Si va a caer a 6" o menos del Reanimador (o ambos en la matriz), puede quedarse con 1 herida. Una vez por ronda, sin enemigos en contacto con ninguno de los dos.' },
@@ -77,7 +75,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "deathwatch", onlyFor: ["deathwatch-blademaster"], role: "any", kind: "fight", text: BLOCK_FIRST },
   { factionId: "deathwatch", onlyFor: ["deathwatch-demolisher"], role: "any", kind: "fight", text: `${LESS_FROM_THREE} No se suma a El escudo que mata.` },
 
-  { factionId: "elucidian-starstriders", onlyFor: ["voidmaster"], role: "defend", text: IGNORE_ONCE },
+  { factionId: "elucidian-starstriders", onlyFor: ["voidmaster"], role: "any", kind: "fight", text: IGNORE_ONCE },
   { factionId: "elucidian-starstriders", needs: "lectro-maester", role: "defend", kind: "shoot", text: 'A 4" o menos del Lectro-Maester puede repetir un dado de defensa.' },
   { factionId: "elucidian-starstriders", needs: "rejuvenat-adept", othersOnly: true, role: "defend", text: medic("3 heridas") },
 
@@ -98,7 +96,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "gellerpox-infected", onlyFor: ["gellerpox-vulgrar", "gellerpox-bloatspawn", "gellerpox-fleshscreamer", "gellerpox-lumberghast", "gellerpox-mutant"], role: "defend", text: minusOn(4) },
   { factionId: "gellerpox-infected", onlyFor: ["gellerpox-mutant"], role: "defend", text: CRIT_AS_NORMAL },
 
-  { factionId: "goremongers", onlyFor: ["goremonger-blood-herald"], role: "defend", text: IGNORE_ONCE },
+  { factionId: "goremongers", onlyFor: ["goremonger-blood-herald"], role: "any", kind: "fight", text: IGNORE_ONCE },
   { factionId: "goremongers", onlyFor: ["goremonger-skullclaimer"], role: "defend", text: CRIT_AS_NORMAL },
 
   { factionId: "hand-of-the-archon", role: "any", text: "Puedes gastar 1 ficha de Dolor para repetir todos los dados de un mismo resultado." },
@@ -106,8 +104,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "hand-of-the-archon", onlyFor: ["hota-crimson-duellist"], role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "hand-of-the-archon", onlyFor: ["hota-skysplinter-assassin"], role: "attack", kind: "shoot", text: "Si no marca, puede disparar 2 veces, y una de ellas (solo una) debe ser con el alanavaja." },
 
-  { factionId: "hearthkyn-salvagers", role: "any", text: "Por cada ficha de Rencor del enemigo puedes convertir un éxito normal en crítico." },
-  { factionId: "hearthkyn-salvagers", onlyFor: ["hearthkyn-theyn"], role: "defend", text: IGNORE_ONCE },
+  { factionId: "hearthkyn-salvagers", onlyFor: ["hearthkyn-theyn"], role: "any", kind: "fight", text: IGNORE_ONCE },
   { factionId: "hearthkyn-salvagers", onlyFor: ["hearthkyn-dozr"], role: "any", kind: "fight", text: "El daño Normal de 4 o más le hace 1 menos." },
   { factionId: "hearthkyn-salvagers", needs: "hearthkyn-field-medic", othersOnly: true, role: "defend", text: medic("1 herida") },
 
@@ -122,7 +119,6 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-questkeeper"], role: "defend", text: minusOn(5) },
   { factionId: "inquisitorial-agents", onlyFor: ["inquisitorial-death-world-veteran"], role: "any", kind: "fight", text: IGNORE_FIGHT },
-  { factionId: "inquisitorial-agents", needs: "inquisitorial-hexorcist", role: "any", text: 'Un enemigo visible a 6" o menos de tu Hexorcista no puede repetir dados.' },
 
   { factionId: "kasrkin", role: "attack", kind: "shoot", text: "Si no se mueve, puede disparar 2 veces con pistola bólter o arma láser de alta potencia." },
   { factionId: "kasrkin", skill: "for-cadia", role: "attack", kind: "fight", text: "Su primer golpe hace 1 de daño más." },
@@ -133,7 +129,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "kommandos", onlyFor: ["kommandos-boss-nob"], role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
 
   { factionId: "legion-of-the-damned", role: "attack", text: "Con Pyromortis 3 o más puede hacer 2 disparos (al menos uno con pistola bólter o bólter) o 2 combates en esta activación." },
-  { factionId: "legion-of-the-damned", onlyFor: ["legion-of-the-damned-sergeant"], role: "defend", text: IGNORE_ONCE },
+  { factionId: "legion-of-the-damned", onlyFor: ["legion-of-the-damned-sergeant"], role: "any", kind: "fight", text: IGNORE_ONCE },
 
   { factionId: "murderwing", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter.` },
 
@@ -152,9 +148,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "nemesis-claw", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter o bólter.` },
   { factionId: "nemesis-claw", role: "defend", kind: "shoot", text: 'Queda oscurecido si está a más de 8" de los enemigos que lo ven y tiene terreno pesado en su alcance de control o parte de la peana bajo terreno elevado.' },
   { factionId: "nemesis-claw", onlyFor: ["nemesis-claw-skinthief"], role: "any", kind: "fight", text: "Todo daño de 3 o más le hace 1 menos." },
-  { factionId: "nemesis-claw", needs: "nemesis-claw-screecher", role: "any", text: 'Un enemigo a 3" o menos de tu Aullador no puede repetir dados de ataque.' },
 
-  { factionId: "novitiates", role: "any", text: "Un acto de Fe por secuencia: 1 punto repite un dado, 2 puntos convierten un éxito normal en crítico." },
   { factionId: "novitiates", onlyFor: ["novitiates-penitent"], role: "attack", kind: "fight", text: "Tras combatir, si sigue en pie, puede hacer otro combate gratis (2 seguidos como máximo)." },
   { factionId: "novitiates", needs: "novitiates-hospitaller", othersOnly: true, role: "defend", text: medic("1 herida") },
 
@@ -178,17 +172,14 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "sanctifiers", onlyFor: ["miraculist"], role: "defend", text: "La primera vez que vaya a caer en la batalla queda con 1 herida y se descartan los dados que falten." },
 
   { factionId: "scout-squad", onlyFor: ["sergeant"], role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con escopeta, pistola bólter o bólter.` },
-  { factionId: "scout-squad", role: "any", text: "Contra un enemigo con tu ficha de Objetivo puede repetir un dado de ataque." },
   { factionId: "scout-squad", onlyFor: ["sniper"], role: "defend", kind: "shoot", text: EXTRA_COVER },
 
   { factionId: "spectre-squad", role: "defend", kind: "shoot", text: EXTRA_COVER },
-  { factionId: "spectre-squad", needs: "spectre-squad-loader", othersOnly: true, role: "attack", kind: "shoot", text: "Con el Cargador cerca, puede repetir un dado de ataque." },
   { factionId: "spectre-squad", needs: "field-medicae", othersOnly: true, role: "defend", text: medic("1 herida") },
 
   { factionId: "tempestus-aquilons", onlyFor: ["tempestus-aquilons-servo-sentry"], role: "attack", kind: "shoot", text: "Puede hacer 2 disparos en esta activación." },
   { factionId: "tempestus-aquilons", onlyFor: ["precursor"], role: "attack", kind: "fight", text: "Tras resolver su primer dado puede resolver otro antes que el rival." },
 
-  { factionId: "vespid-stingwings", role: "attack", kind: "shoot", text: "Puedes gastar 1 punto de Comunión para repetir un dado." },
   { factionId: "vespid-stingwings", onlyFor: ["shadestrain"], role: "defend", kind: "shoot", text: "Sus salvaciones por cobertura son críticas." },
 
   { factionId: "void-dancer-troupe", role: "attack", text: "Aplica el Galardón que tenga: Equilibrado en combate o a distancia." },

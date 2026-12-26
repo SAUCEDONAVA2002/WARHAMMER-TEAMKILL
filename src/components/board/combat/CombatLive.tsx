@@ -190,6 +190,8 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
         })
       : null;
   const reroll = useReroll(board, combat, myTurn && !choosing ? mySide : null);
+  // Con varias reglas para elegir, los botones necesitan el sitio de los retratos.
+  const tight = choosing || reroll.offers.length > 2;
   const melee = useMelee(fight, myTurn ? mySide : null);
 
   if (!attacker || !defender) return null;
@@ -235,8 +237,8 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
         {attackerName} ataca a {defenderName} con {combat.weaponName}
       </h2>
       <div className="live-corners grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] items-start gap-2">
-        <Corner op={attacker} board={board} damage={revealed ? selfDamage : fight ? damageBy(fight, "defender") : null} owed={revealed ? replyDamage(combat) : 0} side="left" compact={choosing} />
-        <div className={`flex flex-col items-center justify-center gap-1 text-center ${choosing ? "self-center" : FRAME_HEIGHT}`}>
+        <Corner op={attacker} board={board} damage={revealed ? selfDamage : fight ? damageBy(fight, "defender") : null} owed={revealed ? replyDamage(combat) : 0} side="left" compact={tight} />
+        <div className={`flex flex-col items-center justify-center gap-1 text-center ${tight ? "self-center" : FRAME_HEIGHT}`}>
           <FitText text={combat.weaponName} max={revealed ? 14 : 19} lines={revealed ? 2 : 3} className="font-sheet font-bold uppercase" />
           {revealed ? (
             <p className={`fx-slam font-sheet font-bold uppercase leading-none ${combat.resolvedDamage > 0 ? "text-[var(--danger-text)]" : "text-[var(--dim)]"}`}>
@@ -259,10 +261,10 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
             </span>
           )}
         </div>
-        <Corner op={defender} board={board} damage={revealed ? combat.resolvedDamage : fight ? damageBy(fight, "attacker") : null} side="right" compact={choosing} />
+        <Corner op={defender} board={board} damage={revealed ? combat.resolvedDamage : fight ? damageBy(fight, "attacker") : null} side="right" compact={tight} />
       </div>
 
-      <div className={`live-dice hud-reticle relative shrink-0 ${choosing ? "h-[92px]" : "h-[clamp(112px,24dvh,300px)]"} overflow-hidden border-y border-[var(--border-subtle)]`}>
+      <div className={`live-dice hud-reticle relative shrink-0 ${tight ? "h-[92px]" : "h-[clamp(112px,24dvh,300px)]"} overflow-hidden border-y border-[var(--border-subtle)]`}>
         {Dice && tray.shown ? (
           <Dice
             bare
@@ -342,7 +344,7 @@ export function CombatLive({ board, combat, landed, onLand }: CombatLiveProps) {
         ) : null}
       </div>
 
-      <div className={`combat-cta mt-auto ${choosing ? "border-t border-[var(--border)] bg-[var(--bg)]!" : ""}`}>
+      <div className={`combat-cta mt-auto ${tight ? "border-t border-[var(--border)] bg-[var(--bg)]!" : ""}`}>
         {melee ? (
           <MeleePanel melee={melee} busy={board.busy} onOrder={(order) => board.chooseMelee(combat, order)} discard={discard} />
         ) : myTurn && mySide ? (

@@ -133,15 +133,56 @@ export interface DiceDieResult {
   /** Lo que salió antes de repetirlo. Un dado solo se repite una vez. */
   rerolledFrom?: number;
   rerollRule?: RerollRule;
+  /** Otra regla ya lo cambió o lo descartó: no se repite ni se cambia más. */
+  settled?: boolean;
   /** Su dueño ya decidió: no se puede repetir más. */
   locked?: boolean;
   /** Solo en el primer dado de cada lado: cambia con cada decisión para no pisar la de otro teléfono. */
   rev?: number;
+  /** Solo en el primer dado de cada lado: los poderes que su dueño ya usó en esta tirada. */
+  powers?: string[];
   /** Solo en el primer dado de ataque: lo que la tirada necesita y no tiene columna propia. */
   setup?: CombatSetup;
 }
 
-export type RerollRule = "balanced" | "ceaseless" | "relentless" | "command" | "team";
+export type RerollRule = "balanced" | "ceaseless" | "relentless" | "command" | "team" | "power";
+
+/** Lo que hace una regla que se usa después de tirar. */
+export type PowerAction =
+  | {
+      kind: "reroll";
+      /** Sin tope, null. "rival": tantos como dados de ataque haya repetido el rival. */
+      limit: number | "rival" | null;
+      sameValue?: boolean;
+      /** Antes de repetir nada y con menos éxitos que estos. */
+      below?: number;
+    }
+  /** Con dos fallos o más, descarta uno y otro pasa a éxito normal. */
+  | { kind: "fix" }
+  /** Mejora un paso el dado. Con `value`, solo si salió eso. */
+  | { kind: "raise"; from: "fail" | "normal" | "either"; limit: number; value?: number }
+  /** El arma gana reglas hasta el final de la tirada. */
+  | { kind: "gain"; rules: string[]; firstStrike?: number }
+  /** Mejora 1 el Impacto con los dados ya tirados. */
+  | { kind: "sharpen" }
+  /** Al recibir un disparo, un dado de daño normal no hace nada. */
+  | { kind: "ignore" }
+  | { kind: "noBlocks" };
+
+export interface StagePower {
+  id: string;
+  name: string;
+  text: string;
+  /** PM que paga su dueño al usarlo. */
+  cost: number;
+  /** Ardid de tiroteo que gasta. */
+  ploy?: string;
+  /** De las que comparten grupo solo se usa una por tirada. */
+  group?: string;
+  /** Tiene límite de usos: hay que apuntarlo. */
+  tracked: boolean;
+  action: PowerAction;
+}
 
 export interface ReplyWeapon {
   name: string;
@@ -161,6 +202,10 @@ export interface CombatSpread {
 export interface SideEffects {
   /** Lo aplicado, con palabras: lo ve toda la sala. */
   lines?: string[];
+  /** Lo que su dueño puede usar después de tirar. */
+  powers?: StagePower[];
+  /** El rival le impide repetir dados. */
+  noRerolls?: boolean;
 }
 
 export interface CombatSetup {

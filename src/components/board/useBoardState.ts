@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   backend,
   type CreateCombatRollInput,
+  type RerollCombatDiceInput,
   type UpdateOperativeInput,
   type UpdatePlayerScoreInput,
   type UpdateRoomInput,
@@ -12,7 +13,6 @@ import type {
   OperativeState,
   OperativeTemplate,
   PlayerRecord,
-  RerollRule,
   RoomSnapshot,
   VpBreakdown,
   FactionPloy,
@@ -374,8 +374,8 @@ export function useBoardState({
     return done;
   };
 
-  const rerollCombat = (combat: CombatRollState, rule: RerollRule, dieIds: string[]) =>
-    combatStep(() => backend.rerollCombatDice(room.code, combat.id, { playerId: currentPlayerId, rule, dieIds }));
+  const rerollCombat = (combat: CombatRollState, step: Omit<RerollCombatDiceInput, "playerId">) =>
+    combatStep(() => backend.rerollCombatDice(room.code, combat.id, { playerId: currentPlayerId, ...step }));
 
   const keepCombat = (combat: CombatRollState, side: CombatSide) =>
     combatStep(() => backend.keepCombatDice(room.code, combat.id, { playerId: currentPlayerId, side }));

@@ -1,19 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { FACTIONS } from "./factions";
+import { FACTION_LOADOUTS } from "./loadouts";
 import { teamReroll, teamRerollFits, teamRerollText } from "./teamRerolls";
 
 test("todos los equipos tienen escrito su tope", () => {
   const free = FACTIONS.filter((faction) => teamReroll(faction.id, "attack") === "any" && teamReroll(faction.id, "defense") === "any");
-  assert.deepEqual(free.map((faction) => faction.id).sort(), ["blooded", "death-korps", "goremongers"]);
+  assert.deepEqual(free.map((faction) => faction.id).sort(), ["blooded", "death-korps"]);
 });
 
-test("los Vigías de la Muerte solo repiten sin tope contra Xenos", () => {
-  assert.equal(teamReroll("deathwatch", "attack", "kommandos"), "any");
-  assert.deepEqual(teamReroll("deathwatch", "attack", "plague-marines"), { single: 1, sameResult: 1 });
-  assert.deepEqual(teamReroll("deathwatch", "attack", "kasrkin"), { single: 1, sameResult: 1 });
-  assert.deepEqual(teamReroll("deathwatch", "defense", "plague-marines"), { single: 1, sameResult: 0 });
-  assert.equal(teamReroll("kasrkin", "attack", "plague-marines"), "any");
+test("los equipos cotejados repiten con cada regla por su nombre, sin tope genérico", () => {
+  for (const id of Object.keys(FACTION_LOADOUTS)) {
+    assert.equal(teamReroll(id, "attack"), null, id);
+    assert.equal(teamReroll(id, "defense"), null, id);
+  }
+  assert.equal(teamReroll("kasrkin", "attack"), "any");
 });
 
 test("los grupos de un mismo resultado y los dados sueltos se suman", () => {

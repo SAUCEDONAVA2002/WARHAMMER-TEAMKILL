@@ -2,10 +2,13 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { AUTO_EFFECTS, PLOY_NEEDS, PLOY_OPTIONS } from "../data/autoEffects";
 import { FACTION_MAP } from "../data/factions";
-import { FACTION_LOADOUTS } from "../data/loadouts";
-import type { OperativeState, OperativeTemplate, WeaponProfile } from "../types/game";
+import { FACTION_LOADOUTS, UNIVERSAL_EQUIPMENT } from "../data/loadouts";
+import type { DiceDieResult, OperativeState, OperativeTemplate, WeaponProfile } from "../types/game";
 import { chapterTactics, resolveEffects, type CombatScene, type Picks, type ResolvedEffects } from "./autoEffects";
-import { hitOf, type AutoEffect, type SideScene } from "./effectDraft";
+import { keepDice, rerollDice, rerollOffers, stepCost, type CombatContext, type StagedCombat } from "./combatStages";
+import { ANY_TEAM, hitOf, type AutoEffect, type SideScene } from "./effectDraft";
+import { readDie } from "./kt24Rules";
+import { blocksForbidden, DICE_OF, firstStrikeBonus, rulesOf } from "./powers";
 
 /** Lo que hay que forzar para que la regla tenga algo que hacer. */
 interface Trial {
@@ -21,6 +24,10 @@ interface Trial {
   /** Reglas del arma del rival. */
   foeRules?: string[];
   commandPoints?: number;
+  /** Equipo rival. */
+  against?: string;
+  /** Usos ya hechos en la partida. */
+  uses?: string[];
 }
 
 const operative = (template: OperativeTemplate, playerId: string, change: Partial<OperativeState> = {}): OperativeState => ({
@@ -46,7 +53,8 @@ const operative = (template: OperativeTemplate, playerId: string, change: Partia
 });
 
 function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
-  const { operatives } = FACTION_MAP[effect.factionId];
+  const factionId = effect.factionId === ANY_TEAM ? "deathwatch" : effect.factionId;
+  const { operatives } = FACTION_MAP[factionId];
   const situation = effect.when[0];
   const kind = situation === "shoot" || situation === "target" ? "shoot" : "fight";
   const usable = (weapon: WeaponProfile) =>
@@ -67,21 +75,28 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
   const me: SideScene = {
     op,
     template,
-    factionId: effect.factionId,
+    factionId,
     weapon: situation === "target" ? null : (template.weapons.find(usable) ?? null),
     loadout: { choices: effect.tactic ? { primary: effect.tactic } : {}, equipment: effect.gear ? [effect.gear] : [] },
     team: [op, ...mates.map((mate, i) => operative(template, "me", { id: `mate-${i}`, ...mate }))],
-    uses: ploy ? [{ id: ploy, playerId: "me", operativeId: null, round, choice: effect.chosen ?? trial.option }] : [],
+    uses: [...(ploy ? [ploy] : []), ...(trial.uses ?? [])].map((id) => ({
+      id,
+      playerId: "me",
+      operativeId: null,
+      round,
+      choice: effect.chosen ?? trial.option,
+    })),
     round,
     commandPoints: trial.commandPoints ?? 1,
     canPay: true,
   };
-  const foeTemplate = FACTION_MAP["death-korps"].operatives[0];
+  const foeFaction = trial.against ?? "death-korps";
+  const foeTemplate = FACTION_MAP[foeFaction].operatives[0];
   const foeOp = operative(foeTemplate, "foe", { maxWounds: 10, ...trial.foe });
   const foe: SideScene = {
     op: foeOp,
     template: foeTemplate,
-    factionId: "death-korps",
+    factionId: foeFaction,
     weapon:
       situation === "shoot"
         ? null
@@ -104,11 +119,85 @@ const facts = (effect: AutoEffect, { attacker, defender, obscured, softerPiercin
   const mine = keyOf(effect).startsWith("attacker");
   const [me, foe] = mine ? [attacker, defender] : [defender, attacker];
   const of = (side: typeof me) => ({ Ataques: side.weapon.atk, Impacto: hitOf(side), Normal: side.weapon.dmgNormal, Crítico: side.weapon.dmgCrit });
-  return { me: { ...of(me), Salva: me.save }, foe: of(foe), rules: { me: me.weapon.rules, foe: foe.weapon.rules }, obscured, softerPiercing };
+  return { bans: Boolean(foe.effects.noRerolls), me: { ...of(me), Salva: me.save }, foe: of(foe), rules: { me: me.weapon.rules, foe: foe.weapon.rules }, obscured, softerPiercing };
 };
+
+const pool = (prefix: string, values: number[], hit: number): DiceDieResult[] =>
+  values.map((value, i) => ({ id: `${prefix}-${i}`, value, ...readDie(value, hit, 6), cancelledBy: null }));
+
+const MINE = [2, 2, 1, 3, 4, 5];
+
+/** Usa el poder con dados fijos y cuenta qué hizo. La tirada es la de quien lo lleva: ataque, réplica o defensa. */
+function usePower(effect: AutoEffect, trial: Trial = {}): string {
+  const scene = sceneFor(effect, trial);
+  const option = effect.fact ? (trial.option ?? effect.fact.options?.[0].id ?? true) : undefined;
+  const { attacker, defender } = resolveEffects({ ...scene, picks: option === undefined ? {} : { [keyOf(effect)]: option } });
+  const side = keyOf(effect).startsWith("attacker") ? "attacker" : "defender";
+  const shoot = scene.kind === "shoot";
+  const save = shoot ? defender.save : 4;
+  const attackDice =
+    side === "attacker" ? pool("atk", MINE, 4) : pool("atk", [6, 6, 5, 5, 5], 4).map((die, i) => ({ ...die, locked: true, ...(i > 3 ? { rerolledFrom: 1 } : {}) }));
+  const defenseDice = side === "defender" ? pool("def", MINE, save) : shoot ? [] : pool("def", [6, 5, 1], 4);
+  attackDice[0].setup = { effects: { [side]: (side === "attacker" ? attacker : defender).effects } };
+  const combat: StagedCombat = {
+    mode: scene.kind,
+    seed: "poder",
+    weaponRules: [],
+    hitThreshold: 4,
+    critThreshold: 6,
+    saveThreshold: save,
+    dmgNormal: 3,
+    dmgCrit: 4,
+    inCover: false,
+    obscured: false,
+    attackDice,
+    defenseDice,
+    hotRoll: null,
+    resolvedDamage: 0,
+    hasCriticalBanner: null,
+    status: "rolling",
+  };
+  const nobody = { commandPoints: trial.commandPoints ?? 1, teamAttackReroll: null, teamDefenseReroll: null, woundsRemaining: 12 };
+  const context: CombatContext = { attacker: nobody, defender: nobody };
+  const offer = rerollOffers(combat, side, nobody).find(({ power }) => power?.id === effect.id);
+  if (!offer?.power) return "no se ofrece";
+
+  const cost = stepCost(combat, side, "power", effect.id);
+  const say = (text: string) => `${text}${cost > 0 ? `, ${cost} PM` : ""}`;
+  const dice = combat[DICE_OF[side]];
+  const run = (dieIds: string[]) => {
+    const next = rerollDice(combat, side, "power", dieIds, context, effect.id);
+    // Lo ignorado se ve al cerrar la defensa.
+    return offer.power?.action.kind === "ignore" && next.status === "rolling" ? keepDice(next, side, context) : next;
+  };
+  if (offer.power.action.kind === "reroll") {
+    const accepted = (chosen: DiceDieResult[]) => {
+      try {
+        const after = run(chosen.map(({ id }) => id))[DICE_OF[side]];
+        return after.filter((die) => die.rerolledFrom !== undefined).length === chosen.length;
+      } catch {
+        return false;
+      }
+    };
+    return say(accepted(dice) ? "repite los que quieras" : accepted(dice.slice(0, 2)) ? "repite iguales" : accepted([dice[0]]) ? "repite 1" : "nada");
+  }
+  const chosen = offer.power.action.kind === "raise" ? dice.filter(offer.fits).slice(0, offer.limit ?? undefined) : [];
+  const after = run(chosen.map(({ id }) => id));
+  const changes = after[DICE_OF[side]].flatMap((die, i) => {
+    const old = dice[i];
+    if (die.isSuccess !== old.isSuccess || die.isCrit !== old.isCrit) return [`${die.value}>${die.isCrit ? "crítico" : "éxito"}`];
+    return die.settled ? [`${die.value} descartado`] : [];
+  });
+  changes.push(...rulesOf(after, side).map((rule) => `+${rule}`));
+  if (firstStrikeBonus(after, side) > 0) changes.push(`primer golpe +${firstStrikeBonus(after, side)}`);
+  if (blocksForbidden(after)) changes.push("sin bloqueos");
+  if (offer.power.action.kind === "ignore") changes.push(`${after.attackDice.filter((die) => die.cancelledBy === "ignored").length} dado normal ignorado`);
+  return say(changes.join(", "));
+}
 
 /** En qué cambia la tirada al poner la regla, en palabras cortas. */
 function changeOf(effect: AutoEffect, trial: Trial = {}): string {
+  if (effect.power) return usePower(effect, trial);
   const scene = sceneFor(effect, trial);
   const key = keyOf(effect);
   const options = effect.fact?.options ?? effect.limit?.options;
@@ -124,6 +213,7 @@ function changeOf(effect: AutoEffect, trial: Trial = {}): string {
     changes.push(...after.rules[side].filter((rule) => !before.rules[side].includes(rule)).map((rule) => `${label}+${rule}`));
   }
   if (before.obscured !== after.obscured) changes.push("no oscurecido");
+  if (before.bans !== after.bans) changes.push("el rival no repite");
   if (before.softerPiercing !== after.softerPiercing) changes.push("Penetración 1 menos");
   return changes.join(", ");
 }
@@ -334,11 +424,112 @@ const CASES: Record<string, Case | Case[]> = {
   "cv-fate-dealer": "rival -Saturación",
   "gp-glitchling": "rival -Penetración 1",
   "ph-incursor": "no oscurecido",
+  // Lo que impide repetir al rival.
+  "blades-of-khaine-fire-8": "el rival no repite",
+  "exodite-dragon-masters-strat-3": "el rival no repite",
+  "gm-gory-totem": "el rival no repite",
+  "ia-hexorcise": "el rival no repite",
+  "nc-screecher": "el rival no repite",
+  "rav-neuro-crest": "el rival no repite",
+  // Después de tirar, con los dados 2, 2, 1, 3, 4 y 5.
+  "ue-ammo-cache": "repite 1",
+  "angels-of-death-strat-2": "2>éxito, 2 descartado",
+  "angels-of-death-fire-7": ["3>crítico, 1 PM", ["no se ofrece", { commandPoints: 0 }]],
+  "angels-of-death-fire-8": "+Choque, primer golpe +1, 1 PM",
+  "aod-purity-seals": ["2>éxito, 2 descartado", ["no se ofrece", { uses: ["aod-purity-seals"] }]],
+  "aod-iron-halo": "1 dado normal ignorado",
+  "battleclade-strat-1": "repite 1",
+  "bc-recovery-defence": "repite 1",
+  "blades-of-khaine-strat-1": ["repite iguales", ["no se ofrece", { me: { activated: true } }]],
+  "bok-wraithbone-talisman": "2>éxito, 2 descartado",
+  "bok-rune-of-shielding": "1 dado normal ignorado",
+  "bb-crossfire": "repite los que quieras",
+  "bb-psiren": "repite 1",
+  "brood-brothers-fire-7": [
+    ["2>éxito, 1 PM", { as: "bb-gunner" }],
+    ["no se ofrece", { as: "bb-commander" }],
+    ["2>éxito, 1 PM", { as: "bb-commander", mates: [{ templateId: "bb-magus" }] }],
+  ],
+  "bb-cult-talisman": "5>crítico",
+  "canoptek-circle-strat-1": "repite iguales",
+  "canoptek-circle-fire-5": "1 dado normal ignorado, 1 PM",
+  "celestian-insidiants-strat-3": ["repite 1", ["no se ofrece", { me: { orderState: "conceal" } }]],
+  "celestian-insidiants-fire-8": [["+Incesante, 1 PM", { against: "kommandos" }], "no se ofrece"],
+  "ci-hatred-relentless": [["+Implacable, 1 PM", { against: "plague-marines" }], "no se ofrece"],
+  "cult-ecstasy-save": ["repite 1", WOUNDED],
+  "cult-unholy-talisman": "5>crítico",
+  "cult-vile-blessing": "1 dado normal ignorado",
+  "dw-strat-larga-vigilia": "repite 1",
+  "dw-fire-transhumana": "3>crítico, 1 PM",
+  "dw-fire-xenos": [
+    ["+Implacable, 1 PM", { against: "kommandos" }],
+    ["+Incesante, 1 PM", { against: "plague-marines" }],
+    "no se ofrece",
+    ["+Implacable", { against: "kommandos", commandPoints: 0, uses: ["dw-fire-xenos"] }],
+  ],
+  "exodite-dragon-masters-fire-8": [["repite los que quieras, 1 PM", { foe: { damage: 9 } }], "no se ofrece"],
+  "edm-clan-talismans": "2>éxito, 2 descartado",
+  "edm-dragonscale-mesh": "3>crítico",
+  "goremongers-strat-4": [["repite 1", { option: "half" }], ["repite los que quieras", { option: "full" }]],
+  "gm-apotheosis": "1 dado normal ignorado",
+  "hy-kv-ceramide-undersuit": [["repite 1", { foeRules: ['Área 2"'] }], "no se ofrece"],
+  "hy-no-kin": [["2>éxito", { uses: ["hernkyn-yaegirs-fire-7"] }], "no se ofrece"],
+  "inquisitorial-agents-strat-4": [["repite 1", { option: "near" }], ["repite iguales", { option: "contests" }]],
+  "ia-armoured-bodysuits": ["4>éxito", ["no se ofrece", { as: "inquisitorial-gun-servitor" }]],
+  "ia-guide": "2>éxito",
+  "ia-protection": "2>éxito",
+  "lod-burning-malice": [["repite 1", { round: 3 }], "no se ofrece", ["no se ofrece", { round: 3, uses: ["lod-burning-malice", "lod-burning-malice", "lod-burning-malice"] }]],
+  "legion-of-the-damned-fire-8": "+Incesante, 1 PM",
+  "lod-wrath-manifested": "+Implacable, 1 PM",
+  "lod-seals-of-execration": "2>éxito, 2 descartado",
+  "lod-iron-halo": "1 dado normal ignorado",
+  "mandrakes-strat-4": "repite 1",
+  "murderwing-strat-2": "repite 1",
+  "nemesis-claw-strat-2": [["repite 1", WEAK_FOE], "no se ofrece"],
+  "nemesis-claw-fire-6": [
+    "+Incesante, 1 PM",
+    ["+Implacable, 1 PM", { against: "deathwatch" }],
+    ["no se ofrece", { against: "kommandos" }],
+  ],
+  "nc-portent": "1 dado normal ignorado",
+  "nobz-mob-strat-4": "repite 1",
+  "nobz-mob-fire-7": "sin bloqueos, 1 PM",
+  "rat-purloined-rations": "3>éxito",
+  "rat-lucky-round": "+Severo",
+  "raveners-strat-3": [["repite 1", { option: "dug" }], ["repite iguales", { option: "inside" }]],
+  "sanctifiers-strat-1": "repite iguales",
+  "sanctifiers-fire-5": "1 dado normal ignorado, 1 PM",
+  "sanctifiers-fire-6": "repite los que quieras, 1 PM",
+  "san-purity-seals": "2>éxito, 2 descartado",
+  "scout-squad-strat-1": "repite 1",
+  "scout-squad-fire-7": "4>crítico, 1 PM",
+  "sc-target": "repite 1",
+  "sp-weapon-assist": "repite 1",
+  "tempestus-aquilons-strat-3": "repite 1",
+  "tempestus-aquilons-fire-5": "repite los que quieras, 1 PM",
+  "vs-communion": "repite 1",
+  "wolf-scouts-strat-1": "repite 1",
+  "wolf-scouts-fire-6": "repite los que quieras, 1 PM",
+  "wolf-scouts-fire-8": "3>crítico, 1 PM",
+  "ws-wolfteeth-necklaces": "2>éxito, 2 descartado",
+  "wrecka-krew-strat-4": "repite 1",
+  "wrecka-krew-fire-7": "1 dado normal ignorado, 1 PM",
+  "wk-rampage": "2>éxito, 2>éxito",
+  "es-hardy": "1 dado normal ignorado",
+  "hs-weavefield": "1 dado normal ignorado",
+  "hs-grudge": "4>crítico, 5>crítico",
+  "nov-guidance": "repite 1",
+  "nov-blessing": "4>crítico",
+  "nov-intervention": "2>éxito",
+  "nov-guidance-save": "repite 1",
+  "nov-blessing-save": "3>crítico",
+  "nov-intervention-save": "2>éxito",
 };
 
 const casesOf = (cases: Case | Case[]): [string, Trial][] => {
   if (typeof cases === "string") return [[cases, {}]];
-  return (typeof cases[0] === "string" ? [cases as Case] : (cases as Case[])).map((item) => (typeof item === "string" ? [item, {}] : item));
+  const single = cases.length === 2 && typeof cases[1] !== "string" && !Array.isArray(cases[1]);
+  return (single ? [cases as Case] : (cases as Case[])).map((item) => (typeof item === "string" ? [item, {}] : item));
 };
 
 const effect = (id: string): AutoEffect => {
@@ -364,6 +555,10 @@ describe("lo que cambia cada regla", () => {
 
 test("cada regla apunta a agentes, ardides, equipo y tácticas que existen", () => {
   for (const { id, factionId, onlyFor = [], except = [], needs, ploys = [], gear, tactic, limit } of AUTO_EFFECTS) {
+    if (factionId === ANY_TEAM) {
+      assert.ok(UNIVERSAL_EQUIPMENT.some((item) => item.id === gear), id);
+      continue;
+    }
     const faction = FACTION_MAP[factionId];
     const agents = faction.operatives.map((item) => item.id);
     for (const agent of [...onlyFor, ...except, ...(needs ? [needs] : [])]) assert.ok(agents.includes(agent), `${id}: ${agent}`);

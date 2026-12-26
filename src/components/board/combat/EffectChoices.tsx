@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import type { EffectChoice } from "../../../lib/autoEffects";
 import { combatSetup } from "../../../lib/combatStages";
 import type { CombatSide } from "../../../lib/fight";
+import { usedPowers } from "../../../lib/powers";
 import type { CombatRollState } from "../../../types/game";
 import { HudChip } from "../../hud";
 
@@ -110,11 +111,14 @@ function OptionRow({ choice, onPick }: RowProps) {
   );
 }
 
-/** Lo que ya se sumó a esta tirada al lanzarla, para que los dos jugadores lo vean. */
+/** Lo que ya se sumó a esta tirada, al lanzarla o después, para que los dos jugadores lo vean. */
 export function AppliedRules({ combat, names }: { combat: CombatRollState; names: Record<CombatSide, string> }) {
   const { effects } = combatSetup(combat);
   const groups = (["attacker", "defender"] as const).flatMap((side) => {
-    const lines = effects?.[side]?.lines ?? [];
+    const lines = [
+      ...(effects?.[side]?.lines ?? []),
+      ...usedPowers(combat, side).map(({ name, text }) => `${name}: ${text}`),
+    ];
     return lines.length > 0 ? [{ side, lines }] : [];
   });
   if (groups.length === 0) return null;

@@ -253,3 +253,159 @@ Diferencias:
 | Buscacaminos, habilidades | Senda del vacío | Pliegue disforme; Escudo protector | 3, 4 | corregido |
 
 Pendiente (etapa 14): faltan Artillero Pesado, Duelista Tormenta Estelar y Guerrero (págs. 1 y 3).
+
+## Death Korps (Korps de la Muerte de Krieg)
+
+Fuente: `eng_29-04_kill_team_team_rules_death_korps-t7f9rdqq5a-uzoyjhayvf.pdf` (actualizado 29/04/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Vigía | DEATH KORPS WATCHMASTER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 8 de 8 | - / - | 1 | corregido |
+| Camorrista | DEATH KORPS BRUISER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 1 | corregido |
+| Confidente | DEATH KORPS CONFIDANT | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 6 de 6 | - / - | 1, 2 | corregido |
+| Médico | DEATH KORPS MEDIC | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Zapador | DEATH KORPS SAPPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 3 | corregido |
+| Francotirador | DEATH KORPS SNIPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | - / - | 3 | corregido |
+| Artillero de Krieg | DEATH KORPS GUNNER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 7 de 7 | - / - | 2 | corregido |
+| Soldado | DEATH KORPS TROOPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | corregido |
+
+Composición y topes (pág. 14): Sargento Vigía, 4 Soldados y 9 de la lista; solo el Soldado se repite (14 agentes). Armas elegibles: coinciden. La app no obliga a llevar 4 Soldados y permite dos Artilleros con la misma arma.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sargento Vigía, habilidades | Órdenes del regimiento | Órdenes adaptativas; ¡Derribadlo! | 1 | corregido |
+| Camorrista, habilidades | Veterano de trinchera (ignoraba la primera herida y aturdía) | Camorrista | 1 | corregido |
+| Confidente, habilidades | Segundo al mando (activaba tras su turno) | Segundo al mando; Directiva | 1, 2 | corregido |
+| Médico, habilidades | Primeros auxilios de campaña | ¡Médico!; Botiquín (1 PA) | 2 | corregido |
+| Zapador, habilidades | Carga de demolición remota | Minador; Detonar | 3 | corregido |
+| Francotirador, habilidades | Disparo desde ocultación (sigilo mientras dispara) | Posición oculta: ese perfil solo en el primer disparo | 3 | corregido |
+| Artillero, habilidades | Fuego de saturación especial | La ficha no tiene habilidades | 2 | corregido |
+| Soldado, habilidades | Activación en formación | Activación en Grupo | 3 | corregido |
+
+Pendiente (etapa 14): faltan Observador, Veterano, Operador de vox y Fanático (págs. 3 y 4).
+
+## Elucidian Starstriders (Corsarios Estelares Elucidianos)
+
+Fuente: `eng_02-12_kt_team_rules_elucidian_starstriders-3u1zcpujoa-gepamoltkb.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Elucia Vhane | ELUCIA VHANE | 3 / 6" / 4+ / 8 | 3 / 6" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
+| Cánido | CANID | 2 / 8" / 5+ / 7 | 2 / 8" / 5+ / 7 | 1 de 1 | 1 / 1 | 1 | corregido |
+| Verdugo del Culto de la Muerte | DEATH CULT EXECUTIONER | 3 / 6" / 5+ / 8 | 3 / 6" / 5+ / 8 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Lectro-Maestre | LECTRO-MAESTER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | 0 / 0 | 1, 2 | corregido |
+| Adepta Rejuvenat | REJUVENAT ADEPT | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Maestro del Vacío | VOIDMASTER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 4 de 4 | 1 / 1 | 2, 3 | corregido |
+| Navegante del Vacío | VOIDSMAN | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | - / - | 3 | corregido |
+
+Composición y topes (pág. 13): Lista cerrada de 10: la app coincide en número; permite armar más de un Navegante con cañón rotor y la ficha fija uno.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Elucia Vhane, habilidades | Patente de Corso (+1 PA o apoyo orbital) | Láseres digitales; Despiadada; Campo disruptor; Reputación que mantener | 1 | corregido |
+| Cánido, habilidades | Bestia Guardiana | Bestia; Compañero leal; Recoger (1 PA) | 1 | corregido |
+| Verdugo del Culto de la Muerte, habilidades | Reflejos (paraba el primer impacto) | Reflejos rápidos; Postura de hojas; Fanática; Asesino entrenado (1 PA) | 1 | corregido |
+| Lectro-Maestre, habilidades | Campo Voltaico | Misionero del credo marciano; Matriz voltagheist; Calibrar voltagheist (0 PA) | 1, 2 | corregido |
+| Adepta Rejuvenat, habilidades | Sueros Rejuvenecedores (2") | ¡Médico!; Yelmo normalizador; Suero curativo (1 PA) | 2 | corregido |
+| Maestro del Vacío, habilidades | Disciplina de Cubierta (repetir unos) | Disciplinario; Resistente; Fuego implacable (1 PA) | 2, 3 | corregido |
+| Navegante del Vacío, habilidades | Salva Coordinada | Tripulantes | 3 | corregido |
+
+Pendiente (etapa 13): las cinco armas de apoyo orbital de la regla de facción (pág. 5) no están en la app y sus ardides no coinciden con los del PDF.
+
+## Gellerpox Infected (Infectados Gellerpox)
+
+Fuente: `eng_28-10_kill_team_team_rules_gellerpox_infected-evq8uo0plg-qpmkhqzr3n.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Vulgrar Tres Maldiciones | VULGRAR THRICE-CURSED | 2 / 5" / 5+ / 21 | 2 / 5" / 5+ / 21 | 3 de 3 | - / - | 1 | corregido |
+| Engendro Hincha-Bilis | BLOATSPAWN | 2 / 5" / 5+ / 20 | 2 / 5" / 5+ / 20 | 3 de 3 | - / - | 1 | corregido |
+| Gritacarne | FLESHSCREAMER | 2 / 5" / 5+ / 20 | 2 / 5" / 5+ / 20 | 2 de 2 | - / - | 2 | corregido |
+| Mole Pesada | LUMBERGHAST | 2 / 5" / 5+ / 20 | 2 / 5" / 5+ / 20 | 1 de 1 | - / - | 2 | corregido |
+| Mutante | MUTANT | 2 / 5" / 5+ / 7 | 2 / 5" / 5+ / 7 | 3 de 3 | - / - | 2 | corregido |
+| Glitchling | GLITCHLING | 2 / 6" / 6+ / 3 | 2 / 6" / 6+ / 3 | 2 de 2 | - / - | 2 | corregido |
+| Ácaro Maldito | CURSEMITE | 2 / 6" / 6+ / 2 | 2 / 6" / 6+ / 2 | 1 de 1 | - / - | 3 | corregido |
+| Gusano de Lodo | SLUDGE-GRUB | 2 / 4" / 6+ / 2 | 2 / 4" / 6+ / 2 | 2 de 2 | - / - | 3 | corregido |
+
+Composición y topes (pág. 13): Lista cerrada de 11 y, con el equipo Alimañas mutoides, hasta 4 alimañas: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Vulgrar, habilidades | Horror repugnante (ignoraba heridas con 5+) | Propagar los gloriosos dones; Modificada | 1 | corregido |
+| Engendro Hincha-Bilis, habilidades | Tentáculos envolventes (reducía daño) | Zarpazo; Agarre tentacular | 1 | corregido |
+| Gritacarne, habilidades | Alarido desgarrador | Chillido horripilante | 2 | corregido |
+| Mole Pesada, habilidades | Masa imparable (absorbía críticos) | Embestida con púas | 2 | corregido |
+| Mutante, habilidades | Vigor tecno-plaga (ignoraba heridas con 5+) | Activación en Grupo; Máscaras Gellercaust | 2 | corregido |
+| Glitchling, habilidades | Interferencia disforme | Demoníaco; Pequeño; Activación en Grupo | 2 | corregido |
+| Ácaro Maldito, habilidades | Parásito chupasangre (recuperaba heridas) | Festín; Activación en Grupo | 3 | corregido |
+| Gusano de Lodo, habilidades | Bilis corrosiva | Activación en Grupo; Muerte cáustica | 3 | corregido |
+
+Pendiente (etapa 14): falta el Enjambre Aguijón Ocular (pág. 3).
+
+## Hunter Clade (Clado Cazador)
+
+Fuente: `eng_28-10_kill_team_team_rules_hunter_clade-il3f52n0it-vhedoh7wxc.pdf` (actualizado 28/10/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Princeps Acechante | SICARIAN RUSTSTALKER PRINCEPS | 2 / 6" / 4+ / 11 | 2 / 6" / 4+ / 11 | 1 de 1 | - / - | 1 | corregido |
+| Princeps Infiltrador | SICARIAN INFILTRATOR PRINCEPS | 2 / 6" / 4+ / 11 | 2 / 6" / 4+ / 11 | 4 de 4 | - / - | 1 | corregido |
+| Alfa Explorador | SKITARII RANGER ALPHA | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 8 de 8 | - / - | 1 | corregido |
+| Guerrero Infiltrador | SICARIAN INFILTRATOR WARRIOR | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 4 de 4 | - / - | 2 | corregido |
+| Guerrero Acechante | SICARIAN RUSTSTALKER WARRIOR | 2 / 6" / 4+ / 10 | 2 / 6" / 4+ / 10 | 2 de 2 | - / - | 2 | corregido |
+| Explorador Diktat | SKITARII RANGER DIKTAT | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | 1 / 1 | 3 | corregido |
+| Artillero Explorador | SKITARII RANGER GUNNER | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 6 de 6 | - / - | 3 | corregido |
+| Topógrafo Vanguardia | SKITARII VANGUARD SURVEYOR | 2 / 6" / 4+ / 7 | 2 / 6" / 4+ / 7 | 2 de 2 | 1 / 1 | 4 | corregido |
+
+Composición y topes (pág. 5): 1 líder y 9 de la lista; máximo 5 Sicarian, 3 Artilleros y 7 entre Guerreros y Artilleros: los topes de la app coinciden.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Princeps Acechante, habilidades | Optimización asesina | Cántico de destrucción; Acechador del yermo; Protocolo de control | 1 | corregido |
+| Princeps Infiltrador, habilidades | Neuroestática (impedía repetir) | Cántico del salmo velado; Protocolo de control | 1 | corregido |
+| Alfa Explorador, habilidades | Protocolo de comando (cambiaba imperativo) | Cántico de eliminación; Protocolo de puntería; Protocolo de control | 1 | corregido |
+| Guerrero Infiltrador, habilidades | Despliegue sigiloso | La ficha no tiene habilidades | 2 | corregido |
+| Guerrero Acechante, habilidades | Frecuencia resonante | Acechador del yermo | 2 | corregido |
+| Explorador Diktat, habilidades | Transceptor mejorado | Protocolo de puntería; Señal (1 PA) | 3 | corregido |
+| Artillero Explorador, habilidades | Óptica balística | Protocolo de puntería | 3 | corregido |
+| Topógrafo Vanguardia, habilidades | Saturación radiactiva (debilitaba y el escáner ignoraba cobertura) | Saturación radiactiva (Impacto -1); Marcar (1 PA) | 4 | corregido |
+
+Pendiente (etapa 14): faltan Alfa Vanguardia, Topógrafo Explorador, Guerrero Explorador y Vanguardia Diktat, Artillero y Guerrero (págs. 2 a 4). La peana del Artillero Explorador (25 mm) difiere de la del cotejo de peanas (60x35).
+
+## Kommandos (Kommandos)
+
+Fuente: `eng_17-06_kill_team_team_rules_kommandos_online_rules-ova8v1kjds-ds3ouz4k04.pdf` (actualizado 17/06/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Gran Noble | KOMMANDO BOSS NOB | 3 / 6" / 5+ / 14 | 3 / 6" / 5+ / 14 | 3 de 3 | 1 / 1 | 1 | corregido |
+| Chiko Ariete | KOMMANDO BREACHA BOY | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Chiko Kemador | KOMMANDO BURNA BOY | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 3 de 3 | - / - | 2 | corregido |
+| Chiko de Komunikazionez | KOMMANDO COMMS BOY | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Chiko Dakka | KOMMANDO DAKKA BOY | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 3 de 3 | 1 / 1 | 2 | corregido |
+| Grot Komando | KOMMANDO GROT | 2 / 6" / 5+ / 5 | 2 / 6" / 5+ / 5 | 1 de 1 | 1 / 1 | 3 | corregido |
+| Chiko Lanzakohotez | KOMMANDO ROKKIT BOY | 2 / 6" / 5+ / 10 | 2 / 6" / 5+ / 10 | 3 de 3 | - / - | 3 | corregido |
+
+Composición y topes (pág. 12): Gran Noble y 9 de la lista; solo el Chiko se repite; Grot y Garrapato Bomba valen media plaza: los topes de la app coinciden.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Gran Noble, habilidades | ¡A por ellos! (+1 PA por turno sin acción) | Hora de zurrar; ¡Akabadlo! (1 PA) | 1 | corregido |
+| Chiko Ariete, habilidades | ¡A través del muro! | Brecha (1 PA) | 2 | corregido |
+| Chiko Kemador, habilidades | ¡Arde, kanijo! | Solo la nota de Torrente 0" | 2 | corregido |
+| Chiko de Komunikazionez, habilidades | ¡Ezkucha al jefe! | Tengo un plan, chikoz; Eskuchad (1 PA) | 2 | corregido |
+| Chiko Dakka, habilidades | Lluvia de balas | Carrera dakka (1 PA) | 2 | corregido |
+| Grot Komando, habilidades | Gancho de escalada (capturaba objetivos remotos) | Sabandija sigilosa; Gancho de escalada (1 PA) | 3 | corregido |
+| Chiko Lanzakohotez, habilidades | ¡Gran bum! | La ficha no tiene habilidades | 3 | corregido |
+
+Pendiente (etapa 14): faltan Garrapato Bomba, Chiko, Chiko Rajador y Chiko Tirador (págs. 1 y 3). Sin el Chiko la app solo llena 6,5 de las 10 plazas.

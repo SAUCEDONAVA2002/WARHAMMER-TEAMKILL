@@ -4547,10 +4547,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Órdenes del regimiento",
-            "description": "Emite órdenes de guardia imperial por radio táctica para mejorar la puntería, el movimiento o la disciplina de todo el comando cercano."
-          }
+          { "name": "Órdenes adaptativas", "description": "Si no emite una Orden de Guardia como gambito estratégico, durante su activación puedes usar el ardid Liderazgo inspirador (Inspirational Leadership) por 0 PM." },
+          { "name": "¡Derribadlo!", "description": "Gambito estratégico, si está en la zona de combate: elige un enemigo. Las armas de los Death Korps amigos ganan Castigador al disparar, combatir o contraatacar contra él." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -4594,10 +4592,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Veterano de trinchera",
-            "description": "Entrenado en asaltos brutales cuerpo a cuerpo, ignora la primera herida sufrida en combate cerrado y aturde con su porra reforzada."
-          }
+          { "name": "Camorrista", "description": "Una vez por punto de inflexión, al combatir o contraatacar puede ignorar el daño de un éxito normal. Si cae durante Combatir, antes de retirarlo puede golpear al enemigo con uno de sus éxitos sin resolver." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -4684,10 +4679,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Segundo al mando",
-            "description": "Mantiene la cohesión de la escuadra bajo fuego intenso y puede activar de inmediato a un soldado aliado tras finalizar su turno."
-          }
+          { "name": "Segundo al mando", "description": "Si un Sargento Vigía amigo cae y sale de la zona de combate, puede usarla: hasta el final de la batalla emite Órdenes de Guardia como gambito estratégico." },
+          { "name": "Directiva", "description": "Al activarse, si no ha usado Segundo al mando, elige otro Death Korps amigo listo, visible a 6\" o menos: cuando este termine su activación, activa al otro antes que el oponente (si es Soldado, ignora su Activación en Grupo)." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -4729,10 +4722,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Primeros auxilios de campaña",
-            "description": "Puede estabilizar a un operador aliado incapacitado cercano antes de que sea retirado del tablero y administrar estimulantes curativos."
-          }
+          { "name": "¡Médico!", "description": "La primera vez en cada punto de inflexión que otro Death Korps visible a 3\" o menos fuera a caer, queda con 1 herida y no puede caer en el resto de la acción; después puede Correr gratis terminando en el alcance de control del Médico. Ambos restan 1 LPA hasta el final de su próxima activación y, si fue en la activación del herido, esta termina. No si alguno está en alcance de control enemigo, si el Médico cae o si también es blanco de ese disparo." },
+          { "name": "Botiquín", "description": "Un Death Korps en su alcance de control que no recibió ¡Médico! en este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -4790,10 +4781,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Carga de demolición remota",
-            "description": "Coloca una mina de demolición oculta en el terreno y la detona a distancia cuando los enemigos se acercan al objetivo."
-          }
+          { "name": "Minador", "description": "Lleva tu marcador de Mina. Puede Recogerlo y, al colocarlo, puede Correr gratis de inmediato." },
+          { "name": "Detonador remoto", "description": "No se elige blanco: dispara contra cada agente a 2\" o menos de tu Mina (salvo que haya terreno pesado entero en medio), sin cobertura ni oscurecido. No se puede elegir sin la Mina en la zona de combate; al terminar la acción se retira la Mina. Gana Letal 5+ con las reglas de combate cercano (p. ej. Tomb World)." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -4863,10 +4852,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disparo desde ocultación",
-            "description": "Dispara con mira óptica desde posición oculta, manteniendo el sigilo mientras elimina oficiales y especialistas clave enemigos."
-          }
+          { "name": "Posición oculta", "description": "Solo puede usar el perfil oculto la primera vez que dispara en la batalla." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -4975,12 +4961,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Fuego de saturación especial",
-            "description": "Aporta potencia de fuego pesada contra objetivos blindados o agrupados mediante fusiles de fusión, plasma, lanzallamas o lanzagranadas."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Korps de la Muerte de Krieg",
           "Imperium",
@@ -5021,10 +5002,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Activación en formación",
-            "description": "Entrenado para morir cumpliendo el deber, puede coordinar su activación junto a otro soldado cercano para asegurar posiciones."
-          }
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Soldado amigo listo antes que el oponente. No más de dos seguidos." }
         ],
         "keywords": [
           "Korps de la Muerte de Krieg",
@@ -5119,10 +5097,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Patente de Corso",
-            "description": "Una vez por turno, puede otorgar +1 LPA a un aliado visible a 6 pulgadas o solicitar fuego de apoyo orbital."
-          }
+          { "name": "Láseres digitales", "description": "Al Combatir, al empezar a tirar los dados de ataque puede infligir 1 de daño al enemigo." },
+          { "name": "Despiadada", "description": "Contra un enemigo que ya estaba herido al empezar la acción, sus armas ganan Equilibrado (o Incesante si ya lo tenían)." },
+          { "name": "Campo disruptor", "description": "Al dispararle se ignora Penetración." },
+          { "name": "Reputación que mantener", "description": "La primera vez que incapacite a un enemigo en la batalla, ganas 1 PM o un uso extra de Patente de Corso (hasta 4 por batalla, sin repetir la misma)." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5156,10 +5134,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Bestia Guardiana",
-            "description": "Ignora las penalizaciones por heridas al moverse y obtiene ventaja al combatir contra enemigos trabados con un aliado."
-          }
+          { "name": "Bestia", "description": "Solo puede hacer Cargar, Correr, Retroceder, Combatir, Recoger, Guardia, Reposicionar, Recoger marcador y Colocar marcador. Solo usa las armas de su ficha." },
+          { "name": "Compañero leal", "description": "Si es un blanco válido para combatir, puede obligar al enemigo que Combate a elegirlo. Cuando un enemigo termine de Cargar en el alcance de control de un amigo a 3\" o menos, puede Cargar gratis hasta el alcance de control de ese enemigo, si no está ya en alcance de control enemigo." },
+          { "name": "Recoger", "description": "Correr o Reposicionar gratis; durante ese movimiento puede Recoger o Colocar un marcador gratis y luego seguir con la distancia que le quede." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5208,10 +5185,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Reflejos del Culto de la Muerte",
-            "description": "En combate cuerpo a cuerpo puede parar el primer impacto enemigo de forma automática gracias a su entrenamiento marcial."
-          }
+          { "name": "Reflejos rápidos", "description": "Al dispararle se ignora Penetración." },
+          { "name": "Postura de hojas", "description": "Al combatir o contraatacar puede resolver uno de sus éxitos antes del orden normal; ese éxito debe usarse para bloquear." },
+          { "name": "Fanática", "description": "Si cae durante Combatir, antes de retirarla puede golpear al enemigo con uno de sus éxitos sin resolver." },
+          { "name": "Asesino entrenado", "description": "Cambia su orden. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5257,10 +5234,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Campo Voltaico",
-            "description": "Puede emitir pulsos voltaicos que reducen la defensa de enemigos cercanos o recargar sistemas aliados."
-          }
+          { "name": "Misionero del credo marciano", "description": "Una vez por activación puede Recoger o Colocar un marcador, o hacer una acción de misión, por 1 PA menos." },
+          { "name": "Matriz voltagheist", "description": "Al disparar a un amigo a 4\" o menos de él, puedes repetir un dado de defensa." },
+          { "name": "Calibrar voltagheist", "description": "0 PA. Elige Carga (su pistola voltaica gana Letal 4+) o Campo (el enemigo que termine de Cargar, Correr, Retroceder o Reposicionar visible a 4\" o menos sufre 1D6 de daño). Dura hasta su próxima activación, hasta que caiga o repita la acción. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5306,10 +5282,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Sueros Rejuvenecedores",
-            "description": "Puede curar heridas a un agente aliado a 2 pulgadas y evitar su primera incapacitación durante la batalla."
-          }
+          { "name": "¡Médico!", "description": "La primera vez en cada punto de inflexión que otro amigo visible a 3\" o menos fuera a caer, queda con 3 heridas y no puede caer en el resto de la acción; después puede Correr gratis terminando en el alcance de control de la Adepta. Si fue en la activación del herido, esta termina. No si alguno está en alcance de control enemigo, si la Adepta cae o si también es blanco de ese disparo." },
+          { "name": "Yelmo normalizador", "description": "Los amigos a 6\" o menos pueden ignorar los cambios a sus estadísticas (y las de sus armas) por estar heridos." },
+          { "name": "Suero curativo", "description": "Un amigo en su alcance de control que no recibió ¡Médico! en este punto de inflexión recupera hasta 1D3+3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5376,10 +5351,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Disciplina de Cubierta",
-            "description": "Permite repetir resultados de 1 al disparar a los navegantes del vacío amigos situados a 3 pulgadas."
-          }
+          { "name": "Disciplinario", "description": "Apoyo. Las armas a distancia de otro Navis amigo a 3\" o menos (no las de apoyo orbital) ganan Equilibrado (o Incesante si ya lo tenían)." },
+          { "name": "Resistente", "description": "Una vez por batalla puede ignorar el daño normal de un dado de ataque." },
+          { "name": "Fuego implacable", "description": "Dispara dos veces gratis, una con la pistola láser reliquia y otra con la escopeta artesanal (a quemarropa), en cualquier orden. No con orden Oculto ni en una activación en la que ya disparó (o viceversa)." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5448,10 +5422,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Salva Coordinada",
-            "description": "Obtiene precisión adicional al disparar contra objetivos marcados previamente por oficiales del comando."
-          }
+          { "name": "Tripulantes", "description": "Una vez por punto de inflexión, cuando podrías contraactuar y no has usado un apoyo orbital en él, contraactúas con un Navegante del Vacío con orden Oculto; solo puede Disparar y debe usar un apoyo orbital." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -7399,10 +7370,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Horror repugnante",
-            "description": "Al sufrir daño puede ignorar heridas con 5+ gracias a su resistencia putrefacta y emitir calor abrasador en cuerpo a cuerpo."
-          }
+          { "name": "Propagar los gloriosos dones", "description": "Una vez por batalla, gambito estratégico: en un objetivo que controle, fuera de alcance de control enemigo, gana una ficha de Tecnomaldición. Un enemigo que lo tenga en su alcance de control sufre la maldición elegida: Barrelwarp (sin extra), Púas oxidadas chirriantes (2 de daño en vez de 1) o Estática vírica (resta 1 LPA al activarse). No si Vulgrar está en alcance de control enemigo." },
+          { "name": "Modificada", "description": "Si se despliega, al seleccionar el comando elige para sus armas fundidas en carne hasta dos: +1 daño normal, +1 daño crítico, Equilibrado, Brutal, Letal 5+ o Desgarradora." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7459,10 +7428,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Tentáculos envolventes",
-            "description": "Sus tentáculos dificultan la retirada de los enemigos trabados y reduce el daño entrante con su masa hinchada."
-          }
+          { "name": "Zarpazo", "description": "Si Combate con ese perfil y no cae, puede Combatir gratis otra vez con él hasta haber atacado una vez a cada enemigo en su alcance de control (por activación o contraacción)." },
+          { "name": "Agarre tentacular", "description": "Cuando un enemigo en su alcance de control quiera Retroceder, puedes tirar 1D6 (+1 si tiene 8 Heridas o menos): con 4+ no puede hacerlo en esa activación o contraacción y no recupera el PA gastado." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7506,10 +7473,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Alarido desgarrador",
-            "description": "Desata alaridos aberrantes al cargar que aturden a los objetivos cercanos y multiplica sus golpes en combate cerrado."
-          }
+          { "name": "Chillido horripilante", "description": "Los enemigos a 3\" o menos gastan 1 PA más para Recoger marcador y hacer acciones de misión. Al determinar el control de un marcador, si algún enemigo que lo disputa está a 3\" o menos, su LPA total cuenta como 1 menos (se acumula)." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7543,10 +7507,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Masa imparable",
-            "description": "Su caparazón quitinoso absorbe impactos críticos con mayor facilidad y embiste a través de cobertura ligera."
-          }
+          { "name": "Embestida con púas", "description": "Al terminar de moverse en una Carga, inflige 1D3 de daño a cada enemigo en su alcance de control (tirada por separado)." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7607,10 +7568,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vigor tecno-plaga",
-            "description": "Ignora heridas con 5+ por mutación tecno-orgánica y porta granadas de fragmentación para ablandar posiciones cubiertas."
-          }
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Mutante amigo listo antes que el oponente. No más de dos seguidos." },
+          { "name": "Máscaras Gellercaust", "description": "Cuando un dado de ataque fuera a infligirle daño crítico, puedes hacer que inflija daño normal." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7654,10 +7613,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Interferencia disforme",
-            "description": "Su tamaño diminuto dificulta los disparos enemigos y perturba los sistemas de comunicaciones rivales cercanos."
-          }
+          { "name": "Demoníaco", "description": "Al dispararle se ignora Penetración." },
+          { "name": "Pequeño", "description": "No usa armas ajenas a su ficha ni acciones únicas. Con orden Oculto y en cobertura no puede ser blanco válido (salvo a 2\" o menos), por encima de Buscar o del terreno elevado." },
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Glitchling amigo listo antes que el oponente. No más de dos seguidos." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7692,10 +7650,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Parásito chupasangre",
-            "description": "Trepa por terrenos verticales sin penalización y recupera heridas al infligir daño cuerpo a cuerpo."
-          }
+          { "name": "Festín", "description": "Contra un agente herido, su probóscide suma 1 a Ataques y gana Letal 5+." },
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Alimaña mutoide amigo listo antes que el oponente. No más de dos seguidos." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -7741,10 +7697,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Bilis corrosiva",
-            "description": "Escupe secreciones corrosivas a corta distancia y al morir puede salpicar ácido sobre enemigos adyacentes."
-          }
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Alimaña mutoide amigo listo antes que el oponente. No más de dos seguidos." },
+          { "name": "Muerte cáustica", "description": "Al caer, antes de retirarlo, tira 1D6 por cada enemigo visible a 2\" o menos: con 4+ sufre 1 de daño." }
         ],
         "keywords": [
           "Infectados Gellerpox",
@@ -10257,10 +10211,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Optimización asesina",
-            "description": "Potencia los imperativos doctrinarios del comando y maximiza el daño letal de las hojas transónicas en cuerpo a cuerpo."
-          }
+          { "name": "Cántico de destrucción", "description": "Cuando un Ruststalker amigo a 3\" o menos combate, su primer golpe crítico de esa secuencia inflige 1 de daño extra." },
+          { "name": "Acechador del yermo", "description": "Al dispararle, si puedes retener salvaciones de cobertura, retienes una más o una como éxito crítico. No se acumula con la cobertura mejorada por terreno elevado." },
+          { "name": "Protocolo de control", "description": "Puedes usar el ardid Anulación de mando (Command Override) por 0 PM si el Clado Cazador indicado le es visible." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -10333,10 +10286,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Neuroestática",
-            "description": "Emite interferencias sensoriales que perturban a los enemigos cercanos impidiéndoles repetir tiradas de ataque o defensa."
-          }
+          { "name": "Cántico del salmo velado", "description": "Un Infiltrador amigo a 3\" o menos, con orden Oculto y en cobertura, no puede ser blanco válido (salvo a 2\" o menos), por encima de Buscar o del terreno elevado." },
+          { "name": "Protocolo de control", "description": "Puedes usar el ardid Anulación de mando (Command Override) por 0 PM si el Clado Cazador indicado le es visible." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -10460,10 +10411,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Protocolo de comando",
-            "description": "Coordina el fuego del clado mediante enlaces de datos permitiendo cambiar el imperativo doctrinario activo."
-          }
+          { "name": "Cántico de eliminación", "description": "Las armas a distancia de un Ranger amigo a 3\" o menos ganan Castigador." },
+          { "name": "Protocolo de puntería", "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar." },
+          { "name": "Protocolo de control", "description": "Puedes usar el ardid Anulación de mando (Command Override) por 0 PM si el Clado Cazador indicado le es visible." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -10535,12 +10485,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             ]
           }
         ],
-        "rules": [
-          {
-            "name": "Despliegue sigiloso",
-            "description": "Puede infiltrarse en posiciones avanzadas del campo de batalla y emboscar objetivos aislados a corta distancia."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Clado Cazador",
           "Imperium",
@@ -10585,10 +10530,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Frecuencia resonante",
-            "description": "Sus hojas vibran a frecuencias destructivas capaces de atravesar blindajes pesados con golpes críticos."
-          }
+          { "name": "Acechador del yermo", "description": "Al dispararle, si puedes retener salvaciones de cobertura, retienes una más o una como éxito crítico. No se acumula con la cobertura mejorada por terreno elevado." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -10633,10 +10575,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Transceptor mejorado",
-            "description": "Retransmite señales tácticas en toda la zona de combate para otorgar un punto de acción adicional a un aliado."
-          }
+          { "name": "Protocolo de puntería", "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar." },
+          { "name": "Señal", "description": "Apoyo. Otro Clado Cazador visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -10737,10 +10677,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Óptica balística",
-            "description": "Calcula trayectorias y compensaciones balísticas con precisión cibernética para maximizar el fuego de supresión."
-          }
+          { "name": "Protocolo de puntería", "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -10784,10 +10721,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Saturación radiactiva",
-            "description": "Emite radiación tóxica que debilita al enemigo cercano y utiliza su escáner táctico para ignorar la cobertura rival."
-          }
+          { "name": "Saturación radiactiva", "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido." },
+          { "name": "Marcar", "description": "Apoyo. Elige un enemigo visible: hasta el final del punto de inflexión, los Clado Cazador a 3\" o menos de este agente ganan Buscar ligera al dispararle y él no puede estar oscurecido. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Clado Cazador",
@@ -12038,10 +11973,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "¡A por ellos!",
-            "description": "Lidera el asalto orko desde el frente otorgando un punto de acción adicional a un komando cercano en cada turno."
-          }
+          { "name": "Hora de zurrar", "description": "Puede Combatir dos veces en su activación." },
+          { "name": "¡Akabadlo!", "description": "Apoyo. Otro Komando (no el Garrapato Bomba) visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en alcance de control enemigo ni al contraactuar." }
         ],
         "keywords": [
           "Kommandos",
@@ -12089,10 +12022,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "¡A través del muro!",
-            "description": "Usa su ariete hidráulico para atravesar muros y cobertura pesada abriendo rutas de carga inesperadas."
-          }
+          { "name": "Brecha", "description": "Coloca un marcador de Brecha en su alcance de control, junto a un elemento de terreno: a 1\" o menos de él, las partes de ese terreno de hasta 1\" de grosor son Accesibles. Puede hacerla durante Cargar o Reposicionar por 1 PA menos y seguir moviéndose. No en alcance de control enemigo ni sin terreno en su alcance de control." }
         ],
         "keywords": [
           "Kommandos",
@@ -12153,10 +12083,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "¡Arde, kanijo!",
-            "description": "Satura habitaciones enteras y trincheras con chorros de combustible ignífugo ignorando la cobertura enemiga."
-          }
+          { "name": "Torrente 0\"", "description": "El perfil diluvio no tiene objetivos secundarios, pero sigue contando como Ráfaga para otras reglas." }
         ],
         "keywords": [
           "Kommandos",
@@ -12203,10 +12130,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "¡Ezkucha al jefe!",
-            "description": "Retransmite órdenes por radio de chatarra para dar un punto de acción adicional a otro komando aliado."
-          }
+          { "name": "Tengo un plan, chikoz", "description": "Una vez por activación puede Recoger o Colocar un marcador, o hacer una acción de misión, por 1 PA menos." },
+          { "name": "Eskuchad", "description": "Apoyo. Otro Komando (no el Garrapato Bomba) visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Kommandos",
@@ -12261,10 +12186,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Lluvia de balas",
-            "description": "Desata una lluvia continua de proyectiles para fijar al enemigo y realizar disparos de oportunidad tras correr."
-          }
+          { "name": "Carrera dakka", "description": "Correr y Disparar gratis, en cualquier orden; solo con el akribillador dakka. No con orden Oculto ni en alcance de control enemigo." }
         ],
         "keywords": [
           "Kommandos",
@@ -12296,10 +12218,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Gancho de escalada",
-            "description": "Se desliza oculto entre las sombras con su gancho para capturar objetivos remotos sin ser detectado."
-          }
+          { "name": "Sabandija sigilosa", "description": "No puede tener orden En guardia. En cobertura no puede ser blanco válido (salvo a 2\" o menos), por encima de Buscar o del terreno elevado." },
+          { "name": "Gancho de escalada", "description": "Elige un punto visible de un elemento de terreno: se retira y se vuelve a colocar a 1\" o menos en horizontal, fuera del alcance de control enemigo y viendo el punto. Cuenta como Reposicionar y no permite accionar escotillas. No en alcance de control enemigo ni en la misma activación que Cargar o Retroceder." }
         ],
         "keywords": [
           "Kommandos",
@@ -12356,12 +12276,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "¡Gran bum!",
-            "description": "Dispara salvas de cohetes inestables capaces de volar en pedazos a operadores blindados y grupos compactos."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Kommandos",
           "Xenos",

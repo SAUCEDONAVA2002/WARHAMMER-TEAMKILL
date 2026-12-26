@@ -869,3 +869,124 @@ Diferencias:
 | Médico de combate, ¡Sanitario! | Faltaban tres condiciones | No cae en el resto de la acción; la activación termina; límites por blanco y médico caído | 1 | corregido |
 | Demoliciones, Mina de fusión | Sin recogerla ni su límite de colocación | Puede recogerse; no se coloca en control enemigo | 2 | corregido |
 | Artillero, habilidades | Selector de arma especial (nota de composición) | La ficha no tiene habilidades | 2 | corregido |
+
+## Angels of Death (Ángeles de la Muerte)
+
+Fuente: `eng_26-08_killteam_angels_of_death_online_rules-1rwlnicmkz-qjtykwlybg.pdf` (actualizado 26/08/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Capitán Marine Espacial | SPACE MARINE CAPTAIN | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 3 de 3 | - / - | 1 | igual |
+| Sargento Intercesor de Asalto | ASSAULT INTERCESSOR SERGEANT | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 8 de 8 | - / - | 1 | igual |
+| Granadero Intercesor de Asalto | ASSAULT INTERCESSOR GRENADIER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Francotirador Eliminador | ELIMINATOR SNIPER | 3 / 7" / 3+ / 12 | 3 / 7" / 3+ / 12 | 5 de 5 | 1 / 1 | 3 | igual |
+| Artillero Intercesor Pesado | HEAVY INTERCESSOR GUNNER | 3 / 5" / 3+ / 18 | 3 / 5" / 3+ / 18 | 4 de 4 | - / - | 2 | igual |
+| Artillero Intercesor | INTERCESSOR GUNNER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 7 de 7 | - / - | 3 | igual |
+| Guerrero Intercesor | INTERCESSOR WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 5 de 5 | - / - | 3 | igual |
+| Guerrero Intercesor de Asalto | ASSAULT INTERCESSOR WARRIOR | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | - / - | 2 | igual |
+| Sargento Intercesor | INTERCESSOR SERGEANT | 3 / 6" / 3+ / 15 | 3 / 6" / 3+ / 15 | 9 de 9 | - / - | 1, 2 | igual |
+
+Composición y topes (pág. 12): Un líder (Sargento de Asalto, Sargento Intercesor o Capitán) y 5 de la lista; solo se repiten los Guerreros: la app coincide.
+
+Sin diferencias.
+
+## Battleclade (Clado de Batalla)
+
+Fuente: `eng_battleclade_online_rules-crotgv4bz2-4lvylnxlku.pdf` (actualizado 26/08/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Tecnoarqueólogo | BATTLECLADE TECHNOARCHEOLOGIST | 3 / 6" / 3+ / 9 | 3 / 6" / 3+ / 9 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Subcapataz Servidor | BATTLECLADE SERVITOR UNDERSEER | 3 / 6" / 3+ / 9 | 3 / 6" / 3+ / 9 | 2 de 2 | 1, 1 / 1, 1 | 2 | corregido |
+| Servidor Auto-Proxy | BATTLECLADE AUTO-PROXY SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 1 de 1 | 1 / 1 | 1 | igual |
+| Servidor Breacher | BATTLECLADE BREACHER SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 3 de 3 | 1 / 1 | 1 | corregido |
+| Servidor Tecnomédico | BATTLECLADE TECHNOMEDIC SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 1 de 1 | 1 / 1 | 2, 3 | corregido |
+| Servidor de Combate | BATTLECLADE COMBAT SERVITOR | 2 / 5" / 4+ / 8 | 2 / 5" / 4+ / 8 | 4 de 4 | - / - | 1 | igual |
+| Servidor Artillero | BATTLECLADE GUN SERVITOR | 2 / 5" / 4+ / 11 | 2 / 5" / 4+ / 11 | 4 de 4 | - / - | 2 | igual |
+
+Composición y topes (pág. 14): Tecnoarqueólogo, Subcapataz y 8 de la lista; solo se repite el Servidor de Combate (máximo 1 con meltagun y 3 con incendine igniter); un Servidor Artillero de cada arma: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Tecnoarqueólogo, Buscador de Arcanos Divinos | Condición de destino sin la excepción del marcador; texto en inglés (Place) | Solo si Retrocede o Reposiciona sin llevar marcador | 1 | corregido |
+| Subcapataz, Acumulador Datacoronal | Sin restricción | No en alcance de control enemigo | 2 | corregido |
+| Servidor Breacher, Brecha | Sin restricción | No en alcance de control enemigo ni sin terreno en su alcance | 1 | corregido |
+| Servidor Tecnomédico, Matriz de Mecanosutura | No decía que termina la activación | Si ocurre durante la activación del salvado, esta termina | 2 | corregido |
+
+## Blades of Khaine (Filos de Khaine)
+
+Fuente: `eng_29-04_killl_team_team_rules_blades_of_khaine-p7jsqt6jno-y4kh2lus1f.pdf` (actualizado 29/04/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Exarca Vengador Implacable | DIRE AVENGER EXARCH | 3 / 7" / 3+ / 9 | 3 / 7" / 3+ / 9 | 7 de 7 | - / - | 1 | igual |
+| Guerrero Vengador Implacable | DIRE AVENGER WARRIOR | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 2 de 2 | - / - | 1 | igual |
+| Exarca Banshee Aullante | HOWLING BANSHEE EXARCH | 3 / 7" / 3+ / 9 | 3 / 7" / 3+ / 9 | 6 de 6 | - / - | 1 | igual |
+| Guerrera Banshee Aullante | HOWLING BANSHEE WARRIOR | 3 / 7" / 4+ / 8 | 3 / 7" / 4+ / 8 | 2 de 2 | - / - | 2 | igual |
+| Exarca Escorpión Asesino | STRIKING SCORPION EXARCH | 3 / 7" / 3+ / 9 | 3 / 7" / 3+ / 9 | 5 de 5 | - / - | 2 | igual |
+| Guerrero Escorpión Asesino | STRIKING SCORPION WARRIOR | 3 / 7" / 3+ / 8 | 3 / 7" / 3+ / 8 | 2 de 2 | - / - | 2 | igual |
+
+Composición y topes (pág. 15): Un Exarca y 7 Guerreros, repetibles: la app coincide.
+
+Sin diferencias.
+
+El arma Shriek-that-kills (pág. 4) la concede una técnica de Aspecto, regla de facción: se revisa en la etapa 13.
+
+## Brood Brothers (Hermanos de Progenie)
+
+Fuente: `eng_02-12_kill_team_team_rules_brood_brothers-zwwvkzz8wq-qhbgw1izoi.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Comandante del Culto | BROOD BROTHER COMMANDER | 2 / 6" / 5+ / 8 | 2 / 6" / 5+ / 8 | 6 de 6 | - / - | 1 | igual |
+| Patriarca | PATRIARCH | 4 / 6" / 4+ / 21 | 4 / 6" / 4+ / 21 | 1 de 1 | 1, 2 / 1, 2 | 5 | igual |
+| Primus | PRIMUS | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 3 de 3 | 1 / 1 | 5 | igual |
+| Magus | MAGUS | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 3 de 3 | 1, 1 / 1, 1 | 4 | igual |
+| Artillero de Progenie | BROOD BROTHER GUNNER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 7 de 7 | - / - | 1 | igual |
+| Zapador | BROOD BROTHER SAPPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1 / 1 | 2, 3 | igual |
+| Francotirador | BROOD BROTHER SNIPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 4 de 4 | - / - | 3 | igual |
+| Luchador con Cuchillos | BROOD BROTHER KNIFE FIGHTER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 2 | igual |
+| Agitador | BROOD BROTHER AGITATOR | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 1 | igual |
+| Portaicono | BROOD BROTHER ICONWARD | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 1 de 1 | - / - | 1 | igual |
+| Médico | BROOD BROTHER MEDIC | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | 1 / 1 | 2 | igual |
+| Soldado | BROOD BROTHER TROOPER | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | - / - | 3 | corregido |
+| Veterano | BROOD BROTHER VETERAN | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 3 de 3 | - / - | 3 | igual |
+| Operador de vox | BROOD BROTHER VOX-OPERATOR | 2 / 6" / 5+ / 7 | 2 / 6" / 5+ / 7 | 2 de 2 | 1, 1 / 1, 1 | 4 | corregido |
+| Familiar Psíquico | PSYCHIC FAMILIAR | 2 / 6" / 5+ / 3 | 2 / 6" / 5+ / 3 | 1 de 1 | - / - | 5 | corregido |
+
+Composición y topes (pág. 16): Comandante, 3 elecciones de la lista de Broodcoven y 9 de la segunda; máximo 3 entre Artilleros y Francotirador: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Soldado, Activación en Grupo | Al quedar activado | Al quedar gastado (terminar su activación) | 3 | corregido |
+| Familiar Psíquico, Activación en Grupo | Al quedar activado | Al quedar gastado (terminar su activación) | 5 | corregido |
+| Operador de vox, Señal | Un Broodguard amigo (podía ser él mismo) | Otro Broodguard amigo | 4 | corregido |
+
+La opción de cambiar una de las 3 elecciones por un ardid a 0 PM (nota 3, pág. 16) se revisa en la etapa 13.
+
+## Celestian Insidiants (Celestianas Insidiantes)
+
+Fuente: `eng_02-12_kt_team_rules_celestian_insidiants-u9semoghkr-rkv7lkdmaf.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Superiora Celestiana | INSIDIANT SUPERIOR | 3 / 6" / 3+ / 10 | 3 / 6" / 3+ / 10 | 4 de 4 | 1 / 1 | 1 | igual |
+| Relicario | INSIDIANT RELIQUARIUS | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 3 | igual |
+| Censor | INSIDIANT CENSOR | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 1 de 1 | 1 / 1 | 2 | igual |
+| Abjuradora | INSIDIANT ABJUROR | 2 / 6" / 2+ / 11 | 2 / 6" / 2+ / 11 | 2 de 2 | - / - | 1 | igual |
+| Denuncia | INSIDIANT DENUNCIA | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 2 de 2 | 1 / 1 | 2 | corregido |
+| Crematora | INSIDIANT CREMATOR | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 2 | igual |
+| Mortisanctus | INSIDIANT MORTISANCTUS | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 1 de 1 | - / - | 3 | igual |
+| Guerrera | INSIDIANT WARRIOR | 2 / 6" / 3+ / 9 | 2 / 6" / 3+ / 9 | 3 de 3 | - / - | 3 | igual |
+
+Composición y topes (pág. 12): Superiora y 8 de la lista; solo se repiten Crematora (máximo 2) y Guerrera: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Denuncia, Proclama sus hazañas | No pedía visibilidad | Las dos Insidiantes visibles y a 6" o menos | 2 | corregido |

@@ -776,7 +776,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Buscador de Arcanos Divinos", "description": "Gambito estratégico: cambia su orden y/o hace gratis Omniescáner, Retroceder, Place/Recoger marcador, Reposicionar o acción de misión; los movimientos deben acabar en tu zona o controlando un objetivo/marcador." },
+          { "name": "Buscador de Arcanos Divinos", "description": "Gambito estratégico: puede cambiar su orden y/o hacer gratis Omniescáner, Retroceder, Colocar marcador, Recoger marcador, Reposicionar o una acción de misión. Si Retrocede o Reposiciona sin llevar marcador, debe acabar en tu zona de despliegue (o lo más cerca posible) o con un objetivo o tu marcador de misión en su alcance de control." },
           { "name": "Omniescáner", "description": "Marca un enemigo visible o a 8\"; tus operativos que le disparan, combaten o responden ganan Incesante. No dentro de alcance de control enemigo." }
         ],
         "keywords": [
@@ -823,7 +823,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Acumulador Datacoronal", "description": "APOYO: tira 1D3 por los operativos propios a 6\" de él o de un Auto-Proxy; si el resultado no supera los objetivos que disputan, ganas 1 PM." },
+          { "name": "Acumulador Datacoronal", "description": "APOYO: tira 1D3 por los operativos propios a 6\" de él o de un Auto-Proxy; si el resultado no supera los objetivos que disputan, ganas 1 PM. No en alcance de control enemigo." },
           { "name": "Anulación de Red", "description": "APOYO: un servidor amigo a 6\" de él o de un Auto-Proxy hace al instante un Contraataque de Red (sin Transferir Energía) o un Correr gratis; hasta dos veces por activación, con un servidor distinto cada vez. No en alcance de control enemigo." }
         ],
         "keywords": [
@@ -921,7 +921,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Brecha", "description": "Coloca un marcador de Brecha junto a un elemento de terreno en su alcance de control; partes de hasta 1\" de grosor a 1\" del marcador son accesibles." }
+          { "name": "Brecha", "description": "Coloca un marcador de Brecha junto a un elemento de terreno en su alcance de control; partes de hasta 1\" de grosor a 1\" del marcador son accesibles. No en alcance de control enemigo ni sin terreno en su alcance de control." }
         ],
         "keywords": [
           "Clado de Batalla",
@@ -955,7 +955,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Matriz de Mecanosutura", "description": "Una vez por punto de inflexión, si otro operativo propio visible a 3\" va a quedar incapacitado (y ninguno está en alcance de control enemigo), queda con 1 herida y no puede caer en esa acción; después hace un Correr gratis hasta el alcance de control de este. No si este es objetivo del mismo disparo." },
+          { "name": "Matriz de Mecanosutura", "description": "Una vez por punto de inflexión, si otro operativo propio visible a 3\" va a quedar incapacitado (y ninguno está en alcance de control enemigo), queda con 1 herida y no puede caer en esa acción; después hace un Correr gratis hasta el alcance de control de este. No si este es objetivo del mismo disparo. Si ocurre durante la activación del salvado, esta termina." },
           { "name": "Reparación Expeditiva", "description": "Un operativo propio en su alcance de control recupera 1D3+3 heridas (no el salvado por Matriz de Mecanosutura ese punto de inflexión). No en alcance de control enemigo." }
         ],
         "keywords": [
@@ -2769,7 +2769,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-trooper-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Activación en Grupo", "description": "Al quedar activado, debes activar otro SOLDADO preparado (si puedes) antes que el rival; nunca más de dos seguidos." }
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, debes activar otro SOLDADO preparado (si puedes) antes que el rival; nunca más de dos seguidos." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Infantería de línea del culto"]
       },
@@ -2811,7 +2811,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "brood-brothers-vox-operator-w2", "name": "Bayoneta", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Señal", "description": "Acción de apoyo: un BROODGUARD amigo visible a 6\" o menos gana +1 LPA hasta el final de su próxima activación. No en alcance de control enemigo.", "apCost": 1 },
+          { "name": "Señal", "description": "Acción de apoyo: otro BROODGUARD amigo visible a 6\" o menos gana +1 LPA hasta el final de su próxima activación. No en alcance de control enemigo.", "apCost": 1 },
           { "name": "Interferir", "description": "Tira 1D6: un enemigo objetivo válido (o uno visible pagando 2 PA) no puede activarse hasta ser el último enemigo o hasta que el rival complete tantas activaciones como el resultado. Una vez por punto de inflexión; no en alcance de control enemigo." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Especialista en comunicaciones"]
@@ -2832,7 +2832,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Pequeño", "description": "No usa armas ni acciones únicas ajenas a su ficha; con orden Oculto y en cobertura no es objetivo válido salvo desde 2\" o menos; Retroceder cuesta 1 PA menos." },
-          { "name": "Activación en Grupo", "description": "Al quedar activado, debes activar el otro FAMILIAR PSÍQUICO preparado (si puedes) antes que el rival." },
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, debes activar el otro FAMILIAR PSÍQUICO preparado (si puedes) antes que el rival." },
           { "name": "Escurridizo", "description": "Puede hacer acciones de misión en alcance de control enemigo, moverse a través y dentro de él, y salir de él al Cargar." }
         ],
         "keywords": ["Hermanos de Progenie", "Xenos", "Criatura vinculada"]
@@ -3448,7 +3448,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Exorcista acusadora", "description": "Mientras sea INSPIRANDO, Sospechar y eliminar cuesta 0 PM si el enemigo o marcador elegido está visible o a 6\" o menos." },
-          { "name": "Proclama sus hazañas", "description": "APOYO. Una Insidiante INSPIRANDO a 6\" o menos deja de serlo; otra Insidiante a 6\" o menos recibe una Bendición de Martirio (no Exigencia). No en control de enemigos." }
+          { "name": "Proclama sus hazañas", "description": "APOYO. Una Insidiante INSPIRANDO visible a 6\" o menos deja de serlo; otra Insidiante visible a 6\" o menos recibe una Bendición de Martirio (no Exigencia). No en control de enemigos." }
         ],
         "keywords": [
           "Celestianas Insidiantes",

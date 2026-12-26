@@ -26,6 +26,7 @@ describe("equipo que cambia la ficha", () => {
 
   test("da el arma cuerpo a cuerpo a quien le toca", () => {
     const cases = [
+      ["death-korps", "death-korps-medic", "dk-hand-axes", "Hacha de mano", ["3 4+ 3/4"]],
       ["brood-brothers", "bb-gunner", "bb-cult-knives", "Cuchillo del culto", ["3 4+ 3/4"]],
       ["hernkyn-yaegirs", "yaegir-gunner", "hy-plasma-knives", "Cuchillo de plasma", ["3 4+ 3/5", "Letal 5+"]],
       ["inquisitorial-agents", "inquisitorial-pistolier", "ia-combat-daggers", "Daga de combate", ["3 4+ 3/4"]],

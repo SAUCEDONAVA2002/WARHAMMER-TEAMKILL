@@ -1060,4 +1060,171 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "elucidian-starstriders": {
+    equipment: [
+      {
+        id: "es-armoured-undersuit",
+        name: "Mono blindado",
+        englishName: "Armoured Undersuit",
+        text: "Cuando disparan a un agente tuyo con Salvación 5+ (salvo el Cánido), puedes retener un resultado de 4 en defensa como éxito normal.",
+      },
+      {
+        id: "es-hot-shot-capacitor-packs",
+        name: "Condensadores de alta potencia",
+        englishName: "Hot Shot Capacitor Packs",
+        text: "Hasta dos veces por punto de inflexión, al Disparar con pistola láser, rifle láser o pistola láser reliquia: hasta el final del punto de inflexión suma 1 a ambos daños de esa arma, que tiene Sobrecalentamiento y Críticos de penetración 1.",
+      },
+      {
+        id: "es-improved-coordinates-uplink",
+        name: "Enlace de coordenadas mejorado",
+        englishName: "Improved Coordinates Uplink",
+        text: "Al usar un apoyo de la nave, si el blanco está a 6\" o menos de un agente NAVIS tuyo, el blanco no puede estar oscurecido y el arma tiene Saturación.",
+      },
+      {
+        id: "es-rapid-gunnery",
+        name: "Artillería rápida",
+        englishName: "Rapid Gunnery",
+        text: "Una vez por batalla, al elegir un apoyo de la nave, puedes elegir uno que ya se haya usado.",
+      },
+    ],
+  },
+  "gellerpox-infected": {
+    choices: [
+      {
+        id: "techno-curse",
+        title: "Tecnomaldición",
+        hint: "Elige una al terminar de elegir agentes.",
+        options: [
+          {
+            id: "gp-barrelwarp",
+            name: "Deformacañones",
+            englishName: "Barrelwarp",
+            text: "Enemigos a 2\" o menos de un agente tuyo (salvo Alimañas), o a 3\" de un Glitchling: 1 Ataque menos en sus armas a distancia.",
+          },
+          {
+            id: "gp-screaming-rustspikes",
+            name: "Púas chirriantes",
+            englishName: "Screaming Rustspikes",
+            text: "Enemigos en la zona de control de un agente tuyo (salvo Alimañas): si combaten o replican contra ti y descartan algún fallo, sufren 1 de daño.",
+          },
+          {
+            id: "gp-viral-vox-static",
+            name: "Estática vox viral",
+            englishName: "Viral Vox-static",
+            text: "Enemigos a 3\" o menos de un agente tuyo (salvo Alimañas), o a 4\" de un Glitchling: no se les puede sumar LPA.",
+          },
+        ],
+      },
+    ],
+    equipment: [
+      {
+        id: "gp-mutoid-vermin",
+        name: "Alimañas mutoides",
+        englishName: "Mutoid Vermin",
+        text: "Al revelarlo, sumas cuatro agentes de Alimañas mutoides a tu comando para la batalla.",
+      },
+      {
+        id: "gp-polluted-stockpile",
+        name: "Arsenal contaminado",
+        englishName: "Polluted Stockpile",
+        text: "Al revelarlo tira 2D6: con 7+ retiras tú una opción de equipo del rival; si no, la retira él de las suyas. No puede volver a elegirla en la secuencia de partida. No puedes elegir esta opción después de elegir agentes.",
+      },
+      {
+        id: "gp-mutated-symptoms",
+        name: "Síntomas mutados",
+        englishName: "Mutated Symptoms",
+        text: "Una vez por batalla, al activar un agente tuyo, gana una Tecnomaldición adicional, distinta de la elegida, hasta el final del punto de inflexión. Las reglas que mencionan a un enemigo afectado por tu Tecnomaldición también cuentan la adicional.",
+      },
+      {
+        id: "gp-plague-bellows",
+        name: "Fuelles de plaga",
+        englishName: "Plague Bellows",
+        text: "Cuando disparan a un Hulk Pesadilla tuyo desde más de 6\", puedes retener un resultado de 3 en defensa como éxito normal.",
+      },
+    ],
+  },
+  "blooded": {
+    equipment: [
+      {
+        id: "bl-chaos-sigil",
+        name: "Sigilo del Caos",
+        englishName: "Chaos Sigil",
+        text: "El ardid de tiroteo Recompensa ganada te cuesta 0 PM.",
+      },
+      {
+        id: "bl-sinister-trophies",
+        name: "Trofeos siniestros",
+        englishName: "Sinister Trophies",
+        text: "Cuando un enemigo a 2\" o menos dispara, combate o replica contra un agente tuyo con ficha Sangrienta, el rival no puede repetir sus resultados de 1.",
+      },
+      {
+        id: "bl-symbols-of-bloody-worship",
+        name: "Símbolos de culto sangriento",
+        englishName: "Symbols of Bloody Worship",
+        text: "Cuando un agente tuyo termina una acción en la que infligió daño a algún enemigo y no quedó incapacitado, recupera 1 herida.",
+      },
+      {
+        id: "bl-wicked-blades",
+        name: "Hojas perversas",
+        englishName: "Wicked Blades",
+        text: "Suma 1 a ambos daños de las bayonetas, bayoneta y escudo y hoja improvisada de tus agentes durante la batalla.",
+      },
+    ],
+  },
+  "exaction-squad": {
+    equipment: [
+      {
+        id: "ex-reinforced-mirror-visor",
+        name: "Visor espejo reforzado",
+        englishName: "Reinforced Mirror-Visor",
+        text: "Puedes ignorar los cambios al LPA de tus agentes y no les afecta el Choque de las armas enemigas.",
+      },
+      {
+        id: "ex-manacles",
+        name: "Grilletes",
+        englishName: "Manacles",
+        text: "Cuando un enemigo fuese a Retroceder estando en la zona de control de un agente tuyo sin otros enemigos en ella, tira 2D6 (1D6 si el enemigo tiene más Heridas que tu agente): con algún 4+, no puede hacer esa acción en esa activación o contraacción (sin gastar PA) y no puedes volver a usarlo en este punto de inflexión.",
+      },
+      {
+        id: "ex-strobing-phosphor-lumen",
+        name: "Lumen estroboscópico",
+        englishName: "Strobing Phosphor-Lumen",
+        text: "Cuando un enemigo a 2\" o menos dispara, combate o replica contra un agente tuyo, el rival no puede repetir sus resultados de 1.",
+      },
+      {
+        id: "ex-special-issue-shells",
+        name: "Cartuchos especiales",
+        englishName: "Special Issue Shells",
+        text: "Hasta dos veces por punto de inflexión, al Disparar con escopeta de combate, escopeta de ejecutor, pistola escopeta con mira o pistola escopeta, el arma tiene hasta el final de la acción una de: Saturación; Penetración 1 (solo contra Salvación 3+ o mejor); o Ráfaga 1\" (como mucho un blanco secundario).",
+      },
+    ],
+  },
+  "death-korps": {
+    equipment: [
+      {
+        id: "dk-chronometer",
+        name: "Cronómetro",
+        englishName: "Chronometer",
+        text: "Una vez por batalla, gambito de estrategia en el primer o segundo punto de inflexión: cada agente tuyo totalmente en tu territorio puede Correr gratis, en el orden que quieras, acabando más cerca de la zona de despliegue o del borde rival. No se puede usar en el mismo punto de inflexión que el ardid Reagrupamiento.",
+      },
+      {
+        id: "dk-comm-beads",
+        name: "Microcomunicadores",
+        englishName: "Comm-Beads",
+        text: "Cuando un Maestro de Guardia o Confidente tuyo emite una orden de la Guardia, en vez de darla a los agentes a 6\" o menos, puedes elegir un agente tuyo que la reciba.",
+      },
+      {
+        id: "dk-hand-axes",
+        name: "Hachas de mano",
+        englishName: "Hand Axes",
+        text: "Tus agentes tienen el hacha de mano, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4.",
+      },
+      {
+        id: "dk-gas-bombardment",
+        name: "Bombardeo de gas",
+        englishName: "Gas Bombardment",
+        text: "Una vez por batalla, gambito de estrategia: coloca tu marcador de Gas (no bajo terreno Vantage). Mientras un agente esté a 3\" o menos, resta 1 a su LPA. Se retira en el paso de Preparación de la siguiente fase de Estrategia.",
+      },
+    ],
+  },
 };

@@ -1583,42 +1583,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Buscar y Destruir / Infiltración",
     "factionRules": [
       {
-        "name": "Sed de Sangre",
-        "description": "Ganas fichas de Sed de Sangre al causar bajas o dañar enemigos; gástalas para otorgar éxito automático o mejora crítica."
-      },
-      {
-        "name": "Bajo la mirada oscura",
-        "description": "Los agentes Sangrientos con ficha de Sed de Sangre ganan Letal 5+ en combate cercano."
+        "name": "Los Sangrientos",
+        "description": "Ganas una ficha Sangrienta: en el paso de Preparación de cada fase de Estrategia; la primera vez en cada punto de inflexión que un enemigo queda incapacitado; y la primera vez en cada punto de inflexión que un agente tuyo queda incapacitado a 6\" o menos de un enemigo. Como gambito de estrategia repartes tus fichas libres entre tus agentes Sangrientos (máximo una por agente). Después, si cuatro o más agentes tuyos en la zona de aniquilación tienen ficha, puedes poner a uno bajo la Mirada de los Dioses hasta el final del punto de inflexión. Las armas de un agente con ficha tienen Preciso 1; si además está bajo la Mirada de los Dioses, puedes retener como crítico uno de los éxitos normales que da Preciso 1."
       }
     ],
     "ploys": [
       {
         "id": "blooded-strat-1",
-        "name": "Ofrenda impía",
+        "name": "Muerte gloriosa",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Sacrifica un soldado herido para ganar inmediatamente 2 fichas de Sed de Sangre y +1 PM."
+        "description": "Elige un enemigo visible para un agente tuyo. Hasta el final del punto de inflexión, las armas de tus agentes al disparar, combatir o replicar contra él tienen Incesante, o Implacable si el agente tiene ficha Sangrienta."
       },
       {
         "id": "blooded-strat-2",
-        "name": "Crueldad desatada",
+        "name": "Aspirante temerario",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus agentes Sangrientos ganan Equilibrado al disparar o combatir contra enemigos ya heridos."
+        "description": "Un agente tuyo sin ficha Sangrienta que está totalmente en territorio rival tiene Preciso 1 al disparar o combatir. Un agente tuyo con ficha totalmente en territorio rival tiene Castigador en sus armas."
+      },
+      {
+        "id": "blooded-strat-5",
+        "name": "Tesón malévolo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que tiene ficha Sangrienta o está totalmente en territorio rival, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "blooded-strat-6",
+        "name": "Muerte amarga",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo queda incapacitado, antes de retirarlo tira 1D3: con 3 (2+ si tiene ficha Sangrienta), inflige ese daño a un enemigo visible a 2\" o menos."
       },
       {
         "id": "blooded-fire-3",
-        "name": "¡Mátalos a todos!",
+        "name": "Desprecio despiadado",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Cuando un aliado queda incapacitado en combate cercano, un Sangriento cercano realiza una carga gratuita."
+        "description": "Al Disparar y elegir blanco: tener otros agentes Sangrientos tuyos en la zona de control de un enemigo no impide elegirlo. Hasta el final de la acción, cada dado de ataque que descartes como fallo inflige su valor en daño a un agente tuyo (a tu elección) en la zona de control del blanco."
       },
       {
         "id": "blooded-fire-4",
-        "name": "Escudo de carne",
+        "name": "Favor oscuro",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Desvía un impacto recibido hacia un soldado amigo adyacente en lugar del líder."
+        "description": "Cuando un agente tuyo con ficha Sangrienta es elegido como blanco de Disparar o para Combatir: otro agente tuyo visible y a 3\" o menos pasa a ser el blanco o el combatido (aunque no fuese válido). Al Combatir se considera en la zona de control del atacante; al Disparar solo está a cubierto u oscurecido si el blanco original lo estaba. No tiene efecto contra armas con Área o Ráfaga."
+      },
+      {
+        "id": "blooded-fire-7",
+        "name": "Momento de renombre",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo bajo la Mirada de los Dioses, antes o después de una acción: suma 1 a su LPA hasta el final de la activación."
+      },
+      {
+        "id": "blooded-fire-8",
+        "name": "Recompensa ganada",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un enemigo queda incapacitado por un agente tuyo con ficha Sangrienta a 2\" o menos de él: ganas una ficha Sangrienta."
       }
     ],
     "operatives": [
@@ -4399,42 +4423,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y destruir",
     "factionRules": [
       {
-        "name": "Órdenes de Guardia",
-        "description": "El Sargento Vigía emite una orden regimental por turno a todo el comando en alcance (Puntería, Movimiento, Bayoneta o Cobertura)."
+        "name": "Órdenes de la Guardia",
+        "description": "Gambito de estrategia y regla de APOYO: un Maestro de Guardia tuyo emite una orden a los agentes tuyos a 6\" o menos, que dura hasta el final del punto de inflexión; solo vale la última recibida. ¡Apunten!: sus armas a distancia (salvo barrera de mortero y detonador remoto) tienen Incesante. ¡Calen bayonetas!: sus armas cuerpo a cuerpo tienen Incesante. ¡Atrincherarse!: cuando les disparan y pueden retener salvaciones de cobertura, pueden repetir todos los dados de defensa de un mismo resultado. ¡Moveos, moveos!: suman 1\" a su Movimiento al Reposicionar."
       },
       {
-        "name": "Estoicismo de Krieg",
-        "description": "Los soldados del Korps pueden activar habilidades y combatir incluso tras sufrir bajas masivas."
+        "name": "Selección del comando",
+        "description": "Hasta cuatro veces, en lugar de elegir uno de los Soldados obligatorios, puedes elegir un ardid Death Korps que te cueste 0 PM durante la batalla."
       }
     ],
     "ploys": [
       {
         "id": "death-korps-strat-1",
-        "name": "¡Fijen bayonetas!",
+        "name": "Guerra de asedio",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Todas las armas cuerpo a cuerpo del comando ganan Equilibrado y +1 al daño normal tras Cargar."
+        "description": "Las armas a distancia de tus agentes tienen Saturación y Preciso 1."
       },
       {
         "id": "death-korps-strat-2",
-        "name": "¡Caven trincheras!",
+        "name": "¡A cubierto!",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los soldados con orden de Ocultarse retienen automáticamente un dado de defensa adicional en cobertura."
+        "description": "Cuando disparan a un agente tuyo que puede retener salvaciones de cobertura, mejora 1 su Salvación."
+      },
+      {
+        "id": "death-korps-strat-5",
+        "name": "Despejar la línea",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas cuerpo a cuerpo de tus agentes tienen Preciso 1. Al combatir totalmente en tu territorio, o al replicar, además tienen Severo."
+      },
+      {
+        "id": "death-korps-strat-6",
+        "name": "Reagrupamiento",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "APOYO. Elige un agente tuyo a más de 3\" de los enemigos: cada otro agente tuyo a 5\" o menos de él y fuera de la zona de control enemiga puede Correr gratis, en el orden que quieras, acabando más cerca de él (el Dispositivo de comunicaciones solo afecta a esta segunda distancia). No se puede usar en el mismo punto de inflexión que el gambito del Cronómetro."
       },
       {
         "id": "death-korps-fire-3",
         "name": "En la vida, vergüenza",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Un soldado incapacitado realiza inmediatamente un disparo o golpe gratuito antes de ser retirado."
+        "description": "Al activar un agente tuyo y darle orden En guardia: recibe todas las órdenes de la Guardia a la vez."
       },
       {
         "id": "death-korps-fire-4",
-        "name": "Fuego de artillería coordinado",
+        "name": "En la muerte, expiación",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Otorga Saturación a los ataques contra un enemigo marcado por tu Observador."
+        "description": "Cuando un agente tuyo preparado queda incapacitado fuera de la zona de control enemiga, antes de retirarlo hace una acción gratis; cuenta como herido durante ella."
+      },
+      {
+        "id": "death-korps-fire-7",
+        "name": "Liderazgo inspirador",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "APOYO. Durante la activación de un Maestro de Guardia o Confidente tuyo, antes o después de una acción: emite una orden de la Guardia."
+      },
+      {
+        "id": "death-korps-fire-8",
+        "name": "Armas combinadas",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras tirar tus dados de ataque, si disparas a un enemigo al que ya disparó otro agente tuyo en este punto de inflexión, puedes repetir los dados de ataque que quieras."
       }
     ],
     "operatives": [
@@ -5018,42 +5070,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
       {
-        "name": "Apoyo Orbital",
-        "description": "La Comerciante Independiente puede solicitar bombardeos láser, descargas guiadas o apoyo médico desde la nave."
+        "name": "Patente de corso",
+        "description": "Hasta 4 veces por batalla (5 con Reputación que mantener) usas una de estas opciones, cada una una sola vez. Consideración (al elegir agentes, tras revelar el equipo): eliges una opción de equipo más, distinta de las ya elegidas. Coordinación (al final de elegir agentes): ganas 1 PM. Coacción (al empezar a desplegar): el rival despliega todos sus agentes antes que tú; además, o coloca todo su equipo antes que tú o tú colocas todo el tuyo antes que él. Exploración (gambito de estrategia del primer punto de inflexión): D3 agentes tuyos totalmente en tu zona de despliegue hacen un Reposicionar gratis y acaban totalmente a 4\" o menos de ella. Soborno (cuando te toca activar): puedes saltarte esa activación. Aprovechar (fase de Estrategia, tras tirar la iniciativa): repites tu tirada. Términos adaptables (solo Approved Ops, al final del segundo punto de inflexión): eliges una nueva operación táctica (pierdes lo puntuado con la anterior) o una nueva operación principal."
       },
       {
-        "name": "Séquito de élite",
-        "description": "El séquito combina especialistas navales, asesina del Culto de la Muerte y soldados Voidsmen con cobertura mutua."
+        "name": "Apoyos corsarios de la nave",
+        "description": "Una vez por fase de Tiroteo, cuando un agente NAVIS o Elucia Vhane Dispara, puede usar una de estas armas, cada una una sola vez por batalla. Rayo arqueotecnológico: 4 ataques, 3+, 6/7, Pesada (solo Reposicionar), Penetración 2, Silenciosa. Batería de plasma: 5 ataques, 4+, 5/6, Pesada (solo Reposicionar), Letal 5+, Penetración 1, Silenciosa. Macrocañón: 5 ataques, 4+, 4/5, Pesada (solo Reposicionar), Críticos de penetración 1, Saturación, Silenciosa, Ráfaga 2\". Proyectil guiado: 5 ataques, 4+, 3/4, Área 2\", Pesada (solo Reposicionar), Silenciosa. Bomba de racimo: 5 ataques, 4+, 2/3, Área 3\", Pesada (solo Reposicionar), Silenciosa. Con ellas el blanco solo tiene salvación de cobertura si alguna parte de su peana está bajo terreno Vantage; aun así debe ser un blanco válido."
       }
     ],
     "ploys": [
       {
         "id": "elucidian-starstriders-strat-1",
-        "name": "Patente de Corso",
+        "name": "Proximidad letal",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Gana +1 PM adicional o repite tu tirada de iniciativa gracias a la red de sensores orbitales."
+        "description": "Cuando un agente tuyo dispara a un agente a 6\" o menos de él, sus armas a distancia tienen Equilibrado. No vale con las armas de apoyo de la nave."
       },
       {
         "id": "elucidian-starstriders-strat-2",
-        "name": "Disciplina de abordaje",
+        "name": "Reclamar",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Las armas de los Voidsmen ganan Equilibrado al disparar a objetivos a 6\" o menos."
+        "description": "Coloca tu marcador de Reclamación. Cuando un agente tuyo dispara, combate o replica contra un enemigo a 3\" o menos del marcador, al tirar los dados de ataque puedes retener un fallo como éxito normal, o un éxito normal como crítico. No vale con las armas de apoyo de la nave. Retira el marcador al final del punto de inflexión."
+      },
+      {
+        "id": "elucidian-starstriders-strat-5",
+        "name": "Exploradores impávidos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "La primera vez en el punto de inflexión que un dado de ataque inflige daño a cada agente tuyo al resolver los dados, puedes reducir ese daño a la mitad (redondeando hacia arriba, mínimo 2)."
+      },
+      {
+        "id": "elucidian-starstriders-strat-6",
+        "name": "Marcha rápida",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo hace Reposicionar durante su activación, puedes sumar 1\" a su Movimiento hasta el final de la activación: debe acabar más cerca de la zona de despliegue rival y no puede usar apoyos de la nave en esa activación."
       },
       {
         "id": "elucidian-starstriders-fire-3",
-        "name": "Salva orbital de precisión",
+        "name": "Armas combinadas",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Dispara con el apoyo orbital ignorando cobertura ligera contra un blanco visible para Elucia."
+        "description": "Tras tirar tus dados de ataque, si disparas a un enemigo al que ya disparó otro agente tuyo en este punto de inflexión, puedes repetir los dados de ataque que quieras. No vale con las armas de apoyo de la nave."
       },
       {
         "id": "elucidian-starstriders-fire-4",
-        "name": "Intercepción letal",
+        "name": "Superviviente",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "La Asesina del Culto de la Muerte golpea primero incluso cuando el enemigo inició el combate."
+        "description": "Al activar un agente tuyo: recupera hasta D3+2 heridas y durante esa activación puedes ignorar los cambios a su LPA."
+      },
+      {
+        "id": "elucidian-starstriders-fire-7",
+        "name": "Gran resistencia",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente NAVIS tuyo: suma 1 a su LPA hasta que termine."
+      },
+      {
+        "id": "elucidian-starstriders-fire-8",
+        "name": "Bien adiestrados",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un agente NAVIS tuyo, elige otro agente NAVIS tuyo preparado, visible y a 3\" o menos. Cuando el primero termine, puedes activar al otro antes de que active el rival."
       }
     ],
     "operatives": [
@@ -5100,7 +5180,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "name": "Láseres digitales", "description": "Al Combatir, al empezar a tirar los dados de ataque puede infligir 1 de daño al enemigo." },
           { "name": "Despiadada", "description": "Contra un enemigo que ya estaba herido al empezar la acción, sus armas ganan Equilibrado (o Incesante si ya lo tenían)." },
           { "name": "Campo disruptor", "description": "Al dispararle se ignora Penetración." },
-          { "name": "Reputación que mantener", "description": "La primera vez que incapacite a un enemigo en la batalla, ganas 1 PM o un uso extra de Patente de Corso (hasta 4 por batalla, sin repetir la misma)." }
+          { "name": "Reputación que mantener", "description": "La primera vez que incapacite a un enemigo en la batalla, ganas 1 PM o un uso extra de Patente de Corso (hasta 5 por batalla en vez de 4, sin repetir la misma)." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5135,7 +5215,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Bestia", "description": "Solo puede hacer Cargar, Correr, Retroceder, Combatir, Recoger, Guardia, Reposicionar, Recoger marcador y Colocar marcador. Solo usa las armas de su ficha." },
-          { "name": "Compañero leal", "description": "Si es un blanco válido para combatir, puede obligar al enemigo que Combate a elegirlo. Cuando un enemigo termine de Cargar en el alcance de control de un amigo a 3\" o menos, puede Cargar gratis hasta el alcance de control de ese enemigo, si no está ya en alcance de control enemigo." },
+          { "name": "Compañero leal", "description": "Si es un blanco válido para combatir, puede obligar al enemigo que Combate a elegirlo. Cuando un enemigo termine de Cargar en el alcance de control de un amigo a 3\" o menos, puede Cargar gratis hasta el alcance de control de ese enemigo (puede cambiar su orden a En guardia para hacerlo), si no está ya en alcance de control enemigo." },
           { "name": "Recoger", "description": "Correr o Reposicionar gratis; durante ese movimiento puede Recoger o Colocar un marcador gratis y luego seguir con la distancia que le quede." }
         ],
         "keywords": [
@@ -5438,42 +5518,74 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Lex Imperialis",
-        "description": "Pueden disparar contra combates trabados con un aliado Arbites sin riesgo de herir al compañero cuando el blanco está arrestado."
+        "name": "Eficiencia implacable",
+        "description": "Cuando un agente tuyo dispara (salvo con granadas de fragmentación o krak) y elige blanco, puedes hacer que tener otros agentes tuyos en la zona de control de un enemigo no impida elegirlo."
       },
       {
-        "name": "Arresto y coerción",
-        "description": "Los escudos antidisturbios y porras de choque aturden e inmovilizan objetivos clave."
+        "name": "Señalado por la justicia",
+        "description": "Gambito de estrategia: elige un enemigo como tu señalado para el punto de inflexión. Las armas de tus agentes al disparar, combatir o replicar contra él tienen Castigador. Cuando quede incapacitado puedes elegir otro en ese mismo punto de inflexión."
+      },
+      {
+        "name": "Reprimir",
+        "description": "Regla de arma de algunas armas del equipo: cada bloqueo puede anular dos éxitos sin resolver (en vez de uno) y, al replicar, resuelves tú el primer dado de ataque."
       }
     ],
     "ploys": [
       {
         "id": "exaction-squad-strat-1",
-        "name": "Orden de ejecución",
+        "name": "La culpa se revela",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Marca un objetivo enemigo como prioritario; tus Arbites ganan Incesante al dispararle o combatirle."
+        "description": "Al elegir blanco para un agente tuyo, los enemigos a 4\" o menos de él (en vez de 2\") no pueden estar a cubierto. No elimina su salvación de cobertura, salvo que tu agente esté a 2\" o menos como de normal."
       },
       {
         "id": "exaction-squad-strat-2",
-        "name": "Muro de escudos",
+        "name": "Jurisdicción inviolable",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los agentes con escudo de asalto mejoran su salvación en +1 frente a disparos frontales."
+        "description": "Cuando disparan a un agente tuyo que está a 2\" o menos de un marcador de objetivo o de un enemigo, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "exaction-squad-strat-5",
+        "name": "Impartir justicia",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo combate o replica sin haber movido más que su Movimiento en la activación, o en una contraacción, sus armas cuerpo a cuerpo tienen Incesante."
+      },
+      {
+        "id": "exaction-squad-strat-6",
+        "name": "Decreto terminal",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas a distancia de tus agentes tienen Equilibrado al disparar a un enemigo a 6\" o menos, y siempre las de tus Artilleros."
       },
       {
         "id": "exaction-squad-fire-3",
-        "name": "Fuego de contención",
+        "name": "El largo brazo de la ley del Emperador",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Dispara con una escopeta de combate contra un enemigo que acabe de terminar un movimiento a 6\"."
+        "description": "Al Disparar con un arma con Alcance (salvo granadas de fragmentación o krak): suma 3\" a su Alcance hasta el final de la acción."
       },
       {
         "id": "exaction-squad-fire-4",
-        "name": "¡En nombre de la Lex!",
+        "name": "Castigo exacto",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Impide que un enemigo en zona de control de un Arbites realice la acción de Retroceder."
+        "description": "Después de que un enemigo a 6\" o menos dispare o combata contra un agente tuyo sin incapacitarlo: ese agente puede Disparar o Combatir gratis, solo contra ese enemigo (los blancos secundarios de Área sí cuentan)."
+      },
+      {
+        "id": "exaction-squad-fire-7",
+        "name": "Refuerzo brutal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo, antes o después de una acción, elige un enemigo en su zona de control: otro agente tuyo puede Combatir gratis, solo contra ese enemigo."
+      },
+      {
+        "id": "exaction-squad-fire-8",
+        "name": "Orden de ejecución",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un enemigo hace una acción de misión (salvo Derribar y Manipular escotilla); o bien al final de la fase de Tiroteo eligiendo un enemigo que controle un objetivo. La próxima vez que el rival fuese a activarlo, puedes interrumpir y activar un agente tuyo preparado, que debe disparar o combatir contra él antes que contra cualquier otro (si no es posible, se cancela). Después continúa la activación enemiga. No puedes volver a usarlo hasta que ese enemigo se active o quede incapacitado."
       }
     ],
     "operatives": [
@@ -7221,42 +7333,78 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y destruir",
     "factionRules": [
       {
-        "name": "Tecnoplaga de Nurgle",
-        "description": "Los Hulks Pesadilla ignoran heridas en 5+ y propagan enjambres de alimañas para trabar objetivos."
+        "name": "Tecnomaldición",
+        "description": "Al terminar de elegir agentes, eliges una Tecnomaldición para la batalla; afecta a todo enemigo dentro de su alcance de infección. Deformacañones: a 2\" o menos de un agente tuyo (salvo Alimañas mutoides), o a 3\" de un Glitchling; las armas a distancia del enemigo pierden 1 Ataque. Púas chirriantes: en la zona de control de un agente tuyo (salvo Alimañas mutoides); cuando el enemigo combate o replica contra un agente tuyo y descarta algún dado de ataque como fallo, sufre 1 de daño. Estática vox viral: a 3\" o menos de un agente tuyo (salvo Alimañas mutoides), o a 4\" de un Glitchling; no se puede sumar LPA al enemigo (pierde sus modificadores positivos)."
       },
       {
-        "name": "Cuerpo pútrido",
-        "description": "Los Hulks cuentan como múltiples selecciones de comando y dominan objetivos por su enorme volumen."
+        "name": "Alimañas mutoides",
+        "description": "Solo pueden Cargar, Correr, Retroceder, Combatir, Reposicionar y Disparar, con las armas de su ficha; Retroceder les cuesta 1 PA menos. No disputan marcadores ni zonas y se ignoran para la operación de eliminación rival y para las condiciones de victoria y puntos que exijan escapar, sobrevivir o ser incapacitado. Se puede mover a través de ellas y entrar en su zona de control; si un enemigo solo tiene alimañas en su zona de control, puede Cargar, Correr y Reposicionar, y puede salir de la suya al Cargar."
+      },
+      {
+        "name": "Moles de pesadilla",
+        "description": "Al elegir blancos, los Hulks Pesadilla no pueden usar terreno Ligero para estar a cubierto (conservan la salvación de cobertura si la tienen). No pueden hacer acciones únicas y gastan 1 PA más para recoger marcadores y hacer acciones de misión, salvo Manipular escotilla (Vulgrar no paga ese extra)."
+      },
+      {
+        "name": "Resistencia repugnante",
+        "description": "Cuando un dado de ataque inflige 3 o más de daño a un Hulk Pesadilla o a un Mutante tuyo, tira 1D6: con 4+, resta 1 a ese daño."
       }
     ],
     "ploys": [
       {
         "id": "gellerpox-infected-strat-1",
-        "name": "Marea de inmundicia",
+        "name": "Determinación plagosa",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Las alimañas y mutantes pueden avanzar 2\" adicionales y ganar Desgarradora en combate."
+        "description": "Cuando disparan a un agente tuyo con orden En guardia (salvo Alimañas mutoides), puedes repetir un dado de defensa."
       },
       {
         "id": "gellerpox-infected-strat-2",
-        "name": "Bendición de la Gellerpox",
+        "name": "Bendiciones de la infección",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Hulks Pesadilla recuperan 1D3 heridas y mejoran su salvación contra armas sin Penetración."
+        "description": "Cuando un agente tuyo combate o replica puedes hacer una de estas: si sacas tres o más fallos, descartar uno para retener otro como éxito normal; si sacas tres o más éxitos, descartar un fallo para retener un éxito normal como crítico."
+      },
+      {
+        "id": "gellerpox-infected-strat-5",
+        "name": "Atraídos por el zumbido",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Elige un marcador de objetivo. Cuando un agente tuyo hace Reposicionar o Cargar en su activación, puedes sumar 1\" a su Movimiento hasta que termine, pero debe acabar ese movimiento a 2\" o menos del objetivo."
+      },
+      {
+        "id": "gellerpox-infected-strat-6",
+        "name": "Emanaciones de óxido",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un Hulk Pesadilla tuyo combate, el rival no puede retener resultados de 3 como éxitos."
       },
       {
         "id": "gellerpox-infected-fire-3",
-        "name": "Aplastamiento monstruoso",
+        "name": "Tecnología repugnante",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Inflige 1D3 heridas mortales al instante cuando un Hulk finaliza una carga en zona de control."
+        "description": "Cuando un enemigo dispara a un agente tuyo: sus armas a distancia tienen Sobrecalentamiento hasta el final de la secuencia; si ya lo tenían, puedes sumar o restar 1 a su D6 de Sobrecalentamiento (puedes ver el resultado antes de decidir)."
       },
       {
         "id": "gellerpox-infected-fire-4",
-        "name": "Nube de esporas",
+        "name": "Embestida",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Considera Oscurecido a un Hulk aliado hasta el final de la secuencia de disparo enemiga."
+        "description": "Durante la activación o contraacción de un Hulk Pesadilla: puede moverse a través de enemigos y por su zona de control, y puede Cargar y Reposicionar estando en la zona de control de un enemigo y salir de ella para hacerlo (con los requisitos normales del movimiento)."
+      },
+      {
+        "id": "gellerpox-infected-fire-7",
+        "name": "Muerte putrescente",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo (salvo Alimañas mutoides) queda incapacitado, antes de retirarlo: inflige 1 de daño (D3 si es un Hulk Pesadilla) a cada enemigo visible a 2\" o menos."
+      },
+      {
+        "id": "gellerpox-infected-fire-8",
+        "name": "Acometida aterradora",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Después de que un Hulk Pesadilla tuyo Combata, si no está incapacitado, puede Combatir otra vez gratis (contra cualquier enemigo), por encima de las restricciones de acciones."
       }
     ],
     "operatives": [

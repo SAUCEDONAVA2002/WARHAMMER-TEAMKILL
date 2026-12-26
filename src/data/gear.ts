@@ -53,4 +53,5 @@ export const GEAR_CHANGES: Readonly<Record<string, GearChange>> = {
   },
   "nm-eavy-armour": { except: ["nobz-mob-bomb-grot", "nobz-mob-knife-grot", "nobz-mob-gun-grot"], save: 1, mov: -1 },
   "wk-extra-armour": { except: ["wrecka-krew-garrapato-bomba"], save: 1, mov: -1 },
+  "dk-hand-axes": { weapon: melee("Hacha de mano", 3, 4, 3, 4) },
 };

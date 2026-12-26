@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { FACTIONS } from "./factions";
 import { FACTION_LOADOUTS } from "./loadouts";
-import { teamReroll, teamRerollFits, teamRerollText } from "./teamRerolls";
+import { TEAM_REROLLS, teamReroll, teamRerollFits, teamRerollText } from "./teamRerolls";
 
 test("todos los equipos tienen escrito su tope", () => {
   const free = FACTIONS.filter((faction) => teamReroll(faction.id, "attack") === "any" && teamReroll(faction.id, "defense") === "any");
@@ -10,7 +10,7 @@ test("todos los equipos tienen escrito su tope", () => {
 });
 
 test("los equipos cotejados repiten con cada regla por su nombre, sin tope genérico", () => {
-  for (const id of Object.keys(FACTION_LOADOUTS)) {
+  for (const id of Object.keys(FACTION_LOADOUTS).filter((id) => !(id in TEAM_REROLLS))) {
     assert.equal(teamReroll(id, "attack"), null, id);
     assert.equal(teamReroll(id, "defense"), null, id);
   }

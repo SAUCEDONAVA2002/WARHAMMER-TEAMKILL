@@ -457,9 +457,14 @@ const EQUIPMENT: Record<string, string[]> = {
   "wolf-scouts": ["Wolfteeth Necklaces", "Talismanic Trophies", "Frost Weapons", "Runic Charms"],
   "wrecka-krew": ["Engine Oil", "Glyphs", "Drill Rokkits", "Extra Armour"],
   "xv26-stealth-battlesuits": ["Advanced Blacksun Filters", "Hardwired Target Locks", "XV26 Multitrackers", "Counter-Network Jammers"],
+  "elucidian-starstriders": ["Armoured Undersuit", "Hot Shot Capacitor Packs", "Improved Coordinates Uplink", "Rapid Gunnery"],
+  "gellerpox-infected": ["Mutoid Vermin", "Polluted Stockpile", "Mutated Symptoms", "Plague Bellows"],
+  "blooded": ["Chaos Sigil", "Sinister Trophies", "Symbols of Bloody Worship", "Wicked Blades"],
+  "exaction-squad": ["Reinforced Mirror-Visor", "Manacles", "Strobing Phosphor-Lumen", "Special Issue Shells"],
+  "death-korps": ["Chronometer", "Comm-Beads", "Hand Axes", "Gas Bombardment"],
 };
 
-test("cada equipo Classified tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {
+test("cada equipo cotejado tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {
   assert.deepEqual(Object.keys(FACTION_LOADOUTS).sort(), Object.keys(EQUIPMENT).sort());
   for (const [factionId, names] of Object.entries(EQUIPMENT)) {
     const { equipment } = FACTION_LOADOUTS[factionId];

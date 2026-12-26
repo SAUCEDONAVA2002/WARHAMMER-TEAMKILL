@@ -1,5 +1,3 @@
-import { FACTION_LOADOUTS } from "./loadouts";
-
 /**
  * Lo que las reglas propias de un equipo dejan repetir como mucho en una misma tirada, sumando las que
  * pueden coincidir: dados sueltos y grupos de dados con un mismo resultado. "any" es sin tope.
@@ -16,7 +14,7 @@ const SAME_AND_ONE: TeamReroll = { single: 1, sameResult: 1 };
 const SAME_AND_TWO: TeamReroll = { single: 2, sameResult: 1 };
 
 /** null: el equipo no tiene ninguna regla para repetir esos dados. */
-const TEAM_REROLLS: Readonly<Record<string, Record<"attack" | "defense", TeamReroll | null>>> = {
+export const TEAM_REROLLS: Readonly<Record<string, Record<"attack" | "defense", TeamReroll | null>>> = {
   blooded: { attack: "any", defense: "any" },
   "corsair-voidscarred": { attack: "any", defense: TWO },
   "death-korps": { attack: "any", defense: "any" },
@@ -41,11 +39,9 @@ const TEAM_REROLLS: Readonly<Record<string, Record<"attack" | "defense", TeamRer
   wyrmblade: { attack: "any", defense: null },
 };
 
-/** Los equipos con ardides y equipo cotejados no lo necesitan: la app ofrece cada una de sus reglas por su nombre. */
+/** Los equipos sin tope escrito tienen sus reglas automáticas: la app ofrece cada una por su nombre. */
 export function teamReroll(factionId: string, dice: "attack" | "defense"): TeamReroll | null {
-  if (FACTION_LOADOUTS[factionId]) return null;
-  const team = TEAM_REROLLS[factionId];
-  return team ? team[dice] : "any";
+  return TEAM_REROLLS[factionId]?.[dice] ?? null;
 }
 
 /** `results`: lo que había salido en cada dado que se repite, contando los ya repetidos en esta tirada. */

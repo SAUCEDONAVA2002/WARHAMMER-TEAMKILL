@@ -55,7 +55,7 @@ Cuántas piezas se usan:
 
 - **2 jugadores:** una caja completa.
 - **4 jugadores:** dos cajas. Los lados de enfrente repiten el reparto girado 180°.
-- **3 jugadores, mesa hexagonal:** una caja completa, con los dos Stronghold, dentro del hexágono.
+- **3 jugadores, mesa hexagonal:** una caja sin el Light Rubble I, con los dos Stronghold, dentro del hexágono.
 - **3 jugadores, mesa rectangular:** dos cajas, como con 4, repartidas por los dos tableros.
 
 Con 2 jugadores Volkus solo usa los bordes cortos: en los largos no encontramos ninguna distribución que tape todas las líneas entre zonas (0 de 5 búsquedas de 400 000 pasos).
@@ -76,9 +76,20 @@ La comprobación usa el borde de cada zona, por donde sale cualquier línea. Pon
 | 2 | ninguna | 14 % o menos |
 | 4 | ninguna | 14 % o menos |
 | 3, mesa rectangular | ninguna | 14 % o menos |
-| 3, mesa hexagonal | menos de 1 % | hasta 37 % |
+| 3, mesa hexagonal | ninguna | de 25 a 26 % |
 
-En el hexágono todavía no hay una distribución que cumpla las dos cosas. La hoja del mapa dice cuántas líneas quedan abiertas.
+En el hexágono la meta era 20 % y no se alcanzó. Los tres huecos entre zonas piden unas 42" de muro alto y una caja trae unas 44", así que las piezas pesadas tienen el sitio casi decidido y no se pueden quitar. Lo mejor que se encontró sin líneas abiertas:
+
+| Piezas fuera | Mayor diferencia |
+|---|---|
+| ninguna | 25.9 % |
+| Light Rubble I | 25.0 % |
+| Light Rubble I y J | 26.3 % |
+| Light Rubble I y K | 26.3 % |
+| Light Rubble J y K | 27.8 % |
+| Light Rubble I, J y K | 27.8 % |
+
+Por debajo de 20 % solo salieron mapas con entre 0.2 y 0.3 % de líneas abiertas.
 
 ### Cómo se equilibra sin simetría
 

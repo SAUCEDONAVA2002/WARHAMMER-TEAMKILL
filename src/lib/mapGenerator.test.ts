@@ -13,13 +13,14 @@ import {
   mapOpenShare,
   measurePiece,
   type BalanceMetric,
+  type MapBoard,
   type GeneratedMap,
   type MapDensity,
   type MapPiece,
   type MapPlayers,
   type Point,
 } from "./mapGenerator";
-import { VOLKUS_LAYOUTS } from "./volkusLayouts";
+import { VOLKUS_LAYOUTS, VOLKUS_RECTANGLE_LAYOUTS } from "./volkusLayouts";
 
 const PLAYERS: MapPlayers[] = [2, 3, 4];
 const DENSITIES: MapDensity[] = ["low", "medium", "high"];
@@ -28,7 +29,7 @@ const TOLERANCE = 0.005;
 const SLOW = { timeout: 60_000 };
 const EPSILON = 1e-4;
 
-const EXPECTED_PIECES: Record<GeneratedMap["variant"], Record<MapDensity, number>> = {
+const EXPECTED_PIECES: Partial<Record<GeneratedMap["variant"], Record<MapDensity, number>>> = {
   "short-edge": { low: 6, medium: 8, high: 10 },
   "long-edge": { low: 6, medium: 10, high: 14 },
   hex: { low: 9, medium: 12, high: 15 },
@@ -127,7 +128,7 @@ for (const players of PLAYERS) {
           const map = generateMap({ seed: `T${i}`, players, density });
           const label = `${players}/${density}/T${i}`;
           assertPlayable(map, label);
-          assert.equal(map.pieces.length, EXPECTED_PIECES[map.variant][density], `${label}: faltan piezas`);
+          assert.equal(map.pieces.length, EXPECTED_PIECES[map.variant]?.[density], `${label}: faltan piezas`);
           assert.equal(map.objectives.length, players + 1);
 
           const balance = evaluateMap(map);
@@ -175,26 +176,34 @@ const signedArea = (outline: Point[]): number =>
 
 /** Piezas de cada caja: con 2 o 3 jugadores se usa una y con 4, dos. */
 const VOLKUS_BOX = "ABCDEFGHIJK";
-const VOLKUS_SEEDS: Record<MapPlayers, number> = { 2: 6, 3: 12, 4: 4 };
-/** La meta es 14 % sin ninguna línea entre zonas. Con 3 aún no hay mapas que lleguen. */
-const VOLKUS_LIMITS: Record<MapPlayers, { spread: number; openLines: number }> = {
-  2: { spread: 0.14, openLines: 0 },
-  3: { spread: 0.37, openLines: 0.01 },
-  4: { spread: 0.14, openLines: 0 },
-};
+interface VolkusTable {
+  players: MapPlayers;
+  board?: MapBoard;
+  seeds: number;
+  boxes: 1 | 2;
+  spread: number;
+  openLines: number;
+}
+/** La meta es 14 % sin ninguna línea entre zonas. En el hexágono aún no hay mapas que lleguen. */
+const VOLKUS_TABLES: VolkusTable[] = [
+  { players: 2, seeds: 6, boxes: 1, spread: 0.14, openLines: 0 },
+  { players: 3, seeds: 12, boxes: 1, spread: 0.37, openLines: 0.01 },
+  { players: 3, board: "rectangle", seeds: 4, boxes: 2, spread: 0.14, openLines: 0 },
+  { players: 4, seeds: 4, boxes: 2, spread: 0.14, openLines: 0 },
+];
 
 describe("Killzone: Volkus", () => {
-  for (const players of PLAYERS) {
-    const limits = VOLKUS_LIMITS[players];
-    test(`${players} jugadores: usa piezas de la caja, deja pasos y queda parejo`, SLOW, () => {
-      for (let i = 0; i < VOLKUS_SEEDS[players]; i += 1) {
-        const map = generateMap({ seed: `T${i}`, players, density: "medium", scenario: "volkus" });
-        const label = `volkus/${players}/T${i}`;
+  for (const { players, board, seeds, boxes: boxCount, ...limits } of VOLKUS_TABLES) {
+    const table = `${players} jugadores${board === "rectangle" ? " en mesa rectangular" : ""}`;
+    test(`${table}: usa piezas de la caja, deja pasos y queda parejo`, SLOW, () => {
+      for (let i = 0; i < seeds; i += 1) {
+        const map = generateMap({ seed: `T${i}`, players, density: "medium", scenario: "volkus", board });
+        const label = `volkus/${table}/T${i}`;
         const letters = map.pieces.map((piece) => piece.kind.slice(-1)).sort();
-        const boxes = [...VOLKUS_BOX].flatMap((letter) => (players === 4 ? [letter, letter] : [letter]));
+        const boxes = [...VOLKUS_BOX].flatMap((letter) => (boxCount === 2 ? [letter, letter] : [letter]));
         assert.deepEqual(letters, boxes, label);
         const ids = map.pieces.map((piece) => piece.id);
-        if (players === 4) assert.equal(new Set(ids).size, ids.length, label);
+        if (boxCount === 2) assert.equal(new Set(ids).size, ids.length, label);
         else assert.deepEqual(ids, [...VOLKUS_BOX], label);
 
         for (const piece of map.pieces) {
@@ -259,6 +268,56 @@ describe("Killzone: Volkus", () => {
         assert.deepEqual(pieces.map(([kind]) => kind.slice(-1)).sort(), [...VOLKUS_BOX]);
       }
     }
+  });
+
+  test("cada distribución rectangular trae dos cajas completas", () => {
+    assert.ok(VOLKUS_RECTANGLE_LAYOUTS.length > 0);
+    for (const { pieces } of VOLKUS_RECTANGLE_LAYOUTS) {
+      assert.deepEqual(pieces.map(([kind]) => kind.slice(-1)).sort(), [...VOLKUS_BOX].flatMap((letter) => [letter, letter]));
+    }
+  });
+
+  test("mesa rectangular de 3: zonas iguales a 18 pulgadas y terreno en toda la mesa", SLOW, () => {
+    const map = generateMap({ seed: "REC", players: 3, density: "medium", scenario: "volkus", board: "rectangle" });
+    assert.equal(map.variant, "rectangle");
+    assert.deepEqual([map.width, map.height], [30, 44]);
+    const spans = map.zones.map(({ outline }) => ({
+      x0: Math.min(...outline.map((p) => p.x)),
+      x1: Math.max(...outline.map((p) => p.x)),
+      y0: Math.min(...outline.map((p) => p.y)),
+      y1: Math.max(...outline.map((p) => p.y)),
+    }));
+    for (const { x0, x1, y0, y1 } of spans) {
+      assert.deepEqual([x1 - x0, y1 - y0].sort((a, b) => a - b), [6, 12]);
+      assert.ok(x0 === -15 || x1 === 15 || y0 === -22, "la zona toca un borde");
+    }
+    spans.forEach((a, i) => {
+      const b = spans[(i + 1) % 3]!;
+      const gap = Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
+      assert.ok(gap >= 18, `hay ${gap}" entre zonas`);
+    });
+    for (const isInQuarter of [
+      (p: Point) => p.x < 0 && p.y < 0,
+      (p: Point) => p.x > 0 && p.y < 0,
+      (p: Point) => p.x < 0 && p.y > 0,
+      (p: Point) => p.x > 0 && p.y > 0,
+    ]) {
+      assert.ok(map.pieces.filter(({ center }) => isInQuarter(center)).length >= 2, "un cuarto de la mesa quedó vacío");
+    }
+    for (const { x, y, along, across, owner } of map.objectives) {
+      if (owner === null) continue;
+      assert.ok(Number.isInteger(along) && Number.isInteger(across));
+      assert.ok(Math.abs(Math.hypot(x, y) - Math.hypot(along, across)) < EPSILON);
+    }
+  });
+
+  test("sin mesa elegida, un mapa de 3 guardado sigue siendo el hexagonal", SLOW, () => {
+    const saved = { seed: "VIEJO", players: 3, density: "medium", scenario: "volkus" } as const;
+    const map = generateMap(saved);
+    assert.equal(map.variant, "hex");
+    assert.deepEqual(generateMap({ ...saved, board: "hex" }), map);
+    assert.equal(generateMap({ ...saved, players: 4, board: "rectangle" }).variant, "quarters");
+    assert.equal(generateMap({ ...saved, scenario: "generic", board: "rectangle" }).variant, "hex");
   });
 
   test("con 2 jugadores se despliega en los bordes cortos, a 4 pulgadas", SLOW, () => {
@@ -352,6 +411,8 @@ test("isMapRecord descarta registros incompletos o de otra forma", () => {
   assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1 }));
   assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "volkus" }));
   assert.ok(!isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "otro" }));
+  assert.ok(isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, scenario: "volkus", board: "rectangle" }));
+  assert.ok(!isMapRecord({ seed: "A", players: 3, density: "low", generatorVersion: 1, board: "redonda" }));
   for (const bad of [null, "x", {}, { seed: "", players: 2, density: "low", generatorVersion: 1 }, { seed: "A", players: 5, density: "low", generatorVersion: 1 }]) {
     assert.equal(isMapRecord(bad), false);
   }

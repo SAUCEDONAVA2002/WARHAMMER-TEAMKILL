@@ -68,9 +68,10 @@ export function terrainLabel(kind: MapPiece["kind"]): string {
   return spec.vantage ? `${weight}, con techo elevado` : weight;
 }
 
-export function mapSummary(map: Pick<GeneratedMap, "code" | "players" | "density" | "scenario">): string {
+export function mapSummary(map: Pick<GeneratedMap, "code" | "players" | "density" | "scenario" | "variant">): string {
   const terrain = map.scenario === "volkus" ? VOLKUS_NAME : densityLabel(map.density).toLowerCase();
-  return `Mapa ${map.code} para ${map.players} jugadores, ${terrain}`;
+  const table = map.variant === "rectangle" ? ", mesa rectangular" : "";
+  return `Mapa ${map.code} para ${map.players} jugadores, ${terrain}${table}`;
 }
 
 /** Las mismas frases sirven para quien monta su pieza ("tu") y para describir la de otro ("su"). */
@@ -112,8 +113,8 @@ function placementLines(map: GeneratedMap, piece: MapPiece, your: Possessive): s
 
 function facingLines(map: GeneratedMap, piece: MapPiece, your: Possessive): string[] {
   const spec = PIECES[piece.kind];
-  const frame = ownerFrame(map.players, piece.frame);
-  const home = `${your} ${{ hex: "esquina", quarters: "borde corto", "short-edge": "borde", "long-edge": "borde" }[map.variant]}`;
+  const frame = ownerFrame(map, piece.frame);
+  const home = `${your} ${{ hex: "esquina", quarters: "borde corto", "short-edge": "borde", "long-edge": "borde", rectangle: "borde" }[map.variant]}`;
   const [left, right] = map.variant === "quarters" ? [`${your} borde largo`, "la línea media"] : [`${your} izquierda`, `${your} derecha`];
   const offset = (p: Point) => {
     const dx = p.x - piece.center.x;
@@ -162,7 +163,7 @@ export function objectivePlacement(map: GeneratedMap, objective: MapObjective): 
   const side =
     map.variant === "quarters" ? "hacia tu borde largo" : across > 0 ? "a tu izquierda" : "a tu derecha";
   const parts = [
-    along === 0 ? null : `${inches(along)} hacia ${target}`,
+    along === 0 ? null : `${inches(Math.abs(along))} hacia ${along > 0 ? target : "el borde de enfrente"}`,
     across === 0 ? null : `${inches(Math.abs(across))} ${side}`,
   ].filter((part) => part !== null);
   return `Desde el centro: ${parts.join(" y ")}`;

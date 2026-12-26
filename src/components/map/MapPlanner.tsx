@@ -7,7 +7,9 @@ import {
   HEX_RADIUS,
   PIECES,
   createMapSeed,
+  hasRectangleBoard,
   type GeneratedMap,
+  type MapBoard,
   type MapDensity,
   type MapPiece,
   type MapPlayers,
@@ -41,6 +43,10 @@ const SCENARIO_OPTIONS: Array<{ value: MapScenario; label: string }> = [
   { value: "volkus", label: "Volkus" },
   { value: "generic", label: "Otro terreno" },
 ];
+const BOARD_OPTIONS: Array<{ value: MapBoard; label: string }> = [
+  { value: "hex", label: "Hexagonal" },
+  { value: "rectangle", label: "Rectangular" },
+];
 const FOCUS_OPTIONS: Array<{ value: PlanFocus; label: string }> = [
   { value: "zones", label: "Zonas" },
   { value: "objectives", label: "Objetivos" },
@@ -49,16 +55,24 @@ const FOCUS_OPTIONS: Array<{ value: PlanFocus; label: string }> = [
 
 const scenarioOf = (record: RoomMapRecord): MapScenario => record.scenario ?? "generic";
 
-const newRecord = (players: MapPlayers, scenario: MapScenario, density: MapDensity): RoomMapRecord => ({
+const boardOf = (record: RoomMapRecord): MapBoard => (hasRectangleBoard(record) ? "rectangle" : "hex");
+
+const newRecord = (
+  players: MapPlayers,
+  scenario: MapScenario,
+  density: MapDensity,
+  board: MapBoard = "hex",
+): RoomMapRecord => ({
   seed: createMapSeed(),
   players,
   scenario,
   density,
+  ...(hasRectangleBoard({ players, scenario, board }) ? { board } : {}),
   generatorVersion: GENERATOR_VERSION,
 });
 
 const isSameMap = (a: RoomMapRecord | null, b: RoomMapRecord | null): boolean =>
-  a !== null && b !== null && a.seed === b.seed && a.players === b.players && a.density === b.density && scenarioOf(a) === scenarioOf(b);
+  a !== null && b !== null && a.seed === b.seed && a.players === b.players && a.density === b.density && scenarioOf(a) === scenarioOf(b) && boardOf(a) === boardOf(b);
 
 function playersInRoom(snapshot: RoomSnapshot): MapPlayers {
   const count = snapshot.players.filter((player) => !player.isSpectator).length;
@@ -102,9 +116,9 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
     );
   }
 
-  const propose = (changes: Partial<Pick<RoomMapRecord, "players" | "scenario" | "density">> = {}) => {
+  const propose = (changes: Partial<Pick<RoomMapRecord, "players" | "scenario" | "density" | "board">> = {}) => {
     const next = { ...record, ...changes };
-    setDraft(newRecord(next.players, scenarioOf(next), next.density));
+    setDraft(newRecord(next.players, scenarioOf(next), next.density, next.board));
     setIsAssembling(false);
     setError(null);
   };
@@ -196,6 +210,14 @@ export function MapPlanner({ snapshot, currentPlayerId, canEdit, onSnapshotChang
               value={scenarioOf(record)}
               onChange={(scenario) => propose({ scenario })}
             />
+            {record.players === 3 && scenarioOf(record) === "volkus" ? (
+              <Segments
+                legend="Mesa"
+                options={BOARD_OPTIONS}
+                value={boardOf(record)}
+                onChange={(board) => propose({ board })}
+              />
+            ) : null}
             {scenarioOf(record) === "generic" ? (
               <Segments
                 legend="Cantidad"

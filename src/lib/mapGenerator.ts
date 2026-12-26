@@ -12,7 +12,7 @@ import {
   type SightWall,
 } from "./mapSight";
 import { VOLKUS_PIECES, isVolkusKind, volkusPlan, type FireStep, type VolkusKind } from "./volkus";
-import { VOLKUS_LAYOUTS, type VolkusLayout } from "./volkusLayouts";
+import { VOLKUS_LAYOUTS, VOLKUS_RECTANGLE_LAYOUTS, type VolkusLayout } from "./volkusLayouts";
 
 export { boxCorners };
 export type { Point };
@@ -20,6 +20,7 @@ export type { Point };
 export type MapPlayers = RoomMapRecord["players"];
 export type MapDensity = RoomMapRecord["density"];
 export type MapScenario = NonNullable<RoomMapRecord["scenario"]>;
+export type MapBoard = NonNullable<RoomMapRecord["board"]>;
 
 export const GENERATOR_VERSION = 2;
 
@@ -178,7 +179,7 @@ export type DeploymentZone =
   | { player: number; shape: "strip"; depth: number; width: number; outline: Point[]; anchor: Point }
   | { player: number; shape: "corner"; depth: number; width: number; outline: Point[]; anchor: Point };
 
-export type BoardVariant = "short-edge" | "long-edge" | "hex" | "quarters";
+export type BoardVariant = "short-edge" | "long-edge" | "hex" | "rectangle" | "quarters";
 
 export interface GeneratedMap {
   seed: string;
@@ -208,6 +209,8 @@ export interface GenerateMapInput {
   density: MapDensity;
   /** Los mapas guardados antes de Volkus no lo traen: son de piezas genéricas. */
   scenario?: MapScenario;
+  /** Solo cuenta con 3 jugadores en Volkus. */
+  board?: MapBoard;
 }
 
 interface Transform {
@@ -231,6 +234,18 @@ const SYMMETRY: Record<MapPlayers, Transform[]> = {
   4: [IDENTITY, MIRROR_X, HALF_TURN, MIRROR_Y],
 };
 
+/**
+ * Tres zonas iguales en la mesa rectangular: una al centro de un borde corto y dos enfrentadas en los largos.
+ * Un giro no basta para llevar una a otra, así que además se recorren.
+ */
+const RECTANGLE_SEATS: ReadonlyArray<{ turn: Transform; shift: Point }> = [
+  { turn: IDENTITY, shift: { x: 0, y: 0 } },
+  { turn: { a: 0, b: -1, c: 1, d: 0 }, shift: { x: -7, y: 8 } },
+  { turn: { a: 0, b: 1, c: -1, d: 0 }, shift: { x: 7, y: 8 } },
+];
+/** Queda a la misma distancia de las tres zonas; el centro de la mesa, no. */
+const RECTANGLE_CENTER: Point = { x: 0, y: -5 };
+
 type Site = "own" | "axisX" | "axisY";
 interface Slot {
   kind: PieceKind;
@@ -242,7 +257,7 @@ interface Slot {
 const own = (...kinds: PieceKind[]): Slot[] => kinds.map((kind) => ({ kind, site: "own" }));
 
 /** Las cantidades siguen al hueco libre entre zonas: a más zona de despliegue, menos piezas caben. */
-const RECIPES: Record<BoardVariant, Record<MapDensity, Slot[]>> = {
+const RECIPES: Record<Exclude<BoardVariant, "rectangle">, Record<MapDensity, Slot[]>> = {
   "short-edge": {
     low: own("ruin", "container", "wall"),
     medium: own("ruin", "container", "wall", "barricade"),
@@ -379,6 +394,21 @@ function boardFor(players: MapPlayers, longEdge: boolean): Board {
   return { players, variant: "quarters", width: 30, height: 44, zoneDepth: 12, zoneWidth: 6 };
 }
 
+const RECTANGLE_BOARD: Board = { players: 3, variant: "rectangle", width: 30, height: 44, zoneDepth: 6, zoneWidth: 12 };
+
+const seatTurn = (board: Board, player: number): Transform =>
+  (board.variant === "rectangle" ? RECTANGLE_SEATS[player]?.turn : SYMMETRY[board.players][player]) ?? IDENTITY;
+
+/** Lleva un punto del jugador 1 al mismo sitio respecto de la zona de otro. */
+function toSeat(board: Board, player: number, p: Point): Point {
+  const turned = apply(seatTurn(board, player), p);
+  const shift = board.variant === "rectangle" ? RECTANGLE_SEATS[player]?.shift : undefined;
+  return shift ? { x: turned.x + shift.x, y: turned.y + shift.y } : turned;
+}
+
+const forEachSeat = <T>(board: Board, build: (player: number) => T): T[] =>
+  SYMMETRY[board.players].map((_, player) => build(player));
+
 /** Cuánto entra un punto en el área de juego; negativo si queda fuera. */
 function insideMargin(board: Board, x: number, y: number): number {
   if (board.variant === "hex") {
@@ -402,7 +432,12 @@ function zoneBox(board: Board, player: number): Box {
     ux: 1,
     uy: 0,
   };
-  return transformBox(SYMMETRY[board.players][player] ?? IDENTITY, base);
+  if (board.variant === "rectangle") {
+    const center = toSeat(board, player, { x: base.cx, y: base.cy });
+    const [hx, hy] = player === 0 ? [base.hx, base.hy] : [base.hy, base.hx];
+    return { cx: center.x, cy: center.y, hx, hy, ux: 1, uy: 0 };
+  }
+  return transformBox(seatTurn(board, player), base);
 }
 
 function zoneCorner(player: number): Point {
@@ -612,6 +647,17 @@ function tooClose(a: Box, b: Box, gap: number): boolean {
 type Rng = () => number;
 const randomInt = (rng: Rng, min: number, max: number) => min + Math.floor(rng() * (max - min + 1));
 
+/** Sin simetría hay que revisar cada copia contra todas las zonas y los demás objetivos. */
+function rectangleObjectivesAreValid(board: Board, base: Point): boolean {
+  const objectives = layoutObjectives(board, base);
+  return objectives.every(
+    (p, i) =>
+      insideMargin(board, p.x, p.y) >= 3 - 1e-6 &&
+      forEachSeat(board, (player) => pointZoneDistance(board, player, p.x, p.y)).every((gap) => gap >= 2.5) &&
+      objectives.every((q, k) => k <= i || (p.x - q.x) ** 2 + (p.y - q.y) ** 2 >= 36 - 1e-6),
+  );
+}
+
 /** Los objetivos caen en pulgadas enteras desde el centro, como en los mapas oficiales. */
 function randomObjective(board: Board, rng: Rng): Point {
   if (board.variant === "short-edge") {
@@ -623,10 +669,14 @@ function randomObjective(board: Board, rng: Rng): Point {
   if (board.variant === "hex") {
     return { x: randomInt(rng, -6, 6), y: -randomInt(rng, 3, 7) };
   }
+  if (board.variant === "rectangle") {
+    return { x: randomInt(rng, -10, 10), y: -randomInt(rng, 6, 14) };
+  }
   return { x: -randomInt(rng, 3, 9), y: -randomInt(rng, 3, 9) };
 }
 
 function objectivesAreValid(board: Board, base: Point): boolean {
+  if (board.variant === "rectangle") return rectangleObjectivesAreValid(board, base);
   const copies = SYMMETRY[board.players].map((t) => apply(t, base));
   if (insideMargin(board, base.x, base.y) < 3 - 1e-6) return false;
   for (let player = 0; player < board.players; player += 1) {
@@ -669,6 +719,20 @@ function randomFootprint(board: Board, slot: Slot, turn: Turn, rng: Rng): Box | 
     return Math.abs(box.cx) <= -box.cy * 2 * SIN_60 ? box : null;
   }
 
+  if (board.variant === "rectangle") {
+    const player = slot.frame ?? 0;
+    const alongX = player !== 0;
+    const inward = randomEdgeGap(rng, alongX ? board.width - 6 : halfH + 6);
+    const lateral = randomEdgeGap(rng, alongX ? halfH : halfW);
+    const isFromStart = rng() < 0.5;
+    const x0 = alongX
+      ? player === 1 ? halfW - inward - spanX : -halfW + inward
+      : isFromStart ? -halfW + lateral : halfW - lateral - spanX;
+    const y0 = alongX ? (isFromStart ? -halfH + lateral : halfH - lateral - spanY) : -halfH + inward;
+    const box = at(x0, y0);
+    return isOnOwnSide(board, player, box) ? box : null;
+  }
+
   const y0 = -halfH + randomEdgeGap(rng, halfH);
   const fromSide = randomEdgeGap(rng, halfW);
   if (board.variant === "quarters") {
@@ -679,7 +743,14 @@ function randomFootprint(board: Board, slot: Slot, turn: Turn, rng: Rng): Box | 
   return box.cy <= 0 ? box : null;
 }
 
+/** Mesa rectangular de 3: la pieza se mide desde la zona que tiene más cerca. */
+function isOnOwnSide(board: Board, player: number, { cx, cy }: Box): boolean {
+  const own = pointZoneDistance(board, player, cx, cy);
+  return forEachSeat(board, (other) => pointZoneDistance(board, other, cx, cy)).every((gap) => own <= gap + 1e-6);
+}
+
 function orbitTransforms(board: Board, { site, frame }: Slot): Transform[] {
+  if (board.variant === "rectangle") return [IDENTITY];
   if (frame !== undefined) {
     const frames = board.players === 4 ? [frame, frame + 2] : [frame];
     return frames.map((k) => SYMMETRY[board.players][k] ?? IDENTITY);
@@ -818,7 +889,11 @@ function nudgeSlot(board: Board, orbit: Orbit, others: Orbit[], objectives: Poin
       cx: orbit.base.cx + randomInt(rng, -2, 2),
       cy: orbit.base.cy + randomInt(rng, -2, 2),
     };
-    if (base.cy + (board.variant === "hex" ? base.hy : 0) > 0) continue;
+    const isOutside =
+      board.variant === "rectangle"
+        ? !isOnOwnSide(board, orbit.slot.frame ?? 0, base)
+        : base.cy + (board.variant === "hex" ? base.hy : 0) > 0;
+    if (isOutside) continue;
     const moved = placeAt(board, orbit.slot, base, orbit.turn, others, objectives);
     if (moved) return moved;
   }
@@ -831,7 +906,8 @@ interface Layout {
 }
 
 function layoutObjectives(board: Board, objective: Point): Point[] {
-  return [{ x: 0, y: 0 }, ...SYMMETRY[board.players].map((t) => apply(t, objective))];
+  const center = board.variant === "rectangle" ? RECTANGLE_CENTER : { x: 0, y: 0 };
+  return [center, ...forEachSeat(board, (player) => toSeat(board, player, objective))];
 }
 
 function randomLayout(board: Board, slots: Slot[], rng: Rng): Layout | null {
@@ -1068,7 +1144,7 @@ function buildZones(board: Board): DeploymentZone[] {
       depth: board.zoneDepth,
       width: board.zoneWidth,
       outline: boxCorners(box),
-      anchor: apply(t, { x: edge.cx, y: edge.cy - edge.hy }),
+      anchor: toSeat(board, player, { x: edge.cx, y: edge.cy - edge.hy }),
     };
   });
 }
@@ -1148,8 +1224,12 @@ function genericPieces(layout: Layout): MapPiece[] {
   });
 }
 
-/** La letra es la de la clave oficial. Solo con 4 jugadores hay dos cajas y el id lleva el jugador. */
+/**
+ * La letra es la de la clave oficial. Con dos cajas el id lleva además un número: el del jugador con 4 y el de la
+ * copia en la mesa rectangular, donde cada copia tiene sus propias medidas.
+ */
 function volkusPieces(board: Board, layout: Layout): MapPiece[] {
+  if (board.variant === "rectangle") return rectanglePieces(layout);
   return layout.orbits
     .flatMap((orbit) =>
       orbit.shapes.map((shape, copy) => {
@@ -1171,25 +1251,58 @@ function volkusPieces(board: Board, layout: Layout): MapPiece[] {
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
+function rectanglePieces({ orbits }: Layout): MapPiece[] {
+  return orbits
+    .map(({ slot, shapes, footprints }, i): MapPiece => {
+      const copy = orbits.slice(0, i).filter((other) => other.slot.kind === slot.kind).length + 1;
+      const id = `${slot.kind.slice(-1)}${copy}`;
+      const footprint = footprints[0]!;
+      const frame = slot.frame ?? 0;
+      return {
+        id,
+        letter: id,
+        kind: slot.kind,
+        owner: frame,
+        frame,
+        center: { x: footprint.cx, y: footprint.cy },
+        ...shapes[0]!,
+        footprint,
+      };
+    })
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+
+/** Desde el centro de la mesa, en el marco del dueño. */
+function objectiveInFrame(board: Board, player: number, p: Point): Pick<MapObjective, "along" | "across"> {
+  const frame = ownerFrame(board, player);
+  const project = (axis: Point) => p.x * axis.x + p.y * axis.y + 0;
+  return { along: project(frame.along), across: project(frame.left) };
+}
+
 function finish(input: GenerateMapInput, board: Board, layout: Layout, score: number): GeneratedMap {
   return { ...assemble(input, board, layout, score), openLineShare: layoutOpenShare(board, layout, FINAL_SIGHT_STEP) };
 }
 
 function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: number): MeasurableMap {
-  const transforms = SYMMETRY[board.players];
+  const [center, ...own] = layoutObjectives(board, layout.objective);
   const pieces = input.scenario === "volkus" ? volkusPieces(board, layout) : genericPieces(layout);
   const objectives: MapObjective[] = [
-    { id: "O1", number: 1, owner: null, x: 0, y: 0, along: 0, across: 0 },
-    ...transforms.map((t, player) => {
-      const p = apply(t, layout.objective);
+    { id: "O1", number: 1, owner: null, ...center!, along: 0, across: 0 },
+    ...own.map((p, player) => {
+      const inOwnFrame =
+        board.variant === "rectangle"
+          ? objectiveInFrame(board, player, p)
+          : {
+              along: -layout.objective.y,
+              across: board.variant === "quarters" ? -layout.objective.x : layout.objective.x,
+            };
       return {
         id: `O${player + 2}`,
         number: player + 2,
         owner: player,
         x: p.x,
         y: p.y,
-        along: -layout.objective.y,
-        across: board.variant === "quarters" ? -layout.objective.x : layout.objective.x,
+        ...inOwnFrame,
       };
     }),
   ];
@@ -1199,7 +1312,7 @@ function assemble(input: GenerateMapInput, board: Board, layout: Layout, score: 
     density: input.density,
     scenario: input.scenario ?? "generic",
     generatorVersion: GENERATOR_VERSION,
-    code: `${input.players}${input.scenario === "volkus" ? "V" : DENSITY_CODE[input.density]}-${input.seed}`,
+    code: `${input.players}${input.scenario === "volkus" ? "V" : DENSITY_CODE[input.density]}${board.variant === "rectangle" ? "R" : ""}-${input.seed}`,
     variant: board.variant,
     width: board.width,
     height: board.height,
@@ -1279,16 +1392,17 @@ const hasWholeInches = (map: MeasurableMap): boolean =>
  * mientras siga cumpliendo las dos cosas.
  */
 function generateVolkus(input: GenerateMapInput, rng: Rng): GeneratedMap {
-  const board = boardFor(input.players, false);
+  const isRectangle = hasRectangleBoard(input);
+  const board = isRectangle ? RECTANGLE_BOARD : boardFor(input.players, false);
   const measure = (layout: Layout) => {
     const map = assemble(input, board, layout, 0);
     const sight = measureSight(map);
     return { layout, map, sight, flaws: layoutFlaws(board, layout, sight) };
   };
-  const layouts = VOLKUS_LAYOUTS[input.players];
+  const layouts = isRectangle ? VOLKUS_RECTANGLE_LAYOUTS : VOLKUS_LAYOUTS[input.players];
   const sides = board.players === 4 ? 2 : board.players;
   const stored = layouts[randomInt(rng, 0, layouts.length - 1)]!;
-  const shift = board.players === 4 ? 0 : randomInt(rng, 0, board.players - 1);
+  const shift = board.players === 4 || isRectangle ? 0 : randomInt(rng, 0, board.players - 1);
   let current = measure(storedLayout(board, stored, shift));
   const maxFlaws = current.flaws + VOLKUS_FLAW_MARGIN;
   const maxSpread = Math.max(VOLKUS_GOAL, evaluateMap(current.map, current.sight).worstSpread);
@@ -1309,12 +1423,18 @@ function generateVolkus(input: GenerateMapInput, rng: Rng): GeneratedMap {
   return finish(input, board, layout, 100 - flaws - unevenness(evaluateMap(map, sight)));
 }
 
+/** La mesa rectangular de 3 jugadores solo existe en Volkus. */
+export const hasRectangleBoard = ({ players, scenario, board }: Omit<GenerateMapInput, "seed" | "density">): boolean =>
+  players === 3 && scenario === "volkus" && board === "rectangle";
+
 export function generateMap(input: GenerateMapInput): GeneratedMap {
   if (input.scenario === "volkus") {
-    return generateVolkus(input, createRng(`${GENERATOR_VERSION}:volkus:${input.players}:${input.seed}`));
+    const table = hasRectangleBoard(input) ? "3r" : input.players;
+    return generateVolkus(input, createRng(`${GENERATOR_VERSION}:volkus:${table}:${input.seed}`));
   }
   const rng = createRng(`${GENERATOR_VERSION}:${input.players}:${input.density}:${input.seed}`);
   const board = boardFor(input.players, rng() < 0.5);
+  if (board.variant === "rectangle") throw new Error("La mesa rectangular de 3 jugadores solo existe en Volkus");
   let slots = RECIPES[board.variant][input.density];
   let best: ScoredLayout | null = null;
   for (let round = 1; ; round += 1) {
@@ -1329,7 +1449,7 @@ export function generateMap(input: GenerateMapInput): GeneratedMap {
 }
 
 function boardOf(map: MeasurableMap): Board {
-  return boardFor(map.players, map.variant === "long-edge");
+  return map.variant === "rectangle" ? RECTANGLE_BOARD : boardFor(map.players, map.variant === "long-edge");
 }
 
 /** `openLineShare` de un mapa terminado, con los puntos de tiro separados `step` pulgadas. */
@@ -1577,8 +1697,8 @@ function measureSight(map: MeasurableMap): SightBalance {
   const isBlocked = sightBlocker(sight.filter(isGroundCover));
   const isHidden = sightBlocker(sight);
   const levels = map.pieces.flatMap((piece) => piece.levels);
-  const samples = SYMMETRY[map.players].map((t) =>
-    zoneSamples(board, 2.2).map((p): Eye => ({ ...apply(t, p), z: EYE_HEIGHT })),
+  const samples = forEachSeat(board, (player) =>
+    zoneSamples(board, 2.2).map((p): Eye => ({ ...toSeat(board, player, p), z: EYE_HEIGHT })),
   );
   const clear = samples.map(() => 0);
   samples.forEach((own, player) => {
@@ -1759,11 +1879,11 @@ export interface OwnerFrame {
   left: Point;
 }
 
-export function ownerFrame(players: MapPlayers, player: number): OwnerFrame {
-  const t = SYMMETRY[players][player] ?? IDENTITY;
+export function ownerFrame(map: Pick<GeneratedMap, "players" | "variant">, player: number): OwnerFrame {
+  const t = map.variant === "rectangle" ? RECTANGLE_SEATS[player]?.turn : SYMMETRY[map.players][player];
   return {
-    along: apply(t, { x: 0, y: -1 }),
-    left: apply(t, { x: players === 4 ? -1 : 1, y: 0 }),
+    along: apply(t ?? IDENTITY, { x: 0, y: -1 }),
+    left: apply(t ?? IDENTITY, { x: map.players === 4 ? -1 : 1, y: 0 }),
   };
 }
 
@@ -1800,11 +1920,16 @@ export function pieceAbove(map: GeneratedMap, piece: MapPiece): MapPiece | null 
   );
 }
 
+/** Del centro de la mesa al borde del jugador y a sus lados, según hacia dónde mira. */
+export function halfTable({ width, height }: Pick<GeneratedMap, "width" | "height">, { along }: OwnerFrame) {
+  return Math.abs(along.y) > 0.5 ? { along: height / 2, across: width / 2 } : { along: width / 2, across: height / 2 };
+}
+
 /** Las dos medidas que bastan para colocar la pieza. */
 export function measurePiece(map: MeasurableMap, piece: MapPiece): Placement {
-  const bounds = boundsInFrame(piece.outline, ownerFrame(map.players, piece.frame));
-  const halfW = map.width / 2;
-  const halfH = map.height / 2;
+  const frame = ownerFrame(map, piece.frame);
+  const bounds = boundsInFrame(piece.outline, frame);
+  const { along: halfH, across: halfW } = halfTable(map, frame);
   const centered = Math.abs(bounds.left + bounds.right) < 1e-6;
 
   if (map.variant === "hex") {
@@ -1818,7 +1943,7 @@ export function measurePiece(map: MeasurableMap, piece: MapPiece): Placement {
   }
 
   const along =
-    Math.abs(bounds.near + bounds.far) < 1e-6
+    map.variant !== "rectangle" && Math.abs(bounds.near + bounds.far) < 1e-6
       ? ({ from: "center", value: 0 } as const)
       : ({ from: "ownEdge", value: toInches(halfH - bounds.far) } as const);
   if (map.variant === "quarters") {
@@ -1861,6 +1986,7 @@ export function isMapRecord(value: unknown): value is RoomMapRecord {
     (record.players === 2 || record.players === 3 || record.players === 4) &&
     (record.density === "low" || record.density === "medium" || record.density === "high") &&
     typeof record.generatorVersion === "number" &&
-    (record.scenario === undefined || record.scenario === "volkus" || record.scenario === "generic")
+    (record.scenario === undefined || record.scenario === "volkus" || record.scenario === "generic") &&
+    (record.board === undefined || record.board === "hex" || record.board === "rectangle")
   );
 }

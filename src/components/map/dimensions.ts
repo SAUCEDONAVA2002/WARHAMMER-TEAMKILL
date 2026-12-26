@@ -2,6 +2,7 @@ import {
   CORNER_ZONE_RADIUS,
   HEX_RADIUS,
   boundsInFrame,
+  halfTable,
   measurePiece,
   ownerFrame,
   type GeneratedMap,
@@ -38,13 +39,12 @@ function dimension(
 }
 
 export function pieceDimensions(map: GeneratedMap, piece: MapPiece, withSize: boolean): Dimension[] {
-  const frame = ownerFrame(map.players, piece.frame);
+  const frame = ownerFrame(map, piece.frame);
   const box = boundsInFrame(piece.outline, frame);
   const { along, across } = measurePiece(map, piece);
   const middle = (box.near + box.far) / 2;
   const side = (box.left + box.right) / 2;
-  const halfW = map.width / 2;
-  const halfH = map.height / 2;
+  const { along: halfH, across: halfW } = halfTable(map, frame);
   const list: Dimension[] = [];
 
   if (map.variant === "hex") {
@@ -105,7 +105,7 @@ export function pieceDimensions(map: GeneratedMap, piece: MapPiece, withSize: bo
 export function objectiveDimensions(map: GeneratedMap): Dimension[] {
   return map.objectives.flatMap((objective) => {
     if (objective.owner === null) return [];
-    const frame = ownerFrame(map.players, objective.owner);
+    const frame = ownerFrame(map, objective.owner);
     const { along, across } = objective;
     const spot = at(frame, along, across);
     const base = map.variant === "hex" ? at(frame, 0, 0) : at(frame, 0, across);
@@ -193,6 +193,8 @@ export function zoneDimensions(map: GeneratedMap): Dimension[] {
     ];
   }
 
+  if (map.variant === "rectangle") return rectangleZoneDimensions(map);
+
   const x = halfW - 2.5;
   const inner = -halfH + zone.depth;
   return [
@@ -202,10 +204,41 @@ export function zoneDimensions(map: GeneratedMap): Dimension[] {
   ];
 }
 
-export function centerDimensions(map: GeneratedMap): Dimension[] {
+function rectangleZoneDimensions(map: GeneratedMap): Dimension[] {
+  const halfW = map.width / 2;
+  const halfH = map.height / 2;
+  const [short, right, left] = map.zones.map((zone) => {
+    const xs = zone.outline.map((p) => p.x);
+    const ys = zone.outline.map((p) => p.y);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+  if (!short || !right || !left) return [];
+  const width = inches(short.x1 - short.x0);
+  const depth = inches(short.y1 - short.y0);
   return [
-    dimension("center-x", { x: -map.width / 2, y: 0 }, { x: 0, y: 0 }, inches(map.width / 2), "position"),
-    dimension("center-y", { x: 0, y: -map.height / 2 }, { x: 0, y: 0 }, inches(map.height / 2), "position"),
+    dimension("zone-side", { x: -halfW, y: -halfH + 3 }, { x: short.x0, y: -halfH + 3 }, inches(halfW + short.x0), "position"),
+    dimension("zone-width", { x: short.x0, y: short.y1 + 1.3 }, { x: short.x1, y: short.y1 + 1.3 }, width, "position", [
+      [{ x: short.x0, y: short.y1 }, { x: short.x0, y: short.y1 + 1.7 }],
+      [{ x: short.x1, y: short.y1 }, { x: short.x1, y: short.y1 + 1.7 }],
+    ]),
+    dimension("zone-depth", { x: short.x1 + 1.3, y: -halfH }, { x: short.x1 + 1.3, y: short.y1 }, depth, "position", [
+      [{ x: short.x1, y: short.y1 }, { x: short.x1 + 1.7, y: short.y1 }],
+    ]),
+    dimension("zone-right", { x: right.x0 + 3, y: halfH }, { x: right.x0 + 3, y: right.y1 }, inches(halfH - right.y1), "position"),
+    dimension("zone-left", { x: left.x1 - 3, y: halfH }, { x: left.x1 - 3, y: left.y1 }, inches(halfH - left.y1), "position"),
+    dimension("zone-length", { x: left.x1 + 1.3, y: left.y0 }, { x: left.x1 + 1.3, y: left.y1 }, width, "position", [
+      [{ x: left.x1, y: left.y0 }, { x: left.x1 + 1.7, y: left.y0 }],
+      [{ x: left.x1, y: left.y1 }, { x: left.x1 + 1.7, y: left.y1 }],
+    ]),
+    dimension("gap", { x: left.x1, y: left.y1 - 3 }, { x: right.x0, y: left.y1 - 3 }, inches(right.x0 - left.x1), "guide"),
+  ];
+}
+
+export function centerDimensions(map: GeneratedMap): Dimension[] {
+  const y = map.objectives[0]?.y ?? 0;
+  return [
+    dimension("center-x", { x: -map.width / 2, y }, { x: 0, y }, inches(map.width / 2), "position"),
+    dimension("center-y", { x: 0, y: -map.height / 2 }, { x: 0, y }, inches(map.height / 2 + y), "position"),
   ];
 }
 

@@ -10,8 +10,8 @@ export interface MeasuredMap {
 const CACHE_SIZE = 8;
 const cache = new Map<string, MeasuredMap>();
 
-const cacheKey = ({ seed, players, density, scenario }: RoomMapRecord) =>
-  `${scenario ?? "generic"}:${players}:${density}:${seed}`;
+const cacheKey = ({ seed, players, density, scenario, board }: RoomMapRecord) =>
+  `${scenario ?? "generic"}:${players}:${board ?? "hex"}:${density}:${seed}`;
 
 function remember(key: string, value: MeasuredMap): void {
   cache.set(key, value);

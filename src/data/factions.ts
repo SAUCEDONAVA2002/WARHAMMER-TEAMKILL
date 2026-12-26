@@ -326,7 +326,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     save: 3,
     wounds: 15,
     baseMm: 32,
-    portraitUrl: "",
+    portraitUrl: "/operatives/deathwatch/op-of-01.jpg",
     weapons: [
       { id: "deathwatch-blademaster-w1", name: "Pistola bólter de edición especial", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"', "Penetración 1"] },
       { id: "deathwatch-blademaster-w2", name: "Hoja xenofase (duelo)", kind: "melee", atk: 5, hit: 3, dmgNormal: 4, dmgCrit: 6, rules: ["Brutal", "Letal 5+"] },
@@ -347,7 +347,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     save: 3,
     wounds: 18,
     baseMm: 40,
-    portraitUrl: "",
+    portraitUrl: "/operatives/deathwatch/op-of-02.jpg",
     weapons: [
       { id: "deathwatch-breacher-w1", name: "Lanzagranadas auxiliar (fragmentación)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 2, dmgCrit: 4, rules: ['Área 2"'] },
       { id: "deathwatch-breacher-w2", name: "Lanzagranadas auxiliar (perforante)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: ["Penetración 1"] },
@@ -368,7 +368,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     save: 3,
     wounds: 15,
     baseMm: 32,
-    portraitUrl: "",
+    portraitUrl: "/operatives/deathwatch/op-of-03.jpg",
     weapons: [
       { id: "deathwatch-demolisher-w1", name: "Pistola bólter", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"'] },
       { id: "deathwatch-demolisher-w2", name: "Martillo trueno pesado", kind: "melee", atk: 5, hit: 4, dmgNormal: 6, dmgCrit: 7, rules: ["Choque", "Aturdidor"] },
@@ -389,7 +389,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     save: 3,
     wounds: 13,
     baseMm: 32,
-    portraitUrl: "",
+    portraitUrl: "/operatives/deathwatch/op-of-04.jpg",
     weapons: [
       { id: "deathwatch-headtaker-w1", name: "Pistola bólter de edición especial", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"', "Penetración 1"] },
       { id: "deathwatch-headtaker-w2", name: "Cuchillos de combate", kind: "melee", atk: 5, hit: 3, dmgNormal: 4, dmgCrit: 5, rules: [] },
@@ -410,7 +410,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     save: 3,
     wounds: 18,
     baseMm: 40,
-    portraitUrl: "",
+    portraitUrl: "/operatives/deathwatch/op-of-05.jpg",
     weapons: [
       { id: "deathwatch-horde-slayer-w1", name: "Pistola bólter", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: ['Alcance 8"'] },
       { id: "deathwatch-horde-slayer-w2", name: "Bólter pesado Infernus (llama)", kind: "ranged", atk: 5, hit: 2, dmgNormal: 3, dmgCrit: 3, rules: ['Alcance 8"', "Saturación", 'Ráfaga 2"'] },
@@ -431,7 +431,7 @@ const DEATHWATCH_OPERATIVES: OperativeTemplate[] = [
     save: 3,
     wounds: 15,
     baseMm: 32,
-    portraitUrl: "",
+    portraitUrl: "/operatives/deathwatch/op-of-06.jpg",
     weapons: [
       { id: "deathwatch-marksman-w1", name: "Rifle bólter Stalker (en movimiento)", kind: "ranged", atk: 4, hit: 3, dmgNormal: 3, dmgCrit: 4, rules: [] },
       { id: "deathwatch-marksman-w2", name: "Rifle bólter Stalker (pesado)", kind: "ranged", atk: 4, hit: 2, dmgNormal: 3, dmgCrit: 5, rules: ["Pesada (solo Carrera)", "Letal 5+", "Críticos de penetración 1"] },

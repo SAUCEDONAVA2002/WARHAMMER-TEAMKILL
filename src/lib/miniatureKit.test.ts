@@ -50,7 +50,8 @@ describe("kit de miniaturas", () => {
   test("quien tiene foto tiene miniatura de su comando", () => {
     assert.equal(FACTIONS.length, 50);
     assert.equal(roster.length, 323);
-    assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => !op.portraitUrl || hasMiniature(op))));
+    assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => !op.portraitUrl || op.portraitUrl.includes("/op-of-") || hasMiniature(op))));
+    assert.ok(FACTIONS.every(({ operatives }) => operatives.every((op) => op.portraitUrl || ["killa-boss", "hacka-boss", "klobber-boss"].some((id) => op.id === `nobz-mob-${id}`))));
     for (const { faction, operative, label } of roster) {
       assert.equal(miniatureKey(operative)?.command, faction.id, label);
     }
@@ -114,7 +115,7 @@ describe("kit de miniaturas", () => {
     uses(/(?<!de )ps[ií]quic[oa](?! y)/i, /baculo|llama|ravener/);
   });
 
-  test("los agentes añadidos sin foto no tienen miniatura", () => {
+  test("las fotos añadidas sin figura 3D propia no abren el visor", () => {
     const wings = FACTIONS.find(({ id }) => id === "murderwing");
     assert.ok(wings && wings.operatives.length > 0);
     assert.ok(!wings.operatives.some(hasMiniature));

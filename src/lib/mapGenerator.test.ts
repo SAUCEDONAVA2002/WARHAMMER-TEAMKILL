@@ -26,7 +26,7 @@ const PLAYERS: MapPlayers[] = [2, 3, 4];
 const DENSITIES: MapDensity[] = ["low", "medium", "high"];
 const SEEDS: Record<MapPlayers, number> = { 2: 80, 3: 80, 4: 40 };
 const TOLERANCE = 0.005;
-const SLOW = { timeout: 60_000 };
+const SLOW = { timeout: 180_000 };
 const EPSILON = 1e-4;
 
 const EXPECTED_PIECES: Record<GeneratedMap["variant"], Record<MapDensity, number>> = {

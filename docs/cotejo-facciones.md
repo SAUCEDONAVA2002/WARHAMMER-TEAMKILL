@@ -336,3 +336,99 @@ Queda como texto: dinamita (un uso por batalla) y culatas plegables de Kommandos
 | Equipo `fk-trophy` | no estaba | Trophy: Trofeo | 8 |
 
 Queda como texto: Alegoría y Papel protagonista de la Void-Dancer Troupe (se eligen como gambito), Dones de Warpcoven (la app no impide repetirlos entre hechiceros ni aplica sus cambios de arma), Fauces demoníacas, Disparo perforante y tóxico de Farstalker, Territorio conocido y Trampas explosivas de Wyrmblade.
+
+## Fellgor Ravagers
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Frenesí Bestial, Furia de la manada | Frenzy: Frenesí | 4 |
+| Ardid de estrategia `strat-1` | Estampida salvaje: Tus Fellgor pueden mover +1" adicional al realizar Cargar o Reposicionar hacia el enemigo. | Violent Temperament: Temperamento violento | 5 |
+| Ardid de estrategia `strat-2` | Piel curtida en la Disformidad: Ignora el primer punto de daño sufrido por cada Fellgor en cada secuencia de disparo. | Ambush: Emboscada | 5 |
+| Ardid de estrategia `strat-5` | no estaba | Pelting Firepower: Fuego a mansalva | 5 |
+| Ardid de estrategia `strat-6` | no estaba | Reckless Determination: Determinación temeraria | 5 |
+| Ardid de tiroteo `fire-3` | Golpe de furia: Un Fellgor en Frenesí realiza un ataque gratuito de Combatir antes de ser retirado del tablero. | Ruthless Rampage: Estampida despiadada | 6 |
+| Ardid de tiroteo `fire-4` | Bramido atronador: Reduce en 1 el LPA de todos los enemigos dentro de 3" de tu Cuernohierro o Chamán. | Wild Rage: Rabia salvaje | 6 |
+| Ardid de tiroteo `fire-7` | no estaba | Animalistic Fury: Furia animal | 6 |
+| Ardid de tiroteo `fire-8` | no estaba | Bloodsense: Olfato de sangre | 6 |
+| Equipo `fr-brass-adornments` | no estaba | Brass Adornments: Adornos de latón | 7 |
+| Equipo `fr-gore-marks` | no estaba | Gore Marks: Marcas sangrientas | 7 |
+| Equipo `fr-chaos-sigil` | no estaba | Chaos Sigil: Sigilo del Caos | 7 |
+| Equipo `fr-war-paint` | no estaba | War Paint: Pintura de guerra | 7 |
+
+## Hand of the Archon
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Delirio del Dolor, Crueldad Kabalita | Power From Pain: Poder del dolor | 4 |
+| Regla de facción | no estaba | Rifles: Rifles | 5 |
+| Ardid de estrategia `strat-1` | Deleite en la agonía: Gana 1 marcador de Dolor adicional al inicio del turno si controlas más objetivos o causaste bajas. | Blade Artists: Artistas de la hoja | 5 |
+| Ardid de estrategia `strat-2` | Crueldad calculada: Tus disparos de rifle astillado ganan Letal 5+ contra enemigos con heridas perdidas. | Merciless Sadists: Sádicos despiadados | 5 |
+| Ardid de estrategia `strat-5` | no estaba | From Darkness, Death: De la oscuridad, muerte | 6 |
+| Ardid de estrategia `strat-6` | no estaba | Denizens of Night: Moradores de la noche | 6 |
+| Ardid de tiroteo `fire-3` | Reflejos de Commorragh: Gasta un marcador de Dolor para ignorar el daño de un golpe crítico en combate. | Cruel Deception: Engaño cruel | 6 |
+| Ardid de tiroteo `fire-4` | Cacería sádica: Permite a un agente gastar un marcador de Dolor para ejecutar una acción de Disparar gratuita. | Devious Scheme: Plan retorcido | 6 |
+| Ardid de tiroteo `fire-7` | no estaba | Heinous Arrogance: Arrogancia atroz | 7 |
+| Ardid de tiroteo `fire-8` | no estaba | Prey on the Wounded: Cebarse en el herido | 7 |
+| Equipo `ha-chain-snare` | no estaba | Chain Snare: Cadena lazo | 7 |
+| Equipo `ha-wicked-blades` | no estaba | Wicked Blades: Hojas perversas | 7 |
+| Equipo `ha-toxin-coating` | no estaba | Toxin Coating: Capa de toxina | 8 |
+| Equipo `ha-refined-poison` | no estaba | Refined Poison: Veneno refinado | 8 |
+
+## Hearthkyn Salvagers
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Fichas de Rencor, Armadura del Vacío Kin | Grudge: Rencor | 6 |
+| Ardid de estrategia `strat-1` | Los Ancestros observan: Asigna una ficha de Rencor adicional a un agente enemigo prioritario al inicio del turno. | Need Keeps: La necesidad guarda | 7 |
+| Ardid de estrategia `strat-2` | Firmeza inquebrantable: Tus Hearthkyn ignoran el penalizador a Impacto por Herido al defender objetivos. | Toil Earns: El esfuerzo gana | 7 |
+| Ardid de estrategia `strat-5` | no estaba | Wrought Defence: Defensa forjada | 7 |
+| Ardid de estrategia `strat-6` | no estaba | Proximate Firepower: Potencia de fuego cercana | 7 |
+| Ardid de tiroteo `fire-3` | Ajuste de cuentas: Convierte un éxito normal en crítico al disparar contra un objetivo con fichas de Rencor. | The Ancestors Are Watching: Los Ancestros observan | 8 |
+| Ardid de tiroteo `fire-4` | Protocolo de extracción: Ejecuta una acción de misión por 0 PA tras eliminar al defensor del marcador. | Worth It: Vale la pena | 8 |
+| Ardid de tiroteo `fire-7` | no estaba | Sturdy: Recio | 8 |
+| Ardid de tiroteo `fire-8` | no estaba | Engage to Acquire: Combatir para adquirir | 8 |
+| Equipo `hs-plasma-knives` | no estaba | Plasma Knives: Cuchillos de plasma | 9 |
+| Equipo `hs-climbing-rigs` | no estaba | Climbing Rigs: Arneses de escalada | 9 |
+| Equipo `hs-excavation-tools` | no estaba | Excavation Tools: Herramientas de excavación | 9 |
+| Equipo `hs-writ-of-claim` | no estaba | Writ of Claim: Orden de reclamación | 9 |
+
+## Hierotek Circle
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Protocolos de Reanimación, Órdenes del Criptecnólogo | Reanimation Protocols: Protocolos de reanimación | 6 |
+| Regla de facción | no estaba | Magnify: Magnificar | 7 |
+| Regla de facción | no estaba | Living Metal: Metal viviente | 7 |
+| Ardid de estrategia `strat-1` | Protocolo del Guardián Eterno: Mejora la probabilidad de reanimación en +1 para todos tus marcadores activos. | Relentless Onslaught: Acometida implacable | 7 |
+| Ardid de estrategia `strat-2` | Disparo gauss implacable: Los blásteres y carabinas tesla ganan Penetración 1 o Desgarradora hasta el final del turno. | Undying Androids: Androides imperecederos | 8 |
+| Ardid de estrategia `strat-5` | no estaba | Methodical Elimination: Eliminación metódica | 8 |
+| Ardid de estrategia `strat-6` | no estaba | Command Underlings: Mando de subalternos | 8 |
+| Ardid de tiroteo `fire-3` | Intervención de Plasmacita: Activa una Plasmacita de aceleración o reanimación inmediatamente fuera de secuencia. | Cortical Control: Control cortical | 8 |
+| Ardid de tiroteo `fire-4` | Salto cronométrico: Protege a un Inmortal aliado reduciendo a la mitad el daño de un impacto crítico enemigo. | Reanimated Function: Función reanimada | 9 |
+| Ardid de tiroteo `fire-7` | no estaba | Living Lightning: Relámpago viviente | 9 |
+| Ardid de tiroteo `fire-8` | no estaba | Dimensional Ambush: Emboscada dimensional | 9 |
+| Equipo `hk-magnification-conduits` | no estaba | Magnification Conduits: Conductos de magnificación | 9 |
+| Equipo `hk-phase-shifter` | no estaba | Phase Shifter: Desfasador | 10 |
+| Equipo `hk-tesseract-cube` | no estaba | Tesseract Cube: Cubo teseracto | 10 |
+| Equipo `hk-tesla-weave` | no estaba | Tesla Weave: Red tesla | 10 |
+
+## Imperial Navy Breachers
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Especialistas de Abordaje, Equipo de casco cerrado | Void Armour: Armadura de vacío | 5 |
+| Regla de facción | no estaba | Breach and Clear: Abrir brecha y despejar | 5 |
+| Ardid de estrategia `strat-1` | ¡Abran brecha!: Activa a dos Abordadores consecutivamente en tu primera activación si están a 3" entre sí. | Attack Order: Orden de ataque | 6 |
+| Ardid de estrategia `strat-2` | Escudos al frente: Los Abordadores a 2" del Resistente o Cortaesclusas mejoran su salvación contra armas de área. | Defence Order: Orden de defensa | 6 |
+| Ardid de estrategia `strat-5` | no estaba | Close Assault: Asalto cercano | 6 |
+| Ardid de estrategia `strat-6` | no estaba | Brace for Counterattack: Listos para el contraataque | 7 |
+| Ardid de tiroteo `fire-3` | Carga de demolición: Detona una brecha en muro o cobertura para abrir línea de visión y aturdir enemigos cercanos. | Overwhelm Target: Abrumar al blanco | 7 |
+| Ardid de tiroteo `fire-4` | Disparo a bocajarro: Las escopetas navales ganan Saturación y Equilibrado a 6" o menos. | Blitz: Ataque relámpago | 7 |
+| Ardid de tiroteo `fire-7` | no estaba | Lock It Down: Asegurar la posición | 7 |
+| Ardid de tiroteo `fire-8` | no estaba | Deck Hand: Marinero de cubierta | 8 |
+| Equipo `nb-rebreathers` | no estaba | Rebreathers: Respiradores | 8 |
+| Equipo `nb-system-override` | no estaba | System Override Device: Dispositivo de anulación de sistemas | 9 |
+| Equipo `nb-slugs` | no estaba | Slugs: Postas | 8 |
+| Equipo `nb-combat-stimms` | no estaba | Combat Stimms: Estimulantes de combate | 8 |
+
+Queda como texto (tanda 4): Poder del dolor, Frenesí y Reanimación no llevan contador ni marcador en la app salvo las fichas ya existentes; Hojas perversas (+1 Ataque al juego de cuchillas), Pintura de guerra y Estimulantes de combate (ignorar el Movimiento de herido), Respiradores, Postas, Capa de toxina y Veneno refinado no cambian la ficha. Adornos de latón sí da sus dos ardides a 0 PM y los Cuchillos de plasma sí aparecen como arma.

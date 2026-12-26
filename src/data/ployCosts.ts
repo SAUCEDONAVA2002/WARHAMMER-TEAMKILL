@@ -81,6 +81,22 @@ export const PLOY_WAIVERS: readonly PloyWaiver[] = [
     limit: { per: "battle" },
   },
   {
+    id: "fr-brass-wild-rage",
+    factionId: "fellgor-ravagers",
+    name: "Adornos de latón",
+    ploys: ["fellgor-ravagers-fire-4"],
+    gear: "fr-brass-adornments",
+    limit: { per: "battle" },
+  },
+  {
+    id: "fr-brass-fury",
+    factionId: "fellgor-ravagers",
+    name: "Adornos de latón",
+    ploys: ["fellgor-ravagers-fire-7"],
+    gear: "fr-brass-adornments",
+    limit: { per: "battle" },
+  },
+  {
     id: "aod-chapter-reliquaries",
     factionId: "angels-of-death",
     name: "Relicarios del Capítulo",

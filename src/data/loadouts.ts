@@ -1743,4 +1743,144 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "fellgor-ravagers": {
+    equipment: [
+      {
+        id: "fr-brass-adornments",
+        name: "Adornos de latón",
+        englishName: "Brass Adornments",
+        text: "Una vez por batalla puedes usar Furia animal y Rabia salvaje por 0 PM cada uno.",
+      },
+      {
+        id: "fr-gore-marks",
+        name: "Marcas sangrientas",
+        englishName: "Gore Marks",
+        text: "Una vez por punto de inflexión, cuando un Fellgor tuyo combate o contraataca: inflígele 1 de daño y repite un dado de ataque; si sale fallo, inflígele 1 de daño más.",
+      },
+      {
+        id: "fr-chaos-sigil",
+        name: "Sigilo del Caos",
+        englishName: "Chaos Sigil",
+        text: "Una vez por punto de inflexión, al tirar la defensa contra un disparo a un Fellgor tuyo, reduce en 1 la x de Penetración hasta el final de la secuencia (Penetración 1 queda anulada).",
+      },
+      {
+        id: "fr-war-paint",
+        name: "Pintura de guerra",
+        englishName: "War Paint",
+        text: "Puedes ignorar los cambios al Movimiento de tus agentes por estar heridos.",
+      },
+    ],
+  },
+  "hand-of-the-archon": {
+    equipment: [
+      {
+        id: "ha-chain-snare",
+        name: "Cadena lazo",
+        englishName: "Chain Snare",
+        text: "Cuando un enemigo fuera a Retroceder estando en control de un agente tuyo (sin más enemigos en el control de ese agente), tira 2D6, o 1D6 si el enemigo tiene más heridas que tu agente: con algún 4+ no puede hacerlo en esa activación o contraactuación (sin gastar PA) y no vuelves a usar la regla este punto de inflexión.",
+      },
+      {
+        id: "ha-wicked-blades",
+        name: "Hojas perversas",
+        englishName: "Wicked Blades",
+        text: "Suma 1 a los Ataques del juego de cuchillas de tus agentes.",
+      },
+      {
+        id: "ha-toxin-coating",
+        name: "Capa de toxina",
+        englishName: "Toxin Coating",
+        text: "Hasta dos veces por punto de inflexión, al elegir arma cuerpo a cuerpo para combatir o contraatacar, esa arma tiene Letal 5+ hasta el final de la secuencia.",
+      },
+      {
+        id: "ha-refined-poison",
+        name: "Veneno refinado",
+        englishName: "Refined Poison",
+        text: "Hasta dos veces por punto de inflexión, al Disparar con carabina fragmentadora, cañón cristalino, pistola cristalina, rifle cristalino o pistola aguijón, suma 1 a su daño Normal en esa acción.",
+      },
+    ],
+  },
+  "hearthkyn-salvagers": {
+    equipment: [
+      {
+        id: "hs-plasma-knives",
+        name: "Cuchillos de plasma",
+        englishName: "Plasma Knives",
+        text: "Tus agentes tienen un cuchillo de plasma cuerpo a cuerpo (Ataques 3, Impacto 4+, Daño 3/5, Letal 5+). El Médico de campaña usa su versión, que es mejor.",
+      },
+      {
+        id: "hs-climbing-rigs",
+        name: "Arneses de escalada",
+        englishName: "Climbing Rigs",
+        text: "En cada activación de un agente tuyo puedes: tratar la distancia vertical al trepar como 2\", o ignorar la distancia vertical al dejarse caer.",
+      },
+      {
+        id: "hs-excavation-tools",
+        name: "Herramientas de excavación",
+        englishName: "Excavation Tools",
+        text: "Tus agentes hacen Recoger marcador por 1 PA menos y no necesitan controlar el marcador, solo disputarlo.",
+      },
+      {
+        id: "hs-writ-of-claim",
+        name: "Orden de reclamación",
+        englishName: "Writ of Claim",
+        text: "Una vez por batalla, si tus agentes disputan dos o más marcadores de objetivo, tras tirar la iniciativa puedes repetir tu dado.",
+      },
+    ],
+  },
+  "hierotek-circle": {
+    equipment: [
+      {
+        id: "hk-magnification-conduits",
+        name: "Conductos de magnificación",
+        englishName: "Magnification Conduits",
+        text: "Una vez por punto de inflexión, al disparar un Aprendetek o Criptek tuyo, elige otro agente tuyo (no Plasmacito) En guardia, fuera del control enemigo y visible: en esa acción puede ser el agente activo de Magnificar.",
+      },
+      {
+        id: "hk-phase-shifter",
+        name: "Desfasador",
+        englishName: "Phase Shifter",
+        text: "Una vez por punto de inflexión, al tirar la defensa contra un disparo a un Criptek tuyo, reduce en 1 la x de Penetración hasta el final de la secuencia (Penetración 1 queda anulada).",
+      },
+      {
+        id: "hk-tesseract-cube",
+        name: "Cubo teseracto",
+        englishName: "Tesseract Cube",
+        text: "En Preparación de cada fase de Estrategia, al ganar PM, si un Criptek tuyo sigue en pie, fuera del control enemigo y sin haberse reanimado este punto de inflexión, tira 1D6: con 1 no puedes usar la regla más en la batalla; con 4+ ganas 1 PM. Al ganar 2 PM con ella se agota.",
+      },
+      {
+        id: "hk-tesla-weave",
+        name: "Red tesla",
+        englishName: "Tesla Weave",
+        text: "Una vez por punto de inflexión, cuando un enemigo termina una Carga con agentes tuyos en su zona de control, inflígele 1D3+1 de daño.",
+      },
+    ],
+  },
+  "imperial-navy-breachers": {
+    equipment: [
+      {
+        id: "nb-rebreathers",
+        name: "Respiradores",
+        englishName: "Rebreathers",
+        text: "Puedes ignorar los cambios al LPA de tus agentes; no les afecta el Choque de los enemigos.",
+      },
+      {
+        id: "nb-system-override",
+        name: "Dispositivo de anulación de sistemas",
+        englishName: "System Override Device",
+        text: "Una vez por punto de inflexión, un agente tuyo puede hacer Brecha o Manejar escotilla por 1 PA menos.",
+      },
+      {
+        id: "nb-slugs",
+        name: "Postas",
+        englishName: "Slugs",
+        text: "Hasta tres veces por punto de inflexión, al Disparar con una escopeta Navis (largo alcance), mejora en 1 su Impacto, suma 1 a ambos daños y tiene Preciso 1 en esa acción.",
+      },
+      {
+        id: "nb-combat-stimms",
+        name: "Estimulantes de combate",
+        englishName: "Combat Stimms",
+        text: "Puedes ignorar los cambios al Movimiento de tus agentes por estar heridos.",
+      },
+    ],
+  },
 };

@@ -472,6 +472,11 @@ const EQUIPMENT: Record<string, string[]> = {
   "warpcoven": ["Ensorcelled Rounds", "Daemonmaw Weapons", "Arcane Robes", "Sorcerous Scrolls"],
   "wyrmblade": ["Blasting Charges", "Cult Knives", "Explosive Traps", "Spotlights"],
   "farstalker-kinband": ["Piercing Shot", "Toxin Shot", "Meat", "Trophy"],
+  "fellgor-ravagers": ["Brass Adornments", "Gore Marks", "Chaos Sigil", "War Paint"],
+  "hand-of-the-archon": ["Chain Snare", "Wicked Blades", "Toxin Coating", "Refined Poison"],
+  "hearthkyn-salvagers": ["Plasma Knives", "Climbing Rigs", "Excavation Tools", "Writ of Claim"],
+  "hierotek-circle": ["Magnification Conduits", "Phase Shifter", "Tesseract Cube", "Tesla Weave"],
+  "imperial-navy-breachers": ["Rebreathers", "System Override Device", "Slugs", "Combat Stimms"],
 };
 
 test("cada equipo cotejado tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {

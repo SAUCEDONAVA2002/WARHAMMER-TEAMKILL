@@ -1,22 +1,22 @@
 # Handoff de TeamKill (26 dic 2026)
 
-## Estado
+## Estado (26 dic, 14:30)
 
-En main:
+En main: fichas en todos los equipos; mapas de 2, 3 y 4 jugadores (3: hexágono al 25 % sin líneas abiertas y mesa rectangular, también en Otro terreno); etapas 11, 12 y 13 (`docs/cotejo-datos.md`, `docs/cotejo-reglas-basicas.md`, `docs/cotejo-facciones.md`); 19 operativos de la etapa 14.
 
-- Reglas y fallos del 22 dic, estrategia, melee dado por dado, despliegue con iniciativa, peanas, barra de heridas (mantener y arrastrar).
-- Fichas, ardides, habilidades y reglas oficiales de los equipos Classified, equipo de facción y universal, granadas, opciones de armas legales.
-- Efectos automáticos (309 con prueba propia), precio real de ardides, cobertura en altura con elección del defensor.
-- Puntos de acción y guardado más rápidos.
-- Mapas Volkus: 19 distribuciones de 2 jugadores y 18 de 4, sin líneas de tiro entre zonas y con 14 % de diferencia o menos.
+Siguiente:
 
-Mesa rectangular de 3 jugadores y fichas lote 1 (Veneno, Aturdido) ya están en main.
+1. Terminar la etapa 14: 58 operativos "AUSENTE EN LA APP" (Pathfinders 11, Inquisitorial Agents 7, Hunter Clade 6, Phobos 5, Exaction, Hierotek y Novitiates 4, Farstalker, Hearthkyn, Navy Breachers y Wyrmblade 3, Legionaries 2, Gellerpox, Hand of the Archon y Warpcoven 1).
+2. Etapa 10 (e2e), que sirve como guion de la prueba en teléfonos (9). Las pantallas nuevas no se han visto en navegador salvo las fichas del lote 1 a 3.
 
-En curso: fichas lotes 2 y 3; hexágono de 3 jugadores y mesa rectangular en Otro terreno.
+Pendiente de Emil:
 
-Términos: en Kill Team son "ardides" (ploys), no "estratagemas".
+- Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` (el flujo de GitHub falla, probablemente por secretos sin configurar).
+- Ronda 1: la regla pide dos sorteos de iniciativa y la app hace uno. ¿Cambiarlo?
 
-Sin probar: nada de lo anterior contra el Supabase real ni en teléfonos.
+Otros pendientes: Death Korps lleva 14 agentes oficiales y el armado del comando no se ajustó; no hay selector de ardides de 0 PM; varios efectos de facción quedan como texto (lista en `docs/cotejo-facciones.md`); las URL de la rama `docs/reglas-oficiales` están desactualizadas en 22 equipos.
+
+Términos: en Kill Team son "ardides", no "estratagemas". Sin probar contra el Supabase real ni en teléfonos.
 
 ## Cómo trabajar
 

@@ -8718,10 +8718,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ojo de los Ancestros",
-            "description": "Evalúa objetivos enemigos con fichas de Agravio para mejorar la precisión y el daño crítico del comando."
-          }
+          { "name": "Ojo de los Ancestros", "description": "Gambito estratégico, si está en la zona de combate: elige un enemigo, o hasta dos si hay tres o más Salvagers incapacitados; cada uno gana una ficha de Rencor." },
+          { "name": "Cresta de campo tejido", "description": "Una vez por batalla puede ignorar el daño normal de un dado de ataque." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -8770,10 +8768,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Impacto contundente",
-            "description": "Embiste con sus puños de conmoción para empujar a los enemigos fuera de marcadores de objetivo."
-          }
+          { "name": "Pendenciero", "description": "Al combatir o contraatacar, los enemigos no pueden apoyar; si cae, puede golpear con uno de sus éxitos sin resolver antes de retirarlo; y el daño normal de 4 o más le inflige 1 menos." },
+          { "name": "Golpe de nudillos", "description": "Elige un enemigo en su alcance de control: puedes moverlo hasta 3\" y sufre 1D3+1 (con un 3 en el D3 además resta 1 a su LPA hasta el final de su próxima activación). Después puede Cargar gratis hasta 3\"." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -8819,10 +8815,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Protocolo médico Kin",
-            "description": "Reanima a un aliado Kin incapacitado una vez por batalla y restaura heridas en primera línea."
-          }
+          { "name": "¡Médico!", "description": "La primera vez en cada punto de inflexión que otro Salvager visible a 3\" o menos fuera a caer, queda con 1 herida y no puede caer en el resto de la acción; después puede Correr gratis terminando en el alcance de control del Médico. Ambos restan 1 LPA hasta el final de su próxima activación y, si fue en la activación del herido, esta termina. No si alguno está en alcance de control enemigo, si el Médico cae o si también es blanco de ese disparo." },
+          { "name": "Botiquín", "description": "Un Salvager en su alcance de control que no recibió ¡Médico! en este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -8884,10 +8878,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Carga de demolición",
-            "description": "Despliega cargas explosivas C8 HX de altísimo poder destructivo contra escuadras atrincheradas."
-          }
+          { "name": "Granadero", "description": "Usa granadas de fragmentación, perforantes, de humo y aturdidoras sin gastar usos del equipo; las de fragmentación y perforantes mejoran en 1 su Impacto." },
+          { "name": "Granada utilitaria Vâyr-3", "description": "Coloca un marcador a 6\" o menos, visible o en terreno elevado visible: los agentes a 3\" o menos gastan 1 PA más para Recoger marcador y hacer acciones de misión. En el paso Preparar siguiente tira 1D3: se retira tras ese número de activaciones o al final del punto de inflexión. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -8935,10 +8927,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Vuelo táctico Kin",
-            "description": "Salta por encima de obstáculos y terrenos elevados para interceptar francotiradores y objetivos lejanos."
-          }
+          { "name": "Propulsor de salto", "description": "Al moverse puede VOLAR: se retira y se coloca a una distancia horizontal igual a su Movimiento (3\" si es Correr), sin distancia extra al Cargar y, salvo al Cargar, fuera del alcance de control enemigo." },
+          { "name": "Impacto de fuerza", "description": "Al combatir con el arma de plasma, si ha Cargado en la activación tiene Brutal." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -8994,10 +8984,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Enlace de señales Kin",
-            "description": "Transmite órdenes del Theyn a través del campo de batalla y otorga LPA adicional a compañeros cercanos."
-          }
+          { "name": "Señal", "description": "Apoyo. Otro Salvager en la zona de combate suma 1 a su LPA hasta el final de su próxima activación. No en alcance de control enemigo." },
+          { "name": "Interferencia de sistemas", "description": "Elige un enemigo que sea blanco válido y no tenga ficha: gana una y no puede activarse hasta que todos los enemigos sin ficha hayan terminado; se retira al activarse. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -9053,10 +9041,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Escáner pan-espectral",
-            "description": "Escanea el terreno para revelar agentes enemigos ocultos y anular la protección de su cobertura."
-          }
+          { "name": "Avistar", "description": "Apoyo. Elige un enemigo visible: hasta el final del punto de inflexión, los Salvagers a 3\" o menos de este agente ganan Buscar ligera al dispararle y él no puede estar oscurecido. No en alcance de control enemigo." },
+          { "name": "Escaneo panespectral", "description": "Coloca tu marcador en la zona de combate: al disparar a un enemigo a 3\" o menos de él, tus Salvagers ganan Preciso 1 y Saturación. Se retira cuando el Lokâtr se active, caiga o repita la acción. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -9181,10 +9167,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Fuego pesado Kin",
-            "description": "Opera armamento pesado Kin de alta tecnología capaz de saturar zonas o vaporizar objetivos blindados."
-          }
+          { "name": "Haz", "description": "Al disparar el rayo de plasma, cada éxito crítico retenido inflige 1D3 a cada otro agente a lo largo de una línea de haz que cruce la peana del blanco sin cruzar terreno pesado; el blanco no sufre ese daño." }
         ],
         "keywords": [
           "Recuperadores Hearthkyn",
@@ -9826,10 +9809,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Campo de cronometría",
-            "description": "Manipula el flujo temporal para otorgar escudos de invulnerabilidad o ralentizar el movimiento de enemigos cercanos."
-          }
+          { "name": "Mando intersticial", "description": "Apoyo. Un Hierotek (no Apprentek ni Cryptek) visible a 6\" o menos, o visible a 6\" o menos de un Despotek amigo que este agente vea, hace gratis de inmediato una acción de 1 PA: no puede moverse más de 2\", ni repetir una acción de este punto de inflexión, ni volver a hacer esa en él. No en alcance de control enemigo ni al contraactuar." },
+          { "name": "Astilla temporal", "description": "Elige otro Hierotek amigo ya activado visible a 5\" o menos: se retira y se coloca visible a 5\" o menos en horizontal. No en alcance de control enemigo, en el primer punto de inflexión ni si un amigo ya la usó en este." },
+          { "name": "Nanomina contratemporal", "description": "Coloca tu marcador visible a 8\" o menos, o en terreno elevado visible: los enemigos a 4\" o menos restan 2\" a su Movimiento. Se retira cuando este agente se active, caiga o un amigo repita la acción. No en alcance de control enemigo." },
+          { "name": "Cronómetron", "description": "Apoyo. Elige un amigo visible a 6\" o menos: hasta tu próxima activación con este agente, al dispararle las armas restan 1 a Ataques. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Círculo Hierotek",
@@ -9878,10 +9861,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Presagio de desesperación",
-            "description": "Proyecta terrores psiónicos que reducen el límite de acciones y la capacidad de combate de los objetivos enemigos."
-          }
+          { "name": "Mando intersticial", "description": "Apoyo. Un Hierotek (no Apprentek ni Cryptek) visible a 6\" o menos, o visible a 6\" o menos de un Despotek amigo que este agente vea, hace gratis de inmediato una acción de 1 PA: no puede moverse más de 2\", ni repetir una acción de este punto de inflexión, ni volver a hacer esa en él. No en alcance de control enemigo ni al contraactuar." },
+          { "name": "Heraldo de la desesperación", "description": "Coloca tu marcador visible o en terreno elevado visible: los enemigos a 2\" o menos gastan 1 PA más para Recoger marcador y misiones y, al determinar el control, su LPA total cuenta como 1 menos. Se retira cuando este agente se active, caiga o un amigo repita la acción. No en alcance de control enemigo." },
+          { "name": "Velo de pesadilla", "description": "Hasta su próxima activación, los enemigos a 4\" o menos no pueden repetir sus dados de ataque ni retener como crítico resultados menores de 6 al disparar, combatir o contraatacar. No en alcance de control enemigo." },
+          { "name": "Visión de la locura", "description": "Elige un enemigo visible: gana una ficha de Locura. Cuando el oponente vaya a activarlo, puedes tirar 1D6: si es igual o mayor que su LPA, no puede activarlo en esa activación. Si se activa, o no hay otro enemigo elegible, se retira la ficha. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Círculo Hierotek",
@@ -9928,10 +9911,10 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Ritos de reanimación",
-            "description": "Repara los cuerpos metálicos de los necrones aliados restaurando heridas y optimizando protocolos de reconstrucción."
-          }
+          { "name": "Mando intersticial", "description": "Apoyo. Un Hierotek (no Apprentek ni Cryptek) visible a 6\" o menos, o visible a 6\" o menos de un Despotek amigo que este agente vea, hace gratis de inmediato una acción de 1 PA: no puede moverse más de 2\", ni repetir una acción de este punto de inflexión, ni volver a hacer esa en él. No en alcance de control enemigo ni al contraactuar." },
+          { "name": "Reparación canóptica", "description": "Apoyo. Un amigo visible a 6\" o menos recupera hasta 1D3+3 heridas. Una vez por punto de inflexión entre tus agentes. No en alcance de control enemigo." },
+          { "name": "Aumentar arma", "description": "Apoyo. Un amigo visible a 6\" o menos: elige dos de Letal 5+, Desgarradora, Saturación y Severo para un arma de su ficha (en báculo de luz o conducto arcano, solo el perfil a distancia o el de combate). No en alcance de control enemigo." },
+          { "name": "Reforzar metal", "description": "Apoyo. Un amigo visible a 6\" o menos: cuando un dado le inflija 3 o más de daño, sufre 1 menos. No en alcance de control enemigo." }
         ],
         "keywords": [
           "Círculo Hierotek",
@@ -9987,10 +9970,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Magnificación de mando",
-            "description": "Retransmite las órdenes del Criptek y concede una acción gratuita o un aumento de atributos a los inmortales cercanos."
-          }
+          { "name": "Firmeza", "description": "Al determinar el control de un marcador puedes tratar su LPA como 3, ignorando cualquier cambio a su LPA." },
+          { "name": "Mando intersticial", "description": "Apoyo. Un Hierotek (no Apprentek ni Cryptek) visible a 6\" o menos hace gratis de inmediato una acción de 1 PA (salvo Acelerar): no puede moverse más de 2\", ni repetir una acción de este punto de inflexión, ni volver a hacer esa en él. No en alcance de control enemigo ni al contraactuar." }
         ],
         "keywords": [
           "Círculo Hierotek",
@@ -10046,10 +10027,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Protocolos de reanimación",
-            "description": "Al quedar incapacitado deja un marcador de reanimación en mesa con posibilidad de volver al combate en la siguiente ronda."
-          }
+          { "name": "Firmeza", "description": "Al determinar el control de un marcador puedes tratar su LPA como 3, ignorando cualquier cambio a su LPA." }
         ],
         "keywords": [
           "Círculo Hierotek",
@@ -10790,10 +10768,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Asalto por brecha",
-            "description": "Coordina las formaciones de abordaje permitiendo activaciones encadenadas al cruzar escotillas y cobertura cerrada."
-          }
+          { "name": "Mando de brecha", "description": "Si está en la zona de combate, los ardides Orden de ataque y Orden de defensa te cuestan 0 PM. Una vez por activación, antes o después de una acción, si tu marcador de Orden está en la zona, puedes recolocarlo o cambiar un ardid por el otro (sin gastar PM), no ambas." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",
@@ -10847,10 +10822,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Formación compacta",
-            "description": "Lucha codo con codo en pasillos estrechos mejorando su defensa al combatir junto a otro abordador aliado."
-          }
+          { "name": "Activación en Grupo", "description": "Al terminar su activación, activa otro Armero amigo listo antes que el oponente. No más de dos seguidos. No se aplica al usar la regla de facción Abrir y despejar." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",
@@ -10896,10 +10868,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Golpe de abordaje",
-            "description": "Carga a través de humo y escombros descargando golpes demoledores con su hacha de energía contra objetivos atrincherados."
-          }
+          { "name": "Envalentonado", "description": "En un punto de inflexión en que haya Cargado, cuando un dado le inflija 3 o más de daño, tira 1D6: con 5+ sufre 1 menos." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",
@@ -10959,10 +10928,9 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Pavesa de abordaje",
-            "description": "Su pesado escudo proporciona cobertura portátil a los aliados detrás de él y absorbe impactos críticos enemigos."
-          }
+          { "name": "Muro de brecha", "description": "Con orden En guardia, si se interpone, el oponente no puede elegir como blanco a otro Breacher cuya peana toque la suya. Sin efecto si la toca más de un amigo." },
+          { "name": "Escudo", "description": "Al combatir o contraatacar con el escudo, cada bloqueo anula dos éxitos sin resolver." },
+          { "name": "Destrabarse", "description": "Puede Retroceder por 1 PA menos." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",
@@ -11033,10 +11001,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Demolición controlada",
-            "description": "Lleva cargas explosivas de alto impacto diseñadas para abrir brechas en mamparos y despejar habitaciones enteras."
-          }
+          { "name": "Granadero", "description": "Usa granadas de fragmentación, perforantes y aturdidoras sin gastar usos del equipo; las de fragmentación y perforantes mejoran en 1 su Impacto." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",
@@ -11134,12 +11099,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
             "rules": []
           }
         ],
-        "rules": [
-          {
-            "name": "Armamento de brecha",
-            "description": "Opera armas pesadas presurizadas para perforar blindajes de vacío y contener contraataques en corredores."
-          }
-        ],
+        "rules": [],
         "keywords": [
           "Abordadores de la Armada Imperial",
           "Imperium",
@@ -11185,10 +11145,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Corte de mamparos",
-            "description": "Su puño sierra industrial corta escotillas selladas con facilidad y destroza armaduras pesadas en combate cercano."
-          }
+          { "name": "Soldar", "description": "Elige una escotilla cerrada en su alcance de control (a 1\" o menos): los demás agentes gastan 1 PA más para abrirla con Accionar escotilla. No en alcance de control enemigo." },
+          { "name": "Punto de abordaje", "description": "Coloca un marcador de Brecha en su alcance de control, junto a terreno: a 1\" o menos de él, las partes de hasta 1\" de grosor son Accesibles. No en alcance de control enemigo ni sin terreno en su alcance de control." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",
@@ -11259,10 +11217,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          {
-            "name": "Interferencia de espectro",
-            "description": "Bloquea las comunicaciones enemigas a corta distancia y detona de forma remota la carga del cráneo espectral."
-          }
+          { "name": "Detonar", "description": "No se elige blanco: el blanco principal es tu Gheistskull, sin cobertura ni oscurecido. No se puede usar si no está en la zona de combate." },
+          { "name": "Pulso de interferencia", "description": "Elige un enemigo visible a 8\" o menos de tu Gheistskull y tira 1D6 (+1 si es blanco válido para él): con 3+ resta 1 a su LPA hasta el final de su próxima activación. No en alcance de control enemigo ni sin Gheistskull en la zona." }
         ],
         "keywords": [
           "Abordadores de la Armada Imperial",

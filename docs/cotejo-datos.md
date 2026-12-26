@@ -754,3 +754,118 @@ La tarjeta del Archisybarita no está en el PDF (14 páginas, 28/10/2026). Sus e
 La tarjeta del Elixicante aún dice que Adrenaluz es gambito estratégico; la app sigue la errata de la pág. 10.
 
 Pendiente (etapa 14): falta el Desollador Kabalita (pág. 3).
+
+## Hearthkyn Salvagers (Recuperadores Hearthkyn)
+
+Fuente: `eng_29-04_kill_team_team_rules_hearthkyn_salvagers-7ih6r2u7u4-sof3ovjopi.pdf` (actualizado 29/04/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Theyn | HEARTHKYN THEYN | 2 / 5" / 3+ / 9 | 2 / 5" / 3+ / 9 | 8 de 8 | - / - | 1 | corregido |
+| Dôzr | HEARTHKYN DÔZR | 2 / 5" / 3+ / 8 | 2 / 5" / 3+ / 8 | 2 de 2 | 1 / 1 | 1 | corregido |
+| Médico de campo | HEARTHKYN FIELD MEDIC | 2 / 5" / 3+ / 8 | 2 / 5" / 3+ / 8 | 2 de 2 | 1 / 1 | 1, 2 | corregido |
+| Granadero | HEARTHKYN GRENADIER | 2 / 5" / 3+ / 8 | 2 / 5" / 3+ / 8 | 3 de 3 | 1 / 1 | 2 | corregido |
+| Guerrero con propulsor de salto | HEARTHKYN JUMP PACK WARRIOR | 2 / 8" / 3+ / 8 | 2 / 8" / 3+ / 8 | 2 de 2 | - / - | 3 | corregido |
+| Kinlynk | HEARTHKYN KINLYNK | 2 / 5" / 3+ / 8 | 2 / 5" / 3+ / 8 | 3 de 3 | 1, 1 / 1, 1 | 3 | corregido |
+| Lokâtr | HEARTHKYN LOKÂTR | 2 / 5" / 3+ / 8 | 2 / 5" / 3+ / 8 | 3 de 3 | 1, 1 / 1, 1 | 4 | corregido |
+| Artillero Hearthkyn | HEARTHKYN GUNNER | 2 / 5" / 3+ / 8 | 2 / 5" / 3+ / 8 | 8 de 8 | - / - | 2, 3 | corregido |
+
+Composición y topes (pág. 15): Theyn y 9 de la lista; solo se repiten Artillero (máximo 3, armas distintas) y Guerrero: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Theyn, habilidades | Ojo de los Ancestros (mejoraba precisión y daño) | Ojo de los Ancestros; Cresta de campo tejido | 1 | corregido |
+| Dôzr, habilidades | Impacto contundente | Pendenciero; Golpe de nudillos (1 PA) | 1 | corregido |
+| Médico de campo, habilidades | Protocolo médico Kin (una vez por batalla) | ¡Médico!; Botiquín (1 PA) | 1, 2 | corregido |
+| Granadero, habilidades | Carga de demolición | Granadero; Granada utilitaria Vâyr-3 (1 PA) | 2 | corregido |
+| Guerrero con propulsor de salto, habilidades | Vuelo táctico Kin | Propulsor de salto; Impacto de fuerza | 3 | corregido |
+| Kinlynk, habilidades | Enlace de señales Kin | Señal (1 PA); Interferencia de sistemas (1 PA) | 3 | corregido |
+| Lokâtr, habilidades | Escáner pan-espectral | Avistar (1 PA); Escaneo panespectral (1 PA) | 4 | corregido |
+| Artillero, habilidades | Fuego pesado Kin | Haz (regla del arma) | 2, 3 | corregido |
+
+Pendiente (etapa 14): faltan Kognitâar, Lugger y Guerrero (págs. 4 y 5).
+
+## Hierotek Circle (Círculo Hierotek)
+
+Fuente: `eng_02-12_kill_team_team_rules_hierotek_circle-hvibgju874-tpilpli4bp.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Cronomante | CHRONOMANCER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 4 de 4 | 1, 1, 1, 1 / 1, 1, 1, 1 | 1 | corregido |
+| Psicomante | PSYCHOMANCER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1, 1, 1, 1 / 1, 1, 1, 1 | 1, 2 | corregido |
+| Tecnomante | TECHNOMANCER | 3 / 6" / 3+ / 14 | 3 / 6" / 3+ / 14 | 2 de 2 | 1, 1, 1, 1 / 1, 1, 1, 1 | 2, 3 | corregido |
+| Inmortal Despotek | IMMORTAL DESPOTEK | 2 / 5" / 3+ / 11 | 2 / 5" / 3+ / 11 | 3 de 3 | 1 / 1 | 4 | corregido |
+| Inmortal Guardián | IMMORTAL GUARDIAN | 2 / 5" / 3+ / 10 | 2 / 5" / 3+ / 10 | 3 de 3 | - / - | 5 | corregido |
+
+Composición y topes (pág. 16): Un Criptek, los dos Plasmacitos y 5 de la lista; se repiten Deathmark y Guardián: la app reserva las dos plazas de Plasmacito.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Cronomante, habilidades | Campo de cronometría (invulnerabilidad) | Las cuatro acciones de la ficha | 1 | corregido |
+| Psicomante, habilidades | Presagio de desesperación | Las cuatro acciones de la ficha | 1, 2 | corregido |
+| Tecnomante, habilidades | Ritos de reanimación | Las cuatro acciones de la ficha | 2, 3 | corregido |
+| Inmortal Despotek, habilidades | Magnificación de mando | Firmeza; Mando intersticial (1 PA) | 4 | corregido |
+| Inmortal Guardián, habilidades | Protocolos de reanimación | Firmeza | 5 | corregido |
+
+Pendiente (etapa 14): faltan los dos Plasmacitos, Apprentek y Deathmark (págs. 3 y 4).
+
+## Imperial Navy Breachers (Abordadores de la Armada Imperial)
+
+Fuente: `eng_02-12_kill_team_team_rules_imperial_navy_breachers-e8pz95sg80-n949wv0uht.pdf` (actualizado 02/12/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento de Armas | NAVIS SERGEANT-AT-ARMS | 2 / 6" / 4+ / 9 | 2 / 6" / 4+ / 9 | 7 de 7 | - / - | 1 | corregido |
+| Armero | NAVIS ARMSMAN | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 3 de 3 | - / - | 1 | corregido |
+| Hachero | NAVIS AXEJACK | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 1 | corregido |
+| Resistente | NAVIS ENDURANT | 2 / 4" / 2+ / 11 | 2 / 4" / 2+ / 11 | 3 de 3 | - / - | 2 | corregido |
+| Granadero | NAVIS GRENADIER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 4 de 4 | - / - | 3 | corregido |
+| Artillero Naval | NAVIS GUNNER | 2 / 6" / 4+ / 9 | 2 / 6" / 4+ / 9 | 6 de 6 | - / - | 3 | corregido |
+| Cortaesclusas | NAVIS HATCHCUTTER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | 1, 1 / 1, 1 | 3 | corregido |
+| Perturbador de Vacío | NAVIS VOID-JAMMER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 4 de 4 | 1 / 1 | 4 | corregido |
+
+Composición y topes (pág. 15): Sargento de Armas y 10 de la lista; solo el Armero se repite; máximo dos Artilleros con armas distintas: la app coincide.
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Sargento de Armas, habilidades | Asalto por brecha | Mando de brecha | 1 | corregido |
+| Armero, habilidades | Formación compacta | Activación en Grupo | 1 | corregido |
+| Hachero, habilidades | Golpe de abordaje | Envalentonado | 1 | corregido |
+| Resistente, habilidades | Pavesa de abordaje | Muro de brecha; Escudo; Destrabarse | 2 | corregido |
+| Granadero, habilidades | Demolición controlada | Granadero | 3 | corregido |
+| Artillero Naval, habilidades | Armamento de brecha | La ficha no tiene habilidades | 3 | corregido |
+| Cortaesclusas, habilidades | Corte de mamparos | Soldar (1 PA); Punto de abordaje (1 PA) | 3 | corregido |
+| Perturbador de Vacío, habilidades | Interferencia de espectro | Detonar; Pulso de interferencia (1 PA) | 4 | corregido |
+
+Pendiente (etapa 14): faltan Unidad C.A.T., Gheistskull y Topógrafo (págs. 2 y 4). Sin el Gheistskull, Detonar no tiene blanco.
+
+## Kasrkin (Kasrkin)
+
+Fuente: `eng_29-04_kt_teamrules_kasrkin-9s2gsy4iq7-hexyjwjqrx.pdf` (actualizado 29/04/2026).
+
+| Agente | Ficha oficial | Estadísticas app | Estadísticas PDF | Armas iguales | Acciones únicas app / PDF (PA) | Pág. | Resultado |
+|---|---|---|---|---|---|---|---|
+| Sargento Kasrkin | KASRKIN SERGEANT | 3 / 6" / 4+ / 9 | 3 / 6" / 4+ / 9 | 8 de 8 | 0 / 0 | 1 | igual |
+| Soldado Kasrkin | KASRKIN TROOPER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 3 | igual |
+| Médico de combate Kasrkin | KASRKIN COMBAT MEDIC | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | 0 / 0 | 1 | corregido |
+| Soldado de demoliciones Kasrkin | KASRKIN DEMO-TROOPER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | - / - | 2 | corregido |
+| Artillero Kasrkin | KASRKIN GUNNER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 9 de 9 | - / - | 2 | corregido |
+| Explorador Kasrkin | KASRKIN RECON-TROOPER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | 1 / 1 | 2 | igual |
+| Francotirador Kasrkin | KASRKIN SHARPSHOOTER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 4 de 4 | - / - | 3 | igual |
+| Vocosoldado Kasrkin | KASRKIN VOX-TROOPER | 2 / 6" / 4+ / 8 | 2 / 6" / 4+ / 8 | 2 de 2 | 1 / 1 | 3 | igual |
+
+Composición y topes (pág. 15): Sargento y 9 de la lista; solo el Soldado se repite; máximo 4 entre Artilleros y Francotirador: la app coincide (10 agentes).
+
+Diferencias:
+
+| Dato | Valor en la app (antes) | Valor oficial | Pág. | Estado |
+|---|---|---|---|---|
+| Médico de combate, ¡Sanitario! | Faltaban tres condiciones | No cae en el resto de la acción; la activación termina; límites por blanco y médico caído | 1 | corregido |
+| Demoliciones, Mina de fusión | Sin recogerla ni su límite de colocación | Puede recogerse; no se coloca en control enemigo | 2 | corregido |
+| Artillero, habilidades | Selector de arma especial (nota de composición) | La ficha no tiene habilidades | 2 | corregido |

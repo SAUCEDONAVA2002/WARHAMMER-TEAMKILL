@@ -1,7 +1,7 @@
 import { ownTokens, type SideDraft } from "../../lib/effectDraft";
 import { isWounded } from "../../lib/kt24Rules";
 import type { SideEffects } from "../../types/game";
-import { both, hold, ignorePiercing, ignoreSaturate, usesSkill } from "./apply";
+import { both, hold, ignorePiercing, ignoreSaturate } from "./apply";
 import { fact, FIGHTS, HURT, MELEE, mine, SHOOTS, SHOT_AT, team, type EffectDraft } from "./build";
 import { CHARGED, SERMON, SHADOW, STORM } from "./facts";
 
@@ -47,6 +47,11 @@ export const OPENING_EFFECTS = [
   ]),
 ];
 
+const usesSkill =
+  (skill: string) =>
+  ({ me }: { me: SideDraft }): boolean =>
+    me.uses.some((use) => use.id === skill && use.round === me.round);
+
 const inMelee = ({ foe }: { foe: SideDraft }): boolean => foe.weapon.kind === "melee";
 const cover = (bonus: NonNullable<SideEffects["cover"]>) => hold({ cover: bonus });
 
@@ -59,14 +64,6 @@ export const DEFENCE_EFFECTS = [
     { tactic: "dueller", when: MELEE, text: "sus éxitos normales pueden bloquear críticos, salvo contra Brutal.", apply: hold({ duels: true }) },
     { tactic: "resolute", when: MELEE, text: "no le afecta Choque.", apply: hold({ steady: true }) },
     { tactic: "hardy", when: SHOT_AT, text: FIVES, apply: hold({ critSave: 5 }) },
-    {
-      id: "aod-hardy-reply",
-      name: "Resistentes",
-      tactic: "hardy",
-      when: ["reply"],
-      text: "el primer dado de 3 o más de daño normal le hace 1 menos.",
-      ward: { ...MINUS_ONE, from: 3, once: true },
-    },
     { tactic: "stealthy", when: SHOT_AT, except: ["aod-eliminator"], text: ONE_MORE_OR_CRIT, apply: cover("choice") },
     { id: "aod-eliminator-stealth", name: "Sigilosos", onlyFor: ["aod-eliminator"], when: SHOT_AT, text: ONE_MORE_OR_CRIT, apply: cover("choice") },
     {

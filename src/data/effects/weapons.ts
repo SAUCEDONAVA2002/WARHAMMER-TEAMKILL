@@ -1,7 +1,7 @@
 import { addRules, dropRules, hasRule, ownTokens, standing, type EffectContext, type SideDraft } from "../../lib/effectDraft";
 import { parseWeaponRules } from "../../lib/kt24Rules";
 import { aplChange, tokensOn } from "../../lib/tokens";
-import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, usesSkill, worsenFoe } from "./apply";
+import { attacks, balancedOrCeaseless, both, clearSight, damage, fewerAttacks, gain, hold, ignorePiercing, ignoreSaturate, ignoreWound, onlySixes, softenPiercing, worsenFoe } from "./apply";
 import { ACTS, ATTACKS, fact, FIGHTS, HURT, MELEE, mine, SHOOTS, ours, SHOT_AT, team, theirs } from "./build";
 import { CHARGED, CONTESTS, FAR, MATRIX, MOVED, NEAR, SERMON, SHADOW, STILL, STORM, TUNNEL } from "./facts";
 
@@ -59,7 +59,7 @@ export const WEAPON_EFFECTS = [
   ...team("deathwatch", [
     {
       ploys: ["dw-strat-tacticas-mision"],
-      when: ACTS,
+      when: ATTACKS,
       onlyIf: ({ me, foe }) =>
         me.uses.some((use) => use.id === "dw-strat-tacticas-mision" && use.round === me.round && use.choice === foe.op.orderState),
       text: "Equilibrado contra la orden elegida.",
@@ -527,7 +527,7 @@ export const WEAPON_EFFECTS = [
       ploys: ["ratlings-strat-4"],
       when: SHOOTS,
       weapon: /^Rifle /,
-      fact: fact("elite-shot", 'El objetivo está a más de 6" y no ha cargado, retrocedido ni se ha reposicionado'),
+      fact: fact("elite-shot", 'El objetivo está a más de 6" y no ha cargado, retrocedido ni se ha reposicionado (o es una contraacción)'),
       text: "Equilibrado.",
       apply: gain("Equilibrado"),
     },
@@ -557,7 +557,7 @@ export const WEAPON_EFFECTS = [
     {
       ploys: ["sanctifiers-strat-3"],
       when: FIGHTS,
-      fact: fact("sermon-charge", "Le beneficia el Sermón y cargó en esta activación"),
+      fact: CHARGED,
       text: "Letal 5+.",
       apply: gain("Letal 5+"),
     },
@@ -726,8 +726,6 @@ export const WEAPON_EFFECTS = [
   ]),
   // Reglas de ficha ya cotejadas de equipos cuyos ardides todavía no lo están.
   ...team("kasrkin", [
-    { id: "ks-light-em-up", name: "Fuego a discreción", when: SHOOTS, onlyIf: (context) => usesSkill("light-em-up")(context) && (readied(context) || !context.shot.inCover), text: "Severo.", apply: gain("Severo") },
-    { id: "ks-light-em-up-scan", name: "Fuego a discreción (escaneado)", when: SHOOTS, token: ours("ks-auspex"), fact: fact("auspex-scan", 'El objetivo está a 8" o menos de tu Explorador'), onlyIf: (context) => usesSkill("light-em-up")(context) && expended(context) && context.shot.inCover, text: "Severo.", apply: gain("Severo") },
     { id: "ks-sniper-cloak", name: "Capa de camuflaje", onlyFor: ["francotirador-kasrkin"], when: SHOT_AT, text: `se ignora Saturación; ${CLOAK}`, apply: both(ignoreSaturate, hold({ cover: "choice" })) },
   ]),
   ...team("elucidian-starstriders", [

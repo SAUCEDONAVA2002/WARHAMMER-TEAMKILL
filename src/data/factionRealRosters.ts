@@ -2878,7 +2878,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "canoptek-circle-fire-5", "name": "Destello de escudo", "kind": "firefight", "cpCost": 1, "description": "Si un dado de ataque iba a infligir daño normal a un operativo del Círculo y la matriz se interpone o está dentro, ignora ese daño." },
       { "id": "canoptek-circle-fire-6", "name": "Respuesta nodal", "kind": "firefight", "cpCost": 1, "description": "Durante una activación del Círculo, cambia un ardid de estrategia usado este punto de inflexión o usa uno ahora a su coste." },
       { "id": "canoptek-circle-fire-7", "name": "Animar nodos obelisco", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraactuar, en lugar de hacerlo, mueve los nodos hasta 6\" en total (redondeando a la pulgada); luego activa el rival." },
-      { "id": "canoptek-circle-fire-8", "name": "Siervo sacrificial", "kind": "firefight", "cpCost": 1, "description": "Si eligen al Geomante como objetivo de Disparar o Combatir, pasa a serlo otro operativo CANOPTEK amigo visible a 3\" o menos." }
+      { "id": "canoptek-circle-fire-8", "name": "Siervo sacrificial", "kind": "firefight", "cpCost": 1, "description": "Si eligen al Geomante como objetivo de Disparar o Combatir, pasa a serlo otro operativo CANOPTEK amigo visible a 3\" o menos; al dispararle solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." }
     ],
     "operatives": [
       {
@@ -3564,7 +3564,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "chaos-cult-strat-2", "name": "Embate Ferviente", "kind": "strategy", "cpCost": 1, "description": "Las armas cuerpo a cuerpo amigas ganan Preciso 1 (Preciso 2 para Mutantes y Tormentos)." },
       { "id": "chaos-cult-strat-3", "name": "Criaturas de Pesadilla", "kind": "strategy", "cpCost": 1, "description": "Al disputar un marcador, el LPA enemigo cuenta 1 menos si alguno está a 2\" o menos de un Mutante o Tormento amigo (acumulable)." },
       { "id": "chaos-cult-strat-4", "name": "Aura Nauseabunda", "kind": "strategy", "cpCost": 1, "description": "Los enemigos dentro del alcance de control de un Mutante o Tormento amigo empeoran 1 el Imp de sus armas (no acumulable con estar herido)." },
-      { "id": "chaos-cult-fire-5", "name": "Seguidor Fiel", "kind": "firefight", "cpCost": 1, "description": "Cuando un amigo COMUNIÓN OSCURA es objetivo de Disparar o Combatir, otro amigo (no COMUNIÓN OSCURA) visible y a 3\" o menos pasa a ser el objetivo." },
+      { "id": "chaos-cult-fire-5", "name": "Seguidor Fiel", "kind": "firefight", "cpCost": 1, "description": "Cuando un amigo COMUNIÓN OSCURA es objetivo de Disparar o Combatir, otro amigo (no COMUNIÓN OSCURA) visible y a 3\" o menos pasa a ser el objetivo; al dispararle solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Área ni Ráfaga." },
       { "id": "chaos-cult-fire-6", "name": "Mutación Aberrante", "kind": "firefight", "cpCost": 1, "description": "Al activarse un amigo que no es COMUNIÓN OSCURA, gana un Don Maldito; cada operativo una vez por batalla." },
       { "id": "chaos-cult-fire-7", "name": "Muerte Frenética", "kind": "firefight", "cpCost": 1, "description": "Si un Mutante o Tormento queda incapacitado, antes de retirarlo inflige D3 de daño (D6 si es Tormento) a un enemigo visible a 2\" o menos." },
       { "id": "chaos-cult-fire-8", "name": "Desatar al Demonio", "kind": "firefight", "cpCost": 1, "description": "Un Mutante o Tormento puede hacer dos acciones de Combatir en su activación, una de ellas gratis." }
@@ -4500,7 +4500,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "name": "En la muerte, expiación",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Cuando un agente tuyo preparado queda incapacitado fuera de la zona de control enemiga, antes de retirarlo hace una acción gratis; cuenta como herido durante ella."
+        "description": "Cuando un agente tuyo preparado queda incapacitado fuera de la zona de control enemiga, antes de retirarlo puede hacer una acción gratis (puedes cambiar su orden para ello); cuenta como herido durante ella."
       },
       {
         "id": "death-korps-fire-7",
@@ -7418,7 +7418,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       },
       {
         "name": "Moles de pesadilla",
-        "description": "Al elegir blancos, los Hulks Pesadilla no pueden usar terreno Ligero para estar a cubierto (conservan la salvación de cobertura si la tienen). No pueden hacer acciones únicas y gastan 1 PA más para recoger marcadores y hacer acciones de misión, salvo Manipular escotilla (Vulgrar no paga ese extra)."
+        "description": "Al elegir blancos, los Hulks Pesadilla no pueden usar terreno Ligero para estar a cubierto (conservan la salvación de cobertura si la tienen). No pueden hacer acciones únicas y gastan 1 PA más para recoger marcadores y hacer acciones de misión, salvo Brecha y Manipular escotilla (Vulgrar no paga ese extra)."
       },
       {
         "name": "Resistencia repugnante",
@@ -7452,7 +7452,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "name": "Emanaciones de óxido",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Cuando un Hulk Pesadilla tuyo combate, el rival no puede retener resultados de 3 como éxitos."
+        "description": "Cuando un agente tuyo (salvo Alimañas mutoides) combate o contraataca, el rival no puede retener resultados de 3 como éxitos."
       },
       {
         "id": "gellerpox-infected-fire-3",
@@ -9469,7 +9469,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "hernkyn-yaegirs-strat-4", "name": "En Posición", "kind": "strategy", "cpCost": 1, "description": "Un Yaegir con orden Oculto en cobertura no puede ser objetivo válido salvo desde 2\" o menos." },
       { "id": "hernkyn-yaegirs-fire-5", "name": "Robusto", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan a un Yaegir, los críticos conservados por el atacante pasan a ser éxitos normales." },
       { "id": "hernkyn-yaegirs-fire-6", "name": "Lazos que Unen", "kind": "firefight", "cpCost": 1, "description": "Al activarse un Yaegir, otro Yaegir preparado, visible y a 3\" o menos, puede activarse justo después, antes que el rival. Ninguno puede ser el Bombástico si usó Negociación Wroughtlock en este punto de inflexión." },
-      { "id": "hernkyn-yaegirs-fire-7", "name": "Ningún Kin Atrás", "kind": "firefight", "cpCost": 1, "description": "Al caer un Yaegir, coloca el marcador de Kin Caído en su alcance de control; los Yaegirs a 3\" o menos convierten un fallo en éxito normal o un éxito normal en crítico al disparar, combatir o replicar." },
+      { "id": "hernkyn-yaegirs-fire-7", "name": "Ningún Kin Atrás", "kind": "firefight", "cpCost": 1, "description": "Al caer un Yaegir, coloca (quitando antes el anterior) el marcador de Kin Caído en su alcance de control; los Yaegirs a 3\" o menos del marcador convierten un fallo en éxito normal o un éxito normal en crítico al disparar, combatir o replicar." },
       { "id": "hernkyn-yaegirs-fire-8", "name": "Defensa Firme", "kind": "firefight", "cpCost": 1, "description": "Si un enemigo termina una Carga en alcance de control de un Yaegir, otro Yaegir visible y a 6\" o menos de este y fuera de alcance de control enemigo hace un Disparar gratis solo contra ese enemigo (sin granadas, Área ni Devastadora con distancia). No en una activación en la que hayas interrumpido con Guardia (ni al revés)." }
     ],
     "operatives": [
@@ -10397,7 +10397,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "name": "Sobrecarga de código basura",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Al activar un Infiltrador tuyo, o cuando él o un enemigo a 3\" o menos fuese a recoger un marcador o hacer una acción de misión (salvo Manipular escotilla). Hasta su próxima activación, al determinar el control de marcadores el LPA total enemigo cuenta 1 menos si al menos uno de esos enemigos está a 3\" o menos de él (no es un cambio de LPA, se acumula, y puede cambiar el control antes de la acción)."
+        "description": "Al activar un Infiltrador tuyo, o cuando él o un enemigo a 3\" o menos fuese a recoger un marcador o hacer una acción de misión (salvo Brecha y Manipular escotilla). Hasta su próxima activación, al determinar el control de marcadores el LPA total enemigo cuenta 1 menos si al menos uno de esos enemigos está a 3\" o menos de él (no es un cambio de LPA, se acumula, y puede cambiar el control antes de la acción)."
       },
       {
         "id": "hunter-clade-fire-7",
@@ -13665,7 +13665,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "murderwing-strat-2", "name": "Pesadilla en las alturas", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a uno de tus operativos que está al menos 2\" sobre el suelo o que usó impulso este punto de inflexión, puedes repetir un dado de defensa." },
       { "id": "murderwing-strat-3", "name": "Depredadores desde arriba", "kind": "strategy", "cpCost": 1, "description": "Tus armas ganan Equilibrado mientras el operativo está al menos 2\" sobre el suelo, y durante la activación en que usa impulso." },
       { "id": "murderwing-strat-4", "name": "Infundir miedo", "kind": "strategy", "cpCost": 1, "description": "Cuando uno de tus operativos combate (no al replicar), cada daño normal de 3 o más que recibe se reduce en 1." },
-      { "id": "murderwing-fire-5", "name": "Descenso asesino", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo termina una Carga, Correr, Retroceder o Reposicionar a 3\" o menos en horizontal y más de 2\" por debajo de uno de tus operativos, interrumpe: este hace una Carga gratis que debe acabar en su alcance de control (si no puede, el ardid no se usa)." },
+      { "id": "murderwing-fire-5", "name": "Descenso asesino", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo termina una Carga, Correr, Retroceder o Reposicionar a 3\" o menos en horizontal y más de 2\" por debajo de uno de tus operativos (en espacios cerrados: a 2\" o menos y en una sala distinta de donde empezó la acción), interrumpe: este hace una Carga gratis que debe acabar en su alcance de control (si no puede, el ardid no se usa)." },
       { "id": "murderwing-fire-6", "name": "Honor olvidado", "kind": "firefight", "cpCost": 1, "description": "Al resolver un crítico al combatir o replicar, en vez de golpear o bloquear puedes terminar la secuencia y hacer un Retroceder gratis de hasta 3\" (si se impide, no recuperas los PM)." },
       { "id": "murderwing-fire-7", "name": "Narcisismo malicioso", "kind": "firefight", "cpCost": 1, "description": "Cuando te toca activar y solo te queda un operativo preparado: hasta el final del punto de inflexión, mientras tengas menos preparados que el rival, puedes saltarte activaciones. No puedes contraatacar hasta que ese operativo quede agotado." },
       { "id": "murderwing-fire-8", "name": "Alas de oscuridad", "kind": "firefight", "cpCost": 1, "description": "Al usar impulso en Retroceder o Reposicionar suma hasta 3\", pero ese operativo no puede disparar, combatir ni usar Tajo hasta el siguiente punto de inflexión. No en el punto de inflexión 1 ni para alargar el movimiento de 4\" del Garra Disforme." }
@@ -13875,7 +13875,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Buscar y destruir",
     "factionRules": [
       { "name": "Astartes", "description": "En cada activación puede hacer dos Disparar o dos Combatir; si dispara dos veces, al menos una con pistola bólter, bólter o pistola bólter con mira. Pueden contraactuar con cualquier orden." },
-      { "name": "Vestidos de Medianoche", "description": "Cuando disparan a un operativo amigo, queda oscurecido si está a más de 8\" de los enemigos que lo ven y tiene terreno Pesado en su alcance de control o parte de su peana bajo terreno elevado." }
+      { "name": "Vestidos de Medianoche", "description": "Cuando disparan a un operativo amigo, queda oscurecido si está a más de 8\" de los enemigos que lo ven y está a 1\" o menos de terreno Pesado que no sea más bajo que él, o tiene parte de su peana bajo terreno elevado." }
     ],
     "ploys": [
       { "id": "nemesis-claw-strat-1", "name": "Venimos a por Vosotros", "kind": "strategy", "cpCost": 1, "description": "Si la primera acción de su activación es Carga, al terminar ese movimiento, inflige D3 de daño a un enemigo en su alcance de control." },
@@ -14471,7 +14471,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "nobz-mob-strat-1", "name": "¡Dakka! ¡Dakka! ¡Dakka!", "kind": "strategy", "cpCost": 1, "description": "Tus armas a distancia ganan Castigador." },
       { "id": "nobz-mob-strat-2", "name": "¡Waaagh!", "kind": "strategy", "cpCost": 1, "description": "Tus armas CaC ganan Equilibrado." },
       { "id": "nobz-mob-strat-3", "name": "¡A por ellos!", "kind": "strategy", "cpCost": 1, "description": "Un no-Grot con orden En guardia hace de inmediato una acción gratis: Combatir, Tajo (solo el Jefe Hacka) o Porrazo (solo el Jefe Porrazo)." },
-      { "id": "nobz-mob-strat-4", "name": "Los orkos nunca pierden", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un no-Grot: por cada dado de ataque retenido sin tirar puedes retener sin tirar un dado de defensa como el mismo tipo de éxito (la cobertura cuenta aquí); por cada dado de ataque repetido puedes repetir uno de defensa; y por cada fallo de ataque retenido como éxito puedes retener así un fallo de defensa." },
+      { "id": "nobz-mob-strat-4", "name": "Los orkos nunca pierden", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un no-Grot: por cada dado de ataque retenido sin tirar puedes retener sin tirar un dado de defensa como el mismo tipo de éxito (la cobertura cuenta aquí); por cada dado de ataque repetido puedes repetir uno de defensa; y por cada fallo de ataque retenido como éxito puedes retener así un fallo de defensa. No puedes retener más dados de los que recogiste." },
       { "id": "nobz-mob-fire-5", "name": "Con ganas de bronca", "kind": "firefight", "cpCost": 1, "description": "Al final de un Combatir o Disparar enemigo que hirió sin incapacitar a un no-Grot: si ese mismo operativo tiene orden En guardia y es visible y está a 2\" o menos del enemigo, le inflige 1D3+1 de daño." },
       { "id": "nobz-mob-fire-6", "name": "Grot con suerte", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataque o defensa con un Grot, antes de repetir, cambia un dado al resultado de otro de la secuencia (también del rival) y descarta todos tus fallos." },
       { "id": "nobz-mob-fire-7", "name": "Zurra", "kind": "firefight", "cpCost": 1, "description": "En un combate de un no-Grot, tras tirar ataque, ningún bando puede bloquear." },
@@ -16428,7 +16428,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "ratlings-strat-1", "name": "Escurridizo", "kind": "strategy", "cpCost": 1, "description": "Un Ratling (no Ogryn/Bullgryn) con orden Oculto y en cobertura no puede ser elegido como objetivo salvo por enemigos a 2\"." },
       { "id": "ratlings-strat-2", "name": "Asalto de Primera Línea", "kind": "strategy", "cpCost": 1, "description": "Bullgryn y Ogryn ganan Equilibrado al disparar, combatir o responder si están en territorio rival o a 3\" de un objetivo." },
       { "id": "ratlings-strat-3", "name": "Posiciones de Tirador", "kind": "strategy", "cpCost": 1, "description": "Un Ratling a más de 6\" de enemigos y a 1\" de terreno Pesado gana Silenciosa en el perfil estático de su rifle." },
-      { "id": "ratlings-strat-4", "name": "Tiradores de Élite", "kind": "strategy", "cpCost": 1, "description": "Los rifles ganan Equilibrado contra objetivos a más de 6\" si el operativo no ha cargado, retrocedido ni se ha recolocado en la activación." },
+      { "id": "ratlings-strat-4", "name": "Tiradores de Élite", "kind": "strategy", "cpCost": 1, "description": "Los rifles ganan Equilibrado contra objetivos a más de 6\" si el operativo no ha cargado, retrocedido ni se ha recolocado en la activación, o si es una contraacción." },
       { "id": "ratlings-fire-5", "name": "Ladronzuelo", "kind": "firefight", "cpCost": 1, "description": "En la activación de un Ratling (no Ogryn/Bullgryn), le basta disputar un marcador para recogerlo o hacer acciones de misión, aunque haya enemigos en su alcance de control." },
       { "id": "ratlings-fire-6", "name": "Disparar y Esconderse", "kind": "firefight", "cpCost": 1, "description": "Tras disparar con un rifle con orden En guardia, si está a más de 3\" de enemigos o no es visible para ningún enemigo, pasa a orden Oculto. Uso alternativo: al disparar desde terreno elevado, ignora para la visibilidad los parapetos de menos de 2\" dentro de su alcance de control." },
       { "id": "ratlings-fire-7", "name": "Instinto de Supervivencia", "kind": "firefight", "cpCost": 1, "description": "Cuando disparan o combaten contra un Ratling (no Ogryn/Bullgryn), al asignar un bloqueo: un éxito normal puede bloquear un crítico, y un crítico puede bloquear dos éxitos (normales o críticos)." },
@@ -16896,7 +16896,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 5,
     "archetypesEs": "Infiltración, Buscar y Destruir",
     "factionRules": [
-      { "name": "Túnel", "description": "Al final del despliegue colocas el marcador de túnel 0 totalmente en tu zona de despliegue, tocando tu borde de la killzone; como gambito en los puntos de inflexión 1-4 añades el siguiente (hasta el 4) a 5\" del anterior. El área entre marcadores consecutivos es tu TÚNEL. En killzones de interiores se mide a través de muros." },
+      { "name": "Túnel", "description": "Al final del despliegue colocas el marcador de túnel 0 totalmente en tu zona de despliegue, tocando tu borde de la killzone; como gambito en los puntos de inflexión 1-4 añades el siguiente (hasta el 4) totalmente a 5\" o menos del anterior. El área entre marcadores consecutivos es tu TÚNEL. En killzones de interiores se mide a través de muros." },
       { "name": "Excavar", "description": "Los dos primeros operativos se despliegan normal; el resto puede empezar bajo tierra. Bajo tierra pueden activarse y contraatacar pero solo hacer la acción Excavar; si siguen bajo tierra al final, quedan incapacitados. Acción Excavar (1 PA): si está bajo tierra, sale en tu TÚNEL (puede quedar en alcance de control enemigo) con -2\" de Mov esa activación; si está en el túnel, se mete bajo tierra. No llevando marcador." },
       { "name": "Instinto Depredador", "description": "Pueden hacer dos Combatir por activación; contraatacan con cualquier orden y pueden cambiar de orden en vez de actuar; si el contraataque no incluye acción de misión, Excavar gratis." },
       { "name": "Dominar (cambio ago-26)", "description": "Para cumplir la operación táctica Dominate, deben salir del túnel." }
@@ -17211,12 +17211,12 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "ploys": [
       { "id": "sanctifiers-strat-1", "name": "El Emperador Protege", "kind": "strategy", "cpCost": 1, "description": "Al disparar a un Sanctifier que se beneficia del Sermón, puede repetir los dados de defensa con un resultado elegido." },
       { "id": "sanctifiers-strat-2", "name": "Reyerta Ferviente", "kind": "strategy", "cpCost": 1, "description": "Los que se benefician del Sermón tienen Incesante cuerpo a cuerpo; si se activan dentro del alcance de un Orador, mantienen el beneficio toda la activación." },
-      { "id": "sanctifiers-strat-3", "name": "Persecución Celosa", "kind": "strategy", "cpCost": 1, "description": "Los que se benefician del Sermón y combaten tras cargar ganan Letal 5+ cuerpo a cuerpo." },
+      { "id": "sanctifiers-strat-3", "name": "Persecución Celosa", "kind": "strategy", "cpCost": 1, "description": "Los Sanctifiers que combaten en una activación en la que hicieron Carga ganan Letal 5+ cuerpo a cuerpo." },
       { "id": "sanctifiers-strat-4", "name": "Reunir al Rebaño", "kind": "strategy", "cpCost": 1, "description": "Los que se benefician del Sermón (no Orador) hacen Correr o Retroceder gratis de hasta 3\" acabando más cerca y visibles de un Orador. No en el primer punto de inflexión." },
       { "id": "sanctifiers-fire-5", "name": "Rosarius", "kind": "firefight", "cpCost": 1, "description": "Cuando un ataque inflige daño normal a un Sanctifier, ignora ese daño." },
       { "id": "sanctifiers-fire-6", "name": "Erradicación Ardiente", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataque contra un enemigo dentro del alcance de un Orador, repite los dados que quieras." },
-      { "id": "sanctifiers-fire-7", "name": "Redimido por el Fuego", "kind": "firefight", "cpCost": 1, "description": "Cuando cae un Sanctifier con arma con Llamarada, los enemigos a 2\" reciben ficha de Llamarada." },
-      { "id": "sanctifiers-fire-8", "name": "Devoción Inquebrantable", "kind": "firefight", "cpCost": 1, "description": "Cuando atacan a un Orador o Milagrista, otro Sanctifier a 3\" (no Confesor, Milagrista ni Orador) pasa a ser el objetivo; solo tiene cobertura/oscurecimiento si el original lo tenía." }
+      { "id": "sanctifiers-fire-7", "name": "Redimido por el Fuego", "kind": "firefight", "cpCost": 1, "description": "Cuando cae un Sanctifier con arma con Llamarada, los enemigos visibles a 2\" o menos reciben ficha de Llamarada." },
+      { "id": "sanctifiers-fire-8", "name": "Devoción Inquebrantable", "kind": "firefight", "cpCost": 1, "description": "Cuando atacan a un Orador o Milagrista, otro Sanctifier visible a 3\" o menos (no Confesor, Milagrista ni Orador) pasa a ser el objetivo; solo tiene cobertura/oscurecimiento si el original lo tenía. Sin efecto contra armas a distancia con Área o Ráfaga." }
     ],
     "operatives": [
       {
@@ -17731,7 +17731,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 9,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      { "name": "Exploración Avanzada", "description": "Al final de Desplegar Operativos eliges hasta seis opciones (máx. usos entre paréntesis): Redespliegue (1) recoloca un tercio del equipo (redondeando hacia arriba); Reposicionar (2) Reposicionar gratis desde tu zona terminando a 3\" o menos de ella; Alarma de cable (2) marcador a más de 6\" de la zona rival que da Buscar contra enemigos a 2\" en punto de inflexión 1-2; Trampa explosiva (1) marcador que hace 2D3 y termina la acción del primer enemigo que entre en su alcance de control; Maniobra táctica (1) gambito dos veces por batalla, +1 LPA a un amigo; Distracción (1) una vez por batalla, -1 LPA a un enemigo a 6\" de un borde; Trazar plan (1) +1 PM; Designar objetivo (1) ficha de objetivo que permite repetir un dado de ataque; Espiar (1) solo Approved Ops, el rival revela su operación táctica." }
+      { "name": "Exploración Avanzada", "description": "Al final de Desplegar Operativos eliges hasta seis opciones (máx. usos entre paréntesis): Redespliegue (1) recoloca un tercio del equipo (redondeando hacia arriba); Reposicionar (2) Reposicionar gratis desde tu zona terminando a 3\" o menos de ella; Alarma de cable (2) marcador a más de 6\" de la zona rival que da Buscar contra enemigos a 2\" en punto de inflexión 1-2; Trampa explosiva (1) marcador (a más de 6\" de la zona rival y a más de 2\" de otros marcadores, puntos de acceso y terreno accesible) que hace 2D3 y termina la acción del primer enemigo que entre en su alcance de control; Maniobra táctica (1) gambito dos veces por batalla, +1 LPA a un amigo; Distracción (1) una vez por batalla, -1 LPA a un enemigo a 6\" de un borde; Trazar plan (1) +1 PM; Designar objetivo (1) ficha de objetivo que permite repetir un dado de ataque; Espiar (1) solo Approved Ops, el rival revela su operación táctica." }
     ],
     "ploys": [
       { "id": "scout-squad-strat-1", "name": "Combate de Guerrilla", "kind": "strategy", "cpCost": 1, "description": "Cuando disparan a un amigo en cobertura que está a más de 6\" de los enemigos para los que es visible, repite un dado de defensa." },
@@ -18158,18 +18158,18 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 11,
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
-      { "name": "Pericia de élite", "description": "En cada paso de preparación ganas 1 punto de pericia (2 si un Operador de vox amigo está en el killzone y fuera de control enemigo); se descartan al final del punto de inflexión. Gasta 1 para interrumpir la acción de un enemigo con orden En guardia: un Espectro preparado hace gratis Disparar (no Guardia), Correr o Reposicionar. Cada activación enemiga solo se interrumpe una vez y cada Espectro solo hace una acción gratis así por punto de inflexión." },
+      { "name": "Pericia de élite", "description": "En cada paso de preparación ganas 1 punto de pericia (2 si un Operador de vox amigo está en el killzone y fuera de control enemigo); se descartan al final del punto de inflexión. Gasta 1 para interrumpir la acción de un enemigo con orden En guardia: un Espectro preparado hace gratis Disparar (no Guardia), Correr o Reposicionar. Al Disparar puede cambiar de orden y solo puede elegir a ese enemigo (estar en su alcance de control no lo impide: se dispara a quemarropa como en Guardia). Si Reposiciona, no puede volver a hacerlo ese punto de inflexión. Correr o Reposicionar no puede acabar más cerca de ese enemigo ni de la zona de despliegue rival (salvo acabando totalmente en la tuya). Cada activación enemiga solo se interrumpe una vez y cada Espectro solo hace una acción gratis así por punto de inflexión." },
       { "name": "Capas de camuflaje", "description": "Si disparan a un Espectro (salvo la Baliza) que puede retener salvación por cobertura, retiene una salvación de cobertura adicional, o una como crítico. No se acumula con terreno elevado." }
     ],
     "ploys": [
-      { "id": "spectre-squad-strat-1", "name": "Desaparecer", "kind": "strategy", "cpCost": 1, "description": "Un Espectro hace Reposicionar gratis sin acabar más cerca de enemigos ni de la zona de despliegue rival; no puede volver a hacer Reposicionar ese punto de inflexión." },
+      { "id": "spectre-squad-strat-1", "name": "Desaparecer", "kind": "strategy", "cpCost": 1, "description": "Un Espectro hace Reposicionar gratis sin acabar más cerca de enemigos ni de la zona de despliegue rival (salvo acabando totalmente en la tuya); no puede volver a hacer Reposicionar ese punto de inflexión." },
       { "id": "spectre-squad-strat-2", "name": "Combate oculto", "kind": "strategy", "cpCost": 1, "description": "Un Espectro que dispara estando en cobertura respecto al objetivo gana Equilibrado." },
       { "id": "spectre-squad-strat-3", "name": "Andanada emboscada", "kind": "strategy", "cpCost": 1, "description": "Si se activa a más de 3\" de enemigos y sin ser objetivo válido, sus armas a distancia ganan Devastadora 1 (o +1 a Devastadora) esa activación; no aplica al perfil supresión del tronador automático." },
       { "id": "spectre-squad-strat-4", "name": "Paciencia", "kind": "strategy", "cpCost": 1, "description": "O saltas una de tus activaciones (solo tras la primera del rival), o el último Espectro activado gana Implacable en su Disparar o Combatir de esa acción." },
       { "id": "spectre-squad-fire-5", "name": "Esquivar", "kind": "firefight", "cpCost": 1, "description": "Retroceder cuesta 1 PA menos a ese Espectro durante la activación." },
       { "id": "spectre-squad-fire-6", "name": "Asesinos silenciosos", "kind": "firefight", "cpCost": 1, "description": "Un Espectro con orden Oculto que no es objetivo válido puede hacer Carga con orden Oculto; su primer golpe hace +3 daño, pero no resuelve más éxitos." },
       { "id": "spectre-squad-fire-7", "name": "Reflejos agudos", "kind": "firefight", "cpCost": 1, "description": "Tras actuar un enemigo con orden Oculto a 8\" de un Espectro, puedes interrumpir con Pericia de élite sin importar su orden." },
-      { "id": "spectre-squad-fire-8", "name": "Defensa preparada", "kind": "firefight", "cpCost": 1, "description": "Al replicar, resuelve un éxito antes (debe bloquear) o un bloqueo para dos éxitos. No en una activación en la que interrumpiste con Pericia de élite." }
+      { "id": "spectre-squad-fire-8", "name": "Defensa preparada", "kind": "firefight", "cpCost": 1, "description": "Al replicar un Espectro con orden Oculto o preparado, resuelve un éxito antes (debe bloquear) o un bloqueo para dos éxitos. No en una activación en la que interrumpiste con Pericia de élite." }
     ],
     "operatives": [
       {
@@ -20735,13 +20735,13 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "teamSize": 6,
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
-      { "name": "Tormenta elemental", "description": "Gambito estratégico: colocas o mueves tu marcador de Tormenta en el killzone. Un operativo totalmente a 6\" en horizontal de él está totalmente dentro de tu TORMENTA (no se mide a través de muros en espacios cerrados)." },
-      { "name": "Astartes cazadores", "description": "Cada Wolf Scout puede hacer dos Disparar o dos Combatir por activación; si los dos disparos son con armas de plasma, el segundo cuesta 1 PA más, y no puede elegir dos armas a distancia PSÍQUICAS. Puede contraactuar con cualquier orden; dentro de tu TORMENTA puede cambiar de orden antes, o en lugar de hacer una acción (cuenta como contraactuar)." }
+      { "name": "Tormenta elemental", "description": "Gambito estratégico: colocas o mueves tu marcador de Tormenta en el killzone. Un operativo totalmente a 6\" en horizontal de él está totalmente dentro de tu TORMENTA (no se mide a través de muros en espacios cerrados). Un Wolf Scout puede Cargar con orden Oculto si termina la acción totalmente dentro de tu TORMENTA." },
+      { "name": "Astartes cazadores", "description": "Cada Wolf Scout puede hacer dos Disparar o dos Combatir por activación; si los dos disparos son con armas de plasma, el segundo cuesta 1 PA más, y no puede elegir dos armas a distancia PSÍQUICAS. Puede contraactuar con cualquier orden; totalmente dentro de tu TORMENTA puede cambiar de orden antes, o en lugar de hacer una acción (cuenta como contraactuar)." }
     ],
     "ploys": [
       { "id": "wolf-scouts-strat-1", "name": "Velado por la tormenta", "kind": "strategy", "cpCost": 1, "description": "Si disparan a un Wolf Scout totalmente dentro de tu TORMENTA, repite un dado de defensa." },
       { "id": "wolf-scouts-strat-2", "name": "Mordisco de la tormenta", "kind": "strategy", "cpCost": 1, "description": "Cuando un Wolf Scout combate a un enemigo totalmente en tu TORMENTA, ese enemigo resta 1 a Atq de sus armas cuerpo a cuerpo (mínimo 3)." },
-      { "id": "wolf-scouts-strat-3", "name": "Ira tempestuosa", "kind": "strategy", "cpCost": 1, "description": "Sus armas cuerpo a cuerpo ganan Equilibrado al combatir o replicar si está en tu TORMENTA o lo estaba al empezar la activación." },
+      { "id": "wolf-scouts-strat-3", "name": "Ira tempestuosa", "kind": "strategy", "cpCost": 1, "description": "Sus armas cuerpo a cuerpo ganan Equilibrado al combatir o replicar si está totalmente en tu TORMENTA o lo estaba al empezar la activación." },
       { "id": "wolf-scouts-strat-4", "name": "Luchadores salvajes", "kind": "strategy", "cpCost": 1, "description": "Tras replicar, si sigue en pie y en control de ese enemigo, le inflige D3+1 daños." },
       { "id": "wolf-scouts-fire-5", "name": "Sentidos agudos", "kind": "firefight", "cpCost": 1, "description": "Durante una acción de Disparar, sus armas a distancia ganan Alcance 6\" y Buscar ligera, y los enemigos no pueden estar oscurecidos." },
       { "id": "wolf-scouts-fire-6", "name": "Tocado por Lokyar", "kind": "firefight", "cpCost": 1, "description": "Tras tirar ataques de un Wolf Scout (no el lobo) que combate a más de 5\" de otros amigos, repite cualquier dado." },
@@ -21216,7 +21216,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
       { "id": "wrecka-krew-fire-5", "name": "Pelea de Verdad", "kind": "firefight", "cpCost": 1, "description": "Un Chiko Rompedor o el Nob Jefe puede hacer dos acciones de Combatir en su activación." },
       { "id": "wrecka-krew-fire-6", "name": "¡Kabum!", "kind": "firefight", "cpCost": 1, "description": "Para un Disparo con arma Área: +1\" al Área y Severo contra el objetivo principal. No junto a Drill Rokkits." },
       { "id": "wrecka-krew-fire-7", "name": "Solo un Rasguño", "kind": "firefight", "cpCost": 1, "description": "Cuando un propio (no Garrapato Bomba) recibe daño normal de un dado, ignóralo." },
-      { "id": "wrecka-krew-fire-8", "name": "Trabajo de Demolición", "kind": "firefight", "cpCost": 1, "description": "Tras Disparar o Combatir coloca un marcador junto al objetivo; los propios (no Garrapato Bomba) que ataquen a operativos a 3\" de él gastan un punto Wrecka gratis. Se retira en la siguiente Preparación." }
+      { "id": "wrecka-krew-fire-8", "name": "Trabajo de Demolición", "kind": "firefight", "cpCost": 1, "description": "Tras Disparar o Combatir coloca un marcador junto al objetivo; los propios (no Garrapato Bomba) que ataquen a operativos a 3\" de él pueden gastar un punto Wrecka gratis (aunque no tengan ninguno). Se retira en la siguiente Preparación." }
     ],
     "operatives": [
       {
@@ -22051,13 +22051,13 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     ],
     "ploys": [
       { "id": "xv26-stealth-battlesuits-strat-1", "name": "Cazadores pacientes", "kind": "strategy", "cpCost": 1, "description": "Los ataques contra enemigos agotados ganan Equilibrado; los ataques a distancia además Saturación." },
-      { "id": "xv26-stealth-battlesuits-strat-2", "name": "Preparar emboscada", "kind": "strategy", "cpCost": 1, "description": "Coloca un marcador de Emboscada en tu territorio a más de 2\" de enemigos; los ataques a distancia contra enemigos a 2\" de él ganan Buscar. Se retira al final de esa acción o en el siguiente paso de preparación." },
-      { "id": "xv26-stealth-battlesuits-strat-3", "name": "Lazos de unidad", "kind": "strategy", "cpCost": 1, "description": "Si un battlesuit no dron se activa a 6\" de otro, ignora cambios a su LPA y además el penalizador de Mov o el de Impacto por herido esa activación." },
+      { "id": "xv26-stealth-battlesuits-strat-2", "name": "Preparar emboscada", "kind": "strategy", "cpCost": 1, "description": "Coloca un marcador de Emboscada totalmente en tu territorio a más de 2\" de enemigos; los ataques a distancia contra enemigos a 2\" de él ganan Buscar. Se retira al final de esa acción o en el siguiente paso de preparación." },
+      { "id": "xv26-stealth-battlesuits-strat-3", "name": "Lazos de unidad", "kind": "strategy", "cpCost": 1, "description": "Si un battlesuit no dron se activa visible y a 6\" o menos de otro (no dron), ignora cambios a su LPA y además el penalizador de Mov o el de Impacto por herido esa activación." },
       { "id": "xv26-stealth-battlesuits-strat-4", "name": "Contramedidas holográficas", "kind": "strategy", "cpCost": 1, "description": "Si disparan a un battlesuit desde más de 6\", el atacante descarta un éxito normal (o un crítico si no tiene normales); no se acumula con oscurecido." },
-      { "id": "xv26-stealth-battlesuits-fire-5", "name": "Retrorreactores vectoriales", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo acaba una Carga en el control de un battlesuit, interrumpe: Retroceder gratis de hasta 3\" (el rival no puede impedirlo); luego el enemigo hace Reposicionar gratis con el movimiento que le sobre." },
-      { "id": "xv26-stealth-battlesuits-fire-6", "name": "Activar retrorreactor", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraactuar, ignora la distancia vertical de una escalada y un descenso (no evita la pulgada extra del alambre de espino)." },
+      { "id": "xv26-stealth-battlesuits-fire-5", "name": "Retrorreactores vectoriales", "kind": "firefight", "cpCost": 1, "description": "Cuando un enemigo acaba una Carga en el control de un battlesuit (no dron), interrumpe: Retroceder gratis de hasta 3\" (el rival no puede impedirlo); luego el enemigo hace Reposicionar gratis con el movimiento que le sobre." },
+      { "id": "xv26-stealth-battlesuits-fire-6", "name": "Activar retrorreactor", "kind": "firefight", "cpCost": 1, "description": "Al activar o contraactuar un battlesuit (no dron), ignora la distancia vertical de una escalada y un descenso (no evita la pulgada extra del alambre de espino)." },
       { "id": "xv26-stealth-battlesuits-fire-7", "name": "Velo fantasma", "kind": "firefight", "cpCost": 1, "description": "Al final de una activación cambia una orden de En guardia a Oculto; cada operativo una vez por batalla." },
-      { "id": "xv26-stealth-battlesuits-fire-8", "name": "Protocolos salvadores", "kind": "firefight", "cpCost": 1, "description": "Si eligen a un battlesuit como objetivo de Disparar, pasa a serlo un dron amigo visible a 3\" o menos; no sirve contra Área ni Ráfaga." }
+      { "id": "xv26-stealth-battlesuits-fire-8", "name": "Protocolos salvadores", "kind": "firefight", "cpCost": 1, "description": "Si eligen a un battlesuit (no dron) como objetivo de Disparar, pasa a serlo un dron amigo visible a 3\" o menos, que solo tiene cobertura/oscurecimiento si el original lo tenía; no sirve contra Área ni Ráfaga." }
     ],
     "operatives": [
       {

@@ -63,6 +63,12 @@ describe("precio de los ardides", () => {
       for (const choice of Object.keys(costs)) assert.ok(PLOY_OPTIONS[id]?.some((option) => option.id === choice), choice);
   });
 
+  test("el Sigilo del Caos deja Recompensa ganada a 0 PM", () => {
+    const reward = ploy("blooded", "blooded-fire-8");
+    assert.equal(ployPrice(reward, payer("blooded", [], gear("bl-chaos-sigil"))).cost, 0);
+    assert.equal(ployPrice(reward, payer("blooded", [])).cost, 1);
+  });
+
   test("Denunciar suma 1 PM por cada uso anterior en la batalla", () => {
     const denounce = ploy("inquisitorial-agents", "inquisitorial-agents-strat-1");
     const cost = (uses: EffectUse[]) => ployPrice(denounce, payer("inquisitorial-agents", [], { uses })).cost;

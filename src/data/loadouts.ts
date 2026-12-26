@@ -1060,4 +1060,687 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "elucidian-starstriders": {
+    equipment: [
+      {
+        id: "es-armoured-undersuit",
+        name: "Mono blindado",
+        englishName: "Armoured Undersuit",
+        text: "Cuando disparan a un agente tuyo con Salvación 5+ (salvo el Cánido), puedes retener un resultado de 4 en defensa como éxito normal.",
+      },
+      {
+        id: "es-hot-shot-capacitor-packs",
+        name: "Condensadores de alta potencia",
+        englishName: "Hot Shot Capacitor Packs",
+        text: "Hasta dos veces por punto de inflexión, al Disparar con pistola láser, rifle láser o pistola láser reliquia: hasta el final del punto de inflexión suma 1 a ambos daños de esa arma, que tiene Sobrecalentamiento y Críticos de penetración 1.",
+      },
+      {
+        id: "es-improved-coordinates-uplink",
+        name: "Enlace de coordenadas mejorado",
+        englishName: "Improved Coordinates Uplink",
+        text: "Al usar un apoyo de la nave, si el blanco está a 6\" o menos de un agente NAVIS tuyo, el blanco no puede estar oscurecido y el arma tiene Saturación.",
+      },
+      {
+        id: "es-rapid-gunnery",
+        name: "Artillería rápida",
+        englishName: "Rapid Gunnery",
+        text: "Una vez por batalla, al elegir un apoyo de la nave, puedes elegir uno que ya se haya usado.",
+      },
+    ],
+  },
+  "gellerpox-infected": {
+    choices: [
+      {
+        id: "techno-curse",
+        title: "Tecnomaldición",
+        hint: "Elige una al terminar de elegir agentes.",
+        options: [
+          {
+            id: "gp-barrelwarp",
+            name: "Deformacañones",
+            englishName: "Barrelwarp",
+            text: "Enemigos a 2\" o menos de un agente tuyo (salvo Alimañas), o a 3\" de un Glitchling: 1 Ataque menos en sus armas a distancia.",
+          },
+          {
+            id: "gp-screaming-rustspikes",
+            name: "Púas chirriantes",
+            englishName: "Screaming Rustspikes",
+            text: "Enemigos en la zona de control de un agente tuyo (salvo Alimañas): si combaten o replican contra ti y descartan algún fallo, sufren 1 de daño.",
+          },
+          {
+            id: "gp-viral-vox-static",
+            name: "Estática vox viral",
+            englishName: "Viral Vox-static",
+            text: "Enemigos a 3\" o menos de un agente tuyo (salvo Alimañas), o a 4\" de un Glitchling: no se les puede sumar LPA.",
+          },
+        ],
+      },
+    ],
+    equipment: [
+      {
+        id: "gp-mutoid-vermin",
+        name: "Alimañas mutoides",
+        englishName: "Mutoid Vermin",
+        text: "Al revelarlo, sumas cuatro agentes de Alimañas mutoides a tu comando para la batalla.",
+      },
+      {
+        id: "gp-polluted-stockpile",
+        name: "Arsenal contaminado",
+        englishName: "Polluted Stockpile",
+        text: "Al revelarlo tira 2D6: con 7+ retiras tú una opción de equipo del rival; si no, la retira él de las suyas. No puede volver a elegirla en la secuencia de partida. No puedes elegir esta opción después de elegir agentes.",
+      },
+      {
+        id: "gp-mutated-symptoms",
+        name: "Síntomas mutados",
+        englishName: "Mutated Symptoms",
+        text: "Una vez por batalla, al activar un agente tuyo, gana una Tecnomaldición adicional, distinta de la elegida, hasta el final del punto de inflexión. Las reglas que mencionan a un enemigo afectado por tu Tecnomaldición también cuentan la adicional.",
+      },
+      {
+        id: "gp-plague-bellows",
+        name: "Fuelles de plaga",
+        englishName: "Plague Bellows",
+        text: "Cuando disparan a un Hulk Pesadilla tuyo desde más de 6\", puedes retener un resultado de 3 en defensa como éxito normal.",
+      },
+    ],
+  },
+  "blooded": {
+    equipment: [
+      {
+        id: "bl-chaos-sigil",
+        name: "Sigilo del Caos",
+        englishName: "Chaos Sigil",
+        text: "El ardid de tiroteo Recompensa ganada te cuesta 0 PM.",
+      },
+      {
+        id: "bl-sinister-trophies",
+        name: "Trofeos siniestros",
+        englishName: "Sinister Trophies",
+        text: "Cuando un enemigo a 2\" o menos dispara, combate o replica contra un agente tuyo con ficha Sangrienta, el rival no puede repetir sus resultados de 1.",
+      },
+      {
+        id: "bl-symbols-of-bloody-worship",
+        name: "Símbolos de culto sangriento",
+        englishName: "Symbols of Bloody Worship",
+        text: "Cuando un agente tuyo termina una acción en la que infligió daño a algún enemigo y no quedó incapacitado, recupera 1 herida.",
+      },
+      {
+        id: "bl-wicked-blades",
+        name: "Hojas perversas",
+        englishName: "Wicked Blades",
+        text: "Suma 1 a ambos daños de las bayonetas, bayoneta y escudo y hoja improvisada de tus agentes durante la batalla.",
+      },
+    ],
+  },
+  "exaction-squad": {
+    equipment: [
+      {
+        id: "ex-reinforced-mirror-visor",
+        name: "Visor espejo reforzado",
+        englishName: "Reinforced Mirror-Visor",
+        text: "Puedes ignorar los cambios al LPA de tus agentes y no les afecta el Choque de las armas enemigas.",
+      },
+      {
+        id: "ex-manacles",
+        name: "Grilletes",
+        englishName: "Manacles",
+        text: "Cuando un enemigo fuese a Retroceder estando en la zona de control de un agente tuyo sin otros enemigos en ella, tira 2D6 (1D6 si el enemigo tiene más Heridas que tu agente): con algún 4+, no puede hacer esa acción en esa activación o contraacción (sin gastar PA) y no puedes volver a usarlo en este punto de inflexión.",
+      },
+      {
+        id: "ex-strobing-phosphor-lumen",
+        name: "Lumen estroboscópico",
+        englishName: "Strobing Phosphor-Lumen",
+        text: "Cuando un enemigo a 2\" o menos dispara, combate o replica contra un agente tuyo, el rival no puede repetir sus resultados de 1.",
+      },
+      {
+        id: "ex-special-issue-shells",
+        name: "Cartuchos especiales",
+        englishName: "Special Issue Shells",
+        text: "Hasta dos veces por punto de inflexión, al Disparar con escopeta de combate, escopeta de ejecutor, pistola escopeta con mira o pistola escopeta, el arma tiene hasta el final de la acción una de: Saturación; Penetración 1 (solo contra Salvación 3+ o mejor); o Ráfaga 1\" (como mucho un blanco secundario).",
+      },
+    ],
+  },
+  "death-korps": {
+    equipment: [
+      {
+        id: "dk-chronometer",
+        name: "Cronómetro",
+        englishName: "Chronometer",
+        text: "Una vez por batalla, gambito de estrategia en el primer o segundo punto de inflexión: cada agente tuyo totalmente en tu territorio puede Correr gratis, en el orden que quieras, acabando más cerca de la zona de despliegue o del borde rival. No se puede usar en el mismo punto de inflexión que el ardid Reagrupamiento.",
+      },
+      {
+        id: "dk-comm-beads",
+        name: "Microcomunicadores",
+        englishName: "Comm-Beads",
+        text: "Cuando un Maestro de Guardia o Confidente tuyo emite una orden de la Guardia, en vez de darla a los agentes a 6\" o menos, puedes elegir un agente tuyo que la reciba.",
+      },
+      {
+        id: "dk-hand-axes",
+        name: "Hachas de mano",
+        englishName: "Hand Axes",
+        text: "Tus agentes tienen el hacha de mano, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4.",
+      },
+      {
+        id: "dk-gas-bombardment",
+        name: "Bombardeo de gas",
+        englishName: "Gas Bombardment",
+        text: "Una vez por batalla, gambito de estrategia: coloca tu marcador de Gas (no bajo terreno Vantage). Mientras un agente esté a 3\" o menos, resta 1 a su LPA. Se retira en el paso de Preparación de la siguiente fase de Estrategia.",
+      },
+    ],
+  },
+  "hunter-clade": {
+    choices: [
+      {
+        id: "primary-mode",
+        title: "Modo primario",
+        hint: "El Imperativo al que una vez por batalla puedes quitar la penalización.",
+        options: [
+          {
+            id: "hc-protector",
+            name: "Protector",
+            englishName: "Protector Imperative",
+            text: "A distancia Incesante; cuerpo a cuerpo, 1 peor de Impacto.",
+          },
+          {
+            id: "hc-conqueror",
+            name: "Conquistador",
+            englishName: "Conqueror Imperative",
+            text: "Cuerpo a cuerpo Incesante; a distancia, 1 peor de Impacto.",
+          },
+          {
+            id: "hc-bulwark",
+            name: "Baluarte",
+            englishName: "Bulwark Imperative",
+            text: "Daño Normal de 3 o más, 1 menor; 1\" menos de Movimiento.",
+          },
+          {
+            id: "hc-aggressor",
+            name: "Agresor",
+            englishName: "Aggressor Imperative",
+            text: "1\" más de Movimiento; 1 peor de Salvación.",
+          },
+        ],
+      },
+    ],
+    equipment: [
+      {
+        id: "hc-rad-bombardment",
+        name: "Bombardeo radiactivo",
+        englishName: "Rad Bombardment",
+        text: "Una vez por batalla, gambito de estrategia a partir del segundo punto de inflexión: elige un marcador de objetivo o la zona de despliegue rival. Por cada enemigo en la zona de control del objetivo o dentro de la zona, tira 1D6 (resta 1 si alguna parte de su peana está bajo terreno Vantage): con 4+, resta 1 a su LPA hasta el final de su próxima activación; con 6, además sufre 1D3 de daño.",
+      },
+      {
+        id: "hc-redundancy-systems",
+        name: "Sistemas redundantes",
+        englishName: "Redundancy Systems",
+        text: "Una vez por punto de inflexión, al activar un agente tuyo fuera de la zona de control enemiga, recupera hasta D3+2 heridas.",
+      },
+      {
+        id: "hc-refractor-field",
+        name: "Campo refractor",
+        englishName: "Refractor Field",
+        text: "Una vez por punto de inflexión, cuando disparan a un agente tuyo, al empezar a tirar la defensa: la Penetración del arma empeora 1 hasta el final de la secuencia (Penetración 1 se ignora).",
+      },
+      {
+        id: "hc-extremis-mind-link",
+        name: "Vínculo mental extremis",
+        englishName: "Extremis Mind-Link",
+        text: "Una vez por batalla, usas Edicto de control por 0 PM y activas a los dos agentes a la vez, completando sus acciones en cualquier orden.",
+      },
+    ],
+  },
+  "kommandos": {
+    equipment: [
+      {
+        id: "km-choppas",
+        name: "Choppas",
+        englishName: "Choppas",
+        text: "Tus agentes (salvo Bomb Squig y Grot) tienen la choppa, arma cuerpo a cuerpo: 3 ataques, Impacto 3+, daño 4/5. Quien ya tenga una mejor usa la suya.",
+      },
+      {
+        id: "km-dynamite",
+        name: "Dinamita",
+        englishName: "Dynamite",
+        text: "Una vez por batalla, un agente tuyo (salvo Bomb Squig y Grot) usa: 5 ataques, Impacto 4+, daño 4/5, Alcance 4\", Área 1\", Pesada (solo Reposicionar), Saturación.",
+      },
+      {
+        id: "km-harpoon",
+        name: "Arpón",
+        englishName: "Harpoon",
+        text: "Una vez por punto de inflexión, un agente tuyo (salvo Bomb Squig y Grot) usa: 4 ataques, Impacto 4+, daño 4/5, Alcance 8\", Letal 5+, Aturdidor.",
+      },
+      {
+        id: "km-collapsible-stocks",
+        name: "Culatas plegables",
+        englishName: "Collapsible Stocks",
+        text: "Quita la regla Alcance a las pistolas shokka y sluggas de tus agentes.",
+      },
+    ],
+  },
+  "legionaries": {
+    equipment: [
+      {
+        id: "lg-warded-armour",
+        name: "Armadura protegida",
+        englishName: "Warded Armour",
+        text: "Gambito de estrategia: elige un agente tuyo; su Salvación es 2+ hasta el paso de Preparación de la siguiente fase de Estrategia.",
+      },
+      {
+        id: "lg-tainted-rounds",
+        name: "Munición mancillada",
+        englishName: "Tainted Rounds",
+        text: "Una vez por punto de inflexión, al Disparar con pistola bólter o bólter, el arma tiene Desgarradora hasta el final de la acción.",
+      },
+      {
+        id: "lg-chaos-talismans",
+        name: "Talismanes del Caos",
+        englishName: "Chaos Talismans",
+        text: "Gambito de estrategia: elige una marca. Una vez en cada activación, cuando un agente tuyo con esa marca dispara, combate o replica y saca dos o más fallos, puede sufrir 1D3 de daño para descartar uno y retener otro como éxito normal. Si al disparar ese daño lo incapacita, la acción sigue con sus éxitos.",
+      },
+      {
+        id: "lg-malefic-blades",
+        name: "Hojas maléficas",
+        englishName: "Malefic Blades",
+        text: "Tus agentes tienen la hoja maléfica, arma cuerpo a cuerpo: 5 ataques, Impacto 3+, daño 3/4.",
+      },
+    ],
+  },
+  "novitiates": {
+    equipment: [
+      {
+        id: "nv-icon-of-faith",
+        name: "Icono de fe",
+        englishName: "Icon of Faith",
+        text: "Una vez por punto de inflexión, puedes usar hasta dos Actos de fe distintos en una misma secuencia.",
+      },
+      {
+        id: "nv-sanctified-rounds",
+        name: "Munición santificada",
+        englishName: "Sanctified Rounds",
+        text: "Al disparar con rifle automático, pistola automática, pistola bólter reliquia o bólter reliquia, si gastas un punto de Fe el arma tiene Críticos de penetración 1 hasta el final de la secuencia.",
+      },
+      {
+        id: "nv-auto-chastisers",
+        name: "Autocastigadores",
+        englishName: "Auto-Chastisers",
+        text: "Una vez por punto de inflexión, al tirar los dados de ataque de un agente tuyo, puedes infligirle 1 a 3 de daño (sin incapacitarlo) y usar gratis un Acto de fe que cueste como mucho ese daño.",
+      },
+      {
+        id: "nv-holy-embrocations",
+        name: "Ungüentos sagrados",
+        englishName: "Holy Embrocations",
+        text: "Puedes ignorar los cambios al Movimiento de tus agentes por estar heridos.",
+      },
+    ],
+  },
+  "pathfinders": {
+    equipment: [
+      {
+        id: "pf-target-analysis-optic",
+        name: "Óptica de análisis de blancos",
+        englishName: "Target Analysis Optic",
+        text: "Una vez por punto de inflexión, al Disparar (salvo Drones): si el blanco tiene alguna ficha de Marcador láser, cuenta con una más hasta el final de la acción (solo el blanco principal).",
+      },
+      {
+        id: "pf-high-intensity-markerlight",
+        name: "Marcador láser de alta intensidad",
+        englishName: "High-Intensity Markerlight",
+        text: "Hasta dos veces por punto de inflexión, al hacer la acción Marcador láser (salvo el MV7), el enemigo gana dos fichas en vez de una.",
+      },
+      {
+        id: "pf-photon-grenade",
+        name: "Granada de fotones",
+        englishName: "Photon Grenade",
+        text: "Una vez por punto de inflexión, un agente con la acción Marcador láser (salvo Drones) puede, por 1 PA y fuera de zona de control enemiga, elegir un enemigo visible y tirar 1D6: con 3+, resta 2\" a su Movimiento hasta el final de su próxima activación.",
+      },
+      {
+        id: "pf-orbital-survey-uplink",
+        name: "Enlace de reconocimiento orbital",
+        englishName: "Orbital Survey Uplink",
+        text: "Una vez por punto de inflexión, al hacer la acción Marcador láser puedes dar la ficha a cualquier enemigo de la zona, aunque no sea visible. No se suma al marcador de alta intensidad ni a la regla Analizar.",
+      },
+    ],
+  },
+  "phobos-strike-team": {
+    equipment: [
+      {
+        id: "ps-purity-seals",
+        name: "Sellos de pureza",
+        englishName: "Purity Seals",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispara, combate o replica y sacas dos o más fallos: descarta uno para retener otro como éxito normal.",
+      },
+      {
+        id: "ps-additional-utility-grenades",
+        name: "Granadas utilitarias adicionales",
+        englishName: "Additional Utility Grenades",
+        text: "Eliges cuatro granadas utilitarias (humo o aturdidoras). No puedes elegir además las del equipo universal.",
+      },
+      {
+        id: "ps-combat-blades",
+        name: "Cuchillas de combate",
+        englishName: "Combat Blades",
+        text: "Tus agentes tienen la cuchilla de combate, arma cuerpo a cuerpo: 5 ataques, Impacto 3+, daño 3/4.",
+      },
+      {
+        id: "ps-special-issue-ammunition",
+        name: "Munición especial",
+        englishName: "Special Issue Ammunition",
+        text: "Una vez por punto de inflexión, al Disparar con carabina bólter, carabina de tirador u occulus: el arma tiene Penetración 1 hasta el final del punto de inflexión.",
+      },
+    ],
+  },
+  "void-dancer-troupe": {
+    equipment: [
+      {
+        id: "vd-wraithbone-talisman",
+        name: "Talismán de hueso espectral",
+        englishName: "Wraithbone Talisman",
+        text: "Una vez por punto de inflexión, cuando un agente tuyo dispara, combate o replica y sacas dos o más fallos: descarta uno para retener otro como éxito normal.",
+      },
+      {
+        id: "vd-shrieker-toxin-rounds",
+        name: "Munición tóxica chillona",
+        englishName: "Shrieker Toxin Rounds",
+        text: "Una vez por punto de inflexión, al Disparar con pistola shuriken o cañón chillón (concentrado): el arma tiene Devastadora 1 hasta el final de la acción.",
+      },
+      {
+        id: "vd-death-mask",
+        name: "Máscara mortuoria",
+        englishName: "Death Mask",
+        text: "Lleva una cuenta de Tragedia: suma 1 cuando cae un agente tuyo con galardón. Al llegar a 3 ganas 1 PM y se deja de contar.",
+      },
+      {
+        id: "vd-understudys-mask",
+        name: "Máscara del suplente",
+        englishName: "Understudy's Mask",
+        text: "Una vez por batalla, al activar un agente tuyo, si el del Papel protagonista ha caído, ese agente pasa a tener el Papel para la batalla.",
+      },
+    ],
+  },
+  "warpcoven": {
+    choices: [
+      {
+        id: "boon-destiny",
+        title: "Don de Tzeentch: Hechicero del Destino",
+        hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        options: [
+          {
+            id: "wc-destiny-sight",
+            name: "Visión incorpórea",
+            englishName: "Incorporeal Sight",
+            text: "Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos.",
+          },
+          {
+            id: "wc-destiny-time",
+            name: "Caminar en el tiempo",
+            englishName: "Time-Walk",
+            text: "Suma 1\" a su Movimiento.",
+          },
+          {
+            id: "wc-destiny-echoes",
+            name: "Ecos de la disformidad",
+            englishName: "Echoes from the Warp",
+            text: "Al contraactuar puede cambiar antes su orden.",
+          },
+          {
+            id: "wc-destiny-swell",
+            name: "Oleada disforme",
+            englishName: "Warp Swell",
+            text: "Suma 1 al daño Normal de sus armas cuerpo a cuerpo.",
+          },
+          {
+            id: "wc-destiny-appendage",
+            name: "Apéndice mutante",
+            englishName: "Mutant Appendage",
+            text: "Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos.",
+          },
+          {
+            id: "wc-destiny-flight",
+            name: "Vuelo inmaterial",
+            englishName: "Immaterial Flight",
+            text: "Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga.",
+          },
+          {
+            id: "wc-destiny-fate",
+            name: "Giro del destino",
+            englishName: "Twist of Fate",
+            text: "Sus armas psíquicas a distancia tienen Críticos de penetración 1.",
+          },
+          {
+            id: "wc-destiny-astral",
+            name: "Bombardeo astral",
+            englishName: "Astral Bombardment",
+            text: "Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1.",
+          },
+          {
+            id: "wc-destiny-master",
+            name: "Maestro del inmaterium",
+            englishName: "Master of the Immaterium",
+            text: "Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto).",
+          },
+          {
+            id: "wc-destiny-none",
+            name: "No lo llevo",
+            englishName: "Not selected",
+            text: "Este hechicero no está en el comando.",
+          },
+        ],
+      },
+      {
+        id: "boon-tempyrion",
+        title: "Don de Tzeentch: Hechicero de Tempyrion",
+        hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        options: [
+          {
+            id: "wc-tempyrion-sight",
+            name: "Visión incorpórea",
+            englishName: "Incorporeal Sight",
+            text: "Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos.",
+          },
+          {
+            id: "wc-tempyrion-time",
+            name: "Caminar en el tiempo",
+            englishName: "Time-Walk",
+            text: "Suma 1\" a su Movimiento.",
+          },
+          {
+            id: "wc-tempyrion-echoes",
+            name: "Ecos de la disformidad",
+            englishName: "Echoes from the Warp",
+            text: "Al contraactuar puede cambiar antes su orden.",
+          },
+          {
+            id: "wc-tempyrion-swell",
+            name: "Oleada disforme",
+            englishName: "Warp Swell",
+            text: "Suma 1 al daño Normal de sus armas cuerpo a cuerpo.",
+          },
+          {
+            id: "wc-tempyrion-appendage",
+            name: "Apéndice mutante",
+            englishName: "Mutant Appendage",
+            text: "Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos.",
+          },
+          {
+            id: "wc-tempyrion-flight",
+            name: "Vuelo inmaterial",
+            englishName: "Immaterial Flight",
+            text: "Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga.",
+          },
+          {
+            id: "wc-tempyrion-fate",
+            name: "Giro del destino",
+            englishName: "Twist of Fate",
+            text: "Sus armas psíquicas a distancia tienen Críticos de penetración 1.",
+          },
+          {
+            id: "wc-tempyrion-astral",
+            name: "Bombardeo astral",
+            englishName: "Astral Bombardment",
+            text: "Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1.",
+          },
+          {
+            id: "wc-tempyrion-master",
+            name: "Maestro del inmaterium",
+            englishName: "Master of the Immaterium",
+            text: "Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto).",
+          },
+          {
+            id: "wc-tempyrion-none",
+            name: "No lo llevo",
+            englishName: "Not selected",
+            text: "Este hechicero no está en el comando.",
+          },
+        ],
+      },
+      {
+        id: "boon-warpfire",
+        title: "Don de Tzeentch: Hechicero de Fuego Disforme",
+        hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        options: [
+          {
+            id: "wc-warpfire-sight",
+            name: "Visión incorpórea",
+            englishName: "Incorporeal Sight",
+            text: "Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos.",
+          },
+          {
+            id: "wc-warpfire-time",
+            name: "Caminar en el tiempo",
+            englishName: "Time-Walk",
+            text: "Suma 1\" a su Movimiento.",
+          },
+          {
+            id: "wc-warpfire-echoes",
+            name: "Ecos de la disformidad",
+            englishName: "Echoes from the Warp",
+            text: "Al contraactuar puede cambiar antes su orden.",
+          },
+          {
+            id: "wc-warpfire-swell",
+            name: "Oleada disforme",
+            englishName: "Warp Swell",
+            text: "Suma 1 al daño Normal de sus armas cuerpo a cuerpo.",
+          },
+          {
+            id: "wc-warpfire-appendage",
+            name: "Apéndice mutante",
+            englishName: "Mutant Appendage",
+            text: "Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos.",
+          },
+          {
+            id: "wc-warpfire-flight",
+            name: "Vuelo inmaterial",
+            englishName: "Immaterial Flight",
+            text: "Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga.",
+          },
+          {
+            id: "wc-warpfire-fate",
+            name: "Giro del destino",
+            englishName: "Twist of Fate",
+            text: "Sus armas psíquicas a distancia tienen Críticos de penetración 1.",
+          },
+          {
+            id: "wc-warpfire-astral",
+            name: "Bombardeo astral",
+            englishName: "Astral Bombardment",
+            text: "Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1.",
+          },
+          {
+            id: "wc-warpfire-master",
+            name: "Maestro del inmaterium",
+            englishName: "Master of the Immaterium",
+            text: "Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto).",
+          },
+          {
+            id: "wc-warpfire-none",
+            name: "No lo llevo",
+            englishName: "Not selected",
+            text: "Este hechicero no está en el comando.",
+          },
+        ],
+      },
+    ],
+    equipment: [
+      {
+        id: "wc-ensorcelled-rounds",
+        name: "Munición hechizada",
+        englishName: "Ensorcelled Rounds",
+        text: "Bólteres infernales, pistolas bólter infernales y pistolas automáticas de tus agentes tienen Devastadora 1.",
+      },
+      {
+        id: "wc-daemonmaw-weapons",
+        name: "Armas fauces demoníacas",
+        englishName: "Daemonmaw Weapons",
+        text: "Suma 1 ataque a las armas cuerpo a cuerpo de tus Marines Rúbrica; al replicar tienen Preciso 1.",
+      },
+      {
+        id: "wc-arcane-robes",
+        name: "Túnicas arcanas",
+        englishName: "Arcane Robes",
+        text: "Una vez por punto de inflexión, cuando un dado fuese a infligir daño Crítico a un Hechicero tuyo, inflige daño Normal.",
+      },
+      {
+        id: "wc-sorcerous-scrolls",
+        name: "Pergaminos hechiceros",
+        englishName: "Sorcerous Scrolls",
+        text: "Una vez por batalla, al activar o contraactuar un Hechicero tuyo, elige otro Don para él hasta el final (pierde el anterior; no puede tenerlo otro). Si eliges Ecos al contraactuar, puedes usarlo en el momento.",
+      },
+    ],
+  },
+  "wyrmblade": {
+    equipment: [
+      {
+        id: "wy-blasting-charges",
+        name: "Cargas de demolición",
+        englishName: "Blasting Charges",
+        text: "Una vez por punto de inflexión, un Neófito tuyo usa: 4 ataques, Impacto 4+, daño 3/5, Alcance 4\", Área 1\", Saturación.",
+      },
+      {
+        id: "wy-cult-knives",
+        name: "Cuchillos del culto",
+        englishName: "Cult Knives",
+        text: "Tus Neófitos tienen el cuchillo del culto, arma cuerpo a cuerpo: 3 ataques, Impacto 4+, daño 3/4.",
+      },
+      {
+        id: "wy-explosive-traps",
+        name: "Trampas explosivas",
+        englishName: "Explosive Traps",
+        text: "Eliges dos minas del equipo universal (no puedes elegirlas además aparte) y tus agentes las ignoran.",
+      },
+      {
+        id: "wy-spotlights",
+        name: "Focos",
+        englishName: "Spotlights",
+        text: "Cuando un agente tuyo dispara, el blanco no puede estar oscurecido si es visible y está a 6\" o menos de un Neófito tuyo fuera de la zona de control enemiga.",
+      },
+    ],
+  },
+  "farstalker-kinband": {
+    equipment: [
+      {
+        id: "fk-piercing-shot",
+        name: "Disparo perforante",
+        englishName: "Piercing Shot",
+        text: "Una vez por punto de inflexión, al Disparar con rifle kroot, escopeta kroot o pistolas kroot dobles (concentrado): Penetración 1 hasta el final de la acción. No junto con Disparo tóxico.",
+      },
+      {
+        id: "fk-toxin-shot",
+        name: "Disparo tóxico",
+        englishName: "Toxin Shot",
+        text: "Una vez por punto de inflexión, al Disparar con rifle kroot, escopeta kroot o pistolas kroot dobles (concentrado): Letal 5+ y Aturdidor hasta el final de la acción. No junto con Disparo perforante.",
+      },
+      {
+        id: "fk-meat",
+        name: "Carne",
+        englishName: "Meat",
+        text: "Una vez por punto de inflexión, al activar un agente tuyo (salvo Sabueso) fuera de control enemigo, recupera hasta D3+1 heridas.",
+      },
+      {
+        id: "fk-trophy",
+        name: "Trofeo",
+        englishName: "Trophy",
+        text: "Una vez por batalla, en la activación de un agente tuyo (salvo Sabueso) fuera de control enemigo, suma 1 a su LPA hasta que termine.",
+      },
+    ],
+  },
 };

@@ -48,6 +48,13 @@ export const GRENADE_SPLITS: Readonly<Record<string, readonly GrenadeSplit[]>> =
     { id: "frag-krak", name: "1 frag y 1 krak", grenades: { frag: 1, krak: 1 } },
     { id: "krak-2", name: "2 krak", grenades: { krak: 2 } },
   ],
+  "ps-additional-utility-grenades": [
+    { id: "smoke-4", name: "4 de humo", grenades: { smoke: 4 } },
+    { id: "smoke-3-stun-1", name: "3 de humo y 1 aturdidora", grenades: { smoke: 3, stun: 1 } },
+    { id: "smoke-2-stun-2", name: "2 de humo y 2 aturdidoras", grenades: { smoke: 2, stun: 2 } },
+    { id: "smoke-1-stun-3", name: "1 de humo y 3 aturdidoras", grenades: { smoke: 1, stun: 3 } },
+    { id: "stun-4", name: "4 aturdidoras", grenades: { stun: 4 } },
+  ],
   "ue-utility-grenades": [
     { id: "smoke-2", name: "2 de humo", grenades: { smoke: 2 } },
     { id: "smoke-stun", name: "1 de humo y 1 aturdidora", grenades: { smoke: 1, stun: 1 } },

@@ -65,6 +65,22 @@ export const PLOY_WAIVERS: readonly PloyWaiver[] = [
   },
   { ...HEROIC_LEADER, ploys: ["angels-of-death-fire-5"], ask: "Si el Capitán está fuera del control enemigo" },
   {
+    id: "bl-chaos-sigil",
+    factionId: "blooded",
+    name: "Sigilo del Caos",
+    ploys: ["blooded-fire-8"],
+    gear: "bl-chaos-sigil",
+  },
+  {
+    id: "hc-extremis-mind-link",
+    factionId: "hunter-clade",
+    name: "Vínculo mental extremis",
+    ploys: ["hunter-clade-fire-3"],
+    gear: "hc-extremis-mind-link",
+    ask: "Si activas a los dos a la vez",
+    limit: { per: "battle" },
+  },
+  {
     id: "aod-chapter-reliquaries",
     factionId: "angels-of-death",
     name: "Relicarios del Capítulo",

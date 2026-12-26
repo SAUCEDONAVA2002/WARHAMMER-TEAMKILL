@@ -1583,42 +1583,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Buscar y Destruir / Infiltración",
     "factionRules": [
       {
-        "name": "Sed de Sangre",
-        "description": "Ganas fichas de Sed de Sangre al causar bajas o dañar enemigos; gástalas para otorgar éxito automático o mejora crítica."
-      },
-      {
-        "name": "Bajo la mirada oscura",
-        "description": "Los agentes Sangrientos con ficha de Sed de Sangre ganan Letal 5+ en combate cercano."
+        "name": "Los Sangrientos",
+        "description": "Ganas una ficha Sangrienta: en el paso de Preparación de cada fase de Estrategia; la primera vez en cada punto de inflexión que un enemigo queda incapacitado; y la primera vez en cada punto de inflexión que un agente tuyo queda incapacitado a 6\" o menos de un enemigo. Como gambito de estrategia repartes tus fichas libres entre tus agentes Sangrientos (máximo una por agente). Después, si cuatro o más agentes tuyos en la zona de aniquilación tienen ficha, puedes poner a uno bajo la Mirada de los Dioses hasta el final del punto de inflexión. Las armas de un agente con ficha tienen Preciso 1; si además está bajo la Mirada de los Dioses, puedes retener como crítico uno de los éxitos normales que da Preciso 1."
       }
     ],
     "ploys": [
       {
         "id": "blooded-strat-1",
-        "name": "Ofrenda impía",
+        "name": "Muerte gloriosa",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Sacrifica un soldado herido para ganar inmediatamente 2 fichas de Sed de Sangre y +1 PM."
+        "description": "Elige un enemigo visible para un agente tuyo. Hasta el final del punto de inflexión, las armas de tus agentes al disparar, combatir o replicar contra él tienen Incesante, o Implacable si el agente tiene ficha Sangrienta."
       },
       {
         "id": "blooded-strat-2",
-        "name": "Crueldad desatada",
+        "name": "Aspirante temerario",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus agentes Sangrientos ganan Equilibrado al disparar o combatir contra enemigos ya heridos."
+        "description": "Un agente tuyo sin ficha Sangrienta que está totalmente en territorio rival tiene Preciso 1 al disparar o combatir. Un agente tuyo con ficha totalmente en territorio rival tiene Castigador en sus armas."
+      },
+      {
+        "id": "blooded-strat-5",
+        "name": "Tesón malévolo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que tiene ficha Sangrienta o está totalmente en territorio rival, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "blooded-strat-6",
+        "name": "Muerte amarga",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo queda incapacitado, antes de retirarlo tira 1D3: con 3 (2+ si tiene ficha Sangrienta), inflige ese daño a un enemigo visible a 2\" o menos."
       },
       {
         "id": "blooded-fire-3",
-        "name": "¡Mátalos a todos!",
+        "name": "Desprecio despiadado",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Cuando un aliado queda incapacitado en combate cercano, un Sangriento cercano realiza una carga gratuita."
+        "description": "Al Disparar y elegir blanco: tener otros agentes Sangrientos tuyos en la zona de control de un enemigo no impide elegirlo. Hasta el final de la acción, cada dado de ataque que descartes como fallo inflige su valor en daño a un agente tuyo (a tu elección) en la zona de control del blanco."
       },
       {
         "id": "blooded-fire-4",
-        "name": "Escudo de carne",
+        "name": "Favor oscuro",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Desvía un impacto recibido hacia un soldado amigo adyacente en lugar del líder."
+        "description": "Cuando un agente tuyo con ficha Sangrienta es elegido como blanco de Disparar o para Combatir: otro agente tuyo visible y a 3\" o menos pasa a ser el blanco o el combatido (aunque no fuese válido). Al Combatir se considera en la zona de control del atacante; al Disparar solo está a cubierto u oscurecido si el blanco original lo estaba. No tiene efecto contra armas con Área o Ráfaga."
+      },
+      {
+        "id": "blooded-fire-7",
+        "name": "Momento de renombre",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo bajo la Mirada de los Dioses, antes o después de una acción: suma 1 a su LPA hasta el final de la activación."
+      },
+      {
+        "id": "blooded-fire-8",
+        "name": "Recompensa ganada",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un enemigo queda incapacitado por un agente tuyo con ficha Sangrienta a 2\" o menos de él: ganas una ficha Sangrienta."
       }
     ],
     "operatives": [
@@ -4399,42 +4423,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y destruir",
     "factionRules": [
       {
-        "name": "Órdenes de Guardia",
-        "description": "El Sargento Vigía emite una orden regimental por turno a todo el comando en alcance (Puntería, Movimiento, Bayoneta o Cobertura)."
+        "name": "Órdenes de la Guardia",
+        "description": "Gambito de estrategia y regla de APOYO: un Maestro de Guardia tuyo emite una orden a los agentes tuyos a 6\" o menos, que dura hasta el final del punto de inflexión; solo vale la última recibida. ¡Apunten!: sus armas a distancia (salvo barrera de mortero y detonador remoto) tienen Incesante. ¡Calen bayonetas!: sus armas cuerpo a cuerpo tienen Incesante. ¡Atrincherarse!: cuando les disparan y pueden retener salvaciones de cobertura, pueden repetir todos los dados de defensa de un mismo resultado. ¡Moveos, moveos!: suman 1\" a su Movimiento al Reposicionar."
       },
       {
-        "name": "Estoicismo de Krieg",
-        "description": "Los soldados del Korps pueden activar habilidades y combatir incluso tras sufrir bajas masivas."
+        "name": "Selección del comando",
+        "description": "Hasta cuatro veces, en lugar de elegir uno de los Soldados obligatorios, puedes elegir un ardid Death Korps que te cueste 0 PM durante la batalla."
       }
     ],
     "ploys": [
       {
         "id": "death-korps-strat-1",
-        "name": "¡Fijen bayonetas!",
+        "name": "Guerra de asedio",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Todas las armas cuerpo a cuerpo del comando ganan Equilibrado y +1 al daño normal tras Cargar."
+        "description": "Las armas a distancia de tus agentes tienen Saturación y Preciso 1."
       },
       {
         "id": "death-korps-strat-2",
-        "name": "¡Caven trincheras!",
+        "name": "¡A cubierto!",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los soldados con orden de Ocultarse retienen automáticamente un dado de defensa adicional en cobertura."
+        "description": "Cuando disparan a un agente tuyo que puede retener salvaciones de cobertura, mejora 1 su Salvación."
+      },
+      {
+        "id": "death-korps-strat-5",
+        "name": "Despejar la línea",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas cuerpo a cuerpo de tus agentes tienen Preciso 1. Al combatir totalmente en tu territorio, o al replicar, además tienen Severo."
+      },
+      {
+        "id": "death-korps-strat-6",
+        "name": "Reagrupamiento",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "APOYO. Elige un agente tuyo a más de 3\" de los enemigos: cada otro agente tuyo a 5\" o menos de él y fuera de la zona de control enemiga puede Correr gratis, en el orden que quieras, acabando más cerca de él (el Dispositivo de comunicaciones solo afecta a esta segunda distancia). No se puede usar en el mismo punto de inflexión que el gambito del Cronómetro."
       },
       {
         "id": "death-korps-fire-3",
         "name": "En la vida, vergüenza",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Un soldado incapacitado realiza inmediatamente un disparo o golpe gratuito antes de ser retirado."
+        "description": "Al activar un agente tuyo y darle orden En guardia: recibe todas las órdenes de la Guardia a la vez."
       },
       {
         "id": "death-korps-fire-4",
-        "name": "Fuego de artillería coordinado",
+        "name": "En la muerte, expiación",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Otorga Saturación a los ataques contra un enemigo marcado por tu Observador."
+        "description": "Cuando un agente tuyo preparado queda incapacitado fuera de la zona de control enemiga, antes de retirarlo hace una acción gratis; cuenta como herido durante ella."
+      },
+      {
+        "id": "death-korps-fire-7",
+        "name": "Liderazgo inspirador",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "APOYO. Durante la activación de un Maestro de Guardia o Confidente tuyo, antes o después de una acción: emite una orden de la Guardia."
+      },
+      {
+        "id": "death-korps-fire-8",
+        "name": "Armas combinadas",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras tirar tus dados de ataque, si disparas a un enemigo al que ya disparó otro agente tuyo en este punto de inflexión, puedes repetir los dados de ataque que quieras."
       }
     ],
     "operatives": [
@@ -5018,42 +5070,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
       {
-        "name": "Apoyo Orbital",
-        "description": "La Comerciante Independiente puede solicitar bombardeos láser, descargas guiadas o apoyo médico desde la nave."
+        "name": "Patente de corso",
+        "description": "Hasta 4 veces por batalla (5 con Reputación que mantener) usas una de estas opciones, cada una una sola vez. Consideración (al elegir agentes, tras revelar el equipo): eliges una opción de equipo más, distinta de las ya elegidas. Coordinación (al final de elegir agentes): ganas 1 PM. Coacción (al empezar a desplegar): el rival despliega todos sus agentes antes que tú; además, o coloca todo su equipo antes que tú o tú colocas todo el tuyo antes que él. Exploración (gambito de estrategia del primer punto de inflexión): D3 agentes tuyos totalmente en tu zona de despliegue hacen un Reposicionar gratis y acaban totalmente a 4\" o menos de ella. Soborno (cuando te toca activar): puedes saltarte esa activación. Aprovechar (fase de Estrategia, tras tirar la iniciativa): repites tu tirada. Términos adaptables (solo Approved Ops, al final del segundo punto de inflexión): eliges una nueva operación táctica (pierdes lo puntuado con la anterior) o una nueva operación principal."
       },
       {
-        "name": "Séquito de élite",
-        "description": "El séquito combina especialistas navales, asesina del Culto de la Muerte y soldados Voidsmen con cobertura mutua."
+        "name": "Apoyos corsarios de la nave",
+        "description": "Una vez por fase de Tiroteo, cuando un agente NAVIS o Elucia Vhane Dispara, puede usar una de estas armas, cada una una sola vez por batalla. Rayo arqueotecnológico: 4 ataques, 3+, 6/7, Pesada (solo Reposicionar), Penetración 2, Silenciosa. Batería de plasma: 5 ataques, 4+, 5/6, Pesada (solo Reposicionar), Letal 5+, Penetración 1, Silenciosa. Macrocañón: 5 ataques, 4+, 4/5, Pesada (solo Reposicionar), Críticos de penetración 1, Saturación, Silenciosa, Ráfaga 2\". Proyectil guiado: 5 ataques, 4+, 3/4, Área 2\", Pesada (solo Reposicionar), Silenciosa. Bomba de racimo: 5 ataques, 4+, 2/3, Área 3\", Pesada (solo Reposicionar), Silenciosa. Con ellas el blanco solo tiene salvación de cobertura si alguna parte de su peana está bajo terreno Vantage; aun así debe ser un blanco válido."
       }
     ],
     "ploys": [
       {
         "id": "elucidian-starstriders-strat-1",
-        "name": "Patente de Corso",
+        "name": "Proximidad letal",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Gana +1 PM adicional o repite tu tirada de iniciativa gracias a la red de sensores orbitales."
+        "description": "Cuando un agente tuyo dispara a un agente a 6\" o menos de él, sus armas a distancia tienen Equilibrado. No vale con las armas de apoyo de la nave."
       },
       {
         "id": "elucidian-starstriders-strat-2",
-        "name": "Disciplina de abordaje",
+        "name": "Reclamar",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Las armas de los Voidsmen ganan Equilibrado al disparar a objetivos a 6\" o menos."
+        "description": "Coloca tu marcador de Reclamación. Cuando un agente tuyo dispara, combate o replica contra un enemigo a 3\" o menos del marcador, al tirar los dados de ataque puedes retener un fallo como éxito normal, o un éxito normal como crítico. No vale con las armas de apoyo de la nave. Retira el marcador al final del punto de inflexión."
+      },
+      {
+        "id": "elucidian-starstriders-strat-5",
+        "name": "Exploradores impávidos",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "La primera vez en el punto de inflexión que un dado de ataque inflige daño a cada agente tuyo al resolver los dados, puedes reducir ese daño a la mitad (redondeando hacia arriba, mínimo 2)."
+      },
+      {
+        "id": "elucidian-starstriders-strat-6",
+        "name": "Marcha rápida",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo hace Reposicionar durante su activación, puedes sumar 1\" a su Movimiento hasta el final de la activación: debe acabar más cerca de la zona de despliegue rival y no puede usar apoyos de la nave en esa activación."
       },
       {
         "id": "elucidian-starstriders-fire-3",
-        "name": "Salva orbital de precisión",
+        "name": "Armas combinadas",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Dispara con el apoyo orbital ignorando cobertura ligera contra un blanco visible para Elucia."
+        "description": "Tras tirar tus dados de ataque, si disparas a un enemigo al que ya disparó otro agente tuyo en este punto de inflexión, puedes repetir los dados de ataque que quieras. No vale con las armas de apoyo de la nave."
       },
       {
         "id": "elucidian-starstriders-fire-4",
-        "name": "Intercepción letal",
+        "name": "Superviviente",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "La Asesina del Culto de la Muerte golpea primero incluso cuando el enemigo inició el combate."
+        "description": "Al activar un agente tuyo: recupera hasta D3+2 heridas y durante esa activación puedes ignorar los cambios a su LPA."
+      },
+      {
+        "id": "elucidian-starstriders-fire-7",
+        "name": "Gran resistencia",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente NAVIS tuyo: suma 1 a su LPA hasta que termine."
+      },
+      {
+        "id": "elucidian-starstriders-fire-8",
+        "name": "Bien adiestrados",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un agente NAVIS tuyo, elige otro agente NAVIS tuyo preparado, visible y a 3\" o menos. Cuando el primero termine, puedes activar al otro antes de que active el rival."
       }
     ],
     "operatives": [
@@ -5100,7 +5180,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "name": "Láseres digitales", "description": "Al Combatir, al empezar a tirar los dados de ataque puede infligir 1 de daño al enemigo." },
           { "name": "Despiadada", "description": "Contra un enemigo que ya estaba herido al empezar la acción, sus armas ganan Equilibrado (o Incesante si ya lo tenían)." },
           { "name": "Campo disruptor", "description": "Al dispararle se ignora Penetración." },
-          { "name": "Reputación que mantener", "description": "La primera vez que incapacite a un enemigo en la batalla, ganas 1 PM o un uso extra de Patente de Corso (hasta 4 por batalla, sin repetir la misma)." }
+          { "name": "Reputación que mantener", "description": "La primera vez que incapacite a un enemigo en la batalla, ganas 1 PM o un uso extra de Patente de Corso (hasta 5 por batalla en vez de 4, sin repetir la misma)." }
         ],
         "keywords": [
           "Corsarios Estelares Elucidianos",
@@ -5135,7 +5215,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         ],
         "rules": [
           { "name": "Bestia", "description": "Solo puede hacer Cargar, Correr, Retroceder, Combatir, Recoger, Guardia, Reposicionar, Recoger marcador y Colocar marcador. Solo usa las armas de su ficha." },
-          { "name": "Compañero leal", "description": "Si es un blanco válido para combatir, puede obligar al enemigo que Combate a elegirlo. Cuando un enemigo termine de Cargar en el alcance de control de un amigo a 3\" o menos, puede Cargar gratis hasta el alcance de control de ese enemigo, si no está ya en alcance de control enemigo." },
+          { "name": "Compañero leal", "description": "Si es un blanco válido para combatir, puede obligar al enemigo que Combate a elegirlo. Cuando un enemigo termine de Cargar en el alcance de control de un amigo a 3\" o menos, puede Cargar gratis hasta el alcance de control de ese enemigo (puede cambiar su orden a En guardia para hacerlo), si no está ya en alcance de control enemigo." },
           { "name": "Recoger", "description": "Correr o Reposicionar gratis; durante ese movimiento puede Recoger o Colocar un marcador gratis y luego seguir con la distancia que le quede." }
         ],
         "keywords": [
@@ -5438,42 +5518,74 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Lex Imperialis",
-        "description": "Pueden disparar contra combates trabados con un aliado Arbites sin riesgo de herir al compañero cuando el blanco está arrestado."
+        "name": "Eficiencia implacable",
+        "description": "Cuando un agente tuyo dispara (salvo con granadas de fragmentación o krak) y elige blanco, puedes hacer que tener otros agentes tuyos en la zona de control de un enemigo no impida elegirlo."
       },
       {
-        "name": "Arresto y coerción",
-        "description": "Los escudos antidisturbios y porras de choque aturden e inmovilizan objetivos clave."
+        "name": "Señalado por la justicia",
+        "description": "Gambito de estrategia: elige un enemigo como tu señalado para el punto de inflexión. Las armas de tus agentes al disparar, combatir o replicar contra él tienen Castigador. Cuando quede incapacitado puedes elegir otro en ese mismo punto de inflexión."
+      },
+      {
+        "name": "Reprimir",
+        "description": "Regla de arma de algunas armas del equipo: cada bloqueo puede anular dos éxitos sin resolver (en vez de uno) y, al replicar, resuelves tú el primer dado de ataque."
       }
     ],
     "ploys": [
       {
         "id": "exaction-squad-strat-1",
-        "name": "Orden de ejecución",
+        "name": "La culpa se revela",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Marca un objetivo enemigo como prioritario; tus Arbites ganan Incesante al dispararle o combatirle."
+        "description": "Al elegir blanco para un agente tuyo, los enemigos a 4\" o menos de él (en vez de 2\") no pueden estar a cubierto. No elimina su salvación de cobertura, salvo que tu agente esté a 2\" o menos como de normal."
       },
       {
         "id": "exaction-squad-strat-2",
-        "name": "Muro de escudos",
+        "name": "Jurisdicción inviolable",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los agentes con escudo de asalto mejoran su salvación en +1 frente a disparos frontales."
+        "description": "Cuando disparan a un agente tuyo que está a 2\" o menos de un marcador de objetivo o de un enemigo, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "exaction-squad-strat-5",
+        "name": "Impartir justicia",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo combate o replica sin haber movido más que su Movimiento en la activación, o en una contraacción, sus armas cuerpo a cuerpo tienen Incesante."
+      },
+      {
+        "id": "exaction-squad-strat-6",
+        "name": "Decreto terminal",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas a distancia de tus agentes tienen Equilibrado al disparar a un enemigo a 6\" o menos, y siempre las de tus Artilleros."
       },
       {
         "id": "exaction-squad-fire-3",
-        "name": "Fuego de contención",
+        "name": "El largo brazo de la ley del Emperador",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Dispara con una escopeta de combate contra un enemigo que acabe de terminar un movimiento a 6\"."
+        "description": "Al Disparar con un arma con Alcance (salvo granadas de fragmentación o krak): suma 3\" a su Alcance hasta el final de la acción."
       },
       {
         "id": "exaction-squad-fire-4",
-        "name": "¡En nombre de la Lex!",
+        "name": "Castigo exacto",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Impide que un enemigo en zona de control de un Arbites realice la acción de Retroceder."
+        "description": "Después de que un enemigo a 6\" o menos dispare o combata contra un agente tuyo sin incapacitarlo: ese agente puede Disparar o Combatir gratis, solo contra ese enemigo (los blancos secundarios de Área sí cuentan)."
+      },
+      {
+        "id": "exaction-squad-fire-7",
+        "name": "Refuerzo brutal",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo, antes o después de una acción, elige un enemigo en su zona de control: otro agente tuyo puede Combatir gratis, solo contra ese enemigo."
+      },
+      {
+        "id": "exaction-squad-fire-8",
+        "name": "Orden de ejecución",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un enemigo hace una acción de misión (salvo Derribar y Manipular escotilla); o bien al final de la fase de Tiroteo eligiendo un enemigo que controle un objetivo. La próxima vez que el rival fuese a activarlo, puedes interrumpir y activar un agente tuyo preparado, que debe disparar o combatir contra él antes que contra cualquier otro (si no es posible, se cancela). Después continúa la activación enemiga. No puedes volver a usarlo hasta que ese enemigo se active o quede incapacitado."
       }
     ],
     "operatives": [
@@ -6283,42 +6395,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
       {
-        "name": "Bribones y Mercenarios",
-        "description": "Los Kroot aprovechan cobertura ligera para ocultar su avance y obtienen +1 dado de defensa adicional tras terreno."
-      },
-      {
-        "name": "Contrato de Caza",
-        "description": "El Corredor de Bajas designa una presa prioritaria para otorgar repeticiones y bonificaciones al comando."
+        "name": "Acechante lejano",
+        "description": "En el paso de Preparación de cada fase de Estrategia puedes cambiar la orden de hasta tres agentes tuyos fuera de la zona de control enemiga. Cuando te toca contraactuar, puedes en su lugar cambiar la orden de uno fuera de control enemigo: cuenta como tu contraacción, pero no como la de ese agente en este punto de inflexión."
       }
     ],
     "ploys": [
       {
         "id": "farstalker-kinband-strat-1",
-        "name": "Paso furtivo",
+        "name": "Degolladores",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Todos los agentes Kroot pueden realizar una acción de Reposicionar gratuita de hasta 3\" al inicio del turno."
+        "description": "Suma 1 ataque a las armas cuerpo a cuerpo de tus agentes (máximo 5)."
       },
       {
         "id": "farstalker-kinband-strat-2",
-        "name": "Frenesí carroñero",
+        "name": "Canallas",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Al incapacitar a un enemigo en combate, el Kroot recupera 1D3 heridas y gana Equilibrado."
+        "description": "Cuando disparan a un agente tuyo, ignora Saturación; si puede retener salvaciones de cobertura, retiene una más, o una como crítico (no se suma a la cobertura mejorada por Vantage)."
+      },
+      {
+        "id": "farstalker-kinband-strat-5",
+        "name": "Presa",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo dispara sin haber Cargado, Retrocedido ni Reposicionado en la activación (puede hacerlo después), sus armas a distancia tienen Equilibrado y Severo; si ya tenían Equilibrado, Incesante y Severo."
+      },
+      {
+        "id": "farstalker-kinband-strat-6",
+        "name": "Saltarines",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "En su activación, tus agentes ignoran las primeras 2\" verticales de una trepada."
       },
       {
         "id": "farstalker-kinband-fire-3",
-        "name": "Trampa de caza",
+        "name": "Emboscada salvaje",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Detén el movimiento de carga de un rival a 3\" mediante disparo defensivo o bola de caza."
+        "description": "Cuando Combaten contra un agente tuyo preparado que tiene terreno Ligero o Pesado en su zona de control: resuelve tú el primer dado de ataque."
       },
       {
         "id": "farstalker-kinband-fire-4",
-        "name": "Cazador en las sombras",
+        "name": "Escurrirse",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Conserva automáticamente un crítico en defensa cuando disparan contra un Kroot en cobertura."
+        "description": "Durante la activación de un agente tuyo: Retroceder le cuesta 1 PA menos."
+      },
+      {
+        "id": "farstalker-kinband-fire-7",
+        "name": "Caza furtiva",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo: no necesita controlar un marcador para recogerlo o hacer acciones de misión que lo exijan, le basta con disputarlo."
+      },
+      {
+        "id": "farstalker-kinband-fire-8",
+        "name": "Venganza de la banda",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un enemigo incapacita a un agente tuyo: hasta el final de la batalla, las armas de tus otros agentes contra ese enemigo tienen Implacable. No puedes repetirlo hasta que caiga."
       }
     ],
     "operatives": [
@@ -7221,42 +7357,78 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y destruir",
     "factionRules": [
       {
-        "name": "Tecnoplaga de Nurgle",
-        "description": "Los Hulks Pesadilla ignoran heridas en 5+ y propagan enjambres de alimañas para trabar objetivos."
+        "name": "Tecnomaldición",
+        "description": "Al terminar de elegir agentes, eliges una Tecnomaldición para la batalla; afecta a todo enemigo dentro de su alcance de infección. Deformacañones: a 2\" o menos de un agente tuyo (salvo Alimañas mutoides), o a 3\" de un Glitchling; las armas a distancia del enemigo pierden 1 Ataque. Púas chirriantes: en la zona de control de un agente tuyo (salvo Alimañas mutoides); cuando el enemigo combate o replica contra un agente tuyo y descarta algún dado de ataque como fallo, sufre 1 de daño. Estática vox viral: a 3\" o menos de un agente tuyo (salvo Alimañas mutoides), o a 4\" de un Glitchling; no se puede sumar LPA al enemigo (pierde sus modificadores positivos)."
       },
       {
-        "name": "Cuerpo pútrido",
-        "description": "Los Hulks cuentan como múltiples selecciones de comando y dominan objetivos por su enorme volumen."
+        "name": "Alimañas mutoides",
+        "description": "Solo pueden Cargar, Correr, Retroceder, Combatir, Reposicionar y Disparar, con las armas de su ficha; Retroceder les cuesta 1 PA menos. No disputan marcadores ni zonas y se ignoran para la operación de eliminación rival y para las condiciones de victoria y puntos que exijan escapar, sobrevivir o ser incapacitado. Se puede mover a través de ellas y entrar en su zona de control; si un enemigo solo tiene alimañas en su zona de control, puede Cargar, Correr y Reposicionar, y puede salir de la suya al Cargar."
+      },
+      {
+        "name": "Moles de pesadilla",
+        "description": "Al elegir blancos, los Hulks Pesadilla no pueden usar terreno Ligero para estar a cubierto (conservan la salvación de cobertura si la tienen). No pueden hacer acciones únicas y gastan 1 PA más para recoger marcadores y hacer acciones de misión, salvo Manipular escotilla (Vulgrar no paga ese extra)."
+      },
+      {
+        "name": "Resistencia repugnante",
+        "description": "Cuando un dado de ataque inflige 3 o más de daño a un Hulk Pesadilla o a un Mutante tuyo, tira 1D6: con 4+, resta 1 a ese daño."
       }
     ],
     "ploys": [
       {
         "id": "gellerpox-infected-strat-1",
-        "name": "Marea de inmundicia",
+        "name": "Determinación plagosa",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Las alimañas y mutantes pueden avanzar 2\" adicionales y ganar Desgarradora en combate."
+        "description": "Cuando disparan a un agente tuyo con orden En guardia (salvo Alimañas mutoides), puedes repetir un dado de defensa."
       },
       {
         "id": "gellerpox-infected-strat-2",
-        "name": "Bendición de la Gellerpox",
+        "name": "Bendiciones de la infección",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Hulks Pesadilla recuperan 1D3 heridas y mejoran su salvación contra armas sin Penetración."
+        "description": "Cuando un agente tuyo combate o replica puedes hacer una de estas: si sacas tres o más fallos, descartar uno para retener otro como éxito normal; si sacas tres o más éxitos, descartar un fallo para retener un éxito normal como crítico."
+      },
+      {
+        "id": "gellerpox-infected-strat-5",
+        "name": "Atraídos por el zumbido",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Elige un marcador de objetivo. Cuando un agente tuyo hace Reposicionar o Cargar en su activación, puedes sumar 1\" a su Movimiento hasta que termine, pero debe acabar ese movimiento a 2\" o menos del objetivo."
+      },
+      {
+        "id": "gellerpox-infected-strat-6",
+        "name": "Emanaciones de óxido",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un Hulk Pesadilla tuyo combate, el rival no puede retener resultados de 3 como éxitos."
       },
       {
         "id": "gellerpox-infected-fire-3",
-        "name": "Aplastamiento monstruoso",
+        "name": "Tecnología repugnante",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Inflige 1D3 heridas mortales al instante cuando un Hulk finaliza una carga en zona de control."
+        "description": "Cuando un enemigo dispara a un agente tuyo: sus armas a distancia tienen Sobrecalentamiento hasta el final de la secuencia; si ya lo tenían, puedes sumar o restar 1 a su D6 de Sobrecalentamiento (puedes ver el resultado antes de decidir)."
       },
       {
         "id": "gellerpox-infected-fire-4",
-        "name": "Nube de esporas",
+        "name": "Embestida",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Considera Oscurecido a un Hulk aliado hasta el final de la secuencia de disparo enemiga."
+        "description": "Durante la activación o contraacción de un Hulk Pesadilla: puede moverse a través de enemigos y por su zona de control, y puede Cargar y Reposicionar estando en la zona de control de un enemigo y salir de ella para hacerlo (con los requisitos normales del movimiento)."
+      },
+      {
+        "id": "gellerpox-infected-fire-7",
+        "name": "Muerte putrescente",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo (salvo Alimañas mutoides) queda incapacitado, antes de retirarlo: inflige 1 de daño (D3 si es un Hulk Pesadilla) a cada enemigo visible a 2\" o menos."
+      },
+      {
+        "id": "gellerpox-infected-fire-8",
+        "name": "Acometida aterradora",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Después de que un Hulk Pesadilla tuyo Combata, si no está incapacitado, puede Combatir otra vez gratis (contra cualquier enemigo), por encima de las restricciones de acciones."
       }
     ],
     "operatives": [
@@ -10044,42 +10216,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Imperativos Doctrinales",
-        "description": "Selecciona un Imperativo cada punto de inflexión (Protector, Conquistador, Baluarte o Agresor) con ventaja y contrapartida táctica."
-      },
-      {
-        "name": "Red de datos Skitarii",
-        "description": "El Diktat y el Topógrafo amplifican las órdenes y eliminan coberturas enemigas."
+        "name": "Imperativos doctrinales",
+        "description": "Al terminar de elegir agentes eliges un Imperativo como Modo primario para la batalla (no lo activa). Gambito de estrategia: elige un Imperativo hasta el paso de Preparación de la siguiente fase de Estrategia; aplican a la vez su optimización y su penalización. Una vez por batalla, al elegir tu Modo primario, puedes ignorar su penalización. Protector: tus armas a distancia tienen Incesante; las cuerpo a cuerpo empeoran 1 su Impacto (no se suma a estar herido). Conquistador: tus armas cuerpo a cuerpo tienen Incesante; las de distancia empeoran 1 su Impacto (no se suma a estar herido). Baluarte: el daño Normal de 3 o más contra tus agentes es 1 menor; restan 1\" a su Movimiento. Agresor: suman 1\" a su Movimiento; empeoran 1 su Salvación. Neutral: sin efectos."
       }
     ],
     "ploys": [
       {
         "id": "hunter-clade-strat-1",
-        "name": "Sobrecarga doctrinal",
+        "name": "Irradiación debilitante",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Anula la penalización del Imperativo Doctrinal activo para todo tu comando durante este turno."
+        "description": "Cuando un enemigo afectado por Saturación de radiación (regla de tus Vanguard) dispara, combate o replica contra un agente Vanguard tuyo, resta 1 al daño Normal de sus armas (mínimo 3)."
       },
       {
         "id": "hunter-clade-strat-2",
-        "name": "Acecho sicario",
+        "name": "Interferencia neurostática",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus Sicarios pueden cambiar su orden gratuitamente tras realizar una acción de Reposicionar."
+        "description": "Cuando un enemigo a 6\" o menos de un Infiltrador tuyo dispara, combate o replica, el rival no puede repetir sus dados de ataque."
+      },
+      {
+        "id": "hunter-clade-strat-5",
+        "name": "Protocolo de exploración",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cada agente Ranger tuyo con orden Oculto y a más de 6\" de los enemigos puede Correr gratis, en el orden que quieras. No se puede en el primer punto de inflexión."
+      },
+      {
+        "id": "hunter-clade-strat-6",
+        "name": "Agentes aceleradores",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "En su activación, cada Ruststalker tuyo puede hacer dos Combatir, uno de ellos gratis."
       },
       {
         "id": "hunter-clade-fire-3",
-        "name": "Protocolo de asalto neurobinario",
+        "name": "Edicto de control",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Un Sicario gana +1 ataque y Letal 5+ en combate cercano contra enemigos heridos."
+        "description": "Cuando te toca activar: elige un Líder tuyo y otro agente tuyo preparado, visible y a 3\" o menos; activa uno y, cuando termine, puedes activar al otro antes de que active el rival. Como mucho un Sicarian."
       },
       {
         "id": "hunter-clade-fire-4",
-        "name": "Calibración de Auspex",
+        "name": "Sobrecarga de código basura",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Ignora la cobertura y el estado Oscurecido del blanco al disparar con un Skitarii."
+        "description": "Al activar un Infiltrador tuyo, o cuando él o un enemigo a 3\" o menos fuese a recoger un marcador o hacer una acción de misión (salvo Manipular escotilla). Hasta su próxima activación, al determinar el control de marcadores el LPA total enemigo cuenta 1 menos si al menos uno de esos enemigos está a 3\" o menos de él (no es un cambio de LPA, se acumula, y puede cambiar el control antes de la acción)."
+      },
+      {
+        "id": "hunter-clade-fire-7",
+        "name": "Anulación de mando",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un agente tuyo, elige un Imperativo para él en lugar del actual, hasta el paso de Preparación de la siguiente fase de Estrategia."
+      },
+      {
+        "id": "hunter-clade-fire-8",
+        "name": "Imperativo del Omnissiah",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo, o cuando le disparan (al final de tirar los dados de ataque; puede ser antes o después de retener o repetir). Hasta el paso de Preparación de la siguiente fase de Estrategia gana según su Imperativo. Protector: armas a distancia Severo. Conquistador: al combatir, tras resolver tu primer dado puedes resolver otro antes que el rival. Baluarte: mejora 1 su Salvación (de inmediato, también durante un disparo) y cuando le disparan puedes tirar un dado de defensa más. Agresor: ignora las primeras 2\" verticales de una trepada. Neutral: nada."
       }
     ],
     "operatives": [
@@ -11762,42 +11958,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Astutos pero Brutales",
-        "description": "Los Kommandos pueden Cargar incluso teniendo una orden de Ocultarse."
-      },
-      {
-        "name": "Especialistas del Kañón",
-        "description": "Combinan garrapatos bomba, garfios de escalada y trucos orkos para emboscar desde cualquier ángulo."
+        "name": "Degolladores",
+        "description": "Tus Kommandos (salvo el Bomb Squig) pueden Cargar con orden Oculto."
       }
     ],
     "ploys": [
       {
         "id": "kommandos-strat-1",
-        "name": "¡Waaagh! Snikrot",
+        "name": "¡Dakka, dakka, dakka!",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Durante este punto de inflexión, tus Kommandos ganan Equilibrado en todos sus combates cuerpo a cuerpo."
+        "description": "Las armas a distancia de tus agentes tienen Castigador."
       },
       {
         "id": "kommandos-strat-2",
-        "name": "¡Ezto ez un truko!",
+        "name": "¡Waaagh!",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Un Kommando en cobertura ignora el primer impacto normal recibido en cada disparo."
+        "description": "Las armas cuerpo a cuerpo de tus agentes tienen Equilibrado."
+      },
+      {
+        "id": "kommandos-strat-5",
+        "name": "Escabullirse",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un enemigo dispara a un agente tuyo con orden Oculto, puedes retener un dado de defensa como éxito normal sin tirarlo (además de la salvación de cobertura)."
+      },
+      {
+        "id": "kommandos-strat-6",
+        "name": "¡Shhhh!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cada agente tuyo que no sea blanco válido para los enemigos, o tenga orden Oculto y esté a más de 6\" de ellos, puede Correr gratis. No se puede en el primer punto de inflexión."
       },
       {
         "id": "kommandos-fire-3",
-        "name": "¡Por Gorko (o Morko)!",
+        "name": "Solo un rasguño",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Al quedar incapacitado en combate, un Kommando golpea con un dado adicional antes de retirarse."
+        "description": "Cuando un dado de ataque inflige daño Normal a un agente tuyo (salvo Bomb Squig y Grot): ignora ese daño."
       },
       {
         "id": "kommandos-fire-4",
-        "name": "¡Kargad chikoz!",
+        "name": "¡A por ellos!",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Suma +2\" a la distancia de carga de un Kommando oculto que asalte desde terreno pesado."
+        "description": "Al final de la fase de Tiroteo, un agente tuyo puede Combatir gratis."
+      },
+      {
+        "id": "kommandos-fire-7",
+        "name": "Astutos pero brutales",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo con orden Oculto combate en una activación en la que Cargó y vas a golpear con un éxito normal en tu primer dado: trátalo como crítico."
+      },
+      {
+        "id": "kommandos-fire-8",
+        "name": "Sacudírselo",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un agente tuyo, o cuando cambia su LPA: hasta el inicio del siguiente punto de inflexión puedes ignorar los cambios a su LPA."
       }
     ],
     "operatives": [
@@ -12298,42 +12518,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Seguridad / Buscar y destruir",
     "factionRules": [
       {
-        "name": "Marcas de los Dioses Oscuros",
-        "description": "Cada Legionario porta una Marca del Caos (Khorne, Nurgle, Tzeentch, Slaanesh o Absoluta) con bendiciones únicas."
+        "name": "Marcas del Caos",
+        "description": "Al elegir cada agente le das para la batalla una palabra clave: Khorne, Nurgle, Slaanesh, Tzeentch o Indiviso (el Acólito de Balefire no puede ser Khorne). Khorne: sus armas cuerpo a cuerpo tienen Severo. Nurgle: cuando sufre daño Normal de 3 o más, tira 1D6: con 5+, resta 1. Slaanesh: suma 1\" a su Movimiento. Tzeentch: sus armas a distancia tienen Severo. Indiviso: al disparar, combatir o replicar contra un enemigo a 6\" o menos, sus armas tienen Incesante."
       },
       {
-        "name": "Veteranos de la Larga Guerra",
-        "description": "Cada agente puede ejecutar dos acciones de Disparar o Combatir por activación."
+        "name": "Astartes",
+        "description": "En su activación cada agente puede hacer dos Disparar o dos Combatir; si dispara dos veces, al menos una con pistola bólter, bólter o pistola bólter mancillada. Puede contraactuar con cualquier orden."
       }
     ],
     "ploys": [
       {
         "id": "legionaries-strat-1",
-        "name": "Furia eterna",
+        "name": "Sangre para el Dios de la Sangre",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Legionarios marcados por Khorne o Slaanesh ganan Incesante en combate cuerpo a cuerpo."
+        "description": "Cuando un agente tuyo (salvo Khorne) combate, tu primer golpe de la secuencia inflige 1 de daño más (máximo 7). Los de Khorne suman 1 a ambos daños de sus armas cuerpo a cuerpo (máximo 7)."
       },
       {
         "id": "legionaries-strat-2",
-        "name": "Miasma y hechicería",
+        "name": "Implacables",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Legionarios de Nurgle o Tzeentch reducen en 1 la Penetración sufrida o repiten un dado."
+        "description": "Cuando disparan a un agente tuyo, las armas con Penetración 1 tienen Críticos de penetración 1. Los de Nurgle pueden ignorar los cambios de sus características por estar heridos (también las de sus armas)."
+      },
+      {
+        "id": "legionaries-strat-5",
+        "name": "Velocidad de mercurio",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Al combatir un agente tuyo que se movió en este punto de inflexión, las armas cuerpo a cuerpo del enemigo empeoran 1 su Impacto. Cuando disparan desde más de 6\" a un Slaanesh tuyo que se movió, las armas del enemigo empeoran 1 su Impacto. No se suma a estar herido."
+      },
+      {
+        "id": "legionaries-strat-6",
+        "name": "Hados volubles",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo dispara a un enemigo preparado, sus armas a distancia tienen Equilibrado. Cuando disparan a un Tzeentch tuyo preparado y retienes algún crítico en defensa, puedes retener un fallo como éxito normal."
       },
       {
         "id": "legionaries-fire-3",
-        "name": "Muerte al Falso Emperador",
+        "name": "Carnicería sin fin",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Repite todos los dados de ataque fallidos en combate contra enemigos del Imperium."
+        "description": "Cuando un Khorne tuyo queda incapacitado al combatir o replicar, puede golpear con uno de sus éxitos sin resolver antes de ser retirado."
       },
       {
         "id": "legionaries-fire-4",
-        "name": "Dádiva oscura",
+        "name": "Mutabilidad y cambio",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Al eliminar a un enemigo, el Legionario recupera 1D3 heridas y gana +1 PA temporal."
+        "description": "Al activar un Tzeentch tuyo: suma 1 a su LPA hasta el final de la activación, pero no puede repetir la misma acción. Si es un Guerrero, su marca no se puede cambiar en este punto de inflexión."
+      },
+      {
+        "id": "legionaries-fire-7",
+        "name": "Aura maligna",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un Nurgle tuyo Dispara y elige blanco: hasta el final de la acción, sus armas a distancia tienen Penetración 1 contra enemigos a 3\" o menos de él (incluidos blancos secundarios)."
+      },
+      {
+        "id": "legionaries-fire-8",
+        "name": "Cautivación nauseabunda",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un Slaanesh tuyo, antes o después de una acción: un enemigo visible a 4\" o menos resta 1 a su LPA hasta el final de su próxima activación."
       }
     ],
     "operatives": [
@@ -14300,42 +14548,66 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
       {
-        "name": "Actos de Fe",
-        "description": "Generan puntos de Fe al inicio del turno para modificar resultados de dados o convertir fallos en éxitos."
-      },
-      {
-        "name": "Devoción incandescente",
-        "description": "Las Noviciadas potencian sus lanzallamas y cargas cuerpo a cuerpo al gastar puntos de Fe."
+        "name": "Actos de fe",
+        "description": "En el paso de Preparación de cada fase de Estrategia ganas puntos de Fe: la mitad de tus agentes no incapacitados, redondeando arriba. Cuando un agente tuyo dispara, combate, replica o le disparan, al tirar los dados puedes gastar Fe en un Acto de fe (uno por secuencia). Guía (1): repite uno de tus dados. Bendición (2): retén un éxito normal como crítico. Intervención (3): retén un fallo como éxito normal."
       }
     ],
     "ploys": [
       {
         "id": "novitiates-strat-1",
-        "name": "Milagro del Emperador",
+        "name": "Venganza ardiente",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Gana 1D3 puntos de Fe adicionales en la fase de estrategia para todo tu comando."
+        "description": "Las armas de tus agentes al disparar, combatir o replicar contra un enemigo ya activado tienen Castigador."
       },
       {
         "id": "novitiates-strat-2",
-        "name": "Defensoras de la Fe",
+        "name": "Defensoras de la fe",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Mejora la salvación de tus Noviciadas en marcadores de objetivo mediante fervor sagrado."
+        "description": "Cuando disparan, combaten o replican contra un agente tuyo que disputa un marcador de objetivo, puedes reducir a la mitad (arriba, mínimo 2) el daño de un éxito."
+      },
+      {
+        "id": "novitiates-strat-5",
+        "name": "Rejuvenecimiento bendito",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando gastas puntos de Fe, al final de la acción el agente en que los gastaste recupera hasta D3 heridas. No vale si quedó incapacitado o si el Acto de fe no costó puntos."
+      },
+      {
+        "id": "novitiates-strat-6",
+        "name": "Avance justiciero",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Hasta un tercio de tus agentes en la zona (abajo, mínimo 1) pueden Correr gratis, acabando cada uno más cerca de su enemigo más cercano, del objetivo más cercano o de la zona de despliegue rival. No se puede en el primer punto de inflexión."
       },
       {
         "id": "novitiates-fire-3",
-        "name": "Golpe de redención",
+        "name": "Martirio glorioso",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Gasta puntos de Fe para ascender un dado de ataque en combate a éxito crítico."
+        "description": "Cuando un agente tuyo queda incapacitado, antes de retirarlo: por cada enemigo visible a 2\" o menos ganas 1 punto de Fe y le infliges 1D3 de daño."
       },
       {
         "id": "novitiates-fire-4",
-        "name": "Intercesión sagrada",
+        "name": "Infierno ardiente",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Evita la primera baja de una Noviciada cercana dejándola con 1 herida restante."
+        "description": "Cuando un agente tuyo dispara un lanzallamas del Ministorum e inflige daño con algún crítico: el blanco gana una ficha de Llama (si no tiene). Al activarse sufre 1D3 de daño y puede restar 1 a su LPA en esa activación, antes de actuar, para quitarse la ficha."
+      },
+      {
+        "id": "novitiates-fire-7",
+        "name": "Aura cegadora",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un enemigo Dispara y elige a un agente tuyo como blanco: hasta el final de esa activación o contraacción no puede elegirlo si está a más de 2\" de él. Si no hay otro blanco, la acción termina (cuenta como hecha). No afecta a blancos secundarios."
+      },
+      {
+        "id": "novitiates-fire-8",
+        "name": "Guiada por la fe",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al Disparar y elegir arma: hasta el final de la acción, contra un blanco a 6\" o menos esa arma tiene Buscar (cobertura ligera)."
       }
     ],
     "operatives": [
@@ -14794,42 +15066,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
       {
-        "name": "Marcadores Telemétricos",
-        "description": "Colocan marcadores telemétricos sobre enemigos visibles para otorgar repeticiones, ignorar cobertura e incrementar letalidad."
+        "name": "Marcadores láser",
+        "description": "Algunos agentes tienen la acción Marcador láser (1 PA): un enemigo visible gana una ficha tuya (máximo 5). No en zona de control enemiga; si dispara (salvo Guardia) y marca en la misma activación, solo al mismo blanco (salvo el MB3). Cuando el enemigo marcado Corre, Carga, Retrocede o Reposiciona pierde una ficha (una vez por activación). Al disparar con armas de su ficha (salvo la granada de fusión) según las fichas del blanco, acumulando: 1) Saturación y Equilibrado; 2) mejora 1 el Impacto a distancia (máximo 3+); 3) el blanco no puede estar oscurecido; 4) Buscar (cobertura ligera); 5) Buscar si está a 8\" o menos."
       },
       {
-        "name": "El Arte de la Guerra",
-        "description": "Alternan entre Kauyon y Mont'ka para potenciar disparos estacionarios o avances agresivos."
+        "name": "Armas de pulso",
+        "description": "Son armas de pulso: cañón de ráfagas, carabina de pulso, carabina de pulso silenciada y carabina de pulso gemela."
       }
     ],
     "ploys": [
       {
         "id": "pathfinders-strat-1",
-        "name": "Fuego coordinado Mont'ka",
+        "name": "Barrido de reconocimiento",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Rastreadores que reposicionen ganan Equilibrado con sus carabinas de pulso a 6\"."
+        "description": "Elige un borde de la zona (no el tuyo): cada agente tuyo totalmente a 6\" o menos de él puede Correr gratis, acabando totalmente a 6\" o menos de un borde que no sea el tuyo. No se puede en el primer punto de inflexión."
       },
       {
         "id": "pathfinders-strat-2",
-        "name": "Emboscada Kauyon",
+        "name": "Fuego de supresión",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Rastreadores inmóviles ganan Incesante frente a enemigos con marcadores telemétricos."
+        "description": "Cuando un enemigo Dispara a un blanco (el principal si es Área o Ráfaga) que no es el blanco válido más cercano, no puede repetir sus dados de ataque. No cuentan tus agentes Ocultos u oscurecidos."
+      },
+      {
+        "id": "pathfinders-strat-5",
+        "name": "Vinculados",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Un agente tuyo (salvo Drones) que dispara, o replica con arma a distancia, a 3\" o menos de otro agente tuyo (salvo Drones) tiene Preciso 1 en sus armas a distancia."
+      },
+      {
+        "id": "pathfinders-strat-6",
+        "name": "¡A cubierto!",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que puede retener salvaciones de cobertura, mejora 1 su Salvación."
       },
       {
         "id": "pathfinders-fire-3",
-        "name": "Red de drones",
+        "name": "Una causa digna",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Transfiere un impacto sufrido por un Rastreador a un dron aliado a 3\" o menos."
+        "description": "Al empezar la fase de Tiroteo, un agente tuyo (salvo Drones) hace una acción de misión gratis."
       },
       {
         "id": "pathfinders-fire-4",
-        "name": "Señal telemétrica digna",
+        "name": "Fuego de apoyo",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Añade 2 marcadores telemétricos extra a un blanco visible tras activar al Especialista en Comunicaciones."
+        "description": "Al Disparar y elegir un blanco a 6\" o menos: tener otros agentes tuyos en la zona de control del enemigo no impide elegirlo."
+      },
+      {
+        "id": "pathfinders-fire-7",
+        "name": "Protocolos de salvación",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo (salvo Drones) es elegido como blanco: un Dron tuyo visible y a 3\" o menos pasa a ser el blanco (aunque no fuese válido); solo está a cubierto u oscurecido si el original lo estaba. No vale contra Área ni Ráfaga."
+      },
+      {
+        "id": "pathfinders-fire-8",
+        "name": "Descarga a quemarropa",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo (salvo Drones) replica y no estaba en zona de control enemiga al empezar la activación: usa un arma a distancia (no granadas) como cuerpo a cuerpo. No puede bloquear y no aplican Devastadora, Penetración ni Ráfaga. Si está preparado, En guardia y usa un arma de pulso, resuelve el primer dado."
       }
     ],
     "operatives": [
@@ -15100,42 +15400,78 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración, Reconocimiento",
     "factionRules": [
       {
-        "name": "Guerra de Guerrilla",
-        "description": "Pueden cambiar su orden al activarse, ejecutar acciones de Guardia y retirarse tras hostigar objetivos."
+        "name": "Inhibidor omnidireccional",
+        "description": "Gambito de estrategia si hay un Infiltrador tuyo en la zona: elige un enemigo visible para un Infiltrador o a 6\" o menos de un Voxbreaker. En la fase de Tiroteo de este punto de inflexión no puede activarse ni actuar hasta que el rival haya completado tantas activaciones como Infiltradores tuyos había al usarlo, o sea su último agente por activar."
       },
       {
-        "name": "Especialistas Phobos",
-        "description": "Combinan visores Occulus, minas Haywire y despliegue avanzado para controlar todo el tablero."
+        "name": "Terror",
+        "description": "Un enemigo a 3\" o menos de tus Reivers gasta 1 PA más para recoger marcadores y hacer acciones de misión. Al determinar el control de un marcador, el LPA total enemigo cuenta 1 menos si al menos uno de esos enemigos está a 3\" o menos de tus Reivers (no es un cambio de LPA, se acumula)."
+      },
+      {
+        "name": "Astartes",
+        "description": "En su activación cada agente puede hacer dos Disparar o dos Combatir; si dispara dos veces, al menos una con un arma bólter (cualquiera con bólter en el nombre). Puede contraactuar con cualquier orden."
+      },
+      {
+        "name": "Matriz multiespectro",
+        "description": "Cuando un Incursor tuyo dispara, los enemigos no pueden estar oscurecidos."
       }
     ],
     "ploys": [
       {
-        "id": "phobos-strike-team-strat-1",
-        "name": "Vanguardia",
+        "id": "phobos-strike-team-strat-6",
+        "name": "Guerra de guerrillas",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus agentes Phobos ignoran terreno ligero al mover y suman +1\" a Reposicionar."
+        "description": "Tus agentes tienen la acción única Guerra de guerrillas (1 PA): cambia su orden. No en la zona de control enemiga."
+      },
+      {
+        "id": "phobos-strike-team-strat-1",
+        "name": "Y no conocerán el miedo",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Puedes ignorar los cambios en las características de tus agentes por estar heridos (también las de sus armas)."
       },
       {
         "id": "phobos-strike-team-strat-2",
-        "name": "Doctrina de sigilo",
+        "name": "Disparos mortales",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los Phobos con orden de Ocultarse retienen un éxito de defensa adicional en cobertura."
+        "description": "Las armas a distancia de un agente tuyo tienen Equilibrado si en su activación no ha Cargado, Retrocedido ni Reposicionado (puede hacerlo después), o contra un agente sin cobertura a más de 6\"."
+      },
+      {
+        "id": "phobos-strike-team-strat-5",
+        "name": "Asaltos letales",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas cuerpo a cuerpo de tus agentes tienen Equilibrado al combatir; si Cargaron en esa activación, además Letal 5+."
+      },
+      {
+        "id": "phobos-strike-team-fire-8",
+        "name": "Emboscada paciente",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando te toca activar, puedes saltarte esa activación."
       },
       {
         "id": "phobos-strike-team-fire-3",
-        "name": "Fuego de supresión táctico",
+        "name": "Disparo crítico",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Un agente en Guardia dispara inmediatamente aunque tenga orden de Ocultarse."
+        "description": "Al resolver un éxito crítico de un agente tuyo que dispara con un arma bólter: inflige 1D3 de daño adicional."
       },
       {
         "id": "phobos-strike-team-fire-4",
-        "name": "Desenganche táctico",
+        "name": "Fisiología transhumana",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Retrocede hasta 3\" tras combatir cuerpo a cuerpo para evitar quedar expuesto."
+        "description": "Cuando disparan a un agente tuyo, al tirar la defensa: retén un éxito normal como crítico."
+      },
+      {
+        "id": "phobos-strike-team-fire-7",
+        "name": "Asalto sigiloso",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Un agente tuyo con orden Oculto que se activa, recibe En guardia, Carga y Combate sin otras acciones: tras resolver su primer dado de ataque, resuelve otro antes que el rival."
       }
     ],
     "operatives": [
@@ -18982,42 +19318,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
       {
-        "name": "Saedath Teatral",
-        "description": "Representan una obra trágica o épica (Saedath) que otorga bonificaciones progresivas al cumplir actos heroicos."
+        "name": "Saedath",
+        "description": "Gambito de estrategia del primer punto de inflexión: elige para la batalla una Alegoría y un agente tuyo con el Papel protagonista, que gana su galardón para toda la batalla. En cada punto siguiente, como gambito, otro agente puede ganar el galardón; y una vez por punto, cuando el protagonista completa la representación, también. Épica: la representación es incapacitar a un enemigo combatiendo; galardón, armas cuerpo a cuerpo Equilibradas al combatir. Melodrama: incapacitar a un enemigo disparando; galardón, armas a distancia Equilibradas."
       },
       {
-        "name": "Cinturones Flip-Belt",
-        "description": "Atraviesan muros ligeros, escenografía y zonas de control con salvación invulnerable de 4+."
+        "name": "Panoplia arlequín",
+        "description": "Cuando disparan a un agente tuyo y no se retiene ningún ataque como crítico, la Penetración empeora 1. Al trepar hacia arriba, la distancia vertical cuenta como 2\". Puede moverse por la zona de control enemiga (cumpliendo los requisitos al empezar y terminar el movimiento)."
       }
     ],
     "ploys": [
       {
         "id": "void-dancer-troupe-strat-1",
-        "name": "Crescendo de Cegorach",
+        "name": "Salva fugaz",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Todos los Arlequines ganan +1\" de Movimiento y Equilibrado en combate este turno."
+        "description": "Cuando un agente tuyo Reposiciona en su activación, puede Disparar durante esa acción (desde un sitio donde pueda colocarse) y usar después el movimiento que le quede."
       },
       {
         "id": "void-dancer-troupe-strat-2",
-        "name": "Ilusión prismática",
+        "name": "Crescendo creciente",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los disparos realizados a más de 6\" contra tus Arlequines sufren Oscurecimiento."
+        "description": "Tus agentes pueden Correr en la misma activación en la que Cargaron (no al revés)."
+      },
+      {
+        "id": "void-dancer-troupe-strat-5",
+        "name": "Borrón prismático",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que se movió en este punto de inflexión, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "void-dancer-troupe-strat-6",
+        "name": "La broma de Cegorach",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando un agente tuyo combate o replica y el rival golpea con un éxito normal, tira 1D6: si es menor que el Impacto de su arma, ese golpe bloquea uno de tus dados (ignora Brutal) y no puedes usar la regla más en la secuencia."
       },
       {
         "id": "void-dancer-troupe-fire-3",
-        "name": "Acto culminante",
+        "name": "Entrada asesina",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Completa inmediatamente el Saedath realizando una segunda carga o golpe crítico."
+        "description": "Cuando un agente tuyo que Cargó combate, después de golpear: resuelve otro éxito normal como golpe antes que el rival (o un crítico si no hay normales)."
       },
       {
         "id": "void-dancer-troupe-fire-4",
-        "name": "Cortina de sombras",
+        "name": "Cae el telón",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "El Vidente de Sombras anula la línea visual hacia un Arlequín aliado hasta la próxima activación."
+        "description": "Tras golpear con un crítico al combatir, si el enemigo no cae: termina la secuencia y haz gratis Retroceder hasta 3\" (aunque una acción anterior lo impidiera)."
+      },
+      {
+        "id": "void-dancer-troupe-fire-7",
+        "name": "Blanco esquivo",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Durante la activación de un agente tuyo: hasta su próxima activación, mientras esté Oculto y a cubierto no puede ser elegido como blanco, por encima de otras reglas salvo estar a 2\" o menos."
+      },
+      {
+        "id": "void-dancer-troupe-fire-8",
+        "name": "Campo dominó",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo, al resolver la defensa: asigna un dado de defensa exitoso para bloquear todos los ataques con ese mismo resultado."
       }
     ],
     "operatives": [
@@ -19523,42 +19887,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Reconocimiento / Seguridad",
     "factionRules": [
       {
-        "name": "Hechicería de Tzeentch",
-        "description": "Cada Hechicero domina disciplinas psíquicas (Fuego Disforme, Destino o Tempus) con bendiciones y ataques mortales."
+        "name": "Dones de Tzeentch",
+        "description": "Cada Hechicero que elijas tiene un Don de Tzeentch para la batalla y no se puede repetir un Don. Visión incorpórea: Sus armas a distancia tienen Saturación; cuando dispara, los enemigos no pueden estar oscurecidos. Caminar en el tiempo: Suma 1\" a su Movimiento. Ecos de la disformidad: Al contraactuar puede cambiar antes su orden. Oleada disforme: Suma 1 al daño Normal de sus armas cuerpo a cuerpo. Apéndice mutante: Tener enemigos en su zona de control no le impide recoger marcadores ni hacer acciones de misión; una vez por activación hace una de ellas (o colocar marcador) por 1 PA menos. Vuelo inmaterial: Una vez por punto de inflexión, al Cargar o Reposicionar en su activación puede volar: retíralo y colócalo totalmente a su Movimiento en horizontal (sin atravesar muros ni escotillas en zonas de combate cerrado). Sin distancia extra al Cargar y, salvo al Cargar, fuera de la zona de control enemiga. Giro del destino: Sus armas psíquicas a distancia tienen Críticos de penetración 1. Bombardeo astral: Un arma psíquica a distancia tiene Devastadora 1 (el rayo del destino pasa a 2\" Devastadora 2). Con tormenta de fuego o quemamentes, en cada Disparar elige Buscar (cobertura ligera) o Devastadora 1. Maestro del inmaterium: Suma 3\" a las distancias de sus acciones psíquicas (en Flujo temporal, solo al primer efecto)."
       },
       {
-        "name": "Todo es Polvo",
-        "description": "Los Marines Rúbrica ganan +1 a su salvación frente a armas de daño normal 3 o inferior."
+        "name": "Astartes",
+        "description": "En su activación cada Astartes Hereje puede hacer dos Disparar o dos Combatir; si usa cañón segador o lanzallamas disforme en los dos disparos, el segundo cuesta 1 PA más. No puede elegir la misma arma psíquica a distancia más de una vez por activación. Puede contraactuar con cualquier orden; un Hechicero puede además hacer gratis otra acción de 1 PA al contraactuar, distinta de la primera y sin combinar Combatir y Disparar."
       }
     ],
     "ploys": [
       {
         "id": "warpcoven-strat-1",
-        "name": "Bendición del Arquitecto",
+        "name": "Protección etérea",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Lanza un poder psíquico adicional sin coste de PA durante la activación de un Hechicero."
+        "description": "Cuando disparan a un agente tuyo, las armas con Penetración 1 tienen Críticos de penetración 1."
       },
       {
         "id": "warpcoven-strat-2",
-        "name": "Salva infernal",
+        "name": "El destino es mi arma",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Los bólteres infernales de los Marines Rúbrica ganan Incesante."
+        "description": "Tira 2D6 y resérvalos. En la fase de Tiroteo, tras tirar los dados de ataque de cualquiera (antes de repetir), puedes sustituir uno por un dado reservado (no se puede repetir ni retener si no es éxito; se descarta al final de la secuencia). Si la suma de los dos era menor que 9, descarta el otro. Uno por secuencia; los sobrantes se pierden al acabar el punto de inflexión."
+      },
+      {
+        "id": "warpcoven-strat-5",
+        "name": "Hermandad de hechiceros",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas psíquicas de tus Hechiceros tienen Equilibrado, o Incesante si hay otro Hechicero tuyo a 9\" o menos."
+      },
+      {
+        "id": "warpcoven-strat-6",
+        "name": "Manada salvaje",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas cuerpo a cuerpo de tus Tzaangor tienen Preciso 1; con apoyo amigo, o si combaten visibles a 6\" o menos de un Hechicero tuyo, además Severo."
       },
       {
         "id": "warpcoven-fire-3",
-        "name": "Reflejo temporal",
+        "name": "Todo es polvo",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Repite todos los dados de defensa de un Hechicero frente a un ataque enemigo."
+        "description": "Cuando un dado de ataque inflige daño Normal a un Marine Rúbrica tuyo: inflige solo 1."
       },
       {
         "id": "warpcoven-fire-4",
-        "name": "Furia Tzaangor",
+        "name": "Plan caprichoso",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Un Tzaangor gana Letal 5+ y +1 daño crítico al cargar junto a un Hechicero."
+        "description": "Al final de la activación de un Hechicero tuyo: Corre gratis (aunque una acción anterior lo impidiera) o cambia su orden."
+      },
+      {
+        "id": "warpcoven-fire-7",
+        "name": "Cábala psíquica",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un Hechicero tuyo: elige otro visible a 9\" o menos y una de sus acciones psíquicas o armas psíquicas a distancia, que el primero tiene hasta el final de su activación. No un arma ya usada en este punto, y el otro no podrá usarla en él."
+      },
+      {
+        "id": "warpcoven-fire-8",
+        "name": "Manada mutante",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Al activar un Tzaangor tuyo: otro Tzaangor preparado, visible a 2\" o menos, se activa a la vez, alternando acciones en cualquier orden."
       }
     ],
     "operatives": [
@@ -21055,42 +21447,74 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Buscar y Destruir",
     "factionRules": [
       {
-        "name": "Sombra del Culto",
-        "description": "Los Neófitos pueden regresar a Ocultarse tras disparar o cambiar de posición en emboscadas subterráneas."
+        "name": "Territorio conocido",
+        "description": "Al desplegar, un tercio del comando puede quedar Oculto fuera de la zona (no los Agentes del culto). En la fase de Tiroteo se activan normalmente: o se agotan o emergen, totalmente a 6\" o menos de tu zona de despliegue, a más de 6\" de enemigos y con la orden que quieras. Cuenta como Reposicionar (gasta los PA) y sigue su activación; un Guerrero que emerge ignora la activación en grupo. Los que sigan ocultos al acabar el segundo punto de inflexión quedan incapacitados."
       },
       {
-        "name": "Agentes Asesinos",
-        "description": "El Kelermorph, el Locus y los Sanctus actúan como asesinos independientes letales a corta y larga distancia."
+        "name": "Agente del culto",
+        "description": "Cuando disparan a un Agente del culto tuyo, ignora Penetración y Saturación; si puede retener salvaciones de cobertura, retiene una más, o una como crítico (no se suma a la cobertura mejorada por Vantage)."
+      },
+      {
+        "name": "Emboscada del culto",
+        "description": "Cuando un agente tuyo dispara o combate en su activación, si al empezarla pasó de Oculto a En guardia o no era visible para los enemigos, sus armas tienen Incesante."
       }
     ],
     "ploys": [
       {
         "id": "wyrmblade-strat-1",
-        "name": "Desde las alcantarillas",
+        "name": "El día está cerca",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Despliega hasta dos Neófitos desde los bordes laterales durante el punto de inflexión 1."
+        "description": "Al activar un agente tuyo que pasa de Oculto a En guardia, hasta el final de la activación sus armas a distancia tienen Desgarradora y sus armas cuerpo a cuerpo suman 1 ataque (máximo 5)."
       },
       {
         "id": "wyrmblade-strat-2",
-        "name": "Fuego de emboscada",
+        "name": "Fuego cruzado",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus Neófitos ganan Equilibrado al disparar contra enemigos que ya movieron este turno."
+        "description": "Cuando un agente tuyo dispara a un agente al que otro tuyo ya disparó en este punto de inflexión, sus armas a distancia tienen Preciso 1."
+      },
+      {
+        "id": "wyrmblade-strat-5",
+        "name": "Uno con las sombras",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo con orden Oculto, si hay terreno Ligero interpuesto, está oscurecido (salvo que ese terreno esté a 1\" o menos de cualquiera de los dos)."
+      },
+      {
+        "id": "wyrmblade-strat-6",
+        "name": "Desviar y desaparecer",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Hasta tres agentes tuyos pueden Correr o Cargar gratis (Cargar, como mucho 3\"). Un Agente del culto cuenta como dos y puede Retroceder gratis (máximo 3\"), restando 1 a su LPA hasta el final de su próxima activación."
       },
       {
         "id": "wyrmblade-fire-3",
-        "name": "Duelo del Kelermorph",
+        "name": "Un plan de generaciones",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Dispara gratuitamente con todas las pistolas del Kelermorph cuando un enemigo se acerque a 6\"."
+        "description": "Cuando un Neófito tuyo queda incapacitado, hace una acción de misión gratis antes de ser retirado."
       },
       {
         "id": "wyrmblade-fire-4",
-        "name": "Guardia del Locus",
+        "name": "Deslizarse en la oscuridad",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "El Locus intercepta un combate cercano dirigido a un especialista amigo adyacente."
+        "description": "Al final de la activación de un agente tuyo En guardia, pasa a Oculto. Una vez por batalla por agente."
+      },
+      {
+        "id": "wyrmblade-fire-7",
+        "name": "Serpiente enroscada",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Tras tirar los dados de ataque de un agente tuyo que al activarse pasó de Oculto a En guardia, en su primer Disparar o Combatir: retén un éxito normal como crítico. Una vez por activación."
+      },
+      {
+        "id": "wyrmblade-fire-8",
+        "name": "Lealtad incuestionable",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Cuando un Agente del culto o Líder tuyo es elegido como blanco de Disparar o para Combatir: un Neófito tuyo (salvo Líder) visible a 3\" o menos pasa a serlo (al Combatir se considera en la zona de control del atacante; al Disparar solo está a cubierto u oscurecido si el original lo estaba). No vale contra Área ni Ráfaga."
       }
     ],
     "operatives": [

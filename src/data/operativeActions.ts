@@ -85,7 +85,14 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     malocator: [act("Veriscant")],
     marksman: [act("Óptica")],
   },
-  "exodite-dragon-masters": { stonesinger: [act("Canto de renovación", 1, ONCE_PER_ROUND)] },
+  "exodite-dragon-masters": {
+    stonesinger: [
+      act("Canto de renovación", 1, ONCE_PER_ROUND),
+      act("Lamentos del mundo", 1, ONCE_PER_ROUND),
+      act("Gracia del viento", 1, ONCE_PER_ROUND),
+      act("Purificación de la luna pálida"),
+    ],
+  },
   "farstalker-kinband": {
     "bow-hunter": [act("Energizar")],
     hound: [act("Recolectar")],

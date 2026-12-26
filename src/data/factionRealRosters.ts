@@ -2929,7 +2929,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Control de nodos", "description": "Para acciones de misión que exigen controlar un marcador puede usar un nodo en vez de su posición; puede abrir/cerrar una escotilla cuyo acceso esté a 1\" de un nodo. Su LPA no se usa para el control de marcadores." },
+          { "name": "Control de nodos", "description": "Para acciones de misión que exigen controlar un marcador (salvo Recoger o Recuperar marcador) puede usar un nodo en vez de su posición; puede abrir/cerrar una escotilla cuyo acceso esté a 1\" de un nodo. Al determinar el control desde un nodo no se usa su LPA." },
           { "name": "Perturbación geomántica", "description": "Elige un punto de terreno visible a 8\" o menos: cada operativo a 2\" tira 2D6 y sufre daño igual a lo que el resultado supere sus heridas restantes. No con orden Oculto ni en control de enemigos." },
           { "name": "Control canóptico", "description": "APOYO. Un CANOPTEK del Círculo a 6\" (o en la matriz) hace gratis una acción de 1 PA sin mover más de 2\". No en control de enemigos ni al contraactuar." },
           { "name": "Brecha molecular", "description": "APOYO. Un operativo del Círculo a 6\" (o en la matriz) sustituye su siguiente acción de movimiento por retirarse y recolocarse dentro de su Mov (3\" si es Correr); en killzones cerrados puede atravesar muros. No en control de enemigos." }
@@ -3053,8 +3053,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Sobrecarga", "description": "Un CANOPTEK del Círculo a 3\" (o en la matriz) gana +1 LPA hasta el final de su siguiente activación." },
-          { "name": "Sobrecarga craneal", "description": "Un enemigo a 3\" (o en la matriz) pierde 1 LPA hasta el final de su siguiente activación." }
+          { "name": "Sobrecarga", "description": "Otro CANOPTEK del Círculo visible a 3\" o menos (o, si este agente está en la matriz, otro dentro de ella) gana +1 LPA hasta el final de su siguiente activación. No en control de enemigos." },
+          { "name": "Sobrecarga craneal", "description": "Un enemigo visible a 3\" o menos (o, si este agente está en la matriz, uno dentro de ella) pierde 1 LPA hasta el final de su siguiente activación. No en control de enemigos." }
         ],
         "keywords": [
           "Círculo Canoptek",
@@ -6142,7 +6142,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "name": "Escudo de escamas", "description": "Si le disparan y no se retiene ningún crítico de ataque, la Penetración del arma empeora en 1 (Penetración 1 se ignora)." },
           { "name": "Reflejo concentrado", "description": "Mejora. Si le disparan a 6\" o menos y bloquea con críticos, tras la acción inflige 1 daño por crítico usado." },
           { "name": "Punta de lanza del clan", "description": "Mejora. Al combatir: con VELOCIDAD 4+ el primer éxito normal hace +1 daño; con 7+, +1 al daño normal cuerpo a cuerpo." },
-          { "name": "Cosecha del canto lunar", "description": "Mejora. Una vez por activación, tras un Sprint hacia delante e incapacitar en un Combatir, Sprint gratis hacia delante (sin giro) con la distancia sobrante; suma para la VELOCIDAD." },
+          { "name": "Cosecha del canto lunar", "description": "Mejora. Una vez por activación, tras un Sprint hacia delante e incapacitar en un Combatir, si no quedan enemigos en su zona de control, Sprint gratis hacia delante (sin giro) con la distancia sobrante; suma para la VELOCIDAD." },
           { "name": "Nimbo espectral", "description": "Mejora. Una vez por punto de inflexión, al combatir o replicar, el rival no puede retener como crítico resultados menores de 6." },
           { "name": "Guardia de filo", "description": "Mejora. Al combatir o replicar con las hojas lunares, resuelve un éxito antes del orden normal; debe usarse para bloquear." }
         ],
@@ -6216,6 +6216,20 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
               "Letal 5+",
               "Choque",
               "Aturdidor"
+            ]
+          },
+          {
+            "id": "stonesinger-w5",
+            "name": "Ira de la tierra",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Saturación",
+              "Ira de la tierra*"
             ]
           }
         ],
@@ -17054,8 +17068,8 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "Declamación Imperiosa", "description": "Una vez por batalla, cuando un enemigo visible a 6\" va a hacer una acción, tira 1D6: si supera su LPA la acción no se hace (no recupera PA; un contraataque termina)." },
-          { "name": "Encabezar la Procesión", "description": "Desde el segundo punto de inflexión, siendo Orador y al Cargar, Retroceder o Reposicionar, puede mover antes a otros Sanctifiers con Sermón hasta 3\", acabando con beneficio del Sermón." }
+          { "name": "Declamación Imperiosa", "description": "Cuando un enemigo visible a 6\" o menos va a hacer una acción en su activación o contraacción, puedes tirar 1D6: si supera su LPA, la acción no se hace (no recupera el PA; una contraacción termina) y la regla no se puede volver a usar en la batalla. Si no lo supera, sigue disponible." },
+          { "name": "Encabezar la Procesión", "description": "Desde el segundo punto de inflexión, si es Orador y va a Cargar, Retroceder o Reposicionar, anota los otros Sanctifiers con beneficio del Sermón visibles para él (o él para ellos). Tras su acción, cada uno puede hacer gratis Cargar, Retroceder o Reposicionar de hasta 3\", acabando aún con beneficio del Sermón." }
         ],
         "keywords": [
           "Santificadores",
@@ -17482,7 +17496,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "portraitUrl": "/operatives/sanctifiers/op-of-01.jpg",
         "weapons": [
           { "id": "sanctifiers-conflagrator-w1", "name": "Lanzallamas de mano gemelos (concentrado)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 2\"", "Llamas*"] },
-          { "id": "sanctifiers-conflagrator-w2", "name": "Lanzallamas de mano gemelos (ráfaga gemela)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 0\"", "Ráfaga gemela* 1\"", "Llamas*"] },
+          { "id": "sanctifiers-conflagrator-w2", "name": "Lanzallamas de mano gemelos (ráfaga gemela)", "kind": "ranged", "atk": 4, "hit": 2, "dmgNormal": 3, "dmgCrit": 3, "rules": ["Alcance 6\"", "Saturación", "Ráfaga 0\"", "Ráfaga gemela*", "Llamas*"] },
           { "id": "sanctifiers-conflagrator-w3", "name": "Culatas", "kind": "melee", "atk": 4, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
@@ -18287,7 +18301,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           }
         ],
         "rules": [
-          { "name": "¡Médico!", "description": "Una vez por punto de inflexión, si un Espectro cercano y visible (no Baliza) iba a caer, se queda con 1 herida y no cae el resto de la acción; luego Correr gratis hasta el control del médico y ambos -1 LPA hasta sus siguientes activaciones. No si el médico está incapacitado o es objetivo de ese Disparar." },
+          { "name": "¡Médico!", "description": "Una vez por punto de inflexión, si otro Espectro visible a 3\" o menos (no Baliza) iba a caer, se queda con 1 herida y no cae el resto de la acción; luego Correr gratis hasta el control del médico y ambos -1 LPA hasta sus siguientes activaciones. No si el médico está incapacitado o es objetivo de ese Disparar." },
           { "name": "Botiquín", "description": "Un Espectro en su alcance de control recupera hasta 2D3 heridas (no uno salvado con ¡Médico! este punto de inflexión)." }
         ],
         "keywords": [
@@ -18497,7 +18511,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "rules": [
           { "name": "Predespliegue", "description": "Puede desplegarse fuera de tu zona de despliegue, totalmente en tu territorio, a más de 2\" de marcadores y equipo." },
           { "name": "Prescindible", "description": "Solo puede hacer Señal; no contraactiva, replica, ayuda ni disputa. Se ignora para eliminaciones y ciertas condiciones de victoria; se puede atravesar y su alcance de control se ignora." },
-          { "name": "Señal", "description": "Un Espectro visible a 6\" gana +1 LPA hasta el final de su siguiente activación. No en control de enemigos.", "apCost": 1 }
+          { "name": "Señal", "description": "Otro Espectro a 6\" o menos gana +1 LPA hasta el final de su siguiente activación. No en control de enemigos.", "apCost": 1 }
         ],
         "keywords": ["Escuadra Espectro", "Imperium", "Equipo de enlace desplegado"]
       },
@@ -18539,7 +18553,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "id": "spectre-squad-loader-w2", "name": "Puños", "kind": "melee", "atk": 3, "hit": 4, "dmgNormal": 2, "dmgCrit": 3, "rules": [] }
         ],
         "rules": [
-          { "name": "Asistencia de arma", "description": "Cuando un Espectro cercano dispara, repite un dado de ataque." },
+          { "name": "Asistencia de arma", "description": "Cuando otro Espectro en su zona de control dispara, puedes repetir un dado de ataque." },
           { "name": "Cargar arma", "description": "Un Espectro en su control y a más de 3\" de enemigos hace Disparar gratis (no Guardia) y puede cambiar su orden. No en control de enemigos, al contraactuar, ni en la misma activación que Carga, Correr o Disparar." }
         ],
         "keywords": ["Escuadra Espectro", "Imperium", "Asistente de armas"]

@@ -88,7 +88,7 @@ Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto 
 
 En una mesa rectangular no caben tres posiciones iguales, y los mapas oficiales de 2021 para 3 no lo son. La investigación sobre mapas de estrategia llega a lo mismo: "it is impossible to design perfectly symmetrical square 3-player maps" [6]. También es común apoyarse en la simetría para asegurar el equilibrio [7].
 
-Con 3 jugadores en Volkus se elige la mesa: **hexagonal** o **rectangular**. "Otro terreno" solo tiene la hexagonal, porque repite cada pieza girada 120°. Un mapa guardado sin mesa elegida es hexagonal.
+Con 3 jugadores se elige la mesa: **hexagonal** o **rectangular**, en Volkus y en "Otro terreno". Un mapa guardado sin mesa elegida es hexagonal.
 
 ### Mesa rectangular
 
@@ -98,7 +98,10 @@ Usa los dos tableros completos, 30" × 44". Las zonas de los mapas oficiales de 
 2. La del jugador 1 va al centro de un borde corto, a 9" de cada esquina. Las otras dos van en los bordes largos, frente a frente, a 8" del otro borde corto.
 3. Entre cualquier par de zonas quedan 18" o más. Con la mesa vacía, el terreno más cercano a cada una difiere 3 %.
 4. El objetivo 1 va a 5" de la junta de los tableros, hacia el jugador 1: ahí queda a la misma distancia de las tres zonas. El centro de la mesa no lo está. Los otros tres guardan el mismo sitio respecto de cada zona.
-5. Cada pieza se coloca por separado y se mide desde el borde del jugador cuya zona tiene más cerca.
+5. En Volkus cada pieza se coloca por separado y se mide desde el borde del jugador cuya zona tiene más cerca.
+6. En "Otro terreno" cada pieza se coloca tres veces, en el mismo sitio respecto de cada zona. Se mide desde el borde del jugador y desde la línea media de su zona, con los mismos números para los tres. Son 15, 18 o 24 piezas, según la cantidad de terreno.
+
+La mesa no es igual vista desde cada zona, así que ahí las medidas no quedan idénticas como en el hexágono: la diferencia es de 14 % o menos. Para lograrlo, el objetivo de cada jugador va a un costado de su zona.
 
 ### Mesa hexagonal
 
@@ -120,6 +123,8 @@ En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se re
 3. La mejor se retoca de 320 a 480 veces para cortar líneas de tiro entre zonas, repartir la cobertura y dejar los objetivos disputables.
 4. Si quedan demasiadas líneas de tiro limpias, se vuelve a empezar, hasta 12 rondas.
 
+La mesa rectangular de 3 jugadores sigue otro camino: parte de 6 distribuciones y prueba 1000 cambios midiendo a los tres jugadores en cada uno. Repite hasta 8 rondas si la diferencia pasa de 14 % o quedan más de 6 % de líneas limpias.
+
 Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congelar la pantalla. En un teléfono real no se ha medido cuánto tardan.
 
 ## Cómo se comprueba el equilibrio
@@ -134,7 +139,7 @@ Los dos escenarios se calculan en un Web Worker (`mapWorker.ts`) para no congela
 - En Volkus, camino al interior de los Stronghold entrando por la puerta.
 - Terreno al que llega antes que nadie.
 
-`bun test src/lib/mapGenerator.test.ts` lo repite en 600 mapas (80 semillas con 2 y con 3 jugadores, 40 con 4, por cada cantidad de terreno) y falla si dos jugadores difieren más de 0.5 %. Otras pruebas mueven un objetivo o quitan una pieza y exigen que la medición lo note. En Volkus se revisan 22 mapas: piezas de la caja, giro correcto, pisos, puertas, pasos, medidas en pulgadas enteras, líneas entre zonas y diferencia entre jugadores.
+`bun test src/lib/mapGenerator.test.ts` lo repite en 600 mapas (80 semillas con 2 y con 3 jugadores, 40 con 4, por cada cantidad de terreno) y falla si dos jugadores difieren más de 0.5 %. En la mesa rectangular de "Otro terreno" revisa 90 y el límite es 14 %. Otras pruebas mueven un objetivo o quitan una pieza y exigen que la medición lo note. En Volkus se revisan 22 mapas: piezas de la caja, giro correcto, pisos, puertas, pasos, medidas en pulgadas enteras, líneas entre zonas y diferencia entre jugadores.
 
 ## Límites
 

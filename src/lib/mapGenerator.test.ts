@@ -29,10 +29,11 @@ const TOLERANCE = 0.005;
 const SLOW = { timeout: 60_000 };
 const EPSILON = 1e-4;
 
-const EXPECTED_PIECES: Partial<Record<GeneratedMap["variant"], Record<MapDensity, number>>> = {
+const EXPECTED_PIECES: Record<GeneratedMap["variant"], Record<MapDensity, number>> = {
   "short-edge": { low: 6, medium: 8, high: 10 },
   "long-edge": { low: 6, medium: 10, high: 14 },
   hex: { low: 9, medium: 12, high: 15 },
+  rectangle: { low: 15, medium: 18, high: 24 },
   quarters: { low: 12, medium: 18, high: 24 },
 };
 
@@ -128,7 +129,7 @@ for (const players of PLAYERS) {
           const map = generateMap({ seed: `T${i}`, players, density });
           const label = `${players}/${density}/T${i}`;
           assertPlayable(map, label);
-          assert.equal(map.pieces.length, EXPECTED_PIECES[map.variant]?.[density], `${label}: faltan piezas`);
+          assert.equal(map.pieces.length, EXPECTED_PIECES[map.variant][density], `${label}: faltan piezas`);
           assert.equal(map.objectives.length, players + 1);
 
           const balance = evaluateMap(map);
@@ -164,6 +165,39 @@ for (const players of PLAYERS) {
     }
   });
 }
+
+describe("3 jugadores en mesa rectangular, sin Volkus", () => {
+  for (const density of DENSITIES) {
+    test(`${density}: 30 semillas jugables, completas y con 14 % de diferencia o menos`, SLOW, () => {
+      let clearLines = 0;
+      for (let i = 0; i < 30; i += 1) {
+        const map = generateMap({ seed: `T${i}`, players: 3, density, board: "rectangle" });
+        const label = `3r/${density}/T${i}`;
+        assert.equal(map.variant, "rectangle");
+        assertPlayable(map, label);
+        assert.equal(map.pieces.length, EXPECTED_PIECES.rectangle[density], `${label}: faltan piezas`);
+        const balance = evaluateMap(map);
+        assert.ok(balance.worstSpread <= 0.14, `${label}: difieren ${balance.worstSpread}`);
+        assert.ok(balance.narrowestPassage >= MIN_PASSAGE - EPSILON, `${label}: paso estrecho`);
+        for (const player of balance.players) {
+          assert.ok(Number.isFinite(player.objectiveTotal), `${label}: objetivo inalcanzable`);
+          assert.ok(player.coverPieces >= 2, `${label}: jugador ${player.player} sin cobertura`);
+        }
+        clearLines += balance.clearLineShare;
+
+        for (const piece of map.pieces) {
+          const placement = measurePiece(map, piece);
+          const first = map.pieces.find((other) => other.letter === piece.letter)!;
+          assert.deepEqual(placement, measurePiece(map, first), `${label}: ${piece.id}`);
+          for (const { value } of [placement.along, placement.across]) {
+            assert.ok(Number.isInteger(value) && value >= 0, `${label}: ${piece.id} se mide a ${value}"`);
+          }
+        }
+      }
+      assert.ok(clearLines / 30 < 0.06, `media de líneas limpias entre zonas: ${clearLines / 30}`);
+    });
+  }
+});
 
 /** Los pisos tienen entrantes, así que no basta con mirar de qué lado de cada arista cae el punto. */
 const isInside = (polygon: Point[], p: Point): boolean =>
@@ -317,7 +351,7 @@ describe("Killzone: Volkus", () => {
     assert.equal(map.variant, "hex");
     assert.deepEqual(generateMap({ ...saved, board: "hex" }), map);
     assert.equal(generateMap({ ...saved, players: 4, board: "rectangle" }).variant, "quarters");
-    assert.equal(generateMap({ ...saved, scenario: "generic", board: "rectangle" }).variant, "hex");
+    assert.equal(generateMap({ ...saved, scenario: "generic" }).variant, "hex");
   });
 
   test("con 2 jugadores se despliega en los bordes cortos, a 4 pulgadas", SLOW, () => {

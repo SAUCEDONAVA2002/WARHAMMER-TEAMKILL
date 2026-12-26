@@ -7,11 +7,13 @@ import {
   measurePiece,
   ownerFrame,
   pieceAbove,
+  zoneAxis,
   type GeneratedMap,
   type MapObjective,
   type MapPiece,
   type MapPlayers,
   type OwnerFrame,
+  type Placement,
   type Point,
 } from "../../lib/mapGenerator";
 
@@ -80,20 +82,20 @@ type Possessive = "tu" | "su";
 const fromEdge = (value: number, edge: string): string =>
   value === 0 ? `Pegada a ${edge}` : `${inches(value)} desde ${edge}`;
 
+function axisLine({ from, toward, value }: Placement["across"], line: string): string {
+  const side = toward === "left" ? "izquierda" : "derecha";
+  if (from === "overhang") return `Cruza ${line} y asoma ${inches(value)} a la ${side}`;
+  if (toward === null) return `Centrada en ${line}`;
+  return value === 0 ? `Pegada a ${line}, por la ${side}` : `${inches(value)} a la ${side} de ${line}`;
+}
+
 function placementLines(map: GeneratedMap, piece: MapPiece, your: Possessive): string[] {
   const { along, across } = measurePiece(map, piece);
   if (map.variant === "hex") {
-    const side = across.toward === "left" ? "izquierda" : "derecha";
-    return [
-      `${inches(along.value)} desde el centro hacia ${your} esquina`,
-      across.from === "overhang"
-        ? `Cruza ${your} línea y asoma ${inches(across.value)} a la ${side}`
-        : across.toward === null
-        ? `Centrada en ${your} línea`
-        : across.value === 0
-          ? `Pegada a ${your} línea, por la ${side}`
-          : `${inches(across.value)} a la ${side} de ${your} línea`,
-    ];
+    return [`${inches(along.value)} desde el centro hacia ${your} esquina`, axisLine(across, `${your} línea`)];
+  }
+  if (zoneAxis(map, piece.frame) !== null) {
+    return [fromEdge(along.value, `${your} borde`), axisLine(across, `la línea media de ${your} zona`)];
   }
   if (map.variant === "quarters") {
     return [

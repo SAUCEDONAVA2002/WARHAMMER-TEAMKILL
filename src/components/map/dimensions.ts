@@ -5,9 +5,12 @@ import {
   halfTable,
   measurePiece,
   ownerFrame,
+  zoneAxis,
+  type FrameBounds,
   type GeneratedMap,
   type MapPiece,
   type OwnerFrame,
+  type Placement,
   type Point,
 } from "../../lib/mapGenerator";
 import { inches, roundToQuarter } from "./planText";
@@ -38,6 +41,10 @@ function dimension(
   return { id, from, to, label, tone, extensions };
 }
 
+/** Hasta dónde llega la medida que sale de una línea: la cara más cercana o, si la pieza la cruza, la que asoma. */
+const axisFace = (box: FrameBounds, { from, toward }: Placement["across"]): number =>
+  (toward === "left") === (from === "overhang") ? box.left : box.right;
+
 export function pieceDimensions(map: GeneratedMap, piece: MapPiece, withSize: boolean): Dimension[] {
   const frame = ownerFrame(map, piece.frame);
   const box = boundsInFrame(piece.outline, frame);
@@ -54,9 +61,8 @@ export function pieceDimensions(map: GeneratedMap, piece: MapPiece, withSize: bo
       ]),
     );
     if (across.value > 0) {
-      const face = (across.toward === "left") === (across.from === "overhang") ? box.left : box.right;
       list.push(
-        dimension(`${piece.id}-across`, at(frame, middle, 0), at(frame, middle, face), inches(across.value), "position", [
+        dimension(`${piece.id}-across`, at(frame, middle, 0), at(frame, middle, axisFace(box, across)), inches(across.value), "position", [
           [at(frame, box.near, 0), at(frame, middle + 0.6, 0)],
         ]),
       );
@@ -67,7 +73,14 @@ export function pieceDimensions(map: GeneratedMap, piece: MapPiece, withSize: bo
         dimension(`${piece.id}-along`, at(frame, halfH, side), at(frame, box.far, side), inches(along.value), "position"),
       );
     }
-    if (across.value > 0) {
+    const axis = zoneAxis(map, piece.frame);
+    if (axis !== null && across.value > 0) {
+      list.push(
+        dimension(`${piece.id}-across`, at(frame, middle, axis), at(frame, middle, axisFace(box, across)), inches(across.value), "position", [
+          [at(frame, halfH, axis), at(frame, middle - 0.6, axis)],
+        ]),
+      );
+    } else if (across.value > 0) {
       const fromRight = across.from === "right";
       list.push(
         dimension(

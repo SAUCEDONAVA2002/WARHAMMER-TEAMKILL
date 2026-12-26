@@ -454,3 +454,24 @@ Queda como texto (tanda 4): Poder del dolor, Frenesí y Reanimación no llevan c
 | Equipo `ks-combat-daggers` | no estaba | Combat Daggers: Dagas de combate | 8 |
 
 Queda como texto (Kasrkin): Patrón de eliminación, Empuñadura delantera, Mira de largo alcance y Reliquias de Cadia no se aplican solos. Las Dagas de combate sí aparecen como arma.
+
+## Corsair Voidscarred
+
+| Dato | Valor en la app (antes) | Valor oficial (texto ya en la app) | Pág. |
+|---|---|---|---|
+| Regla de facción | Saqueadores Ágiles, Arrogancia Aeldari | Rifles: Rifles | 5 |
+| Regla de facción | no estaba | Aeldari Raiders: Saqueadores aeldari | 5 |
+| Ardid de estrategia `strat-1` | Asalto relámpago: Durante el primer punto de inflexión, todos los Corsarios suman +1" a su Movimiento. | Plunderers: Saqueadores | 6 |
+| Ardid de estrategia `strat-2` | Disparo oportunista: Tus pistolas y rifles shuriken ganan Equilibrado al disparar a 6" o menos. | Piratical Profiteers: Piratas codiciosos | 6 |
+| Ardid de estrategia `strat-5` | no estaba | Mobile Engagement: Combate móvil | 6 |
+| Ardid de estrategia `strat-6` | no estaba | Outcasts: Parias | 7 |
+| Ardid de tiroteo `fire-3` | Evasión acrobática: Retrocede hasta 3" gratis tras recibir un disparo sin quedar en zona de control enemiga. | Opportunistic Fighters: Combatientes oportunistas | 7 |
+| Ardid de tiroteo `fire-4` | Botín reclamado: Recoge un marcador o ejecuta una acción de misión sin gastar PA tras eliminar a un defensor. | Light Fingers: Dedos ligeros | 7 |
+| Ardid de tiroteo `fire-7` | no estaba | Capricious Flight: Huida caprichosa | 7 |
+| Ardid de tiroteo `fire-8` | no estaba | Contemptuous Adventurer: Aventurero desdeñoso | 8 |
+| Equipo `cv-diuturnal-mantles` | no estaba | Diuturnal Mantles: Mantos diuturnos | 8 |
+| Equipo `cv-mistfield` | no estaba | Mistfield: Campo de niebla | 8 |
+| Equipo `cv-runes-of-guidance` | no estaba | Runes of Guidance: Runas de guía | 8 |
+| Equipo `cv-star-charts` | no estaba | Star Charts: Cartas estelares | 9 |
+
+Queda como texto (Corsair Voidscarred): el equipo no cambia fichas ni se aplica solo.

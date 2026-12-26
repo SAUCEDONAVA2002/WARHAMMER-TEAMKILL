@@ -3866,42 +3866,70 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
     "archetypesEs": "Infiltración / Reconocimiento",
     "factionRules": [
       {
-        "name": "Saqueadores Ágiles",
-        "description": "Cada Corsario puede realizar una acción gratuita de Correr una vez por activación."
+        "name": "Rifles",
+        "description": "Un agente que dispara un rifle shuriken o un rifle largo de explorador en una activación sin Cargar, Retroceder ni Reposicionar tiene Preciso 1 con él (después de disparar sí puede hacer esas acciones)."
       },
       {
-        "name": "Arrogancia Aeldari",
-        "description": "Al combatir o disparar desde terreno elevado, repiten un dado de ataque fallido."
+        "name": "Saqueadores aeldari",
+        "description": "Cada agente tuyo puede hacer un Correr gratis durante su activación."
       }
     ],
     "ploys": [
       {
         "id": "corsair-voidscarred-strat-1",
-        "name": "Asalto relámpago",
+        "name": "Saqueadores",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Durante el primer punto de inflexión, todos los Corsarios suman +1\" a su Movimiento."
+        "description": "Hasta 1D3 agentes tuyos hacen un Correr gratis, con la orden que elijas; esos no pueden Correr durante su activación este punto de inflexión. No se puede usar en el primer punto de inflexión."
       },
       {
         "id": "corsair-voidscarred-strat-2",
-        "name": "Disparo oportunista",
+        "name": "Piratas codiciosos",
         "kind": "strategy",
         "cpCost": 1,
-        "description": "Tus pistolas y rifles shuriken ganan Equilibrado al disparar a 6\" o menos."
+        "description": "Al disparar, combatir o contraatacar, si tu agente o el enemigo disputa un marcador de objetivo o de tu misión, tus armas tienen Equilibrado."
+      },
+      {
+        "id": "corsair-voidscarred-strat-5",
+        "name": "Combate móvil",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Cuando disparan a un agente tuyo que hizo una acción en la que se movió este punto de inflexión, puedes repetir un dado de defensa."
+      },
+      {
+        "id": "corsair-voidscarred-strat-6",
+        "name": "Parias",
+        "kind": "strategy",
+        "cpCost": 1,
+        "description": "Las armas de un agente tuyo a más de 5\" de otros aliados tienen Castigador."
       },
       {
         "id": "corsair-voidscarred-fire-3",
-        "name": "Evasión acrobática",
+        "name": "Combatientes oportunistas",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Retrocede hasta 3\" gratis tras recibir un disparo sin quedar en zona de control enemiga."
+        "description": "Úsalo cuando un enemigo Retrocede: antes de moverse recibe 2D3 de daño por cada agente tuyo en cuya zona de control esté."
       },
       {
         "id": "corsair-voidscarred-fire-4",
-        "name": "Botín reclamado",
+        "name": "Dedos ligeros",
         "kind": "firefight",
         "cpCost": 1,
-        "description": "Recoge un marcador o ejecuta una acción de misión sin gastar PA tras eliminar a un defensor."
+        "description": "En la activación de un agente tuyo: tener enemigos en su zona de control no le impide Recoger marcador ni hacer acciones de misión."
+      },
+      {
+        "id": "corsair-voidscarred-fire-7",
+        "name": "Huida caprichosa",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "En la activación de un agente tuyo, antes o después de una acción: en esa activación Retroceder le cuesta 1 PA menos."
+      },
+      {
+        "id": "corsair-voidscarred-fire-8",
+        "name": "Aventurero desdeñoso",
+        "kind": "firefight",
+        "cpCost": 1,
+        "description": "Úsalo al activar tu primer agente del punto de inflexión, si está a más de 5\" de otros aliados: la primera vez que Dispare o Combata en esa activación, sus armas tienen Implacable."
       }
     ],
     "operatives": [

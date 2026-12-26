@@ -478,6 +478,7 @@ const EQUIPMENT: Record<string, string[]> = {
   "hierotek-circle": ["Magnification Conduits", "Phase Shifter", "Tesseract Cube", "Tesla Weave"],
   "imperial-navy-breachers": ["Rebreathers", "System Override Device", "Slugs", "Combat Stimms"],
   "kasrkin": ["Foregrip", "Long-range Scope", "Relics of Cadia", "Combat Daggers"],
+  "corsair-voidscarred": ["Diuturnal Mantles", "Mistfield", "Runes of Guidance", "Star Charts"],
 };
 
 test("cada equipo cotejado tiene sus 4 piezas de equipo de facción y no las repite como regla", () => {

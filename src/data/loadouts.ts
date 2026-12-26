@@ -1911,4 +1911,32 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
     ],
   },
+  "corsair-voidscarred": {
+    equipment: [
+      {
+        id: "cv-diuturnal-mantles",
+        name: "Mantos diuturnos",
+        englishName: "Diuturnal Mantles",
+        text: "Cuando disparan a un agente tuyo con un arma de Área o Torrente, puedes repetir un dado de defensa. Tus agentes no sufren Devastadora con distancia salvo que sean el blanco.",
+      },
+      {
+        id: "cv-mistfield",
+        name: "Campo de niebla",
+        englishName: "Mistfield",
+        text: "Una vez por punto de inflexión, al tirar la defensa contra un disparo a un agente tuyo desde más de 3\", reduce en 1 la x de Penetración hasta el final de la secuencia (Penetración 1 queda anulada).",
+      },
+      {
+        id: "cv-runes-of-guidance",
+        name: "Runas de guía",
+        englishName: "Runes of Guidance",
+        text: "Una vez por punto de inflexión, cuando tu Vidente del Camino o Tejealmas hace una acción PSÍQUICA (salvo Pliegue disforme), suma 3\" a su distancia. No afecta a las armas psíquicas.",
+      },
+      {
+        id: "cv-star-charts",
+        name: "Cartas estelares",
+        englishName: "Star Charts",
+        text: "Gambito de estrategia: tira 1D3; si el resultado es mayor que el punto de inflexión actual, ganas 1 PM y no puedes usar este gambito el resto de la batalla.",
+      },
+    ],
+  },
 };

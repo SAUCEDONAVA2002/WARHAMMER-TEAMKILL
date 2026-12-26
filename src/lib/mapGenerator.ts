@@ -1240,7 +1240,7 @@ const unevenness = ({ worstSpread, totalSpread }: { worstSpread: number; totalSp
   220 * worstSpread + 40 * totalSpread;
 
 const VOLKUS_ATTEMPTS = 500;
-const VOLKUS_MOVES = 40;
+const VOLKUS_MOVES = 20;
 /** Cuánto puede empeorar lo que no es equilibrio al mover piezas de una distribución comprobada. */
 const VOLKUS_FLAW_MARGIN = 3;
 /** Separación entre puntos de tiro al comprobar que ninguna zona ve a otra. */

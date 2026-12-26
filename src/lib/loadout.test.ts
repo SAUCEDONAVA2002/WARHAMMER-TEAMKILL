@@ -12,6 +12,7 @@ import {
   loadoutEntry,
   loadoutsFromLogs,
   type Loadout,
+  withUpgrades,
 } from "./loadout";
 
 const angels = { id: "a", displayName: "A", factionId: "angels-of-death", isSpectator: false };
@@ -75,6 +76,40 @@ describe("selección de equipo", () => {
     const universal: Loadout = { choices: {}, equipment: ["ue-mines", "aod-auspex"] };
     const both = [...logs, at(loadoutEntry(kasrkin, universal), 2)];
     assert.deepEqual(loadoutsFromLogs(both, [vigil, kasrkin]).revealed?.c, { choices: {}, equipment: ["ue-mines"] });
+  });
+
+  test("cada jinete Exodita lleva como mucho dos mejoras y su ficha solo enseña esas", () => {
+    const rider = { id: "d", displayName: "D", factionId: "exodite-dragon-masters", isSpectator: false };
+    const read = (loadout: Loadout) => loadoutsFromLogs([at(loadoutEntry(rider, loadout), 1)], [rider]).revealed?.d;
+    const saved = read({
+      choices: {},
+      equipment: [],
+      upgrades: ["edm-up-moonsong-cull", "edm-up-spectral-nimbus", "edm-up-speartip", "edm-up-earthen-wrath", "nada"],
+    });
+    assert.deepEqual(saved?.upgrades, ["edm-up-moonsong-cull", "edm-up-spectral-nimbus", "edm-up-earthen-wrath"]);
+
+    const stonesinger = FACTION_MAP["exodite-dragon-masters"].operatives.find((op) => op.id === "stonesinger");
+    assert.ok(stonesinger);
+    const sheet = withUpgrades(stonesinger, "exodite-dragon-masters", saved ?? null);
+    const names = sheet.rules.map((rule) => rule.name);
+    assert.ok(names.includes("Canto de renovación") && names.includes("Ira de la tierra"));
+    assert.ok(!names.includes("Gracia del viento") && !names.includes("Sembrar las semillas"));
+    assert.ok(sheet.weapons.some((weapon) => weapon.name === "Ira de la tierra"));
+    const without = withUpgrades(stonesinger, "exodite-dragon-masters", { choices: {}, equipment: [], upgrades: [] });
+    assert.ok(!without.weapons.some((weapon) => weapon.name === "Ira de la tierra"));
+
+    const old = read({ choices: {}, equipment: [] });
+    assert.equal(old?.upgrades, undefined);
+    assert.equal(withUpgrades(stonesinger, "exodite-dragon-masters", old ?? null), stonesinger);
+  });
+
+  test("cada mejora tiene su regla en la ficha de su jinete", () => {
+    const faction = FACTION_MAP["exodite-dragon-masters"];
+    for (const { templateId, options } of FACTION_LOADOUTS[faction.id]?.upgrades ?? []) {
+      const rules = faction.operatives.find((op) => op.id === templateId)?.rules.map((rule) => rule.name) ?? [];
+      assert.equal(options.length, 5);
+      for (const { name } of options) assert.ok(rules.includes(name), `${templateId}: ${name}`);
+    }
   });
 
   test("las granadas necesitan su reparto y solo se guarda el de lo elegido", () => {

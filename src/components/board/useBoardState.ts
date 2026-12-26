@@ -29,7 +29,7 @@ import { withGear } from "../../lib/gear";
 import { ployPrice, ployQuestions, type PloyPayer, type PloyPrice } from "../../lib/ployCost";
 import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
-import type { Loadout } from "../../lib/loadout";
+import { withUpgrades, type Loadout } from "../../lib/loadout";
 import { useMiniPhotos, withMiniPhotos } from "../../lib/miniPhotos";
 import {
   actionCost,
@@ -205,7 +205,8 @@ export function useBoardState({
     const template = owner ? armedTemplate(sheet, owner.factionId, op, snapshot.armament?.[owner.id]) : sheet;
     if (!owner) return withSkillAtArms(template, skillOf(op.playerId));
     const used = usedInRound(snapshot.effectUses ?? [], owner.id, room.round);
-    const geared = withGear(template, loadoutOf(owner.id)?.equipment ?? [], used);
+    const loadout = loadoutOf(owner.id);
+    const geared = withGear(withUpgrades(template, owner.factionId, loadout), loadout?.equipment ?? [], used);
     return withSkillAtArms(withGrenades(geared, owner.factionId, grenadesFor(op)), skillOf(op.playerId));
   };
 

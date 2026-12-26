@@ -1,12 +1,14 @@
 import { GRENADE_SPLITS } from "../data/grenades";
-import { FACTION_LOADOUTS, MAX_EQUIPMENT, UNIVERSAL_EQUIPMENT, type LoadoutOption } from "../data/loadouts";
-import type { ActionLogEntry, PlayerRecord } from "../types/game";
+import { FACTION_LOADOUTS, MAX_EQUIPMENT, MAX_UPGRADES, UNIVERSAL_EQUIPMENT, type LoadoutOption } from "../data/loadouts";
+import type { ActionLogEntry, OperativeTemplate, PlayerRecord } from "../types/game";
 import { sinceRematch } from "./strategyPhase";
 
 export interface Loadout {
   /** Opción tomada en cada elección obligatoria de la facción y reparto de cada equipo de granadas. */
   choices: Record<string, string>;
   equipment: string[];
+  /** Mejoras de ficha elegidas. Sin el campo (partidas anteriores o selección cerrada sin confirmar) quedan todas. */
+  upgrades?: string[];
 }
 
 export interface LoadoutRecord {
@@ -43,7 +45,14 @@ function parseLoadout(factionId: string, value: unknown): Loadout | null {
     ...(FACTION_LOADOUTS[factionId]?.choices ?? []),
     ...equipment.flatMap((id) => (GRENADE_SPLITS[id] ? [{ id, options: GRENADE_SPLITS[id] }] : [])),
   ];
+  const groups = FACTION_LOADOUTS[factionId]?.upgrades;
+  const picked = Array.isArray(value.upgrades) ? new Set<unknown>(value.upgrades) : null;
+  const upgrades =
+    groups && picked
+      ? groups.flatMap(({ options }) => options.filter(({ id }) => picked.has(id)).slice(0, MAX_UPGRADES).map(({ id }) => id))
+      : null;
   return {
+    ...(upgrades ? { upgrades } : {}),
     choices: Object.fromEntries(
       asked.flatMap(({ id, options }) => {
         const option = options.find((item) => item.id === choices[id]);
@@ -83,10 +92,15 @@ export const isLoadoutComplete = (factionId: string, { choices, equipment }: Loa
 export function describeLoadout(factionId: string, loadout: Loadout) {
   const faction = new Set(FACTION_LOADOUTS[factionId]?.equipment);
   return {
-    choices: (FACTION_LOADOUTS[factionId]?.choices ?? []).flatMap(({ id, title, options }) => {
-      const option = options.find((item) => item.id === loadout.choices[id]);
-      return option ? [{ title, option }] : [];
-    }),
+    choices: [
+      ...(FACTION_LOADOUTS[factionId]?.choices ?? []).flatMap(({ id, title, options }) => {
+        const option = options.find((item) => item.id === loadout.choices[id]);
+        return option ? [{ title, option }] : [];
+      }),
+      ...(FACTION_LOADOUTS[factionId]?.upgrades ?? []).flatMap(({ title, options }) =>
+        options.filter(({ id }) => loadout.upgrades?.includes(id)).map((option) => ({ title, option })),
+      ),
+    ],
     equipment: equipmentFor(factionId)
       .filter(({ id }) => loadout.equipment.includes(id))
       .map((option) => {
@@ -96,6 +110,19 @@ export function describeLoadout(factionId: string, loadout: Loadout) {
           isUniversal: !faction.has(option),
         };
       }),
+  };
+}
+
+/** La ficha sin las mejoras que no se eligieron. */
+export function withUpgrades(template: OperativeTemplate, factionId: string, loadout: Loadout | null): OperativeTemplate {
+  const group = FACTION_LOADOUTS[factionId]?.upgrades?.find(({ templateId }) => templateId === template.id);
+  const chosen = loadout?.upgrades;
+  if (!group || !chosen) return template;
+  const dropped = new Set(group.options.filter(({ id }) => !chosen.includes(id)).map(({ name }) => name));
+  return {
+    ...template,
+    rules: template.rules.filter(({ name }) => !dropped.has(name)),
+    weapons: template.weapons.filter(({ name }) => !dropped.has(name)),
   };
 }
 

@@ -107,6 +107,7 @@ function applies(effect: AutoEffect, situation: Situation, context: EffectContex
     (!effect.needs || standing(me).some((mate) => mate.templateId === effect.needs)) &&
     (!effect.weapon || effect.weapon.test(me.weapon.name)) &&
     (!effect.gear || Boolean(me.loadout?.equipment.includes(effect.gear))) &&
+    (!effect.upgrade || Boolean(me.loadout?.upgrades?.includes(effect.upgrade))) &&
     (!effect.tactic || chapterTactics(me).includes(effect.tactic)) &&
     (!effect.ploys || hasPloy(effect, me)) &&
     (!effect.token || ownTokens(context, effect.token.on, effect.token.id) >= (effect.token.min ?? 1)) &&

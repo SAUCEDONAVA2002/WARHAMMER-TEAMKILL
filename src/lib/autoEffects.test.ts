@@ -92,7 +92,7 @@ function sceneFor(effect: AutoEffect, trial: Trial = {}): CombatScene {
     template,
     factionId,
     weapon: situation === "target" ? null : (template.weapons.find(usable) ?? null),
-    loadout: { choices: effect.tactic ? { primary: effect.tactic } : trial.tactic ? { primary: trial.tactic } : {}, equipment: effect.gear ? [effect.gear] : [] },
+    loadout: { choices: effect.tactic ? { primary: effect.tactic } : trial.tactic ? { primary: trial.tactic } : {}, equipment: effect.gear ? [effect.gear] : [], ...(effect.upgrade ? { upgrades: [effect.upgrade] } : {}) },
     team: [op, ...mates.map((mate, i) => operative(template, "me", { id: `mate-${i}`, ...mate }))],
     uses: [...(ploy ? [ploy] : []), ...(trial.uses ?? [])].map((id) => ({
       id,
@@ -335,6 +335,14 @@ const CASES: Record<string, Case | Case[]> = {
   "exodite-dragon-masters-fire-6": ["Impacto 4>3", WOUNDED],
   "edm-lileathan-crystal-matrices": "+Penetración 1",
   "edm-darkscale": ["Impacto 4>3", WOUNDED],
+  "edm-earthen-wrath": [["+Letal 5+", { inCover: true }], ["", {}]],
+  "edm-up-speartip": [["Normal 3>4", {}], ["", { tokens: 1 }]],
+  "edm-up-speartip-first": [["", {}]],
+  "edm-up-spectral-nimbus": "rival -Letal 5+",
+  "edm-up-bladed-stance": [["", {}]],
+  "edm-up-focused-reflection": [["", {}]],
+  "edm-up-fated-shot": [["no oscurecido", {}], ["", { option: "allies" }]],
+  "edm-up-gloaming-mantle": [["kept normal", {}], ["kept normal", { inCover: true }], ["cover crits", { inCover: true, foeRules: [] }]],
 
   "goremongers-strat-3": [["+Equilibrado", {}], ["+Implacable", { tokens: 2 }], ["", { tokens: 0 }]],
   "goremongers-fire-7": "+Severo",
@@ -702,7 +710,7 @@ describe("lo que cambia cada regla", () => {
 });
 
 test("cada regla apunta a agentes, ardides, equipo y tácticas que existen", () => {
-  for (const { id, factionId, onlyFor = [], except = [], needs, ploys = [], gear, tactic, limit, token } of AUTO_EFFECTS) {
+  for (const { id, factionId, onlyFor = [], except = [], needs, ploys = [], gear, upgrade, tactic, limit, token } of AUTO_EFFECTS) {
     if (token) assert.equal(TOKEN_BY_ID.get(token.id)?.factionId, factionId, `${id}: ${token.id}`);
     if (factionId === ANY_TEAM) {
       assert.ok(UNIVERSAL_EQUIPMENT.some((item) => item.id === gear), id);
@@ -718,6 +726,7 @@ test("cada regla apunta a agentes, ardides, equipo y tácticas que existen", () 
     }
     const loadout = FACTION_LOADOUTS[factionId];
     if (gear) assert.ok(loadout?.equipment.some((item) => item.id === gear), `${id}: ${gear}`);
+    if (upgrade) assert.ok(loadout?.upgrades?.some(({ options }) => options.some((item) => item.id === upgrade)), `${id}: ${upgrade}`);
     if (tactic) assert.ok(loadout?.choices?.some(({ options }) => options.some((item) => item.id === tactic)), `${id}: ${tactic}`);
   }
   const ploys = Object.values(FACTION_MAP).flatMap((faction) => faction.ploys.map((ploy) => ploy.id));
@@ -735,6 +744,15 @@ describe("cuándo se ofrece una regla", () => {
     assert.equal(without(effect("sc-targeting-oculars"), (scene) => attacker(scene, { loadout: null })), false);
     assert.equal(without(effect("siege-specialist"), (scene) => attacker(scene, { loadout: { choices: {}, equipment: [] } })), false);
     assert.equal(without(effect("siege-specialist"), (scene) => attacker(scene, { loadout: { choices: { secondary: "siege-specialist" }, equipment: [] } })), true);
+  });
+
+  test("las mejoras de montura solo valen para quien las eligió", () => {
+    for (const id of ["edm-up-speartip-first", "edm-up-bladed-stance", "edm-up-focused-reflection", "edm-up-spectral-nimbus"]) {
+      assert.equal(without(effect(id), (scene) => scene), true, id);
+      const side = effect(id).when[0] === "target" ? "defender" : "attacker";
+      const unpicked = (scene: CombatScene) => ({ ...scene, [side]: { ...scene[side], loadout: { choices: {}, equipment: [] } } });
+      assert.equal(without(effect(id), unpicked), false, id);
+    }
   });
 
   test("un ardid de otro punto de inflexión ya no vale", () => {

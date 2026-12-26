@@ -30,7 +30,7 @@ export function LoadoutDetails({ factionId, loadout }: { factionId: string; load
   return (
     <ul className="divide-y divide-[var(--border-subtle)]">
       {choices.map(({ title, option }) => (
-        <Item key={title} option={option} tag={title} />
+        <Item key={option.id} option={option} tag={title} />
       ))}
       {equipment.map(({ option, isUniversal }) => (
         <Item key={option.id} option={option} tag={isUniversal ? "Universal" : "De facción"} />

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { GRENADE_SPLITS } from "../../data/grenades";
-import { FACTION_LOADOUTS, MAX_EQUIPMENT, UNIVERSAL_EQUIPMENT, type LoadoutOption } from "../../data/loadouts";
+import { FACTION_LOADOUTS, MAX_EQUIPMENT, MAX_UPGRADES, UNIVERSAL_EQUIPMENT, type LoadoutOption } from "../../data/loadouts";
 import { isLoadoutComplete, loadoutChoosers, type Loadout } from "../../lib/loadout";
 import type { RoomSnapshot } from "../../types/game";
 import { LoadoutDetails } from "../board/LoadoutStrip";
@@ -54,6 +54,8 @@ export function LoadoutScreen({
   const factionChoices = FACTION_LOADOUTS[factionId]?.choices ?? [];
   const missingChoice = factionChoices.some(({ id }) => draft.choices[id] === undefined);
   const count = draft.equipment.length;
+  const upgradeGroups = FACTION_LOADOUTS[factionId]?.upgrades;
+  const upgrades = draft.upgrades ?? [];
 
   useEffect(() => {
     rootRef.current?.focus({ preventScroll: true });
@@ -69,6 +71,12 @@ export function LoadoutScreen({
       choices,
       equipment: equipment.includes(id) ? equipment.filter((item) => item !== id) : [...equipment, id],
     }));
+
+  const toggleUpgrade = (id: string) =>
+    setDraft((prev) => {
+      const taken = prev.upgrades ?? [];
+      return { ...prev, upgrades: taken.includes(id) ? taken.filter((item) => item !== id) : [...taken, id] };
+    });
 
   const choose = (id: string, optionId: string) =>
     setDraft((prev) => ({ ...prev, choices: { ...prev.choices, [id]: optionId } }));
@@ -161,6 +169,37 @@ export function LoadoutScreen({
                   </section>
                 );
               })}
+              {upgradeGroups?.map(({ templateId, title, options }) => {
+                const picked = options.filter((option) => upgrades.includes(option.id));
+                return (
+                  <section key={templateId} aria-label={title}>
+                    <h2 className="text-xl font-bold uppercase leading-none">{title}</h2>
+                    <p className="mb-2 mt-1 text-sm leading-snug text-[var(--dim)]">Hasta {MAX_UPGRADES} distintas para esta batalla.</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {options.map((option) => {
+                        const isIn = upgrades.includes(option.id);
+                        return (
+                          <HudChip
+                            key={option.id}
+                            selected={isIn}
+                            disabled={!isIn && picked.length >= MAX_UPGRADES}
+                            className="disabled:opacity-45"
+                            onClick={() => toggleUpgrade(option.id)}
+                          >
+                            {option.name}
+                          </HudChip>
+                        );
+                      })}
+                    </div>
+                    <div role="status" className="mt-2 flex min-h-10 flex-col gap-1.5 text-[15px] leading-snug">
+                      {picked.length === 0 ? <p>Sin mejoras todavía. Al elegir una aquí se lee qué hace.</p> : null}
+                      {picked.map((option) => (
+                        <p key={option.id}>{`${option.name} (${option.englishName}): ${option.text}`}</p>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
               {FACTION_LOADOUTS[factionId] ? equipmentList("Equipo de facción", FACTION_LOADOUTS[factionId].equipment) : null}
               {equipmentList("Equipo universal", UNIVERSAL_EQUIPMENT)}
             </>
@@ -217,7 +256,9 @@ export function LoadoutScreen({
               icon={<Check aria-hidden="true" className="h-6 w-6" />}
               onClick={() => {
                 setSent(true);
-                onConfirm(draft);
+                const sent = upgradeGroups ? { ...draft, upgrades } : draft;
+                setDraft(sent);
+                onConfirm(sent);
               }}
             >
               {busy

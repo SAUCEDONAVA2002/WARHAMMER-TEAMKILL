@@ -5551,6 +5551,212 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Infantería de línea disciplinada de Krieg"
         ]
+      },
+      {
+        "id": "death-korps-spotter",
+        "name": "Observador",
+        "codename": "",
+        "role": "Observador de artillería",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-19.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-spotter-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-spotter-w2",
+            "name": "Barrera de mortero",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada (solo Carrera)",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "death-korps-spotter-w3",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señalar",
+            "description": "1 PA, Apoyo: elige un enemigo visible. Hasta el final del punto de inflexión, cuando un Death Korps a 3\" o menos de este agente le dispare, sus armas a distancia tienen Buscar (Ligero) y ese enemigo no puede quedar oscurecido. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Observador de artillería"
+        ]
+      },
+      {
+        "id": "death-korps-veteran",
+        "name": "Veterano",
+        "codename": "",
+        "role": "Guardia veterano",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-20.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-veteran-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-veteran-w2",
+            "name": "Brazo biónico",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Guardia veterano",
+            "description": "Al activarse puede recibir una Orden de la Guardia."
+          },
+          {
+            "name": "Biónica",
+            "description": "El daño Normal de 3 o más le inflige 1 menos."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Guardia veterano"
+        ]
+      },
+      {
+        "id": "death-korps-vox-operator",
+        "name": "Operador de Vox",
+        "codename": "",
+        "role": "Operador de comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-21.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-vox-operator-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-vox-operator-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Retransmitir órdenes",
+            "description": "Una vez por punto de inflexión, al recibir una Orden de la Guardia fuera de zona de control enemiga, puede retransmitirla: la reciben todos los Death Korps de la zona y este agente resta 1 a su LPA hasta el final de su próxima activación."
+          },
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro Death Korps visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Operador de comunicaciones"
+        ]
+      },
+      {
+        "id": "death-korps-zealot",
+        "name": "Fanático",
+        "codename": "",
+        "role": "Predicador del Emperador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/death-korps/op-22.jpg",
+        "weapons": [
+          {
+            "id": "death-korps-zealot-w1",
+            "name": "Rifle láser",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "death-korps-zealot-w2",
+            "name": "Bayoneta",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "El Emperador protege",
+            "description": "Cuando le disparan puede repetir cualquiera de sus dados de defensa."
+          },
+          {
+            "name": "Cartilla inspiradora",
+            "description": "Apoyo: las armas de los Death Korps a 3\" o menos de este agente tienen Severo."
+          }
+        ],
+        "keywords": [
+          "Korps de la Muerte de Krieg",
+          "Imperium",
+          "Predicador del Emperador"
+        ]
       }
     ]
   },

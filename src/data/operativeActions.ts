@@ -75,7 +75,11 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "corsair-starstorm-duellist": [act("Ráfaga de pistolas")],
     "corsair-way-seeker": [act("Pliegue disforme"), act("Escudo protector")],
   },
-  "death-korps": { "death-korps-medic": [act("Botiquín")] },
+  "death-korps": {
+    "death-korps-medic": [act("Botiquín")],
+    "death-korps-spotter": [act("Señalar")],
+    "death-korps-vox-operator": [act("Señal")],
+  },
   "elucidian-starstriders": {
     canid: [act("Recoger")],
     "death-cult-executioner": [act("Asesino entrenado")],

@@ -16,6 +16,8 @@ export interface WeaponProfile {
   rules: string[];
   /** Granada del equipo o de la regla del agente: no viene en su ficha. */
   grenade?: import("../data/grenades").GrenadeKind;
+  /** Equipo que la da una vez por punto de inflexión a todo el comando. */
+  sharedGear?: string;
 }
 
 export interface OperativeRule {
@@ -181,6 +183,8 @@ export interface StagePower {
   cost: number;
   /** Ardid de tiroteo que gasta. */
   ploy?: string;
+  /** Regla que lo deja a 0 PM: su uso también se apunta. */
+  free?: string;
   /** De las que comparten grupo solo se usa una por tirada. */
   group?: string;
   /** Tiene límite de usos: hay que apuntarlo. */

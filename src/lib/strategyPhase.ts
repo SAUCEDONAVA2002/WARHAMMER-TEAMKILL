@@ -18,13 +18,24 @@ export const ployEntry = (
   round: number,
   name: string,
   ploy: { id: string; name: string; cpCost: number; kind: "strategy" | "firefight" },
-  { choice, operativeId }: { choice?: { id: string; label: string }; operativeId?: string } = {},
+  {
+    choice,
+    operativeId,
+    cost = ploy.cpCost,
+    free,
+  }: { choice?: { id: string; label: string }; operativeId?: string; cost?: number; free?: { id: string; name: string } } = {},
 ) => ({
   playerId,
   ...(operativeId ? { operativeId } : {}),
   kind: "action" as const,
-  summary: `${name} usa ${ploy.name}${choice ? `, ${choice.label}` : ""} (${ploy.cpCost} PM).`,
-  payload: { ploy: ploy.id, ployRound: round, ployKind: ploy.kind, ...(choice ? { ployChoice: choice.id } : {}) },
+  summary: `${name} usa ${ploy.name}${choice ? `, ${choice.label}` : ""} (${cost} PM${free ? `, ${free.name}` : ""}).`,
+  payload: {
+    ploy: ploy.id,
+    ployRound: round,
+    ployKind: ploy.kind,
+    ...(choice ? { ployChoice: choice.id } : {}),
+    ...(free ? { ployFree: free.id } : {}),
+  },
 });
 
 /** La revancha conserva el registro: lo anterior a ella es de otra partida. */

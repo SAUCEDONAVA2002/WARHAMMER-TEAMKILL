@@ -723,7 +723,7 @@ export function rerollEntry(
   const repeats = `repitió ${count} ${count === 1 ? "dado" : "dados"} con ${power?.name ?? REROLL_NAME[rule]}`;
   const did = power && power.action.kind !== "reroll" ? `usó ${power.name}` : repeats;
   const use = power?.ploy
-    ? { ploy: power.ploy, ployRound: round, ployKind: "firefight" }
+    ? { ploy: power.ploy, ployRound: round, ployKind: "firefight", ...(power.free ? { ployFree: power.free } : {}) }
     : { combatId: combat.id, ...(power ? { [power.tracked ? "effect" : "power"]: power.id } : {}) };
   return {
     operativeId: power ? (side === "attacker" ? combat.attackerOperativeId : combat.defenderOperativeId) : null,

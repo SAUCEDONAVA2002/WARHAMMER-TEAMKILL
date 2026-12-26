@@ -15,6 +15,7 @@ import {
 import type { EffectUse } from "./effectUses";
 import type { CombatSide } from "./fight";
 import { isWounded } from "./kt24Rules";
+import { ployPrice, type PloyPrice } from "./ployCost";
 
 /** Respuestas de quien lanza, por clave de elección. */
 export type Picks = Readonly<Record<string, boolean | string>>;
@@ -38,6 +39,9 @@ export interface PendingUse {
   playerId: string;
   operativeId: string;
   ploy: string | undefined;
+  cost: number;
+  /** Regla que deja gratis ese ardid. */
+  free: PloyPrice["free"];
   choice: string | undefined;
 }
 
@@ -131,6 +135,14 @@ function spent({ id, limit }: Limited, me: SideDraft): boolean {
   return used.length >= times;
 }
 
+/** Lo que paga el agente que la usa: un ardid le puede salir gratis. */
+const priceOf = ({ limit }: Limited, me: SideDraft): PloyPrice =>
+  limit?.ploy
+    ? ployPrice({ id: limit.ploy, kind: "firefight", cpCost: limit.cost ?? 0 }, me, { operative: me.op })
+    : { cost: limit?.cost ?? 0 };
+
+const FREE_USE: PloyPrice = { cost: 0 };
+
 /** Reglas que valen en este ataque y cómo queda después de aplicar las que están puestas. */
 export function resolveEffects(scene: CombatScene): ResolvedEffects {
   const sides = { attacker: draftOf(scene.attacker), defender: draftOf(scene.defender) };
@@ -144,13 +156,15 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
     if (!effect.power) return;
     const { id, name, text, limit } = effect;
     const paid = paidOnSheet(effect, context.me) !== undefined;
+    const { cost, free } = paid ? FREE_USE : priceOf(effect, context.me);
     const group = effect.group ?? limit?.ploy;
     (context.me.effects.powers ??= []).push({
       id,
       name,
-      text,
-      cost: paid ? 0 : (limit?.cost ?? 0),
+      text: free ? `${text} 0 PM: ${free.name}.` : text,
+      cost,
       ...(limit?.ploy && !paid ? { ploy: limit.ploy } : {}),
+      ...(free ? { free: free.id } : {}),
       ...(group ? { group } : {}),
       tracked: limit !== undefined && !paid,
       action: effect.power(context),
@@ -170,8 +184,9 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
     const carried = secondary && side === "attacker";
     const settled = still !== undefined || carried || paidOnSheet(effect, me) !== undefined;
     if (limit && !settled && spent(effect, me)) return;
-    const cost = settled ? 0 : (limit?.cost ?? 0);
-    if (cost > 0 && (!me.canPay || me.commandPoints < cost)) return;
+    const { cost, free } = settled ? FREE_USE : priceOf(effect, me);
+    const spends = cost > 0 || (limit?.ploy !== undefined && !settled);
+    if (spends && (!me.canPay || me.commandPoints < cost)) return;
 
     const options = fact?.options ?? limit?.options ?? [];
     const pick = scene.picks[key];
@@ -188,7 +203,7 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
         key,
         side,
         title: fact?.title ?? effect.name,
-        texts: [fact ? text : effect.text],
+        texts: [fact ? text : effect.text, ...(free ? [`0 PM: ${free.name}.`] : [])],
         on,
         kind: fact ? "fact" : limit ? "use" : "auto",
         cost,
@@ -204,7 +219,7 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
     (me.effects.lines ??= []).push(chosen ? `${effect.name} (${chosen}): ${effect.text}` : text);
     if (limit && !settled) {
       const { id: operativeId, playerId } = me.op;
-      uses.push({ id: effect.id, name: effect.name, playerId, operativeId, ploy: limit.ploy, choice: picked });
+      uses.push({ id: effect.id, name: effect.name, playerId, operativeId, ploy: limit.ploy, cost, free, choice: picked });
     }
   };
 
@@ -214,6 +229,11 @@ export function resolveEffects(scene: CombatScene): ResolvedEffects {
       consider(effect, "attacker");
       consider(effect, "defender");
     }
+  }
+  const { weapon, op } = scene.attacker;
+  if (weapon?.sharedGear && !secondary) {
+    const { id: operativeId, playerId } = op;
+    uses.push({ id: weapon.sharedGear, name: weapon.name, playerId, operativeId, ploy: undefined, cost: 0, free: undefined, choice: undefined });
   }
   return { ...sides, ...shot, choices: [...choices.values()], uses };
 }

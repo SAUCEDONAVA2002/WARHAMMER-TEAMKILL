@@ -1,7 +1,10 @@
 import type { ActionLogEntry } from "../types/game";
 import { sinceRematch } from "./strategyPhase";
 
-/** Un ardid, un equipo, una habilidad con armas o una regla con límite de usos que alguien ya usó en esta partida. */
+/**
+ * Un ardid, un equipo, una habilidad con armas o una regla con límite de usos que alguien ya usó en esta partida.
+ * La regla que dejó gratis un ardid es otro uso, y en `choice` lleva ese ardid.
+ */
 export interface EffectUse {
   id: string;
   playerId: string;
@@ -34,14 +37,14 @@ export function effectUses(logs: readonly UseLog[]): EffectUse[] {
     const id = ploy ? payload.ploy : (payload.effect ?? payload.skillAtArms);
     if (!playerId || typeof id !== "string" || (payload.combatId !== undefined && discarded.has(payload.combatId))) return [];
     const choice = ploy ? payload.ployChoice : payload.effectChoice;
+    const by = {
+      playerId,
+      operativeId: operativeId ?? null,
+      round: typeof payload.ployRound === "number" ? payload.ployRound : round,
+    };
     return [
-      {
-        id,
-        playerId,
-        operativeId: operativeId ?? null,
-        round: typeof payload.ployRound === "number" ? payload.ployRound : round,
-        ...(typeof choice === "string" ? { choice } : {}),
-      },
+      { id, ...by, ...(typeof choice === "string" ? { choice } : {}) },
+      ...(typeof payload.ployFree === "string" ? [{ id: payload.ployFree, ...by, choice: id }] : []),
     ];
   });
 }

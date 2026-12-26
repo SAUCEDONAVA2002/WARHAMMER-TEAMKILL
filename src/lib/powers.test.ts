@@ -215,6 +215,12 @@ describe("cómo queda en el registro", () => {
     assert.deepEqual(usesOf(entry), ["ardid"]);
   });
 
+  test("un ardid gratis no cobra y gasta también la regla que lo regala", () => {
+    const entry = log(power({ kind: "gain", rules: ["Incesante"] }, { ploy: "ardid", free: "sargento", tracked: true }));
+    assert.equal(entry.summary, "Ana usó Poder.");
+    assert.deepEqual(usesOf(entry), ["ardid", "sargento"]);
+  });
+
   test("un equipo con límite se apunta y lo que no tiene límite no", () => {
     const limited = log(power({ kind: "reroll", limit: 1 }, { tracked: true }), ["atk-0"]);
     assert.equal(limited.summary, "Ana repitió 1 dado con Poder.");

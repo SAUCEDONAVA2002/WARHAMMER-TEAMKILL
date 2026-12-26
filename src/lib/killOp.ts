@@ -101,7 +101,7 @@ export function withKillOp(player: PlayerRecord, tally: KillTally | undefined): 
 
 export function fallRulesFor(
   viewer: PlayerRecord,
-  fallen: { op: OperativeState; side: "own" | "enemy" },
+  fallen: { op: OperativeState; side: "own" | "enemy"; before?: OperativeState },
   squad: OperativeState[],
 ): FallRule[] {
   return FALL_RULES.filter(
@@ -109,6 +109,7 @@ export function fallRulesFor(
       rule.factionId === viewer.factionId &&
       rule.fallen === fallen.side &&
       (!rule.token || tokensOn(fallen.op, rule.token, viewer.id) > 0) &&
+      !fallen.before?.tokens?.some(({ id }) => id === rule.unlessHad) &&
       (!rule.onlyFor || rule.onlyFor.includes(fallen.op.templateId)) &&
       (!rule.needs ||
         squad.some((op) => op.templateId === rule.needs && !isIncapacitated(op.maxWounds, op.damage))),

@@ -145,7 +145,8 @@ describe("Frenesí", () => {
       room: { round, activeOperativeId: null },
     })[0];
 
-  test("sin heridas sigue en pie hasta que acaba su activación", () => {
+  test("sin heridas sigue en pie, y En guardia, hasta que acaba su activación", () => {
+    assert.deepEqual([mad({ orderState: "conceal" }).orderState, mad({ orderState: "conceal", activated: true }).orderState], ["engage", "conceal"]);
     assert.deepEqual([mad({}).damage, mad({ activated: true }).damage, mad({}, 2).damage], [9, 10, 10]);
   });
 });

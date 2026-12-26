@@ -8,6 +8,8 @@ export interface FallRule {
   needs?: string;
   /** Ficha tuya que tenía que llevar quien cae. */
   token?: string;
+  /** Ficha que, si la llevaba justo antes de caer, hace que ya no se aplique. */
+  unlessHad?: string;
   text: string;
   /** Puntos de mando que se ofrecen con un botón. */
   commandPoints?: number;
@@ -29,6 +31,7 @@ export const FALL_RULES: readonly FallRule[] = [
   {
     factionId: "fellgor-ravagers",
     fallen: "own",
+    unlessHad: "fr-frenzy",
     text: "Si no había tenido Frenesí, ponle esa ficha: sigue en juego, aunque para el rival ya cuenta como baja.",
   },
   {

@@ -111,7 +111,7 @@ export function AgentCard({
               {action.kind === "react" ? (
                 <span aria-hidden="true" className="fx-ready absolute inset-0 z-[2] bg-gradient-to-t from-[var(--life)] to-transparent" />
               ) : null}
-              <TokenBadges op={op} className="absolute inset-x-1 bottom-1 z-[3]" />
+              <TokenBadges op={op} max={3} className="absolute inset-x-1 bottom-1 z-[3]" />
               <WoundFxLayer fx={fx} />
             </button>
             <div className="card-stats flex w-[60px] shrink-0 flex-col gap-px bg-[var(--border-subtle)] pl-px max-[359px]:w-[54px]">

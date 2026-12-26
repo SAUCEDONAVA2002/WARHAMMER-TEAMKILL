@@ -137,7 +137,7 @@ export function withTokens(logs: readonly TokenLog[], table: Table): OperativeSt
       return def && !hasEnded(def, token, op, table);
     });
     if (tokens.length === 0) return op;
-    return { ...op, tokens, ...(isUndying({ tokens }) ? { damage: Math.min(op.damage, op.maxWounds - 1) } : {}) };
+    return { ...op, tokens, ...(isUndying({ tokens }) ? { damage: Math.min(op.damage, op.maxWounds - 1), orderState: "engage" as const } : {}) };
   });
 }
 

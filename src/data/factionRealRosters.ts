@@ -13005,6 +13005,241 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Antitanque Pesado"
         ]
+      },
+      {
+        "id": "kommandos-bomb-squig",
+        "name": "Garrapato Bomba",
+        "codename": "",
+        "role": "Bomba viviente",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/kommandos/op-08.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-bomb-squig-w1",
+            "name": "Explosivos",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 1\"",
+              "Limitada 1",
+              "Explosivo*"
+            ]
+          },
+          {
+            "id": "kommandos-bomb-squig-w2",
+            "name": "Mordisco",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Explosivo",
+            "description": "Regla de arma: puede disparar en alcance de control enemigo sin elegir objetivo; él mismo es el objetivo principal y no puede tener cobertura ni oscurecimiento."
+          },
+          {
+            "name": "Tonto",
+            "description": "No puede tener orden Oculto; solo Carga, Correr, Combatir, Reposición y Disparar, con armas de su ficha."
+          },
+          {
+            "name": "¡Bum!",
+            "description": "Si queda incapacitado sin haber usado sus explosivos, tira dados: con algún 4+ dispara gratis los explosivos antes de retirarse."
+          },
+          {
+            "name": "Prescindible",
+            "description": "No cuenta para ciertas condiciones de victoria y PV de matar, escapar o sobrevivir del rival."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Bomba viviente"
+        ]
+      },
+      {
+        "id": "kommandos-boy",
+        "name": "Chiko Komando",
+        "codename": "",
+        "role": "Tropa de Asalto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-09.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-boy-w1",
+            "name": "Piztola",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "kommandos-boy-w2",
+            "name": "Rebanadora",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Trukoz táktikoz",
+            "description": "Una vez por punto de inflexión cada una, un Chiko Komando lanza Granada de humo y otro Granada aturdidora sin gastar usos del equipo."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Tropa de Asalto"
+        ]
+      },
+      {
+        "id": "kommandos-slasha-boy",
+        "name": "Chiko Rajador",
+        "codename": "",
+        "role": "Duelista",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-10.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-slasha-boy-w1",
+            "name": "Cuchillos arrojadizos",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 6\"",
+              "Silenciosa"
+            ]
+          },
+          {
+            "id": "kommandos-slasha-boy-w2",
+            "name": "Rebanadoras gemelas",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "¿Eso es to'?",
+            "description": "Tras Combatir o contraatacar, si no queda incapacitado, puede infligir 1D3 de daño al enemigo de esa secuencia."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Duelista"
+        ]
+      },
+      {
+        "id": "kommandos-snipa-boy",
+        "name": "Chiko Franko",
+        "codename": "",
+        "role": "Francotirador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/kommandos/op-11.jpg",
+        "weapons": [
+          {
+            "id": "kommandos-snipa-boy-w1",
+            "name": "Gran akribillador con mira (oculto)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada",
+              "Silenciosa",
+              "Posición oculta*"
+            ]
+          },
+          {
+            "id": "kommandos-snipa-boy-w2",
+            "name": "Gran akribillador con mira (inmóvil)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada"
+            ]
+          },
+          {
+            "id": "kommandos-snipa-boy-w3",
+            "name": "Gran akribillador con mira (barrido)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "kommandos-snipa-boy-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Posición oculta",
+            "description": "Solo puede usar el perfil oculto la primera vez que dispara en la batalla."
+          }
+        ],
+        "keywords": [
+          "Kommandos",
+          "Xenos",
+          "Francotirador"
+        ]
       }
     ]
   },

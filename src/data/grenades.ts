@@ -108,6 +108,7 @@ export const GRENADIERS: Readonly<Record<string, Readonly<Record<string, Grenadi
 /** Ficha que, una vez por punto de inflexión cada una, lanza humo y aturdidora sin gastar usos. */
 export const ONCE_PER_ROUND_THROWERS: Readonly<Record<string, string>> = {
   kasrkin: "soldado-kasrkin",
+  kommandos: "kommandos-boy",
   "scout-squad": "warrior",
 };
 
@@ -120,6 +121,7 @@ export const GRENADE_BANS: Readonly<Record<string, Readonly<Record<string, "weap
   "farstalker-kinband": { hound: "all" },
   "gellerpox-infected": { "gellerpox-glitchling": "all" },
   "inquisitorial-agents": { "inquisitorial-agents-autosavant": "all", "inquisitorial-agents-mystic": "weapons" },
+  kommandos: { "kommandos-bomb-squig": "all" },
   "nobz-mob": { "nobz-mob-klaw-boss": "all" },
   ratlings: { battlemutt: "all" },
   sanctifiers: { cherub: "all" },

@@ -138,7 +138,7 @@ const RULES: Record<string, RosterRule> = {
     shared: [{ ids: ["artillero-kasrkin", "francotirador-kasrkin"], max: 4 }],
     start: { "artillero-kasrkin": 3 },
   },
-  kommandos: { leaders: ["kommandos-boss-nob"], weight: { "kommandos-grot": 0.5 } },
+  kommandos: { leaders: ["kommandos-boss-nob"], repeatable: ["kommandos-boy"], weight: { "kommandos-grot": 0.5, "kommandos-bomb-squig": 0.5 } },
   "legion-of-the-damned": { leaders: ["legion-of-the-damned-sergeant"], repeatable: ["legion-of-the-damned-spectral-legionnaire"] },
   legionaries: { leaders: ["legionaries-aspiring-champion", "legionaries-chosen"], repeatable: ["legionaries-warrior"] },
   mandrakes: { leaders: ["mandrakes-nightfiend"], repeatable: ["mandrakes-warrior"] },

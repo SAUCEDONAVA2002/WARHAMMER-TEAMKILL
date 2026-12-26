@@ -14330,7 +14330,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 16,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-08.jpg",
         "weapons": [
           { "id": "nobz-mob-killa-boss-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 5, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
           { "id": "nobz-mob-killa-boss-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Equilibrado"] },
@@ -14402,7 +14402,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-09.jpg",
         "weapons": [
           { "id": "nobz-mob-hacka-boss-w1", "name": "Piztola", "kind": "ranged", "atk": 4, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Alcance 8\""] },
           { "id": "nobz-mob-hacka-boss-w2", "name": "Rebanadora enorme", "kind": "melee", "atk": 5, "hit": 4, "dmgNormal": 6, "dmgCrit": 7, "rules": [] }
@@ -14444,7 +14444,7 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
         "save": 5,
         "wounds": 15,
         "baseMm": 40,
-        "portraitUrl": "",
+        "portraitUrl": "/operatives/nobz-mob/op-of-10.jpg",
         "weapons": [
           { "id": "nobz-mob-klobber-boss-w1", "name": "Kombi-kohete (kohete)", "kind": "ranged", "atk": 6, "hit": 5, "dmgNormal": 4, "dmgCrit": 5, "rules": ["Alcance 8\"", "Área 1\"", "Limitada 1"] },
           { "id": "nobz-mob-klobber-boss-w2", "name": "Kombi-kohete (akribillador)", "kind": "ranged", "atk": 5, "hit": 5, "dmgNormal": 3, "dmgCrit": 4, "rules": ["Equilibrado"] },

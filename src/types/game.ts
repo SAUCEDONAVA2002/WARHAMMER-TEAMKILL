@@ -432,6 +432,8 @@ export interface RoomMapRecord {
   density: "low" | "medium" | "high";
   /** Sin valor en los mapas guardados antes de Killzone: Volkus. */
   scenario?: "volkus" | "generic";
+  /** Mesa de 3 jugadores. Sin valor en los mapas guardados antes de la rectangular: son hexagonales. */
+  board?: "hex" | "rectangle";
   generatorVersion: number;
 }
 

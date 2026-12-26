@@ -1,35 +1,29 @@
 import {
-  lazy,
-  Suspense,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
   type PointerEvent,
 } from "react";
-import { Box, Check, ChevronLeft, ChevronRight, Crosshair, Minus, Pencil, Plus, RotateCcw, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Crosshair, Minus, Pencil, Plus, RotateCcw, X } from "lucide-react";
 import { getEffectiveStats } from "../../lib/kt24Rules";
-import { hasMiniature } from "../../lib/miniatureKey";
 import type { FactionData, OperativeState, PlayerRecord, WeaponProfile } from "../../types/game";
-import { BottomSheet, HudButton, IconButton, SegmentedBar } from "../hud";
+import { HudButton, IconButton, SegmentedBar } from "../hud";
 import { AgentArt, WoundFxLayer } from "./AgentArt";
 import { AGENT_ACTION_TEXT } from "./AgentCard";
 import { AgentSheetData, OrderSwitch } from "./AgentSheetData";
 import { isHurt, isStanding, resolvePortrait, splitAgentName, type AgentAction } from "./boardUtils";
 import { FitText } from "./FitText";
+import { MiniPhotoControls } from "./MiniPhotoControls";
 import { StatIcon, type StatKind } from "./icons";
 import { Portrait } from "./Portrait";
 import type { BoardState } from "./useBoardState";
 import { useWoundFx } from "./useWoundFx";
 
-const MiniatureViewer3D = lazy(() =>
-  import("../MiniatureViewer3D").then((module) => ({ default: module.MiniatureViewer3D })),
-);
-
 const SWIPE_START_PX = 12;
 const SWIPE_COMMIT_PX = 56;
 
-function StatRail({ op, board, onOpen3D }: { op: OperativeState; board: BoardState; onOpen3D: () => void }) {
+function StatRail({ op, board }: { op: OperativeState; board: BoardState }) {
   const template = board.templateOf(op);
   const stats = getEffectiveStats(template, op);
   const slowed = stats.mov < template.mov;
@@ -64,17 +58,6 @@ function StatRail({ op, board, onOpen3D }: { op: OperativeState; board: BoardSta
           </div>
         ))}
       </dl>
-      {hasMiniature(template) ? (
-        <button
-          type="button"
-          aria-label={`Ver a ${op.customName} en 3D`}
-          onClick={onOpen3D}
-          className="hud-cut-sm hud-press font-sheet flex min-h-11 flex-[0.6] items-center justify-center gap-1.5 bg-[var(--surface-2)] text-xl font-bold"
-        >
-          <Box aria-hidden="true" className="h-5 w-5 text-[var(--accent-text)]" />
-          3D
-        </button>
-      ) : null}
     </div>
   );
 }
@@ -259,7 +242,6 @@ export function AgentSheet({
   const gesture = useRef<{ x: number; y: number; swiping: boolean } | null>(null);
   const [direction, setDirection] = useState<"fx-next" | "fx-prev" | "fx-hero">("fx-hero");
   const [renaming, setRenaming] = useState(false);
-  const [viewerOpen, setViewerOpen] = useState(false);
 
   const template = board.templateOf(op);
   const fx = useWoundFx(op);
@@ -338,7 +320,7 @@ export function AgentSheet({
       ref={dialogRef}
       aria-label={`Ficha de ${name}`}
       onCancel={(event) => {
-        // React sube el «cancel» del visor 3D, que es otro diálogo dentro de este.
+        // React sube el «cancel» del selector de fotos, que no debe cerrar la ficha.
         if (event.target !== event.currentTarget) return;
         event.preventDefault();
         if (renaming) setRenaming(false);
@@ -416,7 +398,7 @@ export function AgentSheet({
                 hurt || down ? "border-[var(--danger-text)]" : isActive ? "border-[var(--amber)]" : "border-[var(--accent)]"
               } ${fx?.kind === "damage" ? (fx.strong ? "animate-battle-shake-strong" : "animate-battle-shake") : ""}`}
             >
-              <StatRail key={op.id} op={op} board={board} onOpen3D={() => setViewerOpen(true)} />
+              <StatRail key={op.id} op={op} board={board} />
               <div ref={artRef} className="art-corners relative min-w-0 flex-1">
                 <div key={op.id} className={`absolute inset-0 ${direction}`}>
                   <AgentArt op={op} src={portrait} stampSize="text-4xl" />
@@ -453,6 +435,9 @@ export function AgentSheet({
               </p>
             ) : null}
             <OrderSwitch op={op} editable={editable && !down} onChange={(order) => board.setOrder(op, order)} />
+            {faction && !board.isSpectator && op.playerId === board.current?.id ? (
+              <MiniPhotoControls factionId={faction.id} templateId={op.templateId} />
+            ) : null}
             <div className="mt-2">
               <AgentSheetData
                 op={op}
@@ -536,20 +521,6 @@ export function AgentSheet({
           </div>
         </footer>
       </div>
-
-      <BottomSheet open={viewerOpen && hasMiniature(template)} onClose={() => setViewerOpen(false)} title="Figura en 3D">
-        <Suspense fallback={<p role="status" className="flex h-72 items-center justify-center text-[var(--dim)]">Cargando la miniatura</p>}>
-          <MiniatureViewer3D
-            operative={template}
-            factionName={faction?.name ?? owner.factionId}
-            factionColor={owner.colorHex}
-            allegiance={faction?.allegiance ?? "Imperium"}
-            portraitUrl={portrait ?? undefined}
-            wounded={hurt}
-            incapacitated={down}
-          />
-        </Suspense>
-      </BottomSheet>
     </dialog>
   );
 }

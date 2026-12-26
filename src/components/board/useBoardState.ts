@@ -30,6 +30,7 @@ import { ployPrice, ployQuestions, type PloyPayer, type PloyPrice } from "../../
 import { grenadesOf, withGrenades, type GrenadeState } from "../../lib/grenades";
 import { killTallies, withKillOp } from "../../lib/killOp";
 import type { Loadout } from "../../lib/loadout";
+import { useMiniPhotos, withMiniPhotos } from "../../lib/miniPhotos";
 import {
   actionCost,
   actionEntry,
@@ -121,7 +122,12 @@ export function useBoardState({
 
   const optimisticOps = useOptimistic(snapshot.operatives);
   const optimisticPlayers = useOptimistic(snapshot.players);
-  const operatives = optimisticOps.merged;
+  const photoVersion = useMiniPhotos();
+  const ownFactionId = snapshot.players.find((p) => p.id === currentPlayerId && !p.isSpectator)?.factionId;
+  const operatives = useMemo(
+    () => (ownFactionId ? withMiniPhotos(optimisticOps.merged, currentPlayerId, ownFactionId) : optimisticOps.merged),
+    [optimisticOps.merged, currentPlayerId, ownFactionId, photoVersion],
+  );
   const [pendingUses, setPendingUses] = useState<PendingUses>({ added: [], undone: [] });
   const savedUseIds = useRef(new Map<string, string>());
   const actionUses = withPendingUses(snapshot.actionUses ?? [], pendingUses.added, pendingUses.undone);

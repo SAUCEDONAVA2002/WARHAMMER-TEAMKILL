@@ -15,6 +15,7 @@ import {
 import { canChoose, resolveArmament, weaponOptionsOf } from "../../data/weaponOptions";
 import { optionLabel, squadCopies, type WeaponChoices } from "../../lib/armament";
 import type { OperativeSeedInput } from "../../lib/backend";
+import { miniPhoto, useMiniPhotos } from "../../lib/miniPhotos";
 import type { FactionData } from "../../types/game";
 import { Pop } from "../hud";
 import { StatIcon } from "../OperativeCard";
@@ -55,6 +56,8 @@ function blockMessage(block: AddBlock, name: string, faction: FactionData): stri
 
 export function AgentsStep({ faction, squad, getRoster, onChange, choices, onChoose, onReset }: AgentsStepProps) {
   const [notice, setNotice] = useState<string | null>(null);
+  useMiniPhotos();
+  const photoOf = (templateId: string, official: string) => miniPhoto(faction.id, templateId) ?? official;
   const catalog = useMemo(
     () => getRoster(faction.id, Object.fromEntries(faction.operatives.map((op) => [op.id, 1]))),
     [faction, getRoster],
@@ -115,7 +118,7 @@ export function AgentsStep({ faction, squad, getRoster, onChange, choices, onCho
           <div aria-hidden="true" className="flex min-w-0 flex-1 gap-[3px]">
             {picked.map((op, index) => (
               <span key={index} className="relative h-10 min-w-0 max-w-10 flex-1 overflow-hidden bg-[var(--surface-2)]">
-                <Portrait src={op.portraitUrl} faction={faction} className="h-full w-full" />
+                <Portrait src={photoOf(op.templateId, op.portraitUrl)} faction={faction} className="h-full w-full" />
               </span>
             ))}
           </div>
@@ -167,7 +170,7 @@ export function AgentsStep({ faction, squad, getRoster, onChange, choices, onCho
                 >
                   <Portrait
                     eager
-                    src={op.portraitUrl}
+                    src={photoOf(id, op.portraitUrl)}
                     faction={faction}
                     className={`en-art h-[clamp(120px,36vw,170px)] w-full ${isIn ? "" : "opacity-40 grayscale"}`}
                   />

@@ -39,6 +39,10 @@ function tableStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
       `Une dos tableros por su lado de ${inches(30)}: la mesa queda de ${inches(30)} × ${inches(44)}.`,
       `Se juega dentro del hexágono; las puntas de la mesa quedan fuera.`,
     ],
+    rectangle: [
+      `Une dos tableros por su lado de ${inches(30)}: la mesa queda de ${inches(30)} × ${inches(44)} y se usa completa.`,
+      `${names[0]} se pone en un borde corto; ${names[1]} y ${names[2]}, en los bordes largos, frente a frente.`,
+    ],
     quarters: [
       `Une dos tableros por su lado de ${inches(30)}: la mesa queda de ${inches(30)} × ${inches(44)}.`,
       `Cada quien toma una esquina: ${names[0]} y ${names[1]} comparten un borde corto, ${names[2]} y ${names[3]} el otro.`,
@@ -56,7 +60,8 @@ function tableStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
   };
 }
 
-function centerStep(map: GeneratedMap): AssemblyStep {
+function centerStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
+  if (map.variant === "rectangle") return rectangleCenterStep(map, seats);
   return {
     id: "center",
     title: "El centro",
@@ -66,6 +71,22 @@ function centerStep(map: GeneratedMap): AssemblyStep {
         ? `A ${inches(map.width / 2)} de un borde y ${inches(map.height / 2)} del otro.`
         : `En la junta de los dos tableros, a ${inches(15)} de cada borde largo.`,
       "Ahí va el objetivo 1. Los demás objetivos se miden desde este punto.",
+    ],
+    note: null,
+    dimensions: centerDimensions(map),
+    letter: null,
+    showsObjectives: "center",
+  };
+}
+
+function rectangleCenterStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
+  return {
+    id: "center",
+    title: "Objetivo 1",
+    subtitle: "A la misma distancia de las tres zonas",
+    lines: [
+      `A ${inches(map.width / 2)} de cada borde largo y a ${inches(Math.abs(map.objectives[0]?.y ?? 0))} de la junta de los tableros, hacia ${seats[0]?.name}.`,
+      "Los demás objetivos se miden desde el centro de la mesa, que está en la junta.",
     ],
     note: null,
     dimensions: centerDimensions(map),
@@ -93,7 +114,18 @@ function cornersStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
   };
 }
 
-function zonesStep(map: GeneratedMap): AssemblyStep {
+function rectangleZoneLines({ zones, width, height }: GeneratedMap, seats: Seat[]): string[] {
+  const [short, long] = zones;
+  if (!short || !long) return [];
+  const free = height / 2 - Math.max(...long.outline.map((p) => p.y));
+  return [
+    `Cada zona ocupa ${inches(short.width)} de su borde y entra ${inches(short.depth)}.`,
+    `${seats[0]?.name}: al centro del borde corto, a ${inches((width - short.width) / 2)} de cada esquina.`,
+    `${seats[1]?.name} y ${seats[2]?.name}: en los bordes largos, a ${inches(free)} del otro borde corto.`,
+  ];
+}
+
+function zonesStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
   const depth = map.zones[0]?.depth ?? 0;
   const line =
     map.variant === "hex"
@@ -105,7 +137,7 @@ function zonesStep(map: GeneratedMap): AssemblyStep {
     id: "zones",
     title: "Zonas de despliegue",
     subtitle: "Iguales para todos",
-    lines: [line],
+    lines: map.variant === "rectangle" ? rectangleZoneLines(map, seats) : [line],
     note: null,
     dimensions: zoneDimensions(map),
     letter: null,
@@ -113,14 +145,17 @@ function zonesStep(map: GeneratedMap): AssemblyStep {
   };
 }
 
-function objectivesStep(map: GeneratedMap): AssemblyStep {
+function objectivesStep(map: GeneratedMap, seats: Seat[]): AssemblyStep {
   const mine = map.objectives.find((objective) => objective.owner === 0);
+  const each = map.objectives.flatMap((objective) =>
+    objective.owner === null ? [] : [`${seats[objective.owner]?.name}. ${objectivePlacement(map, objective)}`],
+  );
   const numbers = map.objectives.filter((o) => o.owner !== null).map((o) => String(o.number));
   return {
     id: "objectives",
     title: `Objetivos ${list(numbers)}`,
     subtitle: "Uno por jugador",
-    lines: mine ? [objectivePlacement(map, mine)] : [],
+    lines: map.variant === "rectangle" ? each : mine ? [objectivePlacement(map, mine)] : [],
     note: "Se mide al centro de la ficha, de pie en tu lado y mirando al centro.",
     dimensions: objectiveDimensions(map),
     letter: null,
@@ -158,10 +193,10 @@ function pieceSteps(map: GeneratedMap, seats: Seat[]): AssemblyStep[] {
 export function assemblySteps(map: GeneratedMap, seats: Seat[]): AssemblyStep[] {
   return [
     tableStep(map, seats),
-    centerStep(map),
+    centerStep(map, seats),
     ...(map.variant === "hex" ? [cornersStep(map, seats)] : []),
-    zonesStep(map),
-    objectivesStep(map),
+    zonesStep(map, seats),
+    objectivesStep(map, seats),
     ...pieceSteps(map, seats),
   ];
 }

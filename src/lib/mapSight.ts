@@ -86,9 +86,11 @@ export interface Front {
   out: Point;
 }
 
-/** Un frente y los muros vistos desde él: `u` corre por el frente y `h` se aleja de la zona. */
+/** Un frente y los muros vistos desde él: cada muro es una lista u, h, u, h... `u` corre por el frente y `h` se aleja de la zona. */
 interface Screen extends Front {
-  walls: Array<ReadonlyArray<{ u: number; h: number }>>;
+  walls: Float64Array[];
+  /** Muro que tapó el frente entero al último tirador: suele tapárselo también al siguiente. */
+  lastCover: number;
 }
 
 const alongFront = ({ from, to, length }: Front, p: Point): number =>
@@ -110,36 +112,75 @@ function clip(polygon: ReadonlyArray<{ u: number; h: number }>, limit: number, s
 function screenFor(front: Front, corners: ReadonlyArray<readonly Point[]>): Screen {
   const walls = corners
     .map((polygon) => clip(polygon.map((p) => ({ u: alongFront(front, p), h: awayFromFront(front, p) })), 0, 1))
-    .filter((polygon) => polygon.length > 0);
-  return { ...front, walls };
+    .filter((polygon) => polygon.length > 0)
+    .map((polygon) => Float64Array.from(polygon.flatMap(({ u, h }) => [u, h])));
+  return { ...front, walls, lastCover: 0 };
 }
 
-/** Pulgadas del frente a las que llega una línea limpia desde `shooter`. Exacto: junta la sombra de cada muro. */
-function litLength(shooter: Point, screen: Screen): number {
-  const { length } = screen;
-  const height = awayFromFront(screen, shooter);
-  if (height < 1e-3) return 0;
-  const origin = alongFront(screen, shooter);
-  const ceiling = height - 1e-6;
-  const shadows: Array<readonly [number, number]> = [];
-  for (const wall of screen.walls) {
-    let start = Infinity;
-    let end = -Infinity;
-    const isBeyond = wall.some(({ h }) => h > ceiling);
-    for (const { u, h } of isBeyond ? clip(wall, ceiling, -1) : wall) {
+/** Escribe en `shadow` el tramo del frente que tapa un muro, contando solo la parte más baja que `ceiling`. */
+function castShadow(wall: Float64Array, origin: number, height: number, ceiling: number, shadow: Float64Array): void {
+  let start = Infinity;
+  let end = -Infinity;
+  for (let i = 0; i < wall.length; i += 2) {
+    const u = wall[i]!;
+    const h = wall[i + 1]!;
+    const isIn = h <= ceiling;
+    if (isIn) {
       const at = origin + ((u - origin) * height) / (height - h);
       if (at < start) start = at;
       if (at > end) end = at;
     }
-    if (end > 0 && start < length) shadows.push([start, end]);
+    const k = (i + 2) % wall.length;
+    const nextH = wall[k + 1]!;
+    if (isIn === nextH <= ceiling) continue;
+    const cut = u + ((wall[k]! - u) * (ceiling - h)) / (nextH - h);
+    const at = origin + ((cut - origin) * height) / (height - ceiling);
+    if (at < start) start = at;
+    if (at > end) end = at;
   }
-  shadows.sort((p, q) => p[0] - q[0]);
+  shadow[0] = start;
+  shadow[1] = end;
+}
+
+const shadow = new Float64Array(2);
+const starts: number[] = [];
+const ends: number[] = [];
+
+/** Pulgadas del frente a las que llega una línea limpia desde `shooter`. Exacto: junta la sombra de cada muro. */
+function litLength(shooter: Point, screen: Screen): number {
+  const { length, walls } = screen;
+  const height = awayFromFront(screen, shooter);
+  if (height < 1e-3) return 0;
+  const origin = alongFront(screen, shooter);
+  const ceiling = height - 1e-6;
+  let count = 0;
+  for (let i = -1; i < walls.length; i += 1) {
+    const index = i < 0 ? screen.lastCover : i;
+    const wall = walls[index];
+    if (!wall) continue;
+    castShadow(wall, origin, height, ceiling, shadow);
+    const start = shadow[0]!;
+    const end = shadow[1]!;
+    if (start <= 0 && end >= length) {
+      screen.lastCover = index;
+      return 0;
+    }
+    if (i < 0 || end <= 0 || start >= length) continue;
+    let k = count;
+    for (; k > 0 && starts[k - 1]! > start; k -= 1) {
+      starts[k] = starts[k - 1]!;
+      ends[k] = ends[k - 1]!;
+    }
+    starts[k] = start;
+    ends[k] = end;
+    count += 1;
+  }
 
   let reached = 0;
   let lit = 0;
-  for (const [start, end] of shadows) {
-    if (start > reached + 1e-5) lit += start - reached;
-    reached = Math.max(reached, end);
+  for (let i = 0; i < count; i += 1) {
+    if (starts[i]! > reached + 1e-5) lit += starts[i]! - reached;
+    reached = Math.max(reached, ends[i]!);
   }
   return reached < length - 1e-5 ? lit + length - reached : lit;
 }

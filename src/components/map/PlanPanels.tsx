@@ -209,8 +209,8 @@ export function BalancePanel({ balance, openLineShare, seats, isVolkus }: Balanc
   );
 }
 
-function volkusBoxes({ players }: GeneratedMap): string {
-  return players === 4
+function volkusBoxes({ players, variant }: GeneratedMap): string {
+  return players === 4 || variant === "rectangle"
     ? "Dos cajas de Killzone: Volkus, una por tablero."
     : "Una caja de Killzone: Volkus. Nombres y letras son los de los mapas oficiales.";
 }

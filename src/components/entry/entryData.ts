@@ -152,7 +152,7 @@ export function leadPortrait(faction?: FactionData): string {
 
 const AVATAR_SIZE_PX = 128;
 
-export async function compressAvatar(file: File): Promise<string> {
+export async function compressAvatar(file: File, sizePx = AVATAR_SIZE_PX): Promise<string> {
   const source = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -160,7 +160,7 @@ export async function compressAvatar(file: File): Promise<string> {
     await img.decode().catch(() => {
       throw new Error("Esa imagen no se puede leer. Prueba con otra foto en JPG o PNG.");
     });
-    const scale = Math.min(1, AVATAR_SIZE_PX / Math.max(img.width, img.height));
+    const scale = Math.min(1, sizePx / Math.max(img.width, img.height));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(img.width * scale));
     canvas.height = Math.max(1, Math.round(img.height * scale));

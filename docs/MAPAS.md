@@ -15,12 +15,13 @@ Hay dos escenarios. **Volkus** es el de siempre: usa las piezas reales de Killzo
 | Terreno pesado, ligero y Vantage | Kill Team 2024 | [4] |
 | Con 3 o 4 jugadores se unen dos tableros por el lado de 30": mesa de 30" × 44" | Kill Team 2021, Critical Ops: Multiplayer | [5] |
 | Con 4 jugadores, zonas de 12" × 6" en las esquinas | Kill Team 2021, Critical Ops: Multiplayer | [5] |
+| Mesa rectangular de 3: una zona al centro de un borde corto, dos en los bordes largos y 18" entre todas | Kill Team 2021, misión Power Nexus de Critical Ops: Multiplayer, con zonas de otro tamaño | [5] |
 
 No encontramos un paquete multijugador oficial con mapas para la edición 2024. La mesa de 3 y 4 jugadores parte del de 2021.
 
 Decisiones propias, sin respaldo oficial:
 
-- Las zonas de 3 jugadores, el tamaño de las piezas y la cantidad de terreno.
+- La forma y el sitio exacto de las zonas de 3 jugadores, el tamaño de las piezas y la cantidad de terreno.
 - El terreno nunca entra en una zona de despliegue. En algunos mapas oficiales sí entra.
 - La simetría de "Otro terreno". La guía oficial recomienda evitarla; aquí se usa porque el objetivo es que nadie tenga ventaja por su lado.
 
@@ -54,7 +55,8 @@ Cuántas piezas se usan:
 
 - **2 jugadores:** una caja completa.
 - **4 jugadores:** dos cajas. Los lados de enfrente repiten el reparto girado 180°.
-- **3 jugadores:** una caja completa, con los dos Stronghold, dentro del hexágono.
+- **3 jugadores, mesa hexagonal:** una caja completa, con los dos Stronghold, dentro del hexágono.
+- **3 jugadores, mesa rectangular:** dos cajas, como con 4, repartidas por los dos tableros.
 
 Con 2 jugadores Volkus solo usa los bordes cortos: en los largos no encontramos ninguna distribución que tape todas las líneas entre zonas (0 de 5 búsquedas de 400 000 pasos).
 
@@ -73,17 +75,32 @@ La comprobación usa el borde de cada zona, por donde sale cualquier línea. Pon
 |---|---|---|
 | 2 | ninguna | 14 % o menos |
 | 4 | ninguna | 14 % o menos |
-| 3 | menos de 1 % | hasta 37 % |
+| 3, mesa rectangular | ninguna | 14 % o menos |
+| 3, mesa hexagonal | menos de 1 % | hasta 37 % |
 
-Con 3 todavía no hay una distribución que cumpla las dos cosas. La hoja del mapa dice cuántas líneas quedan abiertas.
+En el hexágono todavía no hay una distribución que cumpla las dos cosas. La hoja del mapa dice cuántas líneas quedan abiertas.
 
 ### Cómo se equilibra sin simetría
 
-Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. Las distribuciones se buscaron fuera de la app y se guardaron. Cada semilla elige una, la gira y mueve piezas y objetivos hasta 20 veces. Un cambio solo se acepta si no abre líneas entre zonas, si la diferencia sigue en 14 % o en la de la distribución guardada, y si cumple las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
+Las parejas de la caja (A y B, C y D...) no miden lo mismo, así que un reparto simétrico es imposible. Las distribuciones se buscaron fuera de la app y se guardaron. Cada semilla elige una, la gira (menos con 4 y en la mesa rectangular de 3) y mueve piezas y objetivos hasta 20 veces. Un cambio solo se acepta si no abre líneas entre zonas, si la diferencia sigue en 14 % o en la de la distribución guardada, y si cumple las mismas reglas de colocación. Dos semillas pueden salir de la misma distribución y parecerse.
 
 ## Por qué 3 jugadores es el caso difícil
 
 En una mesa rectangular no caben tres posiciones iguales, y los mapas oficiales de 2021 para 3 no lo son. La investigación sobre mapas de estrategia llega a lo mismo: "it is impossible to design perfectly symmetrical square 3-player maps" [6]. También es común apoyarse en la simetría para asegurar el equilibrio [7].
+
+Con 3 jugadores en Volkus se elige la mesa: **hexagonal** o **rectangular**. "Otro terreno" solo tiene la hexagonal, porque repite cada pieza girada 120°. Un mapa guardado sin mesa elegida es hexagonal.
+
+### Mesa rectangular
+
+Usa los dos tableros completos, 30" × 44". Las zonas de los mapas oficiales de 2021 no sirven tal cual: en Prime Position y Power Nexus una zona sale por tres lados y las otras dos por dos, y con la mesa vacía el terreno alcanzable en el primer movimiento ya difiere más de un tercio. Aquí las tres son iguales:
+
+1. Cada zona mide 12" × 6", como las de 4 jugadores, y sale a la mesa por tres lados.
+2. La del jugador 1 va al centro de un borde corto, a 9" de cada esquina. Las otras dos van en los bordes largos, frente a frente, a 8" del otro borde corto.
+3. Entre cualquier par de zonas quedan 18" o más. Con la mesa vacía, el terreno más cercano a cada una difiere 3 %.
+4. El objetivo 1 va a 5" de la junta de los tableros, hacia el jugador 1: ahí queda a la misma distancia de las tres zonas. El centro de la mesa no lo está. Los otros tres guardan el mismo sitio respecto de cada zona.
+5. Cada pieza se coloca por separado y se mide desde el borde del jugador cuya zona tiene más cerca.
+
+### Mesa hexagonal
 
 La solución es no usar toda la mesa:
 
@@ -94,7 +111,7 @@ La solución es no usar toda la mesa:
 
 Para montarlo sin transportador, cada jugador pone una cinta del centro a su esquina. Esa es su línea. Todas sus medidas son "tantas pulgadas desde el centro" y "tantas a la izquierda o derecha de tu línea", y los números son los mismos para los tres.
 
-En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se refleja en los dos ejes. En Volkus, el hexágono y los objetivos se reparten igual, pero cada pieza se coloca por separado y se mide desde la línea de un solo jugador.
+En "Otro terreno", con 2 jugadores el plano se repite girado 180° y con 4 se refleja en los dos ejes. En el hexágono de Volkus, los objetivos se reparten igual, pero cada pieza se coloca por separado y se mide desde la línea de un solo jugador.
 
 ## Cómo se genera "Otro terreno"
 

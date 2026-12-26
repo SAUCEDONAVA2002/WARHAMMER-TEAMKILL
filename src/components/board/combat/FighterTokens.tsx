@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { CircleDot } from "lucide-react";
-import { TOKEN_BY_ID } from "../../../data/tokens";
 import { combatTokens } from "../../../lib/combatTokens";
 import { tokensOn, type TokenChange } from "../../../lib/tokens";
 import type { CombatRollState, OperativeState } from "../../../types/game";
@@ -39,62 +38,55 @@ export function FighterTokens({ board, fighters }: { board: BoardState; fighters
   );
 }
 
-const nameOf = ({ carrier }: TokenChange): string => splitAgentName(carrier.customName).name;
+const changeText = ({ carrier, def, by }: TokenChange): string => {
+  const what = Math.abs(by) > 1 ? `${Math.abs(by)} fichas` : "una ficha";
+  return `${splitAgentName(carrier.customName).name} ${by > 0 ? "gana" : "pierde"} ${what} de ${def.name}.`;
+};
 
-/** Fichas que pondrá la tirada en cuanto se aplique. */
+const changeKey = ({ def, carrier, by }: TokenChange): string => `${def.id}:${carrier.id}:${Math.sign(by)}`;
+
+/** Fichas que pondrá o gastará la tirada en cuanto se aplique. */
 export function comingTokens(combat: CombatRollState, board: BoardState): string[] {
   if (combat.status !== "defense_ready") return [];
-  return combatTokens(combat, board).changes.map((change) => `${nameOf(change)} gana una ficha de ${change.def.name}.`);
+  return combatTokens(combat, board).changes.map(changeText);
 }
 
-/** Lo que dejó la tirada, y lo que falta por confirmar cuando los dados se tiraron en la mesa. */
+/** Lo que cambió la tirada, y lo que su dueño tiene que confirmar porque la app no lo vio. */
 export function TokenOutcome({ board, outcome }: { board: BoardState; outcome: CombatOutcome }) {
   const [answered, setAnswered] = useState<readonly string[]>([]);
-  const { combat, operatives, current } = board;
-  const gained = operatives.flatMap((op) =>
-    (op.tokens ?? [])
-      .filter((token) => token.combatId === outcome.combatId)
-      .map((token) => `${splitAgentName(op.customName).name}: ${TOKEN_BY_ID.get(token.id)?.name}`),
-  );
-  const before = new Map([
-    [outcome.attackerId, outcome.attackerBefore],
-    [outcome.defenderId, outcome.defenderBefore],
-  ]);
+  const { operatives, current } = board;
+  const { changes, unsure } = outcome.tokens;
   const opOf = (id: string) => operatives.find((op) => op.id === id);
-  const asked =
-    combat?.id === outcome.combatId && board.canEdit
-      ? combatTokens(combat, {
-          ...board,
-          operatives: operatives.map((op) => ({ ...op, damage: op.maxWounds - (before.get(op.id) ?? op.maxWounds - op.damage) })),
-        }).unsure.filter(
-          ({ def, carrier, ownerId }) =>
-            ownerId === current?.id &&
-            !answered.includes(def.id) &&
-            tokensOn(opOf(carrier.id) ?? {}, def.id, ownerId) < (def.max ?? 1),
-        )
-      : [];
-  if (gained.length === 0 && asked.length === 0) return null;
+  const applies = ({ def, carrier, ownerId, by }: TokenChange): boolean => {
+    const count = tokensOn(opOf(carrier.id) ?? {}, def.id, ownerId);
+    return by < 0 ? count > 0 : count < (def.max ?? 1);
+  };
+  const asked = unsure.filter(
+    (change) => board.canEdit && change.ownerId === current?.id && !answered.includes(changeKey(change)) && applies(change),
+  );
+  const answer = (change: TokenChange) => setAnswered((prev) => [...prev, changeKey(change)]);
+  if (changes.length === 0 && asked.length === 0) return null;
   return (
     <section aria-label="Fichas" className="w-full max-w-xl bg-[var(--surface)] px-3 py-2.5">
-      {gained.map((line) => (
-        <p key={line} className="font-sheet flex items-center gap-2 text-lg font-bold leading-tight">
+      {changes.map((change) => (
+        <p key={changeKey(change)} className="font-sheet flex items-center gap-2 text-lg font-bold leading-tight">
           <CircleDot aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--accent-text)]" />
-          {line}
+          {changeText(change)}
         </p>
       ))}
       {asked.map((change) => (
-        <div key={change.def.id} className="mt-1.5 flex flex-wrap items-center gap-2">
-          <p className="min-w-40 flex-1 text-[15px] leading-snug">
-            {change.def.gain?.on === "crit" ? "¿Algún crítico le hizo daño" : "¿Retuviste algún crítico al atacar"} a {nameOf(change)}? Entonces gana {change.def.name}.
-          </p>
+        <div key={changeKey(change)} className="mt-1.5 flex flex-wrap items-center gap-2">
+          <p className="min-w-40 flex-1 text-[15px] leading-snug">{change.ask}</p>
           <span className="flex gap-1.5">
-            <HudButton onClick={() => setAnswered((prev) => [...prev, change.def.id])}>No</HudButton>
+            <HudButton onClick={() => answer(change)}>No</HudButton>
             <HudButton
               tone="primary"
               disabled={board.busy}
               onClick={() => {
                 const op = opOf(change.carrier.id);
-                if (op) void board.changeToken(op, change.def, change.ownerId, 1);
+                if (!op) return;
+                answer(change);
+                void board.changeToken(op, change.def, change.ownerId, change.by);
               }}
             >
               Sí

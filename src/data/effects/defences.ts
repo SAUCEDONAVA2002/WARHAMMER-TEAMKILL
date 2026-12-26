@@ -1,9 +1,9 @@
-import type { SideDraft } from "../../lib/effectDraft";
+import { ownTokens, type SideDraft } from "../../lib/effectDraft";
 import { isWounded } from "../../lib/kt24Rules";
 import type { SideEffects } from "../../types/game";
 import { both, hold, ignorePiercing, ignoreSaturate } from "./apply";
-import { fact, FIGHTS, HURT, MELEE, SHOOTS, SHOT_AT, team, type EffectDraft } from "./build";
-import { CHARGED, INSPIRED, SERMON, SHADOW, SPEED, STORM } from "./facts";
+import { fact, FIGHTS, HURT, MELEE, mine, SHOOTS, SHOT_AT, team, type EffectDraft } from "./build";
+import { CHARGED, SERMON, SHADOW, STORM } from "./facts";
 
 const MINUS_ONE = { by: 1 } as const;
 const BOTH = { ...MINUS_ONE, crits: true } as const;
@@ -124,7 +124,7 @@ export const DEFENCE_EFFECTS = [
     { id: "bb-resilient", name: "Resistente", onlyFor: ["brood-brothers-veteran"], when: HURT, text: LESS_NORMAL_THREE, ward: { ...MINUS_ONE, from: 3 } },
   ]),
   ...team("celestian-insidiants", [
-    { ploys: ["celestian-insidiants-strat-4"], when: MELEE, fact: INSPIRED, text: LESS_FROM_FOUR, ward: { ...BOTH, from: 4 } },
+    { ploys: ["celestian-insidiants-strat-4"], when: MELEE, token: mine("ci-inspiring"), text: LESS_FROM_FOUR, ward: { ...BOTH, from: 4 } },
   ]),
   ...team("chaos-cult", [
     {
@@ -142,9 +142,9 @@ export const DEFENCE_EFFECTS = [
       id: "edm-mercurial-speed",
       name: "Velocidad mercurial",
       when: SHOT_AT,
-      fact: SPEED,
+      token: mine("edm-speed"),
       text: "retiene un dado de defensa sin tirarlo: normal con 4+, crítico con 7+.",
-      apply: (context) => hold({ kept: context.option === "7" ? "crit" : "normal" })(context),
+      apply: (context) => hold({ kept: ownTokens(context, "me", "edm-speed") > 1 ? "crit" : "normal" })(context),
     },
   ]),
   ...team("goremongers", [
@@ -182,7 +182,7 @@ export const DEFENCE_EFFECTS = [
       name: "Oubliex",
       onlyFor: ["mandrakes-nightfiend"],
       when: HURT,
-      fact: fact("oubliex", "Su oubliex está activo"),
+      onlyIf: (context) => ownTokens(context, "me", "mk-oubliex-off") === 0,
       text: "por cada dado que le haga daño tira 1D6: con 5 o más lo ignora y el oubliex se apaga.",
       ward: { from: 1, crits: true, by: "all", roll: 5, once: true },
     },

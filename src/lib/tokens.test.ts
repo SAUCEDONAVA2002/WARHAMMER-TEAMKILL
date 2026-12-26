@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { FACTION_MAP } from "../data/factions";
 import { ANY_OWNER, TOKEN_BY_ID, TOKENS, type TokenDef } from "../data/tokens";
+import { AUTO_EFFECTS } from "../data/autoEffects";
 import { FACTION_LOADOUTS } from "../data/loadouts";
 import type { OperativeState } from "../types/game";
 import { getEffectiveStats } from "./kt24Rules";
@@ -80,8 +81,8 @@ describe("poner y quitar fichas", () => {
   test("cada jugador ve solo las que puede poner", () => {
     const ids = (index: number, op: OperativeState) => tokensFor(players[index], op).map(({ id }) => id);
     assert.deepEqual(ids(0, victim), ["stunned", "pm-poison"]);
-    assert.deepEqual(ids(0, operative("own", "pm")), ["stunned"]);
-    assert.deepEqual(ids(1, victim), ["stunned"]);
+    assert.deepEqual(ids(0, operative("own", "pm")), ["stunned", "boosted"]);
+    assert.deepEqual(ids(1, victim), ["stunned", "boosted"]);
   });
 });
 
@@ -95,6 +96,41 @@ describe("hasta cuándo dura", () => {
 
   test("si ya se había activado, aguanta hasta que acaba la de la ronda siguiente", () => {
     assert.deepEqual([at(false, 1, true), at(false, 2, false), at(false, 2, true), at(false, 3, false)], [true, true, false, false]);
+  });
+});
+
+describe("otras duraciones", () => {
+  const players = [{ id: "mk", factionId: "mandrakes" }, { id: "sc", factionId: "scout-squad" }];
+  const abyssal = operative("abyssal", "mk", { templateId: "mandrakes-abyssal" });
+  const sniper = operative("sniper", "sc", { templateId: "sniper" });
+  const rival = operative("rival", "sc");
+  const after = (entry: ReturnType<typeof tokenEntry>, carrier: string, round: number, change: Partial<OperativeState> = {}, active: string | null = null) =>
+    withTokens([{ ...entry, round: 1, createdAt: "2026-01-01" }], {
+      players,
+      operatives: [{ ...abyssal, ...change }, { ...sniper, ...change }, rival],
+      room: { round, activeOperativeId: active },
+    }).find(({ id }) => id === carrier)?.tokens?.length === 1;
+
+  test("hasta que empiece su siguiente activación", () => {
+    const optics = tokenEntry({ def: def("sc-optics"), ownerId: "sc", actorId: "sc", carrier: sniper, by: 1, ready: false });
+    const held = [after(optics, "sniper", 1, { activated: true }), after(optics, "sniper", 2), after(optics, "sniper", 2, {}, "sniper"), after(optics, "sniper", 3)];
+    assert.deepEqual(held, [true, true, false, false]);
+  });
+
+  test("hasta que se active o caiga quien la puso", () => {
+    const fire = tokenEntry({ def: def("mk-balefire"), ownerId: "mk", actorId: "mk", carrier: rival, by: 1, ready: true });
+    const held = [after(fire, "rival", 1, { activated: true }), after(fire, "rival", 2), after(fire, "rival", 2, { activated: true }), after(fire, "rival", 1, { damage: 10 })];
+    assert.deepEqual(held, [true, true, false, false]);
+  });
+
+  test("solo la llevan los agentes que dice la regla, y una única a la vez", () => {
+    const place = (carrier: OperativeState) => tokenEntry({ def: def("mk-balefire"), ownerId: "mk", actorId: "mk", carrier, by: 1, ready: true });
+    const ops = withTokens([{ ...place(rival), round: 1, createdAt: "1" }, { ...place(abyssal), round: 1, createdAt: "2" }], {
+      players, operatives: [abyssal, sniper, rival], room: { round: 1, activeOperativeId: null },
+    });
+    assert.deepEqual([heldBy(ops, "rival"), heldBy(ops, "abyssal")], [[], ["mk-balefire 1"]]);
+    assert.ok(tokensFor(players[1], sniper).some(({ id }) => id === "sc-optics"));
+    assert.ok(!tokensFor(players[1], rival).some(({ id }) => id === "sc-optics"));
   });
 });
 
@@ -141,14 +177,23 @@ describe("daño al activarse", () => {
 
 test("cada ficha apunta a facciones, agentes y equipo que existen", () => {
   assert.equal(TOKEN_BY_ID.size, TOKENS.length);
-  for (const { id, factionId, source = [], gain, hurt } of TOKENS) {
+  const powers = new Set(AUTO_EFFECTS.flatMap(({ id, power }) => (power ? [id] : [])));
+  for (const { id, factionId, source = [], carriers = [], except = [], levels, max, gain, loss, hurt } of TOKENS) {
+    if (levels) assert.equal(levels.length, max, id);
+    if (loss?.power) assert.ok(powers.has(loss.power), `${id}: ${loss.power}`);
     if (factionId === ANY_OWNER) continue;
     const faction = FACTION_MAP[factionId];
     assert.ok(faction, id);
     const agents = faction.operatives.map((item) => item.id);
-    for (const agent of [...source, ...(gain?.onlyFor ?? [])]) assert.ok(agents.includes(agent), `${id}: ${agent}`);
+    for (const agent of [...source, ...carriers, ...except, ...(gain?.onlyFor ?? [])]) assert.ok(agents.includes(agent), `${id}: ${agent}`);
     if (hurt?.d3Gear) assert.ok(FACTION_LOADOUTS[factionId]?.equipment.some((item) => item.id === hurt.d3Gear), id);
-    const { rule } = gain ?? {};
-    if (rule) assert.ok(faction.operatives.some(({ weapons }) => weapons.some(({ rules }) => rules.some((item) => rule.test(item)))), `${id}: ${rule}`);
+    const { gear, victim } = gain ?? {};
+    if (gear) assert.ok(FACTION_LOADOUTS[factionId]?.equipment.some((item) => item.id === gear), `${id}: ${gear}`);
+    if (victim) assert.equal(TOKEN_BY_ID.get(victim)?.factionId, factionId, id);
+    const weapons = faction.operatives.flatMap((item) => item.weapons);
+    for (const { rule, weapon } of [gain ?? {}, loss ?? {}]) {
+      if (rule) assert.ok(weapons.some(({ rules }) => rules.some((item) => rule.test(item))), `${id}: ${rule}`);
+      if (weapon) assert.ok(weapons.some(({ name }) => weapon.test(name)), `${id}: ${weapon}`);
+    }
   }
 });

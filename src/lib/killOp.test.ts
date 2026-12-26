@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { FALL_RULES } from "../data/fallRules";
+import { TOKEN_BY_ID } from "../data/tokens";
 import { getFactionById } from "../data/factions";
 import type { OperativeState, PlayerRecord } from "../types/game";
 import { fallRulesFor, killTallies, killThresholds, withKillOp } from "./killOp";
@@ -132,6 +133,7 @@ describe("reglas de facción al caer un agente", () => {
       assert.ok(faction, rule.factionId);
       const ids = new Set(faction.operatives.map((o) => o.id));
       for (const id of [...(rule.onlyFor ?? []), ...(rule.needs ? [rule.needs] : [])]) assert.ok(ids.has(id), id);
+      if (rule.token) assert.equal(TOKEN_BY_ID.get(rule.token)?.factionId, rule.factionId, rule.token);
     }
   });
 
@@ -145,5 +147,17 @@ describe("reglas de facción al caer un agente", () => {
     const vhane = player("a", 1, { factionId: "elucidian-starstriders" });
     assert.equal(fallRulesFor(vhane, { op: rider, side: "enemy" }, squad("a", 1, 0, "elucia-vhane")).length, 1);
     assert.equal(fallRulesFor(vhane, { op: rider, side: "enemy" }, squad("a", 1, 1, "elucia-vhane")).length, 0);
+  });
+
+  test("la del Desafío solo sale si quien cae llevaba tu ficha", () => {
+    const wing = player("a", 1, { factionId: "murderwing" });
+    const [fallen] = squad("b", 1, 1, "clanblade");
+    const champion = squad("a", 1, 0, "murderwing-chaos-champion");
+    assert.ok(fallen);
+    const texts = (playerId: string) => {
+      const op = { ...fallen, tokens: [{ id: "mw-challenge", playerId, count: 1, round: 1, ready: true }] };
+      return fallRulesFor(wing, { op, side: "enemy" }, champion).length;
+    };
+    assert.deepEqual([texts("a"), texts("b")], [1, 0]);
   });
 });

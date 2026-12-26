@@ -98,7 +98,7 @@ export function getEffectiveStats(
     mov,
     hitModifier,
     apl,
-    save: template.save,
+    save: tokens.save ?? template.save,
     maxWounds,
     remainingWounds,
     wounded,

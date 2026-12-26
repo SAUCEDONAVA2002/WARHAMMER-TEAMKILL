@@ -108,7 +108,7 @@ export const COMBAT_RULES: readonly CombatRule[] = [
 
   { factionId: "nobz-mob", onlyFor: NOBS, role: "attack", kind: "fight", text: "Puede hacer 2 combates en esta activación." },
   { factionId: "nobz-mob", onlyFor: NOBS, role: "attack", kind: "shoot", text: 'Con un Grot amigo visible a 3" o menos puede hacer 2 disparos en esta activación, al menos uno con un arma akribilladora.' },
-  { factionId: "nobz-mob", onlyFor: NOBS, role: "any", text: "Con orden En guardia puede gastar su ficha de Cabreo para ignorar 1D6 de daño (no el de Devastadora ni el daño crítico de un dado de ataque) o sumar 1D3 a un golpe en combate." },
+  { factionId: "nobz-mob", onlyFor: NOBS, role: "any", text: "Al tirar o recibir daño puede pasar de Oculto a En guardia. Solo En guardia gasta su Cabreo." },
 
   { factionId: "legionaries", role: "attack", text: `${TWO_ACTIONS} En dos disparos, al menos uno con pistola bólter o bólter.` },
   { factionId: "legionaries", role: "attack", text: "Marca. Khorne: Severo en combate. Tzeentch: Severo a distancia. Indiviso: Incesante a 6\" o menos." },

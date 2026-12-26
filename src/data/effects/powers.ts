@@ -1,9 +1,9 @@
-import { ANY_TEAM, type EffectContext, type SideDraft } from "../../lib/effectDraft";
+import { ANY_TEAM, ownTokens, type EffectContext, type SideDraft } from "../../lib/effectDraft";
 import { isWounded, parseWeaponRules } from "../../lib/kt24Rules";
 import type { PowerAction } from "../../types/game";
 import { noRerolls } from "./apply";
-import { ACTS, ALWAYS, ATTACKS, fact, FIGHTS, HURT, MELEE, SHOOTS, SHOT_AT, team } from "./build";
-import { TANK, TUNNEL } from "./facts";
+import { ACTS, ALWAYS, ATTACKS, fact, FIGHTS, HURT, MELEE, mine, SHOOTS, SHOT_AT, team, theirs } from "./build";
+import { FAR, TUNNEL } from "./facts";
 
 type Power = (context: EffectContext) => PowerAction;
 
@@ -55,7 +55,8 @@ export const REROLL_BANS = [
     {
       ploys: ["exodite-dragon-masters-strat-3"],
       when: SHOT_AT,
-      fact: fact("sinuous", 'Tiene Velocidad 4+ o 7+ y le disparan desde más de 6"'),
+      token: mine("edm-speed"),
+      fact: fact("sinuous", 'Le disparan desde más de 6"'),
       text: NO_ATTACK_REROLLS,
       apply: noRerolls,
     },
@@ -137,7 +138,7 @@ export const POWER_EFFECTS = [
     { gear: "bok-rune-of-shielding", limit: BATTLE, when: SHOT_AT, text: NO_DAMAGE, power: IGNORE },
   ]),
   ...team("brood-brothers", [
-    { id: "bb-crossfire", name: "Fuego cruzado", when: ATTACKS, text: "repite un dado de ataque por cada ficha de Fuego Cruzado que retires del enemigo.", power: ANY },
+    { id: "bb-crossfire", name: "Fuego Cruzado", when: ATTACKS, token: theirs("bb-crossfire"), text: "repite un dado de ataque por cada ficha de Fuego Cruzado que le quites.", power: (context) => reroll(ownTokens(context, "foe", "bb-crossfire"))(context) },
     { id: "bb-psiren", name: "Emisor Psiren", needs: "brood-brothers-agitator", when: ATTACKS, text: 'repite un dado de ataque. Solo si el enemigo está a 6" o menos de tu Agitador.', power: ONE },
     {
       limit: paid("brood-brothers-fire-7"),
@@ -204,9 +205,9 @@ export const POWER_EFFECTS = [
     {
       ploys: ["goremongers-strat-4"],
       when: SHOT_AT,
-      fact: TANK,
+      token: mine("gm-tank"),
       text: "repite un dado de defensa con el tanque a medio, o los que quieras si está lleno.",
-      power: ({ option }) => ({ kind: "reroll", limit: option === "full" ? null : 1 }),
+      power: (context) => reroll(ownTokens(context, "me", "gm-tank") > 1 ? null : 1)(context),
     },
     { id: "gm-apotheosis", name: "Apoteosis inminente", onlyFor: ["goremonger-blood-herald"], limit: BATTLE, when: SHOT_AT, text: NO_DAMAGE, power: IGNORE },
   ]),
@@ -233,17 +234,17 @@ export const POWER_EFFECTS = [
     {
       id: "ia-guide",
       name: "Guía del Místico",
-      needs: "inquisitorial-agents-mystic",
+      token: mine("ia-guidance"),
       when: ATTACKS,
-      text: "un fallo pasa a éxito normal, o un éxito normal a crítico. Solo si el Místico le dio Guía.",
+      text: "un fallo pasa a éxito normal, o un éxito normal a crítico.",
       power: raise("either"),
     },
     {
       id: "ia-protection",
       name: "Protección del Místico",
-      needs: "inquisitorial-agents-mystic",
+      token: mine("ia-protection"),
       when: SHOT_AT,
-      text: "un fallo pasa a éxito normal, o un éxito normal a crítico. Solo si el Místico le dio Protección.",
+      text: "un fallo pasa a éxito normal, o un éxito normal a crítico.",
       power: raise("either"),
     },
   ]),
@@ -307,6 +308,15 @@ export const POWER_EFFECTS = [
       text: "ningún bando puede bloquear en este combate.",
       power: () => ({ kind: "noBlocks" }),
     },
+    {
+      id: "nm-riled",
+      name: "Cabreo",
+      token: mine("nm-riled"),
+      when: MELEE,
+      onlyIf: engaged,
+      text: "gasta la ficha: su primer golpe hace 1D3 de daño más.",
+      power: () => ({ kind: "gain", rules: [], extraStrike: "D3" }),
+    },
   ]),
   ...team("ratlings", [
     { gear: "rat-purloined-rations", limit: ROUND, when: SHOOTS, weapon: /^Rifle /, text: "mejora 1 el Impacto con los dados ya tirados.", power: () => ({ kind: "sharpen" }) },
@@ -335,13 +345,13 @@ export const POWER_EFFECTS = [
       text: "tras repetir, un éxito normal pasa a crítico. Solo si es el primero de los tuyos en Disparar o Combatir, o si el objetivo tiene más Heridas que él.",
       power: raise("normal"),
     },
-    { id: "sc-target", name: "Ficha de Objetivo", when: ATTACKS, text: "repite un dado de ataque. Solo si el enemigo tiene tu ficha de Objetivo.", power: ONE },
+    { id: "sc-target", name: "Objetivo", when: ATTACKS, token: theirs("sc-target"), text: "repite un dado de ataque.", power: ONE },
   ]),
   ...team("spectre-squad", [
     { id: "sp-weapon-assist", name: "Asistencia de arma", needs: "spectre-squad-loader", except: ["spectre-squad-loader"], when: SHOOTS, text: "repite un dado de ataque. Solo con el Cargador cerca.", power: ONE },
   ]),
   ...team("tempestus-aquilons", [
-    { ploys: ["tempestus-aquilons-strat-3"], when: SHOT_AT, text: `${ONE_SAVE} Solo si quien dispara tiene tu ficha Detectado.`, power: ONE },
+    { ploys: ["tempestus-aquilons-strat-3"], when: SHOT_AT, token: theirs("ta-detected"), text: ONE_SAVE, power: ONE },
     {
       limit: paid("tempestus-aquilons-fire-5"),
       when: ACTS,

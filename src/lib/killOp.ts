@@ -1,6 +1,7 @@
 import { FALL_RULES, type FallRule } from "../data/fallRules";
 import type { OperativeState, PlayerRecord } from "../types/game";
 import { isIncapacitated } from "./kt24Rules";
+import { tokensOn } from "./tokens";
 
 const MAX_GRADE = 5;
 
@@ -106,6 +107,7 @@ export function fallRulesFor(
     (rule) =>
       rule.factionId === viewer.factionId &&
       rule.fallen === fallen.side &&
+      (!rule.token || tokensOn(fallen.op, rule.token, viewer.id) > 0) &&
       (!rule.onlyFor || rule.onlyFor.includes(fallen.op.templateId)) &&
       (!rule.needs ||
         squad.some((op) => op.templateId === rule.needs && !isIncapacitated(op.maxWounds, op.damage))),

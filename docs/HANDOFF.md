@@ -1,4 +1,4 @@
-# Handoff de TeamKill (25 dic 2026)
+# Handoff de TeamKill (26 dic 2026)
 
 ## Estado
 
@@ -10,7 +10,11 @@ En main:
 - Puntos de acción y guardado más rápidos.
 - Mapas Volkus: 19 distribuciones de 2 jugadores y 18 de 4, sin líneas de tiro entre zonas y con 14 % de diferencia o menos.
 
-En curso: mapas de 3 jugadores (hexágono y mesa rectangular, con selector).
+Mesa rectangular de 3 jugadores y fichas lote 1 (Veneno, Aturdido) ya están en main.
+
+En curso: fichas lotes 2 y 3; hexágono de 3 jugadores y mesa rectangular en Otro terreno.
+
+Términos: en Kill Team son "ardides" (ploys), no "estratagemas".
 
 Sin probar: nada de lo anterior contra el Supabase real ni en teléfonos.
 
@@ -39,7 +43,7 @@ Sin probar: nada de lo anterior contra el Supabase real ni en teléfonos.
 
 | # | Etapa | Agente | Modelo | Esfuerzo | Listo cuando |
 |---|---|---|---|---|---|
-| 6 | Mapas de 3 jugadores, hexágono y rectangular | general-purpose | Opus 5.6 | alto | 0 líneas entre zonas y 14 % o menos |
+| 6 | Mapas de 3 jugadores, hexágono y rectangular | general-purpose | Opus 5.6 | alto | 0 líneas entre zonas; rectangular 14 % o menos; hexágono 20 % o menos, quitando piezas si hace falta |
 | 10 | Prueba e2e de todas las funciones | general-purpose | Opus 5.6 | alto | Cada fila de la lista e2e probada, con resultado |
 | 11 | Cotejo de datos de las 50 facciones y sus 393 operativos | general-purpose, una tanda por 5 facciones | Sonnet 5.6 | alto | Cada ficha igual al PDF vigente, diferencias corregidas o listadas |
 | 12 | Cotejo de reglas básicas | general-purpose | Opus 5.6 | alto | Cada regla del Core Rules y sus erratas marcada: bien, mal, ausente o manual |
@@ -47,7 +51,7 @@ Sin probar: nada de lo anterior contra el Supabase real ni en teléfonos.
 | 14 | Peanas, retratos y operativos ausentes | general-purpose | Sonnet 5.6 | medio | Nada falta, o queda listado con su motivo |
 | 9 | Prueba en dos teléfonos y revisión final | Emil y `/code-review high` | Opus 5.6 | alto | Una partida completa sin fallos |
 
-Orden: 6, 11 + 12, 13 + 14, 10, 9. La e2e va después de los cotejos para probar datos ya corregidos.
+Orden (decidido el 26 dic): fichas y 6, luego 11, 12, 13, 14 y al final 10. La 10 sirve también como guion de la prueba en teléfonos (9).
 
 ## Etapa 10: lista e2e
 
@@ -74,6 +78,7 @@ Con `bun run dev`, dos o más sesiones de navegador (una por jugador) y capturas
 - Entregar una tabla por facción: dato, valor en la app, valor oficial, página. Sin fuente leída, se marca "sin verificar", nunca "correcto".
 - 11: nombre, APL, movimiento, salvación, heridas, armas (ataques, impacto, daño, reglas), habilidades, acciones únicas, composición del equipo y topes.
 - 13: regla de facción, ardides de estrategia y de combate, 4 piezas de equipo, tácticas y elecciones previas.
+- Corregir "estratagema de tiroteo" en `src/data/factionRealRosters.ts` por "ardid de tiroteo".
 - Nueve equipos cuyo PDF vigente no se releyó en el cotejo anterior, y 22 facciones con ardides sin cotejar contra PDF: empezar por ellos.
 - 14: `docs/peanas-cotejo.csv` marca correctas las peanas de los 393 operativos de la app con fuente oficial; revisarlo, no rehacerlo. El CSV lista 79 operativos ausentes en la app (72 declassified, 7 de requisición): decidir cuáles se agregan.
 
@@ -88,7 +93,6 @@ Con `bun run dev`, dos o más sesiones de navegador (una por jugador) y capturas
 
 ## Falta material o decisión de Emil
 
-- Retratos: 1 de Ángeles, 6 de Vigías, 2 de Marines de Plaga.
 - No implementar sin su sí: un crítico bloquea 2 normales, Guardia para todos, ardid fijo antes de los dados, turno de reacción general, +1 PV por matar a mano.
 - PR #6 (reglas oficiales) sigue sin fusionar.
 - Opcional: secretos `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` y `SUPABASE_PROJECT_REF` en GitHub.

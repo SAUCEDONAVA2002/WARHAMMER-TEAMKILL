@@ -14,12 +14,17 @@ const isDown = ({ damage, maxWounds }: OperativeState): boolean => damage >= max
 export const ownerCanUse = (def: TokenDef, factionId: string | undefined): boolean =>
   def.factionId === ANY_OWNER || def.factionId === factionId;
 
-const fitsOn = ({ on }: TokenDef, ownerId: string, carrier: Pick<OperativeState, "playerId">): boolean =>
-  on === "any" || (on === "friend") === (carrier.playerId === ownerId);
+type Carrier = Pick<OperativeState, "playerId" | "templateId">;
+
+/** Si ese agente puede llevar una ficha de ese dueño. */
+export const canCarry = ({ on, carriers, except }: TokenDef, ownerId: string, carrier: Carrier): boolean =>
+  (on === "any" || (on === "friend") === (carrier.playerId === ownerId)) &&
+  (!carriers || carriers.includes(carrier.templateId)) &&
+  !except?.includes(carrier.templateId);
 
 /** Las que ese jugador puede poner sobre ese agente. */
-export const tokensFor = (owner: Pick<PlayerRecord, "id" | "factionId">, carrier: Pick<OperativeState, "playerId">): TokenDef[] =>
-  TOKENS.filter((def) => ownerCanUse(def, owner.factionId) && fitsOn(def, owner.id, carrier));
+export const tokensFor = (owner: Pick<PlayerRecord, "id" | "factionId">, carrier: Carrier): TokenDef[] =>
+  TOKENS.filter((def) => ownerCanUse(def, owner.factionId) && canCarry(def, owner.id, carrier));
 
 /** Las quita su dueño y, si la regla lo deja, quien la lleva. */
 export const canRemoveToken = (token: OperativeToken, carrier: Pick<OperativeState, "playerId">, playerId: string): boolean =>
@@ -29,12 +34,18 @@ export function tokensOn(op: Pick<OperativeState, "tokens">, id: string, ownerId
   return op.tokens?.find((token) => token.id === id && token.playerId === ownerId)?.count ?? 0;
 }
 
+/** Con 0 heridas sigue en juego mientras lleve la ficha. */
+export const isUndying = ({ tokens = [] }: Pick<OperativeState, "tokens">): boolean => tokens.some(({ id }) => TOKEN_BY_ID.get(id)?.undying);
+
 /** Lo que cambian en la ficha todas las que lleva. */
-export function tokenStats(op: Pick<OperativeState, "tokens">): Required<Pick<TokenStats, "apl" | "mov">> & { worsened: boolean; slowed: boolean } {
+export function tokenStats(
+  op: Pick<OperativeState, "tokens">,
+): Required<Pick<TokenStats, "apl" | "mov">> & Pick<TokenStats, "save"> & { worsened: boolean; slowed: boolean } {
   const all = (op.tokens ?? []).flatMap(({ id }) => TOKEN_BY_ID.get(id)?.stats ?? []);
   return {
     apl: all.reduce((sum, { apl = 0 }) => sum + apl, 0),
     mov: all.reduce((sum, { mov = 0 }) => sum + mov, 0),
+    save: all.find(({ save }) => save !== undefined)?.save,
     worsened: all.some((stats) => stats.worsened),
     slowed: all.some((stats) => stats.slowed),
   };
@@ -43,6 +54,9 @@ export function tokenStats(op: Pick<OperativeState, "tokens">): Required<Pick<To
 /** Cambio total de LPA: entre todas las reglas nunca pasa de 1. */
 export const aplChange = (op: Pick<OperativeState, "aplModifier" | "tokens">): number =>
   Math.min(1, Math.max(-1, op.aplModifier + tokenStats(op).apl));
+
+const hasStarted = (op: Pick<OperativeState, "id" | "activated">, room: Pick<RoomRecord, "activeOperativeId">): boolean =>
+  op.activated || op.id === room.activeOperativeId;
 
 function hasEnded(def: TokenDef, token: OperativeToken, carrier: OperativeState, { operatives, room }: Table): boolean {
   const age = room.round - token.round;
@@ -53,11 +67,13 @@ function hasEnded(def: TokenDef, token: OperativeToken, carrier: OperativeState,
       return age > 0;
     case "carrier":
       return token.ready ? age > 0 || carrier.activated : age > 1 || (age === 1 && carrier.activated);
+    case "restart":
+      return age > 1 || (age === 1 && hasStarted(carrier, room));
     case "source": {
       const sources = operatives.filter(
         (op) => op.playerId === token.playerId && !isDown(op) && (!def.source || def.source.includes(op.templateId)),
       );
-      return sources.length === 0 || age > 1 || (age === 1 && sources.some((op) => op.activated || op.id === room.activeOperativeId));
+      return sources.length === 0 || age > 1 || (age === 1 && sources.some((op) => hasStarted(op, room)));
     }
   }
 }
@@ -76,7 +92,7 @@ export function withTokens(logs: readonly TokenLog[], table: Table): OperativeSt
     const carrier = carriers.get(operativeId ?? "");
     const ownerId = payload.tokenBy;
     if (!def || !carrier || !playerId || typeof ownerId !== "string") continue;
-    if (!ownerCanUse(def, factionOf.get(ownerId)) || !fitsOn(def, ownerId, carrier)) continue;
+    if (!ownerCanUse(def, factionOf.get(ownerId)) || !canCarry(def, ownerId, carrier)) continue;
     const list = held.get(carrier.id) ?? [];
     const before = list.find((token) => token.id === def.id && token.playerId === ownerId);
 
@@ -117,7 +133,8 @@ export function withTokens(logs: readonly TokenLog[], table: Table): OperativeSt
       const def = TOKEN_BY_ID.get(token.id);
       return def && !hasEnded(def, token, op, table);
     });
-    return tokens.length > 0 ? { ...op, tokens } : op;
+    if (tokens.length === 0) return op;
+    return { ...op, tokens, ...(isUndying({ tokens }) ? { damage: Math.min(op.damage, op.maxWounds - 1) } : {}) };
   });
 }
 
@@ -146,17 +163,22 @@ export const tokenEntry = ({ def, ownerId, carrier, actorId, by, ready, combatId
   },
 });
 
-export const tokenHurtEntry = (carrier: Pick<OperativeState, "id" | "playerId" | "customName">, token: OperativeToken, damage: number) => ({
+export const tokenHurtEntry = (carrier: Pick<OperativeState, "id" | "playerId" | "customName">, token: OperativeToken, damage: number, after = "") => ({
   playerId: carrier.playerId,
   operativeId: carrier.id,
   kind: "action" as const,
-  summary: `${TOKEN_BY_ID.get(token.id)?.name ?? "Ficha"}: ${carrier.customName} sufre ${damage} al activarse.`,
+  summary: `${TOKEN_BY_ID.get(token.id)?.name ?? "Ficha"}: ${carrier.customName} sufre ${damage} al activarse${after}.`,
   payload: { token: token.id, tokenBy: token.playerId, tokenHurt: true },
 });
 
 /** Le queda por empezar una activación en esta ronda: la que está haciendo no cuenta. */
 export const isReadyCarrier = (op: Pick<OperativeState, "id" | "activated">, room: Pick<RoomRecord, "activeOperativeId">): boolean =>
-  !op.activated && op.id !== room.activeOperativeId;
+  !hasStarted(op, room);
+
+export type HurtExit = "roll" | "apl";
+
+/** Con esto o más en 1D6 se apaga. */
+export const EXIT_ROLL = 3;
 
 export interface ActivationHurt {
   token: OperativeToken;

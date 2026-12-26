@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { TOKENS } from "../data/tokens";
 import type { CombatRollState, DiceDieResult, OperativeState, PlayerRecord, RoomRecord } from "../types/game";
-import { combatTokens } from "./combatTokens";
+import { combatTokens, soakFor } from "./combatTokens";
 
 const operative = (id: string, playerId: string, change: Partial<OperativeState> = {}): OperativeState => ({
   id, roomId: "r", playerId, templateId: id, customName: id, role: "", maxWounds: 10, damage: 0, baseApl: 2, aplModifier: 0, apSpent: 0,
@@ -25,16 +25,23 @@ interface Sides {
   foe?: string;
   a?: Partial<OperativeState>;
   d?: Partial<OperativeState>;
+  gear?: string[];
 }
 
-/** Lo que gana cada uno: "d pm-poison". Con "?" lo que la app no puede saber. */
-function gained(combat: CombatRollState, { me = "plague-marines", foe = "death-korps", a, d }: Sides = {}): string[] {
+const held = (id: string, playerId = "me", count = 1): Pick<OperativeState, "tokens"> => ({
+  tokens: [{ id, playerId, count, round: 1, ready: true }],
+});
+
+/** Lo que gana cada uno: "d pm-poison", o "d -pm-poison" si la pierde. Con "?" lo que la app no puede saber. */
+function gained(combat: CombatRollState, { me = "plague-marines", foe = "death-korps", a, d, gear = [] }: Sides = {}): string[] {
   const { changes, unsure } = combatTokens(combat, {
     players: [{ id: "me", factionId: me }, { id: "foe", factionId: foe }] as PlayerRecord[],
     operatives: [operative("a", "me", a), operative("d", combat.defenderPlayerId, d)],
     room: { round: 1, activeOperativeId: null } as RoomRecord,
+    loadouts: { confirmed: [], revealed: { me: { choices: {}, equipment: gear } } },
   });
-  const text = ({ carrier, def }: (typeof changes)[number]) => `${carrier.id} ${def.id}`;
+  const text = ({ carrier, def, by }: (typeof changes)[number]) =>
+    `${carrier.id} ${by < 0 ? "-" : ""}${def.id}${Math.abs(by) > 1 ? ` x${Math.abs(by)}` : ""}`;
   return [...changes.map(text), ...unsure.map((change) => `?${text(change)}`)];
 }
 
@@ -90,5 +97,118 @@ test("espera a la siguiente activación si quien la recibe ya se activó o está
 });
 
 test("toda ficha que se gana sola dice con qué", () => {
-  for (const { id, gain } of TOKENS) if (gain) assert.ok(gain.rule || gain.weapon || gain.onlyFor || gain.acting, id);
+  for (const { id, gain } of TOKENS) {
+    if (gain && ["damage", "crit", "retained", "alive"].includes(gain.on)) assert.ok(gain.rule || gain.weapon || gain.acting, id);
+    if (gain?.on === "ward") assert.ok(gain.ward, id);
+  }
+});
+
+const used = (id: string): Partial<DiceDieResult> => ({
+  powers: [id],
+  setup: { effects: { attacker: { powers: [{ id, name: id, text: "", cost: 0, action: { kind: "gain", rules: [] } }] } } },
+});
+const fray = (change: Partial<CombatRollState>): CombatRollState =>
+  shot({ mode: "fight", defenseDice: [die("def-0", "normal")], meleePairs: [{ actor: "attacker", action: "strike", dieId: "atk-0", damageDealt: 3 }], ...change });
+
+describe("fichas que gana quien abate", () => {
+  const kill = { resolvedDamage: 10 };
+
+  test("Inspiradora, solo si quien cae tenía 6 heridas o más", () => {
+    const sisters = { me: "celestian-insidiants" };
+    assert.deepEqual(gained(shot(kill), sisters), ["a ci-inspiring"]);
+    assert.deepEqual(gained(shot(kill), { ...sisters, d: { maxWounds: 5 } }), []);
+    assert.deepEqual(gained(shot({}), sisters), []);
+    assert.deepEqual(gained(shot({ ...kill, defenderPlayerId: "me" }), sisters), []);
+  });
+
+  test("Ultimátum cumplido, solo si llevaba el tuyo aceptado", () => {
+    const duel = { me: "celestian-insidiants", a: { templateId: "celestian-insidiants-mortisanctus", ...held("ci-inspiring") } };
+    assert.deepEqual(gained(fray(kill), { ...duel, d: held("ci-ultimatum") }), ["a ci-ultimatum-won"]);
+    assert.deepEqual(gained(fray(kill), duel), []);
+  });
+
+  test("Tanque de Sangre sube solo en combate; a distancia se pregunta, y lleno no sube más", () => {
+    const gore = { me: "goremongers" };
+    assert.deepEqual(gained(fray(kill), gore), ["a gm-tank"]);
+    assert.deepEqual(gained(shot(kill), gore), ["?a gm-tank"]);
+    assert.deepEqual(gained(fray(kill), { ...gore, a: held("gm-tank", "me", 2) }), []);
+  });
+
+  test("Trofeo macabro se pregunta, y solo con ese equipo", () => {
+    assert.deepEqual(gained(shot(kill), { me: "nemesis-claw", gear: ["nc-grisly-trophy"] }), ["?a nc-trophy"]);
+    assert.deepEqual(gained(shot(kill), { me: "nemesis-claw" }), []);
+  });
+});
+
+describe("Fuego Cruzado", () => {
+  const cult = { me: "brood-brothers" };
+
+  test("la gana el objetivo que sigue en pie, y se acumula", () => {
+    assert.deepEqual(gained(shot({ resolvedDamage: 0 }), cult), ["d bb-crossfire"]);
+    assert.deepEqual(gained(shot({}), { ...cult, d: held("bb-crossfire", "me", 3) }), ["d bb-crossfire"]);
+    assert.deepEqual(gained(shot({ resolvedDamage: 10 }), cult), []);
+  });
+
+  test("se gasta una por cada dado repetido con ella", () => {
+    const again = { rerollPower: "bb-crossfire", rerolledFrom: 1 };
+    const dice = [die("atk-0", "normal", { ...used("bb-crossfire"), ...again }), die("atk-1", "fail", again), die("atk-2", "normal")];
+    assert.deepEqual(gained(shot({ attackDice: dice }), { ...cult, d: held("bb-crossfire", "me", 3) }), ["d bb-crossfire", "d -bb-crossfire x2"]);
+  });
+});
+
+describe("Cabreo", () => {
+  const nob = { templateId: "nobz-mob-boss-nob" };
+  const grot = { templateId: "nobz-mob-bomb-grot" };
+
+  test("lo gana quien participa en la tirada, menos los Grots", () => {
+    assert.deepEqual(gained(shot({}), { foe: "nobz-mob", me: "death-korps", d: nob }), ["d nm-riled"]);
+    assert.deepEqual(gained(shot({}), { me: "nobz-mob", a: nob }), ["a nm-riled"]);
+    assert.deepEqual(gained(shot({}), { me: "nobz-mob", a: grot }), []);
+  });
+
+  test("se gasta al sumar 1D3 a un golpe, y no se recupera en esa tirada", () => {
+    const spent = fray({ attackDice: [die("atk-0", "normal", used("nm-riled"))] });
+    assert.deepEqual(gained(spent, { me: "nobz-mob", a: { ...nob, ...held("nm-riled") } }), ["a -nm-riled"]);
+  });
+
+  test("ignora daño normal, nunca el crítico, y solo si ya la llevaba", () => {
+    const riled = operative("d", "foe", held("nm-riled", "foe"));
+    const mixed = shot({ attackDice: [die("atk-0", "normal"), die("atk-1", "crit"), die("atk-2", "normal")], resolvedDamage: 10 });
+    const soak = soakFor(mixed, "defender", riled);
+    assert.deepEqual([soak?.damage, soak?.most], [10, 6]);
+    assert.equal(soakFor(shot({ attackDice: [die("atk-0", "crit")] }), "defender", riled), null);
+    assert.equal(soakFor(mixed, "defender", operative("d", "foe")), null);
+    assert.equal(soakFor(mixed, "defender", operative("d", "foe", { tokens: [{ id: "nm-riled", playerId: "foe", count: 1, round: 1, ready: true, combatId: "c" }] })), null);
+    const blows = [3, 5].map((damageDealt, i) => ({ actor: "attacker" as const, action: "strike" as const, dieId: `atk-${i}`, damageDealt }));
+    assert.equal(soakFor(fray({ attackDice: [die("atk-0", "normal"), die("atk-1", "normal")], meleePairs: blows, resolvedDamage: 8 }), "defender", riled)?.most, 5);
+  });
+});
+
+describe("fichas que gastan un arma o una defensa", () => {
+  test("Empapado se quita al usar Llamas contra él; un crítico que hace daño lo prende", () => {
+    const fire = { weaponRules: ["Llamas*"] };
+    assert.deepEqual(gained(shot(fire), { me: "sanctifiers", d: held("san-doused") }), ["d -san-doused"]);
+    assert.deepEqual(gained(shot({ ...fire, attackDice: [die("atk-0", "crit")] }), { me: "sanctifiers", d: held("san-doused") }), ["d san-blaze", "d -san-doused"]);
+    assert.deepEqual(gained(shot({}), { me: "sanctifiers", d: held("san-doused") }), []);
+  });
+
+  test("Saco dorsal se gasta con la descarga venenosa; con Área se pregunta al acabar", () => {
+    const sac = { me: "raveners", a: { templateId: "venomspitter", ...held("rav-dorsal-sac") } };
+    assert.deepEqual(gained(shot({ weaponName: "Descarga venenosa" }), sac), ["a -rav-dorsal-sac"]);
+    assert.deepEqual(gained(shot({ weaponName: "Descarga venenosa", weaponRules: ['Torrente 1"'] }), sac), ["?a -rav-dorsal-sac"]);
+    assert.deepEqual(gained(shot({ weaponName: "Garras" }), sac), []);
+  });
+
+  test("Oubliex se apaga al frenar un golpe", () => {
+    const night = { foe: "mandrakes", me: "death-korps", d: { templateId: "mandrakes-nightfiend" } };
+    const warded = (by: number) => shot({ attackDice: [die("atk-0", "normal", { wards: [{ name: "Oubliex", by }] })] });
+    assert.deepEqual(gained(warded(2), night), ["d mk-oubliex-off"]);
+    assert.deepEqual(gained(warded(0), night), []);
+  });
+
+  test("Sangrado solo con las pistolas del Incitador", () => {
+    const gore = { me: "goremongers", a: { templateId: "goremonger-inciter" } };
+    assert.deepEqual(gained(shot({ weaponName: "Pistolas automáticas gemelas" }), gore), ["d gm-bleeding"]);
+    assert.deepEqual(gained(shot({ weaponName: "Pistolas automáticas gemelas" }), { me: "goremongers" }), []);
+  });
 });

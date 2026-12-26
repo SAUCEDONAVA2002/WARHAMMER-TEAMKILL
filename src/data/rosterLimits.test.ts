@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { buildOperativeSeedsForFaction } from "../components/entry/operativeSeeds";
 import { FACTIONS, getFactionById } from "./factions";
-import { defaultSquad, leaderToReplace, squadCapacity, squadCount, squadSelections, whyNotAdd, type Squad } from "./rosterLimits";
+import { defaultSquad, leaderToReplace, missingRequired, squadCapacity, squadCount, squadSelections, whyNotAdd, type Squad } from "./rosterLimits";
 
 const team = (id: string) => {
   const faction = getFactionById(id);
@@ -69,6 +69,20 @@ describe("composición de los comandos", () => {
     assert.equal(squadSelections(faction, squad), 5);
     assert.ok(isLegal("warpcoven", squad));
     assert.equal(whyNotAdd(faction, squad, "warpcoven-tzaangor-campeon"), "full");
+  });
+
+  test("el Warpcoven reserva lugar para al menos un Hechicero y lleva cada uno una sola vez", () => {
+    const faction = team("warpcoven");
+    assert.deepEqual(defaultSquad(faction)["warpcoven-hechicero"], 1);
+    assert.deepEqual(defaultSquad(faction)["warpcoven-hechicero-tempyrion"] ?? 0, 0);
+    const withoutSorcerer = { "warpcoven-rubrica-guerrero": 4 };
+    assert.equal(missingRequired(faction, withoutSorcerer).length, 3);
+    assert.equal(whyNotAdd(faction, withoutSorcerer, "warpcoven-rubrica-guerrero"), "reserved");
+    assert.equal(whyNotAdd(faction, withoutSorcerer, "warpcoven-hechicero-fuego"), null);
+    const three = { "warpcoven-hechicero": 1, "warpcoven-hechicero-tempyrion": 1, "warpcoven-hechicero-fuego": 1 };
+    assert.ok(isLegal("warpcoven", three));
+    assert.deepEqual(missingRequired(faction, three), []);
+    assert.equal(whyNotAdd(faction, three, "warpcoven-hechicero-fuego"), "max");
   });
 
   test("los 28 equipos clasificados llenan su comando con la escuadra de arranque", () => {

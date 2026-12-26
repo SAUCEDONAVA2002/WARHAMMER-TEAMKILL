@@ -140,8 +140,8 @@ export const COMBAT_RULES: readonly CombatRule[] = [
   { factionId: "void-dancer-troupe", role: "attack", text: "Aplica el Galardón que tenga: Equilibrado en combate o a distancia." },
   { factionId: "void-dancer-troupe", role: "defend", kind: "shoot", text: "Si el atacante no retiene críticos, Penetración baja 1." },
 
-  { factionId: "warpcoven", onlyFor: ["warpcoven-hechicero", "warpcoven-rubrica-artillero", "warpcoven-rubrica-portaicono", "warpcoven-rubrica-guerrero"], role: "attack", text: TWO_ACTIONS },
-  { factionId: "warpcoven", onlyFor: ["warpcoven-hechicero"], role: "any", text: "Aplica el Don de Tzeentch que elegiste para él." },
+  { factionId: "warpcoven", onlyFor: ["warpcoven-hechicero", "warpcoven-hechicero-tempyrion", "warpcoven-hechicero-fuego", "warpcoven-rubrica-artillero", "warpcoven-rubrica-portaicono", "warpcoven-rubrica-guerrero"], role: "attack", text: TWO_ACTIONS },
+  { factionId: "warpcoven", onlyFor: ["warpcoven-hechicero", "warpcoven-hechicero-tempyrion", "warpcoven-hechicero-fuego"], role: "any", text: "Aplica el Don de Tzeentch que elegiste para él." },
   { factionId: "warpcoven", onlyFor: ["warpcoven-rubrica-guerrero"], role: "attack", kind: "shoot", text: "Si no ha cargado ni reposicionado, o si reacciona, gana Incesante." },
   { factionId: "warpcoven", onlyFor: ["warpcoven-tzaangor-campeon"], role: "attack", kind: "fight", text: "Tras su primer combate, si sigue en pie, puede hacer otro gratis." },
 
@@ -170,6 +170,8 @@ const COUNTERACT_ANY_ORDER: Readonly<Record<string, readonly string[] | "all">> 
   "scout-squad": ["sergeant"],
   warpcoven: [
     "warpcoven-hechicero",
+    "warpcoven-hechicero-tempyrion",
+    "warpcoven-hechicero-fuego",
     "warpcoven-rubrica-artillero",
     "warpcoven-rubrica-portaicono",
     "warpcoven-rubrica-guerrero",

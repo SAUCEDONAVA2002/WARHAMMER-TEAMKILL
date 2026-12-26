@@ -679,7 +679,7 @@ export const TOKENS: readonly TokenDef[] = [
       on: "enemy",
       single: true,
       ends: "source",
-      source: ["warpcoven-hechicero"],
+      source: ["warpcoven-hechicero-fuego"],
     },
   ]),
   ...team("wyrmblade", [

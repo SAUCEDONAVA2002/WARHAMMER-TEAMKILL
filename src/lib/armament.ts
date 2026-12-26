@@ -44,6 +44,26 @@ export function armamentEntry(playerId: string, factionId: string, seeds: readon
   return { playerId, kind: "system", summary: "Armas del comando elegidas.", payload: { weaponPicks: { factionId, picks } } };
 }
 
+const SORCERER = "warpcoven-hechicero";
+
+/** Los tres hechiceros del Warpcoven eran una sola ficha: el arma psíquica guardada dice cuál era cada uno. */
+const sorcererOf = (templateId: string, weapons: readonly number[]): string => {
+  if (templateId !== SORCERER) return templateId;
+  if (weapons.includes(4)) return `${SORCERER}-tempyrion`;
+  return weapons.includes(5) || weapons.includes(6) ? `${SORCERER}-fuego` : templateId;
+};
+
+/** Operativos guardados con la ficha única: pasan a la del hechicero que dice su registro de armas. */
+export function currentTemplates(
+  operatives: OperativeState[],
+  armament: Readonly<Record<string, ArmamentRecord>>,
+): OperativeState[] {
+  return operatives.map((op) => {
+    const pick = op.templateId === SORCERER ? armament[op.playerId]?.picks[op.sortOrder] : undefined;
+    return pick?.templateId.startsWith(SORCERER) ? { ...op, templateId: pick.templateId } : op;
+  });
+}
+
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -52,7 +72,8 @@ function parseArmament(value: unknown): ArmamentRecord | null {
   const picks: ArmamentRecord["picks"] = {};
   for (const [sortOrder, pick] of Object.entries(value.picks)) {
     if (!isObject(pick) || typeof pick.templateId !== "string" || !Array.isArray(pick.weapons)) continue;
-    picks[sortOrder] = { templateId: pick.templateId, weapons: pick.weapons.filter((n): n is number => typeof n === "number") };
+    const weapons = pick.weapons.filter((n): n is number => typeof n === "number");
+    picks[sortOrder] = { templateId: sorcererOf(pick.templateId, weapons), weapons };
   }
   return { factionId: value.factionId, picks };
 }

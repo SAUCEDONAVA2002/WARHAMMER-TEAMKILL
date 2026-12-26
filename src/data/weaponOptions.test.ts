@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { buildOperativeSeedsForFaction } from "../components/entry/operativeSeeds";
-import { armamentEntry, armamentFromLogs, armedTemplate, copyKey, optionLabel, squadCopies } from "../lib/armament";
+import { armamentEntry, armamentFromLogs, armedTemplate, copyKey, currentTemplates, optionLabel, squadCopies } from "../lib/armament";
 import { getFactionById } from "./factions";
 import { defaultSquad, operativeMax } from "./rosterLimits";
 import { canChoose, resolveArmament, WEAPON_OPTIONS, weaponNumber, weaponOptionsOf } from "./weaponOptions";
@@ -118,6 +118,45 @@ describe("opciones de armas", () => {
     );
     assert.equal(armedTemplate(template, "murderwing", operative, undefined), template);
     assert.equal(armedTemplate(template, "murderwing", { ...operative, sortOrder: 5 }, records.p1), template);
+  });
+
+  test("los hechiceros guardados con la ficha única cargan cada uno con la suya y sus armas", () => {
+    const saved = [
+      { weapons: [1, 2, 7], templateId: "warpcoven-hechicero" },
+      { weapons: [4, 7, 8], templateId: "warpcoven-hechicero-tempyrion" },
+      { weapons: [5, 6, 3, 7], templateId: "warpcoven-hechicero-fuego" },
+    ];
+    const picks = Object.fromEntries(
+      saved.map(({ weapons }, sortOrder) => [sortOrder, { templateId: "warpcoven-hechicero", weapons }]),
+    );
+    const records = armamentFromLogs([
+      { playerId: "p1", payload: { weaponPicks: { factionId: "warpcoven", picks } }, createdAt: "2026-12-24T10:00:00Z" },
+    ]);
+    const stored = saved.map((_, sortOrder) => ({
+      id: `op-${sortOrder}`,
+      playerId: "p1",
+      templateId: "warpcoven-hechicero",
+      customName: "Hechicero",
+      role: "Líder psíquico",
+      currentWounds: 15,
+      maxWounds: 15,
+      baseApl: 3,
+      apSpent: 0,
+      order: "conceal" as const,
+      activated: false,
+      isDead: false,
+      portraitUrl: "",
+      sortOrder,
+    }));
+    const loaded = currentTemplates(stored, records);
+    for (const [sortOrder, { weapons, templateId }] of saved.entries()) {
+      const operative = loaded[sortOrder];
+      assert.ok(operative);
+      assert.equal(operative.templateId, templateId);
+      const armed = armedTemplate(sheet("warpcoven", templateId), "warpcoven", operative, records.p1);
+      assert.deepEqual(armed.weapons.map((weapon) => weaponNumber(weapon.id)).sort(), [...weapons].sort());
+    }
+    assert.deepEqual(currentTemplates(stored, {}), stored);
   });
 
   test("sin nada que elegir no se guarda registro", () => {

@@ -183,7 +183,9 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     shadowseer: cross([[1]], any(3, 2), [[4]]),
   },
   warpcoven: {
-    "warpcoven-hechicero": cross([[1], [4], [5, 6]], [[2, 7], [7, 8], [3, 7]]),
+    "warpcoven-hechicero": cross([[1]], [[2, 7], [7, 8], [3, 7]]),
+    "warpcoven-hechicero-tempyrion": cross([[4]], [[2, 7], [7, 8], [3, 7]]),
+    "warpcoven-hechicero-fuego": cross([[5, 6]], [[2, 7], [7, 8], [3, 7]]),
     "warpcoven-rubrica-artillero": cross([[1, 2], [3]], [[4]]),
     "warpcoven-tzaangor-campeon": any(1, 2),
     "warpcoven-tzaangor-guerrero": [[1, 2], [3], [4]],

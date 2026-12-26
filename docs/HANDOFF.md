@@ -43,7 +43,7 @@ Sin probar: nada de lo anterior contra el Supabase real ni en teléfonos.
 
 | # | Etapa | Agente | Modelo | Esfuerzo | Listo cuando |
 |---|---|---|---|---|---|
-| 6 | Mapas de 3 jugadores, hexágono y rectangular | general-purpose | Opus 5.6 | alto | 0 líneas entre zonas; rectangular 14 % o menos; hexágono 20 % o menos, quitando piezas si hace falta |
+| 6 | Mapas de 3 jugadores, hexágono y rectangular | general-purpose | Opus 5.6 | alto | 0 líneas entre zonas; rectangular 14 % o menos; hexágono cerrado en 25 % sin líneas abiertas (decisión de Emil, 26 dic) |
 | 10 | Prueba e2e de todas las funciones | general-purpose | Opus 5.6 | alto | Cada fila de la lista e2e probada, con resultado |
 | 11 | Cotejo de datos de las 50 facciones y sus 393 operativos | general-purpose, una tanda por 5 facciones | Sonnet 5.6 | alto | Cada ficha igual al PDF vigente, diferencias corregidas o listadas |
 | 12 | Cotejo de reglas básicas | general-purpose | Opus 5.6 | alto | Cada regla del Core Rules y sus erratas marcada: bien, mal, ausente o manual |

@@ -208,13 +208,13 @@ const RULES: Record<string, RosterRule> = {
     fixed: { "wrecka-krew-garrapato-bomba": 2 },
   },
   wyrmblade: {
-    leaders: [],
-    max: { "wyrmblade-neofito-artillero": 2 },
+    leaders: ["wyrmblade-neofito-lider"],
+    repeatable: ["wyrmblade-neofito-guerrero"],
+    max: { "wyrmblade-neofito-artillero": 2, "wyrmblade-neofito-pesado": 2 },
     weight: { "wyrmblade-kelermorph": 2, "wyrmblade-locus": 2, "wyrmblade-sanctus-francotirador": 2, "wyrmblade-sanctus-garra": 2 },
     shared: [
       { ids: ["wyrmblade-kelermorph", "wyrmblade-locus", "wyrmblade-sanctus-francotirador", "wyrmblade-sanctus-garra"], max: 2 },
     ],
-    absent: 1,
   },
   "xv26-stealth-battlesuits": {
     leaders: ["xv26-shasvre"],

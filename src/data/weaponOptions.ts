@@ -208,6 +208,9 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   wyrmblade: {
     "wyrmblade-neofito-artillero": cross([[1], [2, 3], [4]], [[5]]),
     "wyrmblade-neofito-portaicono": cross(any(1, 2), [[3]]),
+    "wyrmblade-neofito-lider": [[1, 7], [4, 7], ...cross(any(2, 3, 5), any(6, 8, 9))],
+    "wyrmblade-neofito-pesado": cross([[1, 2], [3], [4, 5]], [[6]]),
+    "wyrmblade-neofito-guerrero": cross(any(1, 2), [[3]]),
   },
   "xv26-stealth-battlesuits": {
     "xv26-shasvre": cross([[1, 2], [3, 4]], [[5, 6]]),
@@ -285,7 +288,7 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
     ...onceEach("warpcoven-hechicero", 1, 4, 5, 3),
     ...onceEach("warpcoven-rubrica-artillero", 1),
   ],
-  wyrmblade: onceEach("wyrmblade-neofito-artillero", 1, 2, 4),
+  wyrmblade: [...onceEach("wyrmblade-neofito-artillero", 1, 2, 4), ...onceEach("wyrmblade-neofito-pesado", 1, 3, 4)],
   "xv26-stealth-battlesuits": [
     {
       max: 2,

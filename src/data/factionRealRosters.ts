@@ -25305,6 +25305,295 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Asesino cuerpo a cuerpo"
         ]
+      },
+      {
+        "id": "wyrmblade-neofito-lider",
+        "name": "Líder Neófito",
+        "codename": "",
+        "role": "Líder del Culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wyrmblade/op-09.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-lider-w1",
+            "name": "Rifle automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w2",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w3",
+            "name": "Pistola automática artesanal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w4",
+            "name": "Escopeta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w5",
+            "name": "Pistola telaraña",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Severo",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w6",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w7",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w8",
+            "name": "Maza de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Choque"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w9",
+            "name": "Pico de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vector de sombras",
+            "description": "Una vez por punto de inflexión puede usar Escabullirse en la oscuridad o Serpiente enroscada por 0 PM si el agente elegido es un Neófito visible para este agente."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Líder del Culto"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-pesado",
+        "name": "Neófito Artillero Pesado",
+        "codename": "",
+        "role": "Artillero de arma pesada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wyrmblade/op-10.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-pesado-w1",
+            "name": "Ametralladora pesada (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w2",
+            "name": "Ametralladora pesada (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w3",
+            "name": "Láser de minería",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w4",
+            "name": "Cañón sísmico (onda larga)",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": [
+              "Área 1\"",
+              "Pesada (solo Carrera)",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w5",
+            "name": "Cañón sísmico (onda corta)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Pesada (solo Carrera)",
+              "Críticos de penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w6",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bípode de arma pesada",
+            "description": "Al disparar un arma de su ficha sin haberse movido en la activación (o en una contraacción) tiene Incesante; si ya la tenía, Implacable. Puede moverse después de disparar."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Artillero de arma pesada"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-guerrero",
+        "name": "Neófito Guerrero",
+        "codename": "",
+        "role": "Infantería del Culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wyrmblade/op-11.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-guerrero-w1",
+            "name": "Rifle automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-guerrero-w2",
+            "name": "Escopeta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-guerrero-w3",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación grupal",
+            "description": "Al agotarse, debes activar a otro Guerrero Filo de Sierpe tuyo listo, si lo hay, antes de que active el rival. No más de dos seguidos."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Infantería del Culto"
+        ]
       }
     ]
   },

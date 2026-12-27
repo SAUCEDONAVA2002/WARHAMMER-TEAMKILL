@@ -13737,6 +13737,131 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Guerra Electrónica"
         ]
+      },
+      {
+        "id": "breachers-surveyor",
+        "name": "Explorador Navis",
+        "codename": "",
+        "role": "Operador del C.A.T.",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-17.jpg",
+        "weapons": [
+          {
+            "id": "breachers-surveyor-w1",
+            "name": "Escopeta Navis (a quemarropa)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "breachers-surveyor-w2",
+            "name": "Escopeta Navis (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          },
+          {
+            "id": "breachers-surveyor-w3",
+            "name": "Hacha Navis",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Guiar",
+            "description": "1 PA, Apoyo: otro agente tuyo (no C.A.T. ni Cráneo espectral) visible a 6\" o menos, o visible y a 6\" o menos de tu C.A.T., suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          },
+          {
+            "name": "Control remoto",
+            "description": "1 PA: tu C.A.T. hace una acción gratis, sin moverse más de 3\". No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Operador del C.A.T."
+        ]
+      },
+      {
+        "id": "breachers-cat-unit",
+        "name": "Unidad C.A.T. Navis",
+        "codename": "",
+        "role": "Dron de reconocimiento",
+        "apl": 2,
+        "mov": 8,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-18.jpg",
+        "weapons": [],
+        "rules": [
+          {
+            "name": "Máquina",
+            "description": "No actúa si está en zona de control enemiga o si el Explorador quedó incapacitado. Solo puede hacer Carga, Correr, Retirarse, Reposición y Señalar; no contraataca, asiste, trepa ni salta. Para controlar marcadores su LPA cuenta 1 menos. Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos."
+          },
+          {
+            "name": "Prescindible",
+            "description": "No cuenta para la operación de matar del rival ni para sus condiciones de victoria."
+          },
+          {
+            "name": "Señalar",
+            "description": "1 PA: elige un enemigo visible. Hasta el final del punto de inflexión, mientras lo vea, las armas a distancia de tus agentes contra él tienen Buscar (Ligero) y no queda oscurecido. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Dron de reconocimiento"
+        ]
+      },
+      {
+        "id": "breachers-gheistskull",
+        "name": "Cráneo espectral Navis",
+        "codename": "",
+        "role": "Cráneo detonador",
+        "apl": 2,
+        "mov": 8,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-19.jpg",
+        "weapons": [],
+        "rules": [
+          {
+            "name": "Máquina",
+            "description": "Solo puede hacer Impulso, Carga, Correr, Retirarse y Reposición; no contraataca ni asiste. Para controlar marcadores su LPA cuenta 1 menos. Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos."
+          },
+          {
+            "name": "Prescindible",
+            "description": "No cuenta para la operación de matar del rival ni para sus condiciones de victoria."
+          },
+          {
+            "name": "Impulso",
+            "description": "1 PA: la siguiente Carga de esta activación suma 4\" en lugar de 2\". Una vez por batalla y no en el primer punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Cráneo detonador"
+        ]
       }
     ]
   },

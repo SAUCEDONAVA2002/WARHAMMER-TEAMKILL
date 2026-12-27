@@ -123,6 +123,7 @@ export const GRENADE_BANS: Readonly<Record<string, Readonly<Record<string, "weap
   "farstalker-kinband": { hound: "all" },
   "gellerpox-infected": { "gellerpox-glitchling": "all" },
   "hierotek-circle": { "hierotek-plasmacyte-accelerator": "all", "hierotek-plasmacyte-reanimator": "all" },
+  "imperial-navy-breachers": { "breachers-cat-unit": "all", "breachers-gheistskull": "all" },
   "inquisitorial-agents": { "inquisitorial-agents-autosavant": "all", "inquisitorial-agents-mystic": "weapons" },
   kommandos: { "kommandos-bomb-squig": "all" },
   "nobz-mob": { "nobz-mob-klaw-boss": "all" },

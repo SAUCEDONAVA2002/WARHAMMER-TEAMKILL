@@ -49,6 +49,8 @@ function blockMessage(block: AddBlock, name: string, faction: FactionData): stri
       return "El comando lleva un solo líder.";
     case "reserved":
       return "El lugar que queda es para una ficha obligatoria que dejaste fuera. Vuelve a llevarla.";
+    case "needs":
+      return `${name} solo va si el comando lleva también a su operador.`;
     case "inPlayOnly":
       return `${name} aparece durante la partida: no se elige al armar el comando.`;
   }

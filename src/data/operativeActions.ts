@@ -171,6 +171,9 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   "imperial-navy-breachers": {
     "breachers-hatchcutter": [act("Soldar"), act("Punto de abordaje")],
     "breachers-void-jammer": [act("Pulso de interferencia")],
+    "breachers-surveyor": [act("Guiar"), act("Control remoto")],
+    "breachers-cat-unit": [act("Señalar")],
+    "breachers-gheistskull": [act("Impulso", 1, { perBattle: 1, fromRound: 2 })],
   },
   "inquisitorial-agents": {
     "inquisitorial-hexorcist": [act("Castigar")],

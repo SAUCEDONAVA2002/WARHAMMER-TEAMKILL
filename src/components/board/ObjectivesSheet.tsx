@@ -49,7 +49,7 @@ export function ObjectivesSheet({ open, onClose, snapshot, currentPlayerId, onSn
                 <li key={o.objective} className="border border-[var(--border)] bg-[var(--surface)] p-3">
                   <p className="font-sheet text-2xl font-bold">Objetivo {o.objective}</p>
                   <p className="mb-2 flex items-center gap-1.5 text-sm text-[var(--dim)]">
-                    {owner ? <><span aria-hidden="true" className="inline-block h-3 w-3 rounded-full" style={{ background: owner.colorHex }} />{owner.displayName}{o.operativeName ? ` · ${o.operativeName}` : ""}</> : "Sin controlar"}
+                    {owner ? <><span aria-hidden="true" className="inline-block h-3 w-3 shrink-0 rounded-full" style={{ background: owner.colorHex }} />{owner.displayName}{o.operativeName ? ` · ${o.operativeName}` : ""}</> : "Sin controlar"}
                   </p>
                   <HudButton className="w-full" disabled={busy || blocked || !selected || o.playerId === currentPlayerId} onClick={() => void capture(o.objective)}>
                     Tomar objetivo

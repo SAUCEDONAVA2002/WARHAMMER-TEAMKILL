@@ -62,6 +62,7 @@ import { hideLoadouts, loadoutsFromLogs } from "../src/lib/loadout";
 import { effectUses } from "../src/lib/effectUses";
 import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
+import { joinErrorOf } from "../src/lib/joinErrors";
 
 interface BunWsData {
   roomCode: string;
@@ -1099,20 +1100,6 @@ async function handleApiRequest(
       return jsonRes({ snapshot, playerId: existingRes.rows[0].id });
     }
 
-    const activeCountRes = await db.query<{ count: string }>(
-      `SELECT COUNT(*)::text AS count FROM public.players WHERE room_id = $1 AND is_spectator = false`,
-      [room.id],
-    );
-    const activeCount = Number.parseInt(activeCountRes.rows[0]?.count ?? "0", 10) || 0;
-
-    if (!asSpectator && activeCount >= 4) {
-      throw new HttpError(
-        409,
-        "SALA_LLENA",
-        "La sala ya tiene 4 jugadores activos. Puedes unirte como espectador.",
-      );
-    }
-
     let playerRow: PlayerDbRow | undefined;
     try {
       const inserted = await db.query<PlayerDbRow>(
@@ -1133,14 +1120,8 @@ async function handleApiRequest(
       );
       playerRow = inserted.rows[0];
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes("SALA_LLENA")) {
-        throw new HttpError(
-          409,
-          "SALA_LLENA",
-          "La sala ya tiene 4 jugadores activos. Puedes unirte como espectador.",
-        );
-      }
+      const joinError = joinErrorOf(err instanceof Error ? err.message : String(err));
+      if (joinError) throw new HttpError(409, joinError.code, joinError.message);
       throw err;
     }
 

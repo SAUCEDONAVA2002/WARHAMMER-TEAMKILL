@@ -9,7 +9,6 @@ Siguiente: etapa 9, prueba en teléfonos con ese guion.
 Pendiente de Emil:
 
 - Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` y las de `20261227`, y comprobar que las anteriores estén aplicadas.
-- Un tercero puede entrar a jugar en una sala 1v1 ya empezada. ¿Se permite entrar con la partida empezada? (pide migración)
 - El historial solo se guarda al tocar Revancha (pide migración). Mientras tanto, tocar Revancha antes de salir.
 
 Otros pendientes: no hay selector de ardides de 0 PM; varios efectos quedan como texto (`docs/cotejo-facciones.md`).

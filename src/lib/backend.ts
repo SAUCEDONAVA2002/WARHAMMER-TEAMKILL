@@ -64,6 +64,7 @@ import { actionUses } from "./operativeActions";
 import { effectUses } from "./effectUses";
 import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
+import { joinErrorOf } from "./joinErrors";
 import { closeCaptureRound, deriveGameMode, deriveObjectives, LAST_ROUND } from "./gameModes";
 
 export type ConnectionState = "connected" | "reconnecting" | "disconnected";
@@ -898,13 +899,8 @@ function mapUndoRow(row: UndoRow): UndoEntry {
 }
 
 function mapSupabaseError(error: { message: string; code?: string }): BackendError {
-  if (error.message.includes("SALA_LLENA")) {
-    return new BackendError(
-      "La sala ya tiene 4 jugadores activos. Puedes unirte como espectador.",
-      "SALA_LLENA",
-      409,
-    );
-  }
+  const joinError = joinErrorOf(error.message);
+  if (joinError) return new BackendError(joinError.message, joinError.code, 409);
   if (error.message.includes("ROOM_NOT_FOUND")) {
     return new BackendError("Sala no encontrada.", "ROOM_NOT_FOUND", 404);
   }

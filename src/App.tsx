@@ -59,8 +59,8 @@ function toEntryError(err: unknown, fallback: string): EntryError {
   if (err instanceof BackendError && err.code === "ROOM_NOT_FOUND") {
     return { message: "Esa sala no existe. Revisa el código con quien la creó.", field: "code" };
   }
-  const isRoomFull = err instanceof BackendError && err.code === "SALA_LLENA";
-  return { message: describeError(err, fallback), field: isRoomFull ? "code" : null };
+  const cannotPlay = err instanceof BackendError && (err.code === "SALA_LLENA" || err.code === "PARTIDA_EMPEZADA");
+  return { message: describeError(err, fallback), field: cannotPlay ? "code" : null };
 }
 
 function pickOperatives(input: CreateRoomInput | JoinRoomInput) {

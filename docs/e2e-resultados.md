@@ -22,7 +22,7 @@ Cierre: `tsc` sin errores, `bun test src` con 900 pruebas en verde y `vite build
 | Código que no existe | Pasa, pero avisa hasta el final (nota 1) |
 | 3 jugadores, 2 contra 2 y espectador sin botones de juego | Pasa |
 | Quinto jugador en una sala de 4 | Pasa: solo puede mirar (probado contra el servidor) |
-| Tercer jugador en una sala 1 contra 1 | **Falla** (fallo A) |
+| Tercer jugador en una sala 1 contra 1 o con la partida empezada | Corregido el 27 dic: solo puede mirar |
 | VS de 4 en horizontal: la diagonal cortaba un nombre | Corregido |
 | Todos contra todos con 4 jugadores | No probado: se eligió 2 contra 2 para los 4 lugares |
 
@@ -130,14 +130,6 @@ Cierre: `tsc` sin errores, `bun test src` con 900 pruebas en verde y `vite build
 - El ardid Arrollarlos nombra a la Espada del Clan (solo texto).
 
 ## Fallos abiertos
-
-### A. Un tercero puede entrar a jugar en una sala 1 contra 1
-
-1. Crea una sala 1 contra 1 y empieza la partida con dos teléfonos.
-2. En un tercero escribe el código, deja "A jugar" y elige comando.
-3. Entra como jugador 3 en plena partida: el marcador cambia a tres y vuelve a pedir iniciativa.
-
-El límite es de 4 para cualquier formato (`join_kill_team_room`). Arreglarlo pide una migración de Supabase y decidir si alguien puede entrar con la partida empezada. Mientras tanto: quien solo mire debe elegir "A mirar".
 
 ### B. El historial solo se guarda al pedir la revancha
 

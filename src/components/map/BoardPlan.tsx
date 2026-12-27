@@ -135,6 +135,7 @@ export function BoardPlan({
   const tags = new Map(map.pieces.map((piece) => [piece.id, pieceTag(piece, projection, tokens)]));
   const occupied = [
     ...tokens,
+    ...(focus === "zones" ? map.zones.flatMap((zone) => cornerTag(zone, seats[zone.player], projection)) : []),
     ...map.pieces.flatMap((piece) => (pieceState(piece) === "ghost" ? [] : (tags.get(piece.id) ?? []))),
   ];
   const hasLargeText = isLarge || (isFull && scale >= ROOMY_SCALE);
@@ -397,6 +398,22 @@ interface ZoneLabel {
 }
 
 const LABEL_PX = 18;
+
+/** Sitio de la clave en una zona de esquina: las cotas se apartan para que la zona nunca quede sin nombre. */
+function cornerTag(zone: DeploymentZone, seat: Seat | undefined, { project }: PlanProjection): Plate[] {
+  if (!seat || zone.shape !== "corner") return [];
+  const screen = zone.outline.map(project);
+  const xs = screen.map((p) => p.x);
+  const ys = screen.map((p) => p.y);
+  return [
+    {
+      x: (Math.min(...xs) + Math.max(...xs)) / 2,
+      y: (Math.min(...ys) + Math.max(...ys)) / 2,
+      width: seat.tag.length * GLYPH_PX + 10,
+      height: LABEL_PX,
+    },
+  ];
+}
 
 /** El nombre completo si cabe sin tapar cotas; si no, la clave del jugador. */
 function zoneLabel(

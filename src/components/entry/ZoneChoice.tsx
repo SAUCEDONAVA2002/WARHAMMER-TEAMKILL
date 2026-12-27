@@ -25,7 +25,8 @@ export function ZoneChoice({ snapshot, winner, isMine, busy, onConfirm }: ZoneCh
   return (
     <div className="flex flex-col gap-3">
       <p className="text-[15px] leading-snug text-[var(--dim)]">
-        {isMine ? "Eliges zona, despliegas primero y empiezas la ronda 1." : `${winner.displayName} despliega primero y empieza la ronda 1.`}
+        {isMine ? "Eliges zona y despliegas primero." : `${winner.displayName} despliega primero.`} Luego se tira otra vez para ver
+        quién empieza la ronda 1.
         {count > 2 ? " Los demás ocupan las otras zonas; el plano muestra cómo quedan." : ""}
       </p>
       <ZonePlan record={snapshot.map ?? null} players={players} zoneCount={count} zones={zones} />

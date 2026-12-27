@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { describe, test } from "node:test";
 import type { ActionLogEntry, PlayerRecord, RoomSnapshot } from "../../types/game";
 import { deriveInitiative, rollProgress, skipOffer } from "./initiativeState";
 
@@ -59,4 +59,43 @@ test("entre dos, el empate lo decide quien no tenía la iniciativa", () => {
   assert.deepEqual([tied("a").stage, tied("a").winnerId, tied("b").winnerId], ["choosing", "b", "a"]);
   assert.deepEqual(Object.keys(tied("a").rolls), ["a", "b"]);
   assert.equal(tied(null).stage, "rolling");
+});
+
+describe("ronda 1 con dos sorteos", () => {
+  const zone = (id: number, starterId: string, extra: Record<string, unknown> = { rollAgain: true }) =>
+    log(id, "initiative", { starterId, how: "winner", dropZones: { a: 0, b: 1 }, ...extra }, starterId);
+  const draw = [roll(2, "a", 5), roll(3, "b", 2)];
+
+  test("elegir zona cierra el primer sorteo y abre el segundo con todos por tirar", () => {
+    assert.deepEqual([stateOf(...draw).winnerId, stateOf(...draw).zoneWinnerId], ["a", null]);
+    const state = stateOf(...draw, zone(4, "a"));
+    assert.deepEqual([state.stage, state.zoneWinnerId, state.starterId, state.rolls], ["rolling", "a", null, {}]);
+  });
+
+  test("el segundo sorteo lo puede ganar el otro y decide quién empieza", () => {
+    const second = [...draw, zone(4, "a"), roll(5, "b", 6), roll(6, "a", 1)];
+    assert.deepEqual([stateOf(...second).stage, stateOf(...second).winnerId], ["choosing", "b"]);
+    const done = stateOf(...second, log(7, "initiative", { starterId: "b", how: "winner" }));
+    assert.deepEqual([done.stage, done.starterId], ["done", "b"]);
+  });
+
+  test("un empate en el segundo lo decide quien perdió el de zona", () => {
+    const tied = stateOf(...draw, zone(4, "a"), roll(5, "a", 3), roll(6, "b", 3), log(7, "initiative", { tiedRoll: 3 }));
+    assert.deepEqual([tied.stage, tied.winnerId], ["choosing", "b"]);
+  });
+
+  test("una segunda elección de zona no borra lo tirado", () => {
+    const state = stateOf(...draw, zone(4, "a"), roll(5, "b", 6), zone(6, "b"));
+    assert.deepEqual([state.zoneWinnerId, Object.keys(state.rolls)], ["a", ["b"]]);
+  });
+
+  test("sin la migración, un dado del primer sorteo que empata se descarta y se repite", () => {
+    const state = stateOf(...draw, zone(4, "a"), roll(5, "b", 5), log(6, "initiative", { tiedRoll: 5 }));
+    assert.deepEqual([state.stage, state.voidedPlayerId, state.zoneWinnerId], ["rolling", "b", "a"]);
+  });
+
+  test("una partida empezada con un solo sorteo sigue como estaba", () => {
+    const state = stateOf(...draw, zone(4, "a", {}));
+    assert.deepEqual([state.stage, state.starterId], ["done", "a"]);
+  });
 });

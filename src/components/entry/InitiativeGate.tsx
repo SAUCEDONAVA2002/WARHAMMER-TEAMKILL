@@ -26,7 +26,7 @@ interface InitiativeGateProps {
   children: ReactNode;
 }
 
-/** Sobre el tablero: en la ronda 1, la selección de equipo y el despliegue; en todas, la iniciativa mientras no haya quién empiece. */
+/** Sobre el tablero: en la ronda 1, equipo, sorteo de zona y despliegue; en todas, la iniciativa mientras no haya quién empiece. */
 export function InitiativeGate({
   snapshot,
   currentPlayerId,
@@ -48,10 +48,11 @@ export function InitiativeGate({
   const { code, round } = snapshot.room;
   const isUndecided = state.stage !== "done" && state.key !== watchedKey;
   const isSelecting = isUndecided && round === 1 && snapshot.loadouts?.revealed === null;
-  const isOpen = isUndecided && !isSelecting;
+  const isDeploying = deployment !== null && state.key !== watchedKey;
+  // La segunda tirada de la ronda 1 espera a que el despliegue termine y se despida.
+  const isOpen = isUndecided && !isSelecting && !isDeploying && !heldDeployment;
   // Al resolverse conserva la última tirada para que la pantalla se despida sin volver a montarse.
   if (isOpen && held !== state) setHeld(state);
-  const isDeploying = deployment !== null && state.key !== watchedKey;
   if (isDeploying && heldDeployment !== deployment) setHeldDeployment(deployment);
 
   const run = useCallback(
@@ -148,7 +149,8 @@ export function InitiativeGate({
     return () => window.clearTimeout(timer);
   }, [isDeploying, heldDeployment]);
 
-  const visible = isOpen ? state : held && { ...held, starterId: state.starterId };
+  const isZoneSettled = held !== null && held.zoneWinnerId !== state.zoneWinnerId;
+  const visible = isOpen ? state : held && { ...held, starterId: isZoneSettled ? state.zoneWinnerId : state.starterId };
   return (
     <>
       <div className="isolate" inert={isUndecided || isDeploying}>
@@ -195,6 +197,7 @@ export function InitiativeGate({
             offline={offline}
             leaving={!isDeploying}
             isComplete={deployment === null}
+            rollsNext={state.stage !== "done"}
             onPlace={placeGroup}
             onFinish={finishDeployment}
             onLeaveRoom={onLeaveRoom}
@@ -212,7 +215,7 @@ export function InitiativeGate({
           }
         >
           <InitiativeScreen
-            key={visible.key}
+            key={`${visible.key}:${visible.zoneWinnerId ?? ""}`}
             snapshot={snapshot}
             state={visible}
             factionsById={factionsById}

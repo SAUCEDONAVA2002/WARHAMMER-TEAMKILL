@@ -32,7 +32,7 @@ solo trae los cambios. Lo que está únicamente en el libro se marca "sin verifi
 | Despliegue por tercios, redondeando hacia arriba y alternando desde quien tiene la iniciativa | bien | `src/lib/deployment.ts:90`, `src/components/entry/deploymentState.ts:26` | LITE 1 |
 | Se despliega con orden de Ocultarse | bien | `supabase/migrations/20261216000001_kill_team_multiplayer.sql:74` | LITE 1 |
 | Quien tiene la iniciativa elige zona | bien | `src/components/entry/InitiativeGate.tsx:95` | LITE 1 |
-| La ronda 1 lleva dos sorteos: uno al azar para la zona y el despliegue, y otra tirada en la primera fase de Estrategia | **mal** | `src/components/entry/InitiativeScreen.tsx:63`: una sola tirada sirve para las dos cosas | LITE 1 |
+| La ronda 1 lleva dos sorteos: uno al azar para la zona y el despliegue, y otra tirada en la primera fase de Estrategia | bien (corregido) | `src/components/entry/initiativeState.ts:101`, `supabase/migrations/20261227000001_ronda_1_dos_sorteos.sql` | LITE 1 |
 | 4 puntos de inflexión | bien | `src/components/entry/InitiativeScreen.tsx:19`, `src/components/board/Scorebug.tsx:237` | LITE 1 |
 | Cada ronda, el dado más alto decide quién tiene la iniciativa | bien | `src/components/entry/initiativeState.ts:126` | LITE 1 |
 | Empate desde la ronda 2: decide quien no tenía la iniciativa | bien (corregido) | `src/components/entry/initiativeState.ts:118`, `supabase/migrations/20261226000001_iniciativa_elegida.sql:59` | LITE 1, CRUL 7 |
@@ -195,10 +195,9 @@ el empate se repite como antes y los PM siguen yendo a quien ganó la tirada.
 
 ## Pendiente, por orden de peso
 
-1. Ronda 1 con dos sorteos de iniciativa. Cambia el flujo de entrada: necesita el sí de Emil.
-2. Ardides de tiroteo cerrados fuera de su fase. Antes hay que revisar qué ardides dicen lo contrario.
-3. Tope de una vez por activación en las acciones comunes, y Cargar bloqueado con orden de Ocultarse. Antes hay que listar los equipos con permiso para repetir o para cargar ocultos; si no, la app impediría jugadas legales.
-4. Textos de trepar, caer, saltar, techo, bloqueante y las erratas de Volkus.
-5. Humo contra Penetración 2, y el texto completo de las escaleras.
-6. Vocabulario: la app llama "En guardia" y también "Trabarse" a la orden Engage, y En guardia es el estado oficial de la acción Guardia. "Herido" traduce "injured", cuando "wounded" es otra cosa.
-7. Con el Core Book en la mano: oscurecido, elevado, límites de Movimiento y LPA, tipos de terreno, marcadores y la tabla de eliminación.
+1. Ardides de tiroteo cerrados fuera de su fase. Antes hay que revisar qué ardides dicen lo contrario.
+2. Tope de una vez por activación en las acciones comunes, y Cargar bloqueado con orden de Ocultarse. Antes hay que listar los equipos con permiso para repetir o para cargar ocultos; si no, la app impediría jugadas legales.
+3. Textos de trepar, caer, saltar, techo, bloqueante y las erratas de Volkus.
+4. Humo contra Penetración 2, y el texto completo de las escaleras.
+5. Vocabulario: la app llama "En guardia" y también "Trabarse" a la orden Engage, y En guardia es el estado oficial de la acción Guardia. "Herido" traduce "injured", cuando "wounded" es otra cosa.
+6. Con el Core Book en la mano: oscurecido, elevado, límites de Movimiento y LPA, tipos de terreno, marcadores y la tabla de eliminación.

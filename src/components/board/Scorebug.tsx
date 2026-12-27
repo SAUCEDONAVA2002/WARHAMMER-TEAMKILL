@@ -246,6 +246,7 @@ export function Scorebug({
       <FitText
         text={turnTitle}
         max={19}
+        lines={1}
         className="font-sheet font-bold uppercase"
       />
       <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs font-semibold leading-none text-[var(--text)] tabular-nums">

@@ -44,6 +44,14 @@ describe("composición de los comandos", () => {
     for (const [id, total] of Object.entries(totals)) assert.equal(team(id).teamSize, total, id);
   });
 
+  test("Death Korps: nueve de la lista y el resto, Soldados", () => {
+    const faction = team("death-korps");
+    const squad = defaultSquad(faction);
+    assert.equal(squadCount(squad), 14);
+    assert.equal(squad["death-korps-trooper"], 4);
+    assert.equal(whyNotAdd(faction, { ...squad, "death-korps-trooper": 3 }, "death-korps-zealot"), "shared");
+  });
+
   test("Ángeles de la Muerte: seis, con un solo líder", () => {
     const faction = team("angels-of-death");
     const squad = defaultSquad(faction);

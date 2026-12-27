@@ -92,7 +92,12 @@ const RULES: Record<string, RosterRule> = {
     inPlayOnly: ["chaos-cult-mutant", "chaos-cult-torment"],
   },
   "corsair-voidscarred": { leaders: ["corsair-felarch"], repeatable: ["corsair-warrior"] },
-  "death-korps": { leaders: ["death-korps-watchmaster"], repeatable: ["death-korps-trooper"], max: { "death-korps-gunner": 4 } },
+  "death-korps": {
+    leaders: ["death-korps-watchmaster"],
+    repeatable: ["death-korps-trooper"],
+    max: { "death-korps-gunner": 4 },
+    shared: [{ ids: ["death-korps-bruiser", "death-korps-confidant", "death-korps-medic", "death-korps-sapper", "death-korps-sniper", "death-korps-gunner", "death-korps-spotter", "death-korps-veteran", "death-korps-vox-operator", "death-korps-zealot"], max: 9 }],
+  },
   deathwatch: {
     leaders: ["sargento-vigia"],
     shared: [{ ids: ["bombardero", "deathwatch-breacher", "deathwatch-horde-slayer"], max: 1 }],

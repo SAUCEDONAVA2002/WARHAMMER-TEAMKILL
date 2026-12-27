@@ -163,6 +163,13 @@ const SHEETS: Record<string, Sheet> = {
       "inquisitorial-agents-autosavant": { "Escribano": null, "Informe Irrefutable": null, "Armado a la Ligera": null },
       "inquisitorial-agents-enlightener": { "Sin Escapatoria": null, "Extraer Información": null },
       "inquisitorial-agents-mystic": { "Portaestandarte": null, "Armado a la Ligera": null, "Escrutar": 1 },
+      "inquisitorial-agents-prosecutor": { "Nulo psíquico": null },
+      "inquisitorial-agents-witchseeker": { "Nulo psíquico": null },
+      "inquisitorial-agents-vigilator": { "Nulo psíquico": null },
+      "inquisitorial-agents-scion-medic": { "¡Médico!": null, "Botiquín": 1 },
+      "inquisitorial-agents-scion-trooper": { "Equipo adaptable": null },
+      "inquisitorial-agents-scion-gunner": {},
+      "inquisitorial-agents-scion-vox": { "Señal": 1 },
     },
   },
   "legion-of-the-damned": {

@@ -20,6 +20,8 @@ interface RosterRule {
   fixed?: Record<string, number>;
   /** Fichas que solo van si el comando también lleva otra. */
   needs?: Record<string, string>;
+  /** Requisados: salen de un solo grupo y, con alguno dentro, las fichas de `once` van una vez. */
+  requisition?: { groups: string[][]; once: string[] };
   /** Aparecen durante la partida: no se eligen al armar el comando. */
   inPlayOnly?: string[];
   /** Fichas obligatorias que la app todavía no tiene: ocupan su lugar en el total. */
@@ -139,8 +141,18 @@ const RULES: Record<string, RosterRule> = {
   },
   "inquisitorial-agents": {
     leaders: ["inquisitorial-interrogator"],
-    max: { "inquisitorial-gun-servitor": 2 },
+    repeatable: ["inquisitorial-agents-prosecutor", "inquisitorial-agents-witchseeker", "inquisitorial-agents-vigilator", "inquisitorial-agents-scion-trooper"],
+    max: { "inquisitorial-gun-servitor": 2, "inquisitorial-agents-scion-gunner": 2 },
     fixed: { "inquisitorial-tome-skull": 1 },
+    shared: [{ ids: ["inquisitorial-agents-prosecutor", "inquisitorial-agents-witchseeker", "inquisitorial-agents-vigilator", "inquisitorial-agents-scion-medic", "inquisitorial-agents-scion-trooper", "inquisitorial-agents-scion-gunner", "inquisitorial-agents-scion-vox"], max: 5 }],
+    requisition: {
+      groups: [
+        ["inquisitorial-agents-prosecutor", "inquisitorial-agents-witchseeker", "inquisitorial-agents-vigilator"],
+        ["inquisitorial-agents-scion-medic", "inquisitorial-agents-scion-trooper", "inquisitorial-agents-scion-gunner", "inquisitorial-agents-scion-vox"],
+      ],
+      once: ["inquisitorial-gun-servitor"],
+    },
+    start: { "inquisitorial-agents-prosecutor": 0, "inquisitorial-agents-witchseeker": 0, "inquisitorial-agents-vigilator": 0, "inquisitorial-agents-scion-medic": 0, "inquisitorial-agents-scion-trooper": 0, "inquisitorial-agents-scion-gunner": 0, "inquisitorial-agents-scion-vox": 0 },
   },
   kasrkin: {
     leaders: ["sargento-kasrkin"],
@@ -273,11 +285,11 @@ function reservedSelections(faction: FactionData, squad: Squad): number {
   );
 }
 
-export type AddBlock = "full" | "max" | "leader" | "shared" | "reserved" | "needs" | "inPlayOnly";
+export type AddBlock = "full" | "max" | "leader" | "shared" | "reserved" | "needs" | "requisition" | "inPlayOnly";
 
 /** Por qué no cabe uno más; null si cabe. */
 export function whyNotAdd(faction: FactionData, squad: Squad, id: string): AddBlock | null {
-  const { leaders, shared = [], inPlayOnly, needs } = ruleOf(faction);
+  const { leaders, shared = [], inPlayOnly, needs, requisition } = ruleOf(faction);
   const next = { ...squad, [id]: (squad[id] ?? 0) + 1 };
   const total = (ids: string[], bySelections = false) =>
     ids.reduce((sum, key) => sum + (next[key] ?? 0) * (bySelections ? selectionWeight(faction, key) : 1), 0);
@@ -287,6 +299,8 @@ export function whyNotAdd(faction: FactionData, squad: Squad, id: string): AddBl
   if (shared.some(({ ids, max, bySelections }) => ids.includes(id) && total(ids, bySelections) > max)) return "shared";
   const partner = needs?.[id];
   if (partner && !squad[partner]) return "needs";
+  const requisitioned = requisition?.groups.filter((group) => group.some((key) => next[key])).length ?? 0;
+  if (requisitioned > 1 || (requisitioned === 1 && requisition?.once.some((key) => (next[key] ?? 0) > 1))) return "requisition";
   const used = squadSelections(faction, next);
   if (used > squadCapacity(faction)) return "full";
   return used + reservedSelections(faction, next) > squadCapacity(faction) ? "reserved" : null;

@@ -14389,6 +14389,409 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "name": "Escrutar", "description": "Psíquica: un agente amigo a 6\" o menos gana Guía (al atacar convierte un fallo en normal o un normal en crítico) o Protección (lo mismo en defensa contra disparos) hasta la siguiente activación del Místico, su caída o repetir la acción. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Vidente psíquico", "Psíquico"]
+      },
+      {
+        "id": "inquisitorial-agents-prosecutor",
+        "name": "Hermana del Silencio Perseguidora",
+        "codename": "",
+        "role": "Hermana del Silencio",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-13.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-prosecutor-w1",
+            "name": "Bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-prosecutor-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nulo psíquico",
+            "description": "Las armas a distancia Psíquicas no le hacen daño y las acciones Psíquicas no pueden elegirlo. A 6\" o menos de él nadie puede hacer acciones ni usar armas a distancia Psíquicas, y las armas cuerpo a cuerpo Psíquicas pierden sus reglas y no pasan de 3/4 de daño."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Hermana del Silencio"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-witchseeker",
+        "name": "Hermana del Silencio Cazabrujas",
+        "codename": "",
+        "role": "Hermana del Silencio",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-14.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-witchseeker-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-witchseeker-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nulo psíquico",
+            "description": "Las armas a distancia Psíquicas no le hacen daño y las acciones Psíquicas no pueden elegirlo. A 6\" o menos de él nadie puede hacer acciones ni usar armas a distancia Psíquicas, y las armas cuerpo a cuerpo Psíquicas pierden sus reglas y no pasan de 3/4 de daño."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Hermana del Silencio"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-vigilator",
+        "name": "Hermana del Silencio Vigiladora",
+        "codename": "",
+        "role": "Hermana del Silencio",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-15.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-vigilator-w1",
+            "name": "Gran hoja de verdugo",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nulo psíquico",
+            "description": "Las armas a distancia Psíquicas no le hacen daño y las acciones Psíquicas no pueden elegirlo. A 6\" o menos de él nadie puede hacer acciones ni usar armas a distancia Psíquicas, y las armas cuerpo a cuerpo Psíquicas pierden sus reglas y no pasan de 3/4 de daño."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Hermana del Silencio"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-medic",
+        "name": "Vástago Tempestus Médico",
+        "codename": "",
+        "role": "Médico",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-16.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-medic-w1",
+            "name": "Rifle láser sobrecargado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-scion-medic-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Médico!",
+            "description": "Una vez por punto de inflexión, si otro agente tuyo visible a 3\" o menos fuera a quedar incapacitado y ninguno está en zona de control enemiga, queda con 1 herida, no puede ser incapacitado en esa acción y puede Correr gratis hasta la zona de control de este agente. Ambos restan 1 a su LPA hasta el final de su próxima activación. No vale si es blanco del mismo disparo."
+          },
+          {
+            "name": "Botiquín",
+            "description": "1 PA: un agente tuyo en su zona de control recupera hasta 2D3 heridas; no el salvado por ¡Médico! en este punto de inflexión. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Médico"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-trooper",
+        "name": "Vástago Tempestus Soldado",
+        "codename": "",
+        "role": "Soldado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-17.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-trooper-w1",
+            "name": "Rifle láser sobrecargado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-scion-trooper-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Equipo adaptable",
+            "description": "Una vez por punto de inflexión cada una, un Vástago Soldado lanza Granada de humo y otro Granada aturdidora sin gastar usos del equipo."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Soldado"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-gunner",
+        "name": "Vástago Tempestus Artillero",
+        "codename": "",
+        "role": "Artillero",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-18.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-gunner-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w2",
+            "name": "Lanzagranadas (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w3",
+            "name": "Lanzagranadas (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w4",
+            "name": "Cañón láser sobrecargado (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w5",
+            "name": "Cañón láser sobrecargado (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w6",
+            "name": "Rifle de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Devastadora 4",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w7",
+            "name": "Rifle de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w8",
+            "name": "Rifle de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Sobrecalentamiento",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w9",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Artillero"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-vox",
+        "name": "Vástago Tempestus Operador de Vox",
+        "codename": "",
+        "role": "Operador de vox",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-19.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-vox-w1",
+            "name": "Rifle láser sobrecargado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-scion-vox-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro agente tuyo en la zona suma 1 a su LPA hasta el final de su próxima activación. Puede hacerlo dos veces por activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Operador de vox"
+        ]
       }
     ]
   },

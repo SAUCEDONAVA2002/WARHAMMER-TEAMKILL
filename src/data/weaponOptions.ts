@@ -114,6 +114,7 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   },
   "inquisitorial-agents": {
     "inquisitorial-gun-servitor": cross([[1, 2], [3], [4, 5]], [[6]]),
+    "inquisitorial-agents-scion-gunner": cross([[1], [2, 3], [4, 5], [6], [7, 8]], [[9]]),
   },
   kasrkin: {
     "sargento-kasrkin": [[1, 8], [2, 7], [3, 8], [4, 5, 6]],
@@ -262,7 +263,12 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
   "hearthkyn-salvagers": onceEach("hearthkyn-gunner", 1, 2, 3, 5, 7),
   "hunter-clade": [1, 2, 4].map((weapon) => ({ max: 1, picks: { "hunter-ranger-gunner": [weapon], "hunter-vanguard-gunner": [weapon] } })),
   "imperial-navy-breachers": onceEach("breachers-gunner", 1, 2, 4),
-  "inquisitorial-agents": onceEach("inquisitorial-gun-servitor", 1, 3, 4),
+  "inquisitorial-agents": [
+    ...onceEach("inquisitorial-gun-servitor", 1, 3, 4),
+    ...onceEach("inquisitorial-agents-scion-gunner", 1, 2, 4, 6, 7),
+    { max: 1, picks: { "inquisitorial-gun-servitor": [3], "inquisitorial-agents-scion-gunner": [6] } },
+    { max: 3, picks: { "inquisitorial-gun-servitor": [3, 4], "inquisitorial-agents-scion-gunner": [2, 6, 7] } },
+  ],
   kasrkin: onceEach("artillero-kasrkin", 1, 2, 4, 6, 7),
   murderwing: [
     {

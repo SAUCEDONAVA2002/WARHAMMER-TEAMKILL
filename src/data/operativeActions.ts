@@ -177,6 +177,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   },
   "inquisitorial-agents": {
     "inquisitorial-hexorcist": [act("Castigar")],
+    "inquisitorial-agents-scion-medic": [act("Botiquín")],
+    "inquisitorial-agents-scion-vox": [act("Señal", 1, { perActivation: 2 })],
     "inquisitorial-pistolier": [act("Andanada de Pistolas", 1, { notWith: ["shoot"] })],
   },
   kommandos: {

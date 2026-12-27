@@ -1,4 +1,8 @@
-import type { ActionLogEntry } from "../types/game";
+import type { ActionLogEntry, PlayerRecord, RoomRecord } from "../types/game";
+import { sinceRematch } from "./strategyPhase";
+
+/** La partida se cierra al final de este punto de inflexión. */
+export const LAST_ROUND = 4;
 
 export type GameModeId = "deathmatch" | "dominio" | "toma-objetivo";
 
@@ -22,7 +26,7 @@ export function deriveObjectives(logs: ActionLogEntry[]): ObjectiveState[] {
   const out: ObjectiveState[] = Array.from({ length: 6 }, (_, i) => ({ objective: i + 1, playerId: null, operativeId: null, operativeName: null }));
   // logs vienen del más nuevo al más viejo: la primera captura por objetivo manda.
   const seen = new Set<number>();
-  for (const log of logs) {
+  for (const log of sinceRematch(logs)) {
     const cap = log.payload.objectiveCapture as { objective?: unknown; playerId?: unknown; operativeId?: unknown; operativeName?: unknown } | undefined;
     if (!cap || typeof cap.objective !== "number" || cap.objective < 1 || cap.objective > 6 || seen.has(cap.objective)) continue;
     seen.add(cap.objective);
@@ -38,7 +42,7 @@ export function deriveObjectives(logs: ActionLogEntry[]): ObjectiveState[] {
 
 export function captureVpAlreadyScored(logs: ActionLogEntry[]): Record<string, number> {
   const totals: Record<string, number> = {};
-  for (const log of logs) {
+  for (const log of sinceRematch(logs)) {
     const awards = log.payload.captureAwards as Record<string, unknown> | undefined;
     if (!awards) continue;
     for (const [playerId, vp] of Object.entries(awards)) if (typeof vp === "number") totals[playerId] = (totals[playerId] ?? 0) + vp;
@@ -47,7 +51,7 @@ export function captureVpAlreadyScored(logs: ActionLogEntry[]): Record<string, n
 }
 
 export function isCaptureScored(logs: ActionLogEntry[], round: number): boolean {
-  return logs.some((log) => log.payload.captureScoredRound === round);
+  return sinceRematch(logs).some((log) => log.payload.captureScoredRound === round);
 }
 
 /** PV de captura de una ronda: 1 por controlar alguno, +1 por controlar más que cada rival. Tope total 6. */
@@ -64,6 +68,23 @@ export function scoreCapture(objectives: ObjectiveState[], playerIds: string[], 
     if (Math.min(raw, room) > 0) awards[id] = Math.min(raw, room);
   }
   return awards;
+}
+
+/** PV de captura al cerrar la ronda y su registro; null si el modo o la ronda no puntúan, o si ya se contó. */
+export function closeCaptureRound(
+  logs: ActionLogEntry[],
+  room: Pick<RoomRecord, "round">,
+  players: readonly PlayerRecord[],
+): { awards: Record<string, number>; summary: string; payload: Record<string, unknown> } | null {
+  if (deriveGameMode(logs) === "deathmatch" || room.round < 2 || isCaptureScored(logs, room.round)) return null;
+  const active = players.filter((p) => !p.isSpectator);
+  const awards = scoreCapture(deriveObjectives(logs), active.map((p) => p.id), captureVpAlreadyScored(logs));
+  const detail = active.flatMap((p) => (awards[p.id] ? [`${p.displayName} +${awards[p.id]} PV`] : [])).join(", ");
+  return {
+    awards,
+    summary: `Captura ronda ${room.round}: ${detail || "sin PV"}.`,
+    payload: { captureScoredRound: room.round, captureAwards: awards },
+  };
 }
 
 export const gameModeEntry = (playerId: string, gameMode: GameModeId) => ({

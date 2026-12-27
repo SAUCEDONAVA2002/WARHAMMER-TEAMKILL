@@ -8,7 +8,7 @@ import type {
 } from "../../types/game";
 
 export const MAX_VP_TOTAL = 21;
-export const LAST_ROUND = 4;
+export { LAST_ROUND } from "../../lib/gameModes";
 
 export type BoardTab = "command" | "rivals" | "combat" | "rules" | "more";
 export const TAB_ORDER: readonly BoardTab[] = ["command", "rivals", "combat", "rules", "more"];

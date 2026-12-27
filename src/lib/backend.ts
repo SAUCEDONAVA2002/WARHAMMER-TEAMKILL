@@ -64,7 +64,7 @@ import { actionUses } from "./operativeActions";
 import { effectUses } from "./effectUses";
 import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
-import { captureVpAlreadyScored, deriveGameMode, deriveObjectives, isCaptureScored, scoreCapture } from "./gameModes";
+import { closeCaptureRound, deriveGameMode, deriveObjectives, LAST_ROUND } from "./gameModes";
 
 export type ConnectionState = "connected" | "reconnecting" | "disconnected";
 
@@ -993,6 +993,9 @@ async function repairPlagueMarinesSquad(
   return changed;
 }
 
+const GAME_MODE_LOGS =
+  "payload->skipVs.not.is.null,payload->gameMode.not.is.null,payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null";
+
 export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
   const code = normalizeCode(roomCode);
   if (!isSupabaseConfigured()) {
@@ -1096,7 +1099,7 @@ export async function fetchSnapshot(roomCode: string): Promise<RoomSnapshot> {
       .select("*")
       .eq("room_id", roomId)
       .eq("kind", "system")
-      .or("payload->gameMode.not.is.null,payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null")
+      .or(GAME_MODE_LOGS)
       .order("created_at", { ascending: false })
       .limit(120),
     sb
@@ -1348,6 +1351,10 @@ export async function updateRoom(
   }
   if (patch.activeOperativeId !== undefined) {
     updatePayload.active_operative_id = patch.activeOperativeId;
+  }
+
+  if (patch.status === "finished" && before.room.status === "playing" && before.room.round >= LAST_ROUND) {
+    await scoreCaptureRound(before, patch.actorPlayerId);
   }
 
   const { error } = await sb
@@ -2342,6 +2349,40 @@ export async function resolveCombatRoll(
   return snapshot;
 }
 
+async function scoreCaptureRound({ room, players }: RoomSnapshot, actorPlayerId: string): Promise<void> {
+  const sb = getSupabaseClient();
+  const { data, error } = await sb
+    .from("action_logs")
+    .select("*")
+    .eq("room_id", room.id)
+    .eq("kind", "system")
+    .or(GAME_MODE_LOGS)
+    .order("created_at", { ascending: false })
+    .limit(120);
+  if (error) throw mapSupabaseError(error);
+  const closed = closeCaptureRound(data.map(mapActionLogRow), room, players);
+  if (!closed) return;
+  for (const player of players) {
+    const vp = closed.awards[player.id];
+    if (!vp) continue;
+    const { error: vpError } = await sb
+      .from("players")
+      .update({ victory_points: clamp(player.victoryPoints + vp, 0, 99) })
+      .eq("id", player.id);
+    if (vpError) throw mapSupabaseError(vpError);
+  }
+  const { error: logError } = await sb.from("action_logs").insert({
+    room_id: room.id,
+    player_id: actorPlayerId,
+    operative_id: null,
+    round: room.round,
+    kind: "system",
+    summary: closed.summary,
+    payload: closed.payload,
+  });
+  if (logError) throw mapSupabaseError(logError);
+}
+
 export async function advanceRound(
   roomCode: string,
   actorPlayerId: string,
@@ -2360,30 +2401,7 @@ export async function advanceRound(
 
   const before = await fetchSnapshot(code);
   const sb = getSupabaseClient();
-  if (
-    before.gameMode && before.gameMode !== "deathmatch" && before.room.round >= 2 &&
-    !isCaptureScored(before.logs, before.room.round)
-  ) {
-    const { data: modeLogs } = await sb.from("action_logs").select("*")
-      .eq("room_id", before.room.id).eq("kind", "system")
-      .or("payload->objectiveCapture.not.is.null,payload->captureScoredRound.not.is.null")
-      .order("created_at", { ascending: false }).limit(120);
-    const logs = (modeLogs ?? []).map(mapActionLogRow);
-    if (!isCaptureScored(logs, before.room.round)) {
-      const active = before.players.filter((p) => !p.isSpectator);
-      const awards = scoreCapture(deriveObjectives(logs), active.map((p) => p.id), captureVpAlreadyScored(logs));
-      for (const [playerId, vp] of Object.entries(awards)) {
-        const player = active.find((p) => p.id === playerId);
-        if (player) await sb.from("players").update({ victory_points: clamp(player.victoryPoints + vp, 0, 99) }).eq("id", playerId);
-      }
-      await sb.from("action_logs").insert({
-        room_id: before.room.id, player_id: actorPlayerId, operative_id: null,
-        round: before.room.round, kind: "system",
-        summary: `Captura ronda ${before.room.round}: ${Object.entries(awards).map(([id, vp]) => `${active.find((p) => p.id === id)?.displayName ?? ""} +${vp} PV`).join(", ") || "sin PV"}.`,
-        payload: { captureScoredRound: before.room.round, captureAwards: awards },
-      });
-    }
-  }
+  await scoreCaptureRound(before, actorPlayerId);
   const { data, error } = await sb.rpc("advance_turning_point", {
     p_room_id: before.room.id,
     p_actor_player_id: actorPlayerId,

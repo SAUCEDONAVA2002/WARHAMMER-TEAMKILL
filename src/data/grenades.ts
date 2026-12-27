@@ -109,6 +109,7 @@ export const GRENADIERS: Readonly<Record<string, Readonly<Record<string, Grenadi
 /** Ficha que, una vez por punto de inflexión cada una, lanza humo y aturdidora sin gastar usos. */
 export const ONCE_PER_ROUND_THROWERS: Readonly<Record<string, string>> = {
   kasrkin: "soldado-kasrkin",
+  "inquisitorial-agents": "inquisitorial-agents-scion-trooper",
   kommandos: "kommandos-boy",
   "scout-squad": "warrior",
 };

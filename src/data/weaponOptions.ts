@@ -114,6 +114,7 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   },
   "inquisitorial-agents": {
     "inquisitorial-gun-servitor": cross([[1, 2], [3], [4, 5]], [[6]]),
+    "inquisitorial-agents-scion-gunner": cross([[1], [2, 3], [4, 5], [6], [7, 8]], [[9]]),
   },
   kasrkin: {
     "sargento-kasrkin": [[1, 8], [2, 7], [3, 8], [4, 5, 6]],
@@ -160,6 +161,7 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   },
   "phobos-strike-team": {
     "reiver-sergeant": [[2, 3], [1, 4]],
+    "reiver-warrior": [[2, 3], [1, 4]],
   },
   ratlings: {
     fixer: cross([[1], [2, 3]], [[4]]),
@@ -208,6 +210,9 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   wyrmblade: {
     "wyrmblade-neofito-artillero": cross([[1], [2, 3], [4]], [[5]]),
     "wyrmblade-neofito-portaicono": cross(any(1, 2), [[3]]),
+    "wyrmblade-neofito-lider": [[1, 7], [4, 7], ...cross(any(2, 3, 5), any(6, 8, 9))],
+    "wyrmblade-neofito-pesado": cross([[1, 2], [3], [4, 5]], [[6]]),
+    "wyrmblade-neofito-guerrero": cross(any(1, 2), [[3]]),
   },
   "xv26-stealth-battlesuits": {
     "xv26-shasvre": cross([[1, 2], [3, 4]], [[5, 6]]),
@@ -258,7 +263,12 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
   "hearthkyn-salvagers": onceEach("hearthkyn-gunner", 1, 2, 3, 5, 7),
   "hunter-clade": [1, 2, 4].map((weapon) => ({ max: 1, picks: { "hunter-ranger-gunner": [weapon], "hunter-vanguard-gunner": [weapon] } })),
   "imperial-navy-breachers": onceEach("breachers-gunner", 1, 2, 4),
-  "inquisitorial-agents": onceEach("inquisitorial-gun-servitor", 1, 3, 4),
+  "inquisitorial-agents": [
+    ...onceEach("inquisitorial-gun-servitor", 1, 3, 4),
+    ...onceEach("inquisitorial-agents-scion-gunner", 1, 2, 4, 6, 7),
+    { max: 1, picks: { "inquisitorial-gun-servitor": [3], "inquisitorial-agents-scion-gunner": [6] } },
+    { max: 3, picks: { "inquisitorial-gun-servitor": [3, 4], "inquisitorial-agents-scion-gunner": [2, 6, 7] } },
+  ],
   kasrkin: onceEach("artillero-kasrkin", 1, 2, 4, 6, 7),
   murderwing: [
     {
@@ -285,7 +295,7 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
     ...onceEach("warpcoven-hechicero", 1, 4, 5, 3),
     ...onceEach("warpcoven-rubrica-artillero", 1),
   ],
-  wyrmblade: onceEach("wyrmblade-neofito-artillero", 1, 2, 4),
+  wyrmblade: [...onceEach("wyrmblade-neofito-artillero", 1, 2, 4), ...onceEach("wyrmblade-neofito-pesado", 1, 3, 4)],
   "xv26-stealth-battlesuits": [
     {
       max: 2,

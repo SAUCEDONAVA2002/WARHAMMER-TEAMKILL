@@ -1,20 +1,17 @@
 # Handoff de TeamKill (26 dic 2026)
 
-## Estado (26 dic, 14:30)
+## Estado (27 dic)
 
-En main: fichas en todos los equipos; mapas de 2, 3 y 4 jugadores (3: hexágono al 25 % sin líneas abiertas y mesa rectangular, también en Otro terreno); etapas 11, 12 y 13 (`docs/cotejo-datos.md`, `docs/cotejo-reglas-basicas.md`, `docs/cotejo-facciones.md`); 30 operativos de la etapa 14.
+En main: fichas en todos los equipos; mapas de 2, 3 y 4 jugadores (3: hexágono al 25 % sin líneas abiertas y mesa rectangular, también en Otro terreno); etapas 11, 12, 13 y 14 (`docs/cotejo-datos.md`, `docs/cotejo-reglas-basicas.md`, `docs/cotejo-facciones.md`, `docs/peanas-cotejo.csv` sin ausentes).
 
-Siguiente:
-
-1. Terminar la etapa 14: 47 operativos "AUSENTE EN LA APP" (Inquisitorial Agents 7, Hunter Clade 6, Phobos 5, Exaction, Hierotek y Novitiates 4, Farstalker, Hearthkyn, Navy Breachers y Wyrmblade 3, Legionaries 2, Gellerpox, Hand of the Archon y Warpcoven 1).
-2. Etapa 10 (e2e), que sirve como guion de la prueba en teléfonos (9). Las pantallas nuevas no se han visto en navegador salvo las fichas del lote 1 a 3.
+Siguiente: etapa 10 (e2e), que sirve como guion de la prueba en teléfonos (9). Las pantallas nuevas no se han visto en navegador salvo las fichas del lote 1 a 3.
 
 Pendiente de Emil:
 
 - Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` (el flujo de GitHub falla, probablemente por secretos sin configurar).
 - Ronda 1: la regla pide dos sorteos de iniciativa y la app hace uno. ¿Cambiarlo?
 
-Otros pendientes: Death Korps lleva 14 agentes oficiales y el armado del comando no se ajustó; no hay selector de ardides de 0 PM; varios efectos de facción quedan como texto (lista en `docs/cotejo-facciones.md`); las URL de la rama `docs/reglas-oficiales` están desactualizadas en 22 equipos.
+Otros pendientes: no hay selector de ardides de 0 PM; varios efectos y habilidades quedan como texto (`docs/cotejo-facciones.md`); las URL de la rama `docs/reglas-oficiales` están desactualizadas en 22 equipos.
 
 Términos: en Kill Team son "ardides", no "estratagemas". Sin probar contra el Supabase real ni en teléfonos.
 

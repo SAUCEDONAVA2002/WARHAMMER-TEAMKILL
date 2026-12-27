@@ -177,6 +177,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   },
   "inquisitorial-agents": {
     "inquisitorial-hexorcist": [act("Castigar")],
+    "inquisitorial-agents-scion-medic": [act("Botiquín")],
+    "inquisitorial-agents-scion-vox": [act("Señal", 1, { perActivation: 2 })],
     "inquisitorial-pistolier": [act("Andanada de Pistolas", 1, { notWith: ["shoot"] })],
   },
   kommandos: {
@@ -201,6 +203,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   novitiates: {
     "novitiates-dialogus": [act("Retórica enardecedora"), act("Altavoz automático", 0)],
     "novitiates-hospitaller": [act("Herramientas de cirujano")],
+    "novitiates-exactor": [act("Azotar hasta el frenesí")],
+    "novitiates-reliquarius": [act("Alzar el icono", 1, { perRound: 1 })],
   },
   pathfinders: {
     "pathfinders-shasui": [MARKERLIGHT],
@@ -217,7 +221,10 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "pathfinders-mv7-marker-drone": [MARKERLIGHT],
     "pathfinders-mv31-pulse-accelerator-drone": [act("Acelerador de pulsos")],
   },
-  "phobos-strike-team": { "infiltrator-helix-adept": [act("Guantelete Helix")] },
+  "phobos-strike-team": {
+    "infiltrator-helix-adept": [act("Guantelete Helix")],
+    "infiltrator-voxbreaker": [act("Escaneo de auspex")],
+  },
   "plague-marines": {
     fighter: [act("Mayal")],
     "malignant-plaguecaster": [act("Miasma venenoso"), act("Vitalidad putrescente", 1, ONCE_PER_ROUND)],

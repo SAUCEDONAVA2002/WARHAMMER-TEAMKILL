@@ -14389,6 +14389,409 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           { "name": "Escrutar", "description": "Psíquica: un agente amigo a 6\" o menos gana Guía (al atacar convierte un fallo en normal o un normal en crítico) o Protección (lo mismo en defensa contra disparos) hasta la siguiente activación del Místico, su caída o repetir la acción. No en alcance de control enemigo.", "apCost": 1 }
         ],
         "keywords": ["Agentes Inquisitoriales", "Imperium", "Vidente psíquico", "Psíquico"]
+      },
+      {
+        "id": "inquisitorial-agents-prosecutor",
+        "name": "Hermana del Silencio Perseguidora",
+        "codename": "",
+        "role": "Hermana del Silencio",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-13.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-prosecutor-w1",
+            "name": "Bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-prosecutor-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nulo psíquico",
+            "description": "Las armas a distancia Psíquicas no le hacen daño y las acciones Psíquicas no pueden elegirlo. A 6\" o menos de él nadie puede hacer acciones ni usar armas a distancia Psíquicas, y las armas cuerpo a cuerpo Psíquicas pierden sus reglas y no pasan de 3/4 de daño."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Hermana del Silencio"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-witchseeker",
+        "name": "Hermana del Silencio Cazabrujas",
+        "codename": "",
+        "role": "Hermana del Silencio",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-14.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-witchseeker-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-witchseeker-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nulo psíquico",
+            "description": "Las armas a distancia Psíquicas no le hacen daño y las acciones Psíquicas no pueden elegirlo. A 6\" o menos de él nadie puede hacer acciones ni usar armas a distancia Psíquicas, y las armas cuerpo a cuerpo Psíquicas pierden sus reglas y no pasan de 3/4 de daño."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Hermana del Silencio"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-vigilator",
+        "name": "Hermana del Silencio Vigiladora",
+        "codename": "",
+        "role": "Hermana del Silencio",
+        "apl": 2,
+        "mov": 6,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-15.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-vigilator-w1",
+            "name": "Gran hoja de verdugo",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Nulo psíquico",
+            "description": "Las armas a distancia Psíquicas no le hacen daño y las acciones Psíquicas no pueden elegirlo. A 6\" o menos de él nadie puede hacer acciones ni usar armas a distancia Psíquicas, y las armas cuerpo a cuerpo Psíquicas pierden sus reglas y no pasan de 3/4 de daño."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Hermana del Silencio"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-medic",
+        "name": "Vástago Tempestus Médico",
+        "codename": "",
+        "role": "Médico",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-16.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-medic-w1",
+            "name": "Rifle láser sobrecargado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-scion-medic-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "¡Médico!",
+            "description": "Una vez por punto de inflexión, si otro agente tuyo visible a 3\" o menos fuera a quedar incapacitado y ninguno está en zona de control enemiga, queda con 1 herida, no puede ser incapacitado en esa acción y puede Correr gratis hasta la zona de control de este agente. Ambos restan 1 a su LPA hasta el final de su próxima activación. No vale si es blanco del mismo disparo."
+          },
+          {
+            "name": "Botiquín",
+            "description": "1 PA: un agente tuyo en su zona de control recupera hasta 2D3 heridas; no el salvado por ¡Médico! en este punto de inflexión. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Médico"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-trooper",
+        "name": "Vástago Tempestus Soldado",
+        "codename": "",
+        "role": "Soldado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-17.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-trooper-w1",
+            "name": "Rifle láser sobrecargado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-scion-trooper-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Equipo adaptable",
+            "description": "Una vez por punto de inflexión cada una, un Vástago Soldado lanza Granada de humo y otro Granada aturdidora sin gastar usos del equipo."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Soldado"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-gunner",
+        "name": "Vástago Tempestus Artillero",
+        "codename": "",
+        "role": "Artillero",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-18.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-gunner-w1",
+            "name": "Lanzallamas",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Saturación",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w2",
+            "name": "Lanzagranadas (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Área 2\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w3",
+            "name": "Lanzagranadas (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w4",
+            "name": "Cañón láser sobrecargado (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w5",
+            "name": "Cañón láser sobrecargado (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w6",
+            "name": "Rifle de fusión",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 6,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\"",
+              "Devastadora 4",
+              "Penetración 2"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w7",
+            "name": "Rifle de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w8",
+            "name": "Rifle de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Sobrecalentamiento",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "inquisitorial-agents-scion-gunner-w9",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Artillero"
+        ]
+      },
+      {
+        "id": "inquisitorial-agents-scion-vox",
+        "name": "Vástago Tempestus Operador de Vox",
+        "codename": "",
+        "role": "Operador de vox",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/inquisitorial-agents/op-19.jpg",
+        "weapons": [
+          {
+            "id": "inquisitorial-agents-scion-vox-w1",
+            "name": "Rifle láser sobrecargado",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "inquisitorial-agents-scion-vox-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro agente tuyo en la zona suma 1 a su LPA hasta el final de su próxima activación. Puede hacerlo dos veces por activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Agentes Inquisitoriales",
+          "Imperium",
+          "Operador de vox"
+        ]
       }
     ]
   },
@@ -17927,6 +18330,202 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Cazadora de psíquicos con ballesta sagrada"
         ]
+      },
+      {
+        "id": "novitiates-exactor",
+        "name": "Novicia Exactora",
+        "codename": "",
+        "role": "Azuzadora con látigos neurales",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-13.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-exactor-w1",
+            "name": "Látigos neurales (distancia)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Letal 5+",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "novitiates-exactor-w2",
+            "name": "Látigos neurales (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Azotar hasta el frenesí",
+            "description": "1 PA: otra Noviciada (no la Superior) visible a 3\" o menos que no tenga ya este efecto suma 1 a su LPA y 1\" a su Movimiento, y puede Combatir dos veces en su próxima activación, hasta que esta termine. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Azuzadora con látigos neurales"
+        ]
+      },
+      {
+        "id": "novitiates-preceptor",
+        "name": "Novicia Preceptora",
+        "codename": "",
+        "role": "Guía de fe",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-14.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-preceptor-w1",
+            "name": "Maza de los justos",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Severo"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ejemplo inquebrantable",
+            "description": "Al incapacitar a un enemigo listo en su zona de control, ganas 1 punto de Fe, o 2 si tenía 12 heridas o más."
+          },
+          {
+            "name": "Himno glorioso",
+            "description": "Apoyo: las armas de tus Noviciadas a 3\" o menos de este agente tienen Severo."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Guía de fe"
+        ]
+      },
+      {
+        "id": "novitiates-pronatus",
+        "name": "Novicia Pronatus",
+        "codename": "",
+        "role": "Buscadora de reliquias",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-15.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-pronatus-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-pronatus-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Buscadora de reliquias",
+            "description": "Una vez por activación puede Recoger marcador, Colocar marcador o hacer una acción de misión por 1 PA menos."
+          },
+          {
+            "name": "Adquisición divina",
+            "description": "Una vez por punto de inflexión, al hacer una acción de misión que exija controlar un objetivo o marcador, ganas tantos puntos de Fe como el número del punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Buscadora de reliquias"
+        ]
+      },
+      {
+        "id": "novitiates-reliquarius",
+        "name": "Novicia Reliquarius",
+        "codename": "",
+        "role": "Portaestandarte sagrada",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-16.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-reliquarius-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-reliquarius-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Portaicono",
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más."
+          },
+          {
+            "name": "Alzar el icono",
+            "description": "1 PA: ganas 1 punto de Fe; si controla un objetivo, además tantos como el número del punto de inflexión. Una vez por punto de inflexión y no en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Portaestandarte sagrada"
+        ]
       }
     ]
   },
@@ -19265,6 +19864,276 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Equipo de Asalto Phobos",
           "Imperium",
           "Control de Zona"
+        ]
+      },
+      {
+        "id": "infiltrator-commsman",
+        "name": "Infiltrador Operador de Comunicaciones",
+        "codename": "",
+        "role": "Comunicaciones",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-16.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-commsman-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-commsman-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Supervisión estratégica",
+            "description": "En la preparación de cada fase de estrategia, si está en la zona y fuera de zona de control enemiga, tira 1D6: con 4+ ganas 1 PM extra."
+          },
+          {
+            "name": "Antena de comunicaciones",
+            "description": "Una vez por punto de inflexión, durante la activación o contraactuación de un agente tuyo, puedes cambiar un ardid de estrategia ya usado en este punto de inflexión sin coste."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Comunicaciones"
+        ]
+      },
+      {
+        "id": "infiltrator-voxbreaker",
+        "name": "Infiltrador Rompevox",
+        "codename": "",
+        "role": "Guerra electrónica",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-17.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-voxbreaker-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-voxbreaker-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Romper vox",
+            "description": "Contra un enemigo a 6\" o menos de este agente, el rival no puede repetir sus dados de ataque ni de defensa."
+          },
+          {
+            "name": "Escaneo de auspex",
+            "description": "1 PA: hasta su próxima activación, cuando un agente tuyo dispara a un enemigo a 8\" o menos de este agente, el enemigo no queda oscurecido; los Incursor además tienen Buscar (Ligero). No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerra electrónica"
+        ]
+      },
+      {
+        "id": "infiltrator-warrior",
+        "name": "Infiltrador Guerrero",
+        "codename": "",
+        "role": "Guerrero Infiltrador",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-18.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-warrior-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vanguardia",
+            "description": "Una vez por punto de inflexión, un agente tuyo con esta regla puede Recoger marcador o hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerrero Infiltrador"
+        ]
+      },
+      {
+        "id": "incursor-warrior",
+        "name": "Incursor Guerrero",
+        "codename": "",
+        "role": "Guerrero Incursor",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-19.jpg",
+        "weapons": [
+          {
+            "id": "incursor-warrior-w1",
+            "name": "Carabina bólter Occulus",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "incursor-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vanguardia",
+            "description": "Una vez por punto de inflexión, un agente tuyo con esta regla puede Recoger marcador o hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerrero Incursor"
+        ]
+      },
+      {
+        "id": "reiver-warrior",
+        "name": "Reiver Guerrero",
+        "codename": "",
+        "role": "Guerrero Reiver",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-20.jpg",
+        "weapons": [
+          {
+            "id": "reiver-warrior-w1",
+            "name": "Carabina bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "reiver-warrior-w2",
+            "name": "Pistola bólter de edición especial",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "reiver-warrior-w3",
+            "name": "Cuchillo de combate",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "reiver-warrior-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Paracaídas gravítico y lanzagarfios",
+            "description": "Al trepar, la distancia vertical cuenta como 2\"; al dejarse caer, ignora la distancia vertical."
+          },
+          {
+            "name": "Vanguardia",
+            "description": "Una vez por punto de inflexión, un agente tuyo con esta regla puede Recoger marcador o hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerrero Reiver"
         ]
       }
     ]
@@ -25304,6 +26173,295 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Filo de Sierpe",
           "Xenos",
           "Asesino cuerpo a cuerpo"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-lider",
+        "name": "Líder Neófito",
+        "codename": "",
+        "role": "Líder del Culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wyrmblade/op-09.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-lider-w1",
+            "name": "Rifle automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w2",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w3",
+            "name": "Pistola automática artesanal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w4",
+            "name": "Escopeta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w5",
+            "name": "Pistola telaraña",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Severo",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w6",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w7",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w8",
+            "name": "Maza de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Choque"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-lider-w9",
+            "name": "Pico de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vector de sombras",
+            "description": "Una vez por punto de inflexión puede usar Escabullirse en la oscuridad o Serpiente enroscada por 0 PM si el agente elegido es un Neófito visible para este agente."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Líder del Culto"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-pesado",
+        "name": "Neófito Artillero Pesado",
+        "codename": "",
+        "role": "Artillero de arma pesada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/wyrmblade/op-10.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-pesado-w1",
+            "name": "Ametralladora pesada (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w2",
+            "name": "Ametralladora pesada (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w3",
+            "name": "Láser de minería",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Pesada (solo Carrera)",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w4",
+            "name": "Cañón sísmico (onda larga)",
+            "kind": "ranged",
+            "atk": 6,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": [
+              "Área 1\"",
+              "Pesada (solo Carrera)",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w5",
+            "name": "Cañón sísmico (onda corta)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Pesada (solo Carrera)",
+              "Críticos de penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-pesado-w6",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bípode de arma pesada",
+            "description": "Al disparar un arma de su ficha sin haberse movido en la activación (o en una contraacción) tiene Incesante; si ya la tenía, Implacable. Puede moverse después de disparar."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Artillero de arma pesada"
+        ]
+      },
+      {
+        "id": "wyrmblade-neofito-guerrero",
+        "name": "Neófito Guerrero",
+        "codename": "",
+        "role": "Infantería del Culto",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/wyrmblade/op-11.jpg",
+        "weapons": [
+          {
+            "id": "wyrmblade-neofito-guerrero-w1",
+            "name": "Rifle automático",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "wyrmblade-neofito-guerrero-w2",
+            "name": "Escopeta",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "wyrmblade-neofito-guerrero-w3",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación grupal",
+            "description": "Al agotarse, debes activar a otro Guerrero Filo de Sierpe tuyo listo, si lo hay, antes de que active el rival. No más de dos seguidos."
+          }
+        ],
+        "keywords": [
+          "Filo de Sierpe",
+          "Xenos",
+          "Infantería del Culto"
         ]
       }
     ]

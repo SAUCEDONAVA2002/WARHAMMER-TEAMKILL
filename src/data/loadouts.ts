@@ -10,6 +10,8 @@ export interface LoadoutChoice {
   id: string;
   title: string;
   hint: string;
+  /** La opción de otra elección marcada igual ya no se puede tomar aquí. */
+  noRepeat?: true;
   options: readonly LoadoutOption[];
 }
 
@@ -1462,6 +1464,7 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
         id: "boon-destiny",
         title: "Don de Tzeentch: Hechicero del Destino",
         hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        noRepeat: true,
         options: [
           {
             id: "wc-destiny-sight",
@@ -1529,6 +1532,7 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
         id: "boon-tempyrion",
         title: "Don de Tzeentch: Hechicero Tempyrion",
         hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        noRepeat: true,
         options: [
           {
             id: "wc-tempyrion-sight",
@@ -1596,6 +1600,7 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
         id: "boon-warpfire",
         title: "Don de Tzeentch: Hechicero del Fuego Disforme",
         hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
+        noRepeat: true,
         options: [
           {
             id: "wc-warpfire-sight",

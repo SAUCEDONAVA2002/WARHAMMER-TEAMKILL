@@ -12,6 +12,7 @@ import { ActionBar, ErrorNote, TeamDie, WaitingDots } from "./pieces";
 
 /** Pasado este tiempo sin que nadie confirme, cualquiera puede cerrar la selección. */
 const UNBLOCK_AFTER_MS = 20_000;
+const NOT_CARRIED = "No lo llevo";
 
 interface LoadoutScreenProps {
   snapshot: RoomSnapshot;
@@ -52,6 +53,14 @@ export function LoadoutScreen({
   const canFinish = me !== undefined && !isChoosing && (me.isHost || stuckAt === confirmed.length);
   const isComplete = isLoadoutComplete(factionId, draft);
   const factionChoices = FACTION_LOADOUTS[factionId]?.choices ?? [];
+  /** Nombres ya tomados en las otras elecciones que no admiten repetir. */
+  const takenElsewhere = (choiceId: string) =>
+    new Set(
+      factionChoices.flatMap(({ id, noRepeat, options }) => {
+        const picked = noRepeat && id !== choiceId ? options.find((option) => option.id === draft.choices[id]) : undefined;
+        return picked && picked.name !== NOT_CARRIED ? [picked.name] : [];
+      }),
+    );
   const missingChoice = factionChoices.some(({ id }) => draft.choices[id] === undefined);
   const count = draft.equipment.length;
   const upgradeGroups = FACTION_LOADOUTS[factionId]?.upgrades;
@@ -146,8 +155,9 @@ export function LoadoutScreen({
         <div className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-4">
           {isChoosing ? (
             <>
-              {factionChoices.map(({ id, title, hint, options }) => {
+              {factionChoices.map(({ id, title, hint, options, noRepeat }) => {
                 const picked = options.find((option) => option.id === draft.choices[id]);
+                const taken = noRepeat ? takenElsewhere(id) : null;
                 return (
                   <section key={id} aria-label={title}>
                     <h2 className="text-xl font-bold uppercase leading-none">{title}</h2>
@@ -157,6 +167,8 @@ export function LoadoutScreen({
                         <HudChip
                           key={option.id}
                           selected={option === picked}
+                          disabled={taken?.has(option.name)}
+                          className="disabled:opacity-45"
                           onClick={() => choose(id, option.id)}
                         >
                           {option.name}

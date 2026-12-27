@@ -413,6 +413,8 @@ export const PORTRAIT_FRAMES: Readonly<Record<string, PortraitFrame>> = {
   "/operatives/legionaries/op-13.jpg": [173, 188, 0.0, 0.12, 0.908, 0.97],
   "/operatives/legionaries/op-14.jpg": [167, 235, 0.021, 0.045, 0.972, 0.995],
   "/operatives/legionaries/op-15.jpg": [184, 235, 0.076, 0.145, 0.936, 0.99],
+  "/operatives/legionaries/op-16.jpg": [381, 325, 0.05, 0.03, 0.95, 0.97],
+  "/operatives/legionaries/op-17.jpg": [241, 420, 0.05, 0.03, 0.95, 0.97],
   "/operatives/mandrakes/op-01.jpg": [181, 239, 0.066, 0.05, 0.934, 0.95],
   "/operatives/mandrakes/op-02.jpg": [171, 209, 0.064, 0.053, 0.936, 0.957],
   "/operatives/mandrakes/op-03.jpg": [224, 219, 0.049, 0.05, 0.951, 0.959],

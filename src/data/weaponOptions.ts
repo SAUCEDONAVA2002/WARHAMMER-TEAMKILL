@@ -131,6 +131,8 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     "legionaries-chosen": cross([[1, 2], [3]], [[4]]),
     "legionaries-gunner": cross([[1]], [[2], [3], [4, 5]], [[6]]),
     "legionaries-warrior": [[2, 4], [1, 3]],
+    "legionaries-heavy-gunner": cross([[1]], [[2, 3], [4, 5], [6, 7]], [[8]]),
+    "legionaries-icon-bearer": [[2, 4], [1, 3]],
   },
   murderwing: {
     "murderwing-chaos-lord": [...cross([[1], [2, 3]], any(4, 5, 6)), [7]],

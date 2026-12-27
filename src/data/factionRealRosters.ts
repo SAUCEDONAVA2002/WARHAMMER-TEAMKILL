@@ -15823,6 +15823,201 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Infanteria veterana del Caos"
         ]
+      },
+      {
+        "id": "legionaries-heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Especialista en armas pesadas",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-16.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-heavy-gunner-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w2",
+            "name": "Bólter pesado (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w3",
+            "name": "Bólter pesado (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w4",
+            "name": "Lanzamisiles (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada (solo Reposición)"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w5",
+            "name": "Lanzamisiles (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w6",
+            "name": "Cañón segador (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Pesada (solo Reposición)",
+              "Castigador"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w7",
+            "name": "Cañón segador (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Pesada (solo Reposición)",
+              "Castigador",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w8",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Especialista en armas pesadas"
+        ]
+      },
+      {
+        "id": "legionaries-icon-bearer",
+        "name": "Portaicono",
+        "codename": "",
+        "role": "Portaestandarte del Caos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-17.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-icon-bearer-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "legionaries-icon-bearer-w2",
+            "name": "Bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "legionaries-icon-bearer-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "legionaries-icon-bearer-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Portaicono",
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más."
+          },
+          {
+            "name": "Favorecido por los Dioses Oscuros",
+            "description": "En la preparación de cada fase de estrategia, si controla un objetivo sin profanar, queda profanado para toda la batalla y ganas 1 PM. No si alguien ya profanó un objetivo que sigue profanado por este mismo marcador."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Portaestandarte del Caos"
+        ]
       }
     ]
   },

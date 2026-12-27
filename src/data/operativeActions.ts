@@ -217,7 +217,10 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "pathfinders-mv7-marker-drone": [MARKERLIGHT],
     "pathfinders-mv31-pulse-accelerator-drone": [act("Acelerador de pulsos")],
   },
-  "phobos-strike-team": { "infiltrator-helix-adept": [act("Guantelete Helix")] },
+  "phobos-strike-team": {
+    "infiltrator-helix-adept": [act("Guantelete Helix")],
+    "infiltrator-voxbreaker": [act("Escaneo de auspex")],
+  },
   "plague-marines": {
     fighter: [act("Mayal")],
     "malignant-plaguecaster": [act("Miasma venenoso"), act("Vitalidad putrescente", 1, ONCE_PER_ROUND)],

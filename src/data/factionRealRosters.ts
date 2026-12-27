@@ -19266,6 +19266,276 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Control de Zona"
         ]
+      },
+      {
+        "id": "infiltrator-commsman",
+        "name": "Infiltrador Operador de Comunicaciones",
+        "codename": "",
+        "role": "Comunicaciones",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-16.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-commsman-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-commsman-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Supervisión estratégica",
+            "description": "En la preparación de cada fase de estrategia, si está en la zona y fuera de zona de control enemiga, tira 1D6: con 4+ ganas 1 PM extra."
+          },
+          {
+            "name": "Antena de comunicaciones",
+            "description": "Una vez por punto de inflexión, durante la activación o contraactuación de un agente tuyo, puedes cambiar un ardid de estrategia ya usado en este punto de inflexión sin coste."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Comunicaciones"
+        ]
+      },
+      {
+        "id": "infiltrator-voxbreaker",
+        "name": "Infiltrador Rompevox",
+        "codename": "",
+        "role": "Guerra electrónica",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-17.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-voxbreaker-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-voxbreaker-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Romper vox",
+            "description": "Contra un enemigo a 6\" o menos de este agente, el rival no puede repetir sus dados de ataque ni de defensa."
+          },
+          {
+            "name": "Escaneo de auspex",
+            "description": "1 PA: hasta su próxima activación, cuando un agente tuyo dispara a un enemigo a 8\" o menos de este agente, el enemigo no queda oscurecido; los Incursor además tienen Buscar (Ligero). No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerra electrónica"
+        ]
+      },
+      {
+        "id": "infiltrator-warrior",
+        "name": "Infiltrador Guerrero",
+        "codename": "",
+        "role": "Guerrero Infiltrador",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-18.jpg",
+        "weapons": [
+          {
+            "id": "infiltrator-warrior-w1",
+            "name": "Carabina bólter de tirador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "infiltrator-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vanguardia",
+            "description": "Una vez por punto de inflexión, un agente tuyo con esta regla puede Recoger marcador o hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerrero Infiltrador"
+        ]
+      },
+      {
+        "id": "incursor-warrior",
+        "name": "Incursor Guerrero",
+        "codename": "",
+        "role": "Guerrero Incursor",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-19.jpg",
+        "weapons": [
+          {
+            "id": "incursor-warrior-w1",
+            "name": "Carabina bólter Occulus",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Saturación"
+            ]
+          },
+          {
+            "id": "incursor-warrior-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Vanguardia",
+            "description": "Una vez por punto de inflexión, un agente tuyo con esta regla puede Recoger marcador o hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerrero Incursor"
+        ]
+      },
+      {
+        "id": "reiver-warrior",
+        "name": "Reiver Guerrero",
+        "codename": "",
+        "role": "Guerrero Reiver",
+        "apl": 3,
+        "mov": 7,
+        "save": 3,
+        "wounds": 12,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/phobos-strike-team/op-20.jpg",
+        "weapons": [
+          {
+            "id": "reiver-warrior-w1",
+            "name": "Carabina bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "reiver-warrior-w2",
+            "name": "Pistola bólter de edición especial",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "reiver-warrior-w3",
+            "name": "Cuchillo de combate",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "reiver-warrior-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Paracaídas gravítico y lanzagarfios",
+            "description": "Al trepar, la distancia vertical cuenta como 2\"; al dejarse caer, ignora la distancia vertical."
+          },
+          {
+            "name": "Vanguardia",
+            "description": "Una vez por punto de inflexión, un agente tuyo con esta regla puede Recoger marcador o hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Equipo de Asalto Phobos",
+          "Imperium",
+          "Guerrero Reiver"
+        ]
       }
     ]
   },

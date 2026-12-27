@@ -160,6 +160,7 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
   },
   "phobos-strike-team": {
     "reiver-sergeant": [[2, 3], [1, 4]],
+    "reiver-warrior": [[2, 3], [1, 4]],
   },
   ratlings: {
     fixer: cross([[1], [2, 3]], [[4]]),

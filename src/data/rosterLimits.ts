@@ -167,7 +167,10 @@ const RULES: Record<string, RosterRule> = {
     max: { "pathfinders-weapons-expert": 2 },
     weight: { "pathfinders-mb3-recon-drone": 2 },
   },
-  "phobos-strike-team": { leaders: ["infiltrator-sergeant", "incursor-sergeant", "reiver-sergeant"] },
+  "phobos-strike-team": {
+    leaders: ["infiltrator-sergeant", "incursor-sergeant", "reiver-sergeant"],
+    repeatable: ["infiltrator-warrior", "incursor-warrior", "reiver-warrior"],
+  },
   "plague-marines": { leaders: ["champion"] },
   ratlings: {
     leaders: ["fixer"],

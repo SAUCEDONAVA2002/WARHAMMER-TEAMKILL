@@ -9103,6 +9103,56 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Alimaña ácida de hostigamiento"
         ]
+      },
+      {
+        "id": "gellerpox-eyestinger-swarm",
+        "name": "Enjambre aguijonojos",
+        "codename": "",
+        "role": "Alimaña voladora de hostigamiento",
+        "apl": 2,
+        "mov": 6,
+        "save": 6,
+        "wounds": 2,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/gellerpox-infected/op-21.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-eyestinger-swarm-w1",
+            "name": "Enjambre",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 6,
+            "dmgNormal": 0,
+            "dmgCrit": 0,
+            "rules": [
+              "Alcance 6\"",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "gellerpox-eyestinger-swarm-w2",
+            "name": "Aguijón",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación grupal",
+            "description": "Al agotarse, debes activar a otra alimaña mutoide tuya lista, si la hay, antes de que active el rival. No más de dos seguidas."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Alimaña voladora de hostigamiento"
+        ]
       }
     ]
   },

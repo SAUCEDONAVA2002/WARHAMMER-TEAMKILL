@@ -252,6 +252,7 @@ export const PORTRAIT_FRAMES: Readonly<Record<string, PortraitFrame>> = {
   "/operatives/gellerpox-infected/op-18.jpg": [140, 101, 0.04, 0.028, 0.93, 1.0],
   "/operatives/gellerpox-infected/op-19.jpg": [141, 93, 0.045, 0.038, 0.93, 1.0],
   "/operatives/gellerpox-infected/op-20.jpg": [141, 87, 0.045, 0.033, 0.96, 1.0],
+  "/operatives/gellerpox-infected/op-21.jpg": [302, 146, 0.05, 0.03, 0.95, 0.97],
   "/operatives/goremongers/op-01.jpg": [272, 289, 0.055, 0.01, 0.945, 0.962],
   "/operatives/goremongers/op-02.jpg": [188, 231, 0.064, 0.052, 0.936, 0.961],
   "/operatives/goremongers/op-03.jpg": [178, 231, 0.079, 0.061, 0.921, 0.965],

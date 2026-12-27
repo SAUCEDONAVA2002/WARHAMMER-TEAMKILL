@@ -100,9 +100,9 @@ const RULES: Record<string, RosterRule> = {
   "fellgor-ravagers": { leaders: ["ironhorn"], repeatable: ["warrior"] },
   "gellerpox-infected": {
     leaders: ["gellerpox-vulgrar"],
-    max: { "gellerpox-glitchling": 4, "gellerpox-mutant": 3, "gellerpox-cursemite": 4, "gellerpox-sludge-grub": 4 },
-    weight: { "gellerpox-cursemite": 0, "gellerpox-sludge-grub": 0 },
-    shared: [{ ids: ["gellerpox-cursemite", "gellerpox-sludge-grub"], max: 4 }],
+    max: { "gellerpox-glitchling": 4, "gellerpox-mutant": 3, "gellerpox-cursemite": 4, "gellerpox-sludge-grub": 4, "gellerpox-eyestinger-swarm": 4 },
+    weight: { "gellerpox-cursemite": 0, "gellerpox-sludge-grub": 0, "gellerpox-eyestinger-swarm": 0 },
+    shared: [{ ids: ["gellerpox-cursemite", "gellerpox-sludge-grub", "gellerpox-eyestinger-swarm"], max: 4 }],
   },
   goremongers: { leaders: ["goremonger-blood-herald"], repeatable: ["goremonger-aspirant"] },
   "hand-of-the-archon": { leaders: ["hota-archsybarite"], repeatable: ["hota-agent"] },

@@ -106,7 +106,7 @@ const RULES: Record<string, RosterRule> = {
   },
   goremongers: { leaders: ["goremonger-blood-herald"], repeatable: ["goremonger-aspirant"] },
   "hand-of-the-archon": { leaders: ["hota-archsybarite"], repeatable: ["hota-agent"] },
-  "hearthkyn-salvagers": { leaders: ["hearthkyn-theyn"], max: { "hearthkyn-gunner": 3 } },
+  "hearthkyn-salvagers": { leaders: ["hearthkyn-theyn"], repeatable: ["hearthkyn-warrior"], max: { "hearthkyn-gunner": 3 } },
   "hernkyn-yaegirs": { leaders: ["yaegir-theyn"], repeatable: ["yaegir-warrior"] },
   "hierotek-circle": {
     leaders: ["hierotek-chronomancer", "hierotek-psychomancer", "hierotek-technomancer"],

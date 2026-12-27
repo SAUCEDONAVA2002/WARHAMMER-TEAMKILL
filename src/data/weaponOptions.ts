@@ -86,6 +86,9 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     "hearthkyn-theyn": cross(any(1, 2, 3, 4, 5, 6), any(7, 8)),
     "hearthkyn-kinlynk": cross(any(1, 2), [[3]]),
     "hearthkyn-lokatr": cross(any(1, 2), [[3]]),
+    "hearthkyn-kognitaar": cross(any(1, 2), [[3]]),
+    "hearthkyn-lugger": cross(any(1, 2), [[3]]),
+    "hearthkyn-warrior": cross(any(1, 2), [[3]]),
     "hearthkyn-gunner": cross([[1], [2], [3, 4], [5, 6], [7]], [[8]]),
   },
   "hernkyn-yaegirs": {

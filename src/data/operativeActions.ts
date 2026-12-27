@@ -136,6 +136,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "hearthkyn-grenadier": [act("Granada utilitaria Vâyr-3")],
     "hearthkyn-kinlynk": [act("Señal"), act("Interferencia de sistemas")],
     "hearthkyn-lokatr": [act("Avistar"), act("Escaneo panespectral")],
+    "hearthkyn-kognitaar": [act("Evaluación acelerada")],
   },
   "hierotek-circle": {
     "hierotek-chronomancer": [

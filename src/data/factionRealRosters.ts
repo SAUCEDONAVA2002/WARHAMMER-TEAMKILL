@@ -10773,6 +10773,191 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Apoyo pesado multipropósito"
         ]
+      },
+      {
+        "id": "hearthkyn-kognitaar",
+        "name": "Kognitâar",
+        "codename": "",
+        "role": "Estratega",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-13.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-kognitaar-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-kognitaar-w2",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-kognitaar-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Táctico",
+            "description": "Gambito estratégico: coloca tu marcador de Ataque o de Defensa. Con Ataque, tus armas tienen Equilibrado contra enemigos a 3\" o menos de él. Con Defensa, los tuyos a 3\" o menos de él repiten un dado de defensa. Se retira en la siguiente fase de estrategia."
+          },
+          {
+            "name": "Evaluación acelerada",
+            "description": "1 PA: retira el marcador de Ataque o Defensa que haya y coloca uno de los dos. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Estratega"
+        ]
+      },
+      {
+        "id": "hearthkyn-lugger",
+        "name": "Porteador",
+        "codename": "",
+        "role": "Intendente",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-lugger-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-lugger-w2",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-lugger-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bien abastecido",
+            "description": "Puedes elegir una pieza de equipo adicional y en la primera fase de estrategia ganas 1 PM extra."
+          },
+          {
+            "name": "Lo tengo",
+            "description": "Una vez por activación puede hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Intendente"
+        ]
+      },
+      {
+        "id": "hearthkyn-warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Guerrero Kin",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-15.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-warrior-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-warrior-w2",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-warrior-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Botín asegurado",
+            "description": "Si disputa un marcador de objetivo o de misión, cuando le disparan o combaten puedes restar 1 al daño de un éxito."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Guerrero Kin"
+        ]
       }
     ]
   },

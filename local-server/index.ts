@@ -63,6 +63,7 @@ import { effectUses } from "../src/lib/effectUses";
 import { skillsInRound } from "../src/lib/skillAtArms";
 import { isMapRecord } from "../src/lib/mapGenerator";
 import { joinErrorOf } from "../src/lib/joinErrors";
+import { HISTORY_HOURS } from "../src/lib/matchHistory";
 
 interface BunWsData {
   roomCode: string;
@@ -915,11 +916,16 @@ async function handleApiRequest(
     const roomCode = url.searchParams.get("roomCode");
     const res = roomCode
       ? await db.query<MatchHistoryDbRow>(
-          `SELECT * FROM public.match_history WHERE room_code = $1 ORDER BY finished_at DESC LIMIT 50`,
-          [normalizeCode(roomCode)],
+          `SELECT * FROM public.match_history
+           WHERE room_code = $1 AND finished_at >= now() - make_interval(hours => $2)
+           ORDER BY finished_at DESC LIMIT 50`,
+          [normalizeCode(roomCode), HISTORY_HOURS],
         )
       : await db.query<MatchHistoryDbRow>(
-          `SELECT * FROM public.match_history ORDER BY finished_at DESC LIMIT 50`,
+          `SELECT * FROM public.match_history
+           WHERE finished_at >= now() - make_interval(hours => $1)
+           ORDER BY finished_at DESC LIMIT 50`,
+          [HISTORY_HOURS],
         );
     return jsonRes({ items: res.rows.map(mapMatchHistory) });
   }

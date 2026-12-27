@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { History, TriangleAlert } from "lucide-react";
+import { HISTORY_HOURS } from "../lib/matchHistory";
 import type { FactionData, MatchHistoryRecord, RulesVersionRecord } from "../types/game";
 import { BottomSheet, HudButton } from "./hud";
 import { MatchList } from "./library/MatchList";
@@ -97,9 +98,9 @@ export function MatchHistoryModal({
           <span className="hud-octagon lib-stamp mx-auto flex h-16 w-16 items-center justify-center bg-[var(--surface-2)] text-[var(--accent-text)]">
             <History aria-hidden="true" className="h-8 w-8" />
           </span>
-          <p className="font-sheet mt-3 text-xl font-bold uppercase">Aún no hay partidas</p>
+          <p className="font-sheet mt-3 text-xl font-bold uppercase">Sin partidas recientes</p>
           <p className="mt-1 text-sm text-[var(--dim)]">
-            Al terminar una partida aparecerá aquí con su ganador y los PV de cada jugador.
+            Al terminar una partida aparece aquí durante {HISTORY_HOURS} horas, con su ganador y los PV de cada jugador.
           </p>
           <HudButton className="mt-3" onClick={onClose}>
             Cerrar y jugar

@@ -107,7 +107,7 @@ Cierre: `tsc` sin errores, `bun test src` con 900 pruebas en verde y `vite build
 | En local toda partida se veía como Deathmatch | Corregido |
 | Tocar el desglose borraba los PV por objetivos | Corregido; ahora también se muestran |
 | Pantalla final, ganador y revancha | Pasa |
-| Historial | **Falla** (fallo B) |
+| Historial | Corregido el 27 dic: se guarda al terminar y se muestra 24 horas |
 
 ### Visibilidad
 
@@ -129,16 +129,6 @@ Cierre: `tsc` sin errores, `bun test src` con 900 pruebas en verde y `vite build
 - Estandarte de la manada alcanza al Tzaangor Portacuerno, y la óptica Incursor al Incursor Guerrero. Pasan las pruebas automáticas.
 - El ardid Arrollarlos nombra a la Espada del Clan (solo texto).
 
-## Fallos abiertos
-
-### B. El historial solo se guarda al pedir la revancha
-
-1. Termina una partida.
-2. Toca Historial: sale vacío, aunque el aviso decía "queda guardado".
-3. Si todos tocan Salir, no se guarda. Si alguien toca Revancha, sí.
-
-El guardado está dentro de `rematch_kill_team_room`. Arreglarlo pide una migración para guardar al finalizar sin duplicar. Mientras tanto: toquen Revancha antes de salir.
-
 ## Notas para decidir
 
 1. El código falso se detecta después de elegir comando, no al escribirlo.
@@ -155,7 +145,7 @@ El guardado está dentro de `rematch_kill_team_room`. Arreglarlo pide una migrac
 
 ## Guion para probar en teléfonos
 
-Dos teléfonos, unos 45 minutos. Antes hay que publicar esta rama y aplicar `20261226000001_iniciativa_elegida.sql`. Anoten qué paso falló y tomen captura.
+Dos teléfonos, unos 45 minutos. Antes hay que publicar esta rama y aplicar `20261226000001_iniciativa_elegida.sql` y las tres de `20261227`. Anoten qué paso falló y tomen captura.
 
 1. **Sala.** Emil crea una 1 contra 1 en modo Dominio. El otro entra con el QR.
 2. **Comandos.** Uno lleva Exoditas y el otro Aquelarre Disforme con tres hechiceros.
@@ -169,6 +159,6 @@ Dos teléfonos, unos 45 minutos. Antes hay que publicar esta rama y aplicar `202
 10. **Conexión.** Uno activa modo avión 20 segundos mientras el otro juega. Al volver debe ponerse al día. Luego bloqueen la pantalla y vuelvan.
 11. **Objetivos.** En la ronda 2 tomen uno cada uno y cierren la ronda. Cada uno debe sumar 1 PV.
 12. **Dados físicos.** En Más, Emil los activa y resuelven un ataque con dados reales.
-13. **Final.** Cierren hasta la ronda 4 y finalicen. Revisen ganador y PV, y toquen Revancha: todo debe quedar en cero.
+13. **Final.** Cierren hasta la ronda 4 y finalicen. Revisen ganador y PV, y miren que la partida salga una sola vez en Historial. Toquen Revancha: todo debe quedar en cero.
 14. **Con más gente.** Con 3 teléfonos, repitan los pasos 1 a 5 en Todos contra todos, una vez con mesa Hexagonal y otra con Rectangular.
 15. **Pantalla.** Giren el teléfono en el tablero, una ficha y un combate. Nada debe taparse.

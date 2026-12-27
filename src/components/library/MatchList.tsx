@@ -1,5 +1,6 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { Trophy } from "lucide-react";
+import { HISTORY_HOURS } from "../../lib/matchHistory";
 import type { FactionData, MatchHistoryRecord } from "../../types/game";
 import { HudChip } from "../hud";
 import { formatDate } from "./dates";
@@ -194,9 +195,10 @@ export function MatchList({ matches, factionsById }: MatchListProps) {
     <div className="space-y-4">
       <Rivalry matches={matches} factionsById={factionsById} />
       <section>
-        <h3 className="mb-2 text-xl font-bold uppercase">
-          Partidas guardadas <span className="tabular-nums text-[var(--accent-text)]">{matches.length}</span>
+        <h3 className="text-xl font-bold uppercase">
+          Partidas recientes <span className="tabular-nums text-[var(--accent-text)]">{matches.length}</span>
         </h3>
+        <p className="mb-2 text-sm text-[var(--dim)]">Se muestran las de las últimas {HISTORY_HOURS} horas.</p>
         <ul className="space-y-2.5">
           {matches.map((match, index) => (
             <MatchCard key={match.id} match={match} factionsById={factionsById} index={index} />

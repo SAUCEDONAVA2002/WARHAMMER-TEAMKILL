@@ -1,4 +1,5 @@
 import { LAST_ROUND } from "./boardUtils";
+import { HISTORY_HOURS } from "../../lib/matchHistory";
 import { BottomSheet, HudButton } from "../hud";
 
 export type ConfirmKind = "endRound" | "finish" | "leave";
@@ -24,7 +25,7 @@ function copyFor(kind: ConfirmKind, round: number, code: string, pending: string
   if (kind === "finish") {
     return {
       title: "¿Finalizar la partida?",
-      body: `${round < LAST_ROUND ? `Van en la ronda ${round} de ${LAST_ROUND}. ` : ""}Se muestra el resultado y queda guardado en el historial.`,
+      body: `${round < LAST_ROUND ? `Van en la ronda ${round} de ${LAST_ROUND}. ` : ""}Se muestra el resultado y queda ${HISTORY_HOURS} horas en el historial.`,
       action: pending ? "Finalizar igualmente" : "Finalizar",
     };
   }

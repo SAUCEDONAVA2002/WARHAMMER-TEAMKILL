@@ -65,6 +65,7 @@ import { effectUses } from "./effectUses";
 import { skillsInRound } from "./skillAtArms";
 import { isMapRecord } from "./mapGenerator";
 import { joinErrorOf } from "./joinErrors";
+import { HISTORY_HOURS } from "./matchHistory";
 import { closeCaptureRound, deriveGameMode, deriveObjectives, LAST_ROUND } from "./gameModes";
 
 export type ConnectionState = "connected" | "reconnecting" | "disconnected";
@@ -2602,6 +2603,7 @@ export async function broadcastFx(
   }
 }
 
+/** Partidas terminadas hace menos de `HISTORY_HOURS`. Las anteriores siguen en la base, solo no se muestran. */
 export async function fetchMatchHistory(
   roomCode?: string,
 ): Promise<MatchHistoryRecord[]> {
@@ -2620,6 +2622,7 @@ export async function fetchMatchHistory(
   let query = sb
     .from("match_history")
     .select("*")
+    .gte("finished_at", new Date(Date.now() - HISTORY_HOURS * 3_600_000).toISOString())
     .order("finished_at", { ascending: false })
     .limit(50);
 

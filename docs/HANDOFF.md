@@ -2,14 +2,14 @@
 
 ## Estado (27 dic)
 
-En main: fichas, mapas, etapas 11, 12, 13, 14 y 10 (`docs/e2e-resultados.md`, con fallos abiertos, 11 notas de diseño y guion de 15 pasos para teléfonos).
+En main: fichas, mapas, etapas 11, 12, 13, 14 y 10 (`docs/e2e-resultados.md`, con 11 notas de diseño y guion de 15 pasos para teléfonos).
 
 Siguiente: etapa 9, prueba en teléfonos con ese guion.
 
 Pendiente de Emil:
 
 - Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` y las de `20261227`, y comprobar que las anteriores estén aplicadas.
-- El historial solo se guarda al tocar Revancha (pide migración). Mientras tanto, tocar Revancha antes de salir.
+- En la sala de espera, quien sale conserva su plaza: en 1 contra 1 nadie puede ocupar su lugar y hay que crear otra sala. Liberarla pide borrar su registro. ¿Se hace?
 
 Otros pendientes: no hay selector de ardides de 0 PM; varios efectos quedan como texto (`docs/cotejo-facciones.md`).
 

@@ -67,9 +67,9 @@ export function LoadoutScreen({
   }, [confirmed.length]);
 
   const toggle = (id: string) =>
-    setDraft(({ choices, equipment }) => ({
-      choices,
-      equipment: equipment.includes(id) ? equipment.filter((item) => item !== id) : [...equipment, id],
+    setDraft((prev) => ({
+      ...prev,
+      equipment: prev.equipment.includes(id) ? prev.equipment.filter((item) => item !== id) : [...prev.equipment, id],
     }));
 
   const toggleUpgrade = (id: string) =>

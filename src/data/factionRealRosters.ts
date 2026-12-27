@@ -17927,6 +17927,202 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Cazadora de psíquicos con ballesta sagrada"
         ]
+      },
+      {
+        "id": "novitiates-exactor",
+        "name": "Novicia Exactora",
+        "codename": "",
+        "role": "Azuzadora con látigos neurales",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-13.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-exactor-w1",
+            "name": "Látigos neurales (distancia)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 3\"",
+              "Letal 5+",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "novitiates-exactor-w2",
+            "name": "Látigos neurales (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Azotar hasta el frenesí",
+            "description": "1 PA: otra Noviciada (no la Superior) visible a 3\" o menos que no tenga ya este efecto suma 1 a su LPA y 1\" a su Movimiento, y puede Combatir dos veces en su próxima activación, hasta que esta termine. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Azuzadora con látigos neurales"
+        ]
+      },
+      {
+        "id": "novitiates-preceptor",
+        "name": "Novicia Preceptora",
+        "codename": "",
+        "role": "Guía de fe",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-14.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-preceptor-w1",
+            "name": "Maza de los justos",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 5,
+            "dmgCrit": 5,
+            "rules": [
+              "Brutal",
+              "Severo"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Ejemplo inquebrantable",
+            "description": "Al incapacitar a un enemigo listo en su zona de control, ganas 1 punto de Fe, o 2 si tenía 12 heridas o más."
+          },
+          {
+            "name": "Himno glorioso",
+            "description": "Apoyo: las armas de tus Noviciadas a 3\" o menos de este agente tienen Severo."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Guía de fe"
+        ]
+      },
+      {
+        "id": "novitiates-pronatus",
+        "name": "Novicia Pronatus",
+        "codename": "",
+        "role": "Buscadora de reliquias",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-15.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-pronatus-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-pronatus-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Buscadora de reliquias",
+            "description": "Una vez por activación puede Recoger marcador, Colocar marcador o hacer una acción de misión por 1 PA menos."
+          },
+          {
+            "name": "Adquisición divina",
+            "description": "Una vez por punto de inflexión, al hacer una acción de misión que exija controlar un objetivo o marcador, ganas tantos puntos de Fe como el número del punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Buscadora de reliquias"
+        ]
+      },
+      {
+        "id": "novitiates-reliquarius",
+        "name": "Novicia Reliquarius",
+        "codename": "",
+        "role": "Portaestandarte sagrada",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/novitiates/op-16.jpg",
+        "weapons": [
+          {
+            "id": "novitiates-reliquarius-w1",
+            "name": "Pistola automática",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "novitiates-reliquarius-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Portaicono",
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más."
+          },
+          {
+            "name": "Alzar el icono",
+            "description": "1 PA: ganas 1 punto de Fe; si controla un objetivo, además tantos como el número del punto de inflexión. Una vez por punto de inflexión y no en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Noviciadas",
+          "Imperium",
+          "Portaestandarte sagrada"
+        ]
       }
     ]
   },

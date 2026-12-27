@@ -201,6 +201,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   novitiates: {
     "novitiates-dialogus": [act("Retórica enardecedora"), act("Altavoz automático", 0)],
     "novitiates-hospitaller": [act("Herramientas de cirujano")],
+    "novitiates-exactor": [act("Azotar hasta el frenesí")],
+    "novitiates-reliquarius": [act("Alzar el icono", 1, { perRound: 1 })],
   },
   pathfinders: {
     "pathfinders-shasui": [MARKERLIGHT],

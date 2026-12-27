@@ -158,6 +158,9 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
       act("Reforzar metal"),
     ],
     "hierotek-immortal-despotek": [INTERSTITIAL_COMMAND],
+    "hierotek-plasmacyte-accelerator": [act("Acelerar")],
+    "hierotek-plasmacyte-reanimator": [act("Reanimar")],
+    "hierotek-deathmark": [act("Visión multidimensional")],
   },
   "hunter-clade": {
     "hunter-ranger-diktat": [act("Señal")],

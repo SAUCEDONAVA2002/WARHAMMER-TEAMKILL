@@ -110,8 +110,8 @@ const RULES: Record<string, RosterRule> = {
   "hernkyn-yaegirs": { leaders: ["yaegir-theyn"], repeatable: ["yaegir-warrior"] },
   "hierotek-circle": {
     leaders: ["hierotek-chronomancer", "hierotek-psychomancer", "hierotek-technomancer"],
-    repeatable: ["hierotek-immortal-guardian"],
-    absent: 2,
+    repeatable: ["hierotek-immortal-guardian", "hierotek-deathmark"],
+    fixed: { "hierotek-plasmacyte-accelerator": 1, "hierotek-plasmacyte-reanimator": 1 },
   },
   "hunter-clade": {
     leaders: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-ranger-alpha"],

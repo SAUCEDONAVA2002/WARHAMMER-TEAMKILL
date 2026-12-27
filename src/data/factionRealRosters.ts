@@ -11850,6 +11850,212 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Tropa de Línea"
         ]
+      },
+      {
+        "id": "hierotek-plasmacyte-accelerator",
+        "name": "Plasmacito acelerador",
+        "codename": "",
+        "role": "Constructo acelerador",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hierotek-circle/op-08.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-plasmacyte-accelerator-w1",
+            "name": "Chispa",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 4\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hierotek-plasmacyte-accelerator-w2",
+            "name": "Garras",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escurridizo",
+            "description": "Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos, por encima de cualquier otra regla. Retirarse le cuesta 1 PA menos. No usa armas ajenas a su ficha ni acciones únicas salvo Acelerar."
+          },
+          {
+            "name": "Acelerar",
+            "description": "1 PA: un Marcamuerte o Inmortal tuyo visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Constructo acelerador"
+        ]
+      },
+      {
+        "id": "hierotek-plasmacyte-reanimator",
+        "name": "Plasmacito reanimador",
+        "codename": "",
+        "role": "Constructo médico",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hierotek-circle/op-09.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-plasmacyte-reanimator-w1",
+            "name": "Haz atomizador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hierotek-plasmacyte-reanimator-w2",
+            "name": "Garras",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escurridizo",
+            "description": "Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos, por encima de cualquier otra regla. Retirarse le cuesta 1 PA menos. No usa armas ajenas a su ficha ni acciones únicas salvo Reanimar."
+          },
+          {
+            "name": "Reanimar",
+            "description": "1 o 2 PA: elige uno de tus marcadores de Reanimación visible a 6\" o menos; con 1D6 de 3+ ese agente se reanima, y con 1 PA extra se reanima sin tirar. Queda agotado si ya lo estaba en este punto de inflexión. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Constructo médico"
+        ]
+      },
+      {
+        "id": "hierotek-apprentek",
+        "name": "Aprendiz tecnomántico (Apprentek)",
+        "codename": "",
+        "role": "Aprendiz de Criptek",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/hierotek-circle/op-10.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-apprentek-w1",
+            "name": "Conducto arcano (a distancia)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Magnificar*"
+            ]
+          },
+          {
+            "id": "hierotek-apprentek-w2",
+            "name": "Conducto arcano (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Asistencia del aprendiz",
+            "description": "Tiene las mismas acciones únicas que el Criptek elegido para la batalla, pero solo puede hacer una acción única de Criptek por punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Aprendiz de Criptek"
+        ]
+      },
+      {
+        "id": "hierotek-deathmark",
+        "name": "Marcamuerte",
+        "codename": "",
+        "role": "Francotirador dimensional",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/hierotek-circle/op-11.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-deathmark-w1",
+            "name": "Desintegrador sináptico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada (solo Carrera)",
+              "Penetración 1",
+              "Severo"
+            ]
+          },
+          {
+            "id": "hierotek-deathmark-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcado para morir",
+            "description": "Al terminar de Disparar, el blanco principal gana una ficha tuya si no tenía y no quedó incapacitado. Cuando un Marcamuerte tuyo dispara a un enemigo con la ficha, sus armas a distancia tienen Buscar."
+          },
+          {
+            "name": "Visión multidimensional",
+            "description": "1 PA: hasta su próxima activación, cuando dispara, los enemigos no pueden quedar oscurecidos. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Francotirador dimensional"
+        ]
       }
     ]
   },

@@ -23959,6 +23959,41 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Portaicono mutante"
         ]
+      },
+      {
+        "id": "warpcoven-tzaangor-cornista",
+        "name": "Tzaangor Portacuerno",
+        "codename": "",
+        "role": "Cornista de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-08.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-tzaangor-cornista-w1",
+            "name": "Daga",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cuerno de guerra",
+            "description": "0 PA: hasta la preparación de la siguiente fase de estrategia, tus Tzaangor suman 1\" de Movimiento. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Cornista de la manada"
+        ]
       }
     ]
   },

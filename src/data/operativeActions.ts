@@ -258,6 +258,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
       act("Tempyrion: Flujo temporal"),
     ],
     "warpcoven-hechicero-fuego": [act("Fuego Disforme: Inflamar")],
+    "warpcoven-tzaangor-cornista": [act("Cuerno de guerra", 0)],
   },
   "wolf-scouts": {
     "wolf-scouts-portacolmillos": [act("Bálsamos curativos", 1, ONCE_PER_ROUND)],

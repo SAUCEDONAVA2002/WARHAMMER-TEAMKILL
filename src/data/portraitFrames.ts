@@ -603,6 +603,7 @@ export const PORTRAIT_FRAMES: Readonly<Record<string, PortraitFrame>> = {
   "/operatives/warpcoven/op-05.jpg": [211, 336, 0.072, 0.045, 0.924, 0.967],
   "/operatives/warpcoven/op-06.jpg": [386, 595, 0.08, 0.052, 1, 0.968],
   "/operatives/warpcoven/op-07.jpg": [527, 579, 0.063, 0, 0.937, 0.972],
+  "/operatives/warpcoven/op-08.jpg": [520, 407, 0.05, 0.03, 0.95, 0.97],
   "/operatives/wolf-scouts/op-01.jpg": [242, 293, 0, 0.058, 0.93, 0.942],
   "/operatives/wolf-scouts/op-02.jpg": [264, 209, 0.061, 0.077, 0.939, 0.923],
   "/operatives/wolf-scouts/op-03.jpg": [189, 303, 0.09, 0.056, 0.91, 0.944],

@@ -195,7 +195,7 @@ const RULES: Record<string, RosterRule> = {
     repeatable: ["warpcoven-rubrica-guerrero", "warpcoven-tzaangor-guerrero"],
     required: ["warpcoven-hechicero", "warpcoven-hechicero-tempyrion", "warpcoven-hechicero-fuego"],
     start: { "warpcoven-hechicero-tempyrion": 0, "warpcoven-hechicero-fuego": 0 },
-    weight: { "warpcoven-tzaangor-campeon": 0.5, "warpcoven-tzaangor-guerrero": 0.5, "warpcoven-tzaangor-portaicono": 0.5 },
+    weight: { "warpcoven-tzaangor-campeon": 0.5, "warpcoven-tzaangor-guerrero": 0.5, "warpcoven-tzaangor-portaicono": 0.5, "warpcoven-tzaangor-cornista": 0.5 },
   },
   "wolf-scouts": {
     leaders: ["wolf-scouts-lider-manada"],

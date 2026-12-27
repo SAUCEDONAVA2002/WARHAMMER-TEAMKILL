@@ -92,6 +92,10 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     chirurgant: [act("Botiquín")],
     malocator: [act("Veriscant")],
     marksman: [act("Óptica")],
+    leashmaster: [act("Mandato R-VR", 0)],
+    "cyber-mastiff": [act("Apresar", 0)],
+    revelatum: [act("Señalar")],
+    "vox-signifier": [act("Señal")],
   },
   "exodite-dragon-masters": {
     stonesinger: [
@@ -105,6 +109,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "bow-hunter": [act("Energizar")],
     hound: [act("Recolectar")],
     "long-sight": [act("Vista larga")],
+    stalker: [act("Ataque furtivo", 2)],
+    tracker: [act("Marcado para la caza"), act("Desde el ojo en lo alto")],
   },
   "fellgor-ravagers": {
     deathknell: [act("Tañido del gong")],
@@ -130,6 +136,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "hearthkyn-grenadier": [act("Granada utilitaria Vâyr-3")],
     "hearthkyn-kinlynk": [act("Señal"), act("Interferencia de sistemas")],
     "hearthkyn-lokatr": [act("Avistar"), act("Escaneo panespectral")],
+    "hearthkyn-kognitaar": [act("Evaluación acelerada")],
   },
   "hierotek-circle": {
     "hierotek-chronomancer": [

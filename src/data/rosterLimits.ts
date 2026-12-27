@@ -100,13 +100,13 @@ const RULES: Record<string, RosterRule> = {
   "fellgor-ravagers": { leaders: ["ironhorn"], repeatable: ["warrior"] },
   "gellerpox-infected": {
     leaders: ["gellerpox-vulgrar"],
-    max: { "gellerpox-glitchling": 4, "gellerpox-mutant": 3, "gellerpox-cursemite": 4, "gellerpox-sludge-grub": 4 },
-    weight: { "gellerpox-cursemite": 0, "gellerpox-sludge-grub": 0 },
-    shared: [{ ids: ["gellerpox-cursemite", "gellerpox-sludge-grub"], max: 4 }],
+    max: { "gellerpox-glitchling": 4, "gellerpox-mutant": 3, "gellerpox-cursemite": 4, "gellerpox-sludge-grub": 4, "gellerpox-eyestinger-swarm": 4 },
+    weight: { "gellerpox-cursemite": 0, "gellerpox-sludge-grub": 0, "gellerpox-eyestinger-swarm": 0 },
+    shared: [{ ids: ["gellerpox-cursemite", "gellerpox-sludge-grub", "gellerpox-eyestinger-swarm"], max: 4 }],
   },
   goremongers: { leaders: ["goremonger-blood-herald"], repeatable: ["goremonger-aspirant"] },
   "hand-of-the-archon": { leaders: ["hota-archsybarite"], repeatable: ["hota-agent"] },
-  "hearthkyn-salvagers": { leaders: ["hearthkyn-theyn"], max: { "hearthkyn-gunner": 3 } },
+  "hearthkyn-salvagers": { leaders: ["hearthkyn-theyn"], repeatable: ["hearthkyn-warrior"], max: { "hearthkyn-gunner": 3 } },
   "hernkyn-yaegirs": { leaders: ["yaegir-theyn"], repeatable: ["yaegir-warrior"] },
   "hierotek-circle": {
     leaders: ["hierotek-chronomancer", "hierotek-psychomancer", "hierotek-technomancer"],

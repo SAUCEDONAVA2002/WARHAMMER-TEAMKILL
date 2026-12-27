@@ -118,6 +118,7 @@ export const GRENADE_BANS: Readonly<Record<string, Readonly<Record<string, "weap
   "brood-brothers": { "bb-patriarch": "all", "brood-brothers-psychic-familiar": "all" },
   "chaos-cult": { "chaos-cult-mutant": "actions", "chaos-cult-torment": "all" },
   "elucidian-starstriders": { canid: "all" },
+  "exaction-squad": { "cyber-mastiff": "all" },
   "exodite-dragon-masters": { drakolithe: "all" },
   "farstalker-kinband": { hound: "all" },
   "gellerpox-infected": { "gellerpox-glitchling": "all" },

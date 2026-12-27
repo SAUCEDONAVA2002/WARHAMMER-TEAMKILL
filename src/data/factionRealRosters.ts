@@ -6788,6 +6788,243 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Árbitro de asalto estándar con escopeta de combate"
         ]
+      },
+      {
+        "id": "leashmaster",
+        "name": "Maestro de traílla",
+        "codename": "",
+        "role": "Adiestrador de cibermastines",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-17.jpg",
+        "weapons": [
+          {
+            "id": "leashmaster-w1",
+            "name": "Escopeta de combate (a quemarropa)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "leashmaster-w2",
+            "name": "Escopeta de combate (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": []
+          },
+          {
+            "id": "leashmaster-w3",
+            "name": "Pistola de perdigones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "leashmaster-w4",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Adiestrador",
+            "description": "Al activarse puede activar a la vez un R-VR listo; sus acciones se intercalan en cualquier orden."
+          },
+          {
+            "name": "Patrón de ataque",
+            "description": "Gambito estratégico en el primer punto de inflexión: un R-VR gana para toda la batalla dos de estos: Agresivo (cuerpo a cuerpo con Implacable), Veloz (+2\" de Movimiento) o Defensivo (mejora 1 su Salvación)."
+          },
+          {
+            "name": "Mandato R-VR",
+            "description": "0 PA: cambia uno de los patrones de ataque de un R-VR amigo."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Adiestrador de cibermastines"
+        ]
+      },
+      {
+        "id": "cyber-mastiff",
+        "name": "Cibermastín R-VR",
+        "codename": "",
+        "role": "Bestia cibernética",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/exaction-squad/op-18.jpg",
+        "weapons": [
+          {
+            "id": "cyber-mastiff-w1",
+            "name": "Mordisco mecánico",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bestia",
+            "description": "Solo puede hacer Apresar, Carga, Correr, Retirarse, Combatir, En guardia, Reposición, Recoger y Colocar marcador; no usa armas ajenas a su ficha."
+          },
+          {
+            "name": "Apresar",
+            "description": "0 PA: elige un enemigo en su zona de control. Mientras siga ahí (o hasta repetir la acción), empeora 1 el Impacto de sus armas (no se acumula con estar herido) y no puede Retirarse."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Bestia cibernética"
+        ]
+      },
+      {
+        "id": "revelatum",
+        "name": "Revelatum",
+        "codename": "",
+        "role": "Explorador y señalador",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-19.jpg",
+        "weapons": [
+          {
+            "id": "revelatum-w1",
+            "name": "Pistola de perdigones con mira (corto alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "revelatum-w2",
+            "name": "Pistola de perdigones con mira (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "revelatum-w3",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Primero en el campo",
+            "description": "Gambito estratégico en el primer punto de inflexión: si está completamente en tu zona de despliegue, puede Reposicionar gratis."
+          },
+          {
+            "name": "Señalar",
+            "description": "1 PA: elige un enemigo visible a 8\" o menos. Hasta el final del punto de inflexión, cuando un agente tuyo le dispare, sus armas a distancia pueden tener Buscar (Ligero) y el enemigo no queda oscurecido. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Explorador y señalador"
+        ]
+      },
+      {
+        "id": "vox-signifier",
+        "name": "Vox-Signifer",
+        "codename": "",
+        "role": "Operador de comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-20.jpg",
+        "weapons": [
+          {
+            "id": "vox-signifier-w1",
+            "name": "Escopeta de combate (a quemarropa)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "vox-signifier-w2",
+            "name": "Escopeta de combate (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": []
+          },
+          {
+            "id": "vox-signifier-w3",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro agente tuyo visible suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Operador de comunicaciones"
+        ]
       }
     ]
   },
@@ -7588,6 +7825,158 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Banda Kin Acechante",
           "Xenos",
           "Infantería versátil de la partida de caza"
+        ]
+      },
+      {
+        "id": "cold-blood",
+        "name": "Sangrefría kroot",
+        "codename": "",
+        "role": "Veterano implacable",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-15.jpg",
+        "weapons": [
+          {
+            "id": "cold-blood-w1",
+            "name": "Rifle kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "cold-blood-w2",
+            "name": "Hoja",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Resistente",
+            "description": "Cuando un dado de ataque fuera a infligirle daño Crítico, puedes hacer que inflija daño Normal."
+          },
+          {
+            "name": "Sangre fría",
+            "description": "Contra un enemigo herido (con heridas perdidas), sus armas tienen Letal 5+; si además está malherido, también Desgarradora."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Veterano implacable"
+        ]
+      },
+      {
+        "id": "stalker",
+        "name": "Acechador kroot",
+        "codename": "",
+        "role": "Emboscador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-16.jpg",
+        "weapons": [
+          {
+            "id": "stalker-w1",
+            "name": "Trabuco kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "stalker-w2",
+            "name": "Hoja de acechador",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Acechador",
+            "description": "Puede Cargar con orden Oculto."
+          },
+          {
+            "name": "Ataque furtivo",
+            "description": "2 PA: Carga gratis sin sumar 2\" y después Combate gratis; tras el primer golpe puedes resolver de inmediato otro éxito como golpe. No con orden En guardia, en zona de control enemiga, ni a más de 1\" de terreno ligero o pesado."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Emboscador"
+        ]
+      },
+      {
+        "id": "tracker",
+        "name": "Rastreador kroot",
+        "codename": "",
+        "role": "Batidor con pech'ra",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-17.jpg",
+        "weapons": [
+          {
+            "id": "tracker-w1",
+            "name": "Rifle kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "tracker-w2",
+            "name": "Hoja",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcado para la caza",
+            "description": "1 PA: retira tu marcador de pech'ra y colócalo visible para este agente (o sobre terreno elevado de algo visible). Las armas a distancia de tus agentes contra un enemigo con el marcador en su zona de control tienen Buscar (Ligero). El marcador se retira en su próxima activación. No en zona de control enemiga."
+          },
+          {
+            "name": "Desde el ojo en lo alto",
+            "description": "1 PA, Apoyo: otro agente tuyo visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Batidor con pech'ra"
         ]
       }
     ]
@@ -8714,6 +9103,56 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Caos",
           "Alimaña ácida de hostigamiento"
         ]
+      },
+      {
+        "id": "gellerpox-eyestinger-swarm",
+        "name": "Enjambre aguijonojos",
+        "codename": "",
+        "role": "Alimaña voladora de hostigamiento",
+        "apl": 2,
+        "mov": 6,
+        "save": 6,
+        "wounds": 2,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/gellerpox-infected/op-21.jpg",
+        "weapons": [
+          {
+            "id": "gellerpox-eyestinger-swarm-w1",
+            "name": "Enjambre",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 6,
+            "dmgNormal": 0,
+            "dmgCrit": 0,
+            "rules": [
+              "Alcance 6\"",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "gellerpox-eyestinger-swarm-w2",
+            "name": "Aguijón",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": [
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Activación grupal",
+            "description": "Al agotarse, debes activar a otra alimaña mutoide tuya lista, si la hay, antes de que active el rival. No más de dos seguidas."
+          }
+        ],
+        "keywords": [
+          "Infectados Gellerpox",
+          "Caos",
+          "Alimaña voladora de hostigamiento"
+        ]
       }
     ]
   },
@@ -9650,6 +10089,48 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Cazador con halcón alafilo"
         ]
+      },
+      {
+        "id": "hota-flayer",
+        "name": "Desollador kabalita",
+        "codename": "",
+        "role": "Torturador en combate",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-15.jpg",
+        "weapons": [
+          {
+            "id": "hota-flayer-w1",
+            "name": "Esculpidores de dolor",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Desollar*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Insensible al dolor",
+            "description": "El daño Normal y Crítico de 3 o más le inflige 1 menos."
+          },
+          {
+            "name": "Desollar",
+            "description": "Al usar esculpidores de dolor, la primera vez que golpea con un crítico en la secuencia, un agente tuyo a 6\" o menos de él gana una ficha de Dolor."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Torturador en combate"
+        ]
       }
     ]
   },
@@ -10291,6 +10772,191 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Recuperadores Hearthkyn",
           "Xenos",
           "Apoyo pesado multipropósito"
+        ]
+      },
+      {
+        "id": "hearthkyn-kognitaar",
+        "name": "Kognitâar",
+        "codename": "",
+        "role": "Estratega",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-13.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-kognitaar-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-kognitaar-w2",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-kognitaar-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Táctico",
+            "description": "Gambito estratégico: coloca tu marcador de Ataque o de Defensa. Con Ataque, tus armas tienen Equilibrado contra enemigos a 3\" o menos de él. Con Defensa, los tuyos a 3\" o menos de él repiten un dado de defensa. Se retira en la siguiente fase de estrategia."
+          },
+          {
+            "name": "Evaluación acelerada",
+            "description": "1 PA: retira el marcador de Ataque o Defensa que haya y coloca uno de los dos. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Estratega"
+        ]
+      },
+      {
+        "id": "hearthkyn-lugger",
+        "name": "Porteador",
+        "codename": "",
+        "role": "Intendente",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-14.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-lugger-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-lugger-w2",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-lugger-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bien abastecido",
+            "description": "Puedes elegir una pieza de equipo adicional y en la primera fase de estrategia ganas 1 PM extra."
+          },
+          {
+            "name": "Lo tengo",
+            "description": "Una vez por activación puede hacer una acción de misión por 1 PA menos."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Intendente"
+        ]
+      },
+      {
+        "id": "hearthkyn-warrior",
+        "name": "Guerrero",
+        "codename": "",
+        "role": "Guerrero Kin",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/hearthkyn-salvagers/op-15.jpg",
+        "weapons": [
+          {
+            "id": "hearthkyn-warrior-w1",
+            "name": "Bólter patrón Autoch",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Preciso 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-warrior-w2",
+            "name": "Bláster de iones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hearthkyn-warrior-w3",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Botín asegurado",
+            "description": "Si disputa un marcador de objetivo o de misión, cuando le disparan o combaten puedes restar 1 al daño de un éxito."
+          }
+        ],
+        "keywords": [
+          "Recuperadores Hearthkyn",
+          "Xenos",
+          "Guerrero Kin"
         ]
       }
     ]

@@ -1527,7 +1527,7 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
       {
         id: "boon-tempyrion",
-        title: "Don de Tzeentch: Hechicero de Tempyrion",
+        title: "Don de Tzeentch: Hechicero Tempyrion",
         hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
         options: [
           {
@@ -1594,7 +1594,7 @@ export const FACTION_LOADOUTS: Readonly<Record<string, FactionLoadout>> = {
       },
       {
         id: "boon-warpfire",
-        title: "Don de Tzeentch: Hechicero de Fuego Disforme",
+        title: "Don de Tzeentch: Hechicero del Fuego Disforme",
         hint: "Cada hechicero lleva un Don distinto para toda la batalla. Si no llevas este hechicero, elige «No lo llevo».",
         options: [
           {

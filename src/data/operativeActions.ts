@@ -109,6 +109,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     "bow-hunter": [act("Energizar")],
     hound: [act("Recolectar")],
     "long-sight": [act("Vista larga")],
+    stalker: [act("Ataque furtivo", 2)],
+    tracker: [act("Marcado para la caza"), act("Desde el ojo en lo alto")],
   },
   "fellgor-ravagers": {
     deathknell: [act("Tañido del gong")],

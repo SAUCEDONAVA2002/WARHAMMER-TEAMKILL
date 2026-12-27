@@ -7826,6 +7826,158 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Infantería versátil de la partida de caza"
         ]
+      },
+      {
+        "id": "cold-blood",
+        "name": "Sangrefría kroot",
+        "codename": "",
+        "role": "Veterano implacable",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-15.jpg",
+        "weapons": [
+          {
+            "id": "cold-blood-w1",
+            "name": "Rifle kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "cold-blood-w2",
+            "name": "Hoja",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Resistente",
+            "description": "Cuando un dado de ataque fuera a infligirle daño Crítico, puedes hacer que inflija daño Normal."
+          },
+          {
+            "name": "Sangre fría",
+            "description": "Contra un enemigo herido (con heridas perdidas), sus armas tienen Letal 5+; si además está malherido, también Desgarradora."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Veterano implacable"
+        ]
+      },
+      {
+        "id": "stalker",
+        "name": "Acechador kroot",
+        "codename": "",
+        "role": "Emboscador",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-16.jpg",
+        "weapons": [
+          {
+            "id": "stalker-w1",
+            "name": "Trabuco kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "stalker-w2",
+            "name": "Hoja de acechador",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Equilibrado",
+              "Desgarradora"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Acechador",
+            "description": "Puede Cargar con orden Oculto."
+          },
+          {
+            "name": "Ataque furtivo",
+            "description": "2 PA: Carga gratis sin sumar 2\" y después Combate gratis; tras el primer golpe puedes resolver de inmediato otro éxito como golpe. No con orden En guardia, en zona de control enemiga, ni a más de 1\" de terreno ligero o pesado."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Emboscador"
+        ]
+      },
+      {
+        "id": "tracker",
+        "name": "Rastreador kroot",
+        "codename": "",
+        "role": "Batidor con pech'ra",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/farstalker-kinband/op-17.jpg",
+        "weapons": [
+          {
+            "id": "tracker-w1",
+            "name": "Rifle kroot",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "tracker-w2",
+            "name": "Hoja",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcado para la caza",
+            "description": "1 PA: retira tu marcador de pech'ra y colócalo visible para este agente (o sobre terreno elevado de algo visible). Las armas a distancia de tus agentes contra un enemigo con el marcador en su zona de control tienen Buscar (Ligero). El marcador se retira en su próxima activación. No en zona de control enemiga."
+          },
+          {
+            "name": "Desde el ojo en lo alto",
+            "description": "1 PA, Apoyo: otro agente tuyo visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Banda Kin Acechante",
+          "Xenos",
+          "Batidor con pech'ra"
+        ]
       }
     ]
   },

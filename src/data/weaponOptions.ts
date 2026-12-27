@@ -105,6 +105,8 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     "hunter-ruststalker-warrior": any(1, 2),
     "hunter-ranger-alpha": [[2, 6], [3, 7], ...cross(any(1, 4), any(5, 8))],
     "hunter-ranger-gunner": cross([[1], [2, 3], [4, 5]], [[6]]),
+    "hunter-vanguard-alpha": [[4, 6], [2, 7], ...cross(any(1, 3), any(5, 8))],
+    "hunter-vanguard-gunner": cross([[1], [2, 3], [4, 5]], [[6]]),
   },
   "imperial-navy-breachers": {
     "breachers-sergeant-at-arms": [[3, 4, 6], ...cross(any(1, 2), any(5, 7))],
@@ -129,6 +131,8 @@ export const WEAPON_OPTIONS: Record<string, Record<string, WeaponOption[]>> = {
     "legionaries-chosen": cross([[1, 2], [3]], [[4]]),
     "legionaries-gunner": cross([[1]], [[2], [3], [4, 5]], [[6]]),
     "legionaries-warrior": [[2, 4], [1, 3]],
+    "legionaries-heavy-gunner": cross([[1]], [[2, 3], [4, 5], [6, 7]], [[8]]),
+    "legionaries-icon-bearer": [[2, 4], [1, 3]],
   },
   murderwing: {
     "murderwing-chaos-lord": [...cross([[1], [2, 3]], any(4, 5, 6)), [7]],
@@ -252,7 +256,7 @@ const WEAPON_LIMITS: Record<string, WeaponLimit[]> = {
   ],
   "hand-of-the-archon": [{ max: 2, picks: { "hota-archsybarite": [1], "hota-gunner": [1], "hota-heavy-gunner": [1] } }],
   "hearthkyn-salvagers": onceEach("hearthkyn-gunner", 1, 2, 3, 5, 7),
-  "hunter-clade": onceEach("hunter-ranger-gunner", 1, 2, 4),
+  "hunter-clade": [1, 2, 4].map((weapon) => ({ max: 1, picks: { "hunter-ranger-gunner": [weapon], "hunter-vanguard-gunner": [weapon] } })),
   "imperial-navy-breachers": onceEach("breachers-gunner", 1, 2, 4),
   "inquisitorial-agents": onceEach("inquisitorial-gun-servitor", 1, 3, 4),
   kasrkin: onceEach("artillero-kasrkin", 1, 2, 4, 6, 7),

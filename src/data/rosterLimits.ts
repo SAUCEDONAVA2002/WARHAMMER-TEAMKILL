@@ -18,6 +18,8 @@ interface RosterRule {
   shared?: Array<{ ids: string[]; max: number; bySelections?: true }>;
   /** Fichas obligatorias y cuántas lleva de cada una: su lugar no lo puede ocupar nadie más. */
   fixed?: Record<string, number>;
+  /** Fichas que solo van si el comando también lleva otra. */
+  needs?: Record<string, string>;
   /** Aparecen durante la partida: no se eligen al armar el comando. */
   inPlayOnly?: string[];
   /** Fichas obligatorias que la app todavía no tiene: ocupan su lugar en el total. */
@@ -110,22 +112,31 @@ const RULES: Record<string, RosterRule> = {
   "hernkyn-yaegirs": { leaders: ["yaegir-theyn"], repeatable: ["yaegir-warrior"] },
   "hierotek-circle": {
     leaders: ["hierotek-chronomancer", "hierotek-psychomancer", "hierotek-technomancer"],
-    repeatable: ["hierotek-immortal-guardian"],
-    absent: 2,
+    repeatable: ["hierotek-immortal-guardian", "hierotek-deathmark"],
+    fixed: { "hierotek-plasmacyte-accelerator": 1, "hierotek-plasmacyte-reanimator": 1 },
   },
   "hunter-clade": {
-    leaders: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-ranger-alpha"],
-    repeatable: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior"],
-    max: { "hunter-ranger-gunner": 3 },
+    leaders: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-ranger-alpha", "hunter-vanguard-alpha"],
+    repeatable: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior", "hunter-ranger-warrior", "hunter-vanguard-warrior"],
+    max: { "hunter-ranger-gunner": 3, "hunter-vanguard-gunner": 3 },
     shared: [
-      { ids: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior", "hunter-ranger-gunner"], max: 7 },
+      { ids: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior", "hunter-ranger-gunner", "hunter-vanguard-gunner"], max: 7 },
+      { ids: ["hunter-ranger-gunner", "hunter-vanguard-gunner"], max: 3 },
+      { ids: ["hunter-ranger-diktat", "hunter-vanguard-diktat"], max: 1 },
+      { ids: ["hunter-ranger-surveyor", "hunter-vanguard-surveyor"], max: 1 },
       {
         ids: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-infiltrator-warrior", "hunter-ruststalker-warrior"],
         max: 5,
       },
     ],
   },
-  "imperial-navy-breachers": { leaders: ["breachers-sergeant-at-arms"], repeatable: ["breachers-armsman"], max: { "breachers-gunner": 2 } },
+  "imperial-navy-breachers": {
+    leaders: ["breachers-sergeant-at-arms"],
+    repeatable: ["breachers-armsman"],
+    max: { "breachers-gunner": 2 },
+    weight: { "breachers-cat-unit": 0.5, "breachers-gheistskull": 0.5 },
+    needs: { "breachers-cat-unit": "breachers-surveyor", "breachers-gheistskull": "breachers-void-jammer" },
+  },
   "inquisitorial-agents": {
     leaders: ["inquisitorial-interrogator"],
     max: { "inquisitorial-gun-servitor": 2 },
@@ -184,7 +195,7 @@ const RULES: Record<string, RosterRule> = {
     repeatable: ["warpcoven-rubrica-guerrero", "warpcoven-tzaangor-guerrero"],
     required: ["warpcoven-hechicero", "warpcoven-hechicero-tempyrion", "warpcoven-hechicero-fuego"],
     start: { "warpcoven-hechicero-tempyrion": 0, "warpcoven-hechicero-fuego": 0 },
-    weight: { "warpcoven-tzaangor-campeon": 0.5, "warpcoven-tzaangor-guerrero": 0.5, "warpcoven-tzaangor-portaicono": 0.5 },
+    weight: { "warpcoven-tzaangor-campeon": 0.5, "warpcoven-tzaangor-guerrero": 0.5, "warpcoven-tzaangor-portaicono": 0.5, "warpcoven-tzaangor-cornista": 0.5 },
   },
   "wolf-scouts": {
     leaders: ["wolf-scouts-lider-manada"],
@@ -227,6 +238,11 @@ export function missingRequired(faction: FactionData, squad: Squad): string[] {
   return required.some((id) => squad[id]) ? [] : required;
 }
 
+/** Fichas que piden las que ya van en el comando y no están. */
+export function missingPartners(faction: FactionData, squad: Squad): string[] {
+  return Object.entries(ruleOf(faction).needs ?? {}).flatMap(([id, partner]) => (squad[id] && !squad[partner] ? [partner] : []));
+}
+
 export const squadCount = (squad: Squad): number => Object.values(squad).reduce((sum, count) => sum + count, 0);
 
 /** Selecciones ocupadas: no siempre coincide con el número de miniaturas. */
@@ -254,11 +270,11 @@ function reservedSelections(faction: FactionData, squad: Squad): number {
   );
 }
 
-export type AddBlock = "full" | "max" | "leader" | "shared" | "reserved" | "inPlayOnly";
+export type AddBlock = "full" | "max" | "leader" | "shared" | "reserved" | "needs" | "inPlayOnly";
 
 /** Por qué no cabe uno más; null si cabe. */
 export function whyNotAdd(faction: FactionData, squad: Squad, id: string): AddBlock | null {
-  const { leaders, shared = [], inPlayOnly } = ruleOf(faction);
+  const { leaders, shared = [], inPlayOnly, needs } = ruleOf(faction);
   const next = { ...squad, [id]: (squad[id] ?? 0) + 1 };
   const total = (ids: string[], bySelections = false) =>
     ids.reduce((sum, key) => sum + (next[key] ?? 0) * (bySelections ? selectionWeight(faction, key) : 1), 0);
@@ -266,6 +282,8 @@ export function whyNotAdd(faction: FactionData, squad: Squad, id: string): AddBl
   if (next[id] > operativeMax(faction, id)) return "max";
   if (leaders.includes(id) && total(leaders) > 1) return "leader";
   if (shared.some(({ ids, max, bySelections }) => ids.includes(id) && total(ids, bySelections) > max)) return "shared";
+  const partner = needs?.[id];
+  if (partner && !squad[partner]) return "needs";
   const used = squadSelections(faction, next);
   if (used > squadCapacity(faction)) return "full";
   return used + reservedSelections(faction, next) > squadCapacity(faction) ? "reserved" : null;

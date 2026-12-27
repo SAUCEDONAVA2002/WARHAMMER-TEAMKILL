@@ -11850,6 +11850,212 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Tropa de Línea"
         ]
+      },
+      {
+        "id": "hierotek-plasmacyte-accelerator",
+        "name": "Plasmacito acelerador",
+        "codename": "",
+        "role": "Constructo acelerador",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hierotek-circle/op-08.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-plasmacyte-accelerator-w1",
+            "name": "Chispa",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 4\"",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hierotek-plasmacyte-accelerator-w2",
+            "name": "Garras",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escurridizo",
+            "description": "Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos, por encima de cualquier otra regla. Retirarse le cuesta 1 PA menos. No usa armas ajenas a su ficha ni acciones únicas salvo Acelerar."
+          },
+          {
+            "name": "Acelerar",
+            "description": "1 PA: un Marcamuerte o Inmortal tuyo visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Constructo acelerador"
+        ]
+      },
+      {
+        "id": "hierotek-plasmacyte-reanimator",
+        "name": "Plasmacito reanimador",
+        "codename": "",
+        "role": "Constructo médico",
+        "apl": 2,
+        "mov": 7,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hierotek-circle/op-09.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-plasmacyte-reanimator-w1",
+            "name": "Haz atomizador",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hierotek-plasmacyte-reanimator-w2",
+            "name": "Garras",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Escurridizo",
+            "description": "Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos, por encima de cualquier otra regla. Retirarse le cuesta 1 PA menos. No usa armas ajenas a su ficha ni acciones únicas salvo Reanimar."
+          },
+          {
+            "name": "Reanimar",
+            "description": "1 o 2 PA: elige uno de tus marcadores de Reanimación visible a 6\" o menos; con 1D6 de 3+ ese agente se reanima, y con 1 PA extra se reanima sin tirar. Queda agotado si ya lo estaba en este punto de inflexión. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Constructo médico"
+        ]
+      },
+      {
+        "id": "hierotek-apprentek",
+        "name": "Aprendiz tecnomántico (Apprentek)",
+        "codename": "",
+        "role": "Aprendiz de Criptek",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 11,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/hierotek-circle/op-10.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-apprentek-w1",
+            "name": "Conducto arcano (a distancia)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Magnificar*"
+            ]
+          },
+          {
+            "id": "hierotek-apprentek-w2",
+            "name": "Conducto arcano (cuerpo a cuerpo)",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Asistencia del aprendiz",
+            "description": "Tiene las mismas acciones únicas que el Criptek elegido para la batalla, pero solo puede hacer una acción única de Criptek por punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Aprendiz de Criptek"
+        ]
+      },
+      {
+        "id": "hierotek-deathmark",
+        "name": "Marcamuerte",
+        "codename": "",
+        "role": "Francotirador dimensional",
+        "apl": 2,
+        "mov": 5,
+        "save": 3,
+        "wounds": 10,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/hierotek-circle/op-11.jpg",
+        "weapons": [
+          {
+            "id": "hierotek-deathmark-w1",
+            "name": "Desintegrador sináptico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada (solo Carrera)",
+              "Penetración 1",
+              "Severo"
+            ]
+          },
+          {
+            "id": "hierotek-deathmark-w2",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Marcado para morir",
+            "description": "Al terminar de Disparar, el blanco principal gana una ficha tuya si no tenía y no quedó incapacitado. Cuando un Marcamuerte tuyo dispara a un enemigo con la ficha, sus armas a distancia tienen Buscar."
+          },
+          {
+            "name": "Visión multidimensional",
+            "description": "1 PA: hasta su próxima activación, cuando dispara, los enemigos no pueden quedar oscurecidos. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Círculo Hierotek",
+          "Xenos",
+          "Francotirador dimensional"
+        ]
       }
     ]
   },
@@ -12467,6 +12673,443 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Clado Cazador",
           "Imperium",
           "Explorador de Campo"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-alpha",
+        "name": "Alfa Vanguardia",
+        "codename": "",
+        "role": "Líder Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-15.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-alpha-w1",
+            "name": "Pistola de arco",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w2",
+            "name": "Pistola de radio artesanal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Equilibrado",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w3",
+            "name": "Pistola explosiva de fósforo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Área 1\"",
+              "Severo"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w4",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w5",
+            "name": "Maza de arco",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w6",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "hunter-vanguard-alpha-w7",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w8",
+            "name": "Aguijón táser",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cántico del fulgor",
+            "description": "Un enemigo a 3\" o menos afectado por Saturación radiactiva resta además 1 al Atq de sus armas."
+          },
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          },
+          {
+            "name": "Protocolo de control",
+            "description": "Puedes usar Anulación de mando por 0 PM si el agente elegido es visible para este agente."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Líder Skitarii"
+        ]
+      },
+      {
+        "id": "hunter-ranger-surveyor",
+        "name": "Topógrafo Explorador",
+        "codename": "",
+        "role": "Explorador de Campo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-16.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-surveyor-w1",
+            "name": "Rifle galvánico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-ranger-surveyor-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo de puntería",
+            "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar."
+          },
+          {
+            "name": "Marcar",
+            "description": "Apoyo. Elige un enemigo visible: hasta el final del punto de inflexión, los Clado Cazador a 3\" o menos de este agente ganan Buscar ligera al dispararle y él no puede estar oscurecido. No en alcance de control enemigo."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Explorador de Campo"
+        ]
+      },
+      {
+        "id": "hunter-ranger-warrior",
+        "name": "Guerrero Explorador",
+        "codename": "",
+        "role": "Infantería Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-17.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-warrior-w1",
+            "name": "Rifle galvánico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-ranger-warrior-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo de puntería",
+            "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Infantería Skitarii"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-diktat",
+        "name": "Diktat Vanguardia",
+        "codename": "",
+        "role": "Especialista en Comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-18.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-diktat-w1",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-diktat-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          },
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro agente Clado Cazador visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Especialista en Comunicaciones"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-gunner",
+        "name": "Artillero Vanguardia",
+        "codename": "",
+        "role": "Artillero Pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "baseNote": "60 × 35 mm, ovalada, con arcabuz transuránico",
+        "baseByWeapon": { "weapons": [4, 5], "baseOval": [60, 35] },
+        "portraitUrl": "/operatives/hunter-clade/op-19.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-gunner-w1",
+            "name": "Rifle de arco",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w2",
+            "name": "Caliver de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w3",
+            "name": "Caliver de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Sobrecalentamiento",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w4",
+            "name": "Arcabuz transuránico (en movimiento)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada (solo Carrera)",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w5",
+            "name": "Arcabuz transuránico (estático)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 3",
+              "Pesada",
+              "Penetración 1",
+              "Severo"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w6",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Artillero Pesado"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-warrior",
+        "name": "Guerrero Vanguardia",
+        "codename": "",
+        "role": "Infantería Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-20.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-warrior-w1",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-warrior-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Infantería Skitarii"
         ]
       }
     ]
@@ -13093,6 +13736,131 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Abordadores de la Armada Imperial",
           "Imperium",
           "Guerra Electrónica"
+        ]
+      },
+      {
+        "id": "breachers-surveyor",
+        "name": "Explorador Navis",
+        "codename": "",
+        "role": "Operador del C.A.T.",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-17.jpg",
+        "weapons": [
+          {
+            "id": "breachers-surveyor-w1",
+            "name": "Escopeta Navis (a quemarropa)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "breachers-surveyor-w2",
+            "name": "Escopeta Navis (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 5,
+            "dmgNormal": 1,
+            "dmgCrit": 2,
+            "rules": []
+          },
+          {
+            "id": "breachers-surveyor-w3",
+            "name": "Hacha Navis",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Guiar",
+            "description": "1 PA, Apoyo: otro agente tuyo (no C.A.T. ni Cráneo espectral) visible a 6\" o menos, o visible y a 6\" o menos de tu C.A.T., suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          },
+          {
+            "name": "Control remoto",
+            "description": "1 PA: tu C.A.T. hace una acción gratis, sin moverse más de 3\". No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Operador del C.A.T."
+        ]
+      },
+      {
+        "id": "breachers-cat-unit",
+        "name": "Unidad C.A.T. Navis",
+        "codename": "",
+        "role": "Dron de reconocimiento",
+        "apl": 2,
+        "mov": 8,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-18.jpg",
+        "weapons": [],
+        "rules": [
+          {
+            "name": "Máquina",
+            "description": "No actúa si está en zona de control enemiga o si el Explorador quedó incapacitado. Solo puede hacer Carga, Correr, Retirarse, Reposición y Señalar; no contraataca, asiste, trepa ni salta. Para controlar marcadores su LPA cuenta 1 menos. Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos."
+          },
+          {
+            "name": "Prescindible",
+            "description": "No cuenta para la operación de matar del rival ni para sus condiciones de victoria."
+          },
+          {
+            "name": "Señalar",
+            "description": "1 PA: elige un enemigo visible. Hasta el final del punto de inflexión, mientras lo vea, las armas a distancia de tus agentes contra él tienen Buscar (Ligero) y no queda oscurecido. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Dron de reconocimiento"
+        ]
+      },
+      {
+        "id": "breachers-gheistskull",
+        "name": "Cráneo espectral Navis",
+        "codename": "",
+        "role": "Cráneo detonador",
+        "apl": 2,
+        "mov": 8,
+        "save": 5,
+        "wounds": 5,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/imperial-navy-breachers/op-19.jpg",
+        "weapons": [],
+        "rules": [
+          {
+            "name": "Máquina",
+            "description": "Solo puede hacer Impulso, Carga, Correr, Retirarse y Reposición; no contraataca ni asiste. Para controlar marcadores su LPA cuenta 1 menos. Oculto y en cobertura no puede ser elegido como blanco salvo a 2\" o menos."
+          },
+          {
+            "name": "Prescindible",
+            "description": "No cuenta para la operación de matar del rival ni para sus condiciones de victoria."
+          },
+          {
+            "name": "Impulso",
+            "description": "1 PA: la siguiente Carga de esta activación suma 4\" en lugar de 2\". Una vez por batalla y no en el primer punto de inflexión."
+          }
+        ],
+        "keywords": [
+          "Abordadores de la Armada Imperial",
+          "Imperium",
+          "Cráneo detonador"
         ]
       }
     ]
@@ -15054,6 +15822,201 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Legionarios",
           "Caos",
           "Infanteria veterana del Caos"
+        ]
+      },
+      {
+        "id": "legionaries-heavy-gunner",
+        "name": "Artillero Pesado",
+        "codename": "",
+        "role": "Especialista en armas pesadas",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-16.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-heavy-gunner-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w2",
+            "name": "Bólter pesado (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w3",
+            "name": "Bólter pesado (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1",
+              "Ráfaga 1\""
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w4",
+            "name": "Lanzamisiles (fragmentación)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Área 2\"",
+              "Pesada (solo Reposición)"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w5",
+            "name": "Lanzamisiles (perforante)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 7,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w6",
+            "name": "Cañón segador (concentrado)",
+            "kind": "ranged",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Pesada (solo Reposición)",
+              "Castigador"
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w7",
+            "name": "Cañón segador (barrido)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Incesante",
+              "Pesada (solo Reposición)",
+              "Castigador",
+              "Ráfaga 2\""
+            ]
+          },
+          {
+            "id": "legionaries-heavy-gunner-w8",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Especialista en armas pesadas"
+        ]
+      },
+      {
+        "id": "legionaries-icon-bearer",
+        "name": "Portaicono",
+        "codename": "",
+        "role": "Portaestandarte del Caos",
+        "apl": 3,
+        "mov": 6,
+        "save": 3,
+        "wounds": 14,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/legionaries/op-17.jpg",
+        "weapons": [
+          {
+            "id": "legionaries-icon-bearer-w1",
+            "name": "Pistola bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "legionaries-icon-bearer-w2",
+            "name": "Bólter",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          },
+          {
+            "id": "legionaries-icon-bearer-w3",
+            "name": "Espada sierra",
+            "kind": "melee",
+            "atk": 5,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": []
+          },
+          {
+            "id": "legionaries-icon-bearer-w4",
+            "name": "Puños",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Portaicono",
+            "description": "Al determinar el control de un marcador, su LPA cuenta como 1 más."
+          },
+          {
+            "name": "Favorecido por los Dioses Oscuros",
+            "description": "En la preparación de cada fase de estrategia, si controla un objetivo sin profanar, queda profanado para toda la batalla y ganas 1 PM. No si alguien ya profanó un objetivo que sigue profanado por este mismo marcador."
+          }
+        ],
+        "keywords": [
+          "Legionarios",
+          "Caos",
+          "Portaestandarte del Caos"
         ]
       }
     ]
@@ -22995,6 +23958,41 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Aquelarre Disforme",
           "Caos",
           "Portaicono mutante"
+        ]
+      },
+      {
+        "id": "warpcoven-tzaangor-cornista",
+        "name": "Tzaangor Portacuerno",
+        "codename": "",
+        "role": "Cornista de la manada",
+        "apl": 2,
+        "mov": 6,
+        "save": 5,
+        "wounds": 9,
+        "baseMm": 32,
+        "portraitUrl": "/operatives/warpcoven/op-08.jpg",
+        "weapons": [
+          {
+            "id": "warpcoven-tzaangor-cornista-w1",
+            "name": "Daga",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cuerno de guerra",
+            "description": "0 PA: hasta la preparación de la siguiente fase de estrategia, tus Tzaangor suman 1\" de Movimiento. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Aquelarre Disforme",
+          "Caos",
+          "Cornista de la manada"
         ]
       }
     ]

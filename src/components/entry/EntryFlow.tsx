@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronLeft } from "lucide-react";
-import { defaultSquad, missingRequired, squadCount, type Squad } from "../../data/rosterLimits";
+import { defaultSquad, missingPartners, missingRequired, squadCount, type Squad } from "../../data/rosterLimits";
 import type { WeaponChoices } from "../../lib/armament";
 import type { OperativeSeedInput } from "../../lib/backend";
 import type { FactionData } from "../../types/game";
@@ -91,7 +91,7 @@ export function EntryFlow({
   const faction = factions.find((f) => f.id === profile.factionId) ?? factions[0];
   const squad = useMemo(() => customSquad ?? (faction ? defaultSquad(faction) : {}), [customSquad, faction]);
   const included = squadCount(squad);
-  const missing = faction ? missingRequired(faction, squad) : [];
+  const missing = faction ? [...missingRequired(faction, squad), ...missingPartners(faction, squad)] : [];
   const squadProblem =
     step === "agents" && missing.length > 0
       ? `Lleva al menos uno de estos: ${faction.operatives.filter((op) => missing.includes(op.id)).map((op) => op.name).join(", ")}.`

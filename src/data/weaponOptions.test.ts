@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { buildOperativeSeedsForFaction } from "../components/entry/operativeSeeds";
 import { armamentEntry, armamentFromLogs, armedTemplate, copyKey, currentTemplates, optionLabel, squadCopies } from "../lib/armament";
 import { getFactionById } from "./factions";
-import { defaultSquad, operativeMax } from "./rosterLimits";
+import { defaultSquad, operativeMax, whyNotAdd } from "./rosterLimits";
 import { canChoose, resolveArmament, WEAPON_OPTIONS, weaponNumber, weaponOptionsOf } from "./weaponOptions";
 
 const team = (id: string) => {
@@ -34,9 +34,11 @@ describe("opciones de armas", () => {
 
     test(`${factionId}: hay reparto legal para la escuadra de arranque y para la de tope`, () => {
       const faction = team(factionId);
-      const full = Object.fromEntries(
-        faction.operatives.map((op) => [op.id, Math.min(operativeMax(faction, op.id), 4)]),
-      );
+      const full: Record<string, number> = {};
+      for (const { id } of faction.operatives) {
+        const top = Math.min(operativeMax(faction, id), 4);
+        while ((full[id] ?? 0) < top && whyNotAdd(faction, full, id) !== "shared") full[id] = (full[id] ?? 0) + 1;
+      }
       for (const squad of [defaultSquad(faction), full]) {
         const copies = squadCopies(faction, squad);
         const armed = resolveArmament(factionId, copies);

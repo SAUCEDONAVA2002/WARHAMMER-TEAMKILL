@@ -158,14 +158,22 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
       act("Reforzar metal"),
     ],
     "hierotek-immortal-despotek": [INTERSTITIAL_COMMAND],
+    "hierotek-plasmacyte-accelerator": [act("Acelerar")],
+    "hierotek-plasmacyte-reanimator": [act("Reanimar")],
+    "hierotek-deathmark": [act("Visión multidimensional")],
   },
   "hunter-clade": {
     "hunter-ranger-diktat": [act("Señal")],
     "hunter-vanguard-surveyor": [act("Marcar")],
+    "hunter-ranger-surveyor": [act("Marcar")],
+    "hunter-vanguard-diktat": [act("Señal")],
   },
   "imperial-navy-breachers": {
     "breachers-hatchcutter": [act("Soldar"), act("Punto de abordaje")],
     "breachers-void-jammer": [act("Pulso de interferencia")],
+    "breachers-surveyor": [act("Guiar"), act("Control remoto")],
+    "breachers-cat-unit": [act("Señalar")],
+    "breachers-gheistskull": [act("Impulso", 1, { perBattle: 1, fromRound: 2 })],
   },
   "inquisitorial-agents": {
     "inquisitorial-hexorcist": [act("Castigar")],
@@ -250,6 +258,7 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
       act("Tempyrion: Flujo temporal"),
     ],
     "warpcoven-hechicero-fuego": [act("Fuego Disforme: Inflamar")],
+    "warpcoven-tzaangor-cornista": [act("Cuerno de guerra", 0)],
   },
   "wolf-scouts": {
     "wolf-scouts-portacolmillos": [act("Bálsamos curativos", 1, ONCE_PER_ROUND)],

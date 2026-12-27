@@ -70,6 +70,10 @@ function Stepper({
   );
 }
 
+/** Lo que el total lleva de más sobre el desglose: los PV de captura. */
+const objectiveVp = ({ victoryPoints, vpBreakdown }: PlayerRecord): number =>
+  victoryPoints - VP_CATEGORIES.reduce((sum, { key }) => sum + vpBreakdown[key], 0);
+
 function KillOpRow({ tally }: { tally: KillTally }) {
   const points = tally.grade + tally.bonus;
   const progress =
@@ -154,6 +158,9 @@ function PlayerRow({
             </span>
           ))}
         </span>
+      ) : null}
+      {board.room.vpMode === "detailed" && objectiveVp(player) > 0 ? (
+        <span className="mt-1 block text-sm text-[var(--dim)] tabular-nums">Más {objectiveVp(player)} PV por objetivos</span>
       ) : null}
     </>
   );

@@ -739,7 +739,7 @@ export const WEAPON_EFFECTS = [
     { id: "gp-glitchling", name: "Glitchling", onlyFor: ["gellerpox-glitchling"], when: SHOT_AT, onlyIf: piercing, text: "se ignora Penetración.", apply: ignorePiercing },
   ]),
   ...team("phobos-strike-team", [
-    { id: "ph-incursor", name: "Incursor", onlyFor: ["incursor-sergeant", "incursor-marksman", "incursor-minelayer"], when: SHOOTS, text: "los enemigos no pueden estar oscurecidos.", apply: clearSight },
+    { id: "ph-incursor", name: "Incursor", onlyFor: ["incursor-sergeant", "incursor-marksman", "incursor-minelayer", "incursor-warrior"], when: SHOOTS, text: "los enemigos no pueden estar oscurecidos.", apply: clearSight },
   ]),
 ];
 

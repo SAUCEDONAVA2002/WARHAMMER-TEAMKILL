@@ -366,6 +366,8 @@
   .en-vs.en-vs.en-vs .en-vs-half { display: flex; flex-direction: column; inset: 12px auto 10px var(--top); width: var(--size); }
   .en-vs.en-vs.en-vs .en-vs-art { position: relative; inset: auto; height: auto; margin: 0 0 8px; }
   .en-vs.en-vs.en-vs .en-vs-name { position: relative; inset: auto; height: auto; align-self: flex-start; margin-left: var(--foot-left); width: min(calc(var(--foot-size) - 10px), 420px); }
+  /* La diagonal entra en la placa por la izquierda: el texto empieza después de ella. */
+  .en-vs[data-side="a"]:not(:first-child) .en-plate { padding-left: calc(14px + 3.6vw); }
 }
 
 .en-init-info { display: flex; flex-direction: column; justify-content: flex-end; container-type: size; }

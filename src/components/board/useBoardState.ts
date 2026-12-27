@@ -83,10 +83,6 @@ export const VP_CATEGORIES = [
   automatic?: boolean;
 }>;
 
-function sumVp({ critOp, tacOp, killOp, primaryOp }: VpBreakdown): number {
-  return critOp + tacOp + killOp + primaryOp;
-}
-
 function errorText(err: unknown): string {
   return actionErrorText(err, "No se guardó el cambio. Revisa la conexión y repítelo.");
 }
@@ -331,7 +327,8 @@ export function useBoardState({
     const category = VP_CATEGORIES.find((c) => c.key === key);
     if (!category) return;
     const value = current.vpBreakdown[key];
-    const rest = sumVp(current.vpBreakdown) - value;
+    // El total incluye PV fuera del desglose, como los de captura: solo cambia lo de esta operación.
+    const rest = current.victoryPoints - value;
     const next = clamp(value + delta, 0, Math.min(category.max, Math.max(0, MAX_VP_TOTAL - rest)));
     if (next !== value) {
       writeScore({

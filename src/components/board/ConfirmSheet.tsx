@@ -24,7 +24,7 @@ function copyFor(kind: ConfirmKind, round: number, code: string, pending: string
   if (kind === "finish") {
     return {
       title: "¿Finalizar la partida?",
-      body: `${round < LAST_ROUND ? `Vais por la ronda ${round} de ${LAST_ROUND}. ` : ""}Se muestra el resultado y queda guardado en el historial.`,
+      body: `${round < LAST_ROUND ? `Van en la ronda ${round} de ${LAST_ROUND}. ` : ""}Se muestra el resultado y queda guardado en el historial.`,
       action: pending ? "Finalizar igualmente" : "Finalizar",
     };
   }

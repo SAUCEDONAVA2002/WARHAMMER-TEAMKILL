@@ -128,15 +128,15 @@ function FreeForAllCell({
         backgroundColor: isTurn ? `${player.colorHex}4d` : undefined,
       }}
     >
-      <FitText
-        text={player.displayName}
-        max={14}
-        className={`font-sheet font-bold uppercase ${isMe ? "text-[var(--accent-text)]" : ""}`}
-      />
-      <span className="block">
-        <ScoreDigits value={scoreOf(player)} className="text-[26px]" />
-        <HealthBar health={health} />
+      <span className="flex min-w-0 flex-col gap-0.5 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:items-center">
+        <FitText
+          text={player.displayName}
+          max={14}
+          className={`font-sheet font-bold uppercase ${isMe ? "text-[var(--accent-text)]" : ""}`}
+        />
+        <ScoreDigits value={scoreOf(player)} className="text-[26px] [@media(max-height:600px)]:text-[22px]" />
       </span>
+      <HealthBar health={health} />
     </span>
   );
 }
@@ -246,6 +246,7 @@ export function Scorebug({
       <FitText
         text={turnTitle}
         max={19}
+        lines={1}
         className="font-sheet font-bold uppercase"
       />
       <span className="mt-0.5 flex items-center gap-1 whitespace-nowrap text-xs font-semibold leading-none text-[var(--text)] tabular-nums">

@@ -345,7 +345,7 @@ export const DEFENCE_EFFECTS = [
     {
       id: "wc-herd-banner",
       name: "Estandarte del Rebaño",
-      onlyFor: ["warpcoven-tzaangor-campeon", "warpcoven-tzaangor-guerrero", "warpcoven-tzaangor-portaicono"],
+      onlyFor: ["warpcoven-tzaangor-campeon", "warpcoven-tzaangor-guerrero", "warpcoven-tzaangor-portaicono", "warpcoven-tzaangor-cornista"],
       needs: "warpcoven-tzaangor-portaicono",
       when: HURT,
       fact: NEAR_BANNER,

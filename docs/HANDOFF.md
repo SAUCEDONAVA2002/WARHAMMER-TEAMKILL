@@ -2,16 +2,18 @@
 
 ## Estado (27 dic)
 
-En main: fichas en todos los equipos; mapas de 2, 3 y 4 jugadores (3: hexágono al 25 % sin líneas abiertas y mesa rectangular, también en Otro terreno); etapas 11, 12, 13 y 14 (`docs/cotejo-datos.md`, `docs/cotejo-reglas-basicas.md`, `docs/cotejo-facciones.md`, `docs/peanas-cotejo.csv` sin ausentes).
+En main: fichas, mapas, etapas 11, 12, 13, 14 y 10 (`docs/e2e-resultados.md`, con fallos abiertos, 11 notas de diseño y guion de 15 pasos para teléfonos).
 
-Siguiente: etapa 10 (e2e), que sirve como guion de la prueba en teléfonos (9). Las pantallas nuevas no se han visto en navegador salvo las fichas del lote 1 a 3.
+Siguiente: etapa 9, prueba en teléfonos con ese guion.
 
 Pendiente de Emil:
 
-- Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` (el flujo de GitHub falla, probablemente por secretos sin configurar).
+- Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` y comprobar que las anteriores estén aplicadas.
 - Ronda 1: la regla pide dos sorteos de iniciativa y la app hace uno. ¿Cambiarlo?
+- Un tercero puede entrar a jugar en una sala 1v1 ya empezada. ¿Se permite entrar con la partida empezada? (pide migración)
+- El historial solo se guarda al tocar Revancha (pide migración). Mientras tanto, tocar Revancha antes de salir.
 
-Otros pendientes: no hay selector de ardides de 0 PM; varios efectos y habilidades quedan como texto (`docs/cotejo-facciones.md`); las URL de la rama `docs/reglas-oficiales` están desactualizadas en 22 equipos.
+Otros pendientes: no hay selector de ardides de 0 PM; varios efectos quedan como texto (`docs/cotejo-facciones.md`).
 
 Términos: en Kill Team son "ardides", no "estratagemas". Sin probar contra el Supabase real ni en teléfonos.
 

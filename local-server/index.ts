@@ -55,6 +55,7 @@ import { armamentFromLogs, currentTemplates } from "../src/lib/armament";
 import { combatTokenEntries } from "../src/lib/combatTokens";
 import { withTokens } from "../src/lib/tokens";
 import { deploymentFromLogs } from "../src/lib/deployment";
+import { closeCaptureRound, deriveGameMode, deriveObjectives, LAST_ROUND } from "../src/lib/gameModes";
 import { actionUses } from "../src/lib/operativeActions";
 import { grenadeShotEntry, grenadeUses, NO_GRENADE_MESSAGE, spendsGrenade, usableGrenade } from "../src/lib/grenades";
 import { hideLoadouts, loadoutsFromLogs } from "../src/lib/loadout";
@@ -605,6 +606,31 @@ async function getRulesVersionRecord(db: PGlite): Promise<RulesVersionRecord> {
   };
 }
 
+async function gameModeLogs(db: PGlite, roomId: string): Promise<ActionLogEntry[]> {
+  const res = await db.query<ActionLogDbRow>(
+    `SELECT * FROM public.action_logs
+     WHERE room_id = $1 AND kind = 'system'
+       AND (payload->'skipVs' IS NOT NULL OR payload->'gameMode' IS NOT NULL
+         OR payload->'objectiveCapture' IS NOT NULL OR payload->'captureScoredRound' IS NOT NULL)
+     ORDER BY created_at DESC LIMIT 120`,
+    [roomId],
+  );
+  return res.rows.map(mapLog);
+}
+
+async function scoreCaptureRound(db: PGlite, { room, players }: RoomSnapshot, actorPlayerId: string): Promise<void> {
+  const closed = closeCaptureRound(await gameModeLogs(db, room.id), room, players);
+  if (!closed) return;
+  for (const [playerId, vp] of Object.entries(closed.awards)) {
+    await db.query(`UPDATE public.players SET victory_points = LEAST(99, victory_points + $1) WHERE id = $2`, [vp, playerId]);
+  }
+  await db.query(
+    `INSERT INTO public.action_logs (room_id, player_id, round, kind, summary, payload)
+     VALUES ($1, $2, $3, 'system', $4, $5::jsonb)`,
+    [room.id, actorPlayerId, room.round, closed.summary, JSON.stringify(closed.payload)],
+  );
+}
+
 async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapshot> {
   const code = normalizeCode(rawCode);
   const roomRes = await db.query<RoomDbRow>(
@@ -616,7 +642,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     throw new HttpError(404, "ROOM_NOT_FOUND", `Sala ${code} no encontrada.`);
   }
 
-  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes, armamentRes, tokensRes] =
+  const [playersRes, opsRes, logsRes, combatRes, undoRes, rulesVersion, mapRes, diceRes, skillsRes, usesRes, deploymentRes, grenadesRes, armamentRes, tokensRes, modeLogs] =
     await Promise.all([
       db.query<PlayerDbRow>(
         `SELECT * FROM public.players WHERE room_id = $1 ORDER BY is_spectator ASC, team_slot ASC, connected_at ASC`,
@@ -697,6 +723,7 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
          ORDER BY created_at DESC LIMIT 500`,
         [roomRow.id],
       ),
+      gameModeLogs(db, roomRow.id),
     ]);
   const map = mapRes.rows[0]?.map;
   const players = playersRes.rows.map(mapPlayer);
@@ -719,6 +746,8 @@ async function loadRoomSnapshot(db: PGlite, rawCode: string): Promise<RoomSnapsh
     rulesVersion,
     map: isMapRecord(map) ? map : null,
     physicalDice: diceRes.rows[0]?.physical === true,
+    gameMode: deriveGameMode(modeLogs),
+    objectives: deriveObjectives(modeLogs),
     skillsAtArms: skillsInRound(skillsRes.rows.map(mapLog), roomRow.round),
     effectUses: effectUses(skillsRes.rows.map(mapLog)),
     actionUses: actionUses(usesRes.rows.map(mapLog)),
@@ -1175,6 +1204,10 @@ async function handleApiRequest(
       body.activeOperativeId !== undefined
         ? body.activeOperativeId
         : room.activeOperativeId;
+
+    if (body.status === "finished" && room.status === "playing" && room.round >= LAST_ROUND && body.actorPlayerId) {
+      await scoreCaptureRound(db, snapshotBefore, body.actorPlayerId);
+    }
 
     await db.query(
       `UPDATE public.rooms
@@ -2124,6 +2157,7 @@ async function handleApiRequest(
     const body = await readJsonBody<{ actorPlayerId?: string }>(req);
     const actor = await assertActivePlayer(db, room.id, body.actorPlayerId);
 
+    await scoreCaptureRound(db, snapshotBefore, actor.id);
     await execRpcAsUser(
       db,
       actor.user_id,

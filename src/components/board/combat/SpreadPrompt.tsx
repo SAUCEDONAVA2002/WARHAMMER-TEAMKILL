@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dices, Eye, ShieldHalf } from "lucide-react";
-import { getRemainingWounds } from "../../../lib/kt24Rules";
+import { getRemainingWounds, parseWeaponRules } from "../../../lib/kt24Rules";
 import { isHiddenInCover, needsCoverTerrain, type CoverTerrain, type VantageDrop } from "../../../lib/vantage";
 import type { OperativeState } from "../../../types/game";
 import { HudButton } from "../../hud";
@@ -128,7 +128,7 @@ export function SpreadPrompt({ board, flow, outcome, spread, attacker }: SpreadP
               onClick={() => setInCover((on) => !on)}
               icon={<ShieldHalf aria-hidden="true" className="hidden h-7 w-7 shrink-0 sm:block" />}
               title="Cobertura"
-              effect="Guarda 1 éxito"
+              effect={parseWeaponRules(weaponRules).saturate ? "Saturación la anula" : "Guarda 1 éxito"}
             />
             <Toggle
               pressed={obscured}

@@ -17,15 +17,15 @@
 
 /* Controles */
 .map-options { display: flex; flex-wrap: wrap; gap: 8px 12px; }
-.map-options > :first-child { flex: 3 1 126px; }
-.map-options > :last-child { flex: 4 1 150px; }
+.map-options > * { flex: 4 1 150px; }
+.map-options > :first-child { flex: 3 1 132px; }
 .map-segments > div { display: flex; }
 .map-segments-legend { display: block; margin-bottom: 4px; font-size: 14px; color: var(--dim); }
 .map-segments button {
   flex: 1 1 0;
-  min-width: 44px;
+  min-width: min-content;
   min-height: 44px;
-  padding: 0 3px;
+  padding: 0 4px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -236,7 +236,8 @@
 
 @container planner (max-width: 330px) {
   .map-options { column-gap: 8px; }
-  .map-options > :last-child { flex-basis: 140px; }
+  .map-options > * { flex-basis: 140px; }
+  .map-options > :first-child { flex-basis: 132px; }
   .plan-toolbar-main { flex-basis: 100%; }
   .map-segments button { font-size: 16px; }
   .map-actions .hud-press { padding-inline: 8px; font-size: 17px; }

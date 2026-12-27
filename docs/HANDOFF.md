@@ -8,12 +8,15 @@ Siguiente: etapa 9, prueba en teléfonos con ese guion.
 
 Pendiente de Emil:
 
-- Aplicar en Supabase `supabase/migrations/20261226000001_iniciativa_elegida.sql` y las de `20261227`, y comprobar que las anteriores estén aplicadas.
 - En la sala de espera, quien sale conserva su plaza: en 1 contra 1 nadie puede ocupar su lugar y hay que crear otra sala. Liberarla pide borrar su registro. ¿Se hace?
 
 Otros pendientes: no hay selector de ardides de 0 PM; varios efectos quedan como texto (`docs/cotejo-facciones.md`).
 
 Términos: en Kill Team son "ardides", no "estratagemas". Sin probar contra el Supabase real ni en teléfonos.
+
+## Migraciones (27 dic)
+
+Aplicadas en producción y comprobadas: `20261226000001` y las tres `20261227000001` a `20261227000003`. No queda ninguna por aplicar. Falta la prueba en teléfonos contra Supabase real.
 
 ## Cómo trabajar
 

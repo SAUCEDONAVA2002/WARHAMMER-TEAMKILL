@@ -92,6 +92,10 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
     chirurgant: [act("Botiquín")],
     malocator: [act("Veriscant")],
     marksman: [act("Óptica")],
+    leashmaster: [act("Mandato R-VR", 0)],
+    "cyber-mastiff": [act("Apresar", 0)],
+    revelatum: [act("Señalar")],
+    "vox-signifier": [act("Señal")],
   },
   "exodite-dragon-masters": {
     stonesinger: [

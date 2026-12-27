@@ -6788,6 +6788,243 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Árbitro de asalto estándar con escopeta de combate"
         ]
+      },
+      {
+        "id": "leashmaster",
+        "name": "Maestro de traílla",
+        "codename": "",
+        "role": "Adiestrador de cibermastines",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-17.jpg",
+        "weapons": [
+          {
+            "id": "leashmaster-w1",
+            "name": "Escopeta de combate (a quemarropa)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "leashmaster-w2",
+            "name": "Escopeta de combate (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": []
+          },
+          {
+            "id": "leashmaster-w3",
+            "name": "Pistola de perdigones",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\""
+            ]
+          },
+          {
+            "id": "leashmaster-w4",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Adiestrador",
+            "description": "Al activarse puede activar a la vez un R-VR listo; sus acciones se intercalan en cualquier orden."
+          },
+          {
+            "name": "Patrón de ataque",
+            "description": "Gambito estratégico en el primer punto de inflexión: un R-VR gana para toda la batalla dos de estos: Agresivo (cuerpo a cuerpo con Implacable), Veloz (+2\" de Movimiento) o Defensivo (mejora 1 su Salvación)."
+          },
+          {
+            "name": "Mandato R-VR",
+            "description": "0 PA: cambia uno de los patrones de ataque de un R-VR amigo."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Adiestrador de cibermastines"
+        ]
+      },
+      {
+        "id": "cyber-mastiff",
+        "name": "Cibermastín R-VR",
+        "codename": "",
+        "role": "Bestia cibernética",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/exaction-squad/op-18.jpg",
+        "weapons": [
+          {
+            "id": "cyber-mastiff-w1",
+            "name": "Mordisco mecánico",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 5,
+            "rules": [
+              "Letal 5+"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Bestia",
+            "description": "Solo puede hacer Apresar, Carga, Correr, Retirarse, Combatir, En guardia, Reposición, Recoger y Colocar marcador; no usa armas ajenas a su ficha."
+          },
+          {
+            "name": "Apresar",
+            "description": "0 PA: elige un enemigo en su zona de control. Mientras siga ahí (o hasta repetir la acción), empeora 1 el Impacto de sus armas (no se acumula con estar herido) y no puede Retirarse."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Bestia cibernética"
+        ]
+      },
+      {
+        "id": "revelatum",
+        "name": "Revelatum",
+        "codename": "",
+        "role": "Explorador y señalador",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-19.jpg",
+        "weapons": [
+          {
+            "id": "revelatum-w1",
+            "name": "Pistola de perdigones con mira (corto alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": [
+              "Alcance 8\"",
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "revelatum-w2",
+            "name": "Pistola de perdigones con mira (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "revelatum-w3",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Primero en el campo",
+            "description": "Gambito estratégico en el primer punto de inflexión: si está completamente en tu zona de despliegue, puede Reposicionar gratis."
+          },
+          {
+            "name": "Señalar",
+            "description": "1 PA: elige un enemigo visible a 8\" o menos. Hasta el final del punto de inflexión, cuando un agente tuyo le dispare, sus armas a distancia pueden tener Buscar (Ligero) y el enemigo no queda oscurecido. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Explorador y señalador"
+        ]
+      },
+      {
+        "id": "vox-signifier",
+        "name": "Vox-Signifer",
+        "codename": "",
+        "role": "Operador de comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 28,
+        "portraitUrl": "/operatives/exaction-squad/op-20.jpg",
+        "weapons": [
+          {
+            "id": "vox-signifier-w1",
+            "name": "Escopeta de combate (a quemarropa)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 6\""
+            ]
+          },
+          {
+            "id": "vox-signifier-w2",
+            "name": "Escopeta de combate (largo alcance)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 5,
+            "dmgNormal": 2,
+            "dmgCrit": 2,
+            "rules": []
+          },
+          {
+            "id": "vox-signifier-w3",
+            "name": "Porra de represión",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro agente tuyo visible suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Escuadra de Exacción",
+          "Imperium",
+          "Operador de comunicaciones"
+        ]
       }
     ]
   },

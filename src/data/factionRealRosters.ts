@@ -10089,6 +10089,48 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Xenos",
           "Cazador con halcón alafilo"
         ]
+      },
+      {
+        "id": "hota-flayer",
+        "name": "Desollador kabalita",
+        "codename": "",
+        "role": "Torturador en combate",
+        "apl": 2,
+        "mov": 7,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hand-of-the-archon/op-15.jpg",
+        "weapons": [
+          {
+            "id": "hota-flayer-w1",
+            "name": "Esculpidores de dolor",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Incesante",
+              "Desollar*"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Insensible al dolor",
+            "description": "El daño Normal y Crítico de 3 o más le inflige 1 menos."
+          },
+          {
+            "name": "Desollar",
+            "description": "Al usar esculpidores de dolor, la primera vez que golpea con un crítico en la secuencia, un agente tuyo a 6\" o menos de él gana una ficha de Dolor."
+          }
+        ],
+        "keywords": [
+          "Mano del Arconte",
+          "Xenos",
+          "Torturador en combate"
+        ]
       }
     ]
   },

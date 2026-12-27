@@ -278,6 +278,7 @@ export const PORTRAIT_FRAMES: Readonly<Record<string, PortraitFrame>> = {
   "/operatives/hand-of-the-archon/op-12.jpg": [222, 235, 0.048, 0.195, 0.619, 0.99],
   "/operatives/hand-of-the-archon/op-13.jpg": [190, 211, 0.033, 0.04, 0.956, 0.985],
   "/operatives/hand-of-the-archon/op-14.jpg": [233, 247, 0.085, 0.125, 0.926, 0.985],
+  "/operatives/hand-of-the-archon/op-15.jpg": [397, 374, 0.05, 0.03, 0.95, 0.97],
   "/operatives/hearthkyn-salvagers/op-01.jpg": [147, 224, 0, 0.054, 0.918, 0.955],
   "/operatives/hearthkyn-salvagers/op-02.jpg": [150, 184, 0.067, 0.054, 0.933, 0.957],
   "/operatives/hearthkyn-salvagers/op-03.jpg": [147, 198, 0, 0.051, 0.932, 0.96],

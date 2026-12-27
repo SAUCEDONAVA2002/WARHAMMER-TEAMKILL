@@ -263,6 +263,14 @@ export const WEAPON_RULE_GLOSSARY: Record<string, WeaponRuleGlossaryItem> = {
     officialRule:
       "Al combatir con esta arma contra un agente agotado, la primera vez que golpees con un éxito crítico en la secuencia puedes resolver de inmediato otro de tus éxitos como golpe, antes que tu rival.",
   },
+  "Desollar*": {
+    key: "Desollar*",
+    name: "Desollar*",
+    patternHint: "Desollar*",
+    shortSummary: "Un crítico da una ficha de Dolor a un aliado.",
+    officialRule:
+      "Al usar esta arma, la primera vez que golpees con un éxito crítico en la secuencia, puedes elegir un agente Mano del Arconte amigo a 6\" o menos de este agente para que gane una ficha de Dolor.",
+  },
   "Explosivo*": {
     key: "Explosivo*",
     name: "Explosivo*",
@@ -695,6 +703,7 @@ const RULE_PREFIX_ORDER = [
   "Impetuosa",
   "Abrasadora",
   "Explosivo*",
+  "Desollar*",
   "Cazador táctil*",
   "Limitada",
   "Psíquica",

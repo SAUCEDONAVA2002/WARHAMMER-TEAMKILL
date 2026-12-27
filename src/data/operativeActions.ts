@@ -165,6 +165,8 @@ export const OPERATIVE_ACTIONS: Record<string, Record<string, readonly SheetActi
   "hunter-clade": {
     "hunter-ranger-diktat": [act("Señal")],
     "hunter-vanguard-surveyor": [act("Marcar")],
+    "hunter-ranger-surveyor": [act("Marcar")],
+    "hunter-vanguard-diktat": [act("Señal")],
   },
   "imperial-navy-breachers": {
     "breachers-hatchcutter": [act("Soldar"), act("Punto de abordaje")],

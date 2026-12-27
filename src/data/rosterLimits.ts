@@ -114,11 +114,14 @@ const RULES: Record<string, RosterRule> = {
     fixed: { "hierotek-plasmacyte-accelerator": 1, "hierotek-plasmacyte-reanimator": 1 },
   },
   "hunter-clade": {
-    leaders: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-ranger-alpha"],
-    repeatable: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior"],
-    max: { "hunter-ranger-gunner": 3 },
+    leaders: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-ranger-alpha", "hunter-vanguard-alpha"],
+    repeatable: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior", "hunter-ranger-warrior", "hunter-vanguard-warrior"],
+    max: { "hunter-ranger-gunner": 3, "hunter-vanguard-gunner": 3 },
     shared: [
-      { ids: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior", "hunter-ranger-gunner"], max: 7 },
+      { ids: ["hunter-infiltrator-warrior", "hunter-ruststalker-warrior", "hunter-ranger-gunner", "hunter-vanguard-gunner"], max: 7 },
+      { ids: ["hunter-ranger-gunner", "hunter-vanguard-gunner"], max: 3 },
+      { ids: ["hunter-ranger-diktat", "hunter-vanguard-diktat"], max: 1 },
+      { ids: ["hunter-ranger-surveyor", "hunter-vanguard-surveyor"], max: 1 },
       {
         ids: ["hunter-ruststalker-princeps", "hunter-infiltrator-princeps", "hunter-infiltrator-warrior", "hunter-ruststalker-warrior"],
         max: 5,

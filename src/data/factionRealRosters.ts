@@ -12674,6 +12674,443 @@ const RAW_ROSTERS: Record<string, RealFactionRosterBundle> = {
           "Imperium",
           "Explorador de Campo"
         ]
+      },
+      {
+        "id": "hunter-vanguard-alpha",
+        "name": "Alfa Vanguardia",
+        "codename": "",
+        "role": "Líder Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 8,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-15.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-alpha-w1",
+            "name": "Pistola de arco",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Alcance 8\"",
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w2",
+            "name": "Pistola de radio artesanal",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Equilibrado",
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w3",
+            "name": "Pistola explosiva de fósforo",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Alcance 8\"",
+              "Área 1\"",
+              "Severo"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w4",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w5",
+            "name": "Maza de arco",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Choque"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w6",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          },
+          {
+            "id": "hunter-vanguard-alpha-w7",
+            "name": "Arma de energía",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Letal 5+"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-alpha-w8",
+            "name": "Aguijón táser",
+            "kind": "melee",
+            "atk": 4,
+            "hit": 4,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Letal 5+",
+              "Choque"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "name": "Cántico del fulgor",
+            "description": "Un enemigo a 3\" o menos afectado por Saturación radiactiva resta además 1 al Atq de sus armas."
+          },
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          },
+          {
+            "name": "Protocolo de control",
+            "description": "Puedes usar Anulación de mando por 0 PM si el agente elegido es visible para este agente."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Líder Skitarii"
+        ]
+      },
+      {
+        "id": "hunter-ranger-surveyor",
+        "name": "Topógrafo Explorador",
+        "codename": "",
+        "role": "Explorador de Campo",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-16.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-surveyor-w1",
+            "name": "Rifle galvánico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-ranger-surveyor-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo de puntería",
+            "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar."
+          },
+          {
+            "name": "Marcar",
+            "description": "Apoyo. Elige un enemigo visible: hasta el final del punto de inflexión, los Clado Cazador a 3\" o menos de este agente ganan Buscar ligera al dispararle y él no puede estar oscurecido. No en alcance de control enemigo."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Explorador de Campo"
+        ]
+      },
+      {
+        "id": "hunter-ranger-warrior",
+        "name": "Guerrero Explorador",
+        "codename": "",
+        "role": "Infantería Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-17.jpg",
+        "weapons": [
+          {
+            "id": "hunter-ranger-warrior-w1",
+            "name": "Rifle galvánico",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 3,
+            "dmgCrit": 4,
+            "rules": [
+              "Pesada (solo Reposición)",
+              "Críticos de penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-ranger-warrior-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Protocolo de puntería",
+            "description": "Si no se ha movido en la activación, o es una contraacción, las armas a distancia de su ficha tienen Letal 5+. Puede moverse después de disparar."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Infantería Skitarii"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-diktat",
+        "name": "Diktat Vanguardia",
+        "codename": "",
+        "role": "Especialista en Comunicaciones",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-18.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-diktat-w1",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-diktat-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          },
+          {
+            "name": "Señal",
+            "description": "1 PA, Apoyo: otro agente Clado Cazador visible a 6\" o menos suma 1 a su LPA hasta el final de su próxima activación. No en zona de control enemiga."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Especialista en Comunicaciones"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-gunner",
+        "name": "Artillero Vanguardia",
+        "codename": "",
+        "role": "Artillero Pesado",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "baseNote": "60 × 35 mm, ovalada, con arcabuz transuránico",
+        "baseByWeapon": { "weapons": [4, 5], "baseOval": [60, 35] },
+        "portraitUrl": "/operatives/hunter-clade/op-19.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-gunner-w1",
+            "name": "Rifle de arco",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 5,
+            "rules": [
+              "Penetración 1",
+              "Aturdidor"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w2",
+            "name": "Caliver de plasma (normal)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 6,
+            "rules": [
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w3",
+            "name": "Caliver de plasma (sobrecarga)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 5,
+            "dmgCrit": 6,
+            "rules": [
+              "Sobrecalentamiento",
+              "Letal 5+",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w4",
+            "name": "Arcabuz transuránico (en movimiento)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 2",
+              "Pesada (solo Carrera)",
+              "Penetración 1"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w5",
+            "name": "Arcabuz transuránico (estático)",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 2,
+            "dmgNormal": 4,
+            "dmgCrit": 3,
+            "rules": [
+              "Devastadora 3",
+              "Pesada",
+              "Penetración 1",
+              "Severo"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-gunner-w6",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Artillero Pesado"
+        ]
+      },
+      {
+        "id": "hunter-vanguard-warrior",
+        "name": "Guerrero Vanguardia",
+        "codename": "",
+        "role": "Infantería Skitarii",
+        "apl": 2,
+        "mov": 6,
+        "save": 4,
+        "wounds": 7,
+        "baseMm": 25,
+        "portraitUrl": "/operatives/hunter-clade/op-20.jpg",
+        "weapons": [
+          {
+            "id": "hunter-vanguard-warrior-w1",
+            "name": "Carabina de radio",
+            "kind": "ranged",
+            "atk": 4,
+            "hit": 3,
+            "dmgNormal": 2,
+            "dmgCrit": 4,
+            "rules": [
+              "Desgarradora"
+            ]
+          },
+          {
+            "id": "hunter-vanguard-warrior-w2",
+            "name": "Culata",
+            "kind": "melee",
+            "atk": 3,
+            "hit": 4,
+            "dmgNormal": 2,
+            "dmgCrit": 3,
+            "rules": []
+          }
+        ],
+        "rules": [
+          {
+            "name": "Saturación radiactiva",
+            "description": "Los enemigos a 2\" o menos de tus Vanguard empeoran en 1 el Impacto de sus armas. No se acumula con estar herido."
+          }
+        ],
+        "keywords": [
+          "Clado Cazador",
+          "Imperium",
+          "Infantería Skitarii"
+        ]
       }
     ]
   },

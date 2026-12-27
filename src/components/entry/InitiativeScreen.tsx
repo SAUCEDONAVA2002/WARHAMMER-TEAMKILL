@@ -59,8 +59,8 @@ export function InitiativeScreen({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const show = useRef<InitiativeShow | null>(null);
   const { room } = snapshot;
-  /** En la ronda 1 quien gana elige zona y se queda con la iniciativa. */
-  const picksZone = room.round === 1;
+  /** El primer sorteo de la ronda 1 decide la zona; el segundo, quién empieza. */
+  const picksZone = room.round === 1 && state.zoneWinnerId === null;
 
   const contenders = getActivePlayers(snapshot.players);
   const me = contenders.find((p) => p.id === currentPlayerId);
@@ -160,14 +160,14 @@ export function InitiativeScreen({
       tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-label={`Iniciativa de la ronda ${room.round}`}
+      aria-label={picksZone ? "Sorteo de zona de despliegue" : `Iniciativa de la ronda ${room.round}`}
       className={`fixed inset-0 z-40 flex h-[100dvh] flex-col overflow-hidden bg-[var(--bg)] outline-none ${leaving ? "en-leave" : ""}`}
     >
       <GateHeader
-        title={picksZone ? "Despliegue e iniciativa" : "Iniciativa"}
+        title={picksZone ? "Sorteo de zona" : "Iniciativa"}
         hint={
           picksZone
-            ? "El dado más alto elige zona y empieza la ronda 1."
+            ? "El dado más alto elige zona y despliega primero."
             : `Ronda ${room.round} de ${Math.max(TOTAL_ROUNDS, room.round)}. El dado más alto elige quién empieza.`
         }
         offline={offline}

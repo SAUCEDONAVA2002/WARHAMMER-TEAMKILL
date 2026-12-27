@@ -102,8 +102,9 @@ export const zoneEntry = (
 ) => ({
   playerId: actorId,
   kind: "initiative" as const,
-  summary: `${winner.displayName} elige la zona ${(zones[winner.id] ?? 0) + 1} y empieza la ronda 1.`,
-  payload: { starterId: winner.id, how, dropZones: zones },
+  summary: `${winner.displayName} elige la zona ${(zones[winner.id] ?? 0) + 1} y despliega primero.`,
+  // La regla pide otra tirada en la primera fase de Estrategia. Sin la marca, es una partida de un solo sorteo.
+  payload: { starterId: winner.id, how, dropZones: zones, rollAgain: true },
 });
 
 export const groupEntry = (

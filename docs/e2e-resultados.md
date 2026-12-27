@@ -169,7 +169,7 @@ Dos teléfonos, unos 45 minutos. Antes hay que publicar esta rama y aplicar `202
 2. **Comandos.** Uno lleva Exoditas y el otro Aquelarre Disforme con tres hechiceros.
 3. **Mapa.** Emil genera uno de Volkus. Comprueben que los dos ven el mismo código.
 4. **Equipo.** Elijan mejoras, Dones y granadas. Nadie debe ver lo del otro hasta que ambos confirmen.
-5. **Despliegue.** Tiren, elijan zona y coloquen por turnos.
+5. **Despliegue.** Tiren, elijan zona y coloquen por turnos. Al terminar, tiren otra vez por la iniciativa de la ronda 1; cada uno debe seguir con 3 PM.
 6. **Estrategia.** Usen un ardid cada uno y pasen. Revisen que bajen los PM.
 7. **Disparo.** Uno dispara a un blanco en cobertura. Los dos deben ver los mismos dados y el mismo daño.
 8. **Melee.** Resuelvan un combate dado por dado, cada quien en su teléfono.

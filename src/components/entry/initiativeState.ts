@@ -19,6 +19,8 @@ export interface InitiativeState {
   rolls: Rolls;
   winnerId: string | null;
   starterId: string | null;
+  /** Ronda 1: quien ya ganó el sorteo de zona. Con él, la tirada en curso es la de la fase de Estrategia. */
+  zoneWinnerId: string | null;
   tie: { value: number; rolls: Rolls } | null;
   /** Su tirada empató con un resultado de la ronda anterior: la base la descarta y hay que repetirla. */
   voidedPlayerId: string | null;
@@ -31,6 +33,7 @@ const DONE: InitiativeState = {
   rolls: {},
   winnerId: null,
   starterId: null,
+  zoneWinnerId: null,
   tie: null,
   voidedPlayerId: null,
   voidedKey: null,
@@ -89,16 +92,19 @@ export function deriveInitiative(snapshot: RoomSnapshot): InitiativeState {
   // El registro llega recortado: si el inicio ya no está, la ronda lleva rato en juego.
   if (!start) return DONE;
 
-  const state = { ...DONE, stage: "rolling" as InitiativeState["stage"], key: start.id };
+  let state: InitiativeState = { ...DONE, stage: "rolling", key: start.id };
   let rolls: Rolls = {};
 
   for (const log of roundLogs.slice(roundLogs.indexOf(start) + 1)) {
     if (log.kind !== "initiative") continue;
-    const { starterId, tiedRoll, winnerId, roll } = log.payload;
-    if (typeof starterId === "string") {
+    const { starterId, rollAgain, tiedRoll, winnerId, roll } = log.payload;
+    if (typeof starterId === "string" && rollAgain === true) {
+      if (state.zoneWinnerId) continue;
+      state = { ...DONE, stage: "rolling", key: start.id, zoneWinnerId: starterId };
+      rolls = {};
+    } else if (typeof starterId === "string") {
       return { ...state, stage: "done", rolls, starterId };
-    }
-    if (typeof tiedRoll === "number") {
+    } else if (typeof tiedRoll === "number") {
       const rollers = Object.keys(rolls);
       if (rollers.length === 1) {
         state.voidedPlayerId = rollers[0] ?? null;
@@ -115,8 +121,8 @@ export function deriveInitiative(snapshot: RoomSnapshot): InitiativeState {
   }
 
   const contenders = getActivePlayers(snapshot.players);
-  // Entre dos, el empate no se repite: decide quien no tenía la iniciativa en la ronda anterior.
-  const { hadInitiative } = start.payload;
+  // Entre dos, el empate no se repite: decide quien no tenía la iniciativa en la ronda anterior o en el sorteo de zona.
+  const hadInitiative = state.zoneWinnerId ?? start.payload.hadInitiative;
   if (state.tie && Object.keys(rolls).length === 0 && contenders.length === 2) {
     const decider = contenders.find((p) => p.id !== hadInitiative);
     if (decider && contenders.some((p) => p.id === hadInitiative)) {

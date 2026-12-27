@@ -23,6 +23,8 @@ interface DeploymentScreenProps {
   leaving: boolean;
   /** Terminó de verdad: quien mira puede salir antes para ver el tablero. */
   isComplete: boolean;
+  /** Falta la tirada que decide quién empieza la ronda 1. */
+  rollsNext: boolean;
   onPlace: (step: DeploymentStep) => void;
   onFinish: () => void;
   onLeaveRoom: () => void;
@@ -40,6 +42,7 @@ export function DeploymentScreen({
   offline,
   leaving,
   isComplete,
+  rollsNext,
   onPlace,
   onFinish,
   onLeaveRoom,
@@ -197,14 +200,16 @@ export function DeploymentScreen({
           className="absolute -inset-x-10 top-1/2 z-30 flex min-h-[38%] -translate-y-1/2 items-center justify-center bg-[var(--accent)] py-8 text-[var(--on-accent)] [clip-path:polygon(0_14%,100%_0,100%_86%,0_100%)]"
         >
           <span className="font-sheet px-12 text-center text-5xl font-black uppercase leading-[0.95]">
-            <Letters>{starterId === currentPlayerId ? "Empiezas tú" : `Empieza ${nameOf(starterId)}`}</Letters>
+            <Letters>
+              {rollsNext ? "A tirar la iniciativa" : starterId === currentPlayerId ? "Empiezas tú" : `Empieza ${nameOf(starterId)}`}
+            </Letters>
           </span>
         </div>
       ) : null}
 
       <BottomSheet open={sheet === "finish" && !leaving} onClose={() => setSheet(null)} title="¿Ya están todos en la mesa?">
         <p className="mb-3 text-[15px] leading-snug text-[var(--dim)]">
-          Se marcan como colocados los grupos que faltan de todos los jugadores y empieza la ronda 1.
+          Se marcan como colocados los grupos que faltan de todos los jugadores{rollsNext ? " y se tira la iniciativa de la ronda 1" : " y empieza la ronda 1"}.
         </p>
         <HudButton
           tone="primary"
@@ -216,7 +221,7 @@ export function DeploymentScreen({
             onFinish();
           }}
         >
-          Empezar la ronda 1
+          {rollsNext ? "Tirar la iniciativa" : "Empezar la ronda 1"}
         </HudButton>
       </BottomSheet>
       <LeaveSheet open={sheet === "leave" && !leaving} code={room.code} onClose={() => setSheet(null)} onLeave={onLeaveRoom} />

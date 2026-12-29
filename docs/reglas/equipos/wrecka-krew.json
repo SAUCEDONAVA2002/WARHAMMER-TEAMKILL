@@ -1,0 +1,605 @@
+{
+  "slug": "wrecka-krew",
+  "nombre_oficial": "Wrecka Krew",
+  "nombre_es": "Krew Destroza",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Wrecka Krew Online Rules",
+      "version": "Rules Commentary June '26",
+      "url": "https://assets.warhammer-community.com/eng_17-06_kill_team_team_rules_wrecka_krew_online_rules-1o31d0dshf-1p2z1ugswl.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wrecka Krew Team Rules",
+      "version": "Errata April '26",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kill_team_team_rules_wrecka_krew-sejnqv3qdu-mtxbuo8jxn.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "02-12-2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Dominate (Approved Ops 2025) pasa a operativos de 13 heridas; afecta a equipos de 12 heridas como este"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Boss Nob"
+    ],
+    "reglas": [
+      "1 Boss Nob (líder): rokkit pistol + smash hammer, o dos rokkit pistols + choppa.",
+      "2 Bomb Squig obligatorios.",
+      "5 operativos entre Breaka Boy Demolisha, Breaka Boy Fighter, Breaka Boy Krusha, Tankbusta Gunner ('eavy rokkit launcha o rokkit launcha, con fists) y Tankbusta Rokkiteer (rokkit launcha + pulsa rokkit o rokkit rack, con fists).",
+      "Todos únicos salvo Bomb Squig, Breaka Boy Fighter y Tankbusta Gunner.",
+      "Arquetipos: Seguridad y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Bomb Squig",
+        "max": 2,
+        "nota": "exactamente 2"
+      },
+      {
+        "operativo": "Demolisha / Krusha / Rokkiteer",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Tanked Up",
+      "nombre_es": "Hasta Arriba",
+      "resumen": "La primera vez en cada activación o contraataque que un operativo propio (no Bomb Squig) con orden de Enfrentamiento hace Cargar, Disparar o Combatir (no Guard), gana +1 APL hasta su próxima activación; en Carga se aplica al empezar, antes de mover."
+    },
+    {
+      "nombre": "Wrecka Rampage",
+      "nombre_es": "Arrase Destroza",
+      "resumen": "Cada 6 retenido en un dado de ataque da 1 punto Wrecka (máx. 6 acumulados). En cada acción puedes gastar hasta 2 para retener fallos como éxitos normales; los Bomb Squig no pueden gastarlos."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Destruction",
+      "nombre_es": "Destrucción",
+      "pc": 1,
+      "resumen": "Las armas a distancia propias tienen Saturate."
+    },
+    {
+      "nombre": "Amped Up",
+      "nombre_es": "Pasado de Vueltas",
+      "pc": 1,
+      "resumen": "Cada operativo propio con orden de Enfrentamiento recupera 1D3+1 heridas."
+    },
+    {
+      "nombre": "Waaagh!",
+      "nombre_es": "¡Waaagh!",
+      "pc": 1,
+      "resumen": "Las armas cuerpo a cuerpo propias tienen Balanced."
+    },
+    {
+      "nombre": "Tuff Gitz",
+      "nombre_es": "Tipos Duros",
+      "pc": 1,
+      "resumen": "Al disparar a un propio con orden de Enfrentamiento, puede repetir un dado de defensa."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Proppa Scrap",
+      "nombre_es": "Pelea de Verdad",
+      "pc": 1,
+      "resumen": "Un Breaka Boy o el Boss Nob puede hacer dos acciones de Combatir en su activación."
+    },
+    {
+      "nombre": "Kaboom!",
+      "nombre_es": "¡Kabum!",
+      "pc": 1,
+      "resumen": "Para un Disparo con arma Blast: +1\" al Blast y Severe contra el objetivo principal. No junto a Drill Rokkits."
+    },
+    {
+      "nombre": "Just a Scratch",
+      "nombre_es": "Solo un Rasguño",
+      "pc": 1,
+      "resumen": "Cuando un propio (no Bomb Squig) recibe daño normal de un dado, ignóralo."
+    },
+    {
+      "nombre": "Demolition Job",
+      "nombre_es": "Trabajo de Demolición",
+      "pc": 1,
+      "resumen": "Tras Disparar o Combatir coloca un marcador junto al objetivo; los propios (no Bomb Squig) que ataquen a operativos a 3\" de él gastan un punto Wrecka gratis. Se retira en la siguiente Preparación."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Engine Oil",
+      "nombre_es": "Aceite de Motor",
+      "resumen": "Una vez por punto de inflexión, ignora los cambios de atributo por estar herido durante una activación."
+    },
+    {
+      "nombre": "Glyphs",
+      "nombre_es": "Glifos",
+      "resumen": "Elige Waaagh! o Destruction: el primer uso cuesta 0 PC y los siguientes también si tienes algún punto Wrecka."
+    },
+    {
+      "nombre": "Drill Rokkits",
+      "nombre_es": "Kohetes Taladro",
+      "resumen": "Una vez por punto de inflexión, un rokkit launcha o 'eavy rokkit launcha pierde Blast y gana Piercing 1 en ese Disparo."
+    },
+    {
+      "nombre": "Extra Armour",
+      "nombre_es": "Blindaje Extra",
+      "resumen": "Los propios (no Bomb Squig) tienen -1\" de Mov y +1 a la Salv; no acumulable con Portable Barricade."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Boss Nob",
+      "nombre_es": "Nob Jefe",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 14,
+      "base_mm": 40,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "LEADER",
+        "BOSS NOB"
+      ],
+      "opciones_armas": [
+        "rokkit pistol + smash hammer, o dos rokkit pistols + choppa"
+      ],
+      "armas": [
+        {
+          "nombre": "Rokkit pistol",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\""
+          ]
+        },
+        {
+          "nombre": "Two rokkit pistols (focused)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Ceaseless"
+          ]
+        },
+        {
+          "nombre": "Two rokkit pistols (salvo)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Salvo*"
+          ]
+        },
+        {
+          "nombre": "Choppa",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Smash hammer",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Salvo*",
+          "nombre_es": "Salva",
+          "pa": null,
+          "resumen": "Regla de arma: elige hasta dos objetivos válidos distintos fuera del alcance de control de operativos propios y dispara a cada uno por separado."
+        },
+        {
+          "nombre": "Wrecka Boss",
+          "nombre_es": "Jefe Destroza",
+          "pa": null,
+          "resumen": "Gana 1 punto Wrecka cuando hace Disparar o Combatir (no Guard)."
+        }
+      ]
+    },
+    {
+      "nombre": "Bomb Squig",
+      "nombre_es": "Garrapato Bomba",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "BOMB SQUIG"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Explosives",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\"",
+            "Limited 1",
+            "Explosive*"
+          ]
+        },
+        {
+          "nombre": "Bite",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Explosive*",
+          "nombre_es": "Explosivo",
+          "pa": null,
+          "resumen": "Regla de arma: puede disparar en alcance de control enemigo sin elegir objetivo; él mismo es el objetivo principal y no puede tener cobertura ni oscurecimiento."
+        },
+        {
+          "nombre": "Stoopid",
+          "nombre_es": "Tonto",
+          "pa": null,
+          "resumen": "No puede tener orden de Ocultación; solo Carga, Dash, Combatir, Reposición y Disparar, con armas de su ficha."
+        },
+        {
+          "nombre": "Boom!",
+          "nombre_es": "¡Bum!",
+          "pa": null,
+          "resumen": "Si queda incapacitado sin haber usado sus explosivos, tira dados: con algún 4+ dispara gratis los explosivos antes de retirarse.",
+          "inferido": true
+        },
+        {
+          "nombre": "Expendable",
+          "nombre_es": "Prescindible",
+          "pa": null,
+          "resumen": "No cuenta para ciertas condiciones de victoria y PV de matar, escapar o sobrevivir del rival."
+        }
+      ]
+    },
+    {
+      "nombre": "Breaka Boy Fighter",
+      "nombre_es": "Chiko Rompedor Luchador",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "BREAKA BOY",
+        "FIGHTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Smash hammer",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Break Stuff",
+          "nombre_es": "Romper Cosas",
+          "pa": 1,
+          "resumen": "Elige terreno en su alcance de control: si es equipo lo retira; si no, coloca un marcador de Brecha y las partes de hasta 1\" de grosor a 1\" de él son accesibles."
+        }
+      ]
+    },
+    {
+      "nombre": "Breaka Boy Demolisha",
+      "nombre_es": "Chiko Rompedor Demoledor",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "BREAKA BOY",
+        "DEMOLISHA"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Tankhammer (bash)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Tankhammer (detonate)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": null,
+          "dmg_crit": null,
+          "rules": [
+            "Lethal 5+",
+            "Limited 1",
+            "Detonate*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Detonate*",
+          "nombre_es": "Detonar",
+          "pa": null,
+          "resumen": "Regla de arma: al infligir daño por primera vez, causa 1D6+6 (2D6+6 si es crítico) al objetivo y a cada otro operativo en su alcance de control; no se puede ignorar ni reducir; la acción termina."
+        },
+        {
+          "nombre": "Reckless Temperament",
+          "nombre_es": "Temperamento Temerario",
+          "pa": null,
+          "resumen": "El daño normal de 4 o más le inflige 1 menos; con orden de Enfrentamiento también el crítico de 4 o más."
+        }
+      ]
+    },
+    {
+      "nombre": "Breaka Boy Krusha",
+      "nombre_es": "Chiko Rompedor Aplastador",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "BREAKA BOY",
+        "KRUSHA"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Knucklebustas",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Shock",
+            "Smash*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Smash*",
+          "nombre_es": "Machacar",
+          "pa": null,
+          "resumen": "Regla de arma: al golpear, puede empujar al enemigo 1\" en línea recta y luego moverse 1\" para seguir en su alcance de control."
+        },
+        {
+          "nombre": "Armoured Up",
+          "nombre_es": "Acorazado",
+          "pa": null,
+          "resumen": "Al dispararle, combatirle o responderle, el rival no puede retener como críticos resultados menores de 6."
+        }
+      ]
+    },
+    {
+      "nombre": "Tankbusta Gunner",
+      "nombre_es": "Kazatankes Artillero",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "TANKBUSTA",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "'eavy rokkit launcha + fists, o rokkit launcha + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "'Eavy rokkit launcha",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\"",
+            "Heavy (Dash only)"
+          ]
+        },
+        {
+          "nombre": "Rokkit launcha",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Kompetitive Streak",
+          "nombre_es": "Vena Kompetitiva",
+          "pa": null,
+          "resumen": "Una vez por Disparo, gana 1 punto Wrecka si dispara a un enemigo al que ya disparó otro propio este punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Tankbusta Rokkiteer",
+      "nombre_es": "Kazatankes Kohetero",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "WRECKA KREW",
+        "ORK",
+        "TANKBUSTA",
+        "ROKKITEER"
+      ],
+      "opciones_armas": [
+        "rokkit launcha + pulsa rokkit + fists, o rokkit launcha + rokkit rack + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulsa rokkit",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": null,
+          "dmg_crit": null,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Pulsa*"
+          ]
+        },
+        {
+          "nombre": "Rokkit launcha",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\""
+          ]
+        },
+        {
+          "nombre": "Rokkit rack",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Relentless"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Pulsa*",
+          "nombre_es": "Pulsa",
+          "pa": null,
+          "resumen": "Regla de arma: coloca un marcador Pulsa sin elegir objetivo; la tirada de ataque le da puntos Pulsa y los operativos totalmente dentro de su radio sufren 1D3; la acción termina.",
+          "inferido": true
+        },
+        {
+          "nombre": "Shokkwave",
+          "nombre_es": "Onda de Choque",
+          "pa": null,
+          "resumen": "Los operativos dentro del radio del marcador Pulsa tienen -2\" de Mov y empeoran en 1 el HIT de sus armas; el marcador pierde 1 punto en cada Preparación.",
+          "inferido": true
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides no visible en el texto extraído; se asume 1 PC.",
+    "Peanas (40/32/25 mm) impresas sin etiqueta en el PDF; no se cotejaron con otra fuente.",
+    "Boom!, Pulsa y Shokkwave tienen mecánicas con tablas/dados que el texto extraído resume poco; revisar redacción en la ficha impresa.",
+    "Pulsa rokkit y Tankhammer (detonate) tienen DMG '-' o '*' en la ficha: se guardan como null.",
+    "No se usó Wahapedia para este equipo; todo sale de los PDF oficiales de abril y junio 2026."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción: 'Racha Destroza' de la app usa los 6 para repetir tiradas o potenciar detonaciones; oficialmente (Wrecka Rampage) los puntos retienen fallos como éxitos (máx. 2 por acción, 6 acumulados, nunca los Bomb Squig). 'Brutalidad Orka' es inventada y falta Tanked Up (+1 APL).",
+    "Ardides inventados (¡A martillazos!, ¡Más pólvora!, ¡Aguanta el golpe!; '¡Kabooom!' con otro efecto); faltan los 8 oficiales.",
+    "Habilidades con nombres inventados (Furor Destroza, A tope de energía, Detonación rompetanques...) y falta Break Stuff (acción de brecha) del Fighter, Reckless Temperament del Demolisha y Stoopid/Expendable del Bomb Squig.",
+    "Tankhammer (detonate) y Pulsa rokkit con DMG 0/0 en la app; oficialmente el daño lo da su regla especial (Detonate 1D6+6/2D6+6; Pulsa 1D3).",
+    "Faltan los límites de selección: exactamente 2 Bomb Squig obligatorios y únicos salvo Fighter y Gunner.",
+    "Atributos y perfiles de armas coinciden con el oficial."
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "slug": "battleclade",
+  "nombre_oficial": "Battleclade",
+  "nombre_es": "Clado de Batalla",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Battleclade Team Rules",
+      "version": "Errata April '26",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kill_team_team_rules_battleclade-hdnhljvvjh-qv26vge1tg.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Battleclade Online Rules",
+      "version": "Errata January '26",
+      "url": "https://assets.warhammer-community.com/eng_battleclade_online_rules-finnewqblz-dkaeijvvk1.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior; usada para perfiles completos"
+    },
+    {
+      "documento": "Battleclade Team Rules",
+      "version": "Errata June '25",
+      "url": "https://assets.warhammer-community.com/eng_25-06_kill_team_team_rules_battleclade-einfab6xm8-61kjobanf9.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior; usada para habilidades sin cambios"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 — Battleclade",
+      "version": "página indica última actualización August 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/battleclade",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "solo para peanas y asignación de habilidades; no oficial"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Technoarcheologist"
+    ],
+    "reglas": [
+      "1 Technoarcheologist (líder) y 1 Servitor Underseer obligatorios.",
+      "8 operativos más entre: Auto-Proxy Servitor, Breacher Servitor, Combat Servitor (servo-claw + incendine igniter, meltagun o phosphor blaster), Gun Servitor (heavy arc rifle o heavy bolter, ambos con augmetic claw) y Technomedic Servitor.",
+      "Salvo los Combat Servitor, cada opción solo se puede tomar una vez.",
+      "Arquetipos: Infiltración y Reconocimiento."
+    ],
+    "limites": [
+      {
+        "operativo": "Combat Servitor con meltagun",
+        "max": 1
+      },
+      {
+        "operativo": "Combat Servitor con incendine igniter",
+        "max": 3
+      },
+      {
+        "operativo": "Auto-Proxy / Breacher / Gun / Technomedic Servitor",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Noospheric Network",
+      "nombre_es": "Red Noosférica",
+      "resumen": "Una vez por activación de un servidor amigo, antes o después de una acción, puedes gastar 1 PA para TRANSFERIR ENERGÍA (deja un -1 APL según la errata). Tras esa activación, otro servidor amigo puede hacer un CONTRAATAQUE DE RED antes de que actúe el rival: elige orden y hace gratis una acción de 1 PA sin moverse más de 2\". No necesita orden de Enfrentamiento; nadie contraataca dos veces por punto de inflexión; operativos con APL menor que 2 no pueden usar esta regla."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Duty of Reclamation",
+      "nombre_es": "Deber de Recuperación",
+      "pc": 1,
+      "resumen": "Una vez por acción, la repetición de mando cuesta 0 PC si la tirada es de un operativo propio que disputa un objetivo o tu marcador de misión."
+    },
+    {
+      "nombre": "Incantation of the Iron Soul",
+      "nombre_es": "Encantamiento del Alma de Hierro",
+      "pc": 1,
+      "resumen": "Cuando un dado de ataque inflige 3 o más de daño a un operativo propio, tira 1D6: con 4+ resta 1 a ese daño (errata abr-26)."
+    },
+    {
+      "nombre": "Noospheric Possession",
+      "nombre_es": "Posesión Noosférica",
+      "pc": 1,
+      "resumen": "APOYO. Servidores propios a 6\" de un Auto-Proxy o del Underseer amigos ganan Accurate 1 (alcance +3\" si ese operativo controla tu Comms Device)."
+    },
+    {
+      "nombre": "Prioritised Acquisition",
+      "nombre_es": "Adquisición Prioritaria",
+      "pc": 1,
+      "resumen": "Elige un objetivo o tu marcador de misión: el APL de tus operativos que lo disputan cuenta +1 para controlarlo, y los que estén a 3\" ganan +1 Atk cuerpo a cuerpo (máx. 4)."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Remote Access",
+      "nombre_es": "Acceso Remoto",
+      "pc": 1,
+      "resumen": "Durante la activación de un Tech-Priest propio, una vez: puede hacer una acción de misión con el marcador a 4\" en vez de en su alcance de control, u Operate Hatch a 4\" del acceso."
+    },
+    {
+      "nombre": "Auto-Ferric Supplication",
+      "nombre_es": "Súplica Autoférrica",
+      "pc": 1,
+      "resumen": "Cuando disparan a un Tech-Priest propio, ignora la regla Piercing en esa secuencia."
+    },
+    {
+      "nombre": "System Exorcism",
+      "nombre_es": "Exorcismo de Sistema",
+      "pc": 1,
+      "resumen": "Al ir a activar un operativo propio, quítale un efecto o cambio de atributo enemigo (también el -1 APL de Transferir Energía); no cura heridas, ni quita la herida grave ni reglas del pack de misión."
+    },
+    {
+      "nombre": "Servile Surrogacy",
+      "nombre_es": "Sustitución Servil",
+      "pc": 1,
+      "resumen": "Cuando atacan a un Tech-Priest propio (disparo o combate), un servidor propio a 3\" pasa a ser el objetivo; en disparo solo tiene cobertura u oscurecimiento si el original lo tenía. No afecta a Blast ni Torrent."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Electromantic Capacitors",
+      "nombre_es": "Condensadores Electromantes",
+      "resumen": "Las armas cuerpo a cuerpo propias tienen Shock; al responder (retaliate) además ganan Severe."
+    },
+    {
+      "nombre": "Concealed Apparatus",
+      "nombre_es": "Aparato Oculto",
+      "resumen": "Una vez por batalla, un Combat o Gun Servitor puede usar otra opción de arma de su ficha que no eligió (errata abr-26)."
+    },
+    {
+      "nombre": "Covert Guises",
+      "nombre_es": "Disfraces Encubiertos",
+      "resumen": "Tira 1D3: en el gambito del primer punto de inflexión, ese número de operativos en tu zona de despliegue pueden recolocarse gratis acabando a 3\" de ella."
+    },
+    {
+      "nombre": "Neurocyclic Reserve Cells",
+      "nombre_es": "Células de Reserva Neurocíclicas",
+      "resumen": "Tras revelarlo tira 1D3; una vez por punto de inflexión puedes Transferir Energía por 0 PA (errata abr-26).",
+      "inferido": true
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Technoarcheologist",
+      "nombre_es": "Tecnoarqueólogo",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "TECH-PRIEST",
+        "LEADER",
+        "TECHNOARCHEOLOGIST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Eradication pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 2,
+          "rules": [
+            "Range 8\"",
+            "1\" Devastating 3",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Servo-arc claw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Severe",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Seeker of Divine Arcana",
+          "nombre_es": "Buscador de Arcanos Divinos",
+          "pa": null,
+          "resumen": "Gambito estratégico: cambia su orden y/o hace gratis Omniscanner, Fall Back, Place/Pick Up Marker, Reposition o acción de misión; los movimientos deben acabar en tu zona o controlando un objetivo/marcador."
+        },
+        {
+          "nombre": "Omniscanner",
+          "nombre_es": "Omniescáner",
+          "pa": 1,
+          "resumen": "Marca un enemigo visible o a 8\"; tus operativos que le disparan, combaten o responden ganan Ceaseless. No dentro de alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Servitor Underseer",
+      "nombre_es": "Supervisor de Servidores",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "TECH-PRIEST",
+        "SERVITOR UNDERSEER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Master-crafted radium pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Balanced",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Dataspikes",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Datacoronal Accumulator",
+          "nombre_es": "Acumulador Datacoronal",
+          "pa": 1,
+          "resumen": "APOYO: tira 1D3 por los operativos propios a 6\" de él o de un Auto-Proxy; si el resultado no supera los objetivos que disputan, ganas 1 PC."
+        },
+        {
+          "nombre": "Network Override",
+          "nombre_es": "Anulación de Red",
+          "pa": 1,
+          "resumen": "APOYO: un servidor a 6\" de él o de un Auto-Proxy hace al instante un Contraataque de Red sin Transferir Energía (o un Auto-Proxy hace un Dash gratis); hasta dos veces por activación, no en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Auto-Proxy Servitor",
+      "nombre_es": "Servidor Auto-Proxy",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "AUTO-PROXY",
+        "SERVITOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Taser goad",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Achillan Eye",
+          "nombre_es": "Ojo Aquiliano",
+          "pa": null,
+          "resumen": "Si un operativo propio dispara a un enemigo visible para este, sus armas a distancia ganan Saturate (no si este está en alcance de control enemigo)."
+        },
+        {
+          "nombre": "Gaze of the Omnissiah",
+          "nombre_es": "Mirada del Omnissiah",
+          "pa": 1,
+          "resumen": "Elige un enemigo visible: hasta fin del punto de inflexión, al dispararle tus operativos ganan Seek Light y el enemigo no puede estar oscurecido."
+        }
+      ]
+    },
+    {
+      "nombre": "Breacher Servitor",
+      "nombre_es": "Servidor Brechador",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "BREACHER",
+        "SERVITOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lascutter (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 2\"",
+            "Lethal 5+",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Lascutter (short range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 6\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Hydraulic pincer & lascutter",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Breach",
+          "nombre_es": "Brecha",
+          "pa": 1,
+          "resumen": "Coloca un marcador de Brecha junto a un elemento de terreno en su alcance de control; partes de hasta 1\" de grosor a 1\" del marcador son accesibles."
+        }
+      ]
+    },
+    {
+      "nombre": "Combat Servitor",
+      "nombre_es": "Servidor de Combate",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "COMBAT",
+        "SERVITOR"
+      ],
+      "opciones_armas": [
+        "servo-claw y una de: incendine igniter, meltagun o phosphor blaster"
+      ],
+      "armas": [
+        {
+          "nombre": "Incendine igniter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Phosphor blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 1\"",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Servo-claw",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Gun Servitor",
+      "nombre_es": "Servidor Artillero",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 11,
+      "base_mm": 32,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "GUN",
+        "SERVITOR"
+      ],
+      "opciones_armas": [
+        "heavy arc rifle o heavy bolter, más augmetic claw"
+      ],
+      "armas": [
+        {
+          "nombre": "Heavy arc rifle",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Heavy (Dash only)",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Heavy bolter (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Heavy bolter (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Piercing Crits 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Augmetic claw",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Technomedic Servitor",
+      "nombre_es": "Servidor Tecnomédico",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BATTLECLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "MEDIC",
+        "TECHNOMEDIC",
+        "SERVITOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Servo-chirurgic claw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Mechanosuture Array",
+          "nombre_es": "Matriz de Mecanosutura",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, si otro operativo propio visible a 3\" va a quedar incapacitado (y ninguno está en alcance de control enemigo), queda con 1 herida y no puede caer en esa acción; después hace un Dash gratis hasta el alcance de control de este. No si este es objetivo del mismo disparo."
+        },
+        {
+          "nombre": "Expedient Repair",
+          "nombre_es": "Reparación Expeditiva",
+          "pa": 1,
+          "resumen": "Un operativo propio en su alcance de control recupera 1D3+3 heridas (no el salvado por Mechanosuture ese punto de inflexión). No en alcance de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "El texto extraído de los PDF no muestra el coste en PC de los ardides; se asume 1 PC (estándar de la edición).",
+    "Servo-arc claw: los PDF oficiales (jun-25, ene-26, abr-26) dan HIT 4+; Wahapedia muestra 3+. Wahapedia lista una versión de agosto 2026 que no se encontró en PDF oficial; podría ser un cambio no confirmado.",
+    "Wahapedia indica una revisión de agosto 2026 de Battleclade; no se localizó ese PDF, así que la versión base es Errata April '26.",
+    "Peanas: los PDF imprimen números sin etiqueta; 25/32 mm confirmados con Wahapedia (apoyo).",
+    "Neurocyclic Reserve Cells: la errata de abril-26 cambia el uso a 'una vez por punto de inflexión'; la combinación con la tirada de 1D3 quedó ambigua en la lectura del PDF.",
+    "Network Override: la errata abr-26 añade la opción de Dash gratis para un Auto-Proxy y el uso dos veces por activación; redacción exacta no confirmada."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas: la app trae 'Red noética' (puntos de red) y 'Protocolos de servidor' (repetir dados); la oficial es Noospheric Network (Transferir Energía + Contraataque de Red).",
+    "Ardides inventados: Sobrecarga binárica, Cántico del Omnissiah, Enlace de prioridad y Blindaje cibernético no existen; faltan los 8 oficiales (4 de estrategia y 4 de tiroteo).",
+    "Servo-arc claw del Tecnoarqueólogo con HIT 3 en la app; el PDF oficial dice 4+.",
+    "Peanas: Servidor Breacher y Servidor de Combate con 32 mm en la app; deberían ser 25 mm.",
+    "Habilidades con nombres y efectos inventados (Escáner Omnispex, Vínculo de Mando Noético, Nodo Auto-Proxy, Corte Estructural, Protocolo Servoquirúrgico, Rutina de Asalto, Estabilización Bipédica). Combat y Gun Servitor no tienen habilidades oficiales; faltan Seeker of Divine Arcana, Datacoronal Accumulator, Network Override, Achillan Eye, Gaze of the Omnissiah, Breach, Mechanosuture Array y Expedient Repair.",
+    "No hay equipo de facción ni límites de selección (máx. 1 meltagun, máx. 3 incendine igniter, resto 1 de cada)."
+  ]
+}

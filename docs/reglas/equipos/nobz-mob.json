@@ -1,0 +1,955 @@
+{
+  "slug": "nobz-mob",
+  "nombre_oficial": "Nobz Mob",
+  "nombre_es": "Mob de Nobz",
+  "competitivo": "classified",
+  "temporada": "Armageddon",
+  "fuentes": [
+    {
+      "documento": "Ork Nobz prove might makes right in Kill Team (artículo de presentación)",
+      "version": "2 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/afnjkr7i/ork-nobz-prove-might-makes-right-in-kill-team/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Artículo oficial de presentación; no enlaza PDF de reglas. No se leyeron sus cifras."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3: Nobz Mob",
+      "version": "December 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/nobz-mob",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "TODA la ficha sale de aquí. No se encontró el PDF oficial de reglas del equipo."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Killa Boss"
+    ],
+    "reglas": [
+      "Fijos: 1 Killa Boss (kustom choppa o power klaw, y kombi-rokkit o kustom shoota; o bien kustom big shoota y gitstikka), 1 Bomb Grot, 1 Gun Grot y 1 Knife Grot.",
+      "4 operativos más entre: Boss Nob, Dakka Boss, Hacka Boss, Klaw Boss, Klobber Boss, Skorcha Boss.",
+      "Boss Nob: kustom choppa o power klaw, y kombi-rokkit o kustom shoota. Klobber Boss: kombi-rokkit o kustom shoota, con gobsmakka.",
+      "Solo el Boss Nob se puede repetir; el resto una vez.",
+      "Arquetipos: Seek & Destroy y Security."
+    ],
+    "limites": [
+      {
+        "operativo": "cada operativo salvo Boss Nob",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Might Makes Right",
+      "nombre_es": "El más fuerte manda",
+      "resumen": "Los no-Grot pueden hacer dos Combatir por activación. Cuando un no-Grot recibe daño o se recogen sus dados puede pasar de Conceal a Engage y ganar una ficha de Cabreo (Riled). Con orden Engage puede gastarla para ignorar 1D6 de daño o sumar 1D3 de daño a un golpe al combatir o replicar; no se gana y se gasta en la misma acción."
+    },
+    {
+      "nombre": "Ammo Runt",
+      "nombre_es": "Grot de munición",
+      "resumen": "Un Grot con orden Conceal en cobertura no puede ser objetivo salvo desde 2\" o menos. Un no-Grot a 3\" de un Grot amigo visible puede disparar dos veces por activación si al menos una es con arma shoota."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Dakka! Dakka! Dakka!",
+      "nombre_es": "¡Dakka! ¡Dakka! ¡Dakka!",
+      "pc": 1,
+      "resumen": "Tus armas a distancia ganan Punishing.",
+      "inferido": true
+    },
+    {
+      "nombre": "Waaagh!",
+      "nombre_es": "¡Waaagh!",
+      "pc": 1,
+      "resumen": "Tus armas CaC ganan Balanced.",
+      "inferido": true
+    },
+    {
+      "nombre": "Get Stuck In",
+      "nombre_es": "¡A por ellos!",
+      "pc": 1,
+      "resumen": "Al inicio de la batalla, un no-Grot con orden Engage hace un Combatir gratis (el Hacka Boss puede hacer Hack y el Klobber Boss, Klobber).",
+      "inferido": true
+    },
+    {
+      "nombre": "Orks Is Never Beaten",
+      "nombre_es": "Los orkos nunca pierden",
+      "pc": 1,
+      "resumen": "Cuando disparan a tus no-Grot, convierten resultados sobrantes del ataque en ventajas de defensa (repeticiones o éxitos extra; redacción exacta por confirmar).",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Up for a Scrap",
+      "nombre_es": "Con ganas de bronca",
+      "pc": 1,
+      "resumen": "Si una acción enemiga hiere sin incapacitar a un no-Grot, un operativo tuyo con orden Engage a 2\" de ese enemigo le inflige 1D3+1 de daño.",
+      "inferido": true
+    },
+    {
+      "nombre": "Lucky Grot",
+      "nombre_es": "Grot con suerte",
+      "pc": 1,
+      "resumen": "Tras tirar con un Grot, cambia un dado al resultado de otro y descarta todos los fallos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Duff Up",
+      "nombre_es": "Zurra",
+      "pc": 1,
+      "resumen": "En un combate de un no-Grot, tras tirar ataque, ningún bando puede bloquear.",
+      "inferido": true
+    },
+    {
+      "nombre": "'Ere We Go!",
+      "nombre_es": "¡Allá vamos!",
+      "pc": 1,
+      "resumen": "Si un no-Grot carga e incapacita a un enemigo, puede hacer otro Charge gratis con el movimiento que le quede (hasta dos Charge en esa activación).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Bosspoles",
+      "nombre_es": "Estandartes de jefe",
+      "resumen": "Tus no-Grot ignoran los cambios de APL y el Impacto de sus armas no puede empeorar de 5+."
+    },
+    {
+      "nombre": "Skav Squig",
+      "nombre_es": "Garrapato rastreador",
+      "resumen": "Una vez por batalla, cuando un enemigo se activa a 6\" de un no-Grot, tira 1D6: si supera su APL, le resta APL durante esa activación."
+    },
+    {
+      "nombre": "Mek Speshul",
+      "nombre_es": "Especial del mek",
+      "resumen": "Una vez por punto de inflexión, un arma shoota (no kustom big shoota) o slugga suma 1 a ambos daños; cada dado descartado como fallo inflige 1 daño al tirador."
+    },
+    {
+      "nombre": "'Eavy Armour",
+      "nombre_es": "Armadura pesada",
+      "resumen": "Tus no-Grot restan 1\" a su Mov y mejoran 1 su salvación."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Killa Boss",
+      "nombre_es": "Jefe Matón",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 16,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "LEADER",
+        "KILLA BOSS"
+      ],
+      "opciones_armas": [
+        "kustom choppa o power klaw, y kombi-rokkit o kustom shoota",
+        "o bien kustom big shoota y gitstikka"
+      ],
+      "armas": [
+        {
+          "nombre": "Kombi-rokkit (rokkit)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Limited 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kombi-rokkit (shoota)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Balanced"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom big shoota (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom big shoota (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Torrent 1\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom shoota",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Gitstikka",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom choppa",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Power klaw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal",
+            "Shock"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stop Mukkin' About!",
+          "nombre_es": "¡Dejad de hacer el tonto!",
+          "pa": null,
+          "resumen": "Gambito estratégico de apoyo (si está en la zona): un no-Grot amigo visible a 6\" gana una ficha de Cabreo si no tenía.",
+          "inferido": true
+        },
+        {
+          "nombre": "Green Menace",
+          "nombre_es": "Amenaza verde",
+          "pa": null,
+          "resumen": "Una vez por batalla: un golpe extra al combatir, o al disparar con arma shoota tira un dado de ataque extra por cada éxito de la primera tirada.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Boss Nob",
+      "nombre_es": "Jefe Noble",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 15,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "BOSS NOB"
+      ],
+      "opciones_armas": [
+        "kustom choppa o power klaw, y kombi-rokkit o kustom shoota"
+      ],
+      "armas": [
+        {
+          "nombre": "Kombi-rokkit (rokkit)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Limited 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kombi-rokkit (shoota)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Balanced"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom shoota",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom choppa",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [],
+          "inferido": true
+        },
+        {
+          "nombre": "Power klaw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal",
+            "Shock"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Kustom",
+          "nombre_es": "Kustom",
+          "pa": null,
+          "resumen": "Al desplegar, eliges para la batalla una regla para las kustom choppas de todos tus Boss Nob: Brutal, Lethal 5+ o Rending.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Dakka Boss",
+      "nombre_es": "Jefe Dakka",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 15,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "DAKKA BOSS"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Kustom shootas (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Relentless"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom shootas (salvo)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Salvo*"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom shootas (spray)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Spray*"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Salvo* / Spray*",
+          "nombre_es": "Salva / Rociada",
+          "pa": null,
+          "resumen": "Reglas de arma: Salvo dispara a hasta dos objetivos distintos y Spray a cualquier número, una secuencia por objetivo y nunca a objetivos en control de amigos.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Hacka Boss",
+      "nombre_es": "Jefe Hacka",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 15,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "HACKA BOSS"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Slugga",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "'Uge choppa",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 7,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Armoured Up",
+          "nombre_es": "Blindado",
+          "pa": null,
+          "resumen": "Cuando le disparan o al combatir o replicar, el rival no puede conservar como críticos resultados menores de 6.",
+          "inferido": true
+        },
+        {
+          "nombre": "Hack",
+          "nombre_es": "Tajo",
+          "pa": 1,
+          "resumen": "Cada otro operativo visible a 2\" recibe 2D3 de daño (por separado). Cuenta como Combatir; no con orden Conceal.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Klaw Boss",
+      "nombre_es": "Jefe Garra",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 15,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "KLAW BOSS"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Power klaws",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal",
+            "Ceaseless",
+            "Shock",
+            "Squeeze*"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Squeeze*",
+          "nombre_es": "Estrujar",
+          "pa": null,
+          "resumen": "Regla de arma: tras resolver los dados, si nadie quedó incapacitado, tirada enfrentada con dados extra según críticos para infligir daño adicional (hasta 6).",
+          "inferido": true
+        },
+        {
+          "nombre": "Grab 'Em",
+          "nombre_es": "Agarrar",
+          "pa": null,
+          "resumen": "Si un enemigo en su control va a hacer Fall Back, tira 1D6 (+1 si el enemigo tiene 8 Heridas o menos, +1 si ya lo dañó con las garras): con 4+ no puede.",
+          "inferido": true
+        },
+        {
+          "nombre": "Klaw Hands",
+          "nombre_es": "Manos de garra",
+          "pa": null,
+          "resumen": "Solo puede hacer Breach, Charge, Dash, Fall Back, Fight, Operate Hatch y Reposition, y solo usar las armas de su ficha.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Klobber Boss",
+      "nombre_es": "Jefe Porrazo",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 15,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "KLOBBER BOSS"
+      ],
+      "opciones_armas": [
+        "kombi-rokkit o kustom shoota, con gobsmakka"
+      ],
+      "armas": [
+        {
+          "nombre": "Kombi-rokkit (rokkit)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 5,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Limited 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kombi-rokkit (shoota)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Balanced"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kustom shoota",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Gobsmakka",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Shock"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "'Ard Git",
+          "nombre_es": "Tipo duro",
+          "pa": null,
+          "resumen": "Al combatir o replicar, cada daño normal o crítico de 3 o más le hace 1 menos.",
+          "inferido": true
+        },
+        {
+          "nombre": "Klobber",
+          "nombre_es": "Porrazo",
+          "pa": 1,
+          "resumen": "Inflige 1D3 de daño a un enemigo en su control, que resta 1 a su APL hasta el final de su siguiente activación y queda 'aporreado' (no bloquea movimientos amigos por su control). Cuenta como Combatir; no con Conceal.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Skorcha Boss",
+      "nombre_es": "Jefe Quemador",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 15,
+      "base_mm": 40,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "SKORCHA BOSS"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Big skorcha (burn)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Heavy (Dash only)",
+            "Saturate",
+            "Torrent 0\"",
+            "Burn*"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Big skorcha (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Heavy (Reposition only)",
+            "Saturate",
+            "Torrent 0\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Big skorcha (torrent)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 12\"",
+            "Heavy (Reposition only)",
+            "Saturate",
+            "Torrent 2\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Fuel tank",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Saturate",
+            "Kaboom!*"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Slugga",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Gitstikka",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Burn* / Kaboom!*",
+          "nombre_es": "Quemar / ¡Kabum!",
+          "pa": null,
+          "resumen": "Burn: coloca un marcador a 6\" y dispara a cada operativo visible en su zona (sin cobertura, pero puede estar oculto). Kaboom!: al quedar incapacitado tira 1D6 (o 2D6) y con algún 4+ dispara gratis el fuel tank antes de retirarlo.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Bomb Grot",
+      "nombre_es": "Grot Bomba",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "GROT",
+        "BOMB"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bag of bombs",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 2\"",
+            "Blast 2\"",
+            "Limited 1",
+            "Saturate"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Slugga",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Explody Sticks",
+          "nombre_es": "Palos explosivos",
+          "pa": null,
+          "resumen": "Usa granadas frag y krak sin gastar usos; pierde esta regla tras disparar la bolsa de bombas.",
+          "inferido": true
+        },
+        {
+          "nombre": "Boom!",
+          "nombre_es": "¡Bum!",
+          "pa": null,
+          "resumen": "Si queda incapacitado sin haber usado la bolsa, tira 1D6 (o 2D6) y con algún 4+ la dispara gratis antes de retirarlo.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Knife Grot",
+      "nombre_es": "Grot Cuchillo",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "GROT",
+        "KNIFE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Knife (slash)",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 4,
+          "rules": [],
+          "inferido": true
+        },
+        {
+          "nombre": "Knife (stab)",
+          "kind": "melee",
+          "atk": 1,
+          "hit": 2,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 4+"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sneaky",
+          "nombre_es": "Escurridizo",
+          "pa": null,
+          "resumen": "Puede moverse a través y dentro del control enemigo y cargar con orden Conceal, saliendo de control para ello.",
+          "inferido": true
+        },
+        {
+          "nombre": "Devious Fighter",
+          "nombre_es": "Luchador tramposo",
+          "pa": null,
+          "resumen": "Al combatir o replicar, tras un golpe puede terminar la secuencia y hacer un Dash o Fall Back gratis de hasta 3\".",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Gun Grot",
+      "nombre_es": "Grot Pistolero",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "NOBZ MOB",
+        "ORK",
+        "GROT",
+        "GUN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Kombi-rokkit (rokkit)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Limited 1"
+          ],
+          "inferido": true
+        },
+        {
+          "nombre": "Kombi-rokkit (shoota)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [],
+          "inferido": true
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Oi! Dat's Mine!",
+          "nombre_es": "¡Eh, eso es mío!",
+          "pa": null,
+          "resumen": "Si dispara con un arma de su ficha a 6\" de un no-Grot amigo, después sufre 2D3 de daño.",
+          "inferido": true
+        },
+        {
+          "nombre": "Let Me Try Dat One!",
+          "nombre_es": "¡Déjame probar esa!",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, si un no-Grot amigo a 3\" dispara sin hacer daño, repite la secuencia con el kombi-rokkit (shoota) de un Boss Nob; no cuenta como otro Disparar.",
+          "inferido": true
+        }
+      ],
+      "inferido": true
+    }
+  ],
+  "dudas": [
+    "EQUIPO NO CONFIRMADO: no se encontró el PDF oficial de reglas de Nobz Mob (presentado el 2 de diciembre de 2026). Todos los datos vienen de Wahapedia y van con inferido=true.",
+    "Llama la atención que la kustom choppa del Killa Boss tenga Lethal 5+ y la del Boss Nob no (la del Boss Nob la elige la regla Kustom); confirmar.",
+    "Costes de los ardides: Wahapedia no los muestra; se anotan 1 PM con inferido=true.",
+    "Orks Is Never Beaten: la redacción leída es confusa; confirmar el efecto exacto.",
+    "Estado competitivo no confirmado."
+  ],
+  "diferencias_con_app": [
+    "El equipo Nobz Mob no está en la app (no hay bloque en factionRealRosters.ts ni en factions.ts). La app tiene otros equipos orkos (kommandos, wrecka-krew)."
+  ]
+}

@@ -1,0 +1,17 @@
+---
+id: "c/enfrentar"
+tipo: concepto
+fuente: "LITE"
+tags: [kill-team, concepto]
+---
+
+# Enfrentar (Engage)
+
+Actúa normal y puede contraactuar; objetivo válido si es visible.
+
+## Enlazado desde
+- **menciona:** [[ardides/angels-of-death-wrath-of-vengeance|Wrath of Vengeance (angels-of-death)]], [[equipo-faccion/angels-of-death-chapter-reliquaries|Chapter Reliquaries (angels-of-death)]], [[reglas-faccion/battleclade-noospheric-network|Noospheric Network (battleclade)]], [[ardides/brood-brothers-uprising|Uprising (brood-brothers)]], [[habilidades/brood-brothers-patriarch-mind-control|Mind Control (brood-brothers)]], [[ardides/death-korps-in-life-shame|In Life, Shame (death-korps)]], [[ardides/deathwatch-mission-tactics|Mission Tactics (deathwatch)]], [[equipo-faccion/deathwatch-scrutavore-servo-thrall|Scrutavore Servo-Thrall (deathwatch)]], [[habilidades/farstalker-kinband-kroot-hound-bad-tempered|Bad-tempered (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-pistolier-quick-draw|Quick Draw (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-stalker-stealth-attack|Stealth Attack (farstalker-kinband)]], [[reglas-faccion/fellgor-ravagers-frenzy|Frenzy (fellgor-ravagers)]], [[ardides/fellgor-ravagers-ambush|Ambush (fellgor-ravagers)]], [[ardides/gellerpox-infected-plagueridden-determination|Plagueridden Determination (gellerpox-infected)]], [[ardides/goremongers-hunt-for-blood|Hunt for Blood (goremongers)]], [[ardides/goremongers-gorethirst|Gorethirst (goremongers)]], [[habilidades/hernkyn-yaegirs-yaegir-bombast-wroughtlock-negotiation|Wroughtlock Negotiation (hernkyn-yaegirs)]], [[reglas-faccion/hierotek-circle-magnify|Magnify (hierotek-circle)]], [[ardides/hierotek-circle-dimensional-ambush|Dimensional Ambush (hierotek-circle)]], [[equipo-faccion/hierotek-circle-magnification-conduits|Magnification Conduits (hierotek-circle)]], [[habilidades/imperial-navy-breachers-navis-endurant-breachwall|Breachwall (imperial-navy-breachers)]], [[ardides/kasrkin-cover-retreat|Cover Retreat (kasrkin)]], [[habilidades/kommandos-kommando-grot-sneaky-zogger|Sneaky Zogger (kommandos)]], [[reglas-faccion/legion-of-the-damned-arrive-in-time-of-need|Arrive in Time of Need (legion-of-the-damned)]], [[ardides/legion-of-the-damned-eternal-martyrs|Eternal Martyrs (legion-of-the-damned)]], [[ardides/mandrakes-slither-out-of-sight|Slither Out of Sight (mandrakes)]], [[reglas-faccion/nobz-mob-might-makes-right|Might Makes Right (nobz-mob)]], [[ardides/nobz-mob-get-stuck-in|Get Stuck In (nobz-mob)]], [[ardides/nobz-mob-up-for-a-scrap|Up for a Scrap (nobz-mob)]], [[habilidades/nobz-mob-klaw-boss-squeeze|Squeeze* (nobz-mob)]], [[ardides/ratlings-shoot-and-hide|Shoot and Hide (ratlings)]], [[habilidades/raveners-wrecker-crush|Crush* (raveners)]], [[ardides/scout-squad-ambush|Ambush (scout-squad)]], [[habilidades/tempestus-aquilons-gunfighter-gunfight|Gunfight (tempestus-aquilons)]], [[habilidades/tempestus-aquilons-marksman-sniper-s-vantage|Sniper's Vantage (tempestus-aquilons)]], [[reglas-faccion/wrecka-krew-tanked-up|Tanked Up (wrecka-krew)]], [[ardides/wrecka-krew-amped-up|Amped Up (wrecka-krew)]], [[ardides/wrecka-krew-tuff-gitz|Tuff Gitz (wrecka-krew)]], [[habilidades/wrecka-krew-breaka-boy-demolisha-reckless-temperament|Reckless Temperament (wrecka-krew)]]
+- **opción:** [[conceptos/ordenes|Órdenes]]
+- **requiere:** [[conceptos/contraactuar|Contraactuar]]
+
+Fuente: `LITE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

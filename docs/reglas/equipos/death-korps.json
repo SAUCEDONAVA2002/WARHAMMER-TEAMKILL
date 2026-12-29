@@ -1,0 +1,967 @@
+{
+  "slug": "death-korps",
+  "nombre_oficial": "Death Korps",
+  "nombre_es": "Korps de la Muerte (Krieg)",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Death Korps Team Rules",
+      "version": "PDF 19-11 con Errata November '25",
+      "url": "https://assets.warhammer-community.com/eng_19-11_kill_team_team_rules_death_korps-h6qddfp946-rqpy9vxzf9.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Death Korps",
+      "version": "web",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/death-korps",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 14,
+    "lider": [
+      "Death Korps Watchmaster"
+    ],
+    "reglas": [
+      "1 Watchmaster: boltgun + bayonet, o una de (bolt pistol, plasma pistol, relic laspistol) + una de (chainsword, power weapon).",
+      "4 Troopers (lasgun + bayonet).",
+      "9 operativos más, cada uno solo una vez: Bruiser, Confidant, Gunner (flamer, grenade launcher, meltagun o plasma gun), Medic, Sapper, Sniper, Spotter, Veteran, Vox-Operator, Zealot.",
+      "Puedes cambiar hasta 4 de los Troopers por un ardid Death Korps que te cueste 0 PM toda la batalla (uno por Trooper quitado).",
+      "Arquetipos: Seguridad y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Cada operativo no Trooper",
+        "max": 1
+      },
+      {
+        "operativo": "Trooper",
+        "max": 4
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Guardsmen Orders",
+      "nombre_es": "Órdenes de la Guardia",
+      "resumen": "Como gambito estratégico el Watchmaster da una orden a los Death Korps cercanos; cada operativo usa solo la última que recibió en el punto. Órdenes: Take Aim! (armas a distancia con Ceaseless, salvo mortar barrage y remote detonator), Fix Bayonets! (armas CaC con Ceaseless), Dig In! (con salvación por cobertura repite un dado de defensa al ser disparado) y Move! Move! Move! (+1\" al Reposicionarse)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Siege Warfare",
+      "nombre_es": "Guerra de asedio",
+      "pc": 1,
+      "resumen": "Las armas a distancia ganan Saturate y Accurate 1.",
+      "inferido": true
+    },
+    {
+      "nombre": "Take Cover",
+      "nombre_es": "¡A cubierto!",
+      "pc": 1,
+      "resumen": "Al ser disparado, si retiene una salvación por cobertura mejora su Salvación en 1.",
+      "inferido": true
+    },
+    {
+      "nombre": "Clear the Line",
+      "nombre_es": "Limpiar la línea",
+      "pc": 1,
+      "resumen": "Armas CaC con Accurate 1; además Severe en su territorio o al responder.",
+      "inferido": true
+    },
+    {
+      "nombre": "Regroup",
+      "nombre_es": "Reagruparse",
+      "pc": 1,
+      "resumen": "Aliados cercanos no trabados hacen Dash gratis hacia un operativo elegido; no el mismo punto que Chronometer.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Inspirational Leadership",
+      "nombre_es": "Liderazgo inspirador",
+      "pc": 1,
+      "resumen": "En la activación del Watchmaster o Confidant, da una orden de la Guardia.",
+      "inferido": true
+    },
+    {
+      "nombre": "Combined Arms",
+      "nombre_es": "Armas combinadas",
+      "pc": 1,
+      "resumen": "Contra un enemigo ya disparado por otro Death Korps este punto, repite cualquier dado de ataque.",
+      "inferido": true
+    },
+    {
+      "nombre": "In Life, Shame",
+      "nombre_es": "En la vida, vergüenza",
+      "pc": 1,
+      "resumen": "Un operativo activado con orden de Enfrentarse recibe todas las órdenes de la Guardia.",
+      "inferido": true
+    },
+    {
+      "nombre": "In Death, Atonement",
+      "nombre_es": "En la muerte, expiación",
+      "pc": 1,
+      "resumen": "Si cae un operativo listo fuera de zona de control enemiga, hace una acción gratis antes de retirarse (cuenta como herido).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Chronometer",
+      "nombre_es": "Cronómetro",
+      "resumen": "Gambito una vez por batalla: aliados en tu territorio hacen Dash hacia el enemigo; no el mismo punto que Regroup."
+    },
+    {
+      "nombre": "Comm-Beads",
+      "nombre_es": "Microcomunicadores",
+      "resumen": "Una orden puede darse a un único operativo en vez de a todos los cercanos."
+    },
+    {
+      "nombre": "Hand Axes",
+      "nombre_es": "Hachas de mano",
+      "resumen": "Los Death Korps ganan el arma CaC hand axe (perfil abajo)."
+    },
+    {
+      "nombre": "Gas Bombardment",
+      "nombre_es": "Bombardeo de gas",
+      "resumen": "Gambito una vez por batalla: marcador de gas; operativos a 3\" sufren -1 APL hasta la siguiente fase de Estrategia."
+    }
+  ],
+  "perfiles_extra": [
+    {
+      "nombre": "Hand axe",
+      "kind": "melee",
+      "atk": 3,
+      "hit": 4,
+      "dmg_normal": 3,
+      "dmg_crit": 4,
+      "rules": []
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Death Korps Watchmaster",
+      "nombre_es": "Maestro de guardia",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "LEADER",
+        "WATCHMASTER"
+      ],
+      "opciones_armas": [
+        "boltgun + bayonet",
+        "o (bolt pistol / plasma pistol / relic laspistol) + (chainsword / power weapon)"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Relic laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Adaptive Orders",
+          "nombre_es": "Órdenes adaptables",
+          "pa": null,
+          "resumen": "Si no dio orden como gambito, puede usar Inspirational Leadership por 0 PM en su activación."
+        },
+        {
+          "nombre": "Bring it Down!",
+          "nombre_es": "¡Derribadlo!",
+          "pa": null,
+          "resumen": "Gambito: elige un enemigo; los ataques Death Korps contra él tienen Punishing.",
+          "fuente": "apoyo"
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Confidant",
+      "nombre_es": "Confidente",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "CONFIDANT"
+      ],
+      "opciones_armas": [
+        "boltgun o lasgun + bayonet",
+        "o bolt pistol o relic laspistol + chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Relic laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Second in Command",
+          "nombre_es": "Segundo al mando",
+          "pa": null,
+          "resumen": "Si el Watchmaster cae, puede dar órdenes como gambito el resto de la batalla."
+        },
+        {
+          "nombre": "Directive",
+          "nombre_es": "Directiva",
+          "pa": null,
+          "resumen": "Al activarse (si no usó Second in Command) elige un aliado listo cercano que se activará justo después."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Bruiser",
+      "nombre_es": "Matón",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "BRUISER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Trench club",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Bruiser",
+          "nombre_es": "Matón",
+          "pa": null,
+          "resumen": "Una vez por punto ignora el daño de un éxito normal al combatir o responder; si cae combatiendo, golpea antes con un éxito sin resolver."
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Death Korps Gunner",
+      "nombre_es": "Artillero",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "bayonet + una de: flamer, grenade launcher, meltagun, plasma gun"
+      ],
+      "armas": [
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Death Korps Medic",
+      "nombre_es": "Médico",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "MEDIC"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "Una vez por punto, un Death Korps cercano que iba a caer queda con 1 herida; luego puede hacer Dash hacia el médico; ambos -1 APL."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 1,
+          "resumen": "Un aliado en zona de control recupera hasta 2D3 heridas; no en zona de control enemiga."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Sapper",
+      "nombre_es": "Zapador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SAPPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Remote detonator",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Heavy (Dash only)",
+            "Limited 1",
+            "Piercing 1",
+            "Silent",
+            "Detonate*"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Mine Layer",
+          "nombre_es": "Minador",
+          "pa": null,
+          "resumen": "Puede recoger y colocar el marcador de Mina; al colocarlo hace un Dash gratis."
+        },
+        {
+          "nombre": "Detonate",
+          "nombre_es": "Detonar (regla de arma)",
+          "pa": null,
+          "resumen": "Dispara a cada operativo a 2\" de la Mina (salvo terreno pesado en medio), sin cobertura ni oscurecido; retira el marcador. Lethal 5+ en combate cerrado."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Sniper",
+      "nombre_es": "Francotirador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SNIPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Long-las (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Silent",
+            "Concealed Position*"
+          ]
+        },
+        {
+          "nombre": "Long-las (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Long-las (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position",
+          "nombre_es": "Posición oculta (regla de arma)",
+          "pa": null,
+          "resumen": "El perfil 'concealed' solo se usa en su primer Disparo de la batalla."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Spotter",
+      "nombre_es": "Observador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SPOTTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Mortar barrage",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Heavy (Dash only)",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Spot",
+          "nombre_es": "Marcar",
+          "pa": 1,
+          "resumen": "Apoyo: un enemigo visible; aliados a 3\" que le disparen tienen Seek Light y no puede estar oscurecido."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Trooper",
+      "nombre_es": "Soldado",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro Trooper listo antes que el rival (máx. dos seguidos)."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Veteran",
+      "nombre_es": "Veterano",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "VETERAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bionic arm",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Veteran Guardsman",
+          "nombre_es": "Guardia veterano",
+          "pa": null,
+          "resumen": "Al activarse puede recibir una orden de la Guardia."
+        },
+        {
+          "nombre": "Bionics",
+          "nombre_es": "Biónica",
+          "pa": null,
+          "resumen": "El daño normal de 3 o más le inflige 1 menos."
+        }
+      ]
+    },
+    {
+      "nombre": "Death Korps Vox-Operator",
+      "nombre_es": "Operador de vox",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "VOX-OPERATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bionic arm",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Relay Orders",
+          "nombre_es": "Retransmitir órdenes",
+          "pa": null,
+          "resumen": "Una vez por punto retransmite una orden recibida a todos los Death Korps del tablero; luego -1 APL."
+        },
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Apoyo: un aliado visible a 6\" gana +1 APL hasta el final de su siguiente activación."
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Death Korps Zealot",
+      "nombre_es": "Fanático",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "DEATH KORPS",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "ZEALOT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "The Emperor Protects",
+          "nombre_es": "El Emperador protege",
+          "pa": null,
+          "resumen": "Al ser disparado puede repetir cualquier dado de defensa."
+        },
+        {
+          "nombre": "Uplifting Primer",
+          "nombre_es": "Cartilla edificante",
+          "pa": null,
+          "resumen": "Apoyo: Death Korps a 3\" tienen armas con Severe."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "Texto del PDF desordenado: Watchmaster aparece con 7 u 8 heridas y el Bruiser con 7 u 8. Se usó Wahapedia (Watchmaster 8, resto 7).",
+    "Directive y Second in Command asignados al Confidant y Adaptive Orders al Watchmaster según Wahapedia; el PDF no lo deja claro.",
+    "'Bring it Down!' del Watchmaster solo aparece en Wahapedia; no salió en la lectura del PDF. Confirmar.",
+    "El arma 'Bionic arm' sale tanto en Veteran como en Vox-Operator en la lectura del PDF; el Vox-Operator podría llevar bayonet. Confirmar.",
+    "Peanas 25 mm según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "Faltan 4 operativos: Spotter (mortar barrage), Veteran, Vox-Operator y Zealot. La app tiene 8 tipos.",
+    "Regla de facción parcialmente bien (órdenes), pero 'Estoicismo de Krieg' es inventada; las 4 órdenes oficiales son Take Aim!, Fix Bayonets!, Dig In!, Move! Move! Move!.",
+    "Ardides: '¡Fijen bayonetas!' es una orden, no un ardid; 'En la vida, vergüenza' existe pero con otro efecto (oficial: recibe todas las órdenes al activarse con Enfrentarse). Faltan los demás y todo el equipo (incluye hand axe 3/4+/3/4).",
+    "Watchmaster en la app tiene habilidad inventada; Confidant de la app tiene 'Segundo al mando' bien de nombre pero con efecto de Directive mezclado.",
+    "La regla de cambiar Troopers por ardides a 0 PM no existe en la app."
+  ]
+}

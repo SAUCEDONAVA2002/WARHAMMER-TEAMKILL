@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grafo de reglas de Kill Team</title>
+<meta name="claude:search" content="Grafo navegable de las reglas de Kill Team edición 2024: reglas generales, fases, acciones, reglas de arma, terreno, equipo, 50 equipos con sus ardides, equipo de facción, operativos y armas, todos enlazados. Se busca un concepto, se filtra por equipo o tipo y se recorren sus conexiones en un panel lateral. Parecido a la vista de grafo de una bóveda de Obsidian, en tonos oscuros de grafito con acentos rojo y latón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#121315);--panel:light-dark(#f8f4ea,#1b1d21);--ink:light-dark(#1d1b18,#e9e4d8);--mut:light-dark(#5e574c,#a39d91);--line:light-dark(#d6ccb6,#2c2f35);--red:light-dark(#a3201a,#e0483d);--brass:light-dark(#8a6a12,#d4ad3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{padding:18px 20px 10px;border-bottom:3px solid var(--red)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Barlow Condensed",Impact,sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+input{flex:1 1 220px}
+button{cursor:pointer}button:hover{border-color:var(--brass)}
+button:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:18px;font-size:14px;cursor:pointer;user-select:none;background:var(--panel)}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=false]{opacity:.4}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100vh - 220px);min-height:520px}
+#wrap{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:16px 18px}
+aside h2{font:700 30px/1.05 "Barlow Condensed",Impact,sans-serif;margin:0 0 4px}
+.tipo{font-size:14px;color:var(--brass);font-weight:600}
+.res{margin:10px 0}
+.src{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.src a{color:var(--red)}
+aside h3{font:600 17px/1.2 "Barlow Condensed",sans-serif;margin:16px 0 6px;color:var(--mut)}
+.lk{display:flex;flex-wrap:wrap;gap:5px}
+.lk button{min-height:32px;font-size:14px;padding:0 9px;border-radius:14px;display:inline-flex;align-items:center;gap:6px;text-align:start}
+.lk button i{width:9px;height:9px;border-radius:50%;flex:none}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.stats b{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--red);display:block}
+.stats span{font-size:13px;color:var(--mut)}
+footer{padding:10px 20px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}#wrap{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Grafo de reglas de Kill Team</h1>
+<p>Reglas generales, 50 equipos, ardides, equipo, operativos, armas y reglas de arma, todo conectado. Edición 2024 con erratas hasta el 2 de diciembre de 2026. Resúmenes propios con su fuente oficial.</p>
+<div class="stats" id="stats"></div>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Buscar: Severe, Kasrkin, Contraactuar, Stronghold…" autocomplete="off" list="sug">
+<datalist id="sug"></datalist>
+<select id="team" aria-label="Equipo"><option value="">Solo reglas generales</option><option value="*">Todos los equipos</option></select>
+<button id="fit" type="button">Encuadrar</button>
+<button id="back" type="button">Atrás</button>
+</div>
+<div class="chips" id="chips"></div>
+<main>
+<div id="wrap"><canvas id="cv"></canvas><div id="load">Cargando grafo…</div><div id="hint">Arrastra para mover · rueda o pellizco para acercar · toca un punto para ver sus conexiones</div></div>
+<aside id="side"><h2>Empieza por un concepto</h2><p class="res">Busca arriba o toca un punto. El panel muestra el resumen, la fuente oficial y todas sus conexiones; cada conexión es un botón para seguir navegando.</p></aside>
+</main>
+<footer>Fuentes y versiones en <code>docs/reglas/FUENTES.md</code> del repositorio de TeamKill. Texto resumido con redacción propia; para el texto exacto abre el documento oficial enlazado en cada nodo. Lo marcado como apoyo o inferido falta confirmarlo.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const TIPOS = {
+  concepto:["Concepto general","#d4ad3b"], accion:["Acción universal","#e0483d"], regla_arma:["Regla de arma","#f08c3a"],
+  temporada:["Temporada","#9aa0a6"], equipo:["Equipo","#5aa9e6"], regla_faccion:["Regla de facción","#8f7ae5"],
+  ardid_estrategia:["Ardid de estrategia","#4fc3a1"], ardid_tiroteo:["Ardid de tiroteo","#2e9c7c"], equipo_faccion:["Equipo de facción","#c77dba"],
+  operativo:["Operativo","#e8e1cf"], arma:["Arma","#b9886a"], habilidad:["Habilidad","#7f8c99"], accion_unica:["Acción única","#c0605a"], palabra_clave:["Palabra clave","#6b6f76"]
+};
+const GEN = new Set(["concepto","accion","regla_arma","temporada"]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const on = {}; Object.keys(TIPOS).forEach(k => on[k] = !["habilidad","palabra_clave"].includes(k));
+let N=[], E=[], R=[], byId=new Map(), adj=[], deg=[], teams=[], sel=-1, hist=[], vis=[], visE=[], sim, tr=d3.zoomIdentity, hover=-1;
+const cv=$("cv"), ctx=cv.getContext("2d");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+$("chips").innerHTML = Object.entries(TIPOS).map(([k,[l,c]]) => `<span class="chip" role="button" tabindex="0" aria-pressed="${on[k]}" data-k="${k}"><i style="background:${c}"></i>${l}</span>`).join("");
+$("chips").addEventListener("click", e => { const c=e.target.closest(".chip"); if(!c) return; on[c.dataset.k]=!on[c.dataset.k]; c.setAttribute("aria-pressed", on[c.dataset.k]); build(); });
+$("chips").addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.target.click(); } });
+
+fetch("grafo.json").then(r => r.json()).then(d => {
+  R = d.r;
+  N = d.n.map((a,i) => ({i, id:a[0], label:a[1], tipo:a[2], equipo:a[3], res:a[4], src:a[5]}));
+  N.forEach(n => byId.set(n.id, n.i));
+  adj = N.map(() => []); deg = N.map(() => 0);
+  E = d.e.map(([s,t,r]) => { adj[s].push([t,r,1]); adj[t].push([s,r,0]); deg[s]++; deg[t]++; return {s,t,r}; });
+  teams = N.filter(n => n.tipo==="equipo").sort((a,b) => a.label.localeCompare(b.label));
+  $("team").insertAdjacentHTML("beforeend", teams.map(t => `<option value="${esc(t.equipo)}">${esc(t.label)}</option>`).join(""));
+  $("sug").innerHTML = N.filter(n => !["habilidad","palabra_clave"].includes(n.tipo)).slice(0,4000).map(n => `<option value="${esc(n.label + (n.equipo && n.tipo!=="equipo" ? " · "+n.equipo : ""))}">`).join("");
+  const cnt = t => N.filter(n => n.tipo===t).length;
+  $("stats").innerHTML = [[N.length,"conceptos"],[E.length,"conexiones"],[teams.length,"equipos"],[cnt("operativo"),"operativos"],[cnt("arma"),"armas"],[cnt("ardid_estrategia")+cnt("ardid_tiroteo"),"ardides"]].map(([v,l]) => `<div><b>${v.toLocaleString("es")}</b><span>${l}</span></div>`).join("");
+  $("load").remove();
+  build();
+  const start = byId.get("c/punto-de-inflexion"); if (start!==undefined) select(start, false);
+}).catch(() => { $("load").textContent = "No se pudo cargar el grafo."; });
+
+function build(keep) {
+  const tv = $("team").value;
+  const inView = n => on[n.tipo] && (GEN.has(n.tipo) || tv==="*" || (tv && n.equipo===tv) || (n.tipo==="palabra_clave" && tv) );
+  let set = new Set(N.filter(inView).map(n => n.i));
+  if (tv && tv!=="*") { // palabras clave solo las del equipo
+    N.forEach(n => { if (n.tipo==="palabra_clave" && set.has(n.i) && !adj[n.i].some(([o]) => N[o].equipo===tv)) set.delete(n.i); });
+  }
+  if (sel>=0) { set.add(sel); adj[sel].forEach(([o]) => { if (on[N[o].tipo]) set.add(o); }); }
+  const old = new Map(vis.map(v => [v.i, v]));
+  vis = [...set].map(i => old.get(i) || {i, x:(Math.random()-.5)*400, y:(Math.random()-.5)*400});
+  const idx = new Map(vis.map((v,k) => [v.i, k]));
+  visE = E.filter(e => idx.has(e.s) && idx.has(e.t)).map(e => ({source:idx.get(e.s), target:idx.get(e.t), r:e.r, s:e.s, t:e.t}));
+  if (sim) sim.stop();
+  const big = vis.length > 1500;
+  sim = d3.forceSimulation(vis)
+    .force("link", d3.forceLink(visE).distance(l => GEN.has(N[l.s].tipo)&&GEN.has(N[l.t].tipo) ? 70 : 38).strength(big ? .25 : .5))
+    .force("charge", d3.forceManyBody().strength(big ? -22 : -90).theta(.9).distanceMax(big ? 300 : 500))
+    .force("x", d3.forceX().strength(.03)).force("y", d3.forceY().strength(.03))
+    .alphaDecay(big ? .05 : .03).on("tick", draw);
+  if (!keep) setTimeout(fit, big ? 1800 : 900);
+}
+function r(i){ return 3 + Math.min(14, Math.sqrt(deg[i])*1.1) * (GEN.has(N[i].tipo) || N[i].tipo==="equipo" ? 1.2 : .8); }
+function size(){ const b=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=b.width*d; cv.height=b.height*d; ctx.setTransform(d,0,0,d,0,0); draw(); }
+const ro = new ResizeObserver(size); ro.observe(cv);
+function draw(){
+  const b=cv.getBoundingClientRect(); ctx.save(); ctx.clearRect(0,0,b.width,b.height);
+  ctx.translate(b.width/2+tr.x, b.height/2+tr.y); ctx.scale(tr.k,tr.k);
+  const nb = new Set(sel>=0 ? adj[sel].map(([o])=>o) : []);
+  ctx.lineWidth = 1/tr.k;
+  for (const l of visE) {
+    const hot = sel>=0 && (l.s===sel || l.t===sel);
+    ctx.strokeStyle = hot ? css("--red") : css("--line"); ctx.globalAlpha = hot ? .9 : (sel>=0 ? .25 : .5);
+    ctx.beginPath(); ctx.moveTo(l.source.x,l.source.y); ctx.lineTo(l.target.x,l.target.y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  const ink = css("--ink");
+  for (const v of vis) {
+    const n=N[v.i], rr=r(v.i), dim = sel>=0 && v.i!==sel && !nb.has(v.i);
+    ctx.globalAlpha = dim ? .3 : 1; ctx.fillStyle = TIPOS[n.tipo][1];
+    ctx.beginPath(); ctx.arc(v.x,v.y,rr,0,7); ctx.fill();
+    if (v.i===sel || v.i===hover) { ctx.lineWidth=3/tr.k; ctx.strokeStyle=css("--brass"); ctx.stroke(); }
+  }
+  ctx.globalAlpha = 1; ctx.fillStyle = ink; ctx.textAlign="center";
+  const fs = 12/tr.k; ctx.font = `600 ${fs}px Barlow, sans-serif`;
+  for (const v of vis) {
+    const show = v.i===sel || v.i===hover || nb.has(v.i) || (tr.k>1.6) || (GEN.has(N[v.i].tipo) && deg[v.i]>25) || N[v.i].tipo==="equipo" && tr.k>.7;
+    if (show) ctx.fillText(N[v.i].label.slice(0,38), v.x, v.y - r(v.i) - 3/tr.k);
+  }
+  ctx.restore();
+}
+function pick(px,py){
+  const b=cv.getBoundingClientRect(); const x=(px-b.left-b.width/2-tr.x)/tr.k, y=(py-b.top-b.height/2-tr.y)/tr.k;
+  let best=-1, bd=1e9; for (const v of vis){ const d=(v.x-x)**2+(v.y-y)**2, rr=r(v.i)+6/tr.k; if (d<rr*rr && d<bd){bd=d;best=v.i;} } return best;
+}
+const zoom = d3.zoom().scaleExtent([.08,8]).filter(e => !e.button).on("zoom", e => { tr=e.transform; draw(); });
+d3.select(cv).call(zoom).on("dblclick.zoom", null);
+let down=null;
+cv.addEventListener("pointerdown", e => down=[e.clientX,e.clientY]);
+cv.addEventListener("pointerup", e => { if (down && Math.hypot(e.clientX-down[0], e.clientY-down[1])<6){ const p=pick(e.clientX,e.clientY); if(p>=0) select(p); } down=null; });
+cv.addEventListener("pointermove", e => { const p=pick(e.clientX,e.clientY); if(p!==hover){hover=p; cv.style.cursor=p>=0?"pointer":"grab"; draw();} });
+function fit(){
+  if (!vis.length) return; const b=cv.getBoundingClientRect();
+  const xs=vis.map(v=>v.x), ys=vis.map(v=>v.y), w=Math.max(...xs)-Math.min(...xs)+80, h=Math.max(...ys)-Math.min(...ys)+80;
+  const k=Math.min(4, Math.max(.08, Math.min(b.width/w, b.height/h)));
+  const cx=(Math.max(...xs)+Math.min(...xs))/2, cy=(Math.max(...ys)+Math.min(...ys))/2;
+  d3.select(cv).transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(-cx*k, -cy*k).scale(k));
+}
+function center(i){ const v=vis.find(v=>v.i===i); if(!v) return; const k=Math.max(tr.k,1.2); d3.select(cv).transition().duration(450).call(zoom.transform, d3.zoomIdentity.translate(-v.x*k,-v.y*k).scale(k)); }
+function select(i, push=true){
+  if (push && sel>=0) hist.push(sel);
+  sel=i; const n=N[i];
+  if (n.equipo && $("team").value!=="*" && $("team").value!==n.equipo && n.tipo!=="palabra_clave") $("team").value=n.equipo;
+  build(true); setTimeout(()=>center(i), 350); panel(i);
+}
+function panel(i){
+  const n=N[i], g={};
+  adj[i].forEach(([o,ri,out]) => { const key=(out?"":"← ")+R[ri]; (g[key] ||= []).push(o); });
+  const src = /^https?:/.test(n.src) ? `<a href="${esc(n.src)}" target="_blank" rel="noopener">${esc(n.src.replace(/^https?:\/\//,"").slice(0,70))}</a>` : `clave <b>${esc(n.src)}</b> en FUENTES.md`;
+  $("side").innerHTML = `<div class="tipo">${esc(TIPOS[n.tipo][0])}${n.equipo && n.tipo!=="equipo" ? " · "+esc(N[byId.get("t/"+n.equipo)]?.label||n.equipo) : ""}</div>
+   <h2>${esc(n.label)}</h2><p class="res">${esc(n.res)}</p><div class="src">Fuente: ${src}</div>
+   ${Object.entries(g).sort((a,b)=>a[0].startsWith("←")-b[0].startsWith("←")).map(([k,arr]) => `<h3>${esc(k)} (${arr.length})</h3><div class="lk">${arr.slice(0,150).map(o => `<button type="button" data-i="${o}"><i style="background:${TIPOS[N[o].tipo][1]}"></i>${esc(N[o].label)}${N[o].equipo&&N[o].equipo!==n.equipo&&N[o].tipo!=="equipo"?" · "+esc(N[o].equipo):""}</button>`).join("")}${arr.length>150?`<span class="src">… y ${arr.length-150} más</span>`:""}</div>`).join("")}`;
+}
+$("side").addEventListener("click", e => { const b=e.target.closest("button[data-i]"); if (b) select(+b.dataset.i); });
+$("team").addEventListener("change", () => { sel=-1; build(); });
+$("fit").addEventListener("click", fit);
+$("back").addEventListener("click", () => { if (hist.length) select(hist.pop(), false); });
+$("q").addEventListener("change", () => {
+  const q=$("q").value.split(" · ")[0].trim().toLowerCase(), t=$("q").value.split(" · ")[1];
+  if (!q) return;
+  const hit = N.find(n => n.label.toLowerCase()===q && (!t || n.equipo===t)) || N.find(n => n.label.toLowerCase().includes(q));
+  if (hit) { if (!on[hit.tipo]) { on[hit.tipo]=true; document.querySelector(`.chip[data-k="${hit.tipo}"]`).setAttribute("aria-pressed","true"); } select(hit.i); }
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+{
+  "slug": "hierotek-circle",
+  "nombre_oficial": "Hierotek Circle",
+  "nombre_es": "Círculo Hierotek",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Hierotek Circle Team Rules",
+      "version": "Errata November '26, publicado el 2 dic. 2026 (archivo eng_02-12): Canoptek Repair pasa de 2D3 a D3+3 heridas",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_hierotek_circle-hvibgju874-tpilpli4bp.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (artículo)",
+      "version": "2 dic. 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Hierotek Circle",
+      "version": "lista December 2026 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/hierotek-circle",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Chronomancer",
+      "Psychomancer",
+      "Technomancer"
+    ],
+    "reglas": [
+      "1 Cryptek líder: Chronomancer (aeonstave o entropic lance), Psychomancer o Technomancer.",
+      "1 Plasmacyte Accelerator y 1 Plasmacyte Reanimator obligatorios.",
+      "5 operativos más entre Apprentek, Deathmark, Immortal Despotek e Immortal Guardian (Despotek y Guardian: gauss blaster + bayonet o tesla carbine + bayonet).",
+      "Cada tipo solo una vez salvo Deathmark e Immortal Guardian."
+    ],
+    "limites": [
+      {
+        "operativo": "Plasmacyte Accelerator",
+        "max": 1
+      },
+      {
+        "operativo": "Plasmacyte Reanimator",
+        "max": 1
+      },
+      {
+        "operativo": "Apprentek",
+        "max": 1
+      },
+      {
+        "operativo": "Immortal Despotek",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Reanimation Protocols",
+      "nombre_es": "Protocolos de reanimación",
+      "resumen": "La primera vez que cada operativo tuyo queda incapacitado, deja un marcador de Reanimación en su rango de control. En el paso de preparación de cada fase de estrategia eliges un marcador y tiras D6: con 1-2 pruebas con otro, con 3+ ese operativo se reanima con 1 herida a 3\" de su marcador (fuera de rango de control enemigo), preparado y con la orden que elijas. Cada marcador se elige una vez por punto de inflexión."
+    },
+    {
+      "nombre": "Magnify",
+      "nombre_es": "Magnificar",
+      "resumen": "Al disparar un arma con Magnify puedes usar un Apprentek o Cryptek con orden Engage, visible y fuera de rango de control enemigo, como operativo activo para comprobar objetivo, cobertura y oscurecimiento; el arma gana Ceaseless en esa acción."
+    },
+    {
+      "nombre": "Living Metal",
+      "nombre_es": "Metal viviente",
+      "resumen": "En el paso de preparación, antes de otras reglas de facción, cada operativo tuyo recupera D3+1 heridas (tiradas por separado)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Relentless Onslaught",
+      "nombre_es": "Embate implacable",
+      "pc": 1,
+      "resumen": "Las armas a distancia ganan Balanced al disparar a enemigos a 8\" o menos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Undying Androids",
+      "nombre_es": "Androides imperecederos",
+      "pc": 1,
+      "resumen": "Cuando disparan a un operativo tuyo y no puedes retener salvaciones por cobertura, retienes un dado de defensa como éxito normal sin tirarlo.",
+      "inferido": true
+    },
+    {
+      "nombre": "Methodical Elimination",
+      "nombre_es": "Eliminación metódica",
+      "pc": 1,
+      "resumen": "Las armas cuerpo a cuerpo ganan Accurate 1 (Accurate 2 si combate sin haberse movido más que su Movimiento o si replica).",
+      "inferido": true
+    },
+    {
+      "nombre": "Command Underlings",
+      "nombre_es": "Ordenar a los subordinados",
+      "pc": 1,
+      "resumen": "Elige: un operativo tuyo visible a 6\" de un Cryptek hace un Dash gratis, o un no-Cryptek visible a 3\" de un Apprentek hace un Dash gratis.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Cortical Control",
+      "nombre_es": "Control cortical",
+      "pc": 1,
+      "resumen": "Cuando un Apprentek o Cryptek hace una acción de apoyo, ignora el requisito de distancia para elegir al otro operativo (sigue haciendo falta visibilidad).",
+      "inferido": true
+    },
+    {
+      "nombre": "Reanimated Function",
+      "nombre_es": "Función reanimada",
+      "pc": 1,
+      "resumen": "Un marcador de Reanimación cuenta como operativo tuyo con APL 1 para controlar marcadores hasta el siguiente punto de inflexión (no sirve para la op táctica Martyrs).",
+      "inferido": true
+    },
+    {
+      "nombre": "Living Lightning",
+      "nombre_es": "Relámpago viviente",
+      "pc": 1,
+      "resumen": "Al disparar una tesla carbine un Immortal, usa Blast 2\" en vez de 2\" Devastating 1 en esa acción.",
+      "inferido": true
+    },
+    {
+      "nombre": "Dimensional Ambush",
+      "nombre_es": "Emboscada dimensional",
+      "pc": 1,
+      "resumen": "En la activación de un Deathmark con orden Conceal puede hacer Guard sin importar la zona; al interrumpir para disparar o combatir su orden pasa a Engage.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Magnification Conduits",
+      "nombre_es": "Conductos de magnificación",
+      "resumen": "Una vez por punto de inflexión, al disparar un Apprentek o Cryptek, otro operativo tuyo visible con orden Engage (no Plasmacyte ni en rango de control enemigo) cuenta como operativo activo para Magnify."
+    },
+    {
+      "nombre": "Phase Shifter",
+      "nombre_es": "Desfasador",
+      "resumen": "Una vez por punto de inflexión, cuando disparan a un Cryptek, empeora en 1 el Piercing del atacante (Piercing 1 se ignora)."
+    },
+    {
+      "nombre": "Tesseract Cube",
+      "nombre_es": "Cubo teseracto",
+      "resumen": "En el paso de preparación, si hay un Cryptek apto, tira D6: con 4+ ganas 1 PC; con 1 queda inutilizado el resto de la batalla. Máximo 2 PC en total."
+    },
+    {
+      "nombre": "Tesla Weave",
+      "nombre_es": "Trama tesla",
+      "resumen": "Una vez por punto de inflexión, cuando un enemigo termina un Charge con operativos tuyos en su rango de control, sufre D3+1 de daño."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Chronomancer",
+      "nombre_es": "Cronomante",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 40,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "LEADER",
+        "CRYPTEK",
+        "CHRONOMANCER"
+      ],
+      "opciones_armas": [
+        "aeonstave (perfiles a distancia y cuerpo a cuerpo)",
+        "o entropic lance (ambos perfiles)"
+      ],
+      "armas": [
+        {
+          "nombre": "Aeonstave (ranged)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Blast 2\"",
+            "Lethal 5+",
+            "Stun",
+            "Magnify"
+          ]
+        },
+        {
+          "nombre": "Entropic lance (ranged)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Piercing 1",
+            "Magnify"
+          ]
+        },
+        {
+          "nombre": "Aeonstave (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Entropic lance (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 6,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Interstitial Command",
+          "nombre_es": "Mando intersticial",
+          "pa": 1,
+          "resumen": "Otro operativo tuyo a 6\" (no Apprentek ni Cryptek) hace gratis una acción de 1 PA; durante ella no puede moverse ni recolocarse más de 2\"."
+        },
+        {
+          "nombre": "Timesplinter",
+          "nombre_es": "Astilla temporal",
+          "pa": 1,
+          "resumen": "Retira un operativo tuyo agotado a 5\" y vuelve a colocarlo a 5\". No en el primer punto de inflexión y una vez por punto de inflexión."
+        },
+        {
+          "nombre": "Countertemporal Nanomine",
+          "nombre_es": "Nanomina contratemporal",
+          "pa": 1,
+          "resumen": "Coloca un marcador a 8\": los enemigos a 4\" pierden 2\" de Movimiento hasta su siguiente activación, su incapacitación o repetir la acción."
+        },
+        {
+          "nombre": "Chronometron",
+          "nombre_es": "Cronómetron",
+          "pa": 1,
+          "resumen": "Apoyo: elige un operativo tuyo visible a 6\"; los enemigos que le disparan, combaten o replican restan 1 al Ataque de sus armas hasta el inicio de la siguiente activación del Chronomancer. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Psychomancer",
+      "nombre_es": "Psicomante",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 40,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "LEADER",
+        "CRYPTEK",
+        "PSYCHOMANCER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Abyssal lance (ranged)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Blast 2\"",
+            "2\" Devastating 1",
+            "Piercing 2",
+            "Magnify"
+          ]
+        },
+        {
+          "nombre": "Abyssal lance (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Devastating 1"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Interstitial Command",
+          "nombre_es": "Mando intersticial",
+          "pa": 1,
+          "resumen": "Otro operativo tuyo a 6\" (no Apprentek ni Cryptek) hace gratis una acción de 1 PA; durante ella no puede moverse ni recolocarse más de 2\"."
+        },
+        {
+          "nombre": "Harbinger of Despair",
+          "nombre_es": "Heraldo de la desesperación",
+          "pa": 1,
+          "resumen": "Coloca un marcador de Desesperación: enemigos a 2\" pagan 1 PA más por Pick Up Marker y acciones de misión, y el APL total enemigo que disputa baja 1. Dura hasta su siguiente activación, incapacitación o repetir la acción."
+        },
+        {
+          "nombre": "Nightmare Shroud",
+          "nombre_es": "Velo de pesadilla",
+          "pa": 1,
+          "resumen": "Hasta su siguiente activación, los enemigos a 4\" no pueden repetir dados de ataque ni retener como crítico resultados menores de 6."
+        },
+        {
+          "nombre": "Vision of Madness",
+          "nombre_es": "Visión de la locura",
+          "pa": 1,
+          "resumen": "Un enemigo visible recibe ficha de Locura: al intentar activarlo el rival tira D6 y con resultado igual o mayor que su APL no puede activarse."
+        }
+      ]
+    },
+    {
+      "nombre": "Technomancer",
+      "nombre_es": "Tecnomante",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 50,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "LEADER",
+        "CRYPTEK",
+        "TECHNOMANCER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Staff of light (ranged)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending",
+            "Magnify"
+          ]
+        },
+        {
+          "nombre": "Staff of light (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Interstitial Command",
+          "nombre_es": "Mando intersticial",
+          "pa": 1,
+          "resumen": "Otro operativo tuyo a 6\" (no Apprentek ni Cryptek) hace gratis una acción de 1 PA; durante ella no puede moverse ni recolocarse más de 2\"."
+        },
+        {
+          "nombre": "Canoptek Repair",
+          "nombre_es": "Reparación canóptica",
+          "pa": 1,
+          "resumen": "Apoyo: un operativo tuyo visible a 6\" recupera hasta D3+3 heridas (antes 2D3; cambio de la errata publicada el 2 dic. 2026). No en rango de control enemigo ni si otro operativo tuyo ya la hizo en este punto de inflexión."
+        },
+        {
+          "nombre": "Augment Weapon",
+          "nombre_es": "Aumentar arma",
+          "pa": 1,
+          "resumen": "Apoyo: un arma de un operativo tuyo visible a 6\" gana dos de Lethal 5+, Rending, Saturate o Severe hasta su siguiente activación, su incapacitación o repetir la acción."
+        },
+        {
+          "nombre": "Reinforce Metal",
+          "nombre_es": "Reforzar metal",
+          "pa": 1,
+          "resumen": "Apoyo: un operativo tuyo visible a 6\" sufre 1 menos de cada dado de ataque que le haría 3 o más, hasta su siguiente activación, su incapacitación o repetir la acción."
+        }
+      ]
+    },
+    {
+      "nombre": "Plasmacyte Accelerator",
+      "nombre_es": "Plasmacito acelerador",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "PLASMACYTE",
+        "ACCELERATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Spark",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 4\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Scuttler",
+          "nombre_es": "Correteador",
+          "pa": null,
+          "resumen": "Con orden Conceal y en cobertura no es objetivo válido salvo desde 2\"; Fall Back le cuesta 1 PA menos; solo usa armas de su ficha y como acción única solo Accelerate."
+        },
+        {
+          "nombre": "Accelerate",
+          "nombre_es": "Acelerar",
+          "pa": 1,
+          "resumen": "Un Deathmark o Immortal tuyo visible a 6\" gana +1 APL hasta el final de su siguiente activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Plasmacyte Reanimator",
+      "nombre_es": "Plasmacito reanimador",
+      "apl": 2,
+      "mov": 7,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "MEDIC",
+        "PLASMACYTE",
+        "REANIMATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Atomiser beam",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Scuttler",
+          "nombre_es": "Correteador",
+          "pa": null,
+          "resumen": "Con orden Conceal y en cobertura no es objetivo válido salvo desde 2\"; Fall Back le cuesta 1 PA menos; solo usa armas de su ficha y como acción única solo Reanimate."
+        },
+        {
+          "nombre": "Reanimate",
+          "nombre_es": "Reanimar",
+          "pa": 1,
+          "resumen": "Elige un marcador de Reanimación visible a 6\" y tira D6: con 3+ ese operativo se reanima. Si gastas 2 PA, es automático. Si ya estaba agotado en este punto de inflexión, vuelve agotado."
+        }
+      ]
+    },
+    {
+      "nombre": "Apprentek",
+      "nombre_es": "Aprendiz tecnomántico (Apprentek)",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 11,
+      "base_mm": 32,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "APPRENTEK"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Arcane conduit (ranged)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Magnify"
+          ]
+        },
+        {
+          "nombre": "Arcane conduit (melee)",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Apprentek Assistance",
+          "nombre_es": "Asistencia del aprendiz",
+          "pa": null,
+          "resumen": "Tiene las mismas acciones únicas que tu Cryptek elegido, pero solo puede hacer una de ellas por punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Deathmark",
+      "nombre_es": "Marcamuerte",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "DEATHMARK"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Synaptic disintegrator",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy (Dash only)",
+            "Piercing 1",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Deathmarked",
+          "nombre_es": "Marcado para morir",
+          "pa": null,
+          "resumen": "Tras un disparo, si el objetivo principal no queda incapacitado recibe tu ficha Deathmarked; tus Deathmark que disparen a enemigos con ella ganan Seek."
+        },
+        {
+          "nombre": "Multi-dimensional Vision",
+          "nombre_es": "Visión multidimensional",
+          "pa": 1,
+          "resumen": "Hasta su siguiente activación, los enemigos no pueden estar oscurecidos cuando dispara."
+        }
+      ]
+    },
+    {
+      "nombre": "Immortal Despotek",
+      "nombre_es": "Inmortal Despotek",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 11,
+      "base_mm": 32,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "IMMORTAL",
+        "DESPOTEK"
+      ],
+      "opciones_armas": [
+        "gauss blaster + bayonet",
+        "o tesla carbine + bayonet"
+      ],
+      "armas": [
+        {
+          "nombre": "Gauss blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Tesla carbine",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "2\" Devastating 1"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Steadfast",
+          "nombre_es": "Inquebrantable",
+          "pa": null,
+          "resumen": "Para determinar el control de marcadores su APL cuenta como 3, por encima de cualquier cambio."
+        },
+        {
+          "nombre": "Interstitial Command",
+          "nombre_es": "Mando intersticial",
+          "pa": 1,
+          "resumen": "Otro operativo tuyo a 6\" hace gratis una acción de 1 PA (no Accelerate); durante ella no puede moverse ni recolocarse más de 2\"."
+        }
+      ]
+    },
+    {
+      "nombre": "Immortal Guardian",
+      "nombre_es": "Inmortal Guardián",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "HIEROTEK CIRCLE",
+        "NECRON",
+        "IMMORTAL",
+        "GUARDIAN"
+      ],
+      "opciones_armas": [
+        "gauss blaster + bayonet",
+        "o tesla carbine + bayonet"
+      ],
+      "armas": [
+        {
+          "nombre": "Gauss blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Tesla carbine",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "2\" Devastating 1"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Steadfast",
+          "nombre_es": "Inquebrantable",
+          "pa": null,
+          "resumen": "Para determinar el control de marcadores su APL cuenta como 3, por encima de cualquier cambio."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024) marcado como inferido.",
+    "El PDF de diciembre titula su errata 'November '26' aunque se publicó el 2 dic. 2026; el cambio a D3+3 en Canoptek Repair está confirmado en el PDF y en el artículo oficial.",
+    "La extracción del PDF desordena qué acción va en qué ficha (Canoptek Repair aparece junto al Psychomancer, Nightmare Shroud junto al Chronomancer); la errata y Wahapedia confirman Canoptek Repair, Augment Weapon y Reinforce Metal en el Technomancer y Nightmare Shroud en el Psychomancer.",
+    "Interstitial Command del Chronomancer: la extracción no lo lista en su bloque pero la errata lo nombra para los tres Cryptek; se incluye.",
+    "Peanas (40/40/50/25/32 mm) según Wahapedia (apoyo)."
+  ],
+  "diferencias_con_app": [
+    "La app trae solo 5 tipos; faltan Plasmacyte Accelerator, Plasmacyte Reanimator (ambos obligatorios), Apprentek y Deathmark. teamSize 8 coincide pero la composición no.",
+    "Technomancer: la app no tiene Canoptek Repair con D3+3 (cambio de dic. 2026) ni Augment Weapon / Reinforce Metal; usa 'Ritos de reanimación' inventado. Peana 50 mm coincide.",
+    "Reglas de facción: la app tiene 'Protocolos de Reanimación' (nombre correcto, contenido a revisar) y 'Órdenes del Criptecnólogo' inventada; faltan Magnify y Living Metal (D3+1 heridas cada punto de inflexión).",
+    "Ardides inventados ('Protocolo del Guardián Eterno', 'Disparo gauss implacable', 'Intervención de Plasmacita', 'Salto cronométrico'); oficiales: Relentless Onslaught, Undying Androids, Methodical Elimination, Command Underlings / Cortical Control, Reanimated Function, Living Lightning, Dimensional Ambush.",
+    "Perfiles de armas de Crypteks e Immortals coinciden en números; las reglas van en español ('Área 2\"', 'Magnificar*') en lugar de cadenas canónicas.",
+    "Falta equipo de facción (Magnification Conduits, Phase Shifter, Tesseract Cube, Tesla Weave)."
+  ]
+}

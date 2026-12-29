@@ -1,0 +1,662 @@
+{
+  "slug": "gellerpox-infected",
+  "nombre_oficial": "Gellerpox Infected",
+  "nombre_es": "Infectados por la Gellerpox",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Gellerpox Infected Team Rules",
+      "version": "PDF 17-12 con Errata October '25 (Rust Emanations)",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_gellerpox_infected-sqrxy2hexz-wnoxt5c43h.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Gellerpox Infected",
+      "version": "web",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/gellerpox-infected",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Vulgrar Thrice-Cursed"
+    ],
+    "reglas": [
+      "Equipo fijo de 11: Vulgrar Thrice-Cursed, Bloatspawn, Fleshscreamer, Lumberghast, 4 Glitchlings, 1 Mutant (frag grenade + heavy axe) y 2 Mutants (frag grenade + improvised weapon).",
+      "Con el equipo de facción Mutoid Vermin se añaden 4 Mutoid Vermin elegidos entre Cursemite, Eyestinger Swarm y Sludge-grub.",
+      "Arquetipos: Seguridad y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Glitchling",
+        "max": 4
+      },
+      {
+        "operativo": "Mutant",
+        "max": 3
+      },
+      {
+        "operativo": "Mutoid Vermin (con equipo)",
+        "max": 4
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Techno-curse",
+      "nombre_es": "Tecnomaldición",
+      "resumen": "Al final de la selección eliges una maldición; los enemigos dentro de su rango de infección sufren el síntoma. Barrelwarp (2\" de un Gellerpox no Vermin o 3\" de un Glitchling): armas a distancia enemigas -1 Atk. Screaming Rustspikes (zona de control): cada fallo descartado del enemigo al combatir le hace 1 de daño. Viral Vox-static (3\" o 4\" de un Glitchling): el enemigo no puede ganar cambios positivos de APL."
+    },
+    {
+      "nombre": "Nightmare Hulks",
+      "nombre_es": "Moles de pesadilla",
+      "resumen": "Los enemigos no usan terreno ligero como cobertura contra ellos; no hacen acciones únicas y pagan +1 PA en Recoger marcador y acciones de misión (excepciones: Vulgrar y Operate Hatch)."
+    },
+    {
+      "nombre": "Revoltingly Resilient",
+      "nombre_es": "Asquerosamente resistente",
+      "resumen": "Cuando un dado inflige 3 o más de daño a un Nightmare Hulk o Mutant, tira D6: con 4+ ese daño baja en 1."
+    },
+    {
+      "nombre": "Mutoid Vermin",
+      "nombre_es": "Alimañas mutoides",
+      "resumen": "Acciones limitadas y solo armas de ficha; Retroceder cuesta 1 PA menos; no controlan marcadores, no cuentan para ops de matar/eliminar ni bloquean movimiento enemigo."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Drawn to the Hum",
+      "nombre_es": "Atraídos por el zumbido",
+      "pc": 1,
+      "resumen": "Eliges un objetivo: Reposicionar o Cargar gana +1\" si acaba a 2\" de él.",
+      "inferido": true
+    },
+    {
+      "nombre": "Rust Emanations",
+      "nombre_es": "Emanaciones de óxido",
+      "pc": 1,
+      "resumen": "Mientras un Gellerpox (no Vermin) combate o responde, el rival no puede retener treses como éxitos (errata oct. 2025).",
+      "inferido": true
+    },
+    {
+      "nombre": "Plagueridden Determination",
+      "nombre_es": "Determinación apestada",
+      "pc": 1,
+      "resumen": "Al disparar a un Gellerpox no Vermin con orden de Enfrentarse, repite un dado de defensa.",
+      "inferido": true
+    },
+    {
+      "nombre": "Blessings of Infection",
+      "nombre_es": "Bendiciones de la infección",
+      "pc": 1,
+      "resumen": "Al combatir o responder puede convertir resultados descartando dados (fallo a éxito o éxito a crítico).",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Putrescent Demise",
+      "nombre_es": "Muerte putrefacta",
+      "pc": 1,
+      "resumen": "Cuando cae un operativo no Vermin, inflige 1 de daño (D3 si es Hulk) a enemigos visibles a 2\".",
+      "inferido": true
+    },
+    {
+      "nombre": "Frightening Onslaught",
+      "nombre_es": "Embate aterrador",
+      "pc": 1,
+      "resumen": "Tras combatir, un Nightmare Hulk puede combatir otra vez gratis.",
+      "inferido": true
+    },
+    {
+      "nombre": "Revolting Technology",
+      "nombre_es": "Tecnología repugnante",
+      "pc": 1,
+      "resumen": "Cuando un enemigo dispara a un aliado, sus armas ganan Hot y puedes modificar en 1 esa tirada.",
+      "inferido": true
+    },
+    {
+      "nombre": "Barge",
+      "nombre_es": "Embestida",
+      "pc": 1,
+      "resumen": "Un Hulk puede moverse a través y dentro de zona de control enemiga, y Cargar o Reposicionarse desde ella.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Mutated Symptoms",
+      "nombre_es": "Síntomas mutados",
+      "resumen": "Una vez por batalla un operativo activado gana otra Techno-curse hasta fin del punto."
+    },
+    {
+      "nombre": "Plague Bellows",
+      "nombre_es": "Fuelles de plaga",
+      "resumen": "Al ser disparado un Hulk a más de 6\", retiene un 3 de defensa como normal."
+    },
+    {
+      "nombre": "Mutoid Vermin",
+      "nombre_es": "Alimañas mutoides",
+      "resumen": "Añade 4 Mutoid Vermin al equipo."
+    },
+    {
+      "nombre": "Polluted Stockpile",
+      "nombre_es": "Arsenal contaminado",
+      "resumen": "Tira 2D6: con 7+ el rival pierde una opción de equipo; si no, la pierdes tú."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Vulgrar Thrice-Cursed",
+      "nombre_es": "Vulgrar Tres Veces Maldito",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 21,
+      "base_mm": 40,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "NIGHTMARE HULK",
+        "LEADER",
+        "VULGRAR THRICE-CURSED"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Pyregut (standard)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Pyregut (deluge)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 4\"",
+            "Saturate",
+            "Seek Light"
+          ]
+        },
+        {
+          "nombre": "Fleshmelded weapons",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Engineered*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Engineered",
+          "nombre_es": "Diseñado (regla de arma)",
+          "pa": null,
+          "resumen": "Tras la selección eliges hasta dos mejoras para el arma: +1 daño normal, +1 crítico, Balanced, Brutal, Lethal 5+ o Rending."
+        },
+        {
+          "nombre": "Spread the Glorious Gifts",
+          "nombre_es": "Propagar los dones gloriosos",
+          "pa": null,
+          "resumen": "Gambito una vez por batalla: pone una ficha de Techno-curse en un objetivo que controlas; los enemigos en su zona de control sufren la maldición y un efecto extra."
+        }
+      ]
+    },
+    {
+      "nombre": "Bloatspawn",
+      "nombre_es": "Engendro hinchado",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 20,
+      "base_mm": 40,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "NIGHTMARE HULK",
+        "BLOATSPAWN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Mutant tentacles",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 3\"",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Mutant claw & tentacles (slashing)",
+          "kind": "melee",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Mutant claw & tentacles (swiping)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Swipe*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tentacled Grasp",
+          "nombre_es": "Agarre tentacular",
+          "pa": null,
+          "resumen": "Si un enemigo en su zona de control quiere Retroceder, tira D6 (+1 si tiene 8 heridas o menos); con 4+ no puede."
+        },
+        {
+          "nombre": "Swipe",
+          "nombre_es": "Barrido (regla de arma)",
+          "pa": null,
+          "resumen": "Puede hacer Combates gratis con este perfil, uno por enemigo y activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Fleshscreamer",
+      "nombre_es": "Gritacarne",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 20,
+      "base_mm": 40,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "NIGHTMARE HULK",
+        "FLESHSCREAMER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Mutant fist and cleaver (lopping blow)",
+          "kind": "melee",
+          "atk": 1,
+          "hit": 3,
+          "dmg_normal": 8,
+          "dmg_crit": 9,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Mutant fist and cleaver (slashing)",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Horrifying Shrieking",
+          "nombre_es": "Chillido horripilante",
+          "pa": null,
+          "resumen": "Enemigos a 3\" pagan +1 PA para Recoger marcador y acciones de misión, y cuentan 1 APL menos al disputar marcadores."
+        }
+      ]
+    },
+    {
+      "nombre": "Lumberghast",
+      "nombre_es": "Lumberghast",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 20,
+      "base_mm": 40,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "NIGHTMARE HULK",
+        "LUMBERGHAST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Mutant claw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Spiked Charger",
+          "nombre_es": "Embestida con púas",
+          "pa": null,
+          "resumen": "Tras Cargar inflige D3 de daño a cada enemigo en su zona de control."
+        }
+      ]
+    },
+    {
+      "nombre": "Mutant",
+      "nombre_es": "Mutante",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "MUTANT"
+      ],
+      "opciones_armas": [
+        "frag grenade + heavy axe (1)",
+        "frag grenade + improvised weapon (2)"
+      ],
+      "armas": [
+        {
+          "nombre": "Frag grenade",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\"",
+            "Blast 2\"",
+            "Limited 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Heavy axe",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Improvised weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro Mutant listo antes que el rival (máx. dos seguidos)."
+        },
+        {
+          "nombre": "Gellercaust Masks",
+          "nombre_es": "Máscaras Gellercaust",
+          "pa": null,
+          "resumen": "Puede convertir el daño crítico de un dado en daño normal."
+        }
+      ]
+    },
+    {
+      "nombre": "Glitchling",
+      "nombre_es": "Glitchling",
+      "apl": 2,
+      "mov": 6,
+      "save": 6,
+      "wounds": 3,
+      "base_mm": 25,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "GLITCHLING"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Diseased effluence",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Diseased nippers",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Daemonic",
+          "nombre_es": "Demoníaco",
+          "pa": null,
+          "resumen": "Ignora Piercing al ser disparado."
+        },
+        {
+          "nombre": "Small",
+          "nombre_es": "Pequeño",
+          "pa": null,
+          "resumen": "Solo armas de ficha y sin acciones únicas; en cobertura con Ocultarse no es objetivo válido salvo a 2\"."
+        },
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro Glitchling listo antes que el rival (máx. dos seguidos)."
+        }
+      ]
+    },
+    {
+      "nombre": "Cursemite",
+      "nombre_es": "Ácaro maldito",
+      "apl": 2,
+      "mov": 6,
+      "save": 6,
+      "wounds": 2,
+      "base_mm": 25,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "MUTOID VERMIN",
+        "CURSEMITE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bloodsucking proboscis",
+          "kind": "melee",
+          "atk": 2,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending",
+            "Feast*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Feast",
+          "nombre_es": "Festín (regla de arma)",
+          "pa": null,
+          "resumen": "Contra operativos heridos: +1 Atk y Lethal 5+."
+        },
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro MUTOID VERMIN listo antes que el rival (máx. dos seguidos)."
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Eyestinger Swarm",
+      "nombre_es": "Enjambre aguijonojos",
+      "apl": 2,
+      "mov": 6,
+      "save": 6,
+      "wounds": 2,
+      "base_mm": 25,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "MUTOID VERMIN",
+        "EYESTINGER SWARM"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Swarm",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 6,
+          "dmg_normal": 0,
+          "dmg_crit": 0,
+          "rules": [
+            "Range 6\"",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Sting",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro MUTOID VERMIN listo antes que el rival (máx. dos seguidos)."
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Sludge-grub",
+      "nombre_es": "Gusano de lodo",
+      "apl": 2,
+      "mov": 4,
+      "save": 6,
+      "wounds": 2,
+      "base_mm": 25,
+      "palabras_clave": [
+        "GELLERPOX INFECTED",
+        "CHAOS",
+        "MUTOID VERMIN",
+        "SLUDGE-GRUB"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Acid spit",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Range 6\"",
+            "1\" Devastating 1",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fanged maw",
+          "kind": "melee",
+          "atk": 2,
+          "hit": 4,
+          "dmg_normal": 1,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Caustic Demise",
+          "nombre_es": "Muerte cáustica",
+          "pa": null,
+          "resumen": "Al caer, cada enemigo visible a 2\" sufre 1 de daño con 4+ en D6."
+        },
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro MUTOID VERMIN listo antes que el rival (máx. dos seguidos)."
+        }
+      ],
+      "inferido": true
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "El texto del PDF está muy desordenado: la lectura asignaba armas a fichas equivocadas. La asignación final (Bloatspawn tentáculos, Fleshscreamer cuchilla, Lumberghast garra, Mutant granada/hacha/arma improvisada) sale de Wahapedia y coincide con la lista de selección del PDF.",
+    "Mutoid Vermin: la lectura del PDF cruzaba perfiles (proboscis con Eyestinger, acid spit con Cursemite). Se usó Wahapedia: Cursemite = proboscis; Eyestinger = swarm/sting; Sludge-grub = acid spit + Caustic Demise. Marcados como inferidos.",
+    "No queda claro si con el equipo Mutoid Vermin se pueden elegir repetidos del mismo tipo; confirmar.",
+    "Peanas: Hulks 40 mm y resto 25 mm según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas ('Tecnoplaga de Nurgle' con ignorar heridas 5+, 'Cuerpo pútrido'). Las oficiales son Techno-curse, Nightmare Hulks, Revoltingly Resilient (4+ reduce 1) y Mutoid Vermin.",
+    "Ardides inventados (Marea de inmundicia, Bendición de la Gellerpox, Aplastamiento monstruoso, Nube de esporas); faltan los 8 oficiales y el equipo.",
+    "Falta el Eyestinger Swarm. Los atributos y armas de Vulgrar, Bloatspawn, Fleshscreamer, Lumberghast, Mutant, Glitchling, Cursemite y Sludge-grub sí coinciden con la fuente.",
+    "Vulgrar en la app tiene 'Modificada*' en vez de Engineered y la habilidad 'Horror repugnante' inventada; faltan Spread the Glorious Gifts y Engineered como reglas.",
+    "La app no modela que los 4 Mutoid Vermin solo entran con el equipo de facción."
+  ]
+}

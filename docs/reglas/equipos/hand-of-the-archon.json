@@ -1,0 +1,753 @@
+{
+  "slug": "hand-of-the-archon",
+  "nombre_oficial": "Hand of the Archon",
+  "nombre_es": "Mano del Arconte",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Hand of the Archon Team Rules",
+      "version": "Errata October '26 (archivo eng_28-10, con update log)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_hand_of_the_archon-1pzipa9jpj-tgfmqz67em.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Hand of the Archon",
+      "version": "lista October '26 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/hand-of-the-archon",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 9,
+    "lider": [
+      "Kabalite Archsybarite"
+    ],
+    "reglas": [
+      "1 Archsybarite (líder) con una de cinco combinaciones de armas.",
+      "8 operativos más: Agent, Crimson Duellist, Disciple of Yaelindra, Elixicant, Flayer, Gunner (blaster o shredder + array of blades), Heavy Gunner (dark lance o splinter cannon + array of blades) y Skysplinter Assassin.",
+      "Cada tipo solo una vez salvo Agent (sin límite).",
+      "Máximo dos armas de luz oscura (blast pistol, blaster, dark lance) en todo el equipo."
+    ],
+    "limites": []
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Power from Pain",
+      "nombre_es": "El poder del dolor",
+      "resumen": "Tras una acción en la que hirió sin incapacitar a un enemigo, el operativo gana una ficha de Dolor; si lo incapacitó, gana una (dos si el enemigo tenía 12+ heridas). Las fichas se gastan en vigorizaciones cuando se cumple su condición; máximo una por activación o contraacción, más un uso adicional de Stimulated Senses."
+    },
+    {
+      "nombre": "Invigoration: Dark Animus",
+      "nombre_es": "Vigorización: Ánimo oscuro",
+      "resumen": "+1 APL hasta el inicio de la siguiente activación del operativo."
+    },
+    {
+      "nombre": "Invigoration: Accelerated Rejuvenation",
+      "nombre_es": "Vigorización: Rejuvenecimiento acelerado",
+      "resumen": "Recupera hasta D3+1 heridas."
+    },
+    {
+      "nombre": "Invigoration: Vitalised Surge",
+      "nombre_es": "Vigorización: Impulso vitalizado",
+      "resumen": "Tras incapacitar a un enemigo y retirarlo, hace un Dash gratis aunque una acción lo impidiera."
+    },
+    {
+      "nombre": "Invigoration: Stimulated Senses",
+      "nombre_es": "Vigorización: Sentidos estimulados",
+      "resumen": "Tras tirar dados de ataque o defensa, repite todos los que muestren un resultado elegido."
+    },
+    {
+      "nombre": "Rifles",
+      "nombre_es": "Rifles",
+      "resumen": "El splinter rifle gana Accurate 1 si dispara en una activación sin Charge, Fall Back ni Reposition (puede hacerlas después de disparar)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Blade Artists",
+      "nombre_es": "Artistas de la hoja",
+      "pc": 1,
+      "resumen": "Las armas cuerpo a cuerpo de tus operativos ganan Rending.",
+      "inferido": true
+    },
+    {
+      "nombre": "From Darkness, Death",
+      "nombre_es": "De la oscuridad, la muerte",
+      "pc": 1,
+      "resumen": "Al activar un operativo elige un enemigo que no pudiera ser su objetivo al empezar; el primer disparo o combate contra él en esa activación puede retener un éxito normal como crítico.",
+      "inferido": true
+    },
+    {
+      "nombre": "Merciless Sadists",
+      "nombre_es": "Sádicos despiadados",
+      "pc": 1,
+      "resumen": "Al disparar o combatir contra un enemigo que estaba herido al inicio de la acción, las armas ganan Balanced (errata oct. '26).",
+      "inferido": true
+    },
+    {
+      "nombre": "Denizens of Night",
+      "nombre_es": "Moradores de la noche",
+      "pc": 1,
+      "resumen": "Cuando disparan a un operativo tuyo a más de 2\" de enemigos con terreno Light o Heavy en medio o bajo terreno Vantage, repite un dado de defensa.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Cruel Deception",
+      "nombre_es": "Engaño cruel",
+      "pc": 1,
+      "resumen": "Durante una activación, Fall Back cuesta 1 PA menos (antes o después de su acción).",
+      "inferido": true
+    },
+    {
+      "nombre": "Heinous Arrogance",
+      "nombre_es": "Arrogancia atroz",
+      "pc": 1,
+      "resumen": "Te saltas una de tus activaciones.",
+      "inferido": true
+    },
+    {
+      "nombre": "Devious Scheme",
+      "nombre_es": "Plan taimado",
+      "pc": 1,
+      "resumen": "Tras usar el rival un ardid de tiroteo (no de 0 PC), su siguiente uso le cuesta 1 PC más; no se repite hasta que acabe el efecto.",
+      "inferido": true
+    },
+    {
+      "nombre": "Prey on the Wounded",
+      "nombre_es": "Cebarse en los heridos",
+      "pc": 1,
+      "resumen": "Puedes repetir cualquier dado de ataque contra un enemigo que estaba herido al inicio de la acción (errata oct. '26).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Chain Snare",
+      "nombre_es": "Lazo de cadenas",
+      "resumen": "Una vez por punto de inflexión, cuando un enemigo vaya a hacer Fall Back en rango de control de un operativo tuyo sin otros enemigos cerca, tira 2D6 (1D6 si el enemigo tiene más heridas): cualquier 4+ lo impide sin gastar PA."
+    },
+    {
+      "nombre": "Toxin Coating",
+      "nombre_es": "Recubrimiento tóxico",
+      "resumen": "Hasta dos veces por punto de inflexión, el arma cuerpo a cuerpo elegida gana Lethal 5+ en esa secuencia."
+    },
+    {
+      "nombre": "Wicked Blades",
+      "nombre_es": "Hojas perversas",
+      "resumen": "+1 Ataque a las array of blades de tus operativos."
+    },
+    {
+      "nombre": "Refined Poison",
+      "nombre_es": "Veneno refinado",
+      "resumen": "Hasta dos veces por punto de inflexión, shardcarbine, splinter cannon, splinter pistol, splinter rifle o stinger pistol suman 1 a su daño normal en esa acción."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Kabalite Archsybarite",
+      "nombre_es": "Arcosibarita kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "LEADER",
+        "ARCHSYBARITE"
+      ],
+      "opciones_armas": [
+        "blast pistol + venom blade",
+        "splinter pistol + venom blade",
+        "splinter pistol + agoniser",
+        "splinter pistol + power weapon",
+        "splinter rifle + array of blades"
+      ],
+      "armas": [
+        {
+          "nombre": "Blast pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Splinter pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Splinter rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Agoniser",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Lethal 5+",
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Venom blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 4+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cunning",
+          "nombre_es": "Astucia",
+          "pa": null,
+          "resumen": "En el paso de gambitos de cada fase de estrategia, si está en la zona de muerte y pasas a la primera oportunidad, ganas 1 PC (ignora gambitos del paquete de misión para esto)."
+        },
+        {
+          "nombre": "Torturous Vision",
+          "nombre_es": "Visión tortuosa",
+          "pa": null,
+          "resumen": "Una vez por activación, si no tiene ficha de Dolor al disparar o combatir, gana una al elegir objetivo o enemigo."
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Kabalite Agent",
+      "nombre_es": "Agente kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "AGENT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Splinter rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sadistic Competition",
+          "nombre_es": "Competición sádica",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando un operativo tuyo gana ficha de Dolor, un Agent tuyo sin ficha también gana una."
+        }
+      ]
+    },
+    {
+      "nombre": "Kabalite Crimson Duellist",
+      "nombre_es": "Duelista carmesí kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "CRIMSON DUELLIST"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Splinter pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Razorflail",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Tangle"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tangle",
+          "nombre_es": "Enredar (regla de arma)",
+          "pa": null,
+          "resumen": "Al combatir o replicar con esta arma, cada bloqueo puede anular dos éxitos sin resolver."
+        },
+        {
+          "nombre": "Crimson Duellist",
+          "nombre_es": "Duelista carmesí",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones Fight por activación."
+        },
+        {
+          "nombre": "Brutal Display",
+          "nombre_es": "Exhibición brutal",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, al incapacitar a un enemigo en su rango de control, elige otro enemigo visible a 6\": hasta el siguiente punto de inflexión no controla marcadores ni hace Pick Up Marker ni acciones de misión."
+        }
+      ]
+    },
+    {
+      "nombre": "Kabalite Disciple of Yaelindra",
+      "nombre_es": "Discípula de Yaelindra kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "DISCIPLE OF YAELINDRA"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Stinger pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+",
+            "Stinger"
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stinger",
+          "nombre_es": "Aguijón (regla de arma)",
+          "pa": null,
+          "resumen": "Si incapacita a un enemigo, antes de retirarlo hace D3 de daño a cada otro operativo visible a 2\"; cada uno incapacitado así repite el efecto."
+        },
+        {
+          "nombre": "Torment Grenade",
+          "nombre_es": "Granada de tormento",
+          "pa": 1,
+          "resumen": "Elige un enemigo visible a 6\": él y cada operativo a 1\" hacen una prueba de veneno (D6, +1 si su Salvación es 4+ o peor); con 3+ sufren D3 de daño y reciben ficha de Veneno (D3 de daño cada vez que se activan). No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kabalite Elixicant",
+      "nombre_es": "Elixicante kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "ELIXICANT",
+        "MEDIC"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Splinter rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Stim-needler",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 0,
+          "dmg_crit": 0,
+          "rules": [
+            "Range 3\"",
+            "Lethal 3+",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Combat Drugs",
+          "nombre_es": "Drogas de combate",
+          "pa": null,
+          "resumen": "Si se despliega, al final de la selección eliges una droga para tus operativos: Painbringer (con daño de 3+, D6 y con 6 resta 1), Adrenalight (en cada paso de preparación, un operativo con ella gana ficha de Dolor) o Hypex (ignora la reducción de Movimiento por lesión)."
+        },
+        {
+          "nombre": "Administer Drug",
+          "nombre_es": "Administrar droga",
+          "pa": 1,
+          "resumen": "Un operativo tuyo visible a 3\" recupera hasta 2D3 heridas o cambia a otra droga de combate. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kabalite Flayer",
+      "nombre_es": "Desollador kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "FLAYER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Pain sculptors",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Flay"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Insensible to Pain",
+          "nombre_es": "Insensible al dolor",
+          "pa": null,
+          "resumen": "El daño normal y crítico de 3 o más le hace 1 menos."
+        },
+        {
+          "nombre": "Flay",
+          "nombre_es": "Desollar (regla de arma)",
+          "pa": null,
+          "resumen": "La primera vez que golpea con un crítico en una secuencia, un operativo tuyo a 6\" gana una ficha de Dolor."
+        }
+      ]
+    },
+    {
+      "nombre": "Kabalite Gunner",
+      "nombre_es": "Artillero kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "blaster + array of blades",
+        "o shredder + array of blades"
+      ],
+      "armas": [
+        {
+          "nombre": "Blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Shredder",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Kabalite Heavy Gunner",
+      "nombre_es": "Artillero pesado kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [
+        "dark lance + array of blades",
+        "o splinter cannon + array of blades"
+      ],
+      "armas": [
+        {
+          "nombre": "Dark lance",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 7,
+          "rules": [
+            "Heavy (Dash only)",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Splinter cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Splinter cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Lethal 5+",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Kabalite Skysplinter Assassin",
+      "nombre_es": "Asesino Cielastilla kabalita",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HAND OF THE ARCHON",
+        "AELDARI",
+        "DRUKHARI",
+        "SKYSPLINTER ASSASSIN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Razorwing",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Saturate",
+            "Seek",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Shardcarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Devastating 2",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Array of blades",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Merciless Hunter",
+          "nombre_es": "Cazador despiadado",
+          "pa": null,
+          "resumen": "Si no hace Mark en la activación, puede hacer dos Shoot; uno (y solo uno) con el razorwing."
+        },
+        {
+          "nombre": "Omen",
+          "nombre_es": "Presagio",
+          "pa": null,
+          "resumen": "Al elegir equipo, señala un enemigo o un operativo tuyo: el enemigo debe repetir los 6 en sus tiradas de ataque y defensa; el amigo puede repetir los 1."
+        },
+        {
+          "nombre": "Mark",
+          "nombre_es": "Marcar",
+          "pa": 1,
+          "resumen": "Un enemigo visible: hasta el final del punto de inflexión, al dispararle este operativo gana Seek Light y el objetivo no puede estar oscurecido. No en rango de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024) marcado como inferido.",
+    "Archsybarite: su ficha no salió legible en la extracción del PDF de oct. '26; atributos (Mov 7, Salv 4+, Heridas 9) y armas tomados de Wahapedia (apoyo), marcado como inferido.",
+    "El PDF mezcla cabeceras y etiquetas de las fichas al extraerse; las asignaciones de armas por operativo se confirmaron con Wahapedia.",
+    "Coste en fichas de Dolor de cada vigorización: no aparece en el texto extraído (el reparto de fichas de valor 1 y 2 sugiere costes distintos); no capturado.",
+    "Palabra clave MEDIC del Elixicant no confirmada en la fuente.",
+    "Peanas 25 mm según Wahapedia (apoyo)."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 tipos; falta el Flayer (la fuente tiene 9 tipos). teamSize 9 coincide.",
+    "Reglas de facción inventadas ('Delirio del Dolor', 'Crueldad Kabalita'); las oficiales son Power from Pain con 4 vigorizaciones y Rifles (Accurate 1).",
+    "Ardides inventados ('Deleite en la agonía', 'Crueldad calculada', 'Reflejos de Commorragh', 'Cacería sádica'); oficiales: Blade Artists, From Darkness Death, Merciless Sadists, Denizens of Night / Cruel Deception, Heinous Arrogance, Devious Scheme, Prey on the Wounded.",
+    "Gunner: la app da al Shredder 'Ráfaga 2\"' (equivale a Torrent 2\") y Desgarradora: coincide; Crimson Duellist en la app usa 'Látigo afilado' con 'Enredar*' — es el Razorflail con Tangle, números iguales.",
+    "Archsybarite en la app lleva las 7 armas a la vez; oficialmente son 5 combinaciones excluyentes. Falta el límite de 2 armas de luz oscura.",
+    "Falta equipo de facción (Chain Snare, Toxin Coating, Wicked Blades, Refined Poison) y acciones únicas (Torment Grenade, Administer Drug, Mark)."
+  ]
+}

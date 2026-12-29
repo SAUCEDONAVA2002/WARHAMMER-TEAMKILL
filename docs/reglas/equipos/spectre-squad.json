@@ -1,0 +1,961 @@
+{
+  "slug": "spectre-squad",
+  "nombre_oficial": "Spectre Squad",
+  "nombre_es": "Escuadra Espectro",
+  "competitivo": "classified",
+  "temporada": "Tomb World",
+  "fuentes": [
+    {
+      "documento": "Spectre Squad Team Rules",
+      "version": "PDF 28-10-2026 (último cambio fechado: Rules Commentary August '26)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_spectre_squad-tjajenyi2s-jtwwg4lnyv.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "artículo 02-12-2026 (sin cambios para este equipo)",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "PDF 09-12-2026 (lista Classified Rotation)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia – Spectre Squad",
+      "version": "página con PDF Oct 2026; usada para atribuir habilidades y peanas",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/spectre-squad",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Spectre Veteran Sergeant"
+    ],
+    "reglas": [
+      "Fijos: 1 Veteran Sergeant y 1 Vox-Relay Beacon.",
+      "9 más entre Field Medicae, Grenadier, Guide, Gunner, Heavy Gunner, Loader, Sharpshooter, Stub-Gunner, Trooper y Vox-Operator.",
+      "Solo el Trooper puede repetirse; los demás, uno de cada.",
+      "Gunner: meltagun o plasma gun, con puños. Field Medicae, Grenadier, Guide, Trooper y Vox-Operator: lasrifle o lascarbine, con culata.",
+      "Arquetipos: Infiltration y Recon."
+    ],
+    "limites": [
+      {
+        "operativo": "Spectre Veteran Sergeant",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Vox-Relay Beacon",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Field Medicae",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Grenadier",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Guide",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Heavy Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Loader",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Sharpshooter",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Stub-Gunner",
+        "max": 1
+      },
+      {
+        "operativo": "Spectre Vox-Operator",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Elite Fieldcraft",
+      "nombre_es": "Pericia de élite",
+      "resumen": "En cada paso de preparación ganas 1 punto de pericia (2 si un Vox-Operator amigo está en el killzone y fuera de control enemigo); se descartan al final del punto de inflexión. Gasta 1 para interrumpir la acción de un enemigo con orden de Combate: un Espectro preparado hace gratis Shoot (no Guard), Dash o Reposition. Cada activación enemiga solo se interrumpe una vez y cada Espectro solo hace una acción gratis así por punto de inflexión."
+    },
+    {
+      "nombre": "Camo Cloaks",
+      "nombre_es": "Capas de camuflaje",
+      "resumen": "Si disparan a un Espectro (salvo el Beacon) que puede retener salvación por cobertura, retiene una salvación de cobertura adicional, o una como crítico. No se acumula con terreno elevado."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Disappear",
+      "nombre_es": "Desaparecer",
+      "pc": 1,
+      "resumen": "Un Espectro hace Reposition gratis sin acabar más cerca de enemigos ni de la zona de despliegue rival; no puede volver a hacer Reposition ese punto de inflexión.",
+      "inferido": true
+    },
+    {
+      "nombre": "Hidden Engagement",
+      "nombre_es": "Combate oculto",
+      "pc": 1,
+      "resumen": "Un Espectro que dispara estando en cobertura respecto al objetivo gana Balanced.",
+      "inferido": true
+    },
+    {
+      "nombre": "Ambushing Volley",
+      "nombre_es": "Andanada emboscada",
+      "pc": 1,
+      "resumen": "Si se activa a más de 3\" de enemigos y sin ser objetivo válido, sus armas a distancia ganan Devastating 1 (o +1 a Devastating) esa activación; no aplica al perfil supresión del autostubber.",
+      "inferido": true
+    },
+    {
+      "nombre": "Patience",
+      "nombre_es": "Paciencia",
+      "pc": 1,
+      "resumen": "O saltas una de tus activaciones (solo tras la primera del rival), o el último Espectro activado gana Relentless en su Shoot o Fight de esa acción.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Dodge",
+      "nombre_es": "Esquivar",
+      "pc": 1,
+      "resumen": "Fall Back cuesta 1 PA menos a ese Espectro durante la activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Silent Killers",
+      "nombre_es": "Asesinos silenciosos",
+      "pc": 1,
+      "resumen": "Un Espectro con orden de Ocultación que no es objetivo válido puede hacer Charge en Ocultación; su primer golpe hace +3 daño, pero no resuelve más éxitos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Sharp Reactions",
+      "nombre_es": "Reflejos agudos",
+      "pc": 1,
+      "resumen": "Tras actuar un enemigo con Ocultación a 8\" de un Espectro, puedes interrumpir con Elite Fieldcraft sin importar su orden.",
+      "inferido": true
+    },
+    {
+      "nombre": "Prepared Defence",
+      "nombre_es": "Defensa preparada",
+      "pc": 1,
+      "resumen": "Al replicar, resuelve un éxito antes (debe bloquear) o un bloqueo para dos éxitos. No en una activación en la que interrumpiste con Elite Fieldcraft.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Sniper Overwatch",
+      "nombre_es": "Vigilancia de francotirador",
+      "resumen": "Una vez por punto de inflexión, un Espectro puede usar un arma especial a distancia: Atq 4, Imp 3+, Daño 3/3, Devastating 2, Heavy (Dash only), Saturate, Silent."
+    },
+    {
+      "nombre": "Tvid-Feed Triangulation",
+      "nombre_es": "Triangulación tvid",
+      "resumen": "Una vez por punto de inflexión, el objetivo de un Shoot no puede estar oscurecido si otro Espectro también puede elegirlo o está a 6\" del Vox-Relay Beacon."
+    },
+    {
+      "nombre": "Starshell Flare",
+      "nombre_es": "Bengala",
+      "resumen": "Gambito estratégico: un Espectro hace gratis la acción granada de aturdimiento sin contar límites; cuando cambie el APL de un enemigo, no se puede usar más en la batalla."
+    },
+    {
+      "nombre": "Advanced Camouflage",
+      "nombre_es": "Camuflaje avanzado",
+      "resumen": "Acción de 1 PA (no Beacon): si está en Ocultación y en cobertura, no puede ser elegido como objetivo hasta su siguiente activación salvo a 2\" o menos. No si está visible y a 3\" de un enemigo."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Spectre Veteran Sergeant",
+      "nombre_es": "Sargento Veterano Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "LEADER",
+        "VETERAN SERGEANT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Scoped lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Bionic arm",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Issue Mission",
+          "nombre_es": "Asignar misión",
+          "pa": 0,
+          "resumen": "Un Espectro expended y visible (no el Beacon) que no haya interrumpido con Elite Fieldcraft puede actuar expended hasta el final del punto de inflexión (sin contraactivar; sin Reposition si ya lo hizo). No en control de enemigos."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Vox-Relay Beacon",
+      "nombre_es": "Baliza repetidora Espectro",
+      "apl": 1,
+      "mov": 0,
+      "save": 5,
+      "wounds": 3,
+      "base_mm": 25,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "VOX-RELAY BEACON"
+      ],
+      "opciones_armas": [],
+      "armas": [],
+      "habilidades": [
+        {
+          "nombre": "Pre-Deploy",
+          "nombre_es": "Predespliegue",
+          "pa": null,
+          "resumen": "Puede desplegarse fuera de tu zona de despliegue, totalmente en tu territorio, a más de 2\" de marcadores y equipo."
+        },
+        {
+          "nombre": "Expendable",
+          "nombre_es": "Prescindible",
+          "pa": null,
+          "resumen": "Solo puede hacer Signal; no contraactiva, replica, ayuda ni disputa. Se ignora para eliminaciones y ciertas condiciones de victoria; se puede atravesar y su alcance de control se ignora."
+        },
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Un Espectro visible a 6\" gana +1 APL hasta el final de su siguiente activación. No en control de enemigos."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Field Medicae",
+      "nombre_es": "Médico de campaña Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "FIELD MEDICAE"
+      ],
+      "opciones_armas": [
+        "lasrifle + culata",
+        "o lascarbine + culata"
+      ],
+      "armas": [
+        {
+          "nombre": "Lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Lasrifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, si un Espectro cercano y visible (no Beacon) iba a caer, se queda con 1 herida y no cae el resto de la acción; luego Dash gratis hasta el control del médico y ambos -1 APL hasta sus siguientes activaciones. No si el médico está incapacitado o es objetivo de ese Shoot."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 0,
+          "resumen": "Un Espectro en su alcance de control recupera hasta 2D3 heridas (no uno salvado con Medic! este punto de inflexión)."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Grenadier",
+      "nombre_es": "Granadero Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "GRENADIER"
+      ],
+      "opciones_armas": [
+        "lasrifle + culata",
+        "o lascarbine + culata"
+      ],
+      "armas": [
+        {
+          "nombre": "Lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Lasrifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Usa granadas de fragmentación, perforantes y de humo sin gastar usos limitados; frag y krak con +1 al Impacto."
+        },
+        {
+          "nombre": "Melta Mine",
+          "nombre_es": "Mina melta",
+          "pa": null,
+          "resumen": "Lleva el marcador de mina; puede recogerlo; al colocarlo hace Dash gratis; no se coloca en control de enemigos."
+        },
+        {
+          "nombre": "Proximity Mine",
+          "nombre_es": "Mina de proximidad",
+          "pa": null,
+          "resumen": "Cuando la mina entra en el control de otro operativo se retira e inflige 2D6+3 daños; si sobrevive, termina su acción. El granadero es inmune.",
+          "inferido": true
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Guide",
+      "nombre_es": "Guía Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "GUIDE"
+      ],
+      "opciones_armas": [
+        "lasrifle + culata",
+        "o lascarbine + culata"
+      ],
+      "armas": [
+        {
+          "nombre": "Lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Lasrifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Prepared Killzone",
+          "nombre_es": "Killzone preparado",
+          "pa": null,
+          "resumen": "Una opción de equipo extra, que debe ser un Ammo Cache o un elemento de terreno de equipo."
+        },
+        {
+          "nombre": "Scout Terrain",
+          "nombre_es": "Terreno explorado",
+          "pa": null,
+          "resumen": "El terreno en tu territorio o a 3\" del guía queda explorado; una vez por activación un Espectro ignora los primeros 2\" verticales de una escalada en él, u Operate Hatch cuesta 1 PA menos si el acceso está explorado (sigue explorado si cae el guía)."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Gunner",
+      "nombre_es": "Artillero Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "meltagun + puños",
+        "o plasma gun + puños"
+      ],
+      "armas": [
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Spectre Heavy Gunner",
+      "nombre_es": "Artillero pesado Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Missile launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Missile launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Heavy",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Weapons Team",
+          "nombre_es": "Equipo de arma",
+          "pa": null,
+          "resumen": "Si un Loader amigo está en su alcance de control al activarse, el lanzamisiles tiene Heavy (Dash only) en vez de Heavy esa activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Loader",
+      "nombre_es": "Cargador Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "LOADER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Weapon Assist",
+          "nombre_es": "Asistencia de arma",
+          "pa": null,
+          "resumen": "Cuando un Espectro cercano dispara, repite un dado de ataque."
+        },
+        {
+          "nombre": "Load Weapon",
+          "nombre_es": "Cargar arma",
+          "pa": 1,
+          "resumen": "Un Espectro en su control y a más de 3\" de enemigos hace Shoot gratis (no Guard) y puede cambiar su orden. No en control de enemigos, al contraactivar, ni en la misma activación que Charge, Dash o Shoot."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Sharpshooter",
+      "nombre_es": "Tirador Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SHARPSHOOTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Long-las (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Silent",
+            "Concealed Position*"
+          ]
+        },
+        {
+          "nombre": "Long-las (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Long-las (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position* (regla de arma)",
+          "nombre_es": "Posición oculta",
+          "pa": null,
+          "resumen": "El perfil oculto solo se usa en la primera acción Shoot del operativo en la batalla."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Stub-Gunner",
+      "nombre_es": "Artillero de autostubber Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "STUB-GUNNER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autostubber (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Dash only)"
+          ]
+        },
+        {
+          "nombre": "Autostubber (suppressive)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 5,
+          "dmg_normal": 0,
+          "dmg_crit": 0,
+          "rules": [
+            "Heavy",
+            "Lethal 5+",
+            "Seek Light",
+            "Stun",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Autostubber (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Dash only)",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Suppressive Fire",
+          "nombre_es": "Fuego de supresión",
+          "pa": null,
+          "resumen": "Un enemigo visible a 3\" o menos tiene -1 Atq (mín. 1) si este tiene orden de Combate y no está en control de otros enemigos; no aplica si cargó este punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Trooper",
+      "nombre_es": "Soldado Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "TROOPER"
+      ],
+      "opciones_armas": [
+        "lasrifle + culata",
+        "o lascarbine + culata"
+      ],
+      "armas": [
+        {
+          "nombre": "Lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Lasrifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cool-Headed",
+          "nombre_es": "Sangre fría",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión puede interrumpir con Elite Fieldcraft por 0 puntos."
+        }
+      ]
+    },
+    {
+      "nombre": "Spectre Vox-Operator",
+      "nombre_es": "Operador de vox Espectro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "SPECTRE SQUAD",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "VOX-OPERATOR"
+      ],
+      "opciones_armas": [
+        "lasrifle + culata",
+        "o lascarbine + culata"
+      ],
+      "armas": [
+        {
+          "nombre": "Lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Lasrifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "APOYO. Un Espectro visible (no Beacon) gana +1 APL hasta el final de su siguiente activación. No en control de enemigos."
+        },
+        {
+          "nombre": "Fieldcraft relay",
+          "nombre_es": "Enlace de pericia",
+          "pa": null,
+          "resumen": "Su presencia en el killzone (fuera de control enemigo) da 2 puntos de pericia en vez de 1."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PC de los 8 ardides: no legibles como texto en el PDF (icono); 1 PC por la norma general de KT 2024 (inferido).",
+    "La extracción del PDF desordena las fichas; Proximity Mine aparece sin encabezado claro (se asigna al Grenadier, como en Wahapedia, con inferido=true).",
+    "Signal del Vox-Operator: el PDF menciona 6\" y Wahapedia solo 'visible'; se deja 'visible' y queda por confirmar el límite de 6\".",
+    "Peanas (28 mm, Beacon 25 mm) tomadas de Wahapedia (apoyo).",
+    "No hay errata de oct./dic. 2026 para este equipo; el PDF de 28-10-2026 es la versión vigente encontrada.",
+    "Estado competitivo 'classified' según lectura de la lista Classified Rotation del Tournament Companion 2026 (maqueta desordenada)."
+  ],
+  "diferencias_con_app": [
+    "Faltan 4 tipos de operativo: Vox-Relay Beacon (obligatorio, APL 1, Mov 0, 3 heridas), Guide, Loader y Vox-Operator.",
+    "Reglas de facción inventadas ('Operaciones Encubiertas', 'Eliminación Selectiva'); faltan Elite Fieldcraft (puntos de pericia e interrupciones) y Camo Cloaks completa (combatRules.ts solo pone cobertura extra).",
+    "Ardides: 4 inventados ('Protocolo fantasma', 'Fuego quirúrgico', 'Extracción táctica', 'Designación letal'); los oficiales son 8 (Disappear, Hidden Engagement, Ambushing Volley, Patience, Dodge, Silent Killers, Sharp Reactions, Prepared Defence). Falta todo el equipo de facción (Sniper Overwatch con perfil propio, etc.).",
+    "Gunner: la app le da 'Culata' como arma cuerpo a cuerpo; la oficial son puños (Fists) con el mismo perfil 3/4+/2/3.",
+    "Atributos (APL 2, 6\", 5+, 8 heridas; Sargento 9) y perfiles de armas de los 8 tipos presentes coinciden; las habilidades tienen nombres inventados ('Armamento especial de escuadra', 'Activación de escuadra', etc.) y faltan Issue Mission, Medikit, Grenadier/Melta Mine, Weapons Team, Cool-Headed."
+  ]
+}

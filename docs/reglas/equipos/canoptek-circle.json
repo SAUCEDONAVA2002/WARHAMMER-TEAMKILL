@@ -1,0 +1,534 @@
+{
+  "slug": "canoptek-circle",
+  "nombre_oficial": "Canoptek Circle",
+  "nombre_es": "Círculo Canóptico",
+  "competitivo": "classified",
+  "temporada": "Tomb World",
+  "fuentes": [
+    {
+      "documento": "Canoptek Circle Team Rules",
+      "version": "PDF 28-10-2026, Errata October '26 (Dimensional Banishment)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_canoptek_circle-bycd4gthzi-muwxpurwyi.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "artículo 02-12-2026 (sin cambios para este equipo)",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "PDF 09-12-2026 (lista Classified Rotation)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia – Canoptek Circle",
+      "version": "página con PDF Oct 2026; usada para asignar reglas a fichas y peanas",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/canoptek-circle",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Canoptek Circle Geomancer"
+    ],
+    "reglas": [
+      "1 Geomancer, 2 Tomb Crawler, 1 Accelerator, 1 Reanimator y 3 Warrior (equipo fijo).",
+      "Cada Tomb Crawler elige twin gauss reapers o transdimensional isolator (ambos con garras); máximo un isolator en el equipo.",
+      "Cada Warrior elige gauss scalpel o tesla caster (ambos con garras y cola).",
+      "Arquetipos: Recon y Security."
+    ],
+    "limites": [
+      {
+        "operativo": "Transdimensional isolator (arma)",
+        "max": 1
+      },
+      {
+        "operativo": "Canoptek Tomb Crawler",
+        "max": 2
+      },
+      {
+        "operativo": "Canoptek Macrocyte Warrior",
+        "max": 3
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Obelisk Node Matrix",
+      "nombre_es": "Matriz de nodos obelisco",
+      "resumen": "Gambito estratégico en el primer punto de inflexión: colocas 3 marcadores Obelisk Node totalmente en tu territorio; en cada punto de inflexión posterior, gambito para mover cada uno hasta 3\" en horizontal. Un nodo controla los demás marcadores a 1\" que ningún enemigo dispute (si dos jugadores lo harían, nadie). Dos nodos a 6\" o menos en horizontal forman una matriz (franja de 20 mm entre ellos; no atraviesa muros); los tres a distancia forman una combinada. Los operativos del Círculo dentro de tu matriz: armas de su ficha con Accurate 1 y +1 APL (máx. 3)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Hypershielding",
+      "nombre_es": "Hiperescudo",
+      "pc": 1,
+      "resumen": "Si disparan a un operativo del Círculo dentro o detrás de tu matriz, repite un dado de defensa.",
+      "inferido": true
+    },
+    {
+      "nombre": "Cryptogravitic Repulsion",
+      "nombre_es": "Repulsión criptogravítica",
+      "pc": 1,
+      "resumen": "Una vez por acción, la primera vez que un enemigo entraría en tu matriz, ese movimiento cuenta 1\" más.",
+      "inferido": true
+    },
+    {
+      "nombre": "Transdynamic Amplification",
+      "nombre_es": "Amplificación transdinámica",
+      "pc": 1,
+      "resumen": "Los del Círculo que disparan con la matriz interpuesta o a un objetivo dentro de ella ganan Ceaseless.",
+      "inferido": true
+    },
+    {
+      "nombre": "Souldrain",
+      "nombre_es": "Drenaje de almas",
+      "pc": 1,
+      "resumen": "Los enemigos dentro de tu matriz (o que combaten a amigos protegidos por ella) restan 1 a ambos daños de sus armas cuerpo a cuerpo (mínimo 2).",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Shield Flare",
+      "nombre_es": "Destello de escudo",
+      "pc": 1,
+      "resumen": "Si un dado de ataque iba a infligir daño normal a un operativo del Círculo y la matriz se interpone o está dentro, ignora ese daño.",
+      "inferido": true
+    },
+    {
+      "nombre": "Nodal Response",
+      "nombre_es": "Respuesta nodal",
+      "pc": 1,
+      "resumen": "Durante una activación del Círculo, cambia un ardid de estrategia usado este punto de inflexión o usa uno ahora a su coste.",
+      "inferido": true
+    },
+    {
+      "nombre": "Animate Obelisk Nodes",
+      "nombre_es": "Animar nodos obelisco",
+      "pc": 1,
+      "resumen": "Al activar o contraactivar, en lugar de hacerlo, mueve los nodos hasta 6\" en total (redondeando a la pulgada); luego activa el rival.",
+      "inferido": true
+    },
+    {
+      "nombre": "Sacrificial Thrall",
+      "nombre_es": "Siervo sacrificial",
+      "pc": 1,
+      "resumen": "Si eligen al Geomancer como objetivo de Shoot o Fight, pasa a serlo otro operativo CANOPTEK amigo visible a 3\" o menos.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Matrix Manipulator",
+      "nombre_es": "Manipulador de matriz",
+      "resumen": "Una vez por batalla, durante una activación o contraactivación del Círculo, el Geomancer cuenta como cuarto nodo obelisco hasta el final de esta."
+    },
+    {
+      "nombre": "Nanoscarab Caskets",
+      "nombre_es": "Cofres de nanoescarabajos",
+      "resumen": "Al activarse un operativo del Círculo, recupera hasta D3 heridas."
+    },
+    {
+      "nombre": "Awakened Obelisk Nodes",
+      "nombre_es": "Nodos obelisco despiertos",
+      "resumen": "Al revelarlo tira D3: puedes usar Animate Obelisk Nodes por 0 PC esa cantidad de veces en la batalla."
+    },
+    {
+      "nombre": "Phase Shifter",
+      "nombre_es": "Desplazador de fase",
+      "resumen": "Una vez por punto de inflexión, si disparan al Geomancer, empeora en 1 el Piercing del arma (Piercing 1 se ignora)."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Canoptek Circle Geomancer",
+      "nombre_es": "Geomante del Círculo",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 50,
+      "palabras_clave": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "LEADER",
+        "CRYPTEK",
+        "GEOMANCER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Tremorglaive (part matter)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Piercing Crits 2"
+          ]
+        },
+        {
+          "nombre": "Tremorglaive (quake)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Blast 2\"",
+            "Seek Light",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Tremorglaive (sweep)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Severe",
+            "Shock",
+            "Stun"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Obelisk Node Control",
+          "nombre_es": "Control de nodos",
+          "pa": null,
+          "resumen": "Para acciones de misión que exigen controlar un marcador puede usar un nodo en vez de su posición; puede abrir/cerrar una escotilla cuyo acceso esté a 1\" de un nodo. Su APL no se usa para el control de marcadores."
+        },
+        {
+          "nombre": "Geomantic Disturbance",
+          "nombre_es": "Perturbación geomántica",
+          "pa": 1,
+          "resumen": "Elige un punto de terreno visible a 8\" o menos: cada operativo a 2\" tira 2D6 y sufre daño igual a lo que el resultado supere sus heridas restantes. No con orden de Ocultación ni en control de enemigos."
+        },
+        {
+          "nombre": "Canoptek Control",
+          "nombre_es": "Control canóptico",
+          "pa": 1,
+          "resumen": "APOYO. Un CANOPTEK del Círculo a 6\" (o en la matriz) hace gratis una acción de 1 PA sin mover más de 2\". No en control de enemigos ni al contraactivar."
+        },
+        {
+          "nombre": "Molecular Breach",
+          "nombre_es": "Brecha molecular",
+          "pa": 1,
+          "resumen": "APOYO. Un operativo del Círculo a 6\" (o en la matriz) sustituye su siguiente acción de movimiento por retirarse y recolocarse dentro de su Mov (3\" si es Dash); en killzones cerrados puede atravesar muros. No en control de enemigos."
+        }
+      ]
+    },
+    {
+      "nombre": "Canoptek Tomb Crawler",
+      "nombre_es": "Reptador de tumbas",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 18,
+      "base_mm": 50,
+      "palabras_clave": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "TOMB CRAWLER"
+      ],
+      "opciones_armas": [
+        "twin gauss reapers + garras",
+        "o transdimensional isolator + garras (máx. 1 en el equipo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Transdimensional isolator",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Dimensional Banishment*"
+          ]
+        },
+        {
+          "nombre": "Twin gauss reapers (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Twin gauss reapers (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Severe",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Dimensional Banishment* (regla de arma)",
+          "nombre_es": "Destierro dimensional",
+          "pa": null,
+          "resumen": "Tras usarla, si infligió daño o retuvo un crítico y el objetivo no estaba ya incapacitado, tira 2D6: si supera sus heridas restantes, queda incapacitado ignorando reglas que lo impidan (sin ficha de reanimación de Hierotek). No afecta a NEMESIS ni al NPO Red Terror."
+        },
+        {
+          "nombre": "Weapon Sentinel",
+          "nombre_es": "Centinela armado",
+          "pa": null,
+          "resumen": "Con orden de Ocultación no puede usar terreno ligero como cobertura (conserva otras salvaciones por cobertura).",
+          "inferido": true
+        },
+        {
+          "nombre": "Steadfast",
+          "nombre_es": "Firme",
+          "pa": null,
+          "resumen": "Para el control de marcadores, su APL cuenta como 3 (ignora cambios de APL).",
+          "inferido": true
+        }
+      ]
+    },
+    {
+      "nombre": "Canoptek Macrocyte Accelerator",
+      "nombre_es": "Macrocito acelerador",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "MACROCYTE",
+        "ACCELERATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Spark",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 4\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Claws & spark",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Stun"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Overcharge",
+          "nombre_es": "Sobrecarga",
+          "pa": 1,
+          "resumen": "Un CANOPTEK del Círculo a 3\" (o en la matriz) gana +1 APL hasta el final de su siguiente activación."
+        },
+        {
+          "nombre": "Cranial Overload",
+          "nombre_es": "Sobrecarga craneal",
+          "pa": 1,
+          "resumen": "Un enemigo a 3\" (o en la matriz) pierde 1 APL hasta el final de su siguiente activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Canoptek Macrocyte Reanimator",
+      "nombre_es": "Macrocito reanimador",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "MACROCYTE",
+        "REANIMATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Atomiser beam",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Claws & tail",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Reanimate",
+          "nombre_es": "Reanimar",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, si otro amigo del Círculo a 6\" (o ambos en la matriz, ninguno en control de enemigos) iba a quedar incapacitado, se queda con 1 herida y no puede caer en el resto de la acción; luego Dash gratis, y ambos tienen -1 APL hasta sus siguientes activaciones."
+        },
+        {
+          "nombre": "Nanoscarab Beam",
+          "nombre_es": "Haz de nanoescarabajos",
+          "pa": 1,
+          "resumen": "Un amigo del Círculo a 6\" (o en la matriz) recupera hasta 3D3 heridas. Una vez por punto de inflexión; no sobre uno reanimado este punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Canoptek Macrocyte Warrior",
+      "nombre_es": "Macrocito guerrero",
+      "apl": 2,
+      "mov": 7,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "MACROCYTE",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "gauss scalpel + garras y cola",
+        "o tesla caster + garras y cola"
+      ],
+      "armas": [
+        {
+          "nombre": "Gauss scalpel",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Tesla caster (focused)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Tesla caster (living lightning)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Claws & tail",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Aggressive Defence",
+          "nombre_es": "Defensa agresiva",
+          "pa": null,
+          "resumen": "Si lo incapacita un enemigo a 2\" o menos, tira D3: con 2+ inflige daño a ese enemigo antes de retirarse (cantidad dudosa, ver dudas).",
+          "inferido": true
+        },
+        {
+          "nombre": "Expendable Construct",
+          "nombre_es": "Constructo prescindible",
+          "pa": null,
+          "resumen": "Se ignora para las operaciones de eliminación del rival y ciertas condiciones de PV de escapar/sobrevivir."
+        },
+        {
+          "nombre": "A Ceaseless Scuttling",
+          "nombre_es": "Correteo incesante",
+          "pa": null,
+          "resumen": "GAMBITO ESTRATÉGICO desde el segundo punto de inflexión: si tienes menos de 3 Warrior no incapacitados, despliega uno listo con orden de Ocultación en tu zona de despliegue (cuenta como operativo nuevo)."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PC de los 8 ardides: no legibles como texto en el PDF (icono); 1 PC por la norma general de KT 2024 (inferido).",
+    "Aggressive Defence: la extracción del PDF dice a la vez '1 damage' y 'equal to the result'; Wahapedia (apoyo) da 1 daño fijo. Falta confirmar en la ficha impresa.",
+    "Weapon Sentinel y Steadfast: en el texto del PDF quedan entre la ficha del Warrior y la del Tomb Crawler; Wahapedia (apoyo) los asigna al Tomb Crawler. Se dejan en Tomb Crawler con inferido=true.",
+    "Peanas (50/50/28 mm) tomadas de Wahapedia (apoyo); el PDF no las da.",
+    "Existe un PDF más antiguo 'eng_10-09_killteam_team_rules_canoptek_circle' (de 2025); se usó el de 28-10-2026, el más reciente que se encontró y que enlaza Wahapedia.",
+    "Estado competitivo 'classified' según la lista Classified Rotation del Tournament Companion 2026 (este equipo sí aparece claramente en esa lista)."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas ('Protocolos de Matriz', 'Metal viviente: 1D3 heridas al inicio de cada punto de inflexión'); la oficial es Obelisk Node Matrix (3 nodos, matriz a 6\", Accurate 1 y +1 APL). combatRules.ts solo recoge la Accurate 1.",
+    "Ardides: 4 inventados ('Pulso de reanimación', 'Protocolo de exterminio', 'Desplazamiento dimensional', 'Sobrecarga del nodo'); los oficiales son 8 (Hypershielding, Cryptogravitic Repulsion, Transdynamic Amplification, Souldrain, Shield Flare, Nodal Response, Animate Obelisk Nodes, Sacrificial Thrall). Falta todo el equipo de facción.",
+    "La app trae 1 operativo por tipo (5); el equipo oficial es de 8: 2 Tomb Crawler y 3 Warrior, con opción de arma (máx. 1 isolator). Peanas: Geomancer 40 en la app vs 50 oficial; Warrior 28 coincide; Accelerator/Reanimator 32 en la app vs 28.",
+    "Habilidades inventadas ('Alteración telúrica', 'Plataforma estabilizada', 'Pulso acelerador', 'Haz de reconstrucción', 'Protocolo de escolta nodal'); faltan Geomantic Disturbance, Canoptek Control, Molecular Breach, Overcharge, Cranial Overload, Nanoscarab Beam, Dimensional Banishment, Steadfast, Expendable Construct y A Ceaseless Scuttling.",
+    "Perfiles en la app con reglas en español; números de armas y atributos coinciden con la fuente, salvo que el isolator no explica Dimensional Banishment."
+  ]
+}

@@ -1,0 +1,721 @@
+{
+  "slug": "tempestus-aquilons",
+  "nombre_oficial": "Tempestus Aquilons",
+  "nombre_es": "Aquilones Tempestus",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Tempestus Aquilons Online Rules",
+      "version": "Rules Commentary June '26",
+      "url": "https://assets.warhammer-community.com/eng_17-06_kill_team_team_rules_tempestus_aquilons_online_rules-hjdu56qvok-yku0cuphaj.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Tempestus Aquilons Online Rules",
+      "version": "Errata June '25",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kt_tempestus_aquilons_online_rules-lmtd3jnxje-xwnybrafnr.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior; usada para fichas completas"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 — Tempestus Aquilons",
+      "version": "página indica August 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/tempestus-aquilons",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "asignación de armas/habilidades de Precursor y Trooper (PDF desordenado)"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Tempestor"
+    ],
+    "reglas": [
+      "1 Tempestor (líder): hot-shot laspistol + power weapon, relic bolt pistol + chainsword, o hot-shot lascarbine + fists.",
+      "1 Servo-Sentry: flamer, grenade launcher o hot-shot volley gun.",
+      "9 operativos entre Grenadier, Gunfighter, Gunner (melta carbine o plasma carbine, con fists), Marksman, Precursor y Trooper.",
+      "Todos únicos salvo Trooper.",
+      "Arquetipos: Reconocimiento y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Grenadier / Gunfighter / Gunner / Marksman / Precursor",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Drop Insertion",
+      "nombre_es": "Inserción por Descenso",
+      "resumen": "Un tercio del equipo se despliega normal; cada tercio restante puede quedar 'arriba' como grupo con un marcador de Descenso en tu zona. En los gambitos de los puntos 1 y 2 el marcador se mueve hasta 4\". Al final del primer punto de inflexión debe quedar arriba menos de la mitad. Los grupos aterrizan en los puntos 2-3 junto a su marcador; los que sigan arriba al final del punto 2 quedan incapacitados."
+    },
+    {
+      "nombre": "Grav-Chute",
+      "nombre_es": "Graviparacaídas",
+      "resumen": "Al saltar hacia abajo, ignoran la distancia vertical."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Sudden Offensive",
+      "nombre_es": "Ofensiva Súbita",
+      "pc": 1,
+      "resumen": "Las armas propias ganan Balanced en las primeras activaciones del punto de inflexión, hasta la mitad (redondeo arriba) de los Aquilons en juego."
+    },
+    {
+      "nombre": "Maintain Momentum",
+      "nombre_es": "Mantener el Impulso",
+      "pc": 1,
+      "resumen": "Las armas propias ganan Severe al disparar o combatir contra un enemigo preparado."
+    },
+    {
+      "nombre": "Eye Above",
+      "nombre_es": "Ojo en lo Alto",
+      "pc": 1,
+      "resumen": "Marca a un enemigo y a los que estén a 3\" con token Detectado; contra ellos, tus Aquilons repiten un dado de defensa al recibir disparos y sus bloqueos en combate anulan dos éxitos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Drop and Secure",
+      "nombre_es": "Descender y Asegurar",
+      "pc": 1,
+      "resumen": "Elige un marcador: tus Aquilons que lo disputan cuentan +1 APL para controlarlo y los que estén a 3\" ganan +1 Atk cuerpo a cuerpo (máx. 4); dura hasta el paso de Preparación del siguiente punto de inflexión."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Hot Drop",
+      "nombre_es": "Descenso en Caliente",
+      "pc": 1,
+      "resumen": "Tras tirar ataque con un Aquilon en territorio rival o que aterrizó/saltó desde Vantage de 2\" o más en su activación, repite los dados que quieras si el objetivo está a 6\"."
+    },
+    {
+      "nombre": "Adjust Coordinates",
+      "nombre_es": "Ajustar Coordenadas",
+      "pc": 1,
+      "resumen": "Al aterrizar, colócalo a 5\" en horizontal de un marcador de Descenso; no puede hacer Dash, Disparar ni Combatir ese punto de inflexión."
+    },
+    {
+      "nombre": "Tempestus Exemplars",
+      "nombre_es": "Ejemplares Tempestus",
+      "pc": 1,
+      "resumen": "En la activación de un Aquilon (no Servo-Sentry ni con APL mayor que 2), Pick Up Marker, Place Marker o una acción de misión cuesta 1 PA menos."
+    },
+    {
+      "nombre": "Progena",
+      "nombre_es": "Progena",
+      "pc": 1,
+      "resumen": "Al activarse un Aquilon (no Servo-Sentry), recupera hasta 2D3 heridas e ignora cambios de APL esa activación."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Tempestus Daggers",
+      "nombre_es": "Dagas Tempestus",
+      "resumen": "Los Aquilons (no Servo-Sentry) ganan arma cuerpo a cuerpo Tempestus dagger: ATK 3, HIT 4+, DMG 3/4."
+    },
+    {
+      "nombre": "Combat Stimms",
+      "nombre_es": "Estimulantes de Combate",
+      "resumen": "Ignoran la reducción de Movimiento por estar heridos."
+    },
+    {
+      "nombre": "Drop Augury",
+      "nombre_es": "Augurio de Descenso",
+      "resumen": "Una vez por batalla, al activarse un Aquilon que sigue arriba, mueve otra vez un marcador de Descenso, sin acercarlo a la zona enemiga."
+    },
+    {
+      "nombre": "Remote Overseer",
+      "nombre_es": "Supervisor Remoto",
+      "resumen": "Una vez por batalla, repite la tirada de iniciativa."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Tempestor",
+      "nombre_es": "Tempestor",
+      "apl": 3,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "LEADER",
+        "TEMPESTOR"
+      ],
+      "opciones_armas": [
+        "hot-shot laspistol + power weapon; relic bolt pistol + chainsword; o hot-shot lascarbine + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Hot-shot lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Hot-shot laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Relic bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tempestus Veteran",
+          "nombre_es": "Veterano Tempestus",
+          "pa": null,
+          "resumen": "Una vez por batalla, usa un ardid de tiroteo en este operativo por 0 PC, o la repetición de mando por 0 PC en una tirada suya."
+        },
+        {
+          "nombre": "Command",
+          "nombre_es": "Mando",
+          "pa": 1,
+          "resumen": "APOYO: otro Aquilon visible a 6\" (no Servo-Sentry) gana +1 APL hasta el final de su próxima activación. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Grenadier",
+      "nombre_es": "Granadero",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "GRENADIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Melta bomb",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Devastating 3",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Usa granadas frag, krak, de humo y aturdidoras sin gastar usos limitados; frag y krak con +1 a impactar."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunfighter",
+      "nombre_es": "Pistolero",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "GUNFIGHTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot laspistols (focused)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Ceaseless",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Hot-shot laspistols (salvo)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Salvo*"
+          ]
+        },
+        {
+          "nombre": "Hot-shot laspistols (point-blank)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Salvo*",
+          "nombre_es": "Salva",
+          "pa": null,
+          "resumen": "Regla de arma: elige hasta dos objetivos válidos distintos fuera del alcance de control de operativos propios y dispara a cada uno por separado."
+        },
+        {
+          "nombre": "Gunfight",
+          "nombre_es": "Duelo de Pistolas",
+          "pa": null,
+          "resumen": "Cuando un enemigo a 8\" le dispara, cuenta los fallos que descarta; tras la acción puede devolver un Disparo gratis (puede pasar a Enfrentamiento) solo contra él, con el perfil focused y tantos dados como fallos +1 (máx. 4); con 0 fallos tira 1 dado."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunner",
+      "nombre_es": "Artillero",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "melta carbine + fists, o plasma carbine + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Melta carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma carbine (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma carbine (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Marksman",
+      "nombre_es": "Tirador",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "MARKSMAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot long-las (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Silent",
+            "Concealed Position*"
+          ]
+        },
+        {
+          "nombre": "Hot-shot long-las (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Hot-shot long-las (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position*",
+          "nombre_es": "Posición Oculta",
+          "pa": null,
+          "resumen": "Regla de arma: el perfil concealed solo se usa en su primer Disparo de la batalla."
+        },
+        {
+          "nombre": "Sniper's Vantage",
+          "nombre_es": "Atalaya del Tirador",
+          "pa": null,
+          "resumen": "En terreno Vantage, al disparar a un enemigo con orden de Enfrentamiento al menos 2\" más bajo, sus perfiles de long-las ganan Severe."
+        }
+      ]
+    },
+    {
+      "nombre": "Precursor",
+      "nombre_es": "Precursor",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "PRECURSOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Tempestus dagger",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Vicious Knife Fighter",
+          "nombre_es": "Cuchillero Despiadado",
+          "pa": null,
+          "resumen": "Al combatir, tras resolver su primer dado puede resolver otro antes que el rival."
+        },
+        {
+          "nombre": "Dynamic",
+          "nombre_es": "Dinámico",
+          "pa": null,
+          "resumen": "Tras Disparar o Combatir puede hacer un Dash gratis, aunque haya cargado."
+        }
+      ]
+    },
+    {
+      "nombre": "Servo-Sentry",
+      "nombre_es": "Servotorreta",
+      "apl": 2,
+      "mov": 4,
+      "save": 3,
+      "wounds": 10,
+      "base_mm": 40,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "SERVO-SENTRY"
+      ],
+      "opciones_armas": [
+        "flamer, grenade launcher o hot-shot volley gun"
+      ],
+      "armas": [
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Hot-shot volley gun (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Hot-shot volley gun (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1",
+            "Torrent 1\""
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Machine",
+          "nombre_es": "Máquina",
+          "pa": null,
+          "resumen": "Solo puede Dash, Fall Back, Reposition y Disparar; no responde en combate, no ayuda y solo usa armas de su ficha."
+        },
+        {
+          "nombre": "Turret",
+          "nombre_es": "Torreta",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones de Disparar por activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Trooper",
+      "nombre_es": "Soldado",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "TEMPESTUS AQUILON",
+        "IMPERIUM",
+        "TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot lascarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Rapid Insertion",
+          "nombre_es": "Inserción Rápida",
+          "pa": null,
+          "resumen": "Gambito del primer punto de inflexión: cada Trooper totalmente en tu zona de despliegue puede recolocarse gratis acabando a 3\" de ella."
+        },
+        {
+          "nombre": "Swift Landing",
+          "nombre_es": "Aterrizaje Veloz",
+          "pa": null,
+          "resumen": "Al aterrizar puede colocarse a 4\" en horizontal de un marcador de Descenso."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides no visible en el texto extraído; se asume 1 PC.",
+    "El PDF sale desordenado: Precursor (laspistol + dagger, Vicious Knife Fighter, Dynamic) y Trooper (lascarbine + fists, Rapid Insertion, Swift Landing) se asignaron según Wahapedia (apoyo).",
+    "Wahapedia lista una versión August 2026 sin PDF oficial localizado; la última oficial encontrada es Rules Commentary June '26 (sin cambios de reglas).",
+    "Eye Above: lectura ambigua de a quién beneficia; se resume como protección contra los marcados. Revisar en la ficha impresa.",
+    "Hot-shot laspistols (point-blank) del Gunfighter se trata como cuerpo a cuerpo (sin Range)."
+  ],
+  "diferencias_con_app": [
+    "teamSize 10 en la app; oficialmente son 11 operativos.",
+    "Faltan Gunfighter, Marksman, Servo-Sentry y Trooper (la app tiene Tempestor, Granadero, dos Artilleros y Precursor).",
+    "Reglas de facción: 'Inserción Aérea' se parece a Drop Insertion pero sin marcadores ni tercios; 'Servo-torreta de apoyo' inventada; falta Grav-Chute.",
+    "Ardides inventados (Descenso coordinado, Fuego gravítico, ¡Gloria al Militarum!, Descarga de servo-torreta); faltan los 8 oficiales.",
+    "Habilidades inventadas (Mando de descenso orbital, Especialista en cargas de fusión, Inserción gravítica de fusión, Descarga de plasma aéreo, Asalto de vanguardia); faltan Tempestus Veteran, Command, Grenadier, Vicious Knife Fighter y Dynamic. Los Gunner oficiales no tienen habilidades.",
+    "Perfiles de armas de los operativos presentes coinciden con el oficial."
+  ]
+}

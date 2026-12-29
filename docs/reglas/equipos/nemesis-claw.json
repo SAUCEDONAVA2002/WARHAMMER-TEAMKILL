@@ -1,0 +1,776 @@
+{
+  "slug": "nemesis-claw",
+  "nombre_oficial": "Nemesis Claw",
+  "nombre_es": "Garra Némesis",
+  "competitivo": "classified",
+  "temporada": "Bheta-Decima",
+  "fuentes": [
+    {
+      "documento": "Nemesis Claw Team Rules (eng_29-10)",
+      "version": "Errata October '25 (último registro del update log)",
+      "url": "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_nemesis_claw-peo49ae3hw-pmnycgsgle.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion (lista Classified Rotation)",
+      "version": "PDF 09-12-2026",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "El equipo aparece en la lista Classified Rotation (maqueta desordenada al extraer texto)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (Warhammer Community)",
+      "version": "02 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Sin cambios para Nemesis Claw (solo se cita como comparación en Deathwatch)."
+    },
+    {
+      "documento": "Kill Team: October Update (Warhammer Community)",
+      "version": "28 Oct 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Nemesis Claw aparece en 'ajustes menores' sin detalle publicado."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. – Nemesis Claw",
+      "version": "copia consultada 2026-12-23",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/nemesis-claw/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para combinaciones de armas, habilidades por operativo y resúmenes; atributos confirmados en el PDF."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 6,
+    "lider": [
+      "Night Lord Visionary"
+    ],
+    "reglas": [
+      "1 Visionary con: bolt pistol + (power fist, power maul o power weapon), o plasma pistol + Nostraman chainblade.",
+      "5 operativos entre Fearmonger, Gunner, Heavy Gunner, Screecher, Skinthief, Ventrilokar y Warrior; cada uno una vez salvo Warrior.",
+      "Gunner: bolt pistol + (flamer, meltagun o plasma gun) + fists. Heavy Gunner: bolt pistol + (heavy bolter o missile launcher) + fists. Warrior: bolt pistol + chainsword, o boltgun + fists."
+    ],
+    "limites": [
+      {
+        "operativo": "Cada operativo salvo Night Lord Warrior",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Astartes",
+      "nombre_es": "Astartes",
+      "resumen": "En cada activación puede hacer dos Disparar o dos Combatir; si dispara dos veces, al menos una con bolt pistol, boltgun o scoped bolt pistol. Pueden contraactuar con cualquier orden."
+    },
+    {
+      "nombre": "In Midnight Clad",
+      "nombre_es": "Vestidos de Medianoche",
+      "resumen": "Cuando disparan a un operativo amigo, cuenta como oscurecido si está a más de 8\" de los enemigos que lo ven y tiene terreno Pesado cerca (en su alcance de control según el PDF) o parte de su peana bajo terreno Vantage."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "We Have Come For You",
+      "nombre_es": "Venimos a por Vosotros",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al terminar el movimiento de una Carga, inflige D3 de daño a un enemigo en su alcance de control."
+    },
+    {
+      "nombre": "The Black Hunt",
+      "nombre_es": "La Caza Negra",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Repite un dado de ataque al disparar, combatir o replicar contra un enemigo que estaba herido al empezar la acción."
+    },
+    {
+      "nombre": "Preysight",
+      "nombre_es": "Vista de Presa",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "En un Disparar, las armas a distancia ganan Range 6\" y Seek Light."
+    },
+    {
+      "nombre": "Return to Darkness",
+      "nombre_es": "Regreso a la Oscuridad",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Fall Back o Reposicionar gratis (máx. 4\"), terminando junto a terreno Pesado o bajo Vantage y no más cerca de enemigos."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Vox Scream",
+      "nombre_es": "Alarido Vox",
+      "pc": 1,
+      "resumen": "Cuando un enemigo visible para un amigo va a activarse, tira 1D6: si supera su APL no puede activarse en esa activación; si no, falla, recuperas los PM y no se repite ese PI. Cuesta 1 PM más por cada uso previo en la batalla (errata oct. 2025)."
+    },
+    {
+      "nombre": "Death to the False Emperor",
+      "nombre_es": "Muerte al Falso Emperador",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tras tirar ataques contra un operativo IMPERIUM, las armas ganan Ceaseless (Relentless si es ADEPTUS ASTARTES)."
+    },
+    {
+      "nombre": "Proclivity for Murder",
+      "nombre_es": "Propensión al Asesinato",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tras incapacitar a un enemigo en su alcance de control, hace una Carga gratis (máx. 3\") o un Dash."
+    },
+    {
+      "nombre": "Dirty Fighter",
+      "nombre_es": "Luchador Sucio",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al replicar, resuelve un éxito antes del orden normal; no se resuelven más éxitos en esa secuencia."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Flayed Skin",
+      "nombre_es": "Piel Desollada",
+      "resumen": "Los enemigos que disparan, combaten o replican contra un amigo a 2\" o menos no pueden repetir unos."
+    },
+    {
+      "nombre": "Chain Snare",
+      "nombre_es": "Lazo de Cadenas",
+      "resumen": "Una vez por PI, si un enemigo solo en el alcance de control de un amigo intenta Fall Back, tira 2D6 (1D6 si el enemigo tiene más Heridas): cualquier 4+ lo impide."
+    },
+    {
+      "nombre": "Grisly Trophy",
+      "nombre_es": "Trofeo Macabro",
+      "resumen": "Una vez por batalla, un amigo que incapacita a un enemigo a 2\" o menos gana una ficha de trofeo: los enemigos visibles a 2\" o menos de él tienen -1 Atq."
+    },
+    {
+      "nombre": "Comms Jammers",
+      "nombre_es": "Inhibidores de Comunicaciones",
+      "resumen": "Los enemigos a 3\" o menos de un amigo no pueden aumentar su APL."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Night Lord Visionary",
+      "nombre_es": "Visionario Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 15,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "PSYKER",
+        "LEADER",
+        "VISIONARY"
+      ],
+      "opciones_armas": [
+        "una de: bolt pistol + power fist; bolt pistol + power maul; bolt pistol + power weapon; plasma pistol + Nostraman chainblade"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Nostraman chainblade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power fist",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Power maul",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Prescience",
+          "nombre_es": "Presciencia",
+          "pa": null,
+          "resumen": "Gana D3 puntos de Presciencia en cada fase de Estrategia (se pierden al final del PI). En Tiroteo, una vez por PI cada uno: Foreboding (salta una activación amiga) o Portent (ignora un daño normal). No gana ni gasta si está incapacitado."
+        },
+        {
+          "nombre": "Premonition",
+          "nombre_es": "Premonición",
+          "pa": 1,
+          "resumen": "Gasta 1 punto de Presciencia para ganar 1 PM. Una vez por PI; no en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Night Lord Fearmonger",
+      "nombre_es": "Sembrador de Miedo Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "FEARMONGER"
+      ],
+      "opciones_armas": [
+        "scoped bolt pistol, terrorchem vial y tainted blade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Scoped bolt pistol (short range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Scoped bolt pistol (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Terrorchem vial",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 0,
+          "rules": [
+            "Range 6\"",
+            "Blast 2\"",
+            "Devastating 3",
+            "Limited 1",
+            "Saturate",
+            "Terrorchem"
+          ]
+        },
+        {
+          "nombre": "Tainted blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Terrorchem"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Terrorchem",
+          "nombre_es": "Terroquímica",
+          "pa": null,
+          "resumen": "Regla de arma: un crítico que causa daño da al objetivo una ficha de Terroquímica; al activarse un operativo con esa ficha sufre D3 de daño."
+        },
+        {
+          "nombre": "Poison Objective",
+          "nombre_es": "Envenenar Objetivo",
+          "pa": 1,
+          "resumen": "Pon tu ficha de Terroquímica en un marcador de objetivo que controle; el primer enemigo sin ficha que lo dispute sufre 2D3 de daño y recibe la ficha. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Night Lord Gunner",
+      "nombre_es": "Artillero Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "bolt pistol + una de (flamer, meltagun, plasma gun) + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Night Lord Heavy Gunner",
+      "nombre_es": "Artillero Pesado Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "HEAVY GUNNER"
+      ],
+      "opciones_armas": [
+        "bolt pistol + una de (heavy bolter, missile launcher) + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Heavy bolter (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Heavy bolter (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Missile launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Heavy (Reposition only)"
+          ]
+        },
+        {
+          "nombre": "Missile launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Night Lord Screecher",
+      "nombre_es": "Chillón Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "SCREECHER"
+      ],
+      "opciones_armas": [
+        "lightning claws (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Lightning claws",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Screecher",
+          "nombre_es": "Chillón",
+          "pa": null,
+          "resumen": "Los enemigos a 3\" o menos no pueden repetir dados de ataque al disparar, combatir o replicar."
+        },
+        {
+          "nombre": "Appetite for Cruelty",
+          "nombre_es": "Apetito de Crueldad",
+          "pa": null,
+          "resumen": "Al combatir contra un enemigo herido, sus garras ganan Lethal 4+."
+        }
+      ]
+    },
+    {
+      "nombre": "Night Lord Skinthief",
+      "nombre_es": "Ladrón de Pieles Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "SKINTHIEF"
+      ],
+      "opciones_armas": [
+        "bolt pistol y Nostraman chainglaive (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Nostraman chainglaive",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Flay Them Alive",
+          "nombre_es": "Desollarlos Vivos",
+          "pa": null,
+          "resumen": "Una vez por PI, tras incapacitar a un enemigo en su alcance de control, elige otro enemigo visible a 6\" o menos: hasta el siguiente PI no controla marcadores ni hace Recoger marcador ni acciones de misión."
+        },
+        {
+          "nombre": "Tyrant of the Skinning Pits",
+          "nombre_es": "Tirano de los Fosos de Desuello",
+          "pa": null,
+          "resumen": "Al combatir o replicar, el daño normal y crítico de 3 o más contra él se reduce en 1."
+        }
+      ]
+    },
+    {
+      "nombre": "Night Lord Ventrilokar",
+      "nombre_es": "Ventrilokar Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "PSYKER",
+        "VENTRILOKAR"
+      ],
+      "opciones_armas": [
+        "bolt pistol y chainsword (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaestandarte",
+          "pa": null,
+          "resumen": "Su APL cuenta 1 más para controlar marcadores."
+        },
+        {
+          "nombre": "Disconcerting Mimicry",
+          "nombre_es": "Mímica Inquietante",
+          "pa": 1,
+          "resumen": "Psíquica: un enemigo a 6\" o menos sufre una opción (cada una una vez por batalla): -1 APL hasta el final de su próxima activación, cambiar su orden, o un Dash gratis que tú diriges. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Night Lord Warrior",
+      "nombre_es": "Guerrero Señor de la Noche",
+      "apl": 3,
+      "mov": 6,
+      "save": 3,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "NEMESIS CLAW",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "una de: bolt pistol + chainsword; boltgun + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cruel Tormenter",
+          "nombre_es": "Atormentador Cruel",
+          "pa": null,
+          "resumen": "Contra un enemigo herido o con 7 Heridas o menos, sus armas ganan Lethal 5+."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes de ardides salvo Vox Scream no visibles; se pone 1 PM.",
+    "In Midnight Clad: el PDF dice terreno Pesado en su alcance de control; Wahapedia resume 'a 1\" de terreno Pesado no más bajo'. Ambos equivalen a ~1\"; revisar si exige altura.",
+    "La actualización de oct. 2026 cita 'ajustes menores' a Nemesis Claw sin detalle y no se encontró un PDF posterior a oct. 2025."
+  ],
+  "diferencias_con_app": [
+    "Falta la regla de facción Astartes (dos Disparar o dos Combatir, contraactuar con cualquier orden). 'En la Medianoche Vestido' de la app reduce eficacia de disparos; oficialmente da oscurecido a más de 8\". 'Terror de Nostramo' es inventada.",
+    "Ardides inventados (Cazadores nocturnos, Proclama de terror, Vox-alarido con otro efecto, Desollamiento brutal); faltan los 8 oficiales y el coste creciente de Vox Scream.",
+    "Habilidades de datacard inventadas: faltan Prescience/Premonition (Visionary), Terrorchem y Poison Objective (Fearmonger), Screecher y Appetite for Cruelty, Flay Them Alive y Tyrant of the Skinning Pits, Disconcerting Mimicry e Icon Bearer, Cruel Tormenter (Warrior).",
+    "Las reglas de arma de la app están en español ('Ráfaga' = Torrent, 'Área' = Blast) y equivalen a las oficiales; 'Terrorquímica*' aparece como texto sin mecánica.",
+    "La app da todas las armas a la vez a Visionary, Gunner, Heavy Gunner y Warrior en lugar de combinaciones.",
+    "No hay equipo de facción en la app. Atributos y perfiles numéricos coinciden."
+  ]
+}

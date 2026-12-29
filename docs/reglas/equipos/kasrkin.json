@@ -1,0 +1,777 @@
+{
+  "slug": "kasrkin",
+  "nombre_oficial": "Kasrkin",
+  "nombre_es": "Kasrkin",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Kasrkin Team Rules",
+      "version": "Errata April '26",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_kasrkin-9s2gsy4iq7-hexyjwjqrx.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Única novedad: Veteran Leadership exige que la Skill at Arms adicional sea distinta."
+    },
+    {
+      "documento": "Kasrkin Team Rules (versión anterior)",
+      "version": "Errata October '25",
+      "url": "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_kasrkin-hep6iyh4sy-j205ckyh8o.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Texto completo de datacards, ardides y equipo leído de aquí; la de abril de 2026 solo añade el cambio de Veteran Leadership."
+    },
+    {
+      "documento": "Kasrkin Reglas de equipo (español)",
+      "version": "Fe de erratas 1.2",
+      "url": "https://assets.warhammer-community.com/spa_30-04_kill_team_team_rules_kasrkin-hnh8xtococ-rcaxsfv98f.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Solo para tomar nombres oficiales en español de reglas y ardides; es una versión anterior a la de abril de 2026 en inglés."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "2 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Sin cambios para Kasrkin."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3: Kasrkin",
+      "version": "April '26",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/kasrkin",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para confirmar armas de Demo-Trooper, Recon-Trooper y Vox-Trooper, el Impacto 3+ de la culata del Sargento, peanas de 28 mm y la marca 'no Classified'."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Kasrkin Sergeant"
+    ],
+    "reglas": [
+      "1 Kasrkin Sergeant con una de: bolt pistol y power weapon; hot-shot lasgun y gun butt; hot-shot laspistol y power weapon; plasma pistol y chainsword.",
+      "9 operativos más entre: Combat Medic, Demo-Trooper, Gunner con flamer, Gunner con grenade launcher, Gunner con hot-shot volley gun, Gunner con meltagun, Gunner con plasma gun, Recon-Trooper, Sharpshooter, Trooper, Vox-Trooper.",
+      "Cada entrada solo una vez salvo Trooper, que se puede repetir. Cada variante de Gunner es una entrada distinta (máximo un Gunner de cada arma).",
+      "No más de cuatro de los operativos marcados combinados: los cinco Gunner y el Sharpshooter (ver dudas).",
+      "Arquetipos para misiones: Security y Seek & Destroy."
+    ],
+    "limites": [
+      {
+        "operativo": "Gunner (cualquier arma) + Sharpshooter combinados",
+        "max": 4
+      },
+      {
+        "operativo": "Gunner de cada arma (flamer, grenade launcher, hot-shot volley gun, meltagun, plasma gun)",
+        "max": 1
+      },
+      {
+        "operativo": "Combat Medic",
+        "max": 1
+      },
+      {
+        "operativo": "Demo-Trooper",
+        "max": 1
+      },
+      {
+        "operativo": "Recon-Trooper",
+        "max": 1
+      },
+      {
+        "operativo": "Sharpshooter",
+        "max": 1
+      },
+      {
+        "operativo": "Vox-Trooper",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Skill at Arms",
+      "nombre_es": "Habilidad con armas",
+      "resumen": "Gambito estratégico en cada fase de estrategia: eliges una Skill at Arms para tus Kasrkin hasta el paso de preparación de la siguiente fase de estrategia. Opciones: Light 'Em Up / Acribilladlos (armas a distancia con Severe si el objetivo está preparado, sin cobertura o escaneado); For Cadia! / ¡Por Cadia! (+1 Atq a armas CaC, máximo 4, y +1 daño al primer golpe al combatir); Strike Fast (+1\" de Mov al hacer Reposition); Ice In Your Veins / Fríos como el hielo (al combatir, replicar o recibir disparos, el primer dado que haría 3+ de daño normal hace 1 menos)."
+    },
+    {
+      "nombre": "Hot-shot weapons",
+      "nombre_es": "Armas potenciadas",
+      "resumen": "Toda regla que hable de armas potenciadas se refiere a las armas a distancia con 'hot-shot' en el nombre, incluidos todos los perfiles del hot-shot marksman rifle."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Clearance Sweep",
+      "nombre_es": "Barrer área",
+      "pc": 1,
+      "resumen": "Coloca tu marcador en la zona de aniquilación: tus Kasrkin a 5\" o menos de él que disparen a un operativo también a 5\" o menos ganan Ceaseless. Se retira en el siguiente paso de preparación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Relocate",
+      "nombre_es": "Reubicarse",
+      "pc": 1,
+      "resumen": "Elige un Kasrkin a más de 3\" de enemigos: él y otros Kasrkin cercanos pueden hacer un Dash gratis. No en el primer punto de inflexión (0 PM con el Recon-Trooper).",
+      "inferido": true
+    },
+    {
+      "nombre": "Elimination Pattern",
+      "nombre_es": "Pauta de eliminación",
+      "pc": 1,
+      "resumen": "Las armas potenciadas que disparen a un objetivo sin cobertura o escaneado ganan Piercing Crits 1 (el hot-shot volley gun gana Piercing 1).",
+      "inferido": true
+    },
+    {
+      "nombre": "Engage From Cover",
+      "nombre_es": "Combatir desde cobertura",
+      "pc": 1,
+      "resumen": "Cuando disparan a un Kasrkin tuyo en cobertura, puedes repetir un dado de defensa.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Neutralise Target",
+      "nombre_es": "Neutralizar blanco",
+      "pc": 1,
+      "resumen": "Tras tirar ataque al disparar a un enemigo ya activado (expended) que esté sin cobertura o escaneado, puedes repetir cualquier dado de ataque.",
+      "inferido": true
+    },
+    {
+      "nombre": "Give No Ground",
+      "nombre_es": "No ceder terreno",
+      "pc": 1,
+      "resumen": "En una activación o al final del tiroteo, controlas un marcador si la suma de APL de tus Kasrkin iguala la de los enemigos que lo disputan.",
+      "inferido": true
+    },
+    {
+      "nombre": "Seize the Initiative",
+      "nombre_es": "Tomar la iniciativa",
+      "pc": 1,
+      "resumen": "Al inicio del tiroteo, un Kasrkin hace una acción gratis de 1 PA sin moverse. No lo puede usar quien tiene la iniciativa.",
+      "inferido": true
+    },
+    {
+      "nombre": "Cover Retreat",
+      "nombre_es": "Retirada cubierta",
+      "pc": 1,
+      "resumen": "Cuando un Kasrkin hace Fall Back cerca de otro Kasrkin preparado fuera de control enemigo, ese otro puede hacer un Disparar gratis (y puede cambiar a orden Engage).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Relics of Cadia",
+      "nombre_es": "Reliquias de Cadia",
+      "resumen": "Una vez por punto de inflexión, al disparar, combatir o replicar con dos o más fallos, descarta uno para convertir otro en éxito normal."
+    },
+    {
+      "nombre": "Combat Daggers",
+      "nombre_es": "Dagas de combate",
+      "resumen": "Tus Kasrkin ganan un arma CaC: combat dagger, Atq 3, Imp 4+, Daño 3/4."
+    },
+    {
+      "nombre": "Foregrip",
+      "nombre_es": "Empuñadura delantera",
+      "resumen": "Al disparar a un operativo a 3\" o menos, las armas a distancia que no son pistola ganan Accurate 1."
+    },
+    {
+      "nombre": "Long-Range Scope",
+      "nombre_es": "Mira de largo alcance",
+      "resumen": "Al disparar a más de 6\", si conservas algún crítico, las armas potenciadas (no la hot-shot laspistol) ganan Saturate."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Kasrkin Sergeant",
+      "nombre_es": "Sargento Kasrkin",
+      "apl": 3,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "LEADER",
+        "SERGEANT"
+      ],
+      "opciones_armas": [
+        "bolt pistol y power weapon",
+        "hot-shot lasgun y gun butt",
+        "hot-shot laspistol y power weapon",
+        "plasma pistol y chainsword"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Hot-shot lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Hot-shot laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Veteran Leadership",
+          "nombre_es": "Liderazgo veterano",
+          "pa": null,
+          "resumen": "Si está en la zona de aniquilación cuando usas el gambito de Skill at Arms, eliges una Skill at Arms adicional, que debe ser distinta (errata de abril de 2026)."
+        },
+        {
+          "nombre": "Tactical Command",
+          "nombre_es": "Orden táctica",
+          "pa": 0,
+          "resumen": "Elige un Kasrkin amigo y una Skill at Arms para él hasta el siguiente paso de preparación (se suma a las que tenga, sin repetir), o bien retira y recoloca tu marcador de Clearance Sweep. No en control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kasrkin Combat Medic",
+      "nombre_es": "Médico de combate Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "MEDIC",
+        "COMBAT MEDIC"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Sanitario!",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando un Kasrkin amigo a 3\" o menos fuera a quedar incapacitado, queda con 1 herida, puede hacer un Dash terminando en control de este operativo y ambos restan 1 al APL en su siguiente activación. No si este operativo está incapacitado o es objetivo del mismo Disparar."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 0,
+          "resumen": "Un Kasrkin amigo en su control recupera hasta 2D3 heridas. No sobre quien recibió ¡Sanitario! este punto de inflexión ni en control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kasrkin Demo-Trooper",
+      "nombre_es": "Soldado de demoliciones Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "DEMO-TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Melta Mine",
+          "nombre_es": "Mina de fusión",
+          "pa": null,
+          "resumen": "Lleva tu marcador de Melta Mine (puede recogerlo y colocarlo); al colocarlo hace un Dash gratis. No se coloca en control enemigo."
+        },
+        {
+          "nombre": "Proximity Mine",
+          "nombre_es": "Mina de proximidad",
+          "pa": null,
+          "resumen": "La primera vez que la Melta Mine queda en control de otro operativo (no este), se retira e inflige 2D6+3 de daño."
+        },
+        {
+          "nombre": "Blast Padding",
+          "nombre_es": "Blindaje antiexplosiones",
+          "pa": null,
+          "resumen": "Cuando le disparan con arma Blast o Torrent (no perfiles sweeping), repite un dado de defensa; no le afecta Devastating x\" salvo que sea el objetivo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kasrkin Gunner",
+      "nombre_es": "Artillero Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "una sola arma especial por Gunner (flamer, grenade launcher, hot-shot volley gun, meltagun o plasma gun) y gun butt; cada arma es una entrada distinta de la lista"
+      ],
+      "armas": [
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Hot-shot volley gun (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Hot-shot volley gun (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Kasrkin Recon-Trooper",
+      "nombre_es": "Soldado de reconocimiento Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "RECON-TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Reconnoitre Killzone",
+          "nombre_es": "Reconocer zona de aniquilación",
+          "pa": null,
+          "resumen": "Relocate cuesta 0 PM si este operativo es el Kasrkin elegido."
+        },
+        {
+          "nombre": "Auspex Scan",
+          "nombre_es": "Escaneo auspex",
+          "pa": 1,
+          "resumen": "Hasta su siguiente activación o incapacitación, los enemigos a 8\" o menos quedan escaneados y no pueden estar ocultos (obscured) frente a disparos Kasrkin. No en control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kasrkin Sharpshooter",
+      "nombre_es": "Francotirador Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SHARPSHOOTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot marksman rifle (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Silent",
+            "Concealed Position*"
+          ]
+        },
+        {
+          "nombre": "Hot-shot marksman rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Hot-shot marksman rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Camo Cloak",
+          "nombre_es": "Capa de camuflaje",
+          "pa": null,
+          "resumen": "Cuando le disparan ignora Saturate y, si conserva alguna salvación por cobertura, conserva otra o mejora una a crítica (no se suma a Vantage)."
+        },
+        {
+          "nombre": "Concealed Position*",
+          "nombre_es": "Posición oculta",
+          "pa": null,
+          "resumen": "Regla de arma: el perfil concealed solo se puede usar en su primer Disparar de la batalla."
+        }
+      ]
+    },
+    {
+      "nombre": "Kasrkin Trooper",
+      "nombre_es": "Soldado Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Adaptive Equipment",
+          "nombre_es": "Equipo adaptable",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión un Trooper amigo puede hacer Smoke Grenade y otra vez uno puede hacer Stun Grenade, sin gastar sus usos de equipo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kasrkin Vox-Trooper",
+      "nombre_es": "Vocosoldado Kasrkin",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "KASRKIN",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "VOX-TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Hot-shot lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Battle Comms",
+          "nombre_es": "Comunicaciones de batalla",
+          "pa": 1,
+          "resumen": "Elige otro Kasrkin amigo: suma 1 a su APL hasta el final de su siguiente activación (máximo 3). Puede hacerlo dos veces por activación. No en control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "El límite de 'no más de cuatro combinados' no nombra a los operativos en el texto extraído; por los asteriscos se entiende que son los cinco Gunner y el Sharpshooter (lo mismo interpreta Wahapedia). Confirmar en la hoja impresa.",
+    "Costes de los ardides: el texto extraído no los imprime; se anotan 1 PM con inferido=true.",
+    "Engage From Cover: la extracción lo redacta como si repitiera 'el rival'; por contexto es tu repetición de un dado de defensa. Confirmar.",
+    "Estado competitivo: Wahapedia lo marca como no Classified (declassified); no confirmado en fuente oficial.",
+    "Las datacards se leyeron del PDF de octubre de 2025 (el de abril de 2026 solo añade el cambio de Veteran Leadership y no se releyó entero)."
+  ],
+  "diferencias_con_app": [
+    "Severe fijo: factions.ts añade 'Severo' a TODAS las armas a distancia Kasrkin de forma permanente. Oficialmente Severe solo llega con la Skill at Arms Light 'Em Up (elegida por gambito estratégico cada punto de inflexión o por Tactical Command) y solo contra objetivos preparados, sin cobertura o escaneados. Debe ser opcional y condicional.",
+    "Falta la regla de facción Skill at Arms (gambito con 4 opciones: Light 'Em Up, For Cadia!, Strike Fast, Ice In Your Veins); en la app aparece como ardid de estrategia de 1 PM 'Habilidad con armas' con opciones inventadas (precisión, asalto, cobertura, combate).",
+    "Ardides inventados o mal nombrados: 'Fuego de cobertura', '¡Por Cadia!' como ardid de tiroteo, '¡A cubierto!' y 'Disparo a quemarropa' no existen. Faltan Clearance Sweep, Elimination Pattern, Engage From Cover, Neutralise Target, Give No Ground, Seize the Initiative y Cover Retreat. 'Reubicarse' existe pero la app lo describe como reposicionar a uno solo (oficial: Dash gratis para él y Kasrkin cercanos, no en el punto de inflexión 1).",
+    "Falta el equipo de facción (Relics of Cadia, Combat Daggers, Foregrip, Long-Range Scope).",
+    "Armas: el Recon-Trooper oficial lleva hot-shot lasgun (la app le da rifle láser potenciado, correcto); el Demo-Trooper lleva hot-shot laspistol (correcto). La culata del Sargento es Imp 3+ y la app la pone 3+ (correcto). El resto de perfiles coincide.",
+    "Selección: rosterLimits.ts pone artillero-kasrkin máx. 4 y compartido artillero+francotirador máx. 4, pero oficialmente cada variante de Gunner es una entrada única (no se pueden repetir dos Gunner con la misma arma); la app modela un solo 'Artillero' con todas las armas, así que no impide dos plasmas.",
+    "teamRerolls.ts: kasrkin defensa=2 dados; oficialmente la única repetición de defensa propia es Engage From Cover (1 dado) más Blast Padding del Demo-Trooper (1 dado, solo él contra Blast/Torrent). Ataque='any' cuadra con Neutralise Target.",
+    "Habilidad 'Liderazgo veterano' de la app no recoge que la Skill at Arms adicional debe ser distinta (errata de abril de 2026)."
+  ]
+}

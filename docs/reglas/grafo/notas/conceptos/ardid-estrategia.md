@@ -1,0 +1,17 @@
+---
+id: "c/ardid-estrategia"
+tipo: concepto
+fuente: "LITE"
+tags: [kill-team, concepto]
+---
+
+# Ardid de estrategia
+
+Se usa en el paso de gambitos.
+
+## Enlazado desde
+- **es:** [[ardides/angels-of-death-combat-doctrine|Combat Doctrine (angels-of-death)]], [[ardides/angels-of-death-indomitus|Indomitus (angels-of-death)]], [[ardides/angels-of-death-and-they-shall-know-no-fear|And They Shall Know No Fear (angels-of-death)]], [[ardides/angels-of-death-adaptive-tactics|Adaptive Tactics (angels-of-death)]], [[ardides/battleclade-duty-of-reclamation|Duty of Reclamation (battleclade)]], [[ardides/battleclade-incantation-of-the-iron-soul|Incantation of the Iron Soul (battleclade)]], [[ardides/battleclade-noospheric-possession|Noospheric Possession (battleclade)]], [[ardides/battleclade-prioritised-acquisition|Prioritised Acquisition (battleclade)]], [[ardides/blades-of-khaine-forewarned|Forewarned (blades-of-khaine)]], [[ardides/blades-of-khaine-dance-of-death|Dance of Death (blades-of-khaine)]], [[ardides/blades-of-khaine-ruthless-poise|Ruthless Poise (blades-of-khaine)]], [[ardides/blades-of-khaine-khaine-s-vengeance|Khaine's Vengeance (blades-of-khaine)]], [[ardides/blooded-reckless-aspirant|Reckless Aspirant (blooded)]], [[ardides/blooded-malevolent-grit|Malevolent Grit (blooded)]], [[ardides/blooded-glory-kill|Glory Kill (blooded)]], [[ardides/blooded-bitter-demise|Bitter Demise (blooded)]], [[ardides/brood-brothers-pervasive|Pervasive (brood-brothers)]], [[ardides/brood-brothers-uprising|Uprising (brood-brothers)]], [[ardides/brood-brothers-embedded|Embedded (brood-brothers)]], [[ardides/brood-brothers-cult-devotion|Cult Devotion (brood-brothers)]], [[ardides/canoptek-circle-hypershielding|Hypershielding (canoptek-circle)]], [[ardides/canoptek-circle-cryptogravitic-repulsion|Cryptogravitic Repulsion (canoptek-circle)]], [[ardides/canoptek-circle-transdynamic-amplification|Transdynamic Amplification (canoptek-circle)]], [[ardides/canoptek-circle-souldrain|Souldrain (canoptek-circle)]], [[ardides/celestian-insidiants-suspect-eliminate|Suspect & Eliminate (celestian-insidiants)]], [[ardides/celestian-insidiants-suffering-sacrifice|Suffering & Sacrifice (celestian-insidiants)]], [[ardides/celestian-insidiants-wrathful-determination|Wrathful Determination (celestian-insidiants)]], [[ardides/celestian-insidiants-holy-resilience|Holy Resilience (celestian-insidiants)]], [[ardides/chaos-cult-exaltation-in-pain|Exaltation in Pain (chaos-cult)]], [[ardides/chaos-cult-fervent-onslaught|Fervent Onslaught (chaos-cult)]], [[ardides/chaos-cult-creatures-of-nightmare|Creatures of Nightmare (chaos-cult)]], [[ardides/chaos-cult-sickening-aura|Sickening Aura (chaos-cult)]], [[ardides/corsair-voidscarred-piratical-profiteers|Piratical Profiteers (corsair-voidscarred)]], [[ardides/corsair-voidscarred-mobile-engagement|Mobile Engagement (corsair-voidscarred)]], [[ardides/corsair-voidscarred-plunderers|Plunderers (corsair-voidscarred)]], [[ardides/corsair-voidscarred-outcasts|Outcasts (corsair-voidscarred)]], [[ardides/death-korps-siege-warfare|Siege Warfare (death-korps)]], [[ardides/death-korps-take-cover|Take Cover (death-korps)]], [[ardides/death-korps-clear-the-line|Clear the Line (death-korps)]], [[ardides/death-korps-regroup|Regroup (death-korps)]] … y 160 más
+- **usa:** [[conceptos/gambitos|Gambitos]]
+- **tipo:** [[conceptos/ardides|Ardides (ploys)]]
+
+Fuente: `LITE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

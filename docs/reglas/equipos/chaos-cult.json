@@ -1,0 +1,588 @@
+{
+  "slug": "chaos-cult",
+  "nombre_oficial": "Chaos Cult",
+  "nombre_es": "Culto del Caos",
+  "competitivo": "classified",
+  "temporada": "Bheta-Decima",
+  "fuentes": [
+    {
+      "documento": "Chaos Cult Team Rules (eng_17-12)",
+      "version": "Errata July '25 (último registro del update log)",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_chaos_cult-x4tsrknbaq-lc1rwd37iy.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion (lista Classified Rotation)",
+      "version": "PDF 09-12-2026",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "El equipo aparece en la lista Classified Rotation (maqueta desordenada al extraer texto)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (Warhammer Community)",
+      "version": "02 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Sickening Aura pasa de 2\" a alcance de control; Malefic Vortex de la Mindwitch pasa de 2\" a 1\". Aplicado aquí."
+    },
+    {
+      "documento": "Kill Team: October Update (Warhammer Community)",
+      "version": "28 Oct 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Operativos con restricciones de acciones pueden hacer Breach (además de Operate Hatch) en Killzone: Tomb World."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. – Chaos Cult",
+      "version": "copia consultada 2026-12-22 (ya refleja dic. 2026)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/chaos-cult/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para fichas completas de Mutant y Torment, peanas y asignación de habilidades; números cotejados con el PDF."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 14,
+    "lider": [
+      "Cult Demagogue"
+    ],
+    "reglas": [
+      "Lista fija: 1 Cult Demagogue, 2 Blessed Blade, 9 Chaos Devotee, 1 Iconarch y 1 Mindwitch.",
+      "Mutant y Torment no se seleccionan: aparecen por la regla Mutation (sustituyen la miniatura del Devoto/Mutante).",
+      "Arquetipos: Infiltración y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Chaos Mutant en mesa a la vez",
+        "max": 5
+      },
+      {
+        "operativo": "Chaos Torment en mesa a la vez",
+        "max": 3
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Mutation",
+      "nombre_es": "Mutación",
+      "resumen": "Gambito estratégico: muta tantos amigos como indique el punto de inflexión (PI1 = 2, PI2 = 2, PI3 = 3, PI4+ = 4). Además, un Devoto que incapacita a un enemigo en su alcance de control puede mutar. Opciones: Devoto → Mutante, Mutante → Tormento (máx. 2 por PI) o recuperar D3+1 heridas. Cada operativo muta una vez por PI. Máximo 5 Mutantes y 3 Tormentos a la vez; la nueva miniatura conserva posición y estado, pero usa la nueva ficha."
+    },
+    {
+      "nombre": "Accursed Gifts",
+      "nombre_es": "Dones Malditos",
+      "resumen": "La primera mutación Devoto→Mutante elige el don primario y la primera Mutante→Tormento el secundario (sin repetir). Los Mutantes tienen el primario; los Tormentos ambos."
+    },
+    {
+      "nombre": "Deformed Wings",
+      "nombre_es": "Alas Deformes (don)",
+      "resumen": "Escalar cuenta como 2\" verticales; al descender ignora la distancia vertical."
+    },
+    {
+      "nombre": "Fleet",
+      "nombre_es": "Veloz (don)",
+      "resumen": "+1\" a Mov."
+    },
+    {
+      "nombre": "Chitinous",
+      "nombre_es": "Quitinoso (don)",
+      "resumen": "Mejora 1 su Salv."
+    },
+    {
+      "nombre": "Horned",
+      "nombre_es": "Cornudo (don)",
+      "resumen": "Tras mover en una Carga, inflige 1 de daño (D3 si es Tormento) a un enemigo en su alcance de control."
+    },
+    {
+      "nombre": "Sinewed",
+      "nombre_es": "Fibroso (don)",
+      "resumen": "Sus armas cuerpo a cuerpo ignoran el empeoramiento de Imp por herida y ganan Brutal."
+    },
+    {
+      "nombre": "Barbed",
+      "nombre_es": "Espinoso (don)",
+      "resumen": "Al combatir o replicar el enemigo no recibe apoyo; en su primer golpe inflige además 1 de daño (D3 si es Tormento) a cada otro enemigo en su alcance de control."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Exaltation in Pain",
+      "nombre_es": "Éxtasis en el Dolor",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Los amigos ignoran el empeoramiento de Imp por herida; cuando disparan a un amigo herido, repite un dado de defensa."
+    },
+    {
+      "nombre": "Fervent Onslaught",
+      "nombre_es": "Embate Ferviente",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Las armas cuerpo a cuerpo amigas ganan Accurate 1 (Accurate 2 para Mutantes y Tormentos)."
+    },
+    {
+      "nombre": "Creatures of Nightmare",
+      "nombre_es": "Criaturas de Pesadilla",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al disputar un marcador, el APL enemigo cuenta 1 menos si alguno está a 2\" o menos de un Mutante o Tormento amigo (acumulable)."
+    },
+    {
+      "nombre": "Sickening Aura",
+      "nombre_es": "Aura Nauseabunda",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Los enemigos dentro del alcance de control de un Mutante o Tormento amigo empeoran 1 el Imp de sus armas (no acumulable con estar herido). Desde dic. 2026 es alcance de control, no 2\"."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Faithful Follower",
+      "nombre_es": "Seguidor Fiel",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un amigo DARK COMMUNE es objetivo de Disparar o Combatir, otro amigo (no DARK COMMUNE) visible y a 3\" o menos pasa a ser el objetivo."
+    },
+    {
+      "nombre": "Abhorrent Mutation",
+      "nombre_es": "Mutación Aberrante",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al activarse un amigo que no es DARK COMMUNE, gana un Don Maldito; cada operativo una vez por batalla."
+    },
+    {
+      "nombre": "Frenzied Demise",
+      "nombre_es": "Muerte Frenética",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un Mutante o Tormento queda incapacitado, antes de retirarlo inflige D3 de daño (D6 si es Tormento) a un enemigo visible a 2\" o menos."
+    },
+    {
+      "nombre": "Unleash the Daemon",
+      "nombre_es": "Desatar al Demonio",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Un Mutante o Tormento puede hacer dos acciones de Combatir en su activación, una de ellas gratis."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Baleful Script",
+      "nombre_es": "Escritura Funesta",
+      "resumen": "Una vez por batalla, como gambito estratégico, cambia uno de tus Dones Malditos."
+    },
+    {
+      "nombre": "Covert Guises",
+      "nombre_es": "Disfraces Encubiertos",
+      "resumen": "En el PI1, como gambito estratégico, D3 Devotos en tu zona de despliegue hacen un Reposicionar gratis terminando a 3\" o menos de ella."
+    },
+    {
+      "nombre": "Unholy Talisman",
+      "nombre_es": "Talismán Impío",
+      "resumen": "Una vez por PI, cuando disparan a un amigo, convierte un éxito normal de defensa en crítico."
+    },
+    {
+      "nombre": "Vile Blessing",
+      "nombre_es": "Bendición Vil",
+      "resumen": "Una vez por batalla ignora el daño normal de un dado infligido a un amigo que no sea Devoto; no combinable con Unnatural Regeneration en el mismo dado."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Cult Demagogue",
+      "nombre_es": "Demagogo del Culto",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 32,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "LEADER",
+        "DARK COMMUNE"
+      ],
+      "opciones_armas": [
+        "diabolical stave y pistol (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Diabolical stave (ranged)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 6,
+          "rules": [
+            "Range 2\"",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Diabolical stave (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 6,
+          "rules": [
+            "Shock",
+            "Stun"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Incite Slaughter",
+          "nombre_es": "Incitar a la Matanza",
+          "pa": 1,
+          "resumen": "Un amigo visible a 9\" o menos hace un Combatir gratis. No en alcance de control enemigo."
+        },
+        {
+          "nombre": "Incite Urgency",
+          "nombre_es": "Incitar a la Prisa",
+          "pa": 1,
+          "resumen": "Un amigo visible a 9\" o menos hace una Carga gratis (máx. 3\") o un Dash. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Blessed Blade",
+      "nombre_es": "Hoja Bendita",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "DARK COMMUNE"
+      ],
+      "opciones_armas": [
+        "commune blade (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Commune blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cut Them Down",
+          "nombre_es": "Abatirlos",
+          "pa": null,
+          "resumen": "Cuando un enemigo hace Fall Back desde su alcance de control, antes de que mueva inflige D3+1 de daño (2D3+2 si está en alcance de control de las dos Hojas)."
+        },
+        {
+          "nombre": "Attuned In Purpose",
+          "nombre_es": "Unidos en Propósito",
+          "pa": null,
+          "resumen": "Al activarse puede activar a la vez a la otra Hoja Bendita preparada a 6\" o menos."
+        }
+      ]
+    },
+    {
+      "nombre": "Iconarch",
+      "nombre_es": "Iconarca",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 32,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "DARK COMMUNE",
+        "PSYKER"
+      ],
+      "opciones_armas": [
+        "burning censer, pistol y crude melee weapon (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Burning censer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 5\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Crude melee weapon",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaestandarte",
+          "pa": null,
+          "resumen": "Su APL cuenta 1 más para controlar marcadores."
+        },
+        {
+          "nombre": "Ruinous Icon",
+          "nombre_es": "Icono Ruinoso",
+          "pa": 1,
+          "resumen": "Elige Vigorizar (amigos a 4\" o menos reciben 1 menos de daño de golpes de 4+) o Deteriorar (enemigos a 4\" o menos reciben 1 más de daño), hasta su siguiente activación, hasta caer o hasta repetir la acción."
+        }
+      ]
+    },
+    {
+      "nombre": "Mindwitch",
+      "nombre_es": "Bruja Mental",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 32,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "DARK COMMUNE",
+        "PSYKER"
+      ],
+      "opciones_armas": [
+        "infernal gaze y fists (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Infernal gaze",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 0,
+          "dmg_crit": 0,
+          "rules": [
+            "PSYCHIC",
+            "Range 6\"",
+            "Devastating 2",
+            "Lethal 3+"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Heinous Deluge",
+          "nombre_es": "Diluvio Atroz",
+          "pa": 1,
+          "resumen": "Psíquica: un enemigo tiene -1 APL hasta el final de su próxima activación."
+        },
+        {
+          "nombre": "Malefic Vortex",
+          "nombre_es": "Vórtice Maléfico",
+          "pa": 1,
+          "resumen": "Psíquica: coloca un marcador; los enemigos a 1\" o menos (antes 2\", cambio dic. 2026) reciben 1 de daño al colocarlo y otra vez en cada paso Ready de la fase de Estrategia."
+        }
+      ]
+    },
+    {
+      "nombre": "Chaos Devotee",
+      "nombre_es": "Devoto del Caos",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "DEVOTEE"
+      ],
+      "opciones_armas": [
+        "pistol y crude melee weapon (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Crude melee weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en Grupo",
+          "pa": null,
+          "resumen": "Al quedar activado, activa otro Devoto preparado antes que el rival; nunca más de dos seguidos."
+        }
+      ]
+    },
+    {
+      "nombre": "Chaos Mutant",
+      "nombre_es": "Mutante del Caos",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "MUTANT"
+      ],
+      "opciones_armas": [
+        "blasphemous appendages (fijo); aparece por Mutation"
+      ],
+      "armas": [
+        {
+          "nombre": "Blasphemous appendages",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Accursed Mutant",
+          "nombre_es": "Mutante Maldito",
+          "pa": null,
+          "resumen": "No hace acciones únicas; Recoger marcador y acciones de misión le cuestan 1 PA más (salvo Breach y Operate Hatch)."
+        },
+        {
+          "nombre": "Unnatural Regeneration",
+          "nombre_es": "Regeneración Antinatural",
+          "pa": null,
+          "resumen": "Cuando un dado de ataque le inflige 3 o más de daño, tira 1D6: con 5+ reduce ese daño en 1."
+        }
+      ]
+    },
+    {
+      "nombre": "Chaos Torment",
+      "nombre_es": "Tormento del Caos",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 13,
+      "base_mm": 40,
+      "palabras_clave": [
+        "CHAOS CULT",
+        "CHAOS",
+        "TORMENT"
+      ],
+      "opciones_armas": [
+        "hideous mutations (fijo); aparece por Mutation"
+      ],
+      "armas": [
+        {
+          "nombre": "Hideous mutations",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Accursed Torment",
+          "nombre_es": "Tormento Maldito",
+          "pa": null,
+          "resumen": "Solo usa armas de su ficha; no puede Recoger marcador ni hacer acciones únicas ni de misión (salvo Breach y Operate Hatch)."
+        },
+        {
+          "nombre": "Brute",
+          "nombre_es": "Bruto",
+          "pa": null,
+          "resumen": "Con orden Ocultarse no puede usar terreno Ligero para estar a cubierto (sí conserva su salvación por cobertura)."
+        },
+        {
+          "nombre": "Unnatural Regeneration",
+          "nombre_es": "Regeneración Antinatural",
+          "pa": null,
+          "resumen": "Cuando un dado de ataque le inflige 3 o más de daño, tira 1D6: con 5+ reduce ese daño en 1."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "No se encontró un PDF oficial con los cambios de dic. 2026; se aplicaron desde el artículo oficial (y coinciden con Wahapedia).",
+    "Costes de ardides no visibles en el texto extraído; se pone 1 PM (estándar).",
+    "Peanas de Iconarch y Mindwitch: 32 mm según Wahapedia (la app usa 28 mm). Blessed Blade 28 mm."
+  ],
+  "diferencias_con_app": [
+    "Faltan los operativos Chaos Mutant y Chaos Torment (y por tanto toda la mecánica de mutación con sus límites 5/3 y la tabla por punto de inflexión).",
+    "Faltan los 6 Dones Malditos; la app tiene 'Mutación profana' y 'Devoción fanática' (esta última inventada).",
+    "Ardides inventados (Bendición del Caos, Frenesí de la horda, Sacrificio ritual, Oleada fanática); los oficiales son 8 (Exaltation in Pain, Fervent Onslaught, Creatures of Nightmare, Sickening Aura, Faithful Follower, Abhorrent Mutation, Frenzied Demise, Unleash the Daemon).",
+    "Habilidades de datacard inventadas: faltan Incite Slaughter/Urgency (Demagogo), Ruinous Icon e Icon Bearer (Iconarca), Heinous Deluge y Malefic Vortex a 1\" (Mindwitch), Cut Them Down y Attuned In Purpose (Hojas), Group Activation (Devotos).",
+    "Peanas de Iconarch y Mindwitch 28 mm en la app vs 32 mm. Perfiles numéricos de armas coinciden.",
+    "No hay equipo de facción en la app."
+  ]
+}

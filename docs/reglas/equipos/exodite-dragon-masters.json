@@ -1,0 +1,556 @@
+{
+  "slug": "exodite-dragon-masters",
+  "nombre_oficial": "Exodite Dragon Masters",
+  "nombre_es": "Maestros Dragón Exoditas",
+  "competitivo": "classified",
+  "temporada": "Tomb World",
+  "fuentes": [
+    {
+      "documento": "Exodite Dragon Masters Team Rules",
+      "version": "PDF 02-12-2026, Errata November '26 (Leap)",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_exodite_dragon_masters-keb0dy4o25-yphc7eh2ct.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Exodite Dragon Masters Team Rules",
+      "version": "PDF 28-10-2026, Errata October '26",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_exodite_dragon_masters-nizemjb7i0-ik2qzzceww.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "artículo 02-12-2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "PDF 09-12-2026 (lista Classified Rotation)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia – Exodite Dragon Masters",
+      "version": "página con PDF Dec 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/exodite-dragon-masters",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 5,
+    "lider": [],
+    "reglas": [
+      "Equipo fijo: 1 Clanblade, 1 Leystalker, 1 Stonesinger y 2 Drakolithe; no se elige de una lista.",
+      "Ningún operativo lleva la palabra clave LEADER.",
+      "Cada montado elegido para la batalla toma hasta dos mejoras distintas de la lista de su tipo.",
+      "Arquetipos: Seek & Destroy y Recon."
+    ],
+    "limites": [
+      {
+        "operativo": "Dragon Master Clanblade",
+        "max": 1
+      },
+      {
+        "operativo": "Dragon Master Leystalker",
+        "max": 1
+      },
+      {
+        "operativo": "Dragon Master Stonesinger",
+        "max": 1
+      },
+      {
+        "operativo": "Drakolithe",
+        "max": 2
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Draconic Cavalry Tactics",
+      "nombre_es": "Tácticas de caballería dracónica",
+      "resumen": "Los Drakolithe se despliegan normal; los montados empiezan en reserva y entran en la primera fase de tiroteo tocando tu borde del killzone (cuenta como acción Turn). Cada montado se activa dos veces por punto de inflexión, con máximo 3 PA por activación y sin pasar de su APL en el punto de inflexión. No pueden estar en cobertura ni oscurecidos por terreno ligero, partes de menos de 2\" de alto o terreno que no interponga por completo. Al combatir, su alcance de control es 1\" en horizontal y 4\" en vertical."
+    },
+    {
+      "nombre": "Drakesteed Agility",
+      "nombre_es": "Agilidad del corcel",
+      "resumen": "Los montados no pueden hacer Charge, Dash, Fall Back ni Reposition; usan Sprint (0 PA: recto hacia delante hasta 9\" o atrás hasta 3\" por activación, máximo 12\" por punto de inflexión, incrementos redondeados a la pulgada, giro de hasta 45° antes o después de cada incremento; para el rival cuenta como Reposition, o Charge si acaba en control de un enemigo) y Turn (1 PA: giro de hasta 45° sin gastar movimiento; cuenta como Dash, o Charge si acaba en control). Con orden de Ocultación no pueden usar Sprint ni Turn para acabar en alcance de control de un enemigo."
+    },
+    {
+      "nombre": "Mercurial Speed",
+      "nombre_es": "Velocidad mercurial",
+      "resumen": "Cada montado tiene VELOCIDAD 3- (inicial), 4+ o 7+. Acaba Sprint tras avanzar 4\"+ → 4+; 7\"+ → 7+. Vuelve a 3- si retrocede, avanza menos de 4\" o termina la activación sin Sprint. Si le disparan con 4+, el defensor puede retener un dado de defensa como éxito normal sin tirarlo; con 7+, como crítico."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Wind-Swift Precision",
+      "nombre_es": "Precisión veloz como el viento",
+      "pc": 1,
+      "resumen": "Operativo amigo con VELOCIDAD 4+ que dispara: sus armas a distancia ganan Balanced.",
+      "inferido": true
+    },
+    {
+      "nombre": "Draconic Fury",
+      "nombre_es": "Furia dracónica",
+      "pc": 1,
+      "resumen": "Al combatir: con VELOCIDAD 4+ las armas cuerpo a cuerpo ganan Balanced; con 7+ ganan Ceaseless.",
+      "inferido": true
+    },
+    {
+      "nombre": "Sinuous Flux",
+      "nombre_es": "Flujo sinuoso",
+      "pc": 1,
+      "resumen": "Si un enemigo dispara a un amigo con VELOCIDAD 4+ o 7+ desde más de 6\", no puede repetir dados de ataque.",
+      "inferido": true
+    },
+    {
+      "nombre": "Ride Them Down",
+      "nombre_es": "Arrollarlos",
+      "pc": 1,
+      "resumen": "Una vez por activación, al acabar Sprint: si avanzó 4\"+, 1 daño a un enemigo en su alcance de control; si avanzó 7\"+ o es el Clanblade, D3 daños.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Riding Mastery",
+      "nombre_es": "Maestría de jinete",
+      "pc": 1,
+      "resumen": "Durante un Sprint, el montado puede hacer además Pick Up Marker, Place Marker o una acción de misión, y luego seguir con el movimiento restante.",
+      "inferido": true
+    },
+    {
+      "nombre": "Survivalist Spirit",
+      "nombre_es": "Espíritu superviviente",
+      "pc": 1,
+      "resumen": "Antes o después de una acción de un montado, los atributos de sus armas ignoran el penalizador por herido hasta su siguiente activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Leap",
+      "nombre_es": "Salto",
+      "pc": 1,
+      "resumen": "En lugar de moverse con Sprint, se retira y se vuelve a colocar a 1\" o menos en horizontal de su posición; no se mide a través de terreno de más de 2\" ni puede acabar en terreno elevado de más de 2\". Cuenta como si hubiera movido 4\" (errata nov. 2026, antes 3\") y queda con VELOCIDAD 3-.",
+      "inferido": true
+    },
+    {
+      "nombre": "Feral Hunger",
+      "nombre_es": "Hambre feral",
+      "pc": 1,
+      "resumen": "Tras tirar dados de ataque de un Maestro Dragón que combate a un enemigo herido con las garras y colmillos, puede repetir cualquiera de ellos.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Spirit Stones",
+      "nombre_es": "Piedras espirituales",
+      "resumen": "Ganas 1 PC cada vez que incapacitan a un montado amigo."
+    },
+    {
+      "nombre": "Dragonscale Mesh",
+      "nombre_es": "Malla de escamas de dragón",
+      "resumen": "Una vez por punto de inflexión, cuando disparan a un montado amigo, puedes retener un éxito de defensa normal como crítico."
+    },
+    {
+      "nombre": "Clan Talismans",
+      "nombre_es": "Talismanes del clan",
+      "resumen": "Una vez por punto de inflexión, si un montado amigo dispara, combate o replica y saca dos o más fallos, descarta uno y retén otro como éxito normal."
+    },
+    {
+      "nombre": "Lileathan Crystal Matrices",
+      "nombre_es": "Matrices de cristal de Lileath",
+      "resumen": "Una vez por punto de inflexión, al disparar un Maestro Dragón con carabina solar o un perfil del rifle largo, el arma gana Piercing 1 hasta el final de la activación."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Dragon Master Clanblade",
+      "nombre_es": "Maestro Dragón Hoja del Clan",
+      "apl": 4,
+      "mov": 12,
+      "save": 3,
+      "wounds": 24,
+      "base_mm": null,
+      "palabras_clave": [
+        "EXODITE DRAGON MASTER",
+        "AELDARI",
+        "MOUNTED",
+        "CLANBLADE"
+      ],
+      "opciones_armas": [
+        "sin opciones; mejoras: hasta 2 de Focused Reflection, Speartip of the Clan, Moonsong Cull, Spectral Nimbus, Bladed Stance"
+      ],
+      "armas": [
+        {
+          "nombre": "Solar carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 1"
+          ]
+        },
+        {
+          "nombre": "Moonblades",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Drakesteed fangs & talons",
+          "kind": "melee",
+          "atk": 6,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Scaleshield",
+          "nombre_es": "Escudo de escamas",
+          "pa": null,
+          "resumen": "Si le disparan y no se retiene ningún crítico de ataque, el Piercing del arma empeora en 1 (Piercing 1 se ignora)."
+        },
+        {
+          "nombre": "Focused Reflection (mejora)",
+          "nombre_es": "Reflejo concentrado",
+          "pa": null,
+          "resumen": "Si le disparan a 6\" o menos y bloquea con críticos, tras la acción inflige 1 daño por crítico usado."
+        },
+        {
+          "nombre": "Speartip of the Clan (mejora)",
+          "nombre_es": "Punta de lanza del clan",
+          "pa": null,
+          "resumen": "Al combatir: con VELOCIDAD 4+ el primer éxito normal hace +1 daño; con 7+, +1 al daño normal cuerpo a cuerpo."
+        },
+        {
+          "nombre": "Moonsong Cull (mejora)",
+          "nombre_es": "Cosecha del canto lunar",
+          "pa": null,
+          "resumen": "Una vez por activación, tras un Sprint hacia delante e incapacitar en un Fight, Sprint gratis hacia delante (sin giro) con la distancia sobrante; suma para la VELOCIDAD."
+        },
+        {
+          "nombre": "Spectral Nimbus (mejora)",
+          "nombre_es": "Nimbo espectral",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, al combatir o replicar, el rival no puede retener como crítico resultados menores de 6."
+        },
+        {
+          "nombre": "Bladed Stance (mejora)",
+          "nombre_es": "Guardia de filo",
+          "pa": null,
+          "resumen": "Al combatir o replicar con las hojas lunares, resuelve un éxito antes del orden normal; debe usarse para bloquear."
+        }
+      ],
+      "base_texto": "75x42 mm (ovalada)"
+    },
+    {
+      "nombre": "Dragon Master Leystalker",
+      "nombre_es": "Maestro Dragón Acechador Ley",
+      "apl": 4,
+      "mov": 12,
+      "save": 3,
+      "wounds": 24,
+      "base_mm": null,
+      "palabras_clave": [
+        "EXODITE DRAGON MASTER",
+        "AELDARI",
+        "MOUNTED",
+        "LEYSTALKER"
+      ],
+      "opciones_armas": [
+        "sin opciones; mejoras: hasta 2 de Elusive Phantasm, Fated Shot, Nomad Executioner, Nexus Sentinel, Gloaming Mantle"
+      ],
+      "armas": [
+        {
+          "nombre": "Long rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 1"
+          ]
+        },
+        {
+          "nombre": "Long rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Aimed*"
+          ]
+        },
+        {
+          "nombre": "Drakesteed fangs & talons",
+          "kind": "melee",
+          "atk": 6,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Hunting blade",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Aimed (regla de arma)",
+          "nombre_es": "Apuntado",
+          "pa": null,
+          "resumen": "No puede disparar con este perfil si movió más de 3\" en la activación, ni mover más de 3\" en la activación en que lo usó. No afecta a Guard."
+        },
+        {
+          "nombre": "Implacable Darkscale",
+          "nombre_es": "Escamaoscura implacable",
+          "pa": null,
+          "resumen": "Ignora el cambio de Impacto por herido en garras y colmillos."
+        },
+        {
+          "nombre": "Elusive Phantasm (mejora)",
+          "nombre_es": "Fantasma esquivo",
+          "pa": null,
+          "resumen": "Al final de cada fase de tiroteo, si no está en control de enemigos, Sprint o Turn gratis de 3\" o menos; no cambia la VELOCIDAD."
+        },
+        {
+          "nombre": "Fated Shot (mejora)",
+          "nombre_es": "Disparo predestinado",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, con el rifle largo: o el objetivo no puede estar oscurecido, o los amigos en control del enemigo no impiden elegirlo."
+        },
+        {
+          "nombre": "Nomad Executioner (mejora)",
+          "nombre_es": "Verdugo nómada",
+          "pa": null,
+          "resumen": "Durante un Sprint puede hacer Shoot en un punto legal; usa la VELOCIDAD que tenía antes del Sprint."
+        },
+        {
+          "nombre": "Nexus Sentinel (mejora)",
+          "nombre_es": "Centinela del nexo",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión puede hacer Guard en cualquier killzone si tiene VELOCIDAD 3-; sus disparos a quemarropa desde Guard no empeoran el Impacto."
+        },
+        {
+          "nombre": "Gloaming Mantle (mejora)",
+          "nombre_es": "Manto del ocaso",
+          "pa": null,
+          "resumen": "Si le disparan desde más de 8\": sin salvación por cobertura retiene un dado de defensa como normal; con cobertura, como crítico."
+        }
+      ],
+      "base_texto": "75x42 mm (ovalada)"
+    },
+    {
+      "nombre": "Dragon Master Stonesinger",
+      "nombre_es": "Maestro Dragón Cantor de Piedra",
+      "apl": 4,
+      "mov": 12,
+      "save": 3,
+      "wounds": 24,
+      "base_mm": null,
+      "palabras_clave": [
+        "EXODITE DRAGON MASTER",
+        "AELDARI",
+        "MOUNTED",
+        "PSYKER",
+        "STONESINGER"
+      ],
+      "opciones_armas": [
+        "sin opciones; mejoras: hasta 2 de Wails of the World, Wind's Grace, Cleansing of the Pale Moon, Sow the Seeds, Earthen Wrath"
+      ],
+      "armas": [
+        {
+          "nombre": "Solar carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 1"
+          ]
+        },
+        {
+          "nombre": "Venomcrest spit",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Severe",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Drakesteed fangs & talons",
+          "kind": "melee",
+          "atk": 6,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Stone stave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "PSYCHIC",
+            "Lethal 5+",
+            "Shock",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Earthen Wrath (solo con la mejora)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Saturate",
+            "Earthen Wrath*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Song of Renewal",
+          "nombre_es": "Canto de renovación",
+          "pa": 1,
+          "resumen": "PSÍQUICA. Un Maestro Dragón amigo visible recupera hasta 2D3 heridas, o cada Maestro Dragón amigo recupera hasta D3. No en control de enemigos; una vez por punto de inflexión.",
+          "inferido": true
+        },
+        {
+          "nombre": "Wails of the World (mejora)",
+          "nombre_es": "Lamentos del mundo",
+          "pa": 1,
+          "resumen": "PSÍQUICA. Enemigo visible y enemigos a 2\" de él: -2\" de Mov hasta el final de su siguiente activación; luego 2D3 a cada uno, daño igual al resultado menos su nuevo Mov. No afecta a MOUNTED. No en control de enemigos; una vez por punto de inflexión."
+        },
+        {
+          "nombre": "Wind's Grace (mejora)",
+          "nombre_es": "Gracia del viento",
+          "pa": 1,
+          "resumen": "PSÍQUICA. Un Maestro Dragón amigo visible sube un nivel de VELOCIDAD hasta la primera activación de este operativo en el siguiente punto de inflexión (o hasta que caiga o se repita la acción). Mismas restricciones."
+        },
+        {
+          "nombre": "Cleansing of the Pale Moon (mejora)",
+          "nombre_es": "Purificación de la luna pálida",
+          "pa": 1,
+          "resumen": "PSÍQUICA. Quita un efecto o cambio de atributo de un Maestro Dragón amigo visible (no devuelve heridas). No en control de enemigos; puede repetirse en el mismo punto de inflexión."
+        },
+        {
+          "nombre": "Earthen Wrath* (regla de arma, mejora)",
+          "nombre_es": "Ira de la tierra",
+          "pa": null,
+          "resumen": "El arma Earthen Wrath gana Lethal 5+ si el objetivo está en cobertura."
+        },
+        {
+          "nombre": "Sow the Seeds (mejora)",
+          "nombre_es": "Sembrar las semillas",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, antes o después de una acción, elige un objetivo que controle: lo disputa y controla con APL 1 hasta que caiga, repita la mejora o un enemigo lo controle."
+        }
+      ],
+      "base_texto": "75x42 mm (ovalada)"
+    },
+    {
+      "nombre": "Drakolithe",
+      "nombre_es": "Drakolito",
+      "apl": 2,
+      "mov": 8,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 32,
+      "palabras_clave": [
+        "EXODITE DRAGON MASTER",
+        "AELDARI",
+        "DRAKOLITHE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Fangs & talons",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Preternatural Evasion",
+          "nombre_es": "Evasión preternatural",
+          "pa": null,
+          "resumen": "Tras Charge, Fall Back o Reposition: si acaba a más de 2\" de donde estaba, VELOCIDAD 4+; a más de 5\", 7+ (se mide desde la posición previa, no la distancia recorrida). Si termina la activación sin ganar ninguna, VELOCIDAD 3-."
+        },
+        {
+          "nombre": "Beast",
+          "nombre_es": "Bestia",
+          "pa": null,
+          "resumen": "Solo puede hacer Charge, Dash, Fall Back, Fight, Guard, Pick Up Marker, Place Marker, Reposition y acciones de misión; las de marcador y misión requieren un Leystalker amigo no incapacitado. Solo usa las armas de su ficha."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PC de los 8 ardides: el PDF no los trae como texto legible (icono); se ponen 1 PC por la norma general de KT 2024 (inferido).",
+    "Song of Renewal: en la extracción de texto del PDF aparece tras la ficha del Leystalker, pero es PSÍQUICA y solo el Stonesinger es PSYKER; Wahapedia (apoyo) la asigna al Stonesinger. Se deja en Stonesinger con inferido=true; verificar en la ficha impresa.",
+    "Earthen Wrath: daño 4/3 leído en dos versiones del PDF; parece intencionado (como un fusión con Devastating 2), pero conviene verificar.",
+    "base_mm de montados es ovalada 75x42 (se escribe como texto); Drakolithe 32 según Wahapedia (apoyo) y PDF.",
+    "El PDF de diciembre se titula con errata 'November '26'; el artículo del 2 de diciembre confirma que Leap pasa a 4\".",
+    "Estado competitivo 'classified' según lectura de la lista Classified Rotation del Tournament Companion 2026, cuya maqueta sale desordenada al extraer texto."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas en la app ('Vínculo Dracónico', 'Senda de los Mundos Vírgenes'); faltan Draconic Cavalry Tactics (reserva, doble activación de montados con máx. 3 PA, sin cobertura salvo terreno pesado de 2\"+), Drakesteed Agility (Sprint/Turn en lugar de Charge/Dash/Fall Back/Reposition) y Mercurial Speed completa (combatRules.ts solo recoge la parte defensiva).",
+    "Ardides: la app trae 4 inventados ('Cacería ancestral', 'Escamas refractarias', 'Asalto coordinado', 'Emboscada entre frondas'); los oficiales son 8: Wind-Swift Precision, Draconic Fury, Sinuous Flux, Ride Them Down, Riding Mastery, Survivalist Spirit, Leap (4\" desde dic. 2026), Feral Hunger.",
+    "Falta todo el equipo de facción (Spirit Stones, Dragonscale Mesh, Clan Talismans, Lileathan Crystal Matrices) y el sistema de mejoras (2 por montado, 15 en total).",
+    "Habilidades de operativo inventadas ('Furia del Jinete del Clan', 'Canto del Espíritu Mundial', 'Rastreador de Líneas Ley', 'Instinto Depredador'); faltan Scaleshield, Implacable Darkscale, Song of Renewal, Preternatural Evasion y Beast.",
+    "Peana de montados en la app 40 mm; la oficial es ovalada 75x42 mm.",
+    "Atributos y perfiles de armas de los 4 tipos coinciden con la fuente (APL 4/12\"/3+/24 y Drakolithe 2/8\"/5+/7); falta el arma opcional Earthen Wrath del Stonesinger."
+  ]
+}

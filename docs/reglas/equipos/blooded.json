@@ -1,0 +1,966 @@
+{
+  "slug": "blooded",
+  "nombre_oficial": "Blooded",
+  "nombre_es": "Ensangrentados",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Blooded Team Rules",
+      "version": "PDF 17-12 con Errata October '25 (última fechada en el registro)",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_blooded-gcyu3htxuq-lflfu8nggp.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Blooded",
+      "version": "web",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/blooded",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 14,
+    "lider": [
+      "Traitor Chieftain"
+    ],
+    "reglas": [
+      "1 Chieftain con una de: (autopistol o laspistol) + (chainsword o power weapon); bolt pistol + chainsword; boltgun + bayonet; plasma pistol + improvised blade.",
+      "9 operativos de: Brimstone Grenadier, Butcher, Commsman, Corpseman, Flenser, Thug, Trench Sweeper, Trooper, Sharpshooter, Gunner (flamer, grenade launcher, meltagun o plasma gun).",
+      "4 selecciones más entre Enforcer (cuenta como 2), Ogryn (cuenta como 2) y Trooper.",
+      "Cada operativo solo una vez salvo Trooper.",
+      "Máximo 3 entre Sharpshooter y Gunners con arma especial; solo un arma de plasma en el equipo (pistola del Chieftain o rifle del Gunner).",
+      "Arquetipos: Infiltración y Buscar y Destruir."
+    ],
+    "limites": [
+      {
+        "operativo": "Sharpshooter + Gunner (combinados)",
+        "max": 3
+      },
+      {
+        "operativo": "Arma de plasma (Chieftain o Gunner)",
+        "max": 1
+      },
+      {
+        "operativo": "Enforcer",
+        "max": 1
+      },
+      {
+        "operativo": "Ogryn",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Blooded",
+      "nombre_es": "Ensangrentados (fichas de Sangre)",
+      "resumen": "Ganas fichas Blooded al inicio de cada fase de Estrategia, la primera vez por punto de inflexión que cae un enemigo y la primera vez que cae un aliado a 6\" de un enemigo. Como gambito estratégico las repartes, una por operativo. Con ficha, sus armas tienen Accurate 1. Si cuatro o más aliados tienen ficha, uno puede quedar bajo la Mirada de los Dioses (Gaze of the Gods) hasta fin del punto: una de sus normales retenidas cuenta como crítica."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Reckless Aspirant",
+      "nombre_es": "Aspirante temerario",
+      "pc": 1,
+      "resumen": "Operativos en territorio enemigo ganan Accurate 1 si no tienen ficha o Punishing si la tienen.",
+      "inferido": true
+    },
+    {
+      "nombre": "Malevolent Grit",
+      "nombre_es": "Coraje malévolo",
+      "pc": 1,
+      "resumen": "Al ser disparado un operativo con ficha o en territorio enemigo, repite un dado de defensa.",
+      "inferido": true
+    },
+    {
+      "nombre": "Glory Kill",
+      "nombre_es": "Muerte gloriosa",
+      "pc": 1,
+      "resumen": "Eliges un enemigo: tus armas tienen Ceaseless contra él (Relentless si el atacante tiene ficha).",
+      "inferido": true
+    },
+    {
+      "nombre": "Bitter Demise",
+      "nombre_es": "Final amargo",
+      "pc": 1,
+      "resumen": "Cuando cae un operativo propio, inflige D3 de daño a un enemigo visible a 2\" (con ficha, más fiable).",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Moment of Repute",
+      "nombre_es": "Momento de gloria",
+      "pc": 1,
+      "resumen": "Un operativo bajo la Mirada de los Dioses gana +1 APL en su activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Reward Earned",
+      "nombre_es": "Recompensa ganada",
+      "pc": 1,
+      "resumen": "Si un operativo con ficha incapacita a un enemigo a 2\", ganas una ficha. Cuesta 0 PM con Chaos Sigil.",
+      "inferido": true
+    },
+    {
+      "nombre": "Callous Disregard",
+      "nombre_es": "Desprecio cruel",
+      "pc": 1,
+      "resumen": "Puedes disparar ignorando aliados en zona de control del objetivo; los dados descartados pueden dañar a ese aliado.",
+      "inferido": true
+    },
+    {
+      "nombre": "Dark Favour",
+      "nombre_es": "Favor oscuro",
+      "pc": 1,
+      "resumen": "Si atacan a un operativo con ficha, puedes redirigir el ataque a otro Blooded cercano.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Sinister Trophies",
+      "nombre_es": "Trofeos siniestros",
+      "resumen": "Los enemigos no repiten unos al atacar a un operativo con ficha que esté cerca (2\")."
+    },
+    {
+      "nombre": "Symbols of Bloody Worship",
+      "nombre_es": "Símbolos de culto sangriento",
+      "resumen": "Tras una acción en la que infligió daño y sobrevivió, el operativo recupera 1 herida."
+    },
+    {
+      "nombre": "Chaos Sigil",
+      "nombre_es": "Sigilo del Caos",
+      "resumen": "Reward Earned cuesta 0 PM."
+    },
+    {
+      "nombre": "Wicked Blades",
+      "nombre_es": "Hojas perversas",
+      "resumen": "+1 al daño de bayonet, bayonet & shield e improvised blade."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Traitor Chieftain",
+      "nombre_es": "Cabecilla traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "LEADER",
+        "CHIEFTAIN"
+      ],
+      "opciones_armas": [
+        "ver selección: pistola/bólter + arma CaC"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Boltgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Improvised blade",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Blooded Icon",
+          "nombre_es": "Icono ensangrentado",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, un aliado cercano con ficha puede recuperar su ficha tras gastarla."
+        },
+        {
+          "nombre": "Lead With Strength",
+          "nombre_es": "Liderar con fuerza",
+          "pa": null,
+          "resumen": "Cuenta como bajo la Mirada de los Dioses si tiene ficha o está en territorio enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Brimstone Grenadier",
+      "nombre_es": "Granadero de azufre traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "BRIMSTONE GRENADIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Diabolyk bomb",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Blast 2\"",
+            "Devastating 2",
+            "Limited 1",
+            "Heavy (Reposition only)",
+            "Piercing 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Puede usar granadas frag y krak (equipo universal) mejorando su impacto en 1."
+        },
+        {
+          "nombre": "Explosive Demise",
+          "nombre_es": "Muerte explosiva",
+          "pa": null,
+          "resumen": "Al ser incapacitado puede dañar a operativos cercanos."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Butcher",
+      "nombre_es": "Carnicero traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "BUTCHER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Power weapon & cleaver",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+",
+            "Blood Offering*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Unholy Sustenance",
+          "nombre_es": "Sustento impío",
+          "pa": null,
+          "resumen": "Al incapacitar a un enemigo combatiendo recupera hasta D3 heridas."
+        },
+        {
+          "nombre": "Blood Offering",
+          "nombre_es": "Ofrenda de sangre (regla de arma)",
+          "pa": null,
+          "resumen": "Con la primera crítica en una secuencia de combate gana una ficha Blooded."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Commsman",
+      "nombre_es": "Operador de comunicaciones traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "COMMSMAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Apoyo: un Blooded visible a 6\" (no OGRYN) gana +1 APL hasta el final de su siguiente activación."
+        },
+        {
+          "nombre": "Sacrilegious Actuation",
+          "nombre_es": "Activación sacrílega",
+          "pa": 1,
+          "resumen": "Gana una ficha Blooded (con restricciones)."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Corpseman",
+      "nombre_es": "Cadavérico traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "CORPSEMAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Stimm needle",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "STIMM rules",
+          "nombre_es": "Reglas STIMM",
+          "pa": null,
+          "resumen": "Tres estimulantes posibles: Rejuvenated, Enraged y Fortified."
+        },
+        {
+          "nombre": "Regular Dosage",
+          "nombre_es": "Dosis regular",
+          "pa": null,
+          "resumen": "En el despliegue da una regla STIMM (no Rejuvenated) a otro Blooded."
+        },
+        {
+          "nombre": "Stimms",
+          "nombre_es": "Estimulantes",
+          "pa": 1,
+          "resumen": "Da a un aliado en zona de control una regla STIMM (una vez por regla y operativo); no en zona de control enemiga."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Enforcer",
+      "nombre_es": "Ejecutor traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "ENFORCER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Power fist",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Gruelling Disciplinarian",
+          "nombre_es": "Disciplinario implacable",
+          "pa": null,
+          "resumen": "Blooded activados a 6\" ignoran los cambios de atributos por estar heridos."
+        },
+        {
+          "nombre": "Enforce",
+          "nombre_es": "Hacer cumplir",
+          "pa": 1,
+          "resumen": "Un Blooded a 3\" hace gratis una acción de 1 PA, moviendo como mucho 2\"."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Flenser",
+      "nombre_es": "Desollador traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "FLENSER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Skinning blades",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Stalk*"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stalk",
+          "nombre_es": "Acecho (regla de arma)",
+          "pa": null,
+          "resumen": "Gana Lethal 5+ cerca de terreno ligero o pesado."
+        },
+        {
+          "nombre": "Wretched",
+          "nombre_es": "Miserable",
+          "pa": null,
+          "resumen": "Puede Cargar con orden de Ocultarse; si cae combatiendo, golpea una vez más con un éxito sin resolver."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Gunner",
+      "nombre_es": "Artillero traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "bayonet y una de: flamer, grenade launcher, meltagun, plasma gun"
+      ],
+      "armas": [
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Traitor Ogryn",
+      "nombre_es": "Ogrete traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 16,
+      "base_mm": 40,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "OGRYN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Power maul & mutant claw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Rending",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Avalanche of Muscle",
+          "nombre_es": "Avalancha de músculo",
+          "pa": null,
+          "resumen": "Tras mover cargando inflige D3 de daño a un enemigo en su zona de control."
+        },
+        {
+          "nombre": "Chem-enhanced",
+          "nombre_es": "Potenciado químicamente",
+          "pa": null,
+          "resumen": "Ignora cambios de APL y los efectos de Shock y Stun."
+        },
+        {
+          "nombre": "Brute",
+          "nombre_es": "Bruto",
+          "pa": null,
+          "resumen": "No puede usar terreno ligero como cobertura estando oculto."
+        },
+        {
+          "nombre": "Slow-witted",
+          "nombre_es": "Lento",
+          "pa": null,
+          "resumen": "+1 PA para Recoger marcador y acciones de misión (salvo excepciones)."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Sharpshooter",
+      "nombre_es": "Tirador selecto traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "SHARPSHOOTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Long-las (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Long-las (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 1",
+            "Heavy (Dash only)",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Camo Cloak",
+          "nombre_es": "Capa de camuflaje",
+          "pa": null,
+          "resumen": "Al ser disparado retiene una salvación por cobertura adicional (no acumulable con Vantage)."
+        },
+        {
+          "nombre": "A Name Whispered In Blood",
+          "nombre_es": "Un nombre susurrado en sangre",
+          "pa": null,
+          "resumen": "Gambito del primer punto: marca a un enemigo; al dispararle, este operativo cuenta como con ficha y bajo la Mirada."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Thug",
+      "nombre_es": "Matón traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "THUG"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Heavy club",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tough",
+          "nombre_es": "Duro",
+          "pa": null,
+          "resumen": "El daño normal de 3 o más le inflige 1 menos al combatir, responder o ser disparado."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Trench Sweeper",
+      "nombre_es": "Barretrincheras traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "TRENCH SWEEPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Shotgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Bayonet & shield",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Shield"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Shielding",
+          "nombre_es": "Escudo",
+          "pa": null,
+          "resumen": "Al activarse puede restarse 2\" de movimiento a cambio de repetir dados de defensa contra disparos."
+        }
+      ]
+    },
+    {
+      "nombre": "Traitor Trooper",
+      "nombre_es": "Soldado traidor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BLOODED",
+        "CHAOS",
+        "TROOPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al terminar debe activar otro TROOPER listo antes que el rival (máx. dos seguidos)."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "El texto del PDF sale desordenado (bloques de habilidades fuera de su ficha). La asignación de armas y habilidades por operativo se tomó de Wahapedia y se cotejó con los números del PDF; los perfiles coinciden.",
+    "Peanas: tomadas de Wahapedia (25 mm; Enforcer 32 mm; Ogryn 40 mm); la ficha oficial no las imprime.",
+    "No se encontró versión de 2026 del PDF; la última errata fechada es de octubre 2025. Si GW publicó otra después, hay que revisarla.",
+    "Detalle exacto de los STIMM (Rejuvenated, Enraged, Fortified) y del daño de Explosive Demise no se transcribió; consultar el PDF."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 operativos con nombres inventados; faltan Brimstone Grenadier, Commsman, Flenser, Thug y Trooper como fichas propias, y el 'Carnicero' de la app mezcla reglas.",
+    "Regla de facción inventada ('Sed de Sangre', 'Bajo la mirada oscura' con Letal 5+). La oficial: fichas Blooded que dan Accurate 1 y la Mirada de los Dioses (normal retenida pasa a crítica).",
+    "Los 4 ardides de la app (Ofrenda impía, Crueldad desatada, ¡Mátalos a todos!, Escudo de carne) no existen; los oficiales son 4+4 listados arriba. Falta todo el equipo de facción.",
+    "El 'Carnicero' de la app tiene 'Incesante' (Ceaseless) bien, pero la habilidad 'Matanza Desenfrenada' es inventada (oficial: Unholy Sustenance y Blood Offering).",
+    "'Tirador Certero' y 'Artillero Sangriento' tienen perfiles correctos; 'Cadaverista' y 'Ejecutor' tienen armas correctas pero habilidades inventadas ('Coacción Brutal' dice que cuenta como dos selecciones: correcto para Enforcer, pero la habilidad oficial es Enforce/Gruelling Disciplinarian).",
+    "Las reglas de arma de la app están en español ('Alcance 8\"', 'Penetración 1'); este archivo usa las cadenas canónicas en inglés."
+  ]
+}

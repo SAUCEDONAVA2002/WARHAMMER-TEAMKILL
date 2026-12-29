@@ -1,0 +1,945 @@
+{
+  "slug": "exaction-squad",
+  "nombre_oficial": "Exaction Squad",
+  "nombre_es": "Escuadra de Exacción (Adeptus Arbites)",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Exaction Squad Team Rules",
+      "version": "Errata October '26 (archivo eng_28-10, incluye update log)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_exaction_squad-k74wxsnlnw-zyou5llnox.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Exaction Squad",
+      "version": "lista October '26 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/exaction-squad",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Proctor-Exactant"
+    ],
+    "reglas": [
+      "1 Proctor-Exactant (líder) con escopeta de combate + porra de represión, o pistola de perdigones (shotpistol) + maza dominadora y escudo de asalto.",
+      "10 operativos más de la lista: Castigator, Chirurgant, Leashmaster, R-VR Cyber-Mastiff, Malocator, Marksman, Revelatum, Subductor, Vigilant, Vox-Signifier y Gunner.",
+      "Cada tipo solo una vez, salvo Gunner, Subductor y Vigilant (Vigilant sin límite).",
+      "Hasta 2 Gunner, cada uno con una opción de arma distinta (lanzagranadas, ametralladora pesada o lanzarredes), siempre con porra de represión."
+    ],
+    "limites": [
+      {
+        "operativo": "Gunner",
+        "max": 2
+      },
+      {
+        "operativo": "Subductor",
+        "max": 4
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Marked for Justice",
+      "nombre_es": "Marcado para la justicia",
+      "resumen": "Al inicio de cada punto de inflexión (gambito estratégico) eliges un enemigo como marca; tus operativos ganan Punishing al disparar, combatir o replicar contra él. Si la marca queda incapacitada, eliges otra, incluso en ese mismo punto de inflexión."
+    },
+    {
+      "nombre": "Ruthless Efficiency",
+      "nombre_es": "Eficiencia despiadada",
+      "resumen": "Al elegir objetivo para disparar (no con granadas frag o krak), tus operativos amigos dentro del rango de control de un enemigo no impiden seleccionarlo."
+    },
+    {
+      "nombre": "Repress",
+      "nombre_es": "Reprimir (regla de arma)",
+      "resumen": "Regla de arma: cada bloqueo tuyo anula dos éxitos sin resolver en vez de uno, y si el operativo está replicando resuelves tú primero tus dados."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Inviolate Jurisdiction",
+      "nombre_es": "Jurisdicción inviolable",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un enemigo dispara a un operativo tuyo a 2\" o menos de un marcador de objetivo o de un enemigo, puedes repetir un dado de defensa."
+    },
+    {
+      "nombre": "Dispense Justice",
+      "nombre_es": "Impartir justicia",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tus armas cuerpo a cuerpo ganan Ceaseless al combatir o replicar si el operativo no se movió más que su Movimiento en esa activación o si es contraacción."
+    },
+    {
+      "nombre": "Guilt Reveals Itself",
+      "nombre_es": "La culpa se delata",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al elegir objetivo, los enemigos a 4\" (en vez de 2\") del tirador no pueden contar como en cobertura; la tirada de salvación por cobertura sigue perdiéndose solo a 2\"."
+    },
+    {
+      "nombre": "Terminal Decree",
+      "nombre_es": "Decreto terminal",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tus armas a distancia ganan Balanced al disparar a un enemigo a 6\" o menos; los Gunner lo ganan a cualquier distancia."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Long Arm of the Emperor's Law",
+      "nombre_es": "El largo brazo de la ley del Emperador",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al disparar un arma con Range x (no granadas frag o krak), suma 3\" a x durante esa acción."
+    },
+    {
+      "nombre": "Exact Punishment",
+      "nombre_es": "Castigo exacto",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tras un disparo o combate enemigo contra un operativo tuyo a 6\" que no lo incapacita, ese operativo hace gratis Shoot o Fight solo contra ese enemigo (salvo objetivos secundarios de Blast)."
+    },
+    {
+      "nombre": "Brutal Backup",
+      "nombre_es": "Refuerzo brutal",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Durante una activación tuya eliges un enemigo en rango de control; otro operativo tuyo hace un Fight gratis, solo contra ese enemigo."
+    },
+    {
+      "nombre": "Execution Order",
+      "nombre_es": "Orden de ejecución",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un enemigo hace una acción de misión (no Breach ni Operate Hatch), o al final de la fase de tiroteo contra un enemigo que controla un objetivo: la próxima vez que ese enemigo fuera a activarse interrumpes y activas un operativo tuyo preparado, que debe dispararle o combatirle. (Errata oct. '26 en la primera frase.)"
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Reinforced Mirror-Visor",
+      "nombre_es": "Visor espejado reforzado",
+      "resumen": "Puedes ignorar cambios al APL de tus operativos y no les afecta el Shock enemigo."
+    },
+    {
+      "nombre": "Manacles",
+      "nombre_es": "Grilletes",
+      "resumen": "Una vez por punto de inflexión, cuando un enemigo vaya a hacer Fall Back en el rango de control de un operativo tuyo, tiras dados y con 4+ impides esa acción (sin coste de PA para el enemigo)."
+    },
+    {
+      "nombre": "Strobing Phosphor-Lumen",
+      "nombre_es": "Fósforo-lumen estroboscópico",
+      "resumen": "Los enemigos que atacan a un operativo tuyo a 2\" del dispositivo no pueden repetir resultados de 1 en dados de ataque."
+    },
+    {
+      "nombre": "Special Issue Shells",
+      "nombre_es": "Cartuchos de dotación especial",
+      "resumen": "Hasta dos veces por punto de inflexión, al disparar escopeta de combate, escopeta ejecutora, shotpistol o shotpistol con mira, el arma gana Saturate, Piercing 1 (contra Salvación 3+ o mejor) o Torrent 1\" (un objetivo secundario) durante esa acción."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Proctor-Exactant",
+      "nombre_es": "Proctor-Exactante",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "LEADER",
+        "PROCTOR-EXACTANT"
+      ],
+      "opciones_armas": [
+        "combat shotgun + repression baton",
+        "o shotpistol + dominator maul & assault shield"
+      ],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Shotpistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Dominator maul & assault shield",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock",
+            "Repress"
+          ]
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Assault Shield",
+          "nombre_es": "Escudo de asalto",
+          "pa": null,
+          "resumen": "Con maza dominadora y escudo de asalto, su Salvación pasa a 3+."
+        },
+        {
+          "nombre": "Nuncio-aquila",
+          "nombre_es": "Nuncio-aquila",
+          "pa": null,
+          "resumen": "Los enemigos a 3\" del marcador Nuncio-aquila (o del operativo) pagan 1 PA más por Pick Up Marker y acciones de misión, y su APL cuenta 1 menos para controlar marcadores."
+        },
+        {
+          "nombre": "Deploy Nuncio-aquila",
+          "nombre_es": "Desplegar Nuncio-aquila",
+          "pa": 0,
+          "resumen": "Coloca o mueve el marcador hasta 6\". No dentro del rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Castigator",
+      "nombre_es": "Castigador",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "CASTIGATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Excruciator maul",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Engendered Focus",
+          "nombre_es": "Concentración inculcada",
+          "pa": null,
+          "resumen": "Ignora cambios a sus atributos salvo a la Salvación."
+        },
+        {
+          "nombre": "Zealous Dedication",
+          "nombre_es": "Dedicación fervorosa",
+          "pa": null,
+          "resumen": "Cuando un dado de ataque le haría 3 o más de daño, tira 1D6: con 5+ resta 1 a ese daño."
+        },
+        {
+          "nombre": "Castigator's Arrest",
+          "nombre_es": "Arresto del Castigador",
+          "pa": null,
+          "resumen": "Los enemigos en su rango de control no pueden hacer Fall Back si no hay otros enemigos en ese rango."
+        }
+      ]
+    },
+    {
+      "nombre": "Chirurgant",
+      "nombre_es": "Cirujano",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "MEDIC",
+        "CHIRURGANT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando otro operativo tuyo visible y a 3\" fuera a quedar incapacitado (ninguno en rango de control enemigo), queda con 1 herida y no puede ser incapacitado el resto de la acción; luego puede hacer un Dash gratis que acabe en el rango de control del Chirurgant y su APL baja 1 hasta el final de su siguiente activación. No si el Chirurgant está incapacitado o es objetivo de ese disparo."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 1,
+          "resumen": "Un operativo tuyo en su rango de control recupera hasta 2D3 heridas; no sobre uno salvado con Medic! en este punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunner",
+      "nombre_es": "Artillero",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "una de: grenade launcher, heavy stubber o webber",
+        "y repression baton"
+      ],
+      "armas": [
+        {
+          "nombre": "Grenade launcher",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Heavy stubber (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)"
+          ]
+        },
+        {
+          "nombre": "Heavy stubber (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Webber",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 12\"",
+            "Severe",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Leashmaster",
+      "nombre_es": "Maestro de traílla",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "LEASHMASTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Shotpistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Handler",
+          "nombre_es": "Adiestrador",
+          "pa": null,
+          "resumen": "Al activarse puede activar a la vez un R-VR Cyber-Mastiff amigo preparado."
+        },
+        {
+          "nombre": "Attack Pattern",
+          "nombre_es": "Patrón de ataque",
+          "pa": null,
+          "resumen": "Gambito estratégico del primer punto de inflexión: elige dos patrones para el Cyber-Mastiff: Aggressive (armas cuerpo a cuerpo con Relentless), Swift (+2\" de Movimiento) o Defensive (mejora 1 su Salvación)."
+        },
+        {
+          "nombre": "R-VR Command",
+          "nombre_es": "Orden R-VR",
+          "pa": 0,
+          "resumen": "Cambia uno de los patrones de ataque activos del Cyber-Mastiff."
+        }
+      ]
+    },
+    {
+      "nombre": "R-VR Cyber-Mastiff",
+      "nombre_es": "Cibermastín R-VR",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "R-VR CYBER-MASTIFF"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Mechanical bite",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Beast",
+          "nombre_es": "Bestia",
+          "pa": null,
+          "resumen": "Solo puede hacer Apprehend, Charge, Dash, Fall Back, Fight, Guard, Reposition, Pick Up Marker y Place Marker, y solo usa armas de su ficha."
+        },
+        {
+          "nombre": "Apprehend",
+          "nombre_es": "Aprehender",
+          "pa": 0,
+          "resumen": "Elige un enemigo en su rango de control: sus armas tienen -1 a Impactar y no puede hacer Fall Back mientras siga en rango o hasta repetir la acción."
+        }
+      ]
+    },
+    {
+      "nombre": "Malocator",
+      "nombre_es": "Malocator",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "MALOCATOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Acute Focus",
+          "nombre_es": "Concentración aguda",
+          "pa": null,
+          "resumen": "Una vez por activación, Pick Up Marker, Place Marker, Veriscant o una acción de misión le cuestan 1 PA menos."
+        },
+        {
+          "nombre": "Veriscant",
+          "nombre_es": "Veriscant",
+          "pa": 1,
+          "resumen": "Marca un enemigo visible: los ataques de tus operativos contra él ganan Lethal 5+ y Severe mientras dure la marca."
+        }
+      ]
+    },
+    {
+      "nombre": "Marksman",
+      "nombre_es": "Tirador",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "MARKSMAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Executioner shotgun (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 0,
+          "rules": [
+            "Devastating 4",
+            "Heavy",
+            "Silent",
+            "Concealed Position"
+          ]
+        },
+        {
+          "nombre": "Executioner shotgun (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Executioner shotgun (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 0,
+          "rules": [
+            "Devastating 4",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position",
+          "nombre_es": "Posición oculta",
+          "pa": null,
+          "resumen": "El perfil oculto solo puede usarse la primera vez que dispara en la batalla."
+        },
+        {
+          "nombre": "Optics",
+          "nombre_es": "Óptica",
+          "pa": 1,
+          "resumen": "Hasta su siguiente activación, los perfiles oculto y estático ganan Lethal 5+ y los objetivos no pueden estar oscurecidos."
+        }
+      ]
+    },
+    {
+      "nombre": "Revelatum",
+      "nombre_es": "Revelatum",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "REVELATUM"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Scoped shotpistol (short range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Scoped shotpistol (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "First in the Field",
+          "nombre_es": "Primero en el campo",
+          "pa": null,
+          "resumen": "Gambito estratégico del primer punto de inflexión: si está por completo en su zona de despliegue, hace un Reposition gratis."
+        },
+        {
+          "nombre": "Spot",
+          "nombre_es": "Avistar",
+          "pa": 1,
+          "resumen": "Elige un enemigo visible a 8\" o menos; hasta el final del punto de inflexión, tus operativos a 3\" del Revelatum (errata oct. '26) ganan Seek Light al dispararle y no puede estar oscurecido. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Subductor",
+      "nombre_es": "Subyugador",
+      "apl": 2,
+      "mov": 6,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "SUBDUCTOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Shotpistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Shock maul & assault shield",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Shock",
+            "Repress"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stubborn Subjugator",
+          "nombre_es": "Subyugador tenaz",
+          "pa": null,
+          "resumen": "Ignora cambios al Impactar de sus armas cuerpo a cuerpo."
+        }
+      ]
+    },
+    {
+      "nombre": "Vigilant",
+      "nombre_es": "Vigilante",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "VIGILANT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Close Quarters Vigilance",
+          "nombre_es": "Vigilancia a corta distancia",
+          "pa": null,
+          "resumen": "Puede hacer Shoot (no Guard) dentro del rango de control enemigo salvo si ya cargó en esa activación o contraacción; puede cargar después de disparar."
+        }
+      ]
+    },
+    {
+      "nombre": "Vox-Signifier",
+      "nombre_es": "Vox-Signifer",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "EXACTION SQUAD",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "VOX-SIGNIFIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Repression baton",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Un operativo tuyo visible gana +1 APL hasta el final de su siguiente activación."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024) marcado como inferido.",
+    "Peanas: el PDF oficial no las da; 28 mm para todos y 25 mm para el Cyber-Mastiff salen de Wahapedia (apoyo).",
+    "Leashmaster Attack Pattern y R-VR Command tienen redacción corregida por errata; la mecánica resumida sale de Wahapedia y del PDF, revisar texto exacto en la app oficial si se automatiza.",
+    "Límite de Vigilant: el PDF lo exceptúa de 'solo uno' sin máximo propio; se asume sin límite."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 tipos de operativo; faltan Leashmaster, R-VR Cyber-Mastiff, Revelatum y Vox-Signifier (la fuente oficial tiene 12). El teamSize 11 sí coincide.",
+    "Reglas de facción inventadas ('Lex Imperialis', 'Arresto y coerción'); las oficiales son Marked for Justice, Ruthless Efficiency y la regla de arma Repress.",
+    "Ardides inventados ('Orden de ejecución' como estrategia, 'Muro de escudos', 'Fuego de contención', '¡En nombre de la Lex!'); los oficiales son 4 de estrategia (Inviolate Jurisdiction, Dispense Justice, Guilt Reveals Itself, Terminal Decree) y 4 de tiroteo (Long Arm..., Exact Punishment, Brutal Backup, Execution Order). La app solo trae 2+2.",
+    "Gunner: lanzagranadas en la app 5/4+/4/5 Piercing 1 coincide; ametralladora pesada y lanzarredes coinciden. Pero las habilidades de operativo son inventadas (p. ej. 'Supresión de Disturbios', 'Dictamen de la Lex', 'Muro de Escudos').",
+    "Marksman: la app nombra reglas en español ('Devastadora 4', 'Pesada', 'Posición oculta*') en vez de cadenas canónicas; los números coinciden.",
+    "Falta equipo de facción (Reinforced Mirror-Visor, Manacles, Strobing Phosphor-Lumen, Special Issue Shells).",
+    "Proctor-Exactant: la app le da escopeta, shotpistol, maza+escudo y porra a la vez; oficialmente son dos combinaciones excluyentes, y falta la regla Assault Shield (Salv 3+)."
+  ]
+}

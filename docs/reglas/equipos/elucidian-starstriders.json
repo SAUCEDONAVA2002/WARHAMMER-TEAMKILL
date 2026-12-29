@@ -1,0 +1,685 @@
+{
+  "slug": "elucidian-starstriders",
+  "nombre_oficial": "Elucidian Starstriders",
+  "nombre_es": "Caminantes Estelares Elucidianos",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Elucidian Starstriders Team Rules",
+      "version": "PDF 02-12 con Errata November '26 (Stake Claim ya no afecta a Privateer Support Assets)",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_elucidian_starstriders-3u1zcpujoa-gepamoltkb.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update - December 2026 (Warhammer Community)",
+      "version": "2 dic 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Elucidian Starstrider",
+      "version": "web (sin la errata de nov. 2026 en Stake Claim)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/elucidian-starstrider/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Elucia Vhane"
+    ],
+    "reglas": [
+      "Equipo fijo: Elucia Vhane, Canid, Death Cult Executioner, Lectro-Maester, Rejuvenat Adept, Voidmaster, 3 Voidsmen con lasgun y 1 Voidsman con rotor cannon (todos con gun butt).",
+      "Sin opciones de armas.",
+      "Arquetipos: Reconocimiento y Seguridad."
+    ],
+    "limites": [
+      {
+        "operativo": "Voidsman (lasgun)",
+        "max": 3
+      },
+      {
+        "operativo": "Voidsman (rotor cannon)",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Warrant of Trade",
+      "nombre_es": "Patente de corso",
+      "resumen": "Hasta 4 usos por batalla (5 con Reputation to Maintain), cada opción una vez: Consideration (una opción de equipo extra), Coordinate (+1 PM al final de la selección), Coerce (el rival despliega todo primero y eliges orden del equipo), Explore (gambito del primer punto: D3 operativos en tu zona se Reposicionan gratis), Bribe (te saltas una activación), Seize (repites la tirada de iniciativa), Adaptable Terms (solo Approved Ops: cambias tac op u op primaria al final del punto 2)."
+    },
+    {
+      "nombre": "Privateer Support Assets",
+      "nombre_es": "Apoyos corsarios de la nave",
+      "resumen": "Una vez por fase de Tiroteo, un NAVIS o Elucia Vhane que Dispara puede usar uno de 5 perfiles de la nave (abajo), cada uno una vez por batalla. Con ellos la cobertura solo cuenta si el objetivo está bajo terreno Vantage. Errata nov. 2026: Stake Claim ya no se aplica a estos disparos."
+    }
+  ],
+  "perfiles_extra": [
+    {
+      "nombre": "Archeotech beam",
+      "kind": "ranged",
+      "atk": 4,
+      "hit": 3,
+      "dmg_normal": 6,
+      "dmg_crit": 7,
+      "rules": [
+        "Heavy (Reposition only)",
+        "Piercing 2",
+        "Silent"
+      ]
+    },
+    {
+      "nombre": "Plasma battery",
+      "kind": "ranged",
+      "atk": 5,
+      "hit": 4,
+      "dmg_normal": 5,
+      "dmg_crit": 6,
+      "rules": [
+        "Heavy (Reposition only)",
+        "Lethal 5+",
+        "Piercing 1",
+        "Silent"
+      ]
+    },
+    {
+      "nombre": "Macrocannon",
+      "kind": "ranged",
+      "atk": 5,
+      "hit": 4,
+      "dmg_normal": 4,
+      "dmg_crit": 5,
+      "rules": [
+        "Heavy (Reposition only)",
+        "Piercing Crits 1",
+        "Saturate",
+        "Silent",
+        "Torrent 2\""
+      ]
+    },
+    {
+      "nombre": "Guided shell",
+      "kind": "ranged",
+      "atk": 5,
+      "hit": 4,
+      "dmg_normal": 3,
+      "dmg_crit": 4,
+      "rules": [
+        "Blast 2\"",
+        "Heavy (Reposition only)",
+        "Silent"
+      ]
+    },
+    {
+      "nombre": "Cluster bomb",
+      "kind": "ranged",
+      "atk": 5,
+      "hit": 4,
+      "dmg_normal": 2,
+      "dmg_crit": 3,
+      "rules": [
+        "Blast 3\"",
+        "Heavy (Reposition only)",
+        "Silent"
+      ]
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Lethal Proximity",
+      "nombre_es": "Proximidad letal",
+      "pc": 1,
+      "resumen": "Al disparar a un operativo a 6\", sus armas a distancia (no apoyos de la nave) ganan Balanced.",
+      "inferido": true
+    },
+    {
+      "nombre": "Stake Claim",
+      "nombre_es": "Reclamar",
+      "pc": 1,
+      "resumen": "Coloca un marcador; contra enemigos a 3\" de él puedes retener un fallo como normal o una normal como crítica al combatir, responder o disparar. Desde nov. 2026 no aplica a disparos con Privateer Support Assets. Se retira al final del punto.",
+      "inferido": true
+    },
+    {
+      "nombre": "Undaunted Explorers",
+      "nombre_es": "Exploradores impávidos",
+      "pc": 1,
+      "resumen": "Una vez por punto y operativo, el primer daño de un dado se reduce a la mitad (redondeo arriba, mínimo 2).",
+      "inferido": true
+    },
+    {
+      "nombre": "Quick March",
+      "nombre_es": "Marcha rápida",
+      "pc": 1,
+      "resumen": "Al Reposicionarse +1\" de movimiento; debe acabar más cerca de la zona del rival y no puede usar apoyos esa activación.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Combined Arms",
+      "nombre_es": "Armas combinadas",
+      "pc": 1,
+      "resumen": "Contra un enemigo ya disparado por otro Starstrider este punto, repite cualquier dado de ataque; no con apoyos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Survivalist",
+      "nombre_es": "Superviviente",
+      "pc": 1,
+      "resumen": "Al activarse fuera de zona de control enemiga recupera D3+2 heridas e ignora cambios de APL; una vez por operativo y batalla.",
+      "inferido": true
+    },
+    {
+      "nombre": "Great Endurance",
+      "nombre_es": "Gran resistencia",
+      "pc": 1,
+      "resumen": "Un NAVIS gana +1 APL durante su activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Well-Drilled",
+      "nombre_es": "Bien entrenados",
+      "pc": 1,
+      "resumen": "Al activar un NAVIS, otro NAVIS listo a 3\" se activará justo después.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Armoured Undersuit",
+      "nombre_es": "Traje blindado",
+      "resumen": "Al disparar a un Starstrider con Salv. 5+ (no Canid) puede retener un 4 de defensa como éxito normal."
+    },
+    {
+      "nombre": "Hot Shot Capacitor Packs",
+      "nombre_es": "Cargadores de alta energía",
+      "resumen": "Hasta dos veces por punto: laspistol, lasgun o relic laspistol ganan +1 a ambos daños, Hot y Piercing Crits 1 hasta fin del punto."
+    },
+    {
+      "nombre": "Improved Coordinates Uplink",
+      "nombre_es": "Enlace de coordenadas",
+      "resumen": "Objetivos de apoyos a 6\" de un NAVIS no pueden estar oscurecidos y el arma gana Saturate."
+    },
+    {
+      "nombre": "Rapid Gunnery",
+      "nombre_es": "Artillería rápida",
+      "resumen": "Una vez por batalla puedes elegir un apoyo de la nave ya usado."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Elucia Vhane",
+      "nombre_es": "Elucia Vhane",
+      "apl": 3,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "LEADER",
+        "ELUCIA VHANE"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Heirloom relic pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing Crits 1",
+            "Seek Light"
+          ]
+        },
+        {
+          "nombre": "Monomolecular cane-rapier",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Digital Lasers",
+          "nombre_es": "Láseres digitales",
+          "pa": null,
+          "resumen": "Al combatir, al empezar la tirada de ataque, puede infligir 1 de daño al enemigo."
+        },
+        {
+          "nombre": "Merciless",
+          "nombre_es": "Despiadada",
+          "pa": null,
+          "resumen": "Contra un enemigo ya herido sus armas ganan Balanced (o Ceaseless si ya tenían Balanced)."
+        },
+        {
+          "nombre": "Disruption Field",
+          "nombre_es": "Campo disruptor",
+          "pa": null,
+          "resumen": "Ignora Piercing al ser disparada."
+        },
+        {
+          "nombre": "Reputation to Maintain",
+          "nombre_es": "Reputación que mantener",
+          "pa": null,
+          "resumen": "La primera vez que un enemigo cae, +1 PM o un uso extra de Warrant of Trade."
+        }
+      ]
+    },
+    {
+      "nombre": "Elucidian Starstrider Canid",
+      "nombre_es": "Cánido",
+      "apl": 2,
+      "mov": 8,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "CANID"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Vicious bite",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Beast",
+          "nombre_es": "Bestia",
+          "pa": null,
+          "resumen": "Solo acciones básicas de lista (Cargar, Correr, Retroceder, Combatir, Gather, Guard, Reposicionar, Recoger/Colocar marcador) y armas de su ficha."
+        },
+        {
+          "nombre": "Loyal Companion",
+          "nombre_es": "Compañero leal",
+          "pa": null,
+          "resumen": "Puede obligar a un enemigo que combate a un aliado cercano a combatirle a él; carga gratis si un enemigo carga cerca de un aliado a 3\"."
+        },
+        {
+          "nombre": "Gather",
+          "nombre_es": "Recoger",
+          "pa": 1,
+          "resumen": "Dash o Reposicionar gratis con Recoger/Colocar marcador a mitad de movimiento."
+        }
+      ]
+    },
+    {
+      "nombre": "Elucidian Starstrider Death Cult Executioner",
+      "nombre_es": "Verdugo del Culto de la Muerte",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "DEATH CULT EXECUTIONER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Dartmask",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 1,
+          "dmg_crit": 1,
+          "rules": [
+            "Range 6\"",
+            "Lethal 5+",
+            "Silent",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Rapid Reflexes",
+          "nombre_es": "Reflejos rápidos",
+          "pa": null,
+          "resumen": "Ignora Piercing al ser disparado."
+        },
+        {
+          "nombre": "Bladed Stance",
+          "nombre_es": "Guardia de filo",
+          "pa": null,
+          "resumen": "Al combatir o responder resuelve primero un éxito, que debe bloquear."
+        },
+        {
+          "nombre": "Zealot",
+          "nombre_es": "Fanático",
+          "pa": null,
+          "resumen": "Si cae combatiendo, golpea una vez con un éxito sin resolver."
+        },
+        {
+          "nombre": "Trained Assassin",
+          "nombre_es": "Asesino entrenado",
+          "pa": 1,
+          "resumen": "Cambia su orden; no en zona de control enemiga."
+        }
+      ]
+    },
+    {
+      "nombre": "Elucidian Starstrider Lectro-Maester",
+      "nombre_es": "Lectro-Maestre",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "LECTRO-MAESTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Voltaic pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "1\" Devastating 1",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Missionary of the Martian Creed",
+          "nombre_es": "Misionero del credo marciano",
+          "pa": null,
+          "resumen": "Una vez por activación, Recoger/Colocar marcador o una acción de misión cuesta 1 PA menos."
+        },
+        {
+          "nombre": "Voltagheist Array",
+          "nombre_es": "Matriz voltagheist",
+          "pa": null,
+          "resumen": "Aliados a 4\" pueden repetir un dado de defensa al ser disparados."
+        },
+        {
+          "nombre": "Calibrate Voltagheist",
+          "nombre_es": "Calibrar voltagheist",
+          "pa": 0,
+          "resumen": "Elige Charge (voltaic pistol con Lethal 4+) o Field (enemigos que acaban un movimiento visibles a 4\" sufren D6 de daño) hasta su siguiente activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Elucidian Starstrider Rejuvenat Adept",
+      "nombre_es": "Adepta Rejuvenat",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "MEDIC",
+        "REJUVENAT ADEPT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Scalpel claw",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "Una vez por punto, un aliado visible a 3\" que iba a caer queda con 3 heridas y hace Dash hacia ella."
+        },
+        {
+          "nombre": "Normaliser Helm",
+          "nombre_es": "Yelmo normalizador",
+          "pa": null,
+          "resumen": "Aliados a 6\" ignoran cambios de atributos por estar heridos."
+        },
+        {
+          "nombre": "Healing Serum",
+          "nombre_es": "Suero curativo",
+          "pa": 1,
+          "resumen": "Un aliado en zona de control recupera D3+3 heridas (no el salvado con Medic! ese punto)."
+        }
+      ]
+    },
+    {
+      "nombre": "Elucidian Starstrider Voidmaster",
+      "nombre_es": "Maestre del vacío",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "NAVIS",
+        "VOIDMASTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Artificer shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Artificer shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Relic laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Disciplinarian",
+          "nombre_es": "Disciplinario",
+          "pa": null,
+          "resumen": "Apoyo: NAVIS a 3\" tienen Balanced en armas a distancia (no apoyos), o Ceaseless si ya tenían Balanced."
+        },
+        {
+          "nombre": "Hardy",
+          "nombre_es": "Curtido",
+          "pa": null,
+          "resumen": "Una vez por batalla ignora el daño normal de un dado."
+        },
+        {
+          "nombre": "Uncompromising Fire",
+          "nombre_es": "Fuego implacable",
+          "pa": 1,
+          "resumen": "Dos Disparos gratis: relic laspistol y artificer shotgun (corto); no con Ocultarse ni con otro Disparo en la activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Elucidian Starstrider Voidsman",
+      "nombre_es": "Tripulante del vacío",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "ELUCIDIAN STARSTRIDER",
+        "IMPERIUM",
+        "NAVIS",
+        "VOIDSMAN"
+      ],
+      "opciones_armas": [
+        "3 con lasgun + gun butt",
+        "1 con rotor cannon + gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Rotor cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Rotor cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Rending",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Crewmen",
+          "nombre_es": "Tripulación",
+          "pa": null,
+          "resumen": "Una vez por punto, si no se usó apoyo de la nave, puede contraatacar un Voidsman con Ocultarse; solo puede Disparar y debe usar un apoyo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "El texto del PDF está desordenado; la asignación de Digital Lasers (Elucia), Zealot/Trained Assassin (Executioner), Healing Serum (Rejuvenat) y laspistol/scalpel claw (Rejuvenat) se confirmó con Wahapedia.",
+    "Usos de Warrant of Trade: el registro dice 4 por batalla y Reputation to Maintain eleva el máximo a 5; se interpreta así.",
+    "Wahapedia aún no refleja la errata de nov. 2026 de Stake Claim; manda el PDF oficial.",
+    "Peanas 25 mm según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "Faltan por completo Privateer Support Assets (5 perfiles de la nave) y Warrant of Trade (7 opciones, 4 usos); la app inventa 'Apoyo Orbital' y 'Séquito de élite'.",
+    "Ardides inventados (Patente de Corso, Disciplina de abordaje, Salva orbital de precisión, Intercepción letal); faltan los 8 oficiales, incluida Stake Claim con la errata de dic. 2026, y el equipo.",
+    "Voidsman: la app lo trae como una ficha con lasgun y rotor cannon juntos; oficial son 3 con lasgun y 1 con rotor cannon. Atributos de todos los operativos coinciden.",
+    "Habilidades inventadas en todos (p. ej. Elucia 'Patente de Corso' +1 APL; Rejuvenat 'evitar primera incapacitación'); oficiales listadas arriba.",
+    "Voidmaster en la app tiene 'Disciplina de Cubierta' (repetir unos); oficial es Disciplinarian (Balanced/Ceaseless), Hardy y Uncompromising Fire."
+  ]
+}

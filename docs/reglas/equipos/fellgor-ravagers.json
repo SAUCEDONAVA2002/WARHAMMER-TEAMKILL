@@ -1,0 +1,774 @@
+{
+  "slug": "fellgor-ravagers",
+  "nombre_oficial": "Fellgor Ravagers",
+  "nombre_es": "Saqueadores Fellgor",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Fellgor Ravagers Team Rules",
+      "version": "Errata October '26 (archivo eng_28-10, con update log)",
+      "url": "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_fellgor_ravagers-fqibsrozih-vevv8hkwbg.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Fellgor Ravager",
+      "version": "lista October 2026 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/fellgor-ravager",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Ironhorn"
+    ],
+    "reglas": [
+      "1 Ironhorn (líder) con corrupted pistol + corrupted chainsword, o plasma pistol + bludgeon.",
+      "9 operativos más: Deathknell, Fluxbray, Gnarlscar, Gorehorn, Herd-Goad, Mangler, Shaman, Toxhorn, Vandal y Warrior (autopistol + bludgeon, o autopistol + cleaver).",
+      "Cada tipo solo una vez salvo Warrior, que puede repetirse."
+    ],
+    "limites": []
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Frenzy",
+      "nombre_es": "Frenesí",
+      "resumen": "Cuando un operativo sin ficha de Frenesí fuera a quedar incapacitado, en su lugar recibe una (se descartan los dados de ataque restantes y Conceal pasa a Engage). Con la ficha está lesionado, no puede tener Conceal ni emboscar, no recoge marcadores ni hace acciones únicas o de misión (salvo Breach, Operate Hatch y Sweeping Blow del Vandal) y su APL cuenta como 1 para controlar marcadores. Queda incapacitado al terminar su activación o contraacción, al recibir un golpe crítico o un segundo golpe normal en combate, daño crítico de disparo, daño normal de dos o más dados de un disparo, o al final de la batalla. Para PV y reglas del rival cuenta como incapacitado."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Violent Temperament",
+      "nombre_es": "Temperamento violento",
+      "pc": 1,
+      "resumen": "Al combatir o replicar, tras tirar puedes repetir todos tus dados de ataque (solo los que no hayan sido repetidos o sustituidos ya).",
+      "inferido": true
+    },
+    {
+      "nombre": "Ambush",
+      "nombre_es": "Emboscada",
+      "pc": 1,
+      "resumen": "Un operativo que pasa de Conceal a Engage en su activación está emboscando: al combatir puede conservar fallos como éxitos normales o éxitos normales como críticos (según errata). No con ficha de Frenesí.",
+      "inferido": true
+    },
+    {
+      "nombre": "Pelting Firepower",
+      "nombre_es": "Fuego granizado",
+      "pc": 1,
+      "resumen": "Al disparar a un enemigo que otro operativo tuyo ya disparó en este punto de inflexión, gana Ceaseless; si lo dispararon dos o más, gana Relentless.",
+      "inferido": true
+    },
+    {
+      "nombre": "Reckless Determination",
+      "nombre_es": "Determinación temeraria",
+      "pc": 1,
+      "resumen": "Contra un operativo tuyo agotado (expended), retiene un dado de defensa como éxito normal sin tirarlo, además de cualquier salvación por cobertura.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Ruthless Rampage",
+      "nombre_es": "Arrasar sin piedad",
+      "pc": 1,
+      "resumen": "Tras un Fight que lo deje fuera de rango de control enemigo, hace un Charge gratis de hasta 3\" (aunque ya hubiera cargado).",
+      "inferido": true
+    },
+    {
+      "nombre": "Wild Rage",
+      "nombre_es": "Rabia salvaje",
+      "pc": 1,
+      "resumen": "+1\" de Movimiento hasta el final de su activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Animalistic Fury",
+      "nombre_es": "Furia animal",
+      "pc": 1,
+      "resumen": "Al combatir o replicar, cada golpe crítico hace 1 de daño adicional.",
+      "inferido": true
+    },
+    {
+      "nombre": "Bloodsense",
+      "nombre_es": "Olfato de sangre",
+      "pc": 1,
+      "resumen": "Cuando incapacita a un enemigo en su rango de control, eliges un operativo tuyo preparado y visible a 3\" de ese enemigo; al quedar agotado el primero, puedes activar al otro antes que el rival.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Brass Adornments",
+      "nombre_es": "Adornos de latón",
+      "resumen": "Una vez por batalla, Animalistic Fury y Wild Rage cuestan 0 PC."
+    },
+    {
+      "nombre": "Gore Marks",
+      "nombre_es": "Marcas de sangre",
+      "resumen": "Una vez por punto de inflexión, al combatir o replicar, sufres 1 de daño para repetir un dado de ataque; si falla, sufres 1 más."
+    },
+    {
+      "nombre": "Chaos Sigil",
+      "nombre_es": "Sigilo del Caos",
+      "resumen": "Una vez por punto de inflexión, cuando disparan a un operativo tuyo, empeora en 1 el Piercing x del atacante en esa secuencia (Piercing 1 se ignora)."
+    },
+    {
+      "nombre": "War Paint",
+      "nombre_es": "Pintura de guerra",
+      "resumen": "Tus operativos ignoran la reducción de Movimiento por estar lesionados."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Ironhorn",
+      "nombre_es": "Cuernohierro",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 11,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "LEADER",
+        "IRONHORN"
+      ],
+      "opciones_armas": [
+        "corrupted pistol + corrupted chainsword",
+        "o plasma pistol + bludgeon"
+      ],
+      "armas": [
+        {
+          "nombre": "Corrupted pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma pistol (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Bludgeon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Corrupted chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Call the Attack",
+          "nombre_es": "Llamar al ataque",
+          "pa": null,
+          "resumen": "Gambito estratégico (sin ficha de Frenesí): elige un operativo tuyo visible a 6\"; él y los demás a 2\" de él pueden hacer un Dash gratis en el orden que quieras."
+        }
+      ]
+    },
+    {
+      "nombre": "Deathknell",
+      "nombre_es": "Toque de muerte",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "DEATHKNELL"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bludgeon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Icon Bearer",
+          "nombre_es": "Portaestandarte",
+          "pa": null,
+          "resumen": "Ignora la reducción de APL por Frenesí para controlar marcadores y su APL cuenta 1 más para ello."
+        },
+        {
+          "nombre": "War Gong",
+          "nombre_es": "Gong de guerra",
+          "pa": null,
+          "resumen": "Si un dado de ataque fuera a hacer daño crítico a un operativo tuyo a 3\" y este no tiene ficha de Frenesí, puede hacer daño normal en su lugar."
+        },
+        {
+          "nombre": "Gong Knell",
+          "nombre_es": "Tañido del gong",
+          "pa": 1,
+          "resumen": "Hasta su siguiente activación o incapacitación, +1 a su Salvación contra disparos."
+        }
+      ]
+    },
+    {
+      "nombre": "Fluxbray",
+      "nombre_es": "Flujobramido",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "FLUXBRAY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Triple cleavers",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Blade Whirl",
+          "nombre_es": "Torbellino de hojas",
+          "pa": null,
+          "resumen": "Al combatir o replicar sin ficha de Frenesí, resuelve un éxito antes del orden normal; debe usarse para bloquear."
+        },
+        {
+          "nombre": "Cleaver Flurry",
+          "nombre_es": "Ráfaga de cuchillas",
+          "pa": 2,
+          "resumen": "Reposition gratis con +2\"; puede atravesar rangos de control enemigos (sin empezar ni acabar en ellos) y hace D3+1 de daño a cada enemigo cuyo rango atravesó. No con orden Conceal."
+        }
+      ]
+    },
+    {
+      "nombre": "Gnarlscar",
+      "nombre_es": "Cicatrizudo",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "GNARLSCAR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bionic fist",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sagacious",
+          "nombre_es": "Sagaz",
+          "pa": null,
+          "resumen": "Al final de su activación puede cambiar su orden."
+        },
+        {
+          "nombre": "Uncompromising Attack",
+          "nombre_es": "Ataque implacable",
+          "pa": 1,
+          "resumen": "Fight gratis y luego Shoot gratis (o al revés); puede disparar en rango de control enemigo pero solo a un enemigo en su rango de control y solo con la autopistola."
+        }
+      ]
+    },
+    {
+      "nombre": "Gorehorn",
+      "nombre_es": "Cuernosangre",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "GOREHORN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Skullcleaver",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+",
+            "Headtaker"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Champion",
+          "nombre_es": "Campeón",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones Fight por activación."
+        },
+        {
+          "nombre": "Headtaker",
+          "nombre_es": "Cazacabezas (regla de arma)",
+          "pa": null,
+          "resumen": "Al incapacitar con esta arma tira D3: recupera esas heridas (salvo con Frenesí) y suma el resultado al daño crítico del arma hasta el final de la batalla (máximo 8)."
+        }
+      ]
+    },
+    {
+      "nombre": "Herd-Goad",
+      "nombre_es": "Arreador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "HERD-GOAD"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Crackthorn whip (ranged)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 3\"",
+            "Lethal 4+",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Crackthorn whip (melee)",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Lethal 4+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Whip Control",
+          "nombre_es": "Control del látigo",
+          "pa": null,
+          "resumen": "Enemigos visibles a 3\" que no estén en rango de control de otros operativos tuyos: -1 Ataque cuerpo a cuerpo (mínimo 1) y pagan 1 PA extra por Fall Back."
+        },
+        {
+          "nombre": "Incite Fury",
+          "nombre_es": "Incitar la furia",
+          "pa": 1,
+          "resumen": "Un operativo tuyo visible a 3\" (no Shaman ni Ironhorn) gana +1 APL hasta el final de su siguiente activación. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Mangler",
+      "nombre_es": "Destrozador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "MANGLER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Vicious claws",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Ceaseless",
+            "Tactual Hunter"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tactual Hunter",
+          "nombre_es": "Cazador táctil (regla de arma)",
+          "pa": null,
+          "resumen": "Al combatir contra un operativo agotado, con el primer crítico puedes resolver otro éxito como golpe antes que el rival."
+        },
+        {
+          "nombre": "Berserker",
+          "nombre_es": "Berserker",
+          "pa": null,
+          "resumen": "No puede disparar (Guard sí, pero sin disparo gratis al interrumpir). Pick Up Marker y acciones de misión (salvo Breach y Operate Hatch) le cuestan 1 PA más."
+        },
+        {
+          "nombre": "Savage",
+          "nombre_es": "Salvaje",
+          "pa": null,
+          "resumen": "Tras su primer Fight de la activación, si sigue en pie, puede hacer otro Fight gratis; Ruthless Rampage no puede usarse entre ambos."
+        }
+      ]
+    },
+    {
+      "nombre": "Shaman",
+      "nombre_es": "Chamán",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "SHAMAN",
+        "PSYKER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Tech-curse",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 1,
+          "dmg_crit": 3,
+          "rules": [
+            "Psychic",
+            "Rending",
+            "Saturate",
+            "Seek Light"
+          ]
+        },
+        {
+          "nombre": "Braystave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Apoplectic Rejuvenation",
+          "nombre_es": "Rejuvenecimiento apoplético",
+          "pa": 1,
+          "resumen": "Un operativo tuyo visible a 6\" sin ficha de Frenesí recupera hasta 2D3 heridas (6 si ya incapacitó a un enemigo combatiendo o replicando en la batalla). No en rango de control enemigo."
+        },
+        {
+          "nombre": "Mantle of Darkness",
+          "nombre_es": "Manto de oscuridad",
+          "pa": 1,
+          "resumen": "Psíquica: hasta su siguiente activación o incapacitación, tus operativos a 3\" con orden Conceal y en cobertura no son objetivo válido salvo desde 2\". No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Toxhorn",
+      "nombre_es": "Cuernotóxico",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "TOXHORN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Cleaver",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Toxic Blessings",
+          "nombre_es": "Bendiciones tóxicas",
+          "pa": null,
+          "resumen": "Ignora cambios de APL y el Shock; cuando un dado le haría 3 o más de daño normal, tira D6 y con 5+ reduce ese daño en 1."
+        },
+        {
+          "nombre": "Pox Bomb",
+          "nombre_es": "Bomba de pústulas",
+          "pa": null,
+          "resumen": "Usa granadas aturdidoras sin gastar sus usos limitados; si un enemigo falla la prueba de aturdimiento con 3+, además sufre daño igual a la mitad del resultado (redondeando arriba)."
+        }
+      ]
+    },
+    {
+      "nombre": "Vandal",
+      "nombre_es": "Vándalo",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "VANDAL"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Mancrusher",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Vicious Blows"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Vicious Blows",
+          "nombre_es": "Golpes salvajes (regla de arma)",
+          "pa": null,
+          "resumen": "Al combatir (no al replicar), el arma tiene Ceaseless."
+        },
+        {
+          "nombre": "Sweeping Blow",
+          "nombre_es": "Golpe barrido",
+          "pa": 1,
+          "resumen": "Hace D3+1 de daño (tirada separada) a cada otro operativo visible a 2\". No con orden Conceal; se puede usar con ficha de Frenesí."
+        }
+      ]
+    },
+    {
+      "nombre": "Warrior",
+      "nombre_es": "Guerrero",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "FELLGOR RAVAGER",
+        "CHAOS",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "autopistol + bludgeon",
+        "o autopistol + cleaver"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bludgeon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Brutal"
+          ]
+        },
+        {
+          "nombre": "Cleaver",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Warrior Frenzy",
+          "nombre_es": "Frenesí guerrero",
+          "pa": null,
+          "resumen": "Con ficha de Frenesí no puede quedar lesionado (prevalece sobre las reglas normales de Frenesí)."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024; Brass Adornments confirma que Animalistic Fury y Wild Rage cuestan normalmente más de 0) marcado como inferido.",
+    "Mancrusher del Vandal: el PDF oficial de oct. '26 imprime 4 ataques; Wahapedia muestra 5. Se usa 4 (oficial).",
+    "Pox Bomb: la extracción del PDF lo sitúa junto a la ficha del Mangler por el maquetado; Wahapedia lo pone en el Toxhorn. Se deja en Toxhorn; confirmar en la ficha impresa.",
+    "Palabra clave PSYKER del Shaman no confirmada en el PDF (inferida por el arma Psychic).",
+    "Peanas 32 mm según Wahapedia (apoyo); el PDF no las da."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 tipos; faltan Herd-Goad, Mangler y Warrior (la fuente tiene 11). teamSize 10 coincide.",
+    "Regla de facción: la app inventa 'Frenesí Bestial' y 'Furia de la manada'; la oficial es Frenzy (fichas de Frenesí que retrasan la incapacitación), clave para el motor de daño.",
+    "Ardides inventados ('Estampida salvaje', 'Piel curtida en la Disformidad', 'Golpe de furia', 'Bramido atronador'); los oficiales son Violent Temperament, Ambush, Pelting Firepower, Reckless Determination / Ruthless Rampage, Wild Rage, Animalistic Fury, Bloodsense.",
+    "Deathknell en la app sin Gong Knell; Vandal en la app 4/4+/5/5 coincide con el PDF; Fluxbray, Gnarlscar y Gorehorn coinciden en números pero sus habilidades son inventadas.",
+    "Falta equipo de facción (Brass Adornments, Gore Marks, Chaos Sigil, War Paint)."
+  ]
+}

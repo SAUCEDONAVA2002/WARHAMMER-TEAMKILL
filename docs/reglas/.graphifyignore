@@ -1,0 +1,8 @@
+# Grafo de graphify de las reglas: solo las fichas .md y la prosa.
+# Los .json tienen los mismos datos; el grafo los toma por script (graphify-scripts/fichas_a_grafo.py).
+*.json
+grafo/
+scripts/
+graphify-scripts/
+CLAUDE-reglas.md
+equipos/_ESQUEMA.md

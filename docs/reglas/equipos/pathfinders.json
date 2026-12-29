@@ -1,0 +1,1101 @@
+{
+  "slug": "pathfinders",
+  "nombre_oficial": "Pathfinders",
+  "nombre_es": "Rastreadores",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Pathfinders Team Rules",
+      "version": "Errata November '26 (archivo eng_02-12_kill_team_team_rules_pathfinders, publicado 2 dic 2026)",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_pathfinders-ug3fvofagp-lttqfgjtmo.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team Rules Update – December 2026 (artículo)",
+      "version": "2 dic 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 – Pathfinders",
+      "version": "actualizado dic 2026",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/pathfinders",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 12,
+    "lider": [
+      "Shas'ui Pathfinder"
+    ],
+    "reglas": [
+      "1 Shas'ui Pathfinder más 11 selecciones de la lista PATHFINDER.",
+      "Solo el Shas'la y el Weapons Expert pueden repetirse; máximo dos Weapons Expert.",
+      "El MB3 Recon Drone cuenta como dos selecciones.",
+      "Weapons Expert: ion rifle o rail rifle, más gun butt.",
+      "Armas de pulso (para reglas que las nombran): burst cannon, pulse carbine, suppressed pulse carbine y twin pulse carbine.",
+      "Arquetipos: Infiltración y Reconocimiento."
+    ],
+    "limites": [
+      {
+        "operativo": "Weapons Expert Pathfinder",
+        "max": 2
+      },
+      {
+        "operativo": "Blooded Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "Drone Controller Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "Transpectral Interference Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "Assault Grenadier Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "Comms Specialist Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "Medical Technician Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "Marksman Pathfinder",
+        "max": 1
+      },
+      {
+        "operativo": "MB3 Recon Drone",
+        "max": 1
+      },
+      {
+        "operativo": "MV1 Gun Drone",
+        "max": 1
+      },
+      {
+        "operativo": "MV4 Shield Drone",
+        "max": 1
+      },
+      {
+        "operativo": "MV7 Marker Drone",
+        "max": 1
+      },
+      {
+        "operativo": "MV31 Pulse Accelerator Drone",
+        "max": 1
+      },
+      {
+        "operativo": "MV33 Grav-inhibitor Drone",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Markerlights",
+      "nombre_es": "Marcadores láser",
+      "resumen": "Acción Markerlight (1 PA): un enemigo visible recibe una de tus fichas de marcador (máximo 5); no dentro de control enemigo; si el operativo (salvo MB3) dispara y marca en la misma activación, debe ser el mismo objetivo. Una vez por activación, cuando un enemigo marcado hace Dash, Charge, Fall Back o Reposition pierde una ficha. Los Pathfinders amigos que le disparan (salvo con fusion grenade) acumulan: 1 ficha Saturate y Balanced; 2 fichas +1 al Impacto (máx. 3+); 3 fichas el objetivo no puede estar oculto; 4 fichas Seek Light; 5 fichas Seek solo si el objetivo está a 8\" o menos (errata nov 2026)."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Recon Sweep",
+      "nombre_es": "Barrido de reconocimiento",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Eliges un borde de la zona que no sea el tuyo; los Pathfinders amigos totalmente a 6\" de él hacen un Dash gratuito cada uno, terminando a 6\" de un borde que no sea el tuyo. No en el primer punto de inflexión."
+    },
+    {
+      "nombre": "Suppressing Fire",
+      "nombre_es": "Fuego de supresión",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un enemigo dispara a un objetivo que no es el más cercano válido, no puede repetir dados de ataque (se ignoran Pathfinders en Ocultación u ocultos al decidir el más cercano)."
+    },
+    {
+      "nombre": "Bonded",
+      "nombre_es": "Vinculados",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Un Pathfinder no DRONE que dispara o responde con arma a distancia gana Accurate 1 si está a 3\" de otro Pathfinder no DRONE amigo."
+    },
+    {
+      "nombre": "Take Cover",
+      "nombre_es": "¡A cubierto!",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando disparan a un Pathfinder amigo que puede conservar salvaciones por cobertura, mejora en 1 su Salvación."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "A Worthy Cause",
+      "nombre_es": "Una causa digna",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al empezar la fase de tiroteo, un Pathfinder no DRONE amigo hace una acción de misión gratuita."
+    },
+    {
+      "nombre": "Supporting Fire",
+      "nombre_es": "Fuego de apoyo",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al elegir objetivo a 6\" de un Pathfinder que dispara, otros Pathfinders amigos dentro del control de ese enemigo no impiden elegirlo."
+    },
+    {
+      "nombre": "Saviour Protocols",
+      "nombre_es": "Protocolos de salvamento",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando eligen como objetivo de disparo a un Pathfinder no DRONE, un DRONE amigo visible a 3\" pasa a ser el objetivo (cubierto u oculto solo si lo estaba el original). No sirve contra Blast ni Torrent. Cuesta 0 PM con Drone Controller o para el MV4."
+    },
+    {
+      "nombre": "Point-Blank Fusillade",
+      "nombre_es": "Descarga a quemarropa",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Un Pathfinder no DRONE que responde (y no estaba en control al empezar la activación) puede usar un arma a distancia (no granada) como cuerpo a cuerpo, sin bloquear y sin Devastating, Piercing ni Torrent; si estaba preparado con orden de Combate y usa arma de pulso, resuelve primero un dado como defensor."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Target Analysis Optic",
+      "nombre_es": "Óptica de análisis de objetivos",
+      "resumen": "Una vez por punto de inflexión, al disparar a un objetivo marcado, cuenta como si tuviera una ficha más (con Blast/Torrent solo el principal)."
+    },
+    {
+      "nombre": "High-intensity Markerlight",
+      "nombre_es": "Marcador de alta intensidad",
+      "resumen": "Hasta dos veces por punto de inflexión, el Markerlight de un Pathfinder no DRONE (no el MV7) da dos fichas."
+    },
+    {
+      "nombre": "Photon Grenade",
+      "nombre_es": "Granada fotónica",
+      "resumen": "Acción única (1 PA) una vez por punto de inflexión para un Pathfinder no DRONE con Markerlight: elige enemigo visible y tira D6; con 3+ su movimiento baja 2\" hasta el final de su próxima activación. No dentro de control enemigo."
+    },
+    {
+      "nombre": "Orbital Survey Uplink",
+      "nombre_es": "Enlace de reconocimiento orbital",
+      "resumen": "Una vez por punto de inflexión, al hacer Markerlight puedes dar la ficha a cualquier enemigo de la zona sin necesitar visibilidad (no se combina con alta intensidad ni Analyse)."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Shas'ui Pathfinder",
+      "nombre_es": "Shas'ui Rastreador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "LEADER",
+        "SHAS'UI"
+      ],
+      "opciones_armas": [
+        "pulse carbine y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Art of War",
+          "nombre_es": "El arte de la guerra",
+          "pa": null,
+          "resumen": "Gambito estratégico si está en la zona: elige Mont'ka (+1\" de movimiento a los Pathfinders amigos hasta el fin del punto de inflexión) o Kauyon (los Pathfinders con orden de Ocultación pueden hacer un Markerlight gratuito en su activación); cada opción una vez por batalla."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "Shas'la Pathfinder",
+      "nombre_es": "Shas'la Rastreador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "SHAS'LA"
+      ],
+      "opciones_armas": [
+        "pulse carbine y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al quedar gastado, activas a continuación otro Shas'la amigo preparado si puedes; nunca más de dos Shas'la seguidos."
+        },
+        {
+          "nombre": "Fearless on the Frontline",
+          "nombre_es": "Valiente en primera línea",
+          "pa": null,
+          "resumen": "Puede hacer Markerlight dentro del control enemigo y Fall Back le cuesta 1 PA menos."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "Blooded Pathfinder",
+      "nombre_es": "Rastreador Iniciado en Sangre",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "BLOODED"
+      ],
+      "opciones_armas": [
+        "suppressed pulse carbine y bionic arm"
+      ],
+      "armas": [
+        {
+          "nombre": "Suppressed pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Bionic arm",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Veteran",
+          "nombre_es": "Veterano",
+          "pa": null,
+          "resumen": "Si el Shas'ui eligió Mont'ka este punto de inflexión, en su activación puede usar Kauyon en su lugar (y viceversa)."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "Drone Controller Pathfinder",
+      "nombre_es": "Rastreador Controlador de Drones",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE CONTROLLER"
+      ],
+      "opciones_armas": [
+        "pulse carbine y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone Controller",
+          "nombre_es": "Controlador de drones",
+          "pa": null,
+          "resumen": "Mientras esté en la zona, los DRONE Pathfinder amigos tienen +2\" de movimiento y el ardid Saviour Protocols cuesta 0 PM."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        },
+        {
+          "nombre": "Remote Pilot",
+          "nombre_es": "Pilotaje remoto",
+          "pa": 1,
+          "resumen": "Un DRONE amigo hace una acción gratuita moviendo como máximo 2\", aunque su regla Drone se la restrinja; no dentro de control enemigo; varias veces por activación pero no la misma acción con el mismo dron."
+        }
+      ]
+    },
+    {
+      "nombre": "Transpectral Interference Pathfinder",
+      "nombre_es": "Rastreador de Interferencia Transpectral",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "TRANSPECTRAL INTERFERENCE"
+      ],
+      "opciones_armas": [
+        "pulse carbine y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Multi-Dimensional Vision",
+          "nombre_es": "Visión multidimensional",
+          "pa": null,
+          "resumen": "Al disparar, los enemigos no pueden estar ocultos (obscured)."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        },
+        {
+          "nombre": "System Jam",
+          "nombre_es": "Interferir sistemas",
+          "pa": 1,
+          "resumen": "Un enemigo visible tiene -1 APL hasta el final de su próxima activación; no con orden de Ocultación ni dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Assault Grenadier Pathfinder",
+      "nombre_es": "Rastreador Granadero de Asalto",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "ASSAULT GRENADIER"
+      ],
+      "opciones_armas": [
+        "fusion grenade, pulse carbine y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Fusion grenade",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 2",
+            "Limited 1",
+            "Piercing 2",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier Specialist",
+          "nombre_es": "Especialista en granadas",
+          "pa": null,
+          "resumen": "Usa granadas frag y krak sin gastar sus usos limitados y con +1 a su Impacto."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "Comms Specialist Pathfinder",
+      "nombre_es": "Rastreador Especialista en Comunicaciones",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "COMMS SPECIALIST"
+      ],
+      "opciones_armas": [
+        "pulse carbine y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        },
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Acción de apoyo: un Pathfinder amigo visible a 6\" gana +1 APL hasta el final de su próxima activación; no dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Medical Technician Pathfinder",
+      "nombre_es": "Rastreador Técnico Médico",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "MEDIC",
+        "MEDICAL TECHNICIAN"
+      ],
+      "opciones_armas": [
+        "pulse carbine y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "La primera vez por punto de inflexión que otro Pathfinder amigo no DRONE visible y a 3\" fuera a quedar incapacitado, se queda con 1 herida y no puede caer en el resto de esa acción; luego puede hacer un Dash gratuito hasta el control de este operativo; ambos -1 APL hasta el final de su próxima activación (si era su activación, termina). Ninguno puede estar en control enemigo; no si este operativo es objetivo de ese disparo."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 1,
+          "resumen": "Un Pathfinder amigo no DRONE en su control recupera hasta 2D3 heridas (no uno salvado por Medic! este punto de inflexión); no dentro de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Weapons Expert Pathfinder",
+      "nombre_es": "Rastreador Experto en Armas",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "WEAPONS EXPERT"
+      ],
+      "opciones_armas": [
+        "una de: ion rifle, rail rifle",
+        "y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Ion rifle (standard)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Ion rifle (overcharge)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Rail rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Devastating 2",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "Marksman Pathfinder",
+      "nombre_es": "Rastreador Tirador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "MARKSMAN"
+      ],
+      "opciones_armas": [
+        "marksman rail rifle y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Marksman rail rifle (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Devastating 2",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Marksman rail rifle (dart round)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing 1",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Inertial Dampener",
+          "nombre_es": "Amortiguador inercial",
+          "pa": null,
+          "resumen": "Ignora cualquier modificador al Impacto de su rail rifle."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "MB3 Recon Drone",
+      "nombre_es": "Dron de Reconocimiento MB3",
+      "apl": 3,
+      "mov": 6,
+      "save": 4,
+      "wounds": 12,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE",
+        "MB3 RECON DRONE"
+      ],
+      "opciones_armas": [
+        "burst cannon y ram"
+      ],
+      "armas": [
+        {
+          "nombre": "Burst cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Heavy (Reposition only)",
+            "Punishing"
+          ]
+        },
+        {
+          "nombre": "Burst cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Heavy (Reposition only)",
+            "Punishing",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone",
+          "nombre_es": "Dron",
+          "pa": null,
+          "resumen": "Solo hace las acciones listadas en su ficha y solo usa sus armas; cuenta 1 APL menos para controlar marcadores; su 'cabeza' para visibilidad es el disco superior."
+        },
+        {
+          "nombre": "Analyse",
+          "nombre_es": "Analizar",
+          "pa": null,
+          "resumen": "Al hacer Markerlight, cada otro enemigo visible a 3\" del elegido también recibe una ficha."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "MV1 Gun Drone",
+      "nombre_es": "Dron de Armas MV1",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE",
+        "MV1 GUN DRONE"
+      ],
+      "opciones_armas": [
+        "twin pulse carbine y ram"
+      ],
+      "armas": [
+        {
+          "nombre": "Twin pulse carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless"
+          ]
+        },
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone",
+          "nombre_es": "Dron",
+          "pa": null,
+          "resumen": "Solo hace las acciones listadas en su ficha y solo usa sus armas; cuenta 1 APL menos para controlar marcadores; su 'cabeza' para visibilidad es el disco superior."
+        }
+      ]
+    },
+    {
+      "nombre": "MV4 Shield Drone",
+      "nombre_es": "Dron Escudo MV4",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE",
+        "MV4 SHIELD DRONE"
+      ],
+      "opciones_armas": [
+        "ram"
+      ],
+      "armas": [
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone",
+          "nombre_es": "Dron",
+          "pa": null,
+          "resumen": "Solo hace las acciones listadas en su ficha y solo usa sus armas; cuenta 1 APL menos para controlar marcadores; su 'cabeza' para visibilidad es el disco superior."
+        },
+        {
+          "nombre": "Shield Generator",
+          "nombre_es": "Generador de escudo",
+          "pa": null,
+          "resumen": "Ignora Piercing; una vez por punto de inflexión anula el daño normal de un dado; puede usar Saviour Protocols por 0 PM."
+        }
+      ]
+    },
+    {
+      "nombre": "MV7 Marker Drone",
+      "nombre_es": "Dron Marcador MV7",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE",
+        "MV7 MARKER DRONE"
+      ],
+      "opciones_armas": [
+        "ram"
+      ],
+      "armas": [
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone",
+          "nombre_es": "Dron",
+          "pa": null,
+          "resumen": "Solo hace las acciones listadas en su ficha y solo usa sus armas; cuenta 1 APL menos para controlar marcadores; su 'cabeza' para visibilidad es el disco superior."
+        },
+        {
+          "nombre": "High-intensity Markerlight",
+          "nombre_es": "Marcador de alta intensidad",
+          "pa": null,
+          "resumen": "Su Markerlight da dos fichas en vez de una."
+        },
+        {
+          "nombre": "Markerlight",
+          "nombre_es": "Marcador láser",
+          "pa": 1,
+          "resumen": "Acción de facción (ver regla Markerlights)."
+        }
+      ]
+    },
+    {
+      "nombre": "MV31 Pulse Accelerator Drone",
+      "nombre_es": "Dron Acelerador de Pulsos MV31",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE",
+        "MV31 PULSE ACCELERATOR DRONE"
+      ],
+      "opciones_armas": [
+        "ram"
+      ],
+      "armas": [
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone",
+          "nombre_es": "Dron",
+          "pa": null,
+          "resumen": "Solo hace las acciones listadas en su ficha y solo usa sus armas; cuenta 1 APL menos para controlar marcadores; su 'cabeza' para visibilidad es el disco superior."
+        },
+        {
+          "nombre": "Pulse Accelerator",
+          "nombre_es": "Acelerador de pulsos",
+          "pa": 1,
+          "resumen": "Hasta su próxima activación o que caiga, los Pathfinders amigos a 3\" que disparen armas de pulso ganan Lethal 5+ y Severe."
+        }
+      ]
+    },
+    {
+      "nombre": "MV33 Grav-inhibitor Drone",
+      "nombre_es": "Dron Inhibidor Gravitatorio MV33",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 32,
+      "palabras_clave": [
+        "PATHFINDER",
+        "T'AU EMPIRE",
+        "DRONE",
+        "MV33 GRAV-INHIBITOR DRONE"
+      ],
+      "opciones_armas": [
+        "ram"
+      ],
+      "armas": [
+        {
+          "nombre": "Ram",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Drone",
+          "nombre_es": "Dron",
+          "pa": null,
+          "resumen": "Solo hace las acciones listadas en su ficha y solo usa sus armas; cuenta 1 APL menos para controlar marcadores; su 'cabeza' para visibilidad es el disco superior."
+        },
+        {
+          "nombre": "Grav-inhibitor",
+          "nombre_es": "Inhibidor gravitatorio",
+          "pa": null,
+          "resumen": "Un enemigo visible a 6\" que se mueva (salvo Dash) cuenta 2\" más de distancia y no aprovecha atajos de terreno; al combatir o responder visible a 6\" empeora en 1 el Impacto de sus armas cuerpo a cuerpo (acumulable con heridas graves)."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Versión usada: PDF oficial publicado el 2 dic 2026 (Errata November '26: 5 marcadores dan Seek solo si el objetivo está a 8\" o menos). Hubo versiones intermedias en ene, ago y oct 2026 (enlazadas en Wahapedia); solo se cotejó la última.",
+    "El texto del PDF sale desordenado por columnas: la lectura asignó la suppressed pulse carbine y el bionic arm al Shas'ui y la pulse carbine 3+ al Comms Specialist. Se siguió a Wahapedia (Shas'ui: pulse carbine 3+ y gun butt 4+; Blooded: suppressed pulse carbine y bionic arm; Comms: pulse carbine 4+ y fists), que cuadra con el patrón de atributos. Revisar con el PDF a ojo.",
+    "Costes en PM de los ardides no legibles en el texto (iconos); se pone 1 PM estándar marcado como inferido.",
+    "Peanas: 25 mm infantería y 32 mm drones según Wahapedia (el PDF no las imprime).",
+    "Palabras clave de cada operativo reconstruidas (PATHFINDER, T'AU EMPIRE + rol); confirmar la línea exacta en el PDF."
+  ],
+  "diferencias_con_app": [
+    "La app solo trae 5 operativos (Shas'ui, Comms Specialist, Drone Controller, Marksman, Weapons Expert); faltan Shas'la (el básico que se repite), Blooded, Transpectral Interference, Assault Grenadier, Medical Technician y los 6 drones (MB3, MV1, MV4, MV7, MV31, MV33).",
+    "Reglas de facción: la app describe los marcadores con efectos genéricos ('repeticiones, ignorar cobertura, letalidad') y trata Art of War como regla de facción; oficialmente Markerlights tiene una tabla exacta de 1 a 5 fichas (Saturate+Balanced, +1 Impacto, no oculto, Seek Light, Seek a 8\") y Art of War es habilidad del Shas'ui.",
+    "Ardides inventados: Fuego coordinado Mont'ka, Emboscada Kauyon, Red de drones y Señal telemétrica digna no existen; los oficiales son Recon Sweep, Suppressing Fire, Bonded, Take Cover (estrategia) y A Worthy Cause, Supporting Fire, Saviour Protocols, Point-Blank Fusillade (tiroteo). Falta el equipo de facción.",
+    "Habilidades de operativo inventadas: el Comms Specialist tiene la acción Signal (+1 APL a un amigo a 6\"), no 'Señal de Mando'; el Drone Controller tiene Remote Pilot y +2\" a drones; el Marksman tiene Inertial Dampener.",
+    "La app usa nombres de reglas de arma en español; conviene la cadena canónica en inglés."
+  ]
+}

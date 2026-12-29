@@ -1,0 +1,1232 @@
+{
+  "slug": "hunter-clade",
+  "nombre_oficial": "Hunter Clade",
+  "nombre_es": "Clado Cazador",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Hunter Clade Team Rules",
+      "version": "PDF 28-01 con Rules Commentary January '26",
+      "url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_hunter_clade-iw4pezoqcm-axjoncdqci.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Hunter Clade",
+      "version": "web",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/hunter-clade",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Sicarian Infiltrator Princeps",
+      "Sicarian Ruststalker Princeps",
+      "Skitarii Ranger Alpha",
+      "Skitarii Vanguard Alpha"
+    ],
+    "reglas": [
+      "1 líder: Infiltrator Princeps (flechette blaster o stubcarbine + power weapon o taser goad), Ruststalker Princeps, Ranger Alpha o Vanguard Alpha (galvanic rifle/radium carbine + gun butt; o master-crafted radium pistol + power weapon; o arc/phosphor pistol + arc maul/taser goad).",
+      "9 operativos: Infiltrator Warrior, Ruststalker Warrior (chordclaw & transonic razor o transonic blades), Ranger/Vanguard Diktat, Gunner, Surveyor y Warrior. Gunner: gun butt + arc rifle, plasma caliver o transuranic arquebus.",
+      "Cada operativo una vez salvo GUNNER y WARRIOR. Máx. 1 DIKTAT, 1 SURVEYOR, 5 SICARIAN; máx. 1 de cada arma especial; no más de 7 de los operativos marcados en la lista (Sicarian Warriors y Gunners).",
+      "Arquetipos: Reconocimiento y Buscar y Destruir (según la app; confirmar)."
+    ],
+    "limites": [
+      {
+        "operativo": "DIKTAT",
+        "max": 1
+      },
+      {
+        "operativo": "SURVEYOR",
+        "max": 1
+      },
+      {
+        "operativo": "SICARIAN",
+        "max": 5
+      },
+      {
+        "operativo": "Arc rifle",
+        "max": 1
+      },
+      {
+        "operativo": "Plasma caliver",
+        "max": 1
+      },
+      {
+        "operativo": "Transuranic arquebus",
+        "max": 1
+      },
+      {
+        "operativo": "Sicarian Warriors + Gunners (combinados)",
+        "max": 7
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Doctrina Imperatives",
+      "nombre_es": "Imperativos doctrinales",
+      "resumen": "Al final de la selección eliges un Modo Primario. Como gambito estratégico aplicas un imperativo a todo el equipo hasta la siguiente fase de Estrategia; cada uno tiene una mejora (Optimisation) y una penalización (Deprecation). Una vez por batalla ignoras la penalización del Modo Primario. Protector: armas a distancia con Ceaseless / -1 a impactar CaC. Conqueror: CaC con Ceaseless / -1 a impactar a distancia. Bulwark: daño normal de 3+ hace 1 menos / -1\" de movimiento. Aggressor: +1\" de movimiento / -1 a la Salvación. Neutral: sin efecto."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Debilitating Irradiation",
+      "nombre_es": "Irradiación debilitante",
+      "pc": 1,
+      "resumen": "Enemigos bajo Rad-Saturation que atacan a VANGUARD tienen -1 al daño normal (mínimo 3).",
+      "inferido": true
+    },
+    {
+      "nombre": "Neurostatic Interference",
+      "nombre_es": "Interferencia neuroestática",
+      "pc": 1,
+      "resumen": "Enemigos a 6\" de un INFILTRATOR no pueden repetir dados de ataque.",
+      "inferido": true
+    },
+    {
+      "nombre": "Scouting Protocol",
+      "nombre_es": "Protocolo de exploración",
+      "pc": 1,
+      "resumen": "RANGERs con Ocultarse a más de 6\" de enemigos hacen Dash gratis; no en el primer punto.",
+      "inferido": true
+    },
+    {
+      "nombre": "Accelerant Agents",
+      "nombre_es": "Agentes acelerantes",
+      "pc": 1,
+      "resumen": "RUSTSTALKERs pueden hacer dos Combates por activación, uno gratis.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Control Edict",
+      "nombre_es": "Edicto de control",
+      "pc": 1,
+      "resumen": "Activa a un LEADER y a otro aliado listo a 3\" seguidos (máx. un SICARIAN).",
+      "inferido": true
+    },
+    {
+      "nombre": "Scrapcode Overload",
+      "nombre_es": "Sobrecarga de chatarrocódigo",
+      "pc": 1,
+      "resumen": "En la activación de un INFILTRATOR reduce el APL enemigo para controlar marcadores cercanos.",
+      "inferido": true
+    },
+    {
+      "nombre": "Command Override",
+      "nombre_es": "Anulación de mando",
+      "pc": 1,
+      "resumen": "Al activar un aliado le asignas otro imperativo hasta la siguiente fase de Estrategia (0 PM con Control Protocol).",
+      "inferido": true
+    },
+    {
+      "nombre": "Omnissiah's Imperative",
+      "nombre_es": "Imperativo del Omnissiah",
+      "pc": 1,
+      "resumen": "Efecto extra según el imperativo del operativo (Protector: Severe a distancia; Conqueror: dado de ataque extra en CaC; etc.).",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Rad Bombardment",
+      "nombre_es": "Bombardeo radiactivo",
+      "resumen": "Gambito una vez por batalla tras el primer punto: enemigos cerca de un objetivo o de su zona tiran D6 para perder APL; con 6 sufren además D3 de daño."
+    },
+    {
+      "nombre": "Extremis Mind-Link",
+      "nombre_es": "Enlace mental extremis",
+      "resumen": "Una vez por batalla Control Edict por 0 PM y activaciones simultáneas."
+    },
+    {
+      "nombre": "Redundancy Systems",
+      "nombre_es": "Sistemas redundantes",
+      "resumen": "Una vez por punto, al activarse fuera de zona de control enemiga recupera D3+2 heridas."
+    },
+    {
+      "nombre": "Refractor Field",
+      "nombre_es": "Campo refractor",
+      "resumen": "Una vez por punto, al ser disparado empeora en 1 la Piercing del arma."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Sicarian Ruststalker Princeps",
+      "nombre_es": "Princeps Ruststalker sicariano",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 11,
+      "base_mm": 40,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "LEADER",
+        "SICARIAN",
+        "RUSTSTALKER",
+        "PRINCEPS"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Chordclaw & transonic blades",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Balanced",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Canticle of Destruction",
+          "nombre_es": "Cántico de destrucción",
+          "pa": null,
+          "resumen": "RUSTSTALKERs a 3\" que combaten hacen +1 de daño con la primera crítica."
+        },
+        {
+          "nombre": "Wasteland Stalker",
+          "nombre_es": "Acechador del páramo",
+          "pa": null,
+          "resumen": "Al ser disparado retiene una salvación por cobertura adicional, o una como crítica."
+        },
+        {
+          "nombre": "Control Protocol",
+          "nombre_es": "Protocolo de control",
+          "pa": null,
+          "resumen": "Puede usar Command Override por 0 PM sobre un aliado visible."
+        }
+      ]
+    },
+    {
+      "nombre": "Sicarian Infiltrator Princeps",
+      "nombre_es": "Princeps Infiltrador sicariano",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 11,
+      "base_mm": 40,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "LEADER",
+        "SICARIAN",
+        "INFILTRATOR",
+        "PRINCEPS"
+      ],
+      "opciones_armas": [
+        "flechette blaster o stubcarbine",
+        "y power weapon o taser goad"
+      ],
+      "armas": [
+        {
+          "nombre": "Flechette blaster",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Stubcarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Taser goad",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Canticle of Shroudpsalm",
+          "nombre_es": "Cántico del salmo velado",
+          "pa": null,
+          "resumen": "INFILTRATORs a 3\" en cobertura con Ocultarse no pueden ser objetivo salvo a 2\"."
+        },
+        {
+          "nombre": "Control Protocol",
+          "nombre_es": "Protocolo de control",
+          "pa": null,
+          "resumen": "Puede usar Command Override por 0 PM sobre un aliado visible."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Ranger Alpha",
+      "nombre_es": "Alfa Ranger skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "LEADER",
+        "SKITARII",
+        "RANGER",
+        "ALPHA"
+      ],
+      "opciones_armas": [
+        "galvanic rifle + gun butt",
+        "o master-crafted radium pistol + power weapon",
+        "o arc/phosphor pistol + arc maul/taser goad"
+      ],
+      "armas": [
+        {
+          "nombre": "Galvanic rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Arc pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Master-crafted radium pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Balanced",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Phosphor blast pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Arc maul",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Taser goad",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Canticle of Elimination",
+          "nombre_es": "Cántico de eliminación",
+          "pa": null,
+          "resumen": "RANGERs a 3\" tienen Punishing en armas a distancia."
+        },
+        {
+          "nombre": "Targeting Protocol",
+          "nombre_es": "Protocolo de puntería",
+          "pa": null,
+          "resumen": "Si no se movió en la activación (o contraataca), sus armas a distancia tienen Lethal 5+; puede moverse después de disparar."
+        },
+        {
+          "nombre": "Control Protocol",
+          "nombre_es": "Protocolo de control",
+          "pa": null,
+          "resumen": "Puede usar Command Override por 0 PM sobre un aliado visible."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Vanguard Alpha",
+      "nombre_es": "Alfa Vanguard skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "LEADER",
+        "SKITARII",
+        "VANGUARD",
+        "ALPHA"
+      ],
+      "opciones_armas": [
+        "radium carbine + gun butt",
+        "o master-crafted radium pistol + power weapon",
+        "o arc/phosphor pistol + arc maul/taser goad"
+      ],
+      "armas": [
+        {
+          "nombre": "Radium carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Arc pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Master-crafted radium pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Balanced",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Phosphor blast pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Blast 1\"",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Arc maul",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Taser goad",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Canticle of the Glow",
+          "nombre_es": "Cántico del resplandor",
+          "pa": null,
+          "resumen": "Enemigos a 3\" bajo Rad-Saturation tienen -1 Atk."
+        },
+        {
+          "nombre": "Rad-Saturation",
+          "nombre_es": "Saturación radiactiva",
+          "pa": null,
+          "resumen": "Enemigos a 2\" de un VANGUARD aliado tienen -1 a impactar (no acumulable con estar herido)."
+        },
+        {
+          "nombre": "Control Protocol",
+          "nombre_es": "Protocolo de control",
+          "pa": null,
+          "resumen": "Puede usar Command Override por 0 PM sobre un aliado visible."
+        }
+      ]
+    },
+    {
+      "nombre": "Sicarian Infiltrator Warrior",
+      "nombre_es": "Guerrero Infiltrador sicariano",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 10,
+      "base_mm": 40,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SICARIAN",
+        "INFILTRATOR",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "flechette blaster o stubcarbine",
+        "y power weapon o taser goad"
+      ],
+      "armas": [
+        {
+          "nombre": "Flechette blaster",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Stubcarbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Taser goad",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Sicarian Ruststalker Warrior",
+      "nombre_es": "Guerrero Ruststalker sicariano",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 10,
+      "base_mm": 40,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SICARIAN",
+        "RUSTSTALKER",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "chordclaw & transonic razor",
+        "o transonic blades"
+      ],
+      "armas": [
+        {
+          "nombre": "Chordclaw & transonic razor",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Balanced"
+          ]
+        },
+        {
+          "nombre": "Transonic blades",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Wasteland Stalker",
+          "nombre_es": "Acechador del páramo",
+          "pa": null,
+          "resumen": "Al ser disparado retiene una salvación por cobertura adicional, o una como crítica."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Ranger Diktat",
+      "nombre_es": "Diktat Ranger skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "RANGER",
+        "DIKTAT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Galvanic rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Targeting Protocol",
+          "nombre_es": "Protocolo de puntería",
+          "pa": null,
+          "resumen": "Si no se movió en la activación (o contraataca), sus armas a distancia tienen Lethal 5+; puede moverse después de disparar."
+        },
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Apoyo: un aliado visible a 6\" gana +1 APL hasta el final de su siguiente activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Ranger Gunner",
+      "nombre_es": "Artillero Ranger skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "RANGER",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "gun butt + arc rifle, plasma caliver o transuranic arquebus"
+      ],
+      "armas": [
+        {
+          "nombre": "Arc rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Plasma caliver (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma caliver (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Transuranic arquebus (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy (Dash only)",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Transuranic arquebus (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Piercing 1",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Targeting Protocol",
+          "nombre_es": "Protocolo de puntería",
+          "pa": null,
+          "resumen": "Si no se movió en la activación (o contraataca), sus armas a distancia tienen Lethal 5+; puede moverse después de disparar."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Ranger Surveyor",
+      "nombre_es": "Topógrafo Ranger skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "RANGER",
+        "SURVEYOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Galvanic rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Targeting Protocol",
+          "nombre_es": "Protocolo de puntería",
+          "pa": null,
+          "resumen": "Si no se movió en la activación (o contraataca), sus armas a distancia tienen Lethal 5+; puede moverse después de disparar."
+        },
+        {
+          "nombre": "Spot",
+          "nombre_es": "Marcar",
+          "pa": 1,
+          "resumen": "Apoyo: un enemigo visible; aliados a 3\" que le disparen tienen Seek Light y no puede estar oscurecido."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Ranger Warrior",
+      "nombre_es": "Guerrero Ranger skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "RANGER",
+        "WARRIOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Galvanic rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Targeting Protocol",
+          "nombre_es": "Protocolo de puntería",
+          "pa": null,
+          "resumen": "Si no se movió en la activación (o contraataca), sus armas a distancia tienen Lethal 5+; puede moverse después de disparar."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Vanguard Diktat",
+      "nombre_es": "Diktat Vanguard skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "VANGUARD",
+        "DIKTAT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Radium carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Rad-Saturation",
+          "nombre_es": "Saturación radiactiva",
+          "pa": null,
+          "resumen": "Enemigos a 2\" de un VANGUARD aliado tienen -1 a impactar (no acumulable con estar herido)."
+        },
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Apoyo: un aliado visible a 6\" gana +1 APL hasta el final de su siguiente activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Vanguard Gunner",
+      "nombre_es": "Artillero Vanguard skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "VANGUARD",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "gun butt + arc rifle, plasma caliver o transuranic arquebus"
+      ],
+      "armas": [
+        {
+          "nombre": "Arc rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Plasma caliver (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma caliver (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Transuranic arquebus (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy (Dash only)",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Transuranic arquebus (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Piercing 1",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Rad-Saturation",
+          "nombre_es": "Saturación radiactiva",
+          "pa": null,
+          "resumen": "Enemigos a 2\" de un VANGUARD aliado tienen -1 a impactar (no acumulable con estar herido)."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Vanguard Surveyor",
+      "nombre_es": "Topógrafo Vanguard skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "VANGUARD",
+        "SURVEYOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Radium carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Rad-Saturation",
+          "nombre_es": "Saturación radiactiva",
+          "pa": null,
+          "resumen": "Enemigos a 2\" de un VANGUARD aliado tienen -1 a impactar (no acumulable con estar herido)."
+        },
+        {
+          "nombre": "Spot",
+          "nombre_es": "Marcar",
+          "pa": 1,
+          "resumen": "Apoyo: un enemigo visible; aliados a 3\" que le disparen tienen Seek Light y no puede estar oscurecido."
+        }
+      ]
+    },
+    {
+      "nombre": "Skitarii Vanguard Warrior",
+      "nombre_es": "Guerrero Vanguard skitarii",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "HUNTER CLADE",
+        "IMPERIUM",
+        "ADEPTUS MECHANICUS",
+        "SKITARII",
+        "VANGUARD",
+        "WARRIOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Radium carbine",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Rad-Saturation",
+          "nombre_es": "Saturación radiactiva",
+          "pa": null,
+          "resumen": "Enemigos a 2\" de un VANGUARD aliado tienen -1 a impactar (no acumulable con estar herido)."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "Texto del PDF desordenado: la lectura daba SIGNAL a los Warriors y SPOT a los Diktat. Se usó Wahapedia: Diktat = SIGNAL, Surveyor = SPOT, Warrior sin acción. Confirmar en la ficha impresa.",
+    "Límite 'no más de 7 combinados': Wahapedia lo aplica a Sicarian Warriors y Gunners; el PDF no deja claro a qué operativos se refiere.",
+    "Omnissiah's Imperative: el registro de erratas añade y quita la frase de daño D3+1; el efecto exacto por imperativo no se transcribió completo.",
+    "Arquetipos no leídos en el PDF; se dejan los que trae la app.",
+    "Peanas: Sicarian 40 mm, Skitarii 25 mm (Wahapedia)."
+  ],
+  "diferencias_con_app": [
+    "Faltan 6 operativos: Skitarii Vanguard Alpha, Ranger Warrior, Ranger Surveyor, Vanguard Warrior, Vanguard Diktat y Vanguard Gunner. La app tiene 8 de 14 fichas.",
+    "Imperativos: nombres bien (Protector, Conquistador, Baluarte, Agresor) pero falta Neutral, el Modo Primario y los efectos exactos; 'Red de datos Skitarii' es inventada.",
+    "Ardides inventados (Sobrecarga doctrinal, Acecho sicario, Protocolo de asalto neurobinario, Calibración de Auspex); faltan los 8 oficiales y el equipo.",
+    "El 'Topógrafo Vanguardia' de la app lleva 'Carabina de radio' (radium carbine) con habilidad inventada; oficial: Rad-Saturation y SPOT.",
+    "Habilidades del resto inventadas (p. ej. Infiltrator Princeps 'Neuroestática' en vez de Canticle of Shroudpsalm; falta Control Protocol en los líderes). Los perfiles de armas sí coinciden."
+  ]
+}

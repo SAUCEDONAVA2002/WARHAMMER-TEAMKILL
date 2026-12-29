@@ -1,0 +1,713 @@
+{
+  "slug": "hernkyn-yaegirs",
+  "nombre_oficial": "Hernkyn Yaegirs",
+  "nombre_es": "Yaegirs Hernkyn",
+  "competitivo": "classified",
+  "temporada": "Bheta-Decima",
+  "fuentes": [
+    {
+      "documento": "Hernkyn Yaegirs Online Rules (eng_17-12)",
+      "version": "Errata October '25 (último registro del update log)",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kt_hernkyn_yaegirs_online_rules-cdk7wwjwo8-1mxatl4eok.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion (lista Classified Rotation)",
+      "version": "PDF 09-12-2026",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "El equipo aparece en la lista Classified Rotation (maqueta desordenada al extraer texto)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (Warhammer Community)",
+      "version": "02 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Hidden Engagement da Ceaseless en vez de Balanced; Bombast y Gunner pueden sumar Ceaseless y Balanced. Aplicado aquí."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. – Hernkyn Yaegir",
+      "version": "copia consultada 2026-12-21 (ya refleja dic. 2026)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/hernkyn-yaegir/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para asignar habilidades por operativo (el PDF desordenado pone Veteran Adventurer en el Gunner) y fichas completas."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Yaegir Theyn"
+    ],
+    "reglas": [
+      "1 Yaegir Theyn más 9 operativos de la lista: Bladekyn, Bombast, Gunner, Ironbraek, Riflekyn, Tracker y Warrior.",
+      "Cada tipo solo una vez salvo Warrior.",
+      "Warrior: bolt revolver + plasma knife, o bolt shotgun + fists. Theyn: bolt revolver o bolt shotgun, con plasma knife.",
+      "Arquetipos: Infiltración y Buscar y Destruir (según la app actual; no confirmado en esta lectura)."
+    ],
+    "limites": [
+      {
+        "operativo": "Cada operativo salvo Yaegir Warrior",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Resourceful",
+      "nombre_es": "Ingeniosos",
+      "resumen": "Desde la segunda fase de Estrategia, en el paso Ready ganas puntos según cuántos Yaegirs no estén en alcance de control enemigo (5 o más = 2 puntos; 1-4 = 1; 0-2 en la tabla de oct. 2025 = 0, ver dudas). Se pierden al final del PI. Gasta 1 por activación en un Yaegir fuera de alcance de control enemigo: +1 APL o recupera D3+1 heridas."
+    },
+    {
+      "nombre": "Dauntless Explorers",
+      "nombre_es": "Exploradores Intrépidos",
+      "resumen": "En el PI1, los Yaegirs totalmente en tu zona de despliegue pueden hacer un Reposicionar gratis terminando a 4\" o menos de ella."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Hidden Engagement",
+      "nombre_es": "Enfrentamiento Oculto",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si dispara estando a cubierto desde la perspectiva del objetivo, sus armas ganan Ceaseless (dic. 2026; antes Balanced). Si el arma ya tenía Ceaseless (Bombast, Gunner) gana además Balanced."
+    },
+    {
+      "nombre": "Masterful Bladework",
+      "nombre_es": "Maestría con la Hoja",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al combatir, o al replicar con orden Ocultarse, las armas cuerpo a cuerpo ganan +1 Atq (máx. 4) y Balanced; si ya tenían Balanced, ganan Ceaseless."
+    },
+    {
+      "nombre": "Tough Survivalists",
+      "nombre_es": "Supervivientes Duros",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "La primera vez por PI que un dado de ataque daña a cada Yaegir, ese daño se reduce a la mitad (redondeando arriba, mínimo 2)."
+    },
+    {
+      "nombre": "In Position",
+      "nombre_es": "En Posición",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Un Yaegir con orden Ocultarse en cobertura no puede ser objetivo válido salvo desde 2\" o menos."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Sturdy",
+      "nombre_es": "Robusto",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando disparan a un Yaegir, los críticos conservados por el atacante pasan a ser éxitos normales (ver dudas sobre el alcance exacto)."
+    },
+    {
+      "nombre": "Bonds That Bind",
+      "nombre_es": "Lazos que Unen",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al activarse un Yaegir, otro Yaegir preparado cercano puede activarse justo después, antes que el rival."
+    },
+    {
+      "nombre": "No Kin Left Behind",
+      "nombre_es": "Ningún Kin Atrás",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al caer un Yaegir, coloca el marcador de Kin Caído en su alcance de control; los Yaegirs a 3\" o menos convierten un fallo en éxito normal o un éxito normal en crítico al disparar, combatir o replicar."
+    },
+    {
+      "nombre": "Stalwart Defence",
+      "nombre_es": "Defensa Firme",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un enemigo termina una Carga en alcance de control de un Yaegir, otro Yaegir a 6\" o menos de este y fuera de alcance de control enemigo hace un Disparar gratis solo contra ese enemigo (sin granadas, Blast ni Devastating con distancia)."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Plasma Knives",
+      "nombre_es": "Cuchillos de Plasma",
+      "resumen": "Los Yaegirs ganan un arma cuerpo a cuerpo Atq 3, Imp 4+, Daño 3/5, Lethal 5+ (si ya tienen una mejor, usan la suya)."
+    },
+    {
+      "nombre": "Stabilised Bolt Shells",
+      "nombre_es": "Proyectiles Bólter Estabilizados",
+      "resumen": "Dos veces por PI, la bolt shotgun (long range) mejora 1 su Imp, +1 a ambos daños y gana Accurate 1."
+    },
+    {
+      "nombre": "Firestorm Bolt Shells",
+      "nombre_es": "Proyectiles de Tormenta de Fuego",
+      "resumen": "Una vez por PI, la bolt shotgun (short range) gana Blast 1\"."
+    },
+    {
+      "nombre": "KV-Ceramide Undersuit",
+      "nombre_es": "Malla de KV-Ceramida",
+      "resumen": "Contra armas Blast o Torrent repite un dado de defensa; Devastating con distancia no les afecta salvo que sean el objetivo."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Yaegir Theyn",
+      "nombre_es": "Theyn Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "LEADER",
+        "THEYN"
+      ],
+      "opciones_armas": [
+        "una de: bolt revolver o bolt shotgun; y plasma knife"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt revolver",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bolt shotgun (short range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Bolt shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Plasma knife",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Veteran Adventurer",
+          "nombre_es": "Aventurero Veterano",
+          "pa": null,
+          "resumen": "Desde la segunda fase de Estrategia ganas 1 punto de Resourceful extra si está en la zona de combate y fuera de alcance de control enemigo."
+        },
+        {
+          "nombre": "Outright Conviction",
+          "nombre_es": "Convicción Absoluta",
+          "pa": null,
+          "resumen": "La primera vez que iba a quedar incapacitado, se queda con 1 herida y no puede caer durante el resto de la acción; se descartan los dados de ataque restantes."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Bladekyn",
+      "nombre_es": "Filokyn Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "BLADEKYN"
+      ],
+      "opciones_armas": [
+        "throwing plasma knife y dual plasma knives (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Throwing plasma knife",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 6\"",
+            "Lethal 5+",
+            "Limited 1",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Dual plasma knives",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Stalker",
+          "nombre_es": "Acechador",
+          "pa": null,
+          "resumen": "Puede Cargar con orden Ocultarse."
+        },
+        {
+          "nombre": "Irrepressible Hardiness",
+          "nombre_es": "Dureza Irreprimible",
+          "pa": null,
+          "resumen": "Si cae durante un Combatir, antes de retirarse golpea una vez con un éxito sin resolver."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Bombast",
+      "nombre_es": "Bombast Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "BOMBAST"
+      ],
+      "opciones_armas": [
+        "wroughtlock revolvers y fists (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Wroughtlock revolvers",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 9\"",
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Wroughtlock Negotiation",
+          "nombre_es": "Negociación a Revólver",
+          "pa": null,
+          "resumen": "Gambito estratégico: hace un Disparar gratis (puede pasar a orden Enfrentarse)."
+        },
+        {
+          "nombre": "Brazen Killer",
+          "nombre_es": "Asesino Descarado",
+          "pa": null,
+          "resumen": "Tras incapacitar a un enemigo con los revólveres, tira 1D6 por cada otro enemigo a 2\" o menos; si supera su APL, ese enemigo tiene -1 APL hasta el final de su próxima activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Gunner",
+      "nombre_es": "Artillero Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "APM launcher (tres perfiles) y fists (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "APM launcher (armour piercing)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing 1",
+            "Bipod"
+          ]
+        },
+        {
+          "nombre": "APM launcher (breaching)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\"",
+            "Heavy (Reposition only)",
+            "Bipod"
+          ]
+        },
+        {
+          "nombre": "APM launcher (high explosive)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 3\"",
+            "Heavy (Reposition only)",
+            "Bipod"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Bipod",
+          "nombre_es": "Bípode",
+          "pa": null,
+          "resumen": "Regla de arma: gana Ceaseless si el operativo no se ha movido en esta activación o si es una contraacción."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Ironbraek",
+      "nombre_es": "Rompehierros Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "IRONBRAEK"
+      ],
+      "opciones_armas": [
+        "bolt revolver y entrencher (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt revolver",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Entrencher",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Minefield",
+          "nombre_es": "Campo de Minas",
+          "pa": null,
+          "resumen": "Tienes 5 marcadores boca abajo (3 minas HY-Pex y 2 señuelos) con límites de colocación. Al prepararse, si no está en alcance de control enemigo, puede volver a poner boca abajo un marcador girado en su alcance de control."
+        },
+        {
+          "nombre": "HY-Pex Mines",
+          "nombre_es": "Minas HY-Pex",
+          "pa": null,
+          "resumen": "Si un enemigo entra en el alcance de control de un marcador (sin Yaegirs en él), se gira. Si es mina: 3 de daño y luego 1D6; si sale por debajo de su Salv, suma ese resultado como daño extra. Si sobrevive, su acción termina."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Riflekyn",
+      "nombre_es": "Riflekyn Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "RIFLEKYN"
+      ],
+      "opciones_armas": [
+        "magna-coil rifle y fists (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Magna-coil rifle (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Piercing 1",
+            "Silent",
+            "Concealed Position"
+          ]
+        },
+        {
+          "nombre": "Magna-coil rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Reposition only)",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Magna-coil rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position",
+          "nombre_es": "Posición Oculta",
+          "pa": null,
+          "resumen": "El perfil 'concealed' solo en su primer Disparar de la batalla."
+        },
+        {
+          "nombre": "Weavewërke Cloak",
+          "nombre_es": "Capa Weavewërke",
+          "pa": null,
+          "resumen": "Ignora Saturate; conserva una salvación por cobertura adicional o una como crítico."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Tracker",
+      "nombre_es": "Rastreador Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "TRACKER"
+      ],
+      "opciones_armas": [
+        "SiNR handbow, throwing hatchet y hatchet (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "SiNR handbow",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Throwing hatchet",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 6\"",
+            "Limited 1",
+            "Rending",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Hatchet",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Pan Spectral Visor",
+          "nombre_es": "Visor Panespectral",
+          "pa": null,
+          "resumen": "Al disparar a un operativo a 6\" o menos, sus armas ganan Seek Light y el objetivo no puede estar oscurecido."
+        },
+        {
+          "nombre": "Tracker",
+          "nombre_es": "Rastreador",
+          "pa": null,
+          "resumen": "Al disparar o combatir contra un enemigo ya activado a 6\" o menos, sus armas ganan Punishing."
+        }
+      ]
+    },
+    {
+      "nombre": "Yaegir Warrior",
+      "nombre_es": "Guerrero Yaegir",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HERNKYN YAEGIR",
+        "LEAGUES OF VOTANN",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "una de: bolt revolver + plasma knife; bolt shotgun + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt revolver",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bolt shotgun (short range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Bolt shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Plasma knife",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Intrepid",
+          "nombre_es": "Intrépido",
+          "pa": null,
+          "resumen": "Si gastas un punto de Resourceful en él, el +1 APL dura hasta el inicio de su siguiente activación y la recuperación pasa a 4 heridas."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "No se encontró un PDF oficial con el cambio de dic. 2026; se aplicó desde el artículo oficial (y coincide con Wahapedia).",
+    "Costes de ardides no visibles en el texto del PDF; se pone 1 PM (estándar).",
+    "Resourceful: la errata de oct. 2025 añadió una fila '0-2 = 0' a la tabla, pero Wahapedia resume '1-4 = 1'. Confirmar los umbrales exactos en la ficha impresa.",
+    "Sturdy: el resumen (críticos del atacante pasan a normales) viene de Wahapedia; verificar si aplica a todos o a uno solo.",
+    "Opciones de armas del Theyn inferidas de los perfiles; arquetipos no confirmados en esta lectura."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas: la app trae 'Vanguardia Ingeniosa' y 'Supervivientes Kin'; las oficiales son Resourceful (puntos para +1 APL o curar) y Dauntless Explorers (Reposicionar gratis en PI1).",
+    "Ardides inventados (Terreno minado, Tiro a bocajarro, Emboscada de pioneros, Resiliencia Kin); faltan los 8 oficiales, incluido Hidden Engagement con el cambio de dic. 2026 (Ceaseless).",
+    "Habilidades de datacard inventadas: faltan Minefield/HY-Pex Mines del Ironbraek, Bipod del Gunner (la app lo pone como texto 'Bípode*' sin efecto), Outright Conviction y Veteran Adventurer del Theyn, Weavewërke Cloak, Pan Spectral Visor y Tracker, Stalker, Brazen Killer, Intrepid.",
+    "La app da al Warrior y al Theyn todas sus armas a la vez; oficialmente se elige combinación.",
+    "No hay equipo de facción en la app. Atributos y perfiles numéricos de armas coinciden."
+  ]
+}

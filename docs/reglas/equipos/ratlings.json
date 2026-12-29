@@ -1,0 +1,979 @@
+{
+  "slug": "ratlings",
+  "nombre_oficial": "Ratlings",
+  "nombre_es": "Ratlings",
+  "competitivo": "classified",
+  "temporada": "Volkus",
+  "fuentes": [
+    {
+      "documento": "Ratlings Team Rules",
+      "version": "Errata April '26",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kt_teamrules_ratlings-ulbqsnxhjb-jmv6tjlrsi.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "PDF oficial más reciente localizado"
+    },
+    {
+      "documento": "Ratlings Team Rules",
+      "version": "Errata November '25",
+      "url": "https://assets.warhammer-community.com/eng_19-11_kill_team_team_rules_ratlings-gv1dylsqto-wowrq2b012.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "versión anterior; usada para fichas completas"
+    },
+    {
+      "documento": "Kill Team: October Update",
+      "version": "28-10-2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/k04goqrk/kill-team-october-update/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Ratlings pueden hacer Breach en Tomb World"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026",
+      "version": "02-12-2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Shoot and Hide gana uso alternativo desde Vantage"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion",
+      "version": "09-12 (2026)",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "lista Classified"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3 — Ratlings",
+      "version": "versión November '26 (actualizada December 2026)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/ratlings",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "texto de Shoot and Hide de dic-26, peanas y atributos de Bomber/Hardbit/Big Shot"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Fixer"
+    ],
+    "reglas": [
+      "1 Fixer (líder) con battle rifle + fists o sniper rifle + fists, más 10 operativos RATLING.",
+      "Lista: Battlemutt, Bullgryn, Ogryn, Big Shot, Bomber, Hardbit, Raider, Sneak, Sniper, Spotter, Stashmaster, Vox-thief.",
+      "Bullgryn: grenadier gauntlet o power maul, y brute shield o slabshield.",
+      "Todos únicos salvo Bullgryn, Ogryn y Sniper.",
+      "Hasta 3 de los 10 pueden ser Bullgryn u Ogryn; por cada uno de esos 3 huecos que no uses, tomas otro Ratling distinto y un ardid Ratling que cuesta 0 PC toda la batalla."
+    ],
+    "limites": [
+      {
+        "operativo": "Bullgryn + Ogryn (combinados)",
+        "max": 3
+      },
+      {
+        "operativo": "resto salvo Sniper",
+        "max": 1,
+        "nota": "cada uno"
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Scarper",
+      "nombre_es": "Escabullirse",
+      "resumen": "Tras cada activación enemiga, un Ratling propio (no Bullgryn, Ogryn ni Sneak) puede hacer un Dash gratis; no puede acabar a 3\" de un enemigo salvo que no sea visible para ninguno. Una vez por operativo y punto de inflexión, y no tras la última activación."
+    },
+    {
+      "nombre": "Breach (Tomb World)",
+      "nombre_es": "Brecha (Tomb World)",
+      "resumen": "Desde la actualización de octubre 2026, sus reglas que restringen acciones permiten Breach además de Operate Hatch en Killzone: Tomb World.",
+      "inferido": true
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Shifty",
+      "nombre_es": "Escurridizo",
+      "pc": 1,
+      "resumen": "Un Ratling (no Ogryn/Bullgryn) en Ocultación y en cobertura no puede ser elegido como objetivo salvo por enemigos a 2\"."
+    },
+    {
+      "nombre": "Frontline Assault",
+      "nombre_es": "Asalto de Primera Línea",
+      "pc": 1,
+      "resumen": "Bullgryn y Ogryn ganan Balanced al disparar, combatir o responder si están en territorio rival o a 3\" de un objetivo."
+    },
+    {
+      "nombre": "Sniper Positions",
+      "nombre_es": "Posiciones de Tirador",
+      "pc": 1,
+      "resumen": "Un Ratling a más de 6\" de enemigos y a 1\" de terreno Pesado gana Silent en el perfil estático de su rifle."
+    },
+    {
+      "nombre": "Crack Shots",
+      "nombre_es": "Tiradores de Élite",
+      "pc": 1,
+      "resumen": "Los rifles ganan Balanced contra objetivos a más de 6\" si el operativo no ha cargado, retrocedido ni se ha recolocado en la activación."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Larcenous",
+      "nombre_es": "Ladronzuelo",
+      "pc": 1,
+      "resumen": "En la activación de un Ratling (no Ogryn/Bullgryn), le basta disputar un marcador para recogerlo o hacer acciones de misión, aunque haya enemigos en su alcance de control."
+    },
+    {
+      "nombre": "Shoot and Hide",
+      "nombre_es": "Disparar y Esconderse",
+      "pc": 1,
+      "resumen": "Tras disparar con un rifle con orden de Enfrentamiento, si está a más de 3\" de enemigos o no es visible para todos, pasa a Ocultación. Uso alternativo (dic-26): al disparar desde terreno Vantage, ignora para la visibilidad los parapetos de menos de 2\" dentro de su alcance de control.",
+      "inferido": true
+    },
+    {
+      "nombre": "Survival Instincts",
+      "nombre_es": "Instinto de Supervivencia",
+      "pc": 1,
+      "resumen": "Al defenderse un Ratling (no Ogryn/Bullgryn), un éxito normal puede bloquear un crítico y un crítico puede bloquear cualquier éxito."
+    },
+    {
+      "nombre": "Sharpshot",
+      "nombre_es": "Tiro Preciso",
+      "pc": 1,
+      "resumen": "Al disparar con rifle, los Ratlings propios en alcance de control del objetivo no impiden elegirlo."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Stolen Goods",
+      "nombre_es": "Bienes Robados",
+      "resumen": "Al final de selección de operativos tira 1D3: 1 pierdes 1 PC, 2 ganas 1 PC, 3 el rival pierde 1 PC."
+    },
+    {
+      "nombre": "Improvised Armour",
+      "nombre_es": "Armadura Improvisada",
+      "resumen": "Al disparar a Bullgryn u Ogryn, los dados de defensa de 5+ son críticos."
+    },
+    {
+      "nombre": "Purloined Rations",
+      "nombre_es": "Raciones Sustraídas",
+      "resumen": "Una vez por punto de inflexión, tras tirar ataque con un rifle, mejora su HIT en 1 (si no se usó Lucky Round en esa activación)."
+    },
+    {
+      "nombre": "Lucky Round",
+      "nombre_es": "Bala de la Suerte",
+      "resumen": "Una vez por punto de inflexión, tras tirar ataque con un rifle, el arma gana Severe en esa secuencia."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Fixer",
+      "nombre_es": "Apañador",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "LEADER",
+        "FIXER"
+      ],
+      "opciones_armas": [
+        "battle rifle + fists, o sniper rifle + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Battle rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Munitorum Contacts",
+          "nombre_es": "Contactos del Munitorum",
+          "pa": null,
+          "resumen": "Puedes elegir una opción de equipo adicional."
+        },
+        {
+          "nombre": "Target Designation",
+          "nombre_es": "Designar Objetivo",
+          "pa": null,
+          "resumen": "Gambito estratégico: elige un enemigo visible; hasta fin del punto de inflexión, los rifles Ratling que le disparen ganan Lethal 5+."
+        }
+      ]
+    },
+    {
+      "nombre": "Battlemutt",
+      "nombre_es": "Chucho de Combate",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 4,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "BATTLEMUTT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bite",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Early Warning",
+          "nombre_es": "Alerta Temprana",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando un enemigo se mueve o se despliega, interrumpe: Ratlings propios (no Ogryn/Bullgryn) cerca de ambos pueden hacer Dash o Fall Back gratis de hasta 3\", sin acabar a 2\" de enemigos salvo ocultos a todos."
+        },
+        {
+          "nombre": "Beast",
+          "nombre_es": "Bestia",
+          "pa": null,
+          "resumen": "Solo puede Cargar, Dash, Fall Back, Combatir y Reposicionarse, y solo con armas de su ficha."
+        }
+      ]
+    },
+    {
+      "nombre": "Bullgryn",
+      "nombre_es": "Bullgryn",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 16,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "BULLGRYN"
+      ],
+      "opciones_armas": [
+        "grenadier gauntlet o power maul; y brute shield o slabshield"
+      ],
+      "armas": [
+        {
+          "nombre": "Grenadier gauntlet",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Power maul",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Brute shield",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Slabshield",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Shield",
+          "nombre_es": "Escudo",
+          "pa": null,
+          "resumen": "Con slabshield su Salv es 3+; con brute shield cada bloqueo en combate puede anular dos éxitos."
+        },
+        {
+          "nombre": "Brute",
+          "nombre_es": "Bruto",
+          "pa": null,
+          "resumen": "Con orden de Ocultación no puede usar terreno Ligero como cobertura (sí conserva salvaciones por cobertura)."
+        },
+        {
+          "nombre": "Slow-witted",
+          "nombre_es": "Lento de Entendederas",
+          "pa": null,
+          "resumen": "Pick Up Marker y acciones de misión le cuestan 1 PA más (salvo Operate Hatch)."
+        }
+      ]
+    },
+    {
+      "nombre": "Ogryn",
+      "nombre_es": "Ogryn",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 16,
+      "base_mm": 40,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "OGRYN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Ripper gun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Punishing"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Bayonet Charge",
+          "nombre_es": "Carga a la Bayoneta",
+          "pa": null,
+          "resumen": "Tras mover en una Carga, inflige 1D3+1 a un enemigo en su alcance de control."
+        },
+        {
+          "nombre": "Brute",
+          "nombre_es": "Bruto",
+          "pa": null,
+          "resumen": "Con orden de Ocultación no puede usar terreno Ligero como cobertura (sí conserva salvaciones por cobertura)."
+        },
+        {
+          "nombre": "Slow-witted",
+          "nombre_es": "Lento de Entendederas",
+          "pa": null,
+          "resumen": "Pick Up Marker y acciones de misión le cuestan 1 PA más (salvo Operate Hatch)."
+        }
+      ]
+    },
+    {
+      "nombre": "Big Shot",
+      "nombre_es": "Pez Gordo",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 28,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "BIG SHOT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Tankstopper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Devastating 1",
+            "Heavy (Dash only)",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Tankstopper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 4,
+          "dmg_crit": 2,
+          "rules": [
+            "Devastating 4",
+            "Heavy",
+            "Piercing 1",
+            "Severe"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Mine",
+          "nombre_es": "Mina",
+          "pa": null,
+          "resumen": "Las minas del equipo universal hacen 2D3+3 y los Ratlings propios (no Ogryn/Bullgryn) las ignoran."
+        }
+      ]
+    },
+    {
+      "nombre": "Bomber",
+      "nombre_es": "Bombardero",
+      "apl": 2,
+      "mov": 5,
+      "save": 4,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "BOMBER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Explosive arsenal",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 3\"",
+            "Blast 1\"",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Piercing 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Bionic arm",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tripwire",
+          "nombre_es": "Cable Trampa",
+          "pa": null,
+          "resumen": "Antes de la batalla coloca hasta 2 marcadores en tu territorio (a más de 2\" de marcadores, accesos y terreno accesible). Cuando un enemigo entra en su alcance de control, se retira, el enemigo pierde 1 APL hasta el final de su próxima activación y su acción termina."
+        }
+      ]
+    },
+    {
+      "nombre": "Hardbit",
+      "nombre_es": "Duro de Roer",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "HARDBIT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Battle rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Combat knife",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Balanced"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Hunter",
+          "nombre_es": "Cazador",
+          "pa": null,
+          "resumen": "Puede Cargar con orden de Ocultación; si lo hace, su cuchillo gana +1 Atk y Brutal esa activación."
+        },
+        {
+          "nombre": "Lie in Wait",
+          "nombre_es": "Al Acecho",
+          "pa": null,
+          "resumen": "Al responder con terreno Ligero o Pesado en su alcance de control, resuelve primero su primer dado."
+        }
+      ]
+    },
+    {
+      "nombre": "Raider",
+      "nombre_es": "Asaltante",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "RAIDER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Suppressed sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Suppressed sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Dagger",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Slingshot",
+          "nombre_es": "Tirachinas",
+          "pa": 1,
+          "resumen": "Elige un punto de terreno visible a 6\"; se coloca a 6\" en horizontal de ese punto (altura máx. 5\"), fuera de alcance de control enemigo. Cuenta como Reposición; no si cargó, retrocedió o disparó."
+        },
+        {
+          "nombre": "Grappling Hook",
+          "nombre_es": "Garfio",
+          "pa": null,
+          "resumen": "Al trepar, la distancia vertical cuenta como 2\"."
+        }
+      ]
+    },
+    {
+      "nombre": "Sneak",
+      "nombre_es": "Sigiloso",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SNEAK"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Suppressed sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Suppressed sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Optics",
+          "nombre_es": "Óptica",
+          "pa": 1,
+          "resumen": "Hasta su próxima activación, los enemigos no pueden estar oscurecidos ante él y su perfil estático gana Lethal 5+. No en alcance de control enemigo."
+        },
+        {
+          "nombre": "Evade",
+          "nombre_es": "Evadir",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, tras una acción enemiga, interrumpe para hacer un Dash gratis (sustituye a Scarper)."
+        }
+      ]
+    },
+    {
+      "nombre": "Sniper",
+      "nombre_es": "Francotirador",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SNIPER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Spotter",
+      "nombre_es": "Observador",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "SPOTTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Spot",
+          "nombre_es": "Avistar",
+          "pa": 1,
+          "resumen": "APOYO: elige un enemigo visible; una vez por punto de inflexión, cuando un Ratling a 3\" del Spotter le dispare, gana Seek Light y el enemigo no puede estar oscurecido."
+        }
+      ]
+    },
+    {
+      "nombre": "Stashmaster",
+      "nombre_es": "Alijero",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "STASHMASTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Light-fingered",
+          "nombre_es": "Ligero de Manos",
+          "pa": null,
+          "resumen": "Una vez por activación, un Pick Up Marker, Place Marker o acción de misión cuesta 1 PA menos."
+        },
+        {
+          "nombre": "Well Stocked",
+          "nombre_es": "Bien Surtido",
+          "pa": null,
+          "resumen": "Si eliges Ammo Cache, colocas uno adicional."
+        }
+      ]
+    },
+    {
+      "nombre": "Vox-thief",
+      "nombre_es": "Ladrón de Vox",
+      "apl": 2,
+      "mov": 5,
+      "save": 5,
+      "wounds": 6,
+      "base_mm": 25,
+      "palabras_clave": [
+        "RATLING",
+        "IMPERIUM",
+        "ASTRA MILITARUM",
+        "VOX-THIEF"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Intercept Communications",
+          "nombre_es": "Interceptar Comunicaciones",
+          "pa": 1,
+          "resumen": "APOYO: otro Ratling visible a 6\" gana +1 APL hasta el final de su próxima activación. No en alcance de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides no visible en el texto extraído; se asume 1 PC.",
+    "No se encontró el PDF oficial de las versiones October '26 / November '26 (Wahapedia las lista). Los cambios de Breach (oct-26) y Shoot and Hide (dic-26) vienen de los artículos oficiales; la redacción del uso alternativo de Shoot and Hide se tomó de Wahapedia (apoyo).",
+    "El PDF no indica arquetipos de forma legible; no se rellenan.",
+    "Peanas y atributos de Bomber, Hardbit y Big Shot: el texto del PDF salió desordenado; se confirmaron con Wahapedia (apoyo). Big Shot 28 mm.",
+    "Los rifles de francotirador no tienen Range (alcance ilimitado)."
+  ],
+  "diferencias_con_app": [
+    "La app solo trae 5 tipos (Reparador, Perro de Combate, Bombardero, Bullgryn, Ogryn); faltan Big Shot, Hardbit, Raider, Sneak, Sniper, Spotter, Stashmaster y Vox-thief, así que no se puede formar un equipo legal de 11.",
+    "Regla de facción inventada: 'Francotiradores Abhumanos' y 'Escolta Ogryn/Bullgryn'; falta Scarper (Dash gratis tras cada activación enemiga).",
+    "Ardides inventados (Tiro certero y retirada, Suministros ocultos, ¡Cuidado pequeñín!, Ojo de águila); faltan los 8 oficiales, incluido Shoot and Hide con su cambio de dic-26.",
+    "Habilidades con nombres inventados (Suministros de contrabando, Olfato de caza, Avalancha abhumana...) en vez de Munitorum Contacts/Target Designation, Early Warning/Beast, Bayonet Charge, Brute y Slow-witted.",
+    "Faltan el límite de 3 Bullgryn/Ogryn y la regla de huecos con ardid a 0 PC. Arquetipos de la app ('Seguridad, Infiltración') sin confirmar.",
+    "Perfiles de Fixer, Bomber, Bullgryn y Ogryn coinciden con la errata de abril-26."
+  ]
+}

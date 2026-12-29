@@ -1,0 +1,1151 @@
+{
+  "slug": "brood-brothers",
+  "nombre_oficial": "Brood Brothers",
+  "nombre_es": "Hermanos de Progenie",
+  "competitivo": "classified",
+  "temporada": "Bheta-Decima",
+  "fuentes": [
+    {
+      "documento": "Brood Brothers Team Rules (eng_29-10)",
+      "version": "Errata October '25 (último registro del update log)",
+      "url": "https://assets.warhammer-community.com/eng_29-10_kill_team_team_rules_brood_brothers-yvgipmpwxt-i6a8apbmju.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion (lista Classified Rotation)",
+      "version": "PDF 09-12-2026",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "El equipo aparece en la lista Classified Rotation (maqueta desordenada al extraer texto)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (Warhammer Community)",
+      "version": "02 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "Spiritual Leader del Magus ya no permite ignorar Piercing. Aplicado en esta ficha."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. – Brood Brother",
+      "version": "copia consultada 2026-12-22 (ya refleja el cambio de dic. 2026)",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/brood-brother/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para asignar armas y habilidades a cada operativo: el texto del PDF oficial sale muy desordenado (atribuye armas a operativos equivocados). Los números se cotejaron con el PDF."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 13,
+    "lider": [
+      "Commander",
+      "Magus",
+      "Primus",
+      "Patriarch"
+    ],
+    "reglas": [
+      "1 COMMANDER (LEADER) con una de: bolt pistol + chainsword & claw; drum-fed autogun + bayonet; laspistol + power weapon & claw.",
+      "3 selecciones del grupo A: TROOPER (1 selección), 2 PSYCHIC FAMILIAR (1 selección), MAGUS (cuenta como 2), PRIMUS (cuenta como 2), PATRIARCH (cuenta como 3).",
+      "Hasta tres veces puedes cambiar una selección del grupo A por un ardid BROOD BROTHER a 0 PM para toda la batalla (no sustituye al Patriarch).",
+      "9 selecciones del grupo B: AGITATOR, GUNNER (flamer, grenade launcher, meltagun o plasma gun, cada uno con bayonet), ICONWARD, KNIFE FIGHTER, MEDIC, SAPPER, SNIPER, TROOPER, VETERAN, VOX-OPERATOR.",
+      "Salvo TROOPER, cada opción solo una vez. Como máximo un operativo BROODCOVEN (Magus, Primus o Patriarch); si lo incluyes, el Commander pierde LEADER.",
+      "El número real de miniaturas varía (13 selecciones; el Patriarch ocupa 3 y los familiares van de dos en dos).",
+      "Arquetipos: Infiltración y Seguridad."
+    ],
+    "limites": [
+      {
+        "operativo": "GUNNER + SNIPER (combinados)",
+        "max": 3
+      },
+      {
+        "operativo": "BROODCOVEN (Magus, Primus o Patriarch)",
+        "max": 1
+      },
+      {
+        "operativo": "Cada operativo salvo Trooper",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Crossfire",
+      "nombre_es": "Fuego Cruzado",
+      "resumen": "Cuando un amigo dispara o combate (no al replicar) contra un enemigo que sobrevive, ese enemigo recibe una de tus fichas de Fuego Cruzado. Al disparar, combatir o replicar contra un enemigo con fichas, puedes retirar fichas: cada una permite repetir un dado de ataque."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Pervasive",
+      "nombre_es": "Omnipresentes",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "En cada activación amiga, ignora las primeras 2\" de distancia vertical en una escalada."
+    },
+    {
+      "nombre": "Uprising",
+      "nombre_es": "Alzamiento",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "La primera vez que un amigo dispara o combate en una activación tras pasar de Ocultarse a Enfrentarse, su objetivo recibe una ficha de Fuego Cruzado al ser elegido (no si se activó en alcance de control enemigo)."
+    },
+    {
+      "nombre": "Embedded",
+      "nombre_es": "Atrincherados",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando disparan a un amigo que tiene salvación por cobertura de terreno Pesado, conserva una salvación por cobertura adicional."
+    },
+    {
+      "nombre": "Cult Devotion",
+      "nombre_es": "Devoción al Culto",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Si un amigo (no Patriarch) queda incapacitado combatiendo o replicando, tira 1D6 para golpear al enemigo con un éxito sin resolver antes de retirarlo."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Ruthless Coordination",
+      "nombre_es": "Coordinación Despiadada",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al disparar, determina terreno interpuesto y cobertura desde otro amigo visible para tirador y objetivo que no esté en alcance de control enemigo."
+    },
+    {
+      "nombre": "Unquestioning Loyalty",
+      "nombre_es": "Lealtad Incondicional",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando un LEADER amigo es elegido como objetivo, un BROODGUARD cercano (no LEADER) pasa a ser el objetivo; sin efecto contra Blast o Torrent. El Veteran puede usarlo a 0 PM si es él quien recibe el ataque."
+    },
+    {
+      "nombre": "Idolisation",
+      "nombre_es": "Idolatría",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Un amigo a 6\" o menos de un LEADER o ICONWARD que dispara o combate convierte un fallo en éxito normal, o un éxito normal en crítico."
+    },
+    {
+      "nombre": "Insidious",
+      "nombre_es": "Insidiosos",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Tras una activación, un amigo que no sea objetivo válido ni al inicio ni al final puede hacer un Dash gratis. No en el primer punto de inflexión."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Cult Talisman",
+      "nombre_es": "Talismán del Culto",
+      "resumen": "Una vez por punto de inflexión, cuando disparan a un amigo (no Patriarch), convierte un éxito normal de defensa en crítico."
+    },
+    {
+      "nombre": "Covert Guises",
+      "nombre_es": "Disfraces Encubiertos",
+      "resumen": "Gambito estratégico en el primer punto de inflexión: hasta D3 BROODGUARD en tu zona de despliegue hacen un Reposicionar gratis terminando a 3\" o menos de ella."
+    },
+    {
+      "nombre": "Cult Knives",
+      "nombre_es": "Cuchillos del Culto",
+      "resumen": "Los BROODGUARD amigos ganan un arma cuerpo a cuerpo: Cult knife Atq 3, Imp 4+, Daño 3/4."
+    },
+    {
+      "nombre": "Lookout",
+      "nombre_es": "Vigía",
+      "resumen": "Gambito estratégico: un enemigo visible para un amigo recibe una ficha de Fuego Cruzado."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Commander",
+      "nombre_es": "Comandante",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "LEADER",
+        "COMMANDER"
+      ],
+      "opciones_armas": [
+        "una de: bolt pistol + chainsword & claw; drum-fed autogun + bayonet; laspistol + power weapon & claw"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Drum-fed autogun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Ceaseless"
+          ]
+        },
+        {
+          "nombre": "Laspistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword & claw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Balanced",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power weapon & claw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Balanced",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Coordinate",
+          "nombre_es": "Coordinar",
+          "pa": null,
+          "resumen": "Gambito estratégico (si está en la zona de combate): un enemigo recibe una ficha de Fuego Cruzado."
+        }
+      ]
+    },
+    {
+      "nombre": "Agitator",
+      "nombre_es": "Agitador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "AGITATOR"
+      ],
+      "opciones_armas": [
+        "shock maul (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Shock maul",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Devoted",
+          "nombre_es": "Devoto",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, al combatir o replicar, ignora el daño de un éxito normal enemigo."
+        },
+        {
+          "nombre": "Psiren Caster",
+          "nombre_es": "Emisor Psiren",
+          "pa": null,
+          "resumen": "Cuando un amigo dispara, combate o replica contra un enemigo a 6\" o menos de este operativo, repite un dado de ataque."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunner",
+      "nombre_es": "Artillero",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "una de: flamer, grenade launcher, meltagun o plasma gun; siempre con bayonet"
+      ],
+      "armas": [
+        {
+          "nombre": "Flamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (frag)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "Grenade launcher (krak)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Iconward",
+      "nombre_es": "Portaicono",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "ICONWARD"
+      ],
+      "opciones_armas": [
+        "large knife (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Large knife",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Cult Icon",
+          "nombre_es": "Icono del Culto",
+          "pa": null,
+          "resumen": "Al determinar el control de un marcador a 4\" o menos de él (errata oct. 2025), el total de APL amigo cuenta 1 más si al menos un amigo lo disputa."
+        },
+        {
+          "nombre": "Broodmind Devotion",
+          "nombre_es": "Devoción a la Mente de Progenie",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, si un BROODGUARD preparado visible y a 6\" o menos queda incapacitado, puede hacer una acción gratuita de 1 PA (no Combatir ni Explosives) y cambiar su orden antes de retirarse. No combinable con Medic! sobre el mismo operativo."
+        }
+      ]
+    },
+    {
+      "nombre": "Knife Fighter",
+      "nombre_es": "Luchador con Cuchillos",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "KNIFE FIGHTER"
+      ],
+      "opciones_armas": [
+        "poisoned fighting knives (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Poisoned fighting knives",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Assassin",
+          "nombre_es": "Asesino",
+          "pa": null,
+          "resumen": "Puede Cargar con orden Ocultarse."
+        },
+        {
+          "nombre": "Counterattack",
+          "nombre_es": "Contraataque",
+          "pa": null,
+          "resumen": "Al combatir o replicar, cada vez que el rival resuelve un éxito normal, inflige 1 de daño al enemigo de esa secuencia."
+        }
+      ]
+    },
+    {
+      "nombre": "Medic",
+      "nombre_es": "Médico",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "MEDIC"
+      ],
+      "opciones_armas": [
+        "lasgun, bayonet y gene-needler (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Gene-needler",
+          "kind": "melee",
+          "atk": 1,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Lethal 5+",
+            "Limited 1"
+          ],
+          "inferido": true
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión: si otro amigo (no Patriarch) visible y a 3\" o menos iba a quedar incapacitado (ninguno en alcance de control enemigo), se queda con 1 herida, hace un Dash gratis hasta el alcance de control del médico y tiene -1 APL hasta el final de su próxima activación. No si el médico está incapacitado o es objetivo de un Disparar."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 1,
+          "resumen": "Un amigo (no Patriarch) en su alcance de control que no fue objetivo de Medic! este punto de inflexión recupera hasta 2D3 heridas. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Sapper",
+      "nombre_es": "Zapador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "SAPPER"
+      ],
+      "opciones_armas": [
+        "demolition charge y bayonet (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Demolition charge",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Range 3\"",
+            "Blast 2\"",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Piercing 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Final Defiance",
+          "nombre_es": "Desafío Final",
+          "pa": null,
+          "resumen": "Si queda incapacitado, puede hacer una acción Explosives gratis antes de retirarse."
+        },
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Usa granadas frag y krak sin gastar su Limited y con +1 al Imp."
+        },
+        {
+          "nombre": "Explosives",
+          "nombre_es": "Explosivos",
+          "pa": 1,
+          "resumen": "Primera vez: coloca el marcador de explosivos en su alcance de control. Segunda vez: 2D6 de daño (tirados por separado) a cada operativo a 2\" o menos del marcador salvo que haya terreno Pesado totalmente interpuesto. Máx. dos veces por batalla; no en alcance de control enemigo ni en una activación con Carga, Dash o Fall Back."
+        }
+      ]
+    },
+    {
+      "nombre": "Sniper",
+      "nombre_es": "Francotirador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "SNIPER"
+      ],
+      "opciones_armas": [
+        "sniper rifle y fists (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Sniper rifle (concealed)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy",
+            "Silent",
+            "Concealed Position"
+          ]
+        },
+        {
+          "nombre": "Sniper rifle (mobile)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Sniper rifle (stationary)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 3",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position",
+          "nombre_es": "Posición Oculta",
+          "pa": null,
+          "resumen": "El perfil 'concealed' solo puede usarse la primera vez que dispara en la batalla."
+        }
+      ]
+    },
+    {
+      "nombre": "Trooper",
+      "nombre_es": "Soldado",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "TROOPER"
+      ],
+      "opciones_armas": [
+        "lasgun y bayonet (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en Grupo",
+          "pa": null,
+          "resumen": "Al quedar activado, debes activar otro TROOPER preparado (si puedes) antes que el rival; nunca más de dos seguidos."
+        }
+      ]
+    },
+    {
+      "nombre": "Veteran",
+      "nombre_es": "Veterano",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "VETERAN"
+      ],
+      "opciones_armas": [
+        "combat shotgun y bayonet & claw (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Combat shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Combat shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 2,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet & claw",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Balanced"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Resilient",
+          "nombre_es": "Resistente",
+          "pa": null,
+          "resumen": "El daño normal de 3 o más le hace 1 menos."
+        },
+        {
+          "nombre": "Bodyguard",
+          "nombre_es": "Guardaespaldas",
+          "pa": null,
+          "resumen": "Puede usar Unquestioning Loyalty a 0 PM si es él el BROODGUARD que recibe el ataque."
+        }
+      ]
+    },
+    {
+      "nombre": "Vox-Operator",
+      "nombre_es": "Operador de Comunicaciones",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 7,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODGUARD",
+        "VOX-OPERATOR"
+      ],
+      "opciones_armas": [
+        "lasgun y bayonet (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Lasgun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Bayonet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Acción de apoyo: un BROODGUARD amigo visible a 6\" o menos gana +1 APL hasta el final de su próxima activación. No en alcance de control enemigo."
+        },
+        {
+          "nombre": "Jam",
+          "nombre_es": "Interferir",
+          "pa": 1,
+          "resumen": "Tira 1D6: un enemigo objetivo válido (o uno visible pagando 2 PA) no puede activarse hasta ser el último enemigo o hasta que el rival complete tantas activaciones como el resultado. Una vez por punto de inflexión; no en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Psychic Familiar",
+      "nombre_es": "Familiar Psíquico",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 3,
+      "base_mm": 25,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "PSYCHIC FAMILIAR"
+      ],
+      "opciones_armas": [
+        "claws (fijo); se seleccionan dos por una selección"
+      ],
+      "armas": [
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Small",
+          "nombre_es": "Pequeño",
+          "pa": null,
+          "resumen": "No usa armas ni acciones únicas ajenas a su ficha; con orden Ocultarse y en cobertura no es objetivo válido salvo desde 2\" o menos; Fall Back cuesta 1 PA menos."
+        },
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en Grupo",
+          "pa": null,
+          "resumen": "Al quedar activado, debes activar el otro PSYCHIC FAMILIAR preparado (si puedes) antes que el rival."
+        },
+        {
+          "nombre": "Elusive",
+          "nombre_es": "Escurridizo",
+          "pa": null,
+          "resumen": "Puede hacer acciones de misión en alcance de control enemigo, moverse a través y dentro de él, y salir de él al Cargar."
+        }
+      ]
+    },
+    {
+      "nombre": "Magus",
+      "nombre_es": "Magus",
+      "apl": 3,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODCOVEN",
+        "PSYKER",
+        "LEADER",
+        "MAGUS"
+      ],
+      "opciones_armas": [
+        "autopistol, bio dagger y force stave (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Bio dagger",
+          "kind": "melee",
+          "atk": 2,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 4+"
+          ]
+        },
+        {
+          "nombre": "Force stave",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "PSYCHIC",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Spiritual Leader",
+          "nombre_es": "Líder Espiritual",
+          "pa": null,
+          "resumen": "Gambito estratégico (si está en la zona de combate): hasta el final del punto de inflexión o hasta que caiga, los amigos ignoran los cambios de atributos por estar heridos (incluidas armas) o ignoran los cambios de APL. Desde dic. 2026 ya NO incluye ignorar Piercing."
+        },
+        {
+          "nombre": "Telepathic Overload",
+          "nombre_es": "Sobrecarga Telepática",
+          "pa": 1,
+          "resumen": "Psíquica: un enemigo objetivo válido tiene -1 APL hasta el final de su activación. No en alcance de control enemigo."
+        },
+        {
+          "nombre": "Mental Onslaught",
+          "nombre_es": "Asalto Mental",
+          "pa": 1,
+          "resumen": "Psíquica: inflige 2 de daño (4 si está a 6\" o menos) y sigue tirando 1D6; cada resultado mayor que el APL del objetivo repite ese daño, hasta 8 en total. No en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Primus",
+      "nombre_es": "Primus",
+      "apl": 3,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 32,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODCOVEN",
+        "LEADER",
+        "PRIMUS"
+      ],
+      "opciones_armas": [
+        "scoped needle pistol y bonesword & toxin injector claw (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Scoped needle pistol (short range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Scoped needle pistol (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Bonesword & toxin injector claw",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Fist of the Patriarch",
+          "nombre_es": "Puño del Patriarca",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación."
+        },
+        {
+          "nombre": "Mastermind",
+          "nombre_es": "Cerebro",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, tras la tirada de iniciativa (si está en la zona de combate): suma 1 a tu resultado, o repite si no tuviste la iniciativa el punto anterior. Cada opción una vez por batalla."
+        },
+        {
+          "nombre": "Conspire",
+          "nombre_es": "Conspirar",
+          "pa": 1,
+          "resumen": "Ganas 1 PM. Una vez por punto de inflexión; no en alcance de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Patriarch",
+      "nombre_es": "Patriarca",
+      "apl": 4,
+      "mov": 6,
+      "save": 4,
+      "wounds": 21,
+      "base_mm": 50,
+      "palabras_clave": [
+        "BROOD BROTHER",
+        "TYRANID",
+        "GENESTEALER CULT",
+        "BROODCOVEN",
+        "PSYKER",
+        "LEADER",
+        "PATRIARCH"
+      ],
+      "opciones_armas": [
+        "claws (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Claws",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Relentless",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Alpha Predator",
+          "nombre_es": "Depredador Alfa",
+          "pa": null,
+          "resumen": "Quien le dispara ignora Piercing. Puede activarse dos veces por punto de inflexión mientras tenga PA (sigue preparado tras la primera); por punto de inflexión no mueve más de 9\" ni gasta más de 4 PA."
+        },
+        {
+          "nombre": "Monster",
+          "nombre_es": "Monstruo",
+          "pa": null,
+          "resumen": "No usa armas ni acciones únicas ajenas a su ficha (salvo Into Shadow y Mind Control). Con orden Ocultarse no puede usar terreno Ligero para estar a cubierto."
+        },
+        {
+          "nombre": "Into Shadow",
+          "nombre_es": "A las Sombras",
+          "pa": 1,
+          "resumen": "Cambia su orden. No en alcance de control enemigo."
+        },
+        {
+          "nombre": "Mind Control",
+          "nombre_es": "Control Mental",
+          "pa": 2,
+          "resumen": "Psíquica: tirada enfrentada 1D6 + APL contra un enemigo visible a 2\" o menos; si ganas, ese enemigo pasa a ser amigo hasta el final de la activación, puedes cambiar su orden y hace una acción gratis (solo Dash como movimiento). Ese segundo efecto una vez por batalla."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "No se encontró un PDF oficial posterior a la errata de octubre de 2025; el cambio de dic. 2026 (Spiritual Leader sin Piercing) se aplicó desde el artículo oficial de Warhammer Community.",
+    "Costes de ardides: el texto del PDF no muestra el PM de ningún ardid; se pone 1 PM (estándar). Solo se confirma 0 PM para los ardides que sustituyen selecciones y para Unquestioning Loyalty con el Veteran.",
+    "Asignación de armas y habilidades por operativo tomada de Wahapedia: la lectura del PDF oficial mezcla fichas (p. ej. daba el gene-needler al Gunner y la carga de demolición al Medic). Gene-needler del Medic marcado como inferido.",
+    "Peanas: 25 mm (tropa), 32 mm (Magus/Primus), 50 mm (Patriarch) según Wahapedia."
+  ],
+  "diferencias_con_app": [
+    "Faltan 7 operativos en la app: Agitator, Iconward, Medic, Trooper, Veteran, Vox-Operator y Psychic Familiar (la app solo trae 8 fichas).",
+    "Regla de facción real (Crossfire: fichas que permiten repetir dados) no está; la app trae 'Emboscada del Culto' y 'Vínculo genético', inventadas. Los 4 ardides de la app (Insurrección coordinada, Ocultos entre las filas, Fuego cruzado, Por los Cuatro Brazos) no coinciden con los 8 oficiales.",
+    "Habilidades de datacard inventadas en todos los operativos (p. ej. Magus 'Hipnosis Mental' en lugar de Spiritual Leader / Telepathic Overload / Mental Onslaught; Patriarch sin Alpha Predator, Monster, Into Shadow ni Mind Control; Sapper sin la acción Explosives; Primus sin Conspire).",
+    "La app da al Commander las tres pistolas/armas a la vez; oficialmente es una combinación cerrada. Gunner trae todas las armas a la vez en vez de una opción.",
+    "Peana del Commander en la app 32 mm; Wahapedia indica 25 mm.",
+    "No hay equipo de facción en la app ni reglas de selección (grupos de 3 y 9, Broodcoven, ardides a 0 PM)."
+  ]
+}

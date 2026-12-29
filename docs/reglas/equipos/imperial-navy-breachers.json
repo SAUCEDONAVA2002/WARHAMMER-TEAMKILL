@@ -1,0 +1,856 @@
+{
+  "slug": "imperial-navy-breachers",
+  "nombre_oficial": "Imperial Navy Breachers",
+  "nombre_es": "Abordadores de la Armada Imperial",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Imperial Navy Breachers Team Rules",
+      "version": "Errata November '26, publicado el 2 dic. 2026 (archivo eng_02-12): System Override Device reescrito",
+      "url": "https://assets.warhammer-community.com/eng_02-12_kill_team_team_rules_imperial_navy_breachers-e8pz95sg80-n949wv0uht.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (artículo)",
+      "version": "2 dic. 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Imperial Navy Breacher",
+      "version": "lista December 2026 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/imperial-navy-breacher",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 11,
+    "lider": [
+      "Navis Sergeant-at-Arms"
+    ],
+    "reglas": [
+      "1 Sergeant-at-Arms (líder) con Navis shotgun + Navis hatchet, o una pistola (bolt pistol o heirloom autopistol) + un arma cuerpo a cuerpo (chainsword o power weapon).",
+      "10 operativos más: Armsman, Axejack, C.A.T. Unit, Endurant, Gheistskull, Grenadier, Gunner (meltagun, Navis las-volley o plasma gun, + gun butt), Hatchcutter, Surveyor y Void-Jammer.",
+      "Cada tipo solo una vez salvo Armsman y Gunner (Gunner máx. 2).",
+      "Gheistskull exige un Void-Jammer y C.A.T. Unit exige un Surveyor; cada uno cuenta como media selección (los dos juntos ocupan una)."
+    ],
+    "limites": [
+      {
+        "operativo": "Navis Gunner",
+        "max": 2
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Void Armour",
+      "nombre_es": "Armadura de vacío",
+      "resumen": "Cuando disparan a un operativo tuyo con un arma Blast o Torrent (salvo perfiles sweeping) puedes repetir un dado de defensa (dos si es Grenadier). Tus operativos ignoran Devastating x\" salvo que sean el objetivo."
+    },
+    {
+      "nombre": "Breach and Clear",
+      "nombre_es": "Abrir y limpiar",
+      "resumen": "Una vez por punto de inflexión, al activar un operativo tuyo preparado eliges otro preparado, visible y a 3\": cuando el primero quede agotado puedes activar al segundo antes que el rival."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Attack Order",
+      "nombre_es": "Orden de ataque",
+      "pc": 1,
+      "resumen": "Coloca un marcador en la zona de muerte: tus operativos a 3\" ganan Ceaseless al disparar, combatir o replicar. Se retira en el siguiente paso de preparación. No en la misma fase que Defence Order. (Cuesta 0 PC con el Sergeant-at-Arms en la zona de muerte.)",
+      "inferido": true
+    },
+    {
+      "nombre": "Defence Order",
+      "nombre_es": "Orden de defensa",
+      "pc": 1,
+      "resumen": "Coloca un marcador: cuando disparan a un operativo tuyo a 3\" puedes repetir los dados de defensa de un resultado elegido. Se retira en el siguiente paso de preparación. No en la misma fase que Attack Order. (0 PC con el Sergeant-at-Arms en la zona de muerte.)",
+      "inferido": true
+    },
+    {
+      "nombre": "Close Assault",
+      "nombre_es": "Asalto cercano",
+      "pc": 1,
+      "resumen": "Al combatir o disparar contra un operativo a 3\" o menos, Navis shotgun y heavy shotgun suman 1 a ambos daños; y si sacas dos o más fallos puedes descartar uno para retener otro como éxito normal.",
+      "inferido": true
+    },
+    {
+      "nombre": "Brace for Counterattack",
+      "nombre_es": "Preparados para el contraataque",
+      "pc": 1,
+      "resumen": "Contra tus operativos en tu territorio o que no hicieron Charge, Fall Back ni Reposition en este punto de inflexión, el daño normal y crítico de 3+ hace 1 menos.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Overwhelm Target",
+      "nombre_es": "Abrumar al objetivo",
+      "pc": 1,
+      "resumen": "Al usar Breach and Clear, uno de los dos operativos gana +1 APL hasta el final de su activación.",
+      "inferido": true
+    },
+    {
+      "nombre": "Blitz",
+      "nombre_es": "Asalto relámpago",
+      "pc": 1,
+      "resumen": "Al disparar o combatir contra un enemigo a 6\", si es la primera acción así en el punto de inflexión sus armas ganan Accurate 1; si además es el primer operativo activado en el punto de inflexión, también Severe.",
+      "inferido": true
+    },
+    {
+      "nombre": "Lock It Down",
+      "nombre_es": "Asegurarlo",
+      "pc": 1,
+      "resumen": "Al activar un operativo tuyo elige un marcador de objetivo: su APL cuenta +1 para controlarlo hasta el final de la batalla o hasta volver a usar el ardid.",
+      "inferido": true
+    },
+    {
+      "nombre": "Deck Hand",
+      "nombre_es": "Marinero de cubierta",
+      "pc": 1,
+      "resumen": "En la activación de un operativo tuyo con APL 1 o 2, antes o después de su acción, puede atravesar un elemento de terreno Accessible sin el 1\" extra y/o hacer Operate Hatch gratis (también durante Charge o Fall Back); no en accesos soldados salvo que sea un Hatchcutter.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Rebreathers",
+      "nombre_es": "Rerrespiradores",
+      "resumen": "Ignora cambios al APL de tus operativos y no les afecta el Shock enemigo."
+    },
+    {
+      "nombre": "Slugs",
+      "nombre_es": "Postas",
+      "resumen": "Hasta 3 veces por punto de inflexión, al disparar Navis shotgun (long range), mejora 1 el Impactar, suma 1 a ambos daños y gana Accurate 1 en esa acción."
+    },
+    {
+      "nombre": "Combat Stimms",
+      "nombre_es": "Estimulantes de combate",
+      "resumen": "Tus operativos ignoran la reducción de Movimiento por estar lesionados."
+    },
+    {
+      "nombre": "System Override Device",
+      "nombre_es": "Dispositivo de anulación de sistemas",
+      "resumen": "Una vez por punto de inflexión, un operativo tuyo hace Breach u Operate Hatch por 1 PA menos (errata publicada el 2 dic. 2026; funciona como sustituto barato de Breach en zonas cerradas como Tomb World)."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Navis Sergeant-at-Arms",
+      "nombre_es": "Sargento de armas Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "LEADER",
+        "SERGEANT-AT-ARMS"
+      ],
+      "opciones_armas": [
+        "Navis shotgun + Navis hatchet",
+        "o bolt pistol / heirloom autopistol + chainsword / power weapon"
+      ],
+      "armas": [
+        {
+          "nombre": "Bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Heirloom autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        },
+        {
+          "nombre": "Navis hatchet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Command Breach",
+          "nombre_es": "Mando de abordaje",
+          "pa": null,
+          "resumen": "Attack Order y Defence Order cuestan 0 PC mientras esté en la zona de muerte. Una vez por activación, si tu marcador de Ataque o Defensa está en la zona de muerte, puedes recolocarlo o cambiarlo al otro tipo (no ambas)."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Armsman",
+      "nombre_es": "Hombre de armas Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "ARMSMAN"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Navis shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Navis hatchet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Group Activation",
+          "nombre_es": "Activación en grupo",
+          "pa": null,
+          "resumen": "Al quedar agotado, debes activar otro Armsman preparado (si puedes) antes que el rival; no más de dos encadenados; no se aplica al usar Breach and Clear."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Axejack",
+      "nombre_es": "Hachero Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "AXEJACK"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Emboldened",
+          "nombre_es": "Envalentonado",
+          "pa": null,
+          "resumen": "Si un dado de ataque le haría 3 o más de daño en un punto de inflexión en que cargó, tira D6: con 5+ resta 1 a ese daño."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis C.A.T. Unit",
+      "nombre_es": "Unidad C.A.T. Navis",
+      "apl": 2,
+      "mov": 8,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "C.A.T. UNIT"
+      ],
+      "opciones_armas": [],
+      "armas": [],
+      "habilidades": [
+        {
+          "nombre": "Machine",
+          "nombre_es": "Máquina",
+          "pa": null,
+          "resumen": "Solo puede hacer Charge, Dash, Fall Back, Reposition y Spot (no escala ni salta; no se activa en rango de control enemigo ni si el Surveyor está incapacitado; la línea de visión sale de cualquier parte de la miniatura); no replica ni apoya en combate; su APL cuenta 1 menos para controlar marcadores; con orden Conceal y en cobertura no es objetivo válido salvo desde 2\"."
+        },
+        {
+          "nombre": "Expendable",
+          "nombre_es": "Prescindible",
+          "pa": null,
+          "resumen": "El rival lo ignora para operaciones de eliminación, condiciones de victoria de escapar, sobrevivir o incapacitar, y para puntuar PV."
+        },
+        {
+          "nombre": "Spot",
+          "nombre_es": "Avistar",
+          "pa": 1,
+          "resumen": "Un enemigo visible: hasta el final del punto de inflexión (o hasta dejar de verlo o repetir la acción) tus operativos que le disparen ganan Seek Light y no puede estar oscurecido. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Endurant",
+      "nombre_es": "Endurant Navis",
+      "apl": 2,
+      "mov": 4,
+      "save": 2,
+      "wounds": 11,
+      "base_mm": 28,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "ENDURANT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Navis heavy shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Relentless"
+          ]
+        },
+        {
+          "nombre": "Navis heavy shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Relentless"
+          ]
+        },
+        {
+          "nombre": "Shield bash",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": [
+            "Brutal",
+            "Shield"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Breachwall",
+          "nombre_es": "Muro de abordaje",
+          "pa": null,
+          "resumen": "Con orden Engage e interpuesto, el rival no puede elegir como objetivo a otro operativo tuyo cuya peana toque la suya (sin efecto si lo tocan más de una)."
+        },
+        {
+          "nombre": "Shield",
+          "nombre_es": "Escudo (regla de arma)",
+          "pa": null,
+          "resumen": "Cada bloqueo puede anular dos éxitos sin resolver."
+        },
+        {
+          "nombre": "Disengage",
+          "nombre_es": "Desengancharse",
+          "pa": null,
+          "resumen": "Fall Back le cuesta 1 PA menos."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Gheistskull",
+      "nombre_es": "Cráneo espectral Navis",
+      "apl": 2,
+      "mov": 8,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "GHEISTSKULL"
+      ],
+      "opciones_armas": [],
+      "armas": [],
+      "habilidades": [
+        {
+          "nombre": "Machine",
+          "nombre_es": "Máquina",
+          "pa": null,
+          "resumen": "Solo puede hacer Boost, Charge, Dash, Fall Back y Reposition; no replica ni apoya en combate; su APL cuenta 1 menos para controlar marcadores; con orden Conceal y en cobertura no es objetivo válido salvo desde 2\"."
+        },
+        {
+          "nombre": "Expendable",
+          "nombre_es": "Prescindible",
+          "pa": null,
+          "resumen": "El rival lo ignora para operaciones de eliminación, condiciones de victoria de escapar, sobrevivir o incapacitar, y para puntuar PV."
+        },
+        {
+          "nombre": "Boost",
+          "nombre_es": "Impulso",
+          "pa": 1,
+          "resumen": "Su siguiente Charge en esta activación suma 4\" en vez de 2\". Una vez por batalla y no en el primer punto de inflexión."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Grenadier",
+      "nombre_es": "Granadero Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "GRENADIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Demolition charge",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Range 3\"",
+            "Blast 2\"",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Piercing 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Navis hatchet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Usa granadas frag, krak y aturdidoras sin gastar usos limitados; frag y krak con +1 a Impactar."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Gunner",
+      "nombre_es": "Artillero Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "una de: meltagun, Navis las-volley o plasma gun",
+        "y gun butt"
+      ],
+      "armas": [
+        {
+          "nombre": "Meltagun",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 6,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Navis las-volley (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Navis las-volley (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Heavy (Dash only)",
+            "Rending",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Plasma gun (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Plasma gun (supercharge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Gun butt",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Navis Hatchcutter",
+      "nombre_es": "Cortaescotillas Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "HATCHCUTTER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autopistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Chainfist",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Weld Shut",
+          "nombre_es": "Soldar",
+          "pa": 1,
+          "resumen": "Una escotilla cerrada en su rango de control: los demás pagan 1 PA más por Operate Hatch en ella hasta que se abra. Debe estar a 1\" de ella y no en rango de control enemigo."
+        },
+        {
+          "nombre": "Breach Point",
+          "nombre_es": "Punto de abordaje",
+          "pa": 1,
+          "resumen": "Coloca un marcador de Brecha junto a un elemento de terreno en su rango de control: a 1\" del marcador, las partes de hasta 1\" de grosor cuentan como Accessible. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Surveyor",
+      "nombre_es": "Explorador Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "SURVEYOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Navis shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Navis hatchet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Wayfind",
+          "nombre_es": "Guiar",
+          "pa": 1,
+          "resumen": "Apoyo: otro operativo tuyo (no C.A.T. ni Gheistskull) visible a 6\" de este o de tu C.A.T. Unit gana +1 APL hasta el final de su siguiente activación. No en rango de control enemigo."
+        },
+        {
+          "nombre": "Remote Control",
+          "nombre_es": "Control remoto",
+          "pa": 1,
+          "resumen": "Tu C.A.T. Unit hace una acción gratis sin moverse más de 3\". No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Navis Void-Jammer",
+      "nombre_es": "Perturbador de vacío Navis",
+      "apl": 2,
+      "mov": 6,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 25,
+      "palabras_clave": [
+        "IMPERIAL NAVY BREACHER",
+        "IMPERIUM",
+        "VOID-JAMMER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Gheistskull detonator",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Blast 1\"",
+            "Lethal 4+",
+            "Limited 1",
+            "Silent",
+            "Stun",
+            "Detonate"
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (close range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 6\""
+          ]
+        },
+        {
+          "nombre": "Navis shotgun (long range)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 2,
+          "rules": []
+        },
+        {
+          "nombre": "Navis hatchet",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Detonate",
+          "nombre_es": "Detonar (regla de arma)",
+          "pa": null,
+          "resumen": "No se elige objetivo: tu Gheistskull es siempre el objetivo principal y no puede estar en cobertura ni oscurecido; sin Gheistskull en la zona de muerte no se puede usar."
+        },
+        {
+          "nombre": "Interference Pulse",
+          "nombre_es": "Pulso de interferencia",
+          "pa": 1,
+          "resumen": "Un enemigo visible a 8\" de tu Gheistskull: tira D6 (+1 si es objetivo válido para el Gheistskull); con 3+ tiene -1 APL hasta el final de su siguiente activación. No en rango de control enemigo."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024) marcado como inferido.",
+    "System Override Device: el PDF muestra el texto nuevo (Breach u Operate Hatch por 1 PA menos, una vez por punto de inflexión) pero no el anterior; la errata se titula 'November '26' aunque el archivo es del 2 dic. 2026. Mínimo de PA: no indicado en el texto de equipo (la acción Breach básica tiene sus propios mínimos en las reglas básicas).",
+    "La extracción del PDF no asigna con fiabilidad armas a fichas; las asignaciones salen de Wahapedia (apoyo) y coinciden con los perfiles impresos.",
+    "Gheistskull Boost: la extracción lo coloca junto al C.A.T. Unit, pero la errata lo nombra para el Gheistskull; se deja en el Gheistskull.",
+    "Peanas (25 mm general, 28 mm Endurant y Gunner) según Wahapedia (apoyo)."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 tipos; faltan C.A.T. Unit, Gheistskull y Surveyor (la fuente tiene 11). teamSize 11 coincide.",
+    "Reglas de facción inventadas ('Especialistas de Abordaje', 'Equipo de casco cerrado'); las oficiales son Void Armour y Breach and Clear.",
+    "Ardides inventados ('¡Abran brecha!', 'Escudos al frente', 'Carga de demolición', 'Disparo a bocajarro'); oficiales: Attack Order, Defence Order, Close Assault, Brace for Counterattack / Overwhelm Target, Blitz, Lock It Down, Deck Hand.",
+    "Falta el equipo de facción, incluido System Override Device con la errata de dic. 2026 (Breach u Operate Hatch por 1 PA menos), y Slugs, Rebreathers, Combat Stimms.",
+    "Void-Jammer: perfiles del detonador coinciden (Lethal 4+); Endurant coincide (Mov 4, Salv 2+, 11 H); Sergeant-at-Arms lleva todas sus armas a la vez en la app y oficialmente son combinaciones excluyentes. Habilidades de operativo inventadas (p. ej. 'Asalto por brecha', 'Formación compacta')."
+  ]
+}

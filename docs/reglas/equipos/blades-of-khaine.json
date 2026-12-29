@@ -1,0 +1,708 @@
+{
+  "slug": "blades-of-khaine",
+  "nombre_oficial": "Blades of Khaine",
+  "nombre_es": "Filos de Khaine",
+  "competitivo": "classified",
+  "temporada": "Bheta-Decima",
+  "fuentes": [
+    {
+      "documento": "Blades of Khaine Team Rules (eng_17-12)",
+      "version": "Errata October '25 (último registro del update log)",
+      "url": "https://assets.warhammer-community.com/eng_17-12_kill_team_team_rules_blades_of_khaine-l2etcmgybu-yovjpcubej.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Approved Ops 2026 Tournament Companion (lista Classified Rotation)",
+      "version": "PDF 09-12-2026",
+      "url": "https://assets.warhammer-community.com/eng_09-12_kill_team_approved_ops_2026_key_downloads_tournament_companion-vhztk7wb6x-msxmxtfjb5.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "El equipo aparece en la lista Classified Rotation (maqueta desordenada al extraer texto)."
+    },
+    {
+      "documento": "The Kill Team rules update – December 2026 (Warhammer Community)",
+      "version": "02 Dec 2026",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nvmk1oyg/the-kill-team-rules-update-december-2026/",
+      "tipo": "oficial",
+      "consultado": "2026-12-23",
+      "nota": "No menciona cambios para Blades of Khaine."
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. – Blades of Khaine",
+      "version": "copia consultada 2026-12-22",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/blades-of-khaine/",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23",
+      "nota": "Usado para asignar armas por operativo (el texto del PDF sale desordenado), combinaciones de armas del Exarca y el coste 1PM de los ardides de tiroteo."
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 8,
+    "lider": [
+      "Dire Avenger Exarch",
+      "Howling Banshee Exarch",
+      "Striking Scorpion Exarch"
+    ],
+    "reglas": [
+      "1 Exarca (cualquiera de los tres Aspectos) con una de sus combinaciones de armas, más 7 Guerreros elegidos libremente entre Vengador Implacable, Banshee Aullante y Escorpión Asesino.",
+      "Arquetipo: Buscar y Destruir, o el del Aspecto más numeroso del equipo (Vengador = Seguridad, Banshee = Reconocimiento, Escorpión = Infiltración); en empate eliges."
+    ],
+    "limites": [
+      {
+        "operativo": "Exarch (cualquiera)",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Aspect Techniques",
+      "nombre_es": "Técnicas de Aspecto",
+      "resumen": "Cada técnica pertenece a un Aspecto y solo la usa un operativo de ese Aspecto. Máximo una técnica por activación o contraacción, y cada técnica una vez por punto de inflexión (dos veces si todo el equipo es del mismo Aspecto)."
+    },
+    {
+      "nombre": "The Woe",
+      "nombre_es": "La Aflicción (Banshee)",
+      "resumen": "Si tras una Carga incapacita al enemigo y queda fuera de alcance de control de enemigos, puede hacer otra Carga gratis con el movimiento sobrante (hasta dos Cargas en la activación)."
+    },
+    {
+      "nombre": "Scream-that-Steals",
+      "nombre_es": "Grito que Roba (Banshee)",
+      "resumen": "Al combatir o replicar, resuelve un éxito antes de empezar y debe usarse para bloquear."
+    },
+    {
+      "nombre": "Shriek-that-Kills",
+      "nombre_es": "Alarido que Mata (Banshee)",
+      "resumen": "Al Disparar puede usar un arma a distancia especial: Atq 5, Imp 3+, Daño 1/2, Range 6\", Saturate, Seek Light, Stun, Torrent 1\" (Atq 5 por errata oct. 2025)."
+    },
+    {
+      "nombre": "Rain of Tears",
+      "nombre_es": "Lluvia de Lágrimas (Banshee)",
+      "resumen": "Tras golpear con un crítico a un enemigo que sobrevive, termina la secuencia de combate y hace un Dash o Fall Back gratis de hasta 3\" (errata oct. 2025)."
+    },
+    {
+      "nombre": "Acrobatic",
+      "nombre_es": "Acrobacia (Banshee)",
+      "resumen": "Durante una acción de movimiento ignora distancia vertical, puede atravesar y moverse dentro del alcance de control enemigo y salir de él al Cargar; la Carga queda limitada a su Mov."
+    },
+    {
+      "nombre": "Vigilance of the Avenger",
+      "nombre_es": "Vigilancia del Vengador",
+      "resumen": "Al Disparar con catapulta shuriken (o gemela), el arma gana Lethal 5+ en esa acción."
+    },
+    {
+      "nombre": "Unstinting, Immovable",
+      "nombre_es": "Inquebrantable, Inamovible (Vengador)",
+      "resumen": "Cuando le disparan y saca dos o más fallos en defensa, descarta uno para convertir otro en éxito normal."
+    },
+    {
+      "nombre": "The Slicing Hurricane",
+      "nombre_es": "Huracán Cortante (Vengador)",
+      "resumen": "Durante un Reposicionar puede Disparar con un arma shuriken y luego seguir con el movimiento sobrante."
+    },
+    {
+      "nombre": "Death of a Thousand Blades",
+      "nombre_es": "Muerte de Mil Filos (Vengador)",
+      "resumen": "Al Disparar con catapulta shuriken (o gemela), el arma gana Torrent 2\" pero solo un objetivo secundario."
+    },
+    {
+      "nombre": "Raging Heat of the Dying Flame",
+      "nombre_es": "Furia de la Llama Moribunda (Vengador)",
+      "resumen": "Hasta su siguiente activación ignora los cambios de atributos por estar herido (incluidas sus armas)."
+    },
+    {
+      "nombre": "Strike and Fade",
+      "nombre_es": "Golpear y Desvanecerse (Escorpión)",
+      "resumen": "Si incapacita a un enemigo al combatir o replicar y queda a más de 3\" de enemigos, pasa a orden Ocultarse y hace un Dash gratis."
+    },
+    {
+      "nombre": "Scorpion's Eye",
+      "nombre_es": "Ojo del Escorpión",
+      "resumen": "Al Disparar con pistola shuriken, el arma gana Seek Light en esa acción."
+    },
+    {
+      "nombre": "Patient Stalk, Sudden Blow",
+      "nombre_es": "Acecho Paciente, Golpe Súbito (Escorpión)",
+      "resumen": "Al Reposicionar desde orden Ocultarse puede pasar por el alcance de control enemigo (sin terminar ahí) e infligir D3+2 de daño a un enemigo junto al que pasó."
+    },
+    {
+      "nombre": "Merciless Strikes",
+      "nombre_es": "Golpes Despiadados (Escorpión)",
+      "resumen": "La primera vez que golpea con un crítico en un combate, su arma cuerpo a cuerpo gana Shock hasta el final de la secuencia."
+    },
+    {
+      "nombre": "One with the Gloom",
+      "nombre_es": "Uno con la Penumbra (Escorpión)",
+      "resumen": "Hasta su siguiente activación, con orden Ocultarse y en cobertura no puede ser elegido como objetivo válido salvo desde 2\" o menos."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Forewarned",
+      "nombre_es": "Prevenidos",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Cuando disparan a un operativo amigo que está preparado, repites los dados de defensa que muestren un resultado elegido."
+    },
+    {
+      "nombre": "Dance of Death",
+      "nombre_es": "Danza de la Muerte",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Intercambia la posición de dos operativos amigos visibles entre sí y a 6\" o menos."
+    },
+    {
+      "nombre": "Ruthless Poise",
+      "nombre_es": "Aplomo Implacable",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al combatir contra un enemigo preparado, las armas cuerpo a cuerpo amigas ganan Ceaseless."
+    },
+    {
+      "nombre": "Khaine's Vengeance",
+      "nombre_es": "Venganza de Khaine",
+      "pc": 1,
+      "inferido": true,
+      "resumen": "Al disparar a un enemigo ya activado (expended), las armas a distancia amigas ganan Ceaseless."
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Bladewind",
+      "nombre_es": "Viento de Filos",
+      "pc": 1,
+      "resumen": "Un operativo amigo puede hacer dos acciones de Combatir en su activación."
+    },
+    {
+      "nombre": "Starfall",
+      "nombre_es": "Lluvia de Estrellas",
+      "pc": 1,
+      "resumen": "Un operativo amigo puede hacer dos acciones de Disparar en su activación."
+    },
+    {
+      "nombre": "Fading Light",
+      "nombre_es": "Luz Menguante",
+      "pc": 1,
+      "resumen": "Durante la activación de un operativo amigo, antes o después de una acción, puede hacer Fall Back con 1 PA menos."
+    },
+    {
+      "nombre": "Contempt",
+      "nombre_es": "Desdén",
+      "pc": 1,
+      "resumen": "Cuando un operativo amigo replica o recibe disparos, el rival no puede repetir dados de ataque."
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Rune of Prophecy",
+      "nombre_es": "Runa de Profecía",
+      "resumen": "Una vez por batalla suma o resta D3 a tu tirada de iniciativa."
+    },
+    {
+      "nombre": "Wraithbone Talisman",
+      "nombre_es": "Talismán de Hueso Espectral",
+      "resumen": "Una vez por punto de inflexión, al disparar, combatir o replicar con dos o más fallos, descarta uno y conserva otro como éxito normal."
+    },
+    {
+      "nombre": "Rune of Shielding",
+      "nombre_es": "Runa de Escudo",
+      "resumen": "Una vez por batalla ignora el daño normal de un dado de ataque infligido a un operativo amigo."
+    },
+    {
+      "nombre": "Rune of Foresight",
+      "nombre_es": "Runa de Presciencia",
+      "resumen": "Efecto ligado a ganar PM extra en la fase de Estrategia; la extracción del PDF fue confusa (ver dudas)."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Dire Avenger Exarch",
+      "nombre_es": "Exarca Vengador Implacable",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "BLADES OF KHAINE",
+        "AELDARI",
+        "ASURYANI",
+        "LEADER",
+        "DIRE AVENGER",
+        "EXARCH"
+      ],
+      "opciones_armas": [
+        "una de: shuriken catapult + fists; twin shuriken catapult + gun butts; o (diresword o power weapon) + (shimmershield o shuriken pistol)"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken catapult",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Twin shuriken catapult",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Diresword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Gun butts",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Exarch",
+          "nombre_es": "Exarca",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación."
+        },
+        {
+          "nombre": "Defence Tactics",
+          "nombre_es": "Tácticas Defensivas",
+          "pa": null,
+          "resumen": "Sus armas ganan Balanced cuando disputa un objetivo o dispara a un enemigo que disputa uno."
+        },
+        {
+          "nombre": "Shimmershield",
+          "nombre_es": "Escudo Destellante",
+          "pa": null,
+          "resumen": "Solo con esa opción: quien dispare a un amigo visible y a 2\" o menos del portador ignora Piercing."
+        }
+      ]
+    },
+    {
+      "nombre": "Dire Avenger Warrior",
+      "nombre_es": "Guerrero Vengador Implacable",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "BLADES OF KHAINE",
+        "AELDARI",
+        "ASURYANI",
+        "DIRE AVENGER",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "shuriken catapult y fists (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken catapult",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Defence Tactics",
+          "nombre_es": "Tácticas Defensivas",
+          "pa": null,
+          "resumen": "Sus armas ganan Balanced cuando disputa un objetivo o dispara a un enemigo que disputa uno."
+        }
+      ]
+    },
+    {
+      "nombre": "Howling Banshee Exarch",
+      "nombre_es": "Exarca Banshee Aullante",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "BLADES OF KHAINE",
+        "AELDARI",
+        "ASURYANI",
+        "LEADER",
+        "HOWLING BANSHEE",
+        "EXARCH"
+      ],
+      "opciones_armas": [
+        "una de: mirrorswords; shuriken pistol + executioner; shuriken pistol + power weapon; shuriken pistol + triskele; triskele + power weapon"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Triskele (throw)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Rending",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Executioner",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 7,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Mirrorswords",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Triskele (slice)",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Exarch",
+          "nombre_es": "Exarca",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación."
+        },
+        {
+          "nombre": "Banshee Mask",
+          "nombre_es": "Máscara Banshee",
+          "pa": null,
+          "resumen": "Mientras combate, las armas cuerpo a cuerpo del enemigo empeoran 1 su Imp (no acumulable con estar herido)."
+        }
+      ]
+    },
+    {
+      "nombre": "Howling Banshee Warrior",
+      "nombre_es": "Guerrera Banshee Aullante",
+      "apl": 3,
+      "mov": 7,
+      "save": 4,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "BLADES OF KHAINE",
+        "AELDARI",
+        "ASURYANI",
+        "HOWLING BANSHEE",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "shuriken pistol y power weapon (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Power weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Banshee Mask",
+          "nombre_es": "Máscara Banshee",
+          "pa": null,
+          "resumen": "Mientras combate, las armas cuerpo a cuerpo del enemigo empeoran 1 su Imp (no acumulable con estar herido)."
+        }
+      ]
+    },
+    {
+      "nombre": "Striking Scorpion Exarch",
+      "nombre_es": "Exarca Escorpión Asesino",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "BLADES OF KHAINE",
+        "AELDARI",
+        "ASURYANI",
+        "LEADER",
+        "STRIKING SCORPION",
+        "EXARCH"
+      ],
+      "opciones_armas": [
+        "una de: shuriken pistol + biting blade; shuriken pistol + scorpion's claw and chainsword; twin shuriken pistols + twin chainswords"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Twin shuriken pistols",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Ceaseless",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Biting blade",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Scorpion's claw and chainsword",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Brutal",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "nombre": "Twin chainswords",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Exarch",
+          "nombre_es": "Exarca",
+          "pa": null,
+          "resumen": "Puede hacer dos acciones de Disparar o dos de Combatir en su activación."
+        },
+        {
+          "nombre": "Mandiblasters",
+          "nombre_es": "Mandiblásters",
+          "pa": null,
+          "resumen": "Al Combatir, al inicio del paso de tirar dados de ataque, puede infligir 2 de daño al enemigo de esa secuencia."
+        }
+      ]
+    },
+    {
+      "nombre": "Striking Scorpion Warrior",
+      "nombre_es": "Guerrero Escorpión Asesino",
+      "apl": 3,
+      "mov": 7,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "inferido": true,
+      "palabras_clave": [
+        "BLADES OF KHAINE",
+        "AELDARI",
+        "ASURYANI",
+        "STRIKING SCORPION",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "shuriken pistol y chainsword (fijo)"
+      ],
+      "armas": [
+        {
+          "nombre": "Shuriken pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "Chainsword",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Rending"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Mandiblasters",
+          "nombre_es": "Mandiblásters",
+          "pa": null,
+          "resumen": "Al Combatir, al inicio del paso de tirar dados de ataque, puede infligir 2 de daño al enemigo de esa secuencia."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste de los ardides de estrategia: el texto extraído del PDF no muestra el PM; se pone 1 PM (estándar de la edición).",
+    "Striking Scorpion Warrior: Wahapedia da Salv 3+; la lectura del PDF oficial (desordenada) sugirió 4+. Se deja 3+ marcado como inferido; revisar la ficha impresa.",
+    "Rune of Foresight: la extracción del PDF y de Wahapedia es contradictoria (D3 vs +1 PM). Revisar texto oficial antes de implementarlo.",
+    "Asignación arma-operativo de los Guerreros sacada de Wahapedia porque el PDF sale desordenado; los perfiles numéricos coinciden con el PDF oficial."
+  ],
+  "diferencias_con_app": [
+    "Reglas de facción inventadas: la app tiene 'Técnicas de Aspecto' (descripción genérica) y 'Agilidad Aeldari' (no existe); faltan las 15 técnicas reales con su límite por punto de inflexión.",
+    "Ardides inventados: la app trae 4 (Danza de la muerte con otro efecto, Gracia de Khaine, Grito paralizante, Golpe de las sombras); los oficiales son 4 de estrategia (Forewarned, Dance of Death, Ruthless Poise, Khaine's Vengeance) y 4 de tiroteo (Bladewind, Starfall, Fading Light, Contempt).",
+    "Habilidades de datacard inventadas: Mandiblasters en la app es daño automático genérico (oficial: 2 de daño al inicio de tirar dados al Combatir); Vengador sin 'Defence Tactics' (Balanced); falta la regla 'Exarch' (dos Disparar o dos Combatir) en los tres Exarcas; Banshee Warrior/Scorpion Warrior con reglas inventadas.",
+    "La app da al Exarca Vengador las tres armas a distancia y cuatro cuerpo a cuerpo a la vez; oficialmente se elige una combinación cerrada. Igual con Banshee y Escorpión Exarcas.",
+    "No hay equipo de facción en la app (faltan Rune of Prophecy, Wraithbone Talisman, Rune of Shielding, Rune of Foresight).",
+    "Perfiles numéricos de armas y atributos coinciden con la fuente (Salv del Escorpión Guerrero 3+ igual que Wahapedia)."
+  ]
+}

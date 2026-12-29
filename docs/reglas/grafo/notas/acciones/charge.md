@@ -1,0 +1,20 @@
+---
+id: "a/charge"
+tipo: accion
+fuente: "LITE"
+tags: [kill-team, accion]
+---
+
+# Charge
+
+1 PA: MOV+2" hasta rango de control enemigo; no con Ocultarse.
+
+## Enlaces
+- **prohibido con:** [[conceptos/ocultarse|Ocultarse (Conceal)]]
+- **termina en:** [[conceptos/rango-de-control|Rango de control]]
+
+## Enlazado desde
+- **menciona:** [[reglas-faccion/angels-of-death-chapter-tactics|Chapter Tactics (angels-of-death)]], [[ardides/angels-of-death-shock-assault|Shock Assault (angels-of-death)]], [[reglas-faccion/blades-of-khaine-the-woe|The Woe (blades-of-khaine)]], [[reglas-faccion/blades-of-khaine-acrobatic|Acrobatic (blades-of-khaine)]], [[habilidades/blooded-traitor-flenser-wretched|Wretched (blooded)]], [[habilidades/blooded-traitor-ogryn-avalanche-of-muscle|Avalanche of Muscle (blooded)]], [[habilidades/brood-brothers-knife-fighter-assassin|Assassin (brood-brothers)]], [[habilidades/brood-brothers-sapper-explosives|Explosives (brood-brothers)]], [[habilidades/brood-brothers-psychic-familiar-elusive|Elusive (brood-brothers)]], [[reglas-faccion/celestian-insidiants-inspiration|Inspiration (celestian-insidiants)]], [[reglas-faccion/celestian-insidiants-benedictions|Benedictions (celestian-insidiants)]], [[ardides/celestian-insidiants-unshakeable-pursuit|Unshakeable Pursuit (celestian-insidiants)]], [[reglas-faccion/chaos-cult-horned|Horned (chaos-cult)]], [[habilidades/chaos-cult-cult-demagogue-incite-urgency|Incite Urgency (chaos-cult)]], [[reglas-faccion/corsair-voidscarred-rifles|Rifles (corsair-voidscarred)]], [[habilidades/corsair-voidscarred-corsair-voidscarred-kurnathi-blademaster|Blademaster (corsair-voidscarred)]], [[habilidades/corsair-voidscarred-corsair-voidscarred-kurnite-hunter-erudite-hunter|Erudite Hunter (corsair-voidscarred)]], [[habilidades/corsair-voidscarred-corsair-voidscarred-shade-runner-blink-pack|Blink Pack (corsair-voidscarred)]], [[habilidades/deathwatch-demolisher-brutal-assault|Brutal Assault (deathwatch)]], [[habilidades/deathwatch-headtaker-clandestine-headtaker|Clandestine Headtaker (deathwatch)]], [[habilidades/elucidian-starstriders-elucidian-starstrider-canid-beast|Beast (elucidian-starstriders)]], [[habilidades/elucidian-starstriders-elucidian-starstrider-canid-loyal-companion|Loyal Companion (elucidian-starstriders)]], [[habilidades/elucidian-starstriders-elucidian-starstrider-lectro-maester-calibrate-voltagheist|Calibrate Voltagheist (elucidian-starstriders)]], [[habilidades/exaction-squad-r-vr-cyber-mastiff-beast|Beast (exaction-squad)]], [[habilidades/exaction-squad-vigilant-close-quarters-vigilance|Close Quarters Vigilance (exaction-squad)]], [[reglas-faccion/exodite-dragon-masters-drakesteed-agility|Drakesteed Agility (exodite-dragon-masters)]], [[habilidades/exodite-dragon-masters-drakolithe-preternatural-evasion|Preternatural Evasion (exodite-dragon-masters)]], [[habilidades/exodite-dragon-masters-drakolithe-beast|Beast (exodite-dragon-masters)]], [[ardides/farstalker-kinband-prey|Prey (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-hound-beast|Beast (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-hound-bad-tempered|Bad-tempered (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-stalker-stalker|Stalker (farstalker-kinband)]], [[habilidades/farstalker-kinband-kroot-stalker-stealth-attack|Stealth Attack (farstalker-kinband)]], [[ardides/fellgor-ravagers-ruthless-rampage|Ruthless Rampage (fellgor-ravagers)]], [[ardides/gellerpox-infected-drawn-to-the-hum|Drawn to the Hum (gellerpox-infected)]], [[ardides/gellerpox-infected-barge|Barge (gellerpox-infected)]], [[habilidades/gellerpox-infected-lumberghast-spiked-charger|Spiked Charger (gellerpox-infected)]], [[reglas-faccion/goremongers-sanguavitae|Sanguavitae (goremongers)]], [[ardides/goremongers-hunt-for-blood|Hunt for Blood (goremongers)]], [[ardides/goremongers-unbridled-aggression|Unbridled Aggression (goremongers)]] … y 78 más
+- **acción:** [[conceptos/activacion|Activación]]
+
+Fuente: `LITE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

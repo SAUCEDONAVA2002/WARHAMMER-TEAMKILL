@@ -1,0 +1,22 @@
+---
+id: "c/cobertura"
+tipo: concepto
+fuente: "LITE"
+tags: [kill-team, concepto]
+---
+
+# Cobertura
+
+Terreno interpuesto a 1" del objetivo y tirador a más de 2": retiene 1 éxito normal de defensa.
+
+## Enlaces
+- **retiene 1:** [[conceptos/dados-defensa|Dados de defensa]]
+- **causado por:** [[conceptos/terreno|Terreno]]
+
+## Enlazado desde
+- **menciona:** [[reglas-faccion/angels-of-death-chapter-tactics|Chapter Tactics (angels-of-death)]], [[habilidades/angels-of-death-eliminator-sniper-camo-cloak|Camo Cloak (angels-of-death)]], [[ardides/battleclade-servile-surrogacy|Servile Surrogacy (battleclade)]], [[reglas-faccion/blades-of-khaine-one-with-the-gloom|One with the Gloom (blades-of-khaine)]], [[habilidades/blooded-traitor-ogryn-brute|Brute (blooded)]], [[habilidades/blooded-traitor-sharpshooter-camo-cloak|Camo Cloak (blooded)]], [[ardides/brood-brothers-embedded|Embedded (brood-brothers)]], [[ardides/brood-brothers-ruthless-coordination|Ruthless Coordination (brood-brothers)]], [[habilidades/brood-brothers-psychic-familiar-small|Small (brood-brothers)]], [[habilidades/canoptek-circle-canoptek-tomb-crawler-weapon-sentinel|Weapon Sentinel (canoptek-circle)]], [[habilidades/celestian-insidiants-insidiant-abjuror-holy-defender|Holy Defender (celestian-insidiants)]], [[habilidades/chaos-cult-chaos-torment-brute|Brute (chaos-cult)]], [[habilidades/corsair-voidscarred-corsair-voidscarred-fate-dealer-camo-cloak|Camo Cloak (corsair-voidscarred)]], [[reglas-faccion/death-korps-guardsmen-orders|Guardsmen Orders (death-korps)]], [[ardides/death-korps-take-cover|Take Cover (death-korps)]], [[habilidades/death-korps-death-korps-sapper-detonate|Detonate (death-korps)]], [[reglas-faccion/elucidian-starstriders-privateer-support-assets|Privateer Support Assets (elucidian-starstriders)]], [[ardides/exaction-squad-guilt-reveals-itself|Guilt Reveals Itself (exaction-squad)]], [[reglas-faccion/exodite-dragon-masters-draconic-cavalry-tactics|Draconic Cavalry Tactics (exodite-dragon-masters)]], [[habilidades/exodite-dragon-masters-dragon-master-leystalker-gloaming-mantle-mejora|Gloaming Mantle (mejora) (exodite-dragon-masters)]], [[habilidades/exodite-dragon-masters-dragon-master-stonesinger-earthen-wrath-regla-de-arma-mejora|Earthen Wrath* (regla de arma, mejora) (exodite-dragon-masters)]], [[ardides/farstalker-kinband-rogue|Rogue (farstalker-kinband)]], [[ardides/fellgor-ravagers-reckless-determination|Reckless Determination (fellgor-ravagers)]], [[habilidades/fellgor-ravagers-shaman-mantle-of-darkness|Mantle of Darkness (fellgor-ravagers)]], [[reglas-faccion/gellerpox-infected-nightmare-hulks|Nightmare Hulks (gellerpox-infected)]], [[habilidades/gellerpox-infected-glitchling-small|Small (gellerpox-infected)]], [[ardides/hernkyn-yaegirs-in-position|In Position (hernkyn-yaegirs)]], [[habilidades/hernkyn-yaegirs-yaegir-riflekyn-weavewerke-cloak|Weavewërke Cloak (hernkyn-yaegirs)]], [[reglas-faccion/hierotek-circle-magnify|Magnify (hierotek-circle)]], [[ardides/hierotek-circle-undying-androids|Undying Androids (hierotek-circle)]], [[habilidades/hierotek-circle-plasmacyte-accelerator-scuttler|Scuttler (hierotek-circle)]], [[habilidades/hierotek-circle-plasmacyte-reanimator-scuttler|Scuttler (hierotek-circle)]], [[habilidades/hunter-clade-sicarian-ruststalker-princeps-wasteland-stalker|Wasteland Stalker (hunter-clade)]], [[habilidades/hunter-clade-sicarian-infiltrator-princeps-canticle-of-shroudpsalm|Canticle of Shroudpsalm (hunter-clade)]], [[habilidades/hunter-clade-sicarian-ruststalker-warrior-wasteland-stalker|Wasteland Stalker (hunter-clade)]], [[habilidades/imperial-navy-breachers-navis-c-a-t-unit-machine|Machine (imperial-navy-breachers)]], [[habilidades/imperial-navy-breachers-navis-gheistskull-machine|Machine (imperial-navy-breachers)]], [[habilidades/imperial-navy-breachers-navis-void-jammer-detonate|Detonate (imperial-navy-breachers)]], [[ardides/inquisitorial-agents-intense-scrutiny|Intense Scrutiny (inquisitorial-agents)]], [[habilidades/inquisitorial-agents-tome-skull-machine|Machine (inquisitorial-agents)]] … y 30 más
+- **limita:** [[conceptos/objetivo-valido|Objetivo válido]]
+- **da:** [[conceptos/portable-barricade|Portable Barricade]]
+- **afecta:** [[reglas-de-arma/blast|Blast]], [[reglas-de-arma/saturate|Saturate]], [[reglas-de-arma/seek|Seek]], [[reglas-de-arma/seek-light|Seek Light]]
+
+Fuente: `LITE` (ver docs/reglas/FUENTES.md). Resumen con redacción propia.

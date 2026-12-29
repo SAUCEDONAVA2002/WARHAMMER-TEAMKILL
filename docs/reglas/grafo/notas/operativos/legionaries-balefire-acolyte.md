@@ -1,0 +1,23 @@
+---
+id: "o/legionaries/balefire-acolyte"
+tipo: operativo
+equipo: legionaries
+fuente: "https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_legionaries-6yndlnh6ss-sj6tq9mwfg.pdf"
+tags: [kill-team, operativo, legionaries]
+---
+
+# Balefire Acolyte
+
+APL 3, MOV 6", SALV 3+, HERIDAS 14
+
+Equipo: [[equipos/legionaries|Legionaries]]
+
+## Enlaces
+- **palabra clave:** [[palabras-clave/legionary|LEGIONARY]], [[palabras-clave/chaos|CHAOS]], [[palabras-clave/heretic-astartes|HERETIC ASTARTES]], [[palabras-clave/mark-of-chaos|<MARK OF CHAOS>]], [[palabras-clave/psyker|PSYKER]], [[palabras-clave/balefire-acolyte|BALEFIRE ACOLYTE]]
+- **lleva:** [[armas/legionaries-bolt-pistol|Bolt pistol (legionaries)]], [[armas/legionaries-fireblast|Fireblast (legionaries)]], [[armas/legionaries-life-siphon|Life siphon (legionaries)]], [[armas/legionaries-fell-dagger|Fell dagger (legionaries)]]
+- **habilidad:** [[habilidades/legionaries-balefire-acolyte-siphon-life|Siphon Life* (legionaries)]]
+
+## Enlazado desde
+- **operativo:** [[equipos/legionaries|Legionaries]]
+
+Fuente: https://assets.warhammer-community.com/eng_28-10_kill_team_team_rules_legionaries-6yndlnh6ss-sj6tq9mwfg.pdf. Resumen con redacción propia.

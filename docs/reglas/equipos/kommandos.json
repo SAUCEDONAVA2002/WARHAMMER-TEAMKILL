@@ -1,0 +1,795 @@
+{
+  "slug": "kommandos",
+  "nombre_oficial": "Kommandos",
+  "nombre_es": "Komandos orkos",
+  "competitivo": "declassified",
+  "temporada": "Octarius",
+  "fuentes": [
+    {
+      "documento": "Kommandos Team Rules (online rules)",
+      "version": "PDF 17-06 con Rules Commentary June '26 (última errata de reglas: October '25)",
+      "url": "https://assets.warhammer-community.com/eng_17-06_kill_team_team_rules_kommandos_online_rules-ova8v1kjds-ds3ouz4k04.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. - Kommandos",
+      "version": "web",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/kommandos",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Kommando Boss Nob"
+    ],
+    "reglas": [
+      "1 Boss Nob (slugga + big choppa o slugga + power klaw) y 9 selecciones de: Bomb Squig, Boy, Breacha Boy, Burna Boy, Comms Boy, Dakka Boy, Grot, Rokkit Boy, Slasha Boy, Snipa Boy.",
+      "Solo el Boy puede repetirse.",
+      "Bomb Squig y Grot cuentan como media selección cada uno (juntos ocupan una), así que el equipo puede tener 11 miniaturas.",
+      "Boy: slugga o choppa (y la otra según la ficha)."
+    ],
+    "limites": [
+      {
+        "operativo": "Cada operativo salvo Boy",
+        "max": 1
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Throat Slittas",
+      "nombre_es": "Rebanagargantas",
+      "resumen": "Los Kommandos (no Bomb Squig) pueden Cargar teniendo orden de Ocultarse."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Dakka! Dakka! Dakka!",
+      "nombre_es": "¡Dakka! ¡Dakka! ¡Dakka!",
+      "pc": 1,
+      "resumen": "Armas a distancia de los Kommandos con Punishing.",
+      "inferido": true
+    },
+    {
+      "nombre": "Ssssshhhh!",
+      "nombre_es": "¡Shhhh!",
+      "pc": 1,
+      "resumen": "Kommandos que no son objetivo válido, o con Ocultarse a más de 6\" de enemigos, hacen Dash gratis; no en el primer punto.",
+      "inferido": true
+    },
+    {
+      "nombre": "Waaagh!",
+      "nombre_es": "¡Waaagh!",
+      "pc": 1,
+      "resumen": "Armas CaC de los Kommandos con Balanced.",
+      "inferido": true
+    },
+    {
+      "nombre": "Skulk About",
+      "nombre_es": "Escabullirse",
+      "pc": 1,
+      "resumen": "Al disparar a un Kommando con Ocultarse, retiene un dado de defensa como éxito normal sin tirarlo.",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "Just a Scratch",
+      "nombre_es": "Solo un rasguño",
+      "pc": 1,
+      "resumen": "Ignora el daño normal de un dado a un Kommando (no Bomb Squig ni Grot).",
+      "inferido": true
+    },
+    {
+      "nombre": "Shake It Off",
+      "nombre_es": "Sacúdetelo",
+      "pc": 1,
+      "resumen": "Al activarse o cambiar su APL, el Kommando ignora cambios de APL hasta el siguiente punto.",
+      "inferido": true
+    },
+    {
+      "nombre": "Krump 'Em!",
+      "nombre_es": "¡Machákalos!",
+      "pc": 1,
+      "resumen": "Al final de la fase de Tiroteo un Kommando hace un Combate gratis.",
+      "inferido": true
+    },
+    {
+      "nombre": "Kunnin' But Brutal",
+      "nombre_es": "Astuto pero brutal",
+      "pc": 1,
+      "resumen": "Un Kommando con Ocultarse que cargó convierte su primer éxito normal en crítico al combatir.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Choppas",
+      "nombre_es": "Rebanadoras",
+      "resumen": "Los Kommandos (no Bomb Squig ni Grot) ganan una choppa (perfil abajo) si no tienen una mejor."
+    },
+    {
+      "nombre": "Collapsible Stocks",
+      "nombre_es": "Culatas plegables",
+      "resumen": "Shokka pistol y slugga pierden la regla Range."
+    },
+    {
+      "nombre": "Dynamite",
+      "nombre_es": "Dinamita",
+      "resumen": "Una vez por batalla, un Kommando (no Bomb Squig ni Grot) puede usar dinamita (perfil abajo)."
+    },
+    {
+      "nombre": "Harpoon",
+      "nombre_es": "Arpón",
+      "resumen": "Una vez por punto, un Kommando (no Bomb Squig ni Grot) puede usar el arpón (perfil abajo)."
+    }
+  ],
+  "perfiles_extra": [
+    {
+      "nombre": "Choppa (equipo)",
+      "kind": "melee",
+      "atk": 3,
+      "hit": 3,
+      "dmg_normal": 4,
+      "dmg_crit": 5,
+      "rules": []
+    },
+    {
+      "nombre": "Dynamite",
+      "kind": "ranged",
+      "atk": 5,
+      "hit": 4,
+      "dmg_normal": 4,
+      "dmg_crit": 5,
+      "rules": [
+        "Range 4\"",
+        "Blast 1\"",
+        "Heavy (Reposition only)",
+        "Saturate"
+      ]
+    },
+    {
+      "nombre": "Harpoon",
+      "kind": "ranged",
+      "atk": 4,
+      "hit": 4,
+      "dmg_normal": 4,
+      "dmg_crit": 5,
+      "rules": [
+        "Range 8\"",
+        "Lethal 5+",
+        "Stun"
+      ]
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Kommando Boss Nob",
+      "nombre_es": "Gran Noble Komando",
+      "apl": 3,
+      "mov": 6,
+      "save": 5,
+      "wounds": 14,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "LEADER",
+        "BOSS NOB"
+      ],
+      "opciones_armas": [
+        "slugga + big choppa",
+        "o slugga + power klaw"
+      ],
+      "armas": [
+        {
+          "nombre": "Slugga",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Big choppa",
+          "kind": "melee",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": []
+        },
+        {
+          "nombre": "Power klaw",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Krumpin' Time",
+          "nombre_es": "Hora de machakar",
+          "pa": null,
+          "resumen": "Puede hacer dos Combates por activación."
+        },
+        {
+          "nombre": "Get It Dun!",
+          "nombre_es": "¡Akabadlo!",
+          "pa": 1,
+          "resumen": "Apoyo: otro Kommando visible a 6\" (no Bomb Squig) gana +1 APL hasta el final de su siguiente activación; no al contraatacar."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Bomb Squig",
+      "nombre_es": "Garrapato bomba",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "BOMB SQUIG"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Explosives",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\"",
+            "Limited 1",
+            "Explosive*"
+          ]
+        },
+        {
+          "nombre": "Bite",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Explosive",
+          "nombre_es": "Explosivo (regla de arma)",
+          "pa": null,
+          "resumen": "Puede disparar en zona de control enemiga; él mismo es el objetivo primario y no tiene cobertura."
+        },
+        {
+          "nombre": "Boom!",
+          "nombre_es": "¡Bum!",
+          "pa": null,
+          "resumen": "Si cae antes de explotar, tira dados: con algún 4+ dispara sus explosivos gratis."
+        },
+        {
+          "nombre": "Stoopid",
+          "nombre_es": "Tonto",
+          "pa": null,
+          "resumen": "No puede tener Ocultarse; solo Cargar, Correr, Combatir, Reposicionar y Disparar con armas de ficha."
+        },
+        {
+          "nombre": "Expendable",
+          "nombre_es": "Prescindible",
+          "pa": null,
+          "resumen": "No cuenta para ops de matar/eliminar ni para condiciones de escapar/sobrevivir/incapacitar."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Boy",
+      "nombre_es": "Chico Komando",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "BOY"
+      ],
+      "opciones_armas": [
+        "slugga y choppa (según selección)"
+      ],
+      "armas": [
+        {
+          "nombre": "Slugga",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Choppa",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Taktical Wot-notz",
+          "nombre_es": "Kozas táktikas",
+          "pa": null,
+          "resumen": "Una vez por punto un Boy puede usar granada de humo y otro granada aturdidora sin contar para límites de equipo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Breacha Boy",
+      "nombre_es": "Chico Rompedor",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "BREACHA BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Slugga",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Breacha ram",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 5,
+          "rules": [
+            "Brutal",
+            "Severe",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Breach",
+          "nombre_es": "Brecha",
+          "pa": 1,
+          "resumen": "Coloca un marcador de brecha en terreno en su zona de control; las partes de hasta 1\" de grosor a 1\" quedan accesibles. 1 PA menos durante Cargar o Reposicionar."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Burna Boy",
+      "nombre_es": "Chico Kemador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "BURNA BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Burna (standard)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "nombre": "Burna (deluge)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 2,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Range 4\"",
+            "Saturate",
+            "Seek",
+            "Torrent 0\"*"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Torrent 0\"",
+          "nombre_es": "Torrente 0\" (regla de arma)",
+          "pa": null,
+          "resumen": "Sin objetivos secundarios, pero cuenta como Torrent para otras reglas."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Comms Boy",
+      "nombre_es": "Chico Komunikador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "COMMS BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Shokka pistol",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 1,
+          "dmg_crit": 0,
+          "rules": [
+            "Range 8\"",
+            "Devastating 2",
+            "Severe",
+            "Stun"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "I Got a Plan, Ladz",
+          "nombre_es": "Tengo un plan, chikoz",
+          "pa": null,
+          "resumen": "Una vez por activación, Recoger/Colocar marcador o una acción de misión cuesta 1 PA menos."
+        },
+        {
+          "nombre": "Listen In",
+          "nombre_es": "Eskuchad",
+          "pa": 1,
+          "resumen": "Apoyo: un Kommando visible a 6\" (no Bomb Squig) gana +1 APL hasta el final de su siguiente activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Dakka Boy",
+      "nombre_es": "Chico Dakka",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "DAKKA BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Dakka shoota (short range)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 9\"",
+            "Ceaseless"
+          ]
+        },
+        {
+          "nombre": "Dakka shoota (long range)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Dakka Dash",
+          "nombre_es": "Carrera dakka",
+          "pa": 1,
+          "resumen": "Dash y Disparo gratis (solo dakka shoota) en cualquier orden; no con Ocultarse ni en zona de control enemiga."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Grot",
+      "nombre_es": "Grot Komando",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 5,
+      "base_mm": 25,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "GROT"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Grot choppa",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 5,
+          "dmg_normal": 1,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Sneaky Zogger",
+          "nombre_es": "Zoquete sigiloso",
+          "pa": null,
+          "resumen": "No puede tener orden de Enfrentarse; en cobertura no es objetivo válido salvo a 2\"."
+        },
+        {
+          "nombre": "Grappling Hook",
+          "nombre_es": "Gancho de escalada",
+          "pa": 1,
+          "resumen": "Cuenta como Reposicionar: se recoloca junto a un punto de terreno visible fuera de zona de control enemiga; no con Cargar o Retroceder en la misma activación."
+        }
+      ]
+    },
+    {
+      "nombre": "Kommando Rokkit Boy",
+      "nombre_es": "Chico Kohetes",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "ROKKIT BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Rokkit launcha (aimed)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\"",
+            "Ceaseless",
+            "Heavy (Dash only)"
+          ]
+        },
+        {
+          "nombre": "Rokkit launcha (mobile)",
+          "kind": "ranged",
+          "atk": 6,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 1\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": []
+    },
+    {
+      "nombre": "Kommando Slasha Boy",
+      "nombre_es": "Chico Rajador",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "SLASHA BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Throwing knives",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 2,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 6\"",
+            "Silent"
+          ]
+        },
+        {
+          "nombre": "Twin choppas",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Dat All You Got?",
+          "nombre_es": "¿Eso ez todo?",
+          "pa": null,
+          "resumen": "Tras combatir o responder sin caer, puede infligir D3 de daño al enemigo de esa secuencia."
+        }
+      ],
+      "inferido": true
+    },
+    {
+      "nombre": "Kommando Snipa Boy",
+      "nombre_es": "Chico Franko",
+      "apl": 2,
+      "mov": 6,
+      "save": 5,
+      "wounds": 10,
+      "base_mm": 32,
+      "palabras_clave": [
+        "KOMMANDO",
+        "ORK",
+        "SNIPA BOY"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Scoped big shoota (concealed)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy",
+            "Silent",
+            "Concealed Position*"
+          ]
+        },
+        {
+          "nombre": "Scoped big shoota (stationary)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 3,
+          "rules": [
+            "Devastating 2",
+            "Heavy"
+          ]
+        },
+        {
+          "nombre": "Scoped big shoota (sweeping)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Heavy (Dash only)",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Concealed Position",
+          "nombre_es": "Posición oculta (regla de arma)",
+          "pa": null,
+          "resumen": "El perfil 'concealed' solo en su primer Disparo de la batalla."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Costes en PM de los ardides: el texto extraído del PDF no mostró la cifra; se pone 1 PM (coste habitual de los ardides en esta edición) marcado como inferido. Confirmar en el PDF impreso o la app oficial.",
+    "Texto del PDF desordenado: la lectura ponía las throwing knives y 'Dat All You Got?' en el Grot y Sneaky Zogger/Grappling Hook en el Snipa Boy. Se usó Wahapedia: Grot = grot choppa + Sneaky Zogger + Grappling Hook; Slasha Boy = throwing knives + twin choppas + Dat All You Got?. Confirmar.",
+    "Stoopid y Expendable son del Bomb Squig (la lectura del PDF los colocó junto al Boss Nob).",
+    "Opciones exactas del Boy (slugga y/o choppa) no quedaron claras en la lectura.",
+    "Peanas: 32 mm Orkos, 25 mm Bomb Squig y Grot (Wahapedia)."
+  ],
+  "diferencias_con_app": [
+    "Faltan 4 operativos: Boy (el único repetible), Bomb Squig, Slasha Boy y Snipa Boy. La app tiene 7 tipos.",
+    "La regla 'Astutos pero Brutales' tiene el efecto correcto (Cargar con Ocultarse) pero el nombre oficial es Throat Slittas; 'Especialistas del Kañón' es inventada.",
+    "Ardides inventados (¡Waaagh! Snikrot, ¡Ezto ez un truko!, ¡Por Gorko!, ¡Kargad chikoz!); faltan los 8 oficiales y el equipo (choppa, dynamite, harpoon, culatas).",
+    "Boss Nob de la app tiene big choppa y power klaw a la vez y habilidad inventada '¡A por ellos!' (+1 PA); oficial: elige una arma CaC, Krumpin' Time y Get It Dun! (+1 APL).",
+    "No existe la regla de media selección para Bomb Squig y Grot."
+  ]
+}

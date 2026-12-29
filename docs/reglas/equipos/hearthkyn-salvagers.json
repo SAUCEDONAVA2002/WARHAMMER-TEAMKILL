@@ -1,0 +1,949 @@
+{
+  "slug": "hearthkyn-salvagers",
+  "nombre_oficial": "Hearthkyn Salvagers",
+  "nombre_es": "Rescatadores Hearthkyn",
+  "competitivo": "declassified",
+  "temporada": "Gallowdark",
+  "fuentes": [
+    {
+      "documento": "Hearthkyn Salvagers Team Rules",
+      "version": "Errata April '26 (archivo eng_29-04, con update log)",
+      "url": "https://assets.warhammer-community.com/eng_29-04_kill_team_team_rules_hearthkyn_salvagers-7ih6r2u7u4-sof3ovjopi.pdf",
+      "tipo": "oficial",
+      "consultado": "2026-12-23"
+    },
+    {
+      "documento": "Wahapedia Kill Team 3rd ed. — Hearthkyn Salvager",
+      "version": "lista April '26 como última",
+      "url": "https://wahapedia.ru/kill-team3/kill-teams/hearthkyn-salvager",
+      "tipo": "apoyo",
+      "consultado": "2026-12-23"
+    }
+  ],
+  "seleccion": {
+    "total_operativos": 10,
+    "lider": [
+      "Theyn"
+    ],
+    "reglas": [
+      "1 Theyn (líder) con un arma a distancia (Autoch-pattern bolt pistol, Autoch-pattern bolter, bolt revolver, EtaCarn plasma pistol, ion blaster o ion pistol) y una cuerpo a cuerpo (concussion gauntlet o plasma weapon).",
+      "9 operativos más: Dôzr, Field Medic, Grenadier, Gunner, Jump Pack Warrior, Kinlynk, Kognitâar, Lokâtr, Lugger y Warrior. Kinlynk, Kognitâar, Lokâtr, Lugger y Warrior llevan Autoch-pattern bolter o ion blaster, más fists.",
+      "Gunner: EtaCarn plasma beamer, HYLas auto rifle, HYLas rotary cannon, L7 missile launcher o Magna rail rifle, más fists.",
+      "Cada tipo solo una vez salvo Gunner (máx. 3, cada uno con arma distinta) y Warrior."
+    ],
+    "limites": [
+      {
+        "operativo": "Gunner",
+        "max": 3
+      }
+    ]
+  },
+  "reglas_faccion": [
+    {
+      "nombre": "Grudge",
+      "nombre_es": "Rencor",
+      "resumen": "Un enemigo que incapacita a un operativo tuyo recibe una ficha de Rencor para toda la batalla. Al disparar, combatir o replicar contra ese enemigo, por cada ficha que tenga puedes retener un éxito normal como crítico (incluso uno ya retenido por Accurate). Las fichas no se retiran."
+    }
+  ],
+  "ardides_estrategia": [
+    {
+      "nombre": "Need Keeps",
+      "nombre_es": "La necesidad manda",
+      "pc": 1,
+      "resumen": "Elige un objetivo o tu marcador de misión: tus operativos que lo disputan suman 1 a su APL para controlarlo, y los que estén a 3\" ganan +1 Ataque cuerpo a cuerpo (máx. 4) o Balanced si el arma ya tiene 4.",
+      "inferido": true
+    },
+    {
+      "nombre": "Wrought Defence",
+      "nombre_es": "Defensa forjada",
+      "pc": 1,
+      "resumen": "Cuando disparan a un operativo tuyo y obtienes 1 éxito o menos en defensa (repeticiones incluidas), conserva un fallo como éxito normal.",
+      "inferido": true
+    },
+    {
+      "nombre": "Toil Earns",
+      "nombre_es": "El trabajo se cobra",
+      "pc": 1,
+      "resumen": "Elige un objetivo o tu marcador de misión: los enemigos a 3\" cuentan como si tuvieran una ficha de Rencor adicional.",
+      "inferido": true
+    },
+    {
+      "nombre": "Proximate Firepower",
+      "nombre_es": "Potencia de fuego cercana",
+      "pc": 1,
+      "resumen": "Al disparar a un enemigo a 6\" o menos, mejora en 1 el Impactar de las armas a distancia (máx. 3+).",
+      "inferido": true
+    }
+  ],
+  "ardides_tiroteo": [
+    {
+      "nombre": "The Ancestors Are Watching",
+      "nombre_es": "Los Ancestros observan",
+      "pc": 1,
+      "resumen": "En la activación de un operativo tuyo, puede hacer un Shoot o un Fight gratis e ignorar los cambios a sus armas por estar lesionado (errata abr. '26).",
+      "inferido": true
+    },
+    {
+      "nombre": "Sturdy",
+      "nombre_es": "Robusto",
+      "pc": 1,
+      "resumen": "Cuando disparan a un operativo tuyo, los críticos retenidos por el atacante pasan a éxitos normales.",
+      "inferido": true
+    },
+    {
+      "nombre": "Worth It",
+      "nombre_es": "Merece la pena",
+      "pc": 1,
+      "resumen": "Cuando incapacitan a un operativo tuyo, antes de retirarlo hace una acción de misión gratis.",
+      "inferido": true
+    },
+    {
+      "nombre": "Engage to Acquire",
+      "nombre_es": "Combatir para adquirir",
+      "pc": 1,
+      "resumen": "Al disparar o combatir contra un enemigo que controla un objetivo o tu marcador de misión, repite cualquier dado de ataque.",
+      "inferido": true
+    }
+  ],
+  "equipo_faccion": [
+    {
+      "nombre": "Plasma Knives",
+      "nombre_es": "Cuchillos de plasma",
+      "resumen": "Tus operativos ganan el arma cuerpo a cuerpo Plasma knife: 3 ataques, 4+, daño 3/5, Lethal 5+ (el Field Medic usa su versión de ficha, 4 ataques)."
+    },
+    {
+      "nombre": "Excavation Tools",
+      "nombre_es": "Herramientas de excavación",
+      "resumen": "Pick Up Marker cuesta 1 PA menos y basta con disputar el marcador."
+    },
+    {
+      "nombre": "Climbing Rigs",
+      "nombre_es": "Arneses de escalada",
+      "resumen": "En cada activación, al escalar cuentas la distancia vertical como 2\", o al bajar ignoras la distancia vertical."
+    },
+    {
+      "nombre": "Writ of Claim",
+      "nombre_es": "Título de reclamación",
+      "resumen": "Una vez por batalla, tras la tirada de iniciativa, si disputas dos o más objetivos puedes repetir tus dados."
+    }
+  ],
+  "operativos": [
+    {
+      "nombre": "Theyn",
+      "nombre_es": "Theyn",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 9,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "LEADER",
+        "THEYN"
+      ],
+      "opciones_armas": [
+        "una a distancia: Autoch-pattern bolt pistol, Autoch-pattern bolter, bolt revolver, EtaCarn plasma pistol, ion blaster o ion pistol",
+        "y una cuerpo a cuerpo: concussion gauntlet o plasma weapon"
+      ],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Autoch-pattern bolter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Bolt revolver",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "EtaCarn plasma pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Ion blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Ion pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Concussion gauntlet",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 7,
+          "rules": [
+            "Brutal",
+            "Shock"
+          ]
+        },
+        {
+          "nombre": "Plasma weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Eye of the Ancestors",
+          "nombre_es": "Ojo de los Ancestros",
+          "pa": null,
+          "resumen": "Gambito estratégico (en la zona de muerte): elige un enemigo (dos si ya tienes 3 o más operativos incapacitados); cada uno recibe una ficha de Rencor."
+        },
+        {
+          "nombre": "Weavefield Crest",
+          "nombre_es": "Cresta de campo tejido",
+          "pa": null,
+          "resumen": "Una vez por batalla, ignora el daño normal de un dado de ataque."
+        }
+      ]
+    },
+    {
+      "nombre": "Dôzr",
+      "nombre_es": "Dôzr",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "DÔZR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Concussion knux",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 4,
+          "rules": [
+            "Ceaseless",
+            "Lethal 5+",
+            "Shock"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Brawler",
+          "nombre_es": "Camorrista",
+          "pa": null,
+          "resumen": "Al combatir o replicar, los enemigos no pueden recibir apoyo; si queda incapacitado, golpea una vez con un éxito sin resolver antes de ser retirado; el daño normal de 4+ le hace 1 menos."
+        },
+        {
+          "nombre": "Knux Smash",
+          "nombre_es": "Golpe de nudillos",
+          "pa": 1,
+          "resumen": "Mueve a un enemigo de su rango de control hasta 3\" y le hace D3+1 de daño (con un 3 en el D3, además -1 APL hasta el final de su siguiente activación); luego Charge gratis de hasta 3\"."
+        }
+      ]
+    },
+    {
+      "nombre": "Field Medic",
+      "nombre_es": "Médico de campo",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "MEDIC",
+        "FIELD MEDIC"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Bolt revolver",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "nombre": "Plasma knife",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Medic!",
+          "nombre_es": "¡Médico!",
+          "pa": null,
+          "resumen": "Una vez por punto de inflexión, cuando otro operativo tuyo visible y a 3\" fuera a quedar incapacitado (ninguno en rango de control enemigo), queda con 1 herida y no puede ser incapacitado el resto de la acción; luego Dash gratis que acabe en el rango de control del médico; ambos -1 APL hasta su siguiente activación."
+        },
+        {
+          "nombre": "Medikit",
+          "nombre_es": "Botiquín",
+          "pa": 1,
+          "resumen": "Un operativo tuyo en su rango de control recupera hasta 2D3 heridas (no uno salvado con Medic! este punto de inflexión). No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Grenadier",
+      "nombre_es": "Granadero",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "GRENADIER"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "C8 HX charge",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Range 4\"",
+            "Blast 1\"",
+            "Heavy (Reposition only)",
+            "Limited 1",
+            "Piercing 1",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Grenadier",
+          "nombre_es": "Granadero",
+          "pa": null,
+          "resumen": "Usa granadas frag, krak, de humo y aturdidoras sin gastar usos limitados; frag y krak con +1 a Impactar."
+        },
+        {
+          "nombre": "Vâyr-3 Utility Grenade",
+          "nombre_es": "Granada utilitaria Vâyr-3",
+          "pa": 1,
+          "resumen": "Coloca un marcador a 6\": los operativos a 3\" pagan 1 PA más por Pick Up Marker y acciones de misión; dura D3 activaciones (tirada en el siguiente paso de preparación) o hasta fin del punto de inflexión. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Gunner",
+      "nombre_es": "Artillero",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "GUNNER"
+      ],
+      "opciones_armas": [
+        "una de: EtaCarn plasma beamer, HYLas auto rifle, HYLas rotary cannon, L7 missile launcher o Magna rail rifle",
+        "y fists"
+      ],
+      "armas": [
+        {
+          "nombre": "EtaCarn plasma beamer",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1",
+            "Beam"
+          ]
+        },
+        {
+          "nombre": "HYLas auto rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Rending"
+          ]
+        },
+        {
+          "nombre": "HYLas rotary cannon (focused)",
+          "kind": "ranged",
+          "atk": 5,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Heavy (Reposition only)",
+            "Saturate"
+          ]
+        },
+        {
+          "nombre": "HYLas rotary cannon (sweeping)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 5,
+          "rules": [
+            "Ceaseless",
+            "Heavy (Reposition only)",
+            "Saturate",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "nombre": "L7 missile launcher (blast)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 5,
+          "rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "nombre": "L7 missile launcher (focused)",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 5,
+          "dmg_crit": 6,
+          "rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "nombre": "Magna rail rifle",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 4,
+          "dmg_crit": 2,
+          "rules": [
+            "Devastating 3",
+            "Heavy (Dash only)",
+            "Piercing 2"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Beam",
+          "nombre_es": "Haz (regla de arma)",
+          "pa": null,
+          "resumen": "Cada crítico retenido hace D3 de daño a cada otro operativo sobre una línea de haz (no al objetivo)."
+        }
+      ]
+    },
+    {
+      "nombre": "Jump Pack Warrior",
+      "nombre_es": "Guerrero con retrorreactor",
+      "apl": 2,
+      "mov": 8,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "JUMP PACK WARRIOR"
+      ],
+      "opciones_armas": [],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolt pistol",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Range 8\"",
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Plasma weapon",
+          "kind": "melee",
+          "atk": 4,
+          "hit": 3,
+          "dmg_normal": 4,
+          "dmg_crit": 6,
+          "rules": [
+            "Lethal 5+",
+            "Force Impact"
+          ]
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Jump Pack",
+          "nombre_es": "Retrorreactor",
+          "pa": null,
+          "resumen": "En una acción de movimiento puede volar: se retira y se coloca dentro de su Movimiento en horizontal (3\" en Dash); sin distancia extra en Charge; no en rango de control enemigo salvo cargando."
+        },
+        {
+          "nombre": "Force Impact",
+          "nombre_es": "Impacto de fuerza (regla de arma)",
+          "pa": null,
+          "resumen": "Si cargó en esta activación, el arma tiene Brutal al combatir."
+        }
+      ]
+    },
+    {
+      "nombre": "Kinlynk",
+      "nombre_es": "Kinlynk",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "KINLYNK"
+      ],
+      "opciones_armas": [
+        "Autoch-pattern bolter + fists",
+        "o ion blaster + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Ion blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Signal",
+          "nombre_es": "Señal",
+          "pa": 1,
+          "resumen": "Apoyo: otro operativo tuyo en la zona de muerte gana +1 APL hasta el final de su siguiente activación. No en rango de control enemigo."
+        },
+        {
+          "nombre": "System Jam",
+          "nombre_es": "Interferencia de sistemas",
+          "pa": 1,
+          "resumen": "Un enemigo objetivo válido recibe ficha de Interferencia: no puede activarse hasta que estén agotados todos los enemigos sin ficha; se retira al activarse. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Kognitâar",
+      "nombre_es": "Kognitâar",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "KOGNITÂAR"
+      ],
+      "opciones_armas": [
+        "Autoch-pattern bolter + fists",
+        "o ion blaster + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Ion blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Tactician",
+          "nombre_es": "Táctico",
+          "pa": null,
+          "resumen": "Gambito estratégico (en la zona de muerte): coloca tu marcador de Ataque o de Defensa. Contra enemigos a 3\" del de Ataque tus operativos ganan Balanced; un operativo tuyo a 3\" del de Defensa repite un dado de defensa cuando le disparan. Se retira en el siguiente paso de preparación."
+        },
+        {
+          "nombre": "Accelerated Appraisal",
+          "nombre_es": "Evaluación acelerada",
+          "pa": 1,
+          "resumen": "Retira tu marcador de Ataque o Defensa si está en la zona de muerte y coloca uno. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Lokâtr",
+      "nombre_es": "Lokâtr",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "LOKÂTR"
+      ],
+      "opciones_armas": [
+        "Autoch-pattern bolter + fists",
+        "o ion blaster + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Ion blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Spot",
+          "nombre_es": "Avistar",
+          "pa": 1,
+          "resumen": "Apoyo: un enemigo visible; hasta fin del punto de inflexión tus operativos a 3\" que le disparen ganan Seek Light y no puede estar oscurecido. No en rango de control enemigo."
+        },
+        {
+          "nombre": "Pan Spectral Scan",
+          "nombre_es": "Escaneo panespectral",
+          "pa": 1,
+          "resumen": "Coloca su marcador en la zona de muerte: tus operativos que disparan a enemigos a 3\" de él ganan Accurate 1 y Saturate. Se retira cuando se activa, queda incapacitado o repite la acción. No en rango de control enemigo."
+        }
+      ]
+    },
+    {
+      "nombre": "Lugger",
+      "nombre_es": "Porteador",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "LUGGER"
+      ],
+      "opciones_armas": [
+        "Autoch-pattern bolter + fists",
+        "o ion blaster + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Ion blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Well Supplied",
+          "nombre_es": "Bien abastecido",
+          "pa": null,
+          "resumen": "Puedes elegir una opción de equipo adicional y ganas 1 PC extra en el paso de preparación de la primera fase de estrategia (errata abr. '26)."
+        },
+        {
+          "nombre": "I've Got It",
+          "nombre_es": "Ya lo tengo",
+          "pa": null,
+          "resumen": "Una vez por activación, hace una acción de misión por 1 PA menos."
+        }
+      ]
+    },
+    {
+      "nombre": "Warrior",
+      "nombre_es": "Guerrero",
+      "apl": 2,
+      "mov": 5,
+      "save": 3,
+      "wounds": 8,
+      "base_mm": 28,
+      "palabras_clave": [
+        "HEARTHKYN SALVAGER",
+        "LEAGUES OF VOTANN",
+        "WARRIOR"
+      ],
+      "opciones_armas": [
+        "Autoch-pattern bolter + fists",
+        "o ion blaster + fists"
+      ],
+      "armas": [
+        {
+          "nombre": "Autoch-pattern bolter",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Accurate 1"
+          ]
+        },
+        {
+          "nombre": "Ion blaster",
+          "kind": "ranged",
+          "atk": 4,
+          "hit": 4,
+          "dmg_normal": 3,
+          "dmg_crit": 4,
+          "rules": [
+            "Piercing Crits 1"
+          ]
+        },
+        {
+          "nombre": "Fists",
+          "kind": "melee",
+          "atk": 3,
+          "hit": 4,
+          "dmg_normal": 2,
+          "dmg_crit": 3,
+          "rules": []
+        }
+      ],
+      "habilidades": [
+        {
+          "nombre": "Secure Salvage",
+          "nombre_es": "Asegurar el botín",
+          "pa": null,
+          "resumen": "Si le atacan mientras disputa un objetivo o tu marcador de misión, resta 1 al daño de un éxito al resolver los dados de ataque."
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Coste en PC de los ardides: el texto extraído del PDF no muestra el número; se pone 1 PC (valor habitual de los ardides de facción en KT 2024) marcado como inferido.",
+    "Último PDF oficial localizado: abril '26 (eng_29-04). No se encontró versión de oct. '26 ni dic. '26 para este equipo; el artículo de diciembre '26 no lo menciona.",
+    "La extracción del PDF desordena las tablas (cada tabla aparece antes de su cabecera); las asignaciones de armas se resolvieron cruzando con Wahapedia. Theyn: bolt pistol y bolt revolver a 3+ (el Field Medic tiene revolver a 4+).",
+    "System Jam: la extracción del PDF lo sitúa cerca de la ficha del Jump Pack Warrior; Wahapedia lo asigna al Kinlynk. Se deja en el Kinlynk; confirmar en la ficha impresa.",
+    "Peanas 28 mm según Wahapedia (apoyo)."
+  ],
+  "diferencias_con_app": [
+    "La app trae 8 tipos; faltan Kognitâar, Lugger y Warrior (la fuente tiene 11). teamSize 10 coincide.",
+    "Jump Pack Warrior: la app ya tiene Mov 8 (correcto tras errata abr. '26). Theyn en la app tiene bolt pistol 3+ y revolver 3+: coincide.",
+    "Regla de facción: la app inventa 'Fichas de Rencor' (nombre parecido) y 'Armadura del Vacío Kin'; la oficial es solo Grudge (retener éxitos normales como críticos por ficha).",
+    "Ardides: 'Los Ancestros observan' existe (The Ancestors Are Watching) pero la app lo pone como estrategia y es de tiroteo; el resto ('Firmeza inquebrantable', 'Ajuste de cuentas', 'Protocolo de extracción') son inventados. Faltan Need Keeps, Wrought Defence, Toil Earns, Proximate Firepower, Sturdy, Worth It, Engage to Acquire.",
+    "Grenadier: la app le da C8 HX charge con 'Área 1\"' (Blast 1\") coincidente, pero sus habilidades y las de Dôzr, Kinlynk y Lokâtr son inventadas; falta Knux Smash, System Jam, Pan Spectral Scan, Medikit.",
+    "Falta equipo de facción (Plasma Knives, Excavation Tools, Climbing Rigs, Writ of Claim)."
+  ]
+}

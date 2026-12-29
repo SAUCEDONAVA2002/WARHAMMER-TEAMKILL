@@ -1,0 +1,18 @@
+---
+id: "h/elucidian-starstriders/elucidian-starstrider-death-cult-executioner/zealot"
+tipo: habilidad
+equipo: elucidian-starstriders
+fuente: "https://assets.warhammer-community.com/eng_02-12_kt_team_rules_elucidian_starstriders-3u1zcpujoa-gepamoltkb.pdf"
+tags: [kill-team, habilidad, elucidian-starstriders]
+---
+
+# Zealot
+
+Si cae combatiendo, golpea una vez con un éxito sin resolver.
+
+Equipo: [[equipos/elucidian-starstriders|Elucidian Starstriders]]
+
+## Enlazado desde
+- **habilidad:** [[operativos/elucidian-starstriders-elucidian-starstrider-death-cult-executioner|Elucidian Starstrider Death Cult Executioner (elucidian-starstriders)]]
+
+Fuente: https://assets.warhammer-community.com/eng_02-12_kt_team_rules_elucidian_starstriders-3u1zcpujoa-gepamoltkb.pdf. Resumen con redacción propia.
